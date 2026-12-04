@@ -72,6 +72,38 @@
       "explanation": "الْمَفْعُول لِأَجْلِه always shares the main verb's subject and time — the same person doing the action (الْمَرْأَةُ) is the one who felt خَوْفًا, right as she closed الْبَابَ."
     },
     {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl muṭlaq",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-mutlaq-good-work", "objectIds": ["txt:gram-maful-mutlaq-good-work"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "عَمِلَ الرَّجُلُ <mark class=\"label-target\">عَمَلًا</mark> جَيِّدًا",
+        "options": [
+          { "key": "mafulmutlaq+nasb", "ar": "مَفْعُول مُطْلَق — مَنْصُوب", "en": "absolute object (mafʿūl muṭlaq), accusative (naṣb)" },
+          { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
+          { "key": "mafullahu+nasb", "ar": "مَفْعُول لِأَجْلِه — مَنْصُوب", "en": "reason (mafʿūl li-ajlih), accusative (naṣb)" },
+          { "key": "mafulmutlaq+raf", "ar": "مَفْعُول مُطْلَق — مَرْفُوع", "en": "absolute object (mafʿūl muṭlaq), nominative (rafʿ)" }
+        ],
+        "answer": "mafulmutlaq+nasb"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl li-ajlih",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-lahu-window", "objectIds": ["txt:gram-maful-lahu-window"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "أَغْلَقَ الرَّجُلُ النَّافِذَةَ <mark class=\"label-target\">خَوْفًا</mark> مِنَ الرِّيحِ",
+        "options": [
+          { "key": "mafullahu+nasb", "ar": "مَفْعُول لِأَجْلِه — مَنْصُوب", "en": "reason (mafʿūl li-ajlih), accusative (naṣb)" },
+          { "key": "mafulmutlaq+nasb", "ar": "مَفْعُول مُطْلَق — مَنْصُوب", "en": "absolute object (mafʿūl muṭlaq), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "mafullahu+jarr", "ar": "مَفْعُول لِأَجْلِه — مَجْرُور", "en": "reason (mafʿūl li-ajlih), genitive (jarr)" }
+        ],
+        "answer": "mafullahu+nasb"
+      }
+    },
+    {
       "type": "complete",
       "title": "All five مَفَاعِيل, now complete",
       "message": "مَفْعُول بِهِ (b1-u7), مَفْعُول فِيهِ and مَفْعُول مَعَهُ (batch 25), and now مَفْعُول مُطْلَق and مَفْعُول لِأَجْلِه complete all five of the accusative \"object\" roles.",

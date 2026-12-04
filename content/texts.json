@@ -1051,6 +1051,12 @@
     ],
     "prereqs": [
       "gr:negation-a1"
+    ],
+    "parse": [
+      {
+        "word": "مَاءَ",
+        "role": "ismla"
+      }
     ]
   },
   {
@@ -2676,6 +2682,13 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
+    ],
+    "parse": [
+      {
+        "word": "كِتَابًا",
+        "role": "tamyiz",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5454,6 +5467,13 @@
     ],
     "prereqs": [
       "gr:hal"
+    ],
+    "parse": [
+      {
+        "word": "سَعِيدًا",
+        "role": "hal",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5493,6 +5513,13 @@
     ],
     "prereqs": [
       "gr:hal"
+    ],
+    "parse": [
+      {
+        "word": "حَزِينًا",
+        "role": "hal",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5525,6 +5552,13 @@
     ],
     "prereqs": [
       "gr:maful-fihi"
+    ],
+    "parse": [
+      {
+        "word": "صَبَاحًا",
+        "role": "mafulfihi",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5563,6 +5597,13 @@
     ],
     "prereqs": [
       "gr:maful-fihi"
+    ],
+    "parse": [
+      {
+        "word": "لَيْلًا",
+        "role": "mafulfihi",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5600,6 +5641,13 @@
     ],
     "prereqs": [
       "gr:maful-maahu"
+    ],
+    "parse": [
+      {
+        "word": "صَدِيقًا",
+        "role": "mafulmaahu",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5643,6 +5691,13 @@
     ],
     "prereqs": [
       "gr:maful-maahu"
+    ],
+    "parse": [
+      {
+        "word": "ابْنَهُ",
+        "role": "mafulmaahu",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5683,6 +5738,13 @@
     ],
     "prereqs": [
       "gr:naat"
+    ],
+    "parse": [
+      {
+        "word": "الْكَبِيرُ",
+        "role": "naat",
+        "case": "raf"
+      }
     ]
   },
   {
@@ -5722,6 +5784,13 @@
     ],
     "prereqs": [
       "gr:naat"
+    ],
+    "parse": [
+      {
+        "word": "الطَّوِيلَ",
+        "role": "naat",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5766,6 +5835,13 @@
     ],
     "prereqs": [
       "gr:atf-nasaq"
+    ],
+    "parse": [
+      {
+        "word": "الْأُمُّ",
+        "role": "matuf",
+        "case": "raf"
+      }
     ]
   },
   {
@@ -5810,6 +5886,13 @@
     ],
     "prereqs": [
       "gr:atf-nasaq"
+    ],
+    "parse": [
+      {
+        "word": "الدَّرْسَ",
+        "role": "matuf",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5852,6 +5935,13 @@
     ],
     "prereqs": [
       "gr:maful-mutlaq"
+    ],
+    "parse": [
+      {
+        "word": "عَمَلًا",
+        "role": "mafulmutlaq",
+        "case": "nasb"
+      }
     ]
   },
   {
@@ -5947,6 +6037,13 @@
     ],
     "prereqs": [
       "gr:maful-lahu"
+    ],
+    "parse": [
+      {
+        "word": "خَوْفًا",
+        "role": "mafullahu",
+        "case": "nasb"
+      }
     ]
   },
   {
