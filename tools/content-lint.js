@@ -110,6 +110,16 @@ function stripToArabic(s) { return String(s).replace(/[^؀-ۿ]/g, ""); }
 function skeleton(s) { return String(s).replace(AR_MARK, "").replace(/[^؀-ۿ]/g, "").replace(/ـ/g, "").replace(new RegExp(AR_MARK.source, "g"), ""); }
 
 /* ---- the linter ---- */
+/* M21.6/M21.8 — the closed `parse` vocabulary, mirroring LABEL_ROLES /
+   LABEL_CASES in index.html. Exported so tools/qa-harness.js can assert the
+   two lists stay identical (m21.8_label_roles_b2_scope.md §4.3). */
+const LABEL_ROLE_IDS = [
+    "mubtada", "khabar", "fail", "mafulbih", "mudafilayhi",
+    // M21.8 — B2 roles (b2-u1)
+    "hal", "tamyiz", "mafulfihi", "mafulmaahu", "mafulmutlaq", "mafullahu", "naat", "matuf", "ismla",
+];
+const LABEL_CASE_IDS = ["raf", "nasb", "jarr"];
+
 function lint(data, wordlists, allow) {
     const errors = [], warnings = [];
     allow = allow || {};
@@ -209,8 +219,6 @@ function lint(data, wordlists, allow) {
            closed vocabulary, and an optional case from a closed vocabulary —
            see m21.6_parse_label_exercise_type_scope.md §4.2. */
         if (key === "texts" && Array.isArray(o.parse)) {
-            const LABEL_ROLE_IDS = ["mubtada", "khabar", "fail", "mafulbih", "mudafilayhi"];
-            const LABEL_CASE_IDS = ["raf", "nasb", "jarr"];
             const haystack = [o.vowelled, ...(o.turns || []).map(t => t.ar), ...(o.sentences || []).map(s => s.ar)]
                 .filter(Boolean).join(" ");
             o.parse.forEach((p, i) => {
@@ -227,4 +235,4 @@ function lint(data, wordlists, allow) {
     return { errors, warnings };
 }
 
-module.exports = { lint, unvowelledConsonants, tokenize };
+module.exports = { lint, unvowelledConsonants, tokenize, LABEL_ROLE_IDS, LABEL_CASE_IDS };
