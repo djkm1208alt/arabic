@@ -72,6 +72,70 @@
       "explanation": "عَطْف النَّسَق isn't limited to رَفْع — the conjoined noun copies WHATEVER case the first noun has. Here الْكِتَابَ is نَصْب (مَفْعُول بِهِ), so الدَّرْسَ is نَصْب too."
     },
     {
+      "type": "exercise",
+      "title": "Role and case — naʿt",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-naat-big-house", "objectIds": ["txt:gram-naat-big-house"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "الْبَيْتُ <mark class=\"label-target\">الْكَبِيرُ</mark> جَمِيلٌ",
+        "options": [
+          { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" },
+          { "key": "khabar+raf", "ar": "خَبَر — مَرْفُوع", "en": "predicate (khabar), nominative (rafʿ)" },
+          { "key": "matuf+raf", "ar": "مَعْطُوف — مَرْفُوع", "en": "conjoined noun (maʿṭūf), nominative (rafʿ)" },
+          { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" }
+        ],
+        "answer": "naat+raf"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — naʿt in the accusative",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-naat-tall-man", "objectIds": ["txt:gram-naat-tall-man"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "رَأَيْتُ الرَّجُلَ <mark class=\"label-target\">الطَّوِيلَ</mark>",
+        "options": [
+          { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
+          { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" }
+        ],
+        "answer": "naat+nasb"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — maʿṭūf",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-atf-father-mother", "objectIds": ["txt:gram-atf-father-mother"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "الْأَبُ وَ<mark class=\"label-target\">الْأُمُّ</mark> سَعِيدَانِ",
+        "options": [
+          { "key": "matuf+raf", "ar": "مَعْطُوف — مَرْفُوع", "en": "conjoined noun (maʿṭūf), nominative (rafʿ)" },
+          { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" },
+          { "key": "khabar+raf", "ar": "خَبَر — مَرْفُوع", "en": "predicate (khabar), nominative (rafʿ)" },
+          { "key": "matuf+nasb", "ar": "مَعْطُوف — مَنْصُوب", "en": "conjoined noun (maʿṭūf), accusative (naṣb)" }
+        ],
+        "answer": "matuf+raf"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — maʿṭūf in the accusative",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-atf-book-lesson", "objectIds": ["txt:gram-atf-book-lesson"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "قَرَأْتُ الْكِتَابَ وَ<mark class=\"label-target\">الدَّرْسَ</mark>",
+        "options": [
+          { "key": "matuf+nasb", "ar": "مَعْطُوف — مَنْصُوب", "en": "conjoined noun (maʿṭūf), accusative (naṣb)" },
+          { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "matuf+raf", "ar": "مَعْطُوف — مَرْفُوع", "en": "conjoined noun (maʿṭūf), nominative (rafʿ)" }
+        ],
+        "answer": "matuf+nasb"
+      }
+    },
+    {
       "type": "complete",
       "title": "Two followers down, two to go",
       "message": "النَّعْت (full agreement, describes its noun) and عَطْف النَّسَق (shares a case, joins two equals) are the first two of the four تَوَابِع. التَّوْكِيد (emphasis) and الْبَدَل (substitution) are still ahead.",

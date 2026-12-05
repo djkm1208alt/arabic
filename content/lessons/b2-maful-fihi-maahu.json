@@ -72,6 +72,70 @@
       "explanation": "A noun's case still shows on the vowel right before an attached pronoun, even though the pronoun itself (هُ) never changes shape for case. اِبْنَهُ (fatḥa) is مَفْعُول مَعَهُ here, distinct from اِبْنُهُ (ḍamma, if it were e.g. a فَاعِل) or اِبْنِهُ (kasra, if it were e.g. a مُضَاف إِلَيْهِ)."
     },
     {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl fīh",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-fihi-sabahan", "objectIds": ["txt:gram-maful-fihi-sabahan"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "سَافَرْتُ <mark class=\"label-target\">صَبَاحًا</mark>",
+        "options": [
+          { "key": "mafulfihi+nasb", "ar": "مَفْعُول فِيهِ — مَنْصُوب", "en": "time/place adverb (mafʿūl fīh), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
+          { "key": "mafulfihi+jarr", "ar": "مَفْعُول فِيهِ — مَجْرُور", "en": "time/place adverb (mafʿūl fīh), genitive (jarr)" }
+        ],
+        "answer": "mafulfihi+nasb"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl fīh again",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-fihi-laylan", "objectIds": ["txt:gram-maful-fihi-laylan"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "دَرَسَ الطَّالِبُ <mark class=\"label-target\">لَيْلًا</mark>",
+        "options": [
+          { "key": "mafulfihi+nasb", "ar": "مَفْعُول فِيهِ — مَنْصُوب", "en": "time/place adverb (mafʿūl fīh), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "mafulmaahu+nasb", "ar": "مَفْعُول مَعَهُ — مَنْصُوب", "en": "accompaniment (mafʿūl maʿah), accusative (naṣb)" },
+          { "key": "mafulfihi+jarr", "ar": "مَفْعُول فِيهِ — مَجْرُور", "en": "time/place adverb (mafʿūl fīh), genitive (jarr)" }
+        ],
+        "answer": "mafulfihi+nasb"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl maʿah",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-maahu-sadiqan", "objectIds": ["txt:gram-maful-maahu-sadiqan"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "سَافَرْتُ وَ<mark class=\"label-target\">صَدِيقًا</mark>",
+        "options": [
+          { "key": "mafulmaahu+nasb", "ar": "مَفْعُول مَعَهُ — مَنْصُوب", "en": "accompaniment (mafʿūl maʿah), accusative (naṣb)" },
+          { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
+          { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
+          { "key": "mafulmaahu+raf", "ar": "مَفْعُول مَعَهُ — مَرْفُوع", "en": "accompaniment (mafʿūl maʿah), nominative (rafʿ)" }
+        ],
+        "answer": "mafulmaahu+nasb"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Role and case — mafʿūl maʿah with a pronoun",
+      "exercise": {
+        "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-maahu-ibnahu", "objectIds": ["txt:gram-maful-maahu-ibnahu"],
+        "prompt": "What role AND case does the marked word have?",
+        "sentenceHtml": "جَلَسَ الرَّجُلُ وَ<mark class=\"label-target\">ابْنَهُ</mark>",
+        "options": [
+          { "key": "mafulmaahu+nasb", "ar": "مَفْعُول مَعَهُ — مَنْصُوب", "en": "accompaniment (mafʿūl maʿah), accusative (naṣb)" },
+          { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
+          { "key": "mafulfihi+nasb", "ar": "مَفْعُول فِيهِ — مَنْصُوب", "en": "time/place adverb (mafʿūl fīh), accusative (naṣb)" },
+          { "key": "mafulmaahu+raf", "ar": "مَفْعُول مَعَهُ — مَرْفُوع", "en": "accompaniment (mafʿūl maʿah), nominative (rafʿ)" }
+        ],
+        "answer": "mafulmaahu+nasb"
+      }
+    },
+    {
       "type": "complete",
       "title": "Two down, two to go",
       "message": "مَفْعُول فِيهِ (a time or place, with فِي implied) and مَفْعُول مَعَهُ (came along, didn't act) join مَفْعُول بِهِ as three of the five accusative \"objects.\" مَفْعُول لَهُ (the reason) and مَفْعُول مُطْلَق (the cognate object, for emphasis) are still ahead.",

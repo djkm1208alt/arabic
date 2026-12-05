@@ -166,8 +166,8 @@ async function resolveExerciseHost(page) {
     }
 
     // label (M21.6): one option click resolves the interaction, same shape
-    // as cloze. Only reachable once a future content batch adds a `parse`
-    // array to a real text — no current lesson can trigger this branch.
+    // as cloze. Reached by b1-u7's and b2-u1's data lessons (M21.7, batches
+    // 20–22, M21.8).
     if (await host.locator(".label-option").count()) {
         await host.locator(".label-option").first().click({ force: true });
         return true;
@@ -518,7 +518,7 @@ async function main() {
     // fixture pushed into TEXTS/OBJECT_BY_ID at runtime and popped back out
     // immediately after. Never touches content/texts.json — this milestone
     // ships no real curriculum content (see m21.6_parse_label_exercise_type_scope.md).
-    await check("M21.6 — label exercise type renders and grades (role-only + role+case)", async () => {
+    await check("M21.6/M21.8 — label exercise type renders and grades (role-only + role+case, incl. B2 roles)", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
         const outcomes = await page.evaluate(() => {
@@ -534,6 +534,19 @@ async function main() {
                     vowelled: "الطَّالِبُ فِي الْمَدْرَسَةِ", translit: "aṭ-ṭālibu fī al-madrasati",
                     en: "The student is at school.", level: "A2", skills: ["grammar"],
                     parse: [{ word: "الطَّالِبُ", role: "mubtada", case: "raf" }],
+                },
+                // M21.8 — a new B2 role at the role+case tier, and `ismla` at the role-only tier
+                {
+                    id: "txt:qa-fixture-label-hal", kind: "text", textType: "sentence", source: "m20",
+                    vowelled: "جَاءَ الطَّالِبُ حَزِينًا", translit: "jāʾa aṭ-ṭālibu ḥazīnan",
+                    en: "The student came sad.", level: "B2", skills: ["grammar"],
+                    parse: [{ word: "حَزِينًا", role: "hal", case: "nasb" }],
+                },
+                {
+                    id: "txt:qa-fixture-label-ismla", kind: "text", textType: "sentence", source: "m20",
+                    vowelled: "لَا مَاءَ فِي الْحَقِيبَةِ", translit: "lā māʾa fī al-ḥaqībati",
+                    en: "There is no water in the bag.", level: "B2", skills: ["grammar"],
+                    parse: [{ word: "مَاءَ", role: "ismla" }],
                 },
             ];
             return fixtures.map((fixture) => {
@@ -568,10 +581,90 @@ async function main() {
                 }
             });
         });
-        assert(outcomes.length === 2, `expected 2 fixture outcomes, got ${outcomes.length}`);
-        outcomes.forEach((o, i) => assert(o.ok, `label fixture ${i} (${i === 0 ? "role-only" : "role+case"}) failed: ${JSON.stringify(o)}`));
+        const fixtureNames = ["role-only", "role+case", "B2 role+case (hal)", "B2 role-only (ismla)"];
+        assert(outcomes.length === fixtureNames.length, `expected ${fixtureNames.length} fixture outcomes, got ${outcomes.length}`);
+        outcomes.forEach((o, i) => assert(o.ok, `label fixture ${i} (${fixtureNames[i]}) failed: ${JSON.stringify(o)}`));
         assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during label exercise-type test — ${pageErrors.join(" | ")}`);
         await context.close();
+    });
+
+    // M21.8 — LABEL_ROLES / LABEL_CASES in index.html and the linter's closed
+    // `parse` vocabulary in tools/content-lint.js must stay identical
+    // (m21.8_label_roles_b2_scope.md §4.3).
+    await check("M21.8 — LABEL_ROLES/LABEL_CASES match content-lint's parse vocabulary", async () => {
+        const { LABEL_ROLE_IDS, LABEL_CASE_IDS } = require(path.join(ROOT, "tools", "content-lint.js"));
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const live = await page.evaluate(() => ({ roles: Object.keys(LABEL_ROLES), cases: Object.keys(LABEL_CASES) }));
+        await context.close();
+        const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+        assert(same(live.roles, LABEL_ROLE_IDS), `LABEL_ROLES ${JSON.stringify(live.roles)} != lint ${JSON.stringify(LABEL_ROLE_IDS)}`);
+        assert(same(live.cases, LABEL_CASE_IDS), `LABEL_CASES ${JSON.stringify(live.cases)} != lint ${JSON.stringify(LABEL_CASE_IDS)}`);
+    });
+
+    // M21.8 — every hand-authored `label` step in a data lesson must agree with
+    // its text's `parse` entry and use LABEL_ROLES/LABEL_CASES strings verbatim
+    // (so static steps can't drift from what exGenLabel would render).
+    await check("M21.8 — data-lesson label steps match their text's parse entry and LABEL_ROLES wording", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const report = await page.evaluate(() => {
+            const problems = [];
+            const perLesson = {};
+            (CONTENT.lessons || []).forEach(L => (L.steps || []).forEach((s, i) => {
+                const ex = s && s.exercise;
+                if (!ex || ex.kind !== "label") return;
+                perLesson[L.id] = (perLesson[L.id] || 0) + 1;
+                const where = `${L.id} step[${i}]`;
+                const t = OBJECT_BY_ID.get(ex.objectId);
+                const p = t && Array.isArray(t.parse) && t.parse.find(x => ex.sentenceHtml.indexOf(`<mark class="label-target">${x.word}</mark>`) !== -1);
+                if (!p) { problems.push(`${where}: no parse entry of ${ex.objectId} is the marked word`); return; }
+                // A step may use the role-only tier even when the text carries a
+                // case (b1-role-recognition does, by design — M21.7 §1).
+                const want = p.case ? [p.role + "+" + p.case, p.role] : [p.role];
+                if (want.indexOf(ex.answer) === -1) problems.push(`${where}: answer ${ex.answer} not in parse ${want.join(" / ")}`);
+                const keys = ex.options.map(o => o.key);
+                if (keys.indexOf(ex.answer) === -1) problems.push(`${where}: answer not among options`);
+                if (new Set(keys).size !== keys.length) problems.push(`${where}: duplicate option keys`);
+                ex.options.forEach(o => {
+                    const [r, c] = o.key.split("+");
+                    if (!LABEL_ROLES[r] || (c && !LABEL_CASES[c])) { problems.push(`${where}: unknown option key ${o.key}`); return; }
+                    const ar = c ? LABEL_ROLES[r].ar + " — " + LABEL_CASES[c].ar : LABEL_ROLES[r].ar;
+                    const en = c ? LABEL_ROLES[r].en + ", " + LABEL_CASES[c].en : LABEL_ROLES[r].en;
+                    if (o.ar !== ar || o.en !== en) problems.push(`${where}: option ${o.key} wording differs from LABEL_ROLES/LABEL_CASES`);
+                });
+            }));
+            return { problems, perLesson };
+        });
+        await context.close();
+        assert(report.problems.length === 0, report.problems.join(" | "));
+        const expected = { "b2-hal-tamyiz-first-look": 4, "b2-maful-fihi-maahu": 4, "b2-naat-atf-nasaq": 4, "b2-maful-mutlaq-lahu": 2 };
+        Object.entries(expected).forEach(([id, n]) =>
+            assert(report.perLesson[id] === n, `${id}: expected ${n} label steps, found ${report.perLesson[id] || 0}`));
+    });
+
+    // M21.8 — adding `parse` to texts shared with lower levels (txt:gram-num-20,
+    // txt:gram-neg-no-water) must never put a label step into an A0/A1/A2 lesson.
+    await check("M21.8 — no A0/A1/A2 curriculum lesson contains a label step", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const offenders = await page.evaluate(() => {
+            const low = new Set(["PRE_A1", "A0", "A1", "A2"]);
+            const out = [];
+            ((typeof CURRICULUM !== "undefined" && CURRICULUM.lessons) || []).forEach(node => {
+                if (!low.has(node.level)) return;
+                const src = node.source || "";
+                let steps = null;
+                if (src.indexOf("steps:") === 0) steps = (lessons[src.slice(6)] || {}).steps;
+                else if (src === "generate") steps = generateLessonSteps(node);
+                (steps || []).forEach((s, i) => {
+                    if (s && s.exercise && s.exercise.kind === "label") out.push(`${node.id} step[${i}]`);
+                });
+            });
+            return out;
+        });
+        await context.close();
+        assert(offenders.length === 0, `label steps found in lower-level lessons: ${offenders.join(", ")}`);
     });
 
     await browser.close();
