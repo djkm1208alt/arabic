@@ -844,5 +844,74 @@
       "grammar"
     ],
     "prereqs": []
+  },
+  {
+    "id": "gr:mithal",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Assimilated verbs (الْمِثَال)",
+    "rule": "Al-Mithāl (الْمِثَال) → \"the assimilated verb\": a verb whose FIRST root letter is weak — almost always و. Its headline behaviour: in the most common pattern, whose present has kasra on the middle letter (يَفْعِلُ), the و drops out of the present tense entirely — وَعَدَ (\"he promised\") → يَعِدُ (\"he promises\"); وَصَلَ (\"he arrived\") → يَصِلُ; وَجَدَ (\"he found\") → يَجِدُ. The jussive is built on the present, so the و stays gone there too: لَمْ يَصِلْ (\"he did not arrive\"), لَمْ يَلِدْ (\"he did not beget\"). The past keeps it — وَصَلْتُ (\"I arrived\") — and so does the passive: يُولَدُ (\"he is born\"); لَمْ يَلِدْ وَلَمْ يُولَدْ (Qur'an 112:3) shows both side by side. This is the headline pattern only, not the full paradigm.",
+    "examples": [
+      "txt:gram-mithal-train",
+      "txt:gram-mithal-book",
+      "txt:quran-ikhlas-3-mithal"
+    ],
+    "commonErrors": [
+      "Hunting for three root letters in يَعِدُ and finding only two — the missing first letter is the dropped و: يَعِدُ comes from و-ع-د, not from ع-و-د (يَعُودُ, \"he returns\") or ع-د-د (يَعُدُّ, \"he counts\").",
+      "Putting the و back into the present by analogy with the past: يَوْعِدُ instead of يَعِدُ.",
+      "Assuming the و is lost everywhere — it stays in the past (وَصَلْتُ) and in the passive (يُولَدُ)."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mudari-mood"
+    ]
+  },
+  {
+    "id": "gr:ajwaf",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Hollow verbs (الْأَجْوَف)",
+    "rule": "Al-Ajwaf (الْأَجْوَف) → \"the hollow verb\": a verb whose MIDDLE root letter is weak — و or ي. In the past it hides behind a long ā: قَالَ (\"he said\", root ق-و-ل), نَامَ (\"he slept\", ن-و-م), بَاعَ (\"he sold\", ب-ي-ع). In the present the long vowel usually shows the root's own letter — يَقُولُ (\"he says\"), يَبِيعُ (\"he sells\") — while some verbs keep the ā: يَنَامُ (\"he sleeps\"). Its headline behaviour: a long vowel cannot stand before a sukūn, so when the ending is clipped the long vowel SHORTENS — لَمْ يَقُلْ (\"he did not say\"), لَمْ يَنَمْ (\"he did not sleep\"), and the command قُلْ (\"say!\"). كَانَ is hollow too (root ك-و-ن). This is the headline pattern only, not the full paradigm.",
+    "examples": [
+      "txt:gram-ajwaf-child",
+      "txt:gram-ajwaf-nothing",
+      "txt:quran-ikhlas-1-ajwaf"
+    ],
+    "commonErrors": [
+      "Keeping the long vowel when the ending is clipped: لَمْ يَقُولْ instead of لَمْ يَقُلْ, قُولْ instead of قُلْ — a long vowel cannot stand before a sukūn.",
+      "Taking the ا of قَالَ for a root letter — the root is ق-و-ل, and the present يَقُولُ shows the weak letter it stands for.",
+      "Expecting every hollow present to have و — the long vowel follows the root: يَقُولُ (ق-و-ل) but يَبِيعُ (ب-ي-ع), and some verbs keep ā: يَنَامُ."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mudari-mood"
+    ]
+  },
+  {
+    "id": "gr:naqis",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Defective verbs (النَّاقِص)",
+    "rule": "An-Nāqiṣ (النَّاقِص) → \"the defective verb\": a verb whose LAST root letter is weak — و or ي. It ends in a long vowel: دَعَا / يَدْعُو (\"to call upon\", root د-ع-و), هَدَى / يَهْدِي (\"to guide\", ه-د-ي), مَشَى / يَمْشِي (\"to walk\", م-ش-ي). Its headline behaviour: when the verb is clipped — after لَمْ, after the prohibition لَا, or in the command — the final long vowel DROPS and only its short vowel remains: لَمْ يَدْعُ (\"he did not call\"), لَمْ يَهْدِ (\"he did not guide\"), لَا تَمْشِ (\"don't walk\"), and the command اِهْدِ (\"guide!\"), as in اهْدِنَا (\"guide us\"). The dropped letter does the work the sukūn does on a sound verb, so no sukūn is added. This is the headline pattern only, not the full paradigm.",
+    "examples": [
+      "txt:gram-naqis-work",
+      "txt:gram-naqis-school",
+      "txt:quran-fatiha-6-naqis"
+    ],
+    "commonErrors": [
+      "Keeping the final long vowel after لَمْ: لَمْ يَدْعُو instead of لَمْ يَدْعُ — for these verbs the jussive is shown by dropping the weak letter.",
+      "Clipping twice: لَمْ يَدْعْ — once the weak letter has dropped, its short vowel stays; no sukūn is added.",
+      "Reading the ḍamma left in لَمْ يَدْعُ as the indicative ending — it is the short remnant of the dropped و, and the verb IS jussive."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mudari-mood"
+    ]
   }
 ]

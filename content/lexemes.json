@@ -4146,7 +4146,7 @@
       "ar": "نَامَ الطِّفْل.",
       "en": "The child slept."
     },
-    "notes": "Present tense: يَنَام (yanām).",
+    "notes": "Present tense: يَنَام (yanām). Hollow verb (الْأَجْوَف), root ن-و-م — the long ā shortens when the ending is clipped: لَمْ يَنَمْ.",
     "tags": [],
     "skills": [
       "vocabulary"
@@ -4348,7 +4348,7 @@
       "ar": "مَشَى إِلَى الْمَدْرَسَة.",
       "en": "He walked to school."
     },
-    "notes": "Present tense: يَمْشِي (yamshī).",
+    "notes": "Present tense: يَمْشِي (yamshī). Defective verb (النَّاقِص), root م-ش-ي — the final ي drops when the verb is clipped: لَمْ يَمْشِ.",
     "tags": [],
     "skills": [
       "vocabulary"
@@ -5976,7 +5976,7 @@
       "ar": "وَصَلَ الْقِطَار.",
       "en": "The train arrived."
     },
-    "notes": "Present tense: يَصِل (yaṣil).",
+    "notes": "Present tense: يَصِل (yaṣil). Assimilated verb (الْمِثَال), root و-ص-ل — the first-letter و drops out of the present.",
     "tags": [],
     "skills": [
       "vocabulary"
@@ -7249,7 +7249,7 @@
       "vocabulary"
     ],
     "prereqs": [],
-    "notes": "Present tense: يَدْعُو (yadʿū). Defective verb (root د-ع-و)."
+    "notes": "Present tense: يَدْعُو (yadʿū). Defective verb (النَّاقِص), root د-ع-و — the final و drops when the verb is clipped: لَمْ يَدْعُ."
   },
   {
     "id": "lex:exp-23",
@@ -7766,5 +7766,93 @@
     ],
     "prereqs": [],
     "notes": "Adjective on the فَعِيل pattern (root ض-ع-ف)."
+  },
+  {
+    "id": "lex:ver-39",
+    "kind": "lexeme",
+    "ar": "وَعَدَ",
+    "translit": "waʿada",
+    "en": "to promise",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "وَعَدَ أَنْ يَكْتُبَ لِي.",
+      "en": "He promised to write to me."
+    },
+    "fr": "promettre",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَعِدُ (yaʿidu). Assimilated verb (الْمِثَال), root و-ع-د — the first-letter و drops out of the present."
+  },
+  {
+    "id": "lex:ver-40",
+    "kind": "lexeme",
+    "ar": "وَجَدَ",
+    "translit": "wajada",
+    "en": "to find",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "وَجَدْتُ الْكِتَابَ.",
+      "en": "I found the book."
+    },
+    "fr": "trouver",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَجِدُ (yajidu). Assimilated verb (الْمِثَال), root و-ج-د — the first-letter و drops out of the present."
+  },
+  {
+    "id": "lex:ver-41",
+    "kind": "lexeme",
+    "ar": "قَالَ",
+    "translit": "qāla",
+    "en": "to say",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "قَالَ الْمُعَلِّمُ: اِقْرَأْ.",
+      "en": "The teacher said: “Read!”"
+    },
+    "fr": "dire",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَقُولُ (yaqūlu). Hollow verb (الْأَجْوَف), root ق-و-ل — the long ū shortens when the ending is clipped: لَمْ يَقُلْ, and the command قُلْ."
+  },
+  {
+    "id": "lex:ver-42",
+    "kind": "lexeme",
+    "ar": "هَدَى",
+    "translit": "hadā",
+    "en": "to guide",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B2",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ.",
+      "en": "Guide us on the straight path."
+    },
+    "fr": "guider",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَهْدِي (yahdī). Defective verb (النَّاقِص), root ه-د-ي — the final ي drops when the verb is clipped: لَمْ يَهْدِ, and the command اِهْدِ (as in اهْدِنَا, Qur'an 1:6)."
   }
 ]
