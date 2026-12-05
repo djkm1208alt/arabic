@@ -667,6 +667,52 @@ async function main() {
         assert(offenders.length === 0, `label steps found in lower-level lessons: ${offenders.join(", ")}`);
     });
 
+    // M17 fix — the grammar placement strand must only ask about grammar at
+    // the band being tested: no B1/B2 example (weak verbs, the passive,
+    // Qur'anic verses…) in any A0–A2 band, one correct answer + ≤3
+    // distractors per item, and enough A1/A2 items to fill a batch.
+    await check("M17 — grammar placement bands hold only A0–A2 examples, ≤4 options each", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const problems = [];
+            const counts = {};
+            const ownerOf = id => GRAMMAR_POINTS.find(g => (g.examples || []).indexOf(id) !== -1);
+            // Distractors are shuffled — sample several builds.
+            for (let run = 0; run < 25; run++) {
+                const items = buildPlacementItems("grammar");
+                PLACEMENT_BANDS.forEach(band => {
+                    const list = items[band] || [];
+                    if (run === 0) counts[band] = list.length;
+                    list.forEach(it => {
+                        const owner = ownerOf(it._objectId);
+                        const where = `${band} ${it._objectId}`;
+                        if (!owner) { problems.push(`${where}: no owning grammar point`); return; }
+                        if (PLACEMENT_BANDS.indexOf(owner.level) === -1) problems.push(`${where}: owner ${owner.id} is ${owner.level}`);
+                        else if (owner.level !== band) problems.push(`${where}: owner ${owner.id} is ${owner.level}, filed under ${band}`);
+                        const opts = it.options || [];
+                        if (opts.length > 4) problems.push(`${where}: ${opts.length} options`);
+                        if (opts.filter(o => o.correct).length !== 1) problems.push(`${where}: not exactly one correct option`);
+                        if (new Set(opts.map(o => o.label)).size !== opts.length) problems.push(`${where}: duplicate option labels`);
+                        opts.filter(o => !o.correct).forEach(o => {
+                            const g = GRAMMAR_POINTS.find(x => x.name === o.label);
+                            if (g && PLACEMENT_BANDS.indexOf(g.level) === -1) problems.push(`${where}: distractor ${g.id} is ${g.level}`);
+                        });
+                    });
+                });
+            }
+            // Banding problems first: they are the regression this guards.
+            const uniq = [...new Set(problems)];
+            const banding = uniq.filter(p => p.indexOf(": owner ") !== -1);
+            return { problems: banding.concat(uniq.filter(p => banding.indexOf(p) === -1)), counts, batch: PLACEMENT_BATCH };
+        });
+        await context.close();
+        assert(r.problems.length === 0, r.problems.slice(0, 20).join(" | "));
+        ["A1", "A2"].forEach(b => assert((r.counts[b] || 0) >= r.batch,
+            `grammar placement band ${b} has ${r.counts[b] || 0} item(s), fewer than PLACEMENT_BATCH (${r.batch})`));
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
     await browser.close();
 
     const failed = results.filter(r => !r.ok);
