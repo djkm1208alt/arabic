@@ -398,14 +398,15 @@
       "level": "B2",
       "order": 3,
       "title": "Weak & Irregular Verbs",
-      "blurb": "Assimilated, hollow, defective, doubled, and hamzated verbs — recognition and production. In development.",
+      "blurb": "The three families of weak verbs, sorted by where the weak letter sits — الْمِثَال (first: the و that vanishes), الْأَجْوَف (middle: the long vowel that shortens) and النَّاقِص (last: the ending that drops) — each through its headline behaviour. Doubled and hamzated verbs are not covered yet.",
       "skills": [
         "grammar",
         "vocabulary"
       ],
-      "status": "planned",
+      "status": "available",
       "prereqs": [
-        "b1-u1"
+        "b1-u1",
+        "b2-u2"
       ]
     },
     {
@@ -3220,6 +3221,33 @@
       "fr": {
         "title": "Le verbe creux — quand la lettre du milieu s'abrège",
         "blurb": "La lettre faible du milieu se cache derrière une voyelle longue (قَالَ → يَقُولُ) et s'abrège chaque fois que la finale est tronquée : لَمْ يَقُلْ, et l'impératif قُلْ."
+      }
+    },
+    {
+      "id": "b2-dual-naqis",
+      "unitId": "b2-u3",
+      "order": 3,
+      "title": "The Defective Verb — When the Last Letter Drops",
+      "blurb": "The weak last letter drops whenever the verb is clipped — يَدْعُو → لَمْ يَدْعُ, يَهْدِي → اِهْدِ — and the drop does the sukūn's job.",
+      "level": "B2",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:naqis",
+        "lex:ver-42",
+        "lex:ver-38",
+        "lex:ver-22",
+        "txt:gram-naqis-work",
+        "txt:gram-naqis-school",
+        "txt:quran-fatiha-6-naqis"
+      ],
+      "status": "available",
+      "source": "steps:b2-dual-naqis",
+      "fr": {
+        "title": "Le verbe défectueux — quand la dernière lettre tombe",
+        "blurb": "La lettre faible finale tombe chaque fois que le verbe est abrégé — يَدْعُو → لَمْ يَدْعُ, يَهْدِي → اِهْدِ — et cette chute fait le travail du sukūn."
       }
     }
   ]

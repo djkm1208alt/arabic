@@ -1,0 +1,120 @@
+{
+  "id": "b2-dual-naqis",
+  "unitId": "b2-u3",
+  "curriculumLessonId": "b2-dual-naqis",
+  "title": "The Defective Verb — When the Last Letter Drops",
+  "level": "B2",
+  "skills": ["grammar", "reading"],
+  "objectives": ["gr:naqis", "lex:ver-42", "lex:ver-38", "lex:ver-22", "txt:gram-naqis-work", "txt:gram-naqis-school", "txt:quran-fatiha-6-naqis"],
+  "emphasisTag": "both",
+  "fr": { "title": "Le verbe défectueux — quand la dernière lettre tombe" },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "An-Nāqiṣ (النَّاقِص) — the defective verb",
+      "body": [
+        "An-Nāqiṣ (النَّاقِص) → “the defective verb”: the weak letter comes LAST, so the verb ends in a long vowel — مَشَى / يَمْشِي (“to walk”, root م-ش-ي), دَعَا / يَدْعُو (“to call upon”, د-ع-و), هَدَى / يَهْدِي (“to guide”, ه-د-ي).",
+        "The headline rule: when the verb is clipped — after لَمْ, after the prohibition لَا, or in the command — that final long vowel DROPS, and only its short vowel remains: لَمْ يَمْشِ (“he did not walk”), لَا تَمْشِ (“don't walk”), لَمْ يَدْعُ (“he did not call”), and the command اِهْدِ (“guide!”), which takes the helping alif you met with اُكْتُبْ.",
+        "No sukūn is added: the dropped letter does the job the sukūn does on a sound verb. The long ā of يَنْسَى (“he forgets”) drops the same way — لَا تَنْسَ (“don't forget”). This lesson teaches the headline pattern, not every sub-case."
+      ],
+      "fr": {
+        "title": "An-Nāqiṣ (النَّاقِص) — le verbe défectueux",
+        "body": [
+          "An-Nāqiṣ (النَّاقِص) → « le verbe défectueux » : la lettre faible vient EN DERNIER, si bien que le verbe se termine par une voyelle longue — مَشَى / يَمْشِي (« marcher », racine م-ش-ي), دَعَا / يَدْعُو (« invoquer », د-ع-و), هَدَى / يَهْدِي (« guider », ه-د-ي).",
+          "La règle principale : quand le verbe est abrégé — après لَمْ, après le لَا de défense, ou à l'impératif — cette voyelle longue finale TOMBE, et seule sa voyelle brève reste : لَمْ يَمْشِ (« il n'a pas marché »), لَا تَمْشِ (« ne marche pas »), لَمْ يَدْعُ (« il n'a pas invoqué »), et l'impératif اِهْدِ (« guide ! »), qui prend l'alif d'appui vu avec اُكْتُبْ.",
+          "On n'ajoute pas de sukūn : la chute de la lettre fait le travail que fait le sukūn sur un verbe sain. Le ā long de يَنْسَى (« il oublie ») tombe de la même façon — لَا تَنْسَ (« n'oublie pas »). Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
+        ]
+      },
+      "previewSymbols": ["يَمْشِي", "لَمْ يَمْشِ", "اِهْدِ"]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read the defective verbs",
+      "intro": "Read each one and tap 🔊. Watch the end of the verb — is the long vowel there, or gone? Reveal the meaning to check yourself.",
+      "fr": { "title": "Lisez les verbes défectueux", "intro": "Lisez chacune et appuyez sur 🔊. Observez la fin du verbe — la voyelle longue est-elle là, ou tombée ? Affichez le sens pour vérifier." },
+      "items": [
+        { "arabic": "يَمْشِي إِلَى الْعَمَلِ كُلَّ يَوْمٍ", "translit": "yamshī ilā l-ʿamali kulla yawmin", "english": "He walks to work every day.", "emphasisTag": "general" },
+        { "arabic": "لَمْ يَمْشِ إِلَى الْمَدْرَسَةِ", "translit": "lam yamshi ilā l-madrasati", "english": "He did not walk to school.", "emphasisTag": "general" },
+        { "arabic": "يَدْعُو اللهَ فِي كُلِّ صَلَاةٍ", "translit": "yadʿū llāha fī kulli ṣalātin", "english": "He calls upon God in every prayer.", "emphasisTag": "quranic" },
+        { "arabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "translit": "ihdinā ṣ-ṣirāṭa l-mustaqīm", "english": "Guide us on the straight path. (Qur'an 1:6)", "emphasisTag": "quranic" }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Clip the defective verb",
+      "fr": { "title": "Abrégez le verbe défectueux" },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "naqis-jussive",
+        "skill": "grammar",
+        "objectIds": ["gr:naqis"],
+        "arabicOptions": true,
+        "prompt": "Put this verb after لَمْ — which form is correct?",
+        "fr": { "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?" },
+        "variants": {
+          "general": {
+            "arabicPrompt": "لَمْ + يَمْشِي ← ؟",
+            "options": [
+              { "label": "لَمْ يَمْشِي", "correct": false },
+              { "label": "لَمْ يَمْشِ", "correct": true },
+              { "label": "لَمْ يَمْشْ", "correct": false }
+            ],
+            "explanation": "The final ي drops and its kasra stays: لَمْ يَمْشِ (“he did not walk”). لَمْ يَمْشِي is not clipped; لَمْ يَمْشْ clips twice — once the weak letter has gone, no sukūn is added.",
+            "fr": { "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?", "explanation": "Le ي final tombe et sa kasra reste : لَمْ يَمْشِ (« il n'a pas marché »). لَمْ يَمْشِي n'est pas abrégé ; لَمْ يَمْشْ abrège deux fois — une fois la lettre faible tombée, on n'ajoute pas de sukūn." }
+          },
+          "quranic": {
+            "arabicPrompt": "لَمْ + يَدْعُو ← ؟",
+            "options": [
+              { "label": "لَمْ يَدْعْ", "correct": false },
+              { "label": "لَمْ يَدْعُو", "correct": false },
+              { "label": "لَمْ يَدْعُ", "correct": true }
+            ],
+            "explanation": "The final و drops and its ḍamma stays: لَمْ يَدْعُ (“he did not call”). لَمْ يَدْعُو is not clipped; لَمْ يَدْعْ clips twice — once the weak letter has gone, no sukūn is added.",
+            "fr": { "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?", "explanation": "Le و final tombe et sa ḍamma reste : لَمْ يَدْعُ (« il n'a pas invoqué »). لَمْ يَدْعُو n'est pas abrégé ; لَمْ يَدْعْ abrège deux fois — une fois la lettre faible tombée, on n'ajoute pas de sukūn." }
+          },
+          "both": {
+            "arabicPrompt": "لَمْ + يَهْدِي ← ؟",
+            "options": [
+              { "label": "لَمْ يَهْدِ", "correct": true },
+              { "label": "لَمْ يَهْدْ", "correct": false },
+              { "label": "لَمْ يَهْدِي", "correct": false }
+            ],
+            "explanation": "The final ي drops and its kasra stays: لَمْ يَهْدِ (“he did not guide”) — the same drop that gives the command اِهْدِ (“guide!”). لَمْ يَهْدْ clips twice; لَمْ يَهْدِي is not clipped at all.",
+            "fr": { "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?", "explanation": "Le ي final tombe et sa kasra reste : لَمْ يَهْدِ (« il n'a pas guidé ») — la même chute qui donne l'impératif اِهْدِ (« guide ! »). لَمْ يَهْدْ abrège deux fois ; لَمْ يَهْدِي n'est pas abrégé du tout." }
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "Is لَمْ يَدْعُ really clipped?",
+      "arabicPrompt": "لَمْ يَدْعُ",
+      "prompt": "There is no sukūn here, and the ع still carries a ḍamma. Is the verb jussive?",
+      "options": [
+        { "label": "No — the ḍamma shows it is still the ordinary present tense.", "correct": false },
+        { "label": "No — a verb that ends in a long vowel cannot be clipped.", "correct": false },
+        { "label": "Yes — the dropped final letter is the jussive's sign; the ḍamma is what is left of the long ū.", "correct": true }
+      ],
+      "explanation": "With a defective verb, the jussive is shown by dropping the final weak letter, not by a sukūn: يَدْعُو → لَمْ يَدْعُ. The ḍamma left on the ع is the short form of the lost ū — not the ordinary present's ending.",
+      "fr": {
+        "title": "لَمْ يَدْعُ est-il vraiment abrégé ?",
+        "prompt": "Il n'y a pas de sukūn ici, et le ع porte encore une ḍamma. Le verbe est-il au jussif ?",
+        "explanation": "Pour un verbe défectueux, le jussif se marque par la chute de la lettre faible finale, non par un sukūn : يَدْعُو → لَمْ يَدْعُ. La ḍamma restée sur le ع est la forme brève du ū disparu — pas la finale du présent ordinaire."
+      }
+    },
+    {
+      "type": "complete",
+      "title": "You can clip the defective verb",
+      "message": "You dropped the final weak letter wherever the verb is clipped — لَمْ يَمْشِ, لَمْ يَدْعُ, اِهْدِ — and you know the drop is itself the sign. All three families of weak verbs now have names: الْمِثَال, الْأَجْوَف, النَّاقِص.",
+      "finishLabel": "Finish",
+      "fr": { "title": "Vous savez abréger le verbe défectueux", "message": "Vous avez fait tomber la lettre faible finale partout où le verbe est abrégé — لَمْ يَمْشِ, لَمْ يَدْعُ, اِهْدِ — et vous savez que cette chute est elle-même le signe. Les trois familles de verbes faibles ont maintenant un nom : الْمِثَال, الْأَجْوَف, النَّاقِص.", "finishLabel": "Terminer" }
+    }
+  ],
+  "smartNudge": {
+    "rule": "general-to-quranic",
+    "trigger": { "on": "lesson-complete" },
+    "prompt": "The dropped ending you just practised opens a verse recited in every prayer: اهْدِنَا (“guide us”) is the command of هَدَى / يَهْدِي, its final ي gone.",
+    "fr": { "prompt": "La finale tronquée que vous venez de pratiquer ouvre un verset récité à chaque prière : اهْدِنَا (« guide-nous ») est l'impératif de هَدَى / يَهْدِي, sans son ي final." },
+    "payload": { "textId": "txt:quran-fatiha-6-naqis" }
+  }
+}

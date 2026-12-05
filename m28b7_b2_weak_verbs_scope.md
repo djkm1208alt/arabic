@@ -1,6 +1,6 @@
 # M28-B7 — B2, second batch: Weak & Irregular Verbs (الأَفْعَال المُعْتَلَّة)
 
-**Status:** Approved 2026-09-25. §9 settled: three grammar objects; traditional order المِثَال → الأَجْوَف → النَّاقِص; dual-label convention continues; and the user supplied three verified verses (112:3, 112:1, 1:6), one per family. Building now.
+**Status:** Approved 2026-09-25. §9 settled: three grammar objects; traditional order المِثَال → الأَجْوَف → النَّاقِص; dual-label convention continues; and the user supplied three verified verses (112:3, 112:1, 1:6), one per family. **Built** 2026-12-05 in four QA-gated commits on branch `claude/jolly-merkle-28d828` (grammar objects + vocab + texts; الْمِثَال; الْأَجْوَف; النَّاقِص + nudges + unit flip). **`b2-u3` now available** — three lessons, one per family; doubled and hamzated verbs not covered yet. No engine or schema change. QA 126 green; a11y clean. **Pending review:** all authored Arabic awaits the user's linguistic review (rule 1), and the three verses' English glosses (original literal working glosses) await approval.
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · follows m28b6 (b2-u2, merged — that unit now delivers its full title). Second of the three approved B2 batches: **m28b6 = b2-u2 · m28b7 = b2-u3 (this) · m28b8 = the B2 skill units (u4–u6)**. Reuses all m28 machinery; continues the dual-track layer and the dual-label convention.
 
 ---
