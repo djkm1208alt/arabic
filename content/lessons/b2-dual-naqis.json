@@ -109,12 +109,5 @@
       "finishLabel": "Finish",
       "fr": { "title": "Vous savez abréger le verbe défectueux", "message": "Vous avez fait tomber la lettre faible finale partout où le verbe est abrégé — لَمْ يَمْشِ, لَمْ يَدْعُ, اِهْدِ — et vous savez que cette chute est elle-même le signe. Les trois familles de verbes faibles ont maintenant un nom : الْمِثَال, الْأَجْوَف, النَّاقِص.", "finishLabel": "Terminer" }
     }
-  ],
-  "smartNudge": {
-    "rule": "general-to-quranic",
-    "trigger": { "on": "lesson-complete" },
-    "prompt": "The dropped ending you just practised opens a verse recited in every prayer: اهْدِنَا (“guide us”) is the command of هَدَى / يَهْدِي, its final ي gone.",
-    "fr": { "prompt": "La finale tronquée que vous venez de pratiquer ouvre un verset récité à chaque prière : اهْدِنَا (« guide-nous ») est l'impératif de هَدَى / يَهْدِي, sans son ي final." },
-    "payload": { "textId": "txt:quran-fatiha-6-naqis" }
-  }
+  ]
 }

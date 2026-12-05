@@ -111,12 +111,5 @@
       "finishLabel": "Finish",
       "fr": { "title": "Vous savez abréger le verbe creux", "message": "Vous avez retrouvé la lettre faible du milieu derrière la voyelle longue (قَالَ → يَقُولُ) et l'avez abrégée chaque fois que la finale est tronquée — لَمْ يَقُلْ, لَمْ يَنَمْ, قُلْ.", "finishLabel": "Terminer" }
     }
-  ],
-  "smartNudge": {
-    "rule": "quranic-to-general",
-    "trigger": { "on": "lesson-complete" },
-    "prompt": "The shortening in قُلْ is not just Qur'anic — it runs through everyday Arabic. Here is the same hollow verb clipped after لَمْ in an ordinary sentence.",
-    "fr": { "prompt": "L'abrègement de قُلْ n'est pas propre au Coran — il traverse l'arabe de tous les jours. Voici le même verbe creux abrégé après لَمْ dans une phrase ordinaire." },
-    "payload": { "textId": "txt:gram-ajwaf-nothing" }
-  }
+  ]
 }
