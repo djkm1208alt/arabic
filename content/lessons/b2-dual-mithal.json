@@ -1,0 +1,118 @@
+{
+  "id": "b2-dual-mithal",
+  "unitId": "b2-u3",
+  "curriculumLessonId": "b2-dual-mithal",
+  "title": "The Assimilated Verb — When the First Letter Vanishes",
+  "level": "B2",
+  "skills": ["grammar", "reading"],
+  "objectives": ["gr:mithal", "lex:ver-27", "lex:ver-39", "lex:ver-40", "txt:gram-mithal-train", "txt:gram-mithal-book", "txt:quran-ikhlas-3-mithal"],
+  "emphasisTag": "both",
+  "fr": { "title": "Le verbe assimilé — quand la première lettre disparaît" },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Al-Mithāl (الْمِثَال) — the vanishing و",
+      "body": [
+        "You have been conjugating weak verbs since A1 without the system ever being named: نَامَ (“to sleep”), مَشَى (“to walk”), وَصَلَ (“to arrive”). Each root holds a Ḥarf ʿIlla (حَرْف عِلَّة) → “a weak letter”, و or ي — and weak letters shift, shorten or vanish as the verb changes shape.",
+        "Arabic sorts these verbs by WHERE the weak letter sits: first, middle or last. This unit takes them in that order — and the middle family includes قَالَ / يَقُولُ (“to say”), one of the most frequent verbs in the language.",
+        "Al-Mithāl (الْمِثَال) → “the assimilated verb”: the weak letter comes FIRST, almost always و. Its headline behaviour: the و drops out of the present. وَصَلَ → يَصِلُ (“he arrives”), وَعَدَ → يَعِدُ (“he promises”), وَجَدَ → يَجِدُ (“he finds”).",
+        "The jussive is built on the present, so the و stays gone there too: لَمْ يَصِلْ (“he did not arrive”). The past keeps it — وَصَلْتُ (“I arrived”) — and so does the passive: يُولَدُ (“he is born”). This lesson teaches the headline pattern, not every sub-case."
+      ],
+      "fr": {
+        "title": "Al-Mithāl (الْمِثَال) — le و qui disparaît",
+        "body": [
+          "Vous conjuguez des verbes faibles depuis le niveau A1 sans que le système ait jamais été nommé : نَامَ (« dormir »), مَشَى (« marcher »), وَصَلَ (« arriver »). Chaque racine contient un Ḥarf ʿIlla (حَرْف عِلَّة) → « une lettre faible », و ou ي — et les lettres faibles changent, s'abrègent ou disparaissent quand le verbe change de forme.",
+          "L'arabe classe ces verbes selon la PLACE de la lettre faible : première, deuxième ou dernière. Cette unité les prend dans cet ordre — et la famille du milieu comprend قَالَ / يَقُولُ (« dire »), l'un des verbes les plus fréquents de la langue.",
+          "Al-Mithāl (الْمِثَال) → « le verbe assimilé » : la lettre faible vient EN PREMIER, presque toujours و. Son comportement principal : le و disparaît au présent. وَصَلَ → يَصِلُ (« il arrive »), وَعَدَ → يَعِدُ (« il promet »), وَجَدَ → يَجِدُ (« il trouve »).",
+          "Le jussif se construit sur le présent : le و y reste donc absent — لَمْ يَصِلْ (« il n'est pas arrivé »). Le passé le garde — وَصَلْتُ (« je suis arrivé ») — et le passif aussi : يُولَدُ (« il naît »). Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
+        ]
+      },
+      "previewSymbols": ["وَصَلَ", "يَصِلُ", "لَمْ يَصِلْ"]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read the assimilated verbs",
+      "intro": "Read each one and tap 🔊. Look for the missing و. Reveal the meaning to check yourself.",
+      "fr": { "title": "Lisez les verbes assimilés", "intro": "Lisez chacune et appuyez sur 🔊. Cherchez le و absent. Affichez le sens pour vérifier." },
+      "items": [
+        { "arabic": "يَصِلُ الْقِطَارُ صَبَاحًا", "translit": "yaṣilu l-qiṭāru ṣabāḥan", "english": "The train arrives in the morning.", "emphasisTag": "general" },
+        { "arabic": "لَمْ يَجِدْ كِتَابَهُ", "translit": "lam yajid kitābahu", "english": "He did not find his book.", "emphasisTag": "general" },
+        { "arabic": "يَصِلُ أَبِي إِلَى الْمَسْجِدِ مُبَكِّرًا", "translit": "yaṣilu abī ilā l-masjidi mubakkiran", "english": "My father arrives at the mosque early.", "emphasisTag": "quranic" },
+        { "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "translit": "lam yalid wa-lam yūlad", "english": "He did not beget, and He was not begotten. (Qur'an 112:3)", "emphasisTag": "quranic" }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Find the present tense",
+      "fr": { "title": "Trouvez le présent" },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "mithal-present",
+        "skill": "grammar",
+        "objectIds": ["gr:mithal"],
+        "arabicOptions": true,
+        "prompt": "Which is the present tense (الْمُضَارِع) of this verb?",
+        "fr": { "prompt": "Quel est le présent (الْمُضَارِع) de ce verbe ?" },
+        "variants": {
+          "general": {
+            "arabicPrompt": "وَصَلَ ← ؟",
+            "prompt": "Which is the present tense (الْمُضَارِع) — “he arrives”?",
+            "options": [
+              { "label": "يَوْصِلُ", "correct": false },
+              { "label": "يَصِلُ", "correct": true },
+              { "label": "وَصَلْتُ", "correct": false }
+            ],
+            "explanation": "The first-letter و drops out of the present: يَصِلُ (“he arrives”). يَوْصِلُ wrongly keeps it; وَصَلْتُ is the past “I arrived”, where the و stays.",
+            "fr": { "prompt": "Quel est le présent (الْمُضَارِع) — « il arrive » ?", "explanation": "Le و initial disparaît au présent : يَصِلُ (« il arrive »). يَوْصِلُ le garde à tort ; وَصَلْتُ est le passé « je suis arrivé », où le و reste." }
+          },
+          "quranic": {
+            "arabicPrompt": "وَلَدَ ← ؟",
+            "prompt": "Which is the present tense (الْمُضَارِع) — “he begets”?",
+            "options": [
+              { "label": "يُولَدُ", "correct": false },
+              { "label": "يَوْلِدُ", "correct": false },
+              { "label": "يَلِدُ", "correct": true }
+            ],
+            "explanation": "The و drops out of the present: يَلِدُ (“he begets”), as in لَمْ يَلِدْ (Qur'an 112:3). يَوْلِدُ wrongly keeps it; يُولَدُ is the passive “he is begotten”, where the و survives — as in وَلَمْ يُولَدْ.",
+            "fr": { "prompt": "Quel est le présent (الْمُضَارِع) — « il engendre » ?", "explanation": "Le و disparaît au présent : يَلِدُ (« il engendre »), comme dans لَمْ يَلِدْ (Coran 112:3). يَوْلِدُ le garde à tort ; يُولَدُ est le passif « il est engendré », où le و subsiste — comme dans وَلَمْ يُولَدْ." }
+          },
+          "both": {
+            "arabicPrompt": "وَعَدَ ← ؟",
+            "prompt": "Which is the present tense (الْمُضَارِع) — “he promises”?",
+            "options": [
+              { "label": "يَعِدُ", "correct": true },
+              { "label": "وَعَدْتُ", "correct": false },
+              { "label": "يَوْعِدُ", "correct": false }
+            ],
+            "explanation": "The و drops out of the present: يَعِدُ (“he promises”). وَعَدْتُ is the past “I promised”, where the و stays; يَوْعِدُ wrongly keeps it in the present.",
+            "fr": { "prompt": "Quel est le présent (الْمُضَارِع) — « il promet » ?", "explanation": "Le و disparaît au présent : يَعِدُ (« il promet »). وَعَدْتُ est le passé « j'ai promis », où le و reste ; يَوْعِدُ le garde à tort au présent." }
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "Find the root",
+      "arabicPrompt": "يَعِدُ",
+      "prompt": "Only two root letters are visible here. Which root does this verb come from?",
+      "options": [
+        { "label": "ع-و-د", "correct": false },
+        { "label": "ع-د-د", "correct": false },
+        { "label": "و-ع-د", "correct": true }
+      ],
+      "explanation": "يَعِدُ is the present of وَعَدَ (“to promise”): the و that starts the root drops out of the present, leaving only ع and د in sight. ع-و-د and ع-د-د are real roots too, but their verbs look different: يَعُودُ (“he returns”), يَعُدُّ (“he counts”).",
+      "fr": {
+        "title": "Trouvez la racine",
+        "prompt": "Seules deux lettres de la racine sont visibles ici. De quelle racine vient ce verbe ?",
+        "explanation": "يَعِدُ est le présent de وَعَدَ (« promettre ») : le و qui ouvre la racine disparaît au présent, ne laissant voir que ع et د. ع-و-د et ع-د-د sont aussi de vraies racines, mais leurs verbes ont une autre forme : يَعُودُ (« il revient »), يَعُدُّ (« il compte »)."
+      }
+    },
+    {
+      "type": "complete",
+      "title": "You can spot the vanishing و",
+      "message": "You watched the first-letter و drop out of the present (وَعَدَ → يَعِدُ) and stay gone in the jussive (لَمْ يَصِلْ), while the past and the passive keep it — and you found a root with a letter missing.",
+      "finishLabel": "Finish",
+      "fr": { "title": "Vous repérez le و qui disparaît", "message": "Vous avez vu le و initial disparaître au présent (وَعَدَ → يَعِدُ) et rester absent au jussif (لَمْ يَصِلْ), tandis que le passé et le passif le gardent — et vous avez retrouvé une racine à laquelle il manque une lettre.", "finishLabel": "Terminer" }
+    }
+  ]
+}

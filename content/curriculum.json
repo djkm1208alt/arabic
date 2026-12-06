@@ -403,9 +403,10 @@
         "grammar",
         "vocabulary"
       ],
-      "status": "planned",
+      "status": "available",
       "prereqs": [
-        "b1-u1"
+        "b1-u1",
+        "b2-u2"
       ]
     },
     {
@@ -3167,6 +3168,86 @@
       "fr": {
         "title": "La phrase conditionnelle — si et quand",
         "blurb": "Associez chaque particule à son schéma : إِنْ abrège les deux verbes au jussif ; إِذَا prend un verbe au passé et relie sa réponse par فَ."
+      }
+    },
+    {
+      "id": "b2-dual-mithal",
+      "unitId": "b2-u3",
+      "order": 1,
+      "title": "The Assimilated Verb — When the First Letter Vanishes",
+      "blurb": "The weak first letter و drops out of the present (وَعَدَ → يَعِدُ, وَصَلَ → يَصِلُ) and stays gone in the jussive (لَمْ يَصِلْ) — but the past and the passive keep it.",
+      "level": "B2",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:mithal",
+        "lex:ver-27",
+        "lex:ver-39",
+        "lex:ver-40",
+        "txt:gram-mithal-train",
+        "txt:gram-mithal-book",
+        "txt:quran-ikhlas-3-mithal"
+      ],
+      "status": "available",
+      "source": "steps:b2-dual-mithal",
+      "fr": {
+        "title": "Le verbe assimilé — quand la première lettre disparaît",
+        "blurb": "Le و initial disparaît au présent (وَعَدَ → يَعِدُ, وَصَلَ → يَصِلُ) et reste absent au jussif (لَمْ يَصِلْ) — mais le passé et le passif le gardent."
+      }
+    },
+    {
+      "id": "b2-dual-ajwaf",
+      "unitId": "b2-u3",
+      "order": 2,
+      "title": "The Hollow Verb — When the Middle Letter Shortens",
+      "blurb": "The weak middle letter hides behind a long vowel (قَالَ → يَقُولُ) and shortens whenever the ending is clipped: لَمْ يَقُلْ, and the command قُلْ.",
+      "level": "B2",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:ajwaf",
+        "lex:ver-41",
+        "lex:ver-12",
+        "txt:gram-ajwaf-child",
+        "txt:gram-ajwaf-nothing",
+        "txt:quran-ikhlas-1-ajwaf"
+      ],
+      "status": "available",
+      "source": "steps:b2-dual-ajwaf",
+      "fr": {
+        "title": "Le verbe creux — quand la lettre du milieu s'abrège",
+        "blurb": "La lettre faible du milieu se cache derrière une voyelle longue (قَالَ → يَقُولُ) et s'abrège chaque fois que la finale est tronquée : لَمْ يَقُلْ, et l'impératif قُلْ."
+      }
+    },
+    {
+      "id": "b2-dual-naqis",
+      "unitId": "b2-u3",
+      "order": 3,
+      "title": "The Defective Verb — When the Last Letter Drops",
+      "blurb": "The weak last letter drops whenever the verb is clipped — يَدْعُو → لَمْ يَدْعُ, يَهْدِي → اِهْدِ — and the drop does the sukūn's job.",
+      "level": "B2",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:naqis",
+        "lex:ver-42",
+        "lex:ver-38",
+        "lex:ver-22",
+        "txt:gram-naqis-work",
+        "txt:gram-naqis-school",
+        "txt:quran-fatiha-6-naqis"
+      ],
+      "status": "available",
+      "source": "steps:b2-dual-naqis",
+      "fr": {
+        "title": "Le verbe défectueux — quand la dernière lettre tombe",
+        "blurb": "La lettre faible finale tombe chaque fois que le verbe est abrégé — يَدْعُو → لَمْ يَدْعُ, يَهْدِي → اِهْدِ — et cette chute fait le travail du sukūn."
       }
     }
   ]

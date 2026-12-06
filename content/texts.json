@@ -6443,5 +6443,149 @@
       "reading"
     ],
     "prereqs": []
+  },
+  {
+    "id": "txt:gram-mithal-train",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "يَصِلُ الْقِطَارُ صَبَاحًا",
+    "translit": "yaṣilu l-qiṭāru ṣabāḥan",
+    "en": "The train arrives in the morning.",
+    "notes": "Present of the assimilated verb وَصَلَ: the first-letter و has dropped — يَصِلُ. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:gram-mithal-book",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "لَمْ يَجِدْ كِتَابَهُ",
+    "translit": "lam yajid kitābahu",
+    "en": "He did not find his book.",
+    "notes": "Jussive of the assimilated verb وَجَدَ after لَمْ — the و stays dropped: لَمْ يَجِدْ. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:quran-ikhlas-3-mithal",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "quranic",
+    "vowelled": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+    "translit": "lam yalid wa-lam yūlad",
+    "en": "He did not beget, and He was not begotten.",
+    "notes": "Qur'an 112:3 (Sūrat al-Ikhlāṣ). لَمْ يَلِدْ — the assimilated verb وَلَدَ / يَلِدُ, its first-letter و dropped in the jussive; وَلَمْ يُولَدْ — its passive, where the و survives. Supplied and verified against a muṣḥaf by the user, 2026-09-25 (m28b7 scope §9.2). English: literal working gloss approved by the user, 2026-12-05 (original, not a published translation).",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:gram-ajwaf-child",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "يَنَامُ الطِّفْلُ مُبَكِّرًا",
+    "translit": "yanāmu ṭ-ṭiflu mubakkiran",
+    "en": "The child goes to sleep early.",
+    "notes": "Present of the hollow verb نَامَ (root ن-و-م), which keeps its long ā: يَنَامُ. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:gram-ajwaf-nothing",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "لَمْ يَقُلْ شَيْئًا",
+    "translit": "lam yaqul shayʾan",
+    "en": "He did not say anything.",
+    "notes": "Jussive of the hollow verb قَالَ after لَمْ — the long ū of يَقُولُ shortens before the sukūn: لَمْ يَقُلْ. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:quran-ikhlas-1-ajwaf",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "quranic",
+    "vowelled": "قُلْ هُوَ اللهُ أَحَدٌ",
+    "translit": "qul huwa llāhu aḥad",
+    "en": "Say: He is God, One.",
+    "notes": "Qur'an 112:1 (Sūrat al-Ikhlāṣ). قُلْ — the command of the hollow verb قَالَ / يَقُولُ, its long ū shortened before the sukūn. Supplied and verified against a muṣḥaf by the user, 2026-09-25 (m28b7 scope §9.2). English: literal working gloss approved by the user, 2026-12-05 (original, not a published translation).",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:gram-naqis-work",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "يَمْشِي إِلَى الْعَمَلِ كُلَّ يَوْمٍ",
+    "translit": "yamshī ilā l-ʿamali kulla yawmin",
+    "en": "He walks to work every day.",
+    "notes": "Present of the defective verb مَشَى (root م-ش-ي): يَمْشِي, ending in a long ī. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:gram-naqis-school",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "general",
+    "vowelled": "لَمْ يَمْشِ إِلَى الْمَدْرَسَةِ",
+    "translit": "lam yamshi ilā l-madrasati",
+    "en": "He did not walk to school.",
+    "notes": "Jussive of the defective verb مَشَى after لَمْ — the final ي drops and its kasra stays: لَمْ يَمْشِ. Original example sentence.",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
+  },
+  {
+    "id": "txt:quran-fatiha-6-naqis",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "emphasisTag": "quranic",
+    "vowelled": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+    "translit": "ihdinā ṣ-ṣirāṭa l-mustaqīm",
+    "en": "Guide us on the straight path.",
+    "notes": "Qur'an 1:6 (Sūrat al-Fātiḥah). اهْدِنَا — the command اِهْدِ of the defective verb هَدَى / يَهْدِي, its final ي dropped, with نَا (\"us\") attached. Supplied and verified against a muṣḥaf by the user, 2026-09-25 (m28b7 scope §9.2). English: literal working gloss approved by the user, 2026-12-05 (original, not a published translation).",
+    "level": "B2",
+    "skills": [
+      "reading"
+    ],
+    "prereqs": []
   }
 ]
