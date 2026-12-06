@@ -8981,13 +8981,21 @@ function placementRenderItem(body) {
     const q = document.createElement("p");
     q.className = "placement-item-q";
     q.textContent = item.prompt;
+    isolateArabicRuns(q);   // M14.2
     host.appendChild(q);
     const opts = document.createElement("div");
     opts.className = "placement-options";
+    // M14.2 — same per-question rule as renderMCQ: a set with any mixed-script
+    // label (grammar names like "Demonstratives (هَذَا / …)") renders LTR with
+    // its Arabic isolated; a pure-Arabic set stays RTL.
+    const mixedSet = item.options.some(o => AR_LETTER_RE.test(o.label || "") && LATIN_LETTER_RE.test(o.label || ""));
     item.options.forEach(opt => {
         const b = document.createElement("button");
         b.className = "placement-opt";
+        const isArabicOpt = !mixedSet && isArabicText(opt.label);
+        if (isArabicOpt) { b.lang = "ar"; b.dir = "rtl"; }
         b.textContent = opt.label;
+        if (!isArabicOpt) isolateArabicRuns(b);
         b.onclick = () => {
             opts.querySelectorAll("button").forEach(x => x.disabled = true);
             b.classList.add(opt.correct ? "chosen-right" : "chosen-wrong");

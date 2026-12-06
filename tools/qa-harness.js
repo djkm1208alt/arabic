@@ -713,6 +713,45 @@ async function main() {
         assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
     });
 
+    // M14.2 in placement — placementRenderItem builds its own option buttons,
+    // so it must apply renderMCQ's rule too: mixed-script grammar names render
+    // LTR with each Arabic run isolated, e.g. "Demonstratives (هَذَا / هَذِهِ /
+    // هَؤُلَاءِ)" reads هَذَا → هَذِهِ → هَؤُلَاءِ left to right, not reversed.
+    await check("M14.2 — placement options isolate Arabic in mixed-script grammar names", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            startPlacement("grammar");
+            const item = placementState.run.batch[0];
+            // Distractors are random — pin a set of real in-band mixed-script names.
+            const pick = ["gr:demonstratives", "gr:core-prepositions", "gr:root-pattern"].map(id => GRAMMAR_POINTS.find(g => g.id === id));
+            item.options = [{ label: item.options.find(o => o.correct).label, correct: true }]
+                .concat(pick.filter(g => g && g.name !== item.options.find(o => o.correct).label).map(g => ({ label: g.name, correct: false })));
+            renderPlacement();
+            const btns = [...document.querySelectorAll("#placementItem .placement-opt")];
+            const isAr = /[؀-ۿ]/;
+            const mixed = btns.filter(b => isAr.test(b.textContent));
+            const badDir = mixed.filter(b => getComputedStyle(b).direction !== "ltr").map(b => b.textContent);
+            const loose = mixed.filter(b => {
+                const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) if (isAr.test(n.nodeValue) && !n.parentElement.closest('span.ar-run[lang="ar"][dir="rtl"]')) return true;
+                return false;
+            }).map(b => b.textContent);
+            const demo = btns.find(b => b.textContent.indexOf("هَؤُلَاءِ") !== -1);
+            const xs = demo ? [...demo.querySelectorAll("span.ar-run")].map(s => ({ t: s.textContent, x: s.getBoundingClientRect().left })) : null;
+            return { count: btns.length, mixedCount: mixed.length, badDir, loose, xs };
+        });
+        await context.close();
+        assert(r.count === 4, `expected 4 placement options, got ${r.count}`);
+        assert(r.mixedCount >= 3, `expected ≥3 mixed-script options, got ${r.mixedCount}`);
+        assert(r.badDir.length === 0, `${r.badDir.length} mixed option(s) not LTR — e.g. "${r.badDir[0]}"`);
+        assert(r.loose.length === 0, `${r.loose.length} option(s) with Arabic outside span.ar-run — e.g. "${r.loose[0]}"`);
+        assert(r.xs && r.xs.map(s => s.t).join("|") === "هَذَا|هَذِهِ|هَؤُلَاءِ", `demonstratives runs wrong: ${JSON.stringify(r.xs)}`);
+        assert(r.xs[0].x < r.xs[1].x && r.xs[1].x < r.xs[2].x, `demonstratives not in LTR order: ${JSON.stringify(r.xs)}`);
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
     // M14.2 — Arabic cited inside English prose is bidi-isolated, so the
     // m28b6 passive blurb "(كَتَبَ → كُتِبَ)" reads first form → second form,
     // left to right. Before M14.2 the whole span was one RTL run (reversed).
