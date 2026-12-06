@@ -949,6 +949,10 @@
     .letter-example { font-size: 14px; margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .letter-example .muted { color: var(--ink-soft); font-style: italic; }
     .rtl-inline { font-family: var(--font-arabic); direction: rtl; unicode-bidi: embed; font-size: 17px; }
+    /* M14.2 — an Arabic run cited inside English prose (isolateArabicRuns).
+       `isolate`, not `embed`: only isolation keeps "X → Y" in LTR order.
+       Font family and size are deliberately inherited from the prose. */
+    .ar-run { unicode-bidi: isolate; }
     .voice-warning { color: var(--gold); font-size: 12.5px; margin: 6px 0 4px; display: none; }
 
     /* ---------- Alphabet: letter detail modal ---------- */
@@ -5609,6 +5613,7 @@ function showNudgeCard(cfg, key) {
         + `<p class="modal-sub">${cfg.prompt || ""}</p>` + payloadHtml
         + `<div class="modal-actions"><button class="pill next-btn" type="button" id="nudgeLater">Not now</button>`
         + `<button class="pill show-btn" type="button" id="nudgeGot">Got it</button></div>`;
+    isolateArabicRuns(card);   // M14.2 — Arabic cited in the nudge prompt
     openEmphasisModal(card, { dismissible: true });
     card.querySelector("#nudgeLater").onclick = () => closeEmphasisModal();   // may reappear another day
     card.querySelector("#nudgeGot").onclick = () => {
@@ -8770,6 +8775,7 @@ function renderLearn() {
                 <p class="lesson-main"><span class="unit-meta">${metaBits.join(" · ") || "In development"}</span></p>
                 ${prereqUnmet.length ? `<p class="lesson-note">builds on: ${prereqUnmet.join(", ")}</p>` : ""}
                 ${lessonNodes.length ? `<div class="lesson-list">${lessonsHtml}</div>` : ""}`;
+            isolateArabicRuns(unitEl);   // M14.2 — Arabic cited in lesson titles and blurbs
             unitWrap.appendChild(unitEl);
         });
     });
@@ -9195,6 +9201,7 @@ function renderReview() {
         next.onclick = () => { r.idx++; renderReview(); };
         host.appendChild(next);
     });
+    isolateArabicRuns(host);   // M14.2 — prompts of the non-MCQ kinds (MCQ isolates itself)
 }
 
 function renderReviewDone(body) {
@@ -9794,6 +9801,7 @@ function renderLessonStep() {
     lessonCanProceed = true; // step renderers that require an answer set this to false
 
     (stepRenderers[step.type] || renderExplainStep)(step, body);
+    isolateArabicRuns(body);   // M14.2 — Arabic cited in step titles, bodies, intros, prompts
 
     document.getElementById("lessonStepCount").textContent =
         `Step ${lessonStepIndex + 1} of ${activeLesson.steps.length}`;
@@ -9902,6 +9910,63 @@ function isArabicText(str) {
     return /[؀-ۿ]/.test(str || "");
 }
 
+/* ---------- M14.2 — Arabic cited inside English prose ----------
+   In an LTR paragraph, a neutral character between two Arabic words
+   (→ / , : ; …) resolves RTL, so "(كَتَبَ → كُتِبَ)" renders reversed.
+   isolateArabicRuns(root) walks the text nodes under `root` after it has
+   been rendered and wraps each maximal Arabic run in
+   <span class="ar-run" lang="ar" dir="rtl">, so the characters between
+   runs resolve to the paragraph's LTR order. It works on text nodes only
+   (createElement + textContent, never an HTML string), so it can't add an
+   escaping bug or disturb existing inline markup, and it is idempotent.
+   A run joins Arabic characters across whitespace, "-" (root notation
+   ك-ت-ب), an ellipsis (يَـ…ونَ) and "←" (an author-chosen RTL arrow);
+   everything else ends it. See m14.2_inline_arabic_bidi_scope.md. */
+const AR_RUN_CHARS = "؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿‌‍";
+const AR_RUN_RE = new RegExp(
+    "[" + AR_RUN_CHARS + "]+(?:(?:\\s*(?:-|…|\\.\\.\\.|←)\\s*|\\s+)[" + AR_RUN_CHARS + "]+)*", "g");
+const AR_RUN_TEST_RE = new RegExp("[" + AR_RUN_CHARS + "]");
+// Already-Arabic elements, existing runs, and places a <span> can't go.
+// .audio-control is listed so the protected audio widget is never touched.
+const AR_RUN_SKIP = '[lang|="ar"], [dir="rtl"], [dir="auto"], bdi, bdo, .ar-run, .audio-control, '
+    + 'svg, script, style, textarea, option, title, [contenteditable]';
+const AR_LETTER_RE = /[ء-يٱ-ۓۺ-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+const LATIN_LETTER_RE = /[A-Za-zÀ-ɏḀ-ỿ]/;
+
+function isolateArabicRuns(root) {
+    if (!root || typeof root.querySelectorAll !== "function") return root;
+    const doc = root.ownerDocument || document;
+    const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const targets = [];
+    let node;
+    while ((node = walker.nextNode())) {
+        if (!AR_RUN_TEST_RE.test(node.nodeValue)) continue;
+        const el = node.parentElement;
+        if (!el || el.closest(AR_RUN_SKIP)) continue;
+        targets.push(node);
+    }
+    targets.forEach(textNode => {
+        const text = textNode.nodeValue;
+        const frag = doc.createDocumentFragment();
+        let last = 0, m;
+        AR_RUN_RE.lastIndex = 0;
+        while ((m = AR_RUN_RE.exec(text))) {
+            if (m.index > last) frag.appendChild(doc.createTextNode(text.slice(last, m.index)));
+            const span = doc.createElement("span");
+            span.className = "ar-run";
+            span.lang = "ar";
+            span.dir = "rtl";
+            span.textContent = m[0];
+            frag.appendChild(span);
+            last = m.index + m[0].length;
+        }
+        if (!last) return;
+        if (last < text.length) frag.appendChild(doc.createTextNode(text.slice(last)));
+        textNode.parentNode.replaceChild(frag, textNode);
+    });
+    return root;
+}
+
 /* ---------- Shared multiple-choice widget ----------
    Reused by both practice-choice steps and each question
    inside a quiz step; also reuses the existing .quiz-options
@@ -9921,6 +9986,7 @@ function renderMCQ(container, cfg, onDone) {
     const p = document.createElement("p");
     p.className = "lesson-mcq-prompt";
     p.textContent = cfg.prompt;
+    isolateArabicRuns(p);   // M14.2
     container.appendChild(p);
 
     const optWrap = document.createElement("div");
@@ -9929,12 +9995,18 @@ function renderMCQ(container, cfg, onDone) {
     feedback.className = "quiz-feedback";
     feedback.setAttribute("aria-live", "polite");
 
+    // M14.2 — option direction is decided per question: if any label mixes
+    // Arabic and Latin letters (e.g. "Hollow verbs (الْأَجْوَف)"), every option
+    // renders LTR with its Arabic isolated, so one question never mixes
+    // directions. Otherwise Arabic labels stay RTL, as before.
+    const mixedSet = cfg.options.some(o => AR_LETTER_RE.test(o.label || "") && LATIN_LETTER_RE.test(o.label || ""));
     cfg.options.forEach(opt => {
         const btn = document.createElement("button");
-        const isArabicOpt = cfg.arabicOptions || isArabicText(opt.label);
+        const isArabicOpt = cfg.arabicOptions || (!mixedSet && isArabicText(opt.label));
         btn.className = "quiz-opt" + (isArabicOpt ? " quiz-opt-ar" : "");
         if (isArabicOpt) { btn.lang = "ar"; btn.dir = "rtl"; }
         btn.textContent = opt.label;
+        if (!isArabicOpt) isolateArabicRuns(btn);
         btn.onclick = () => {
             optWrap.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
             if (opt.correct) {
@@ -9950,6 +10022,7 @@ function renderMCQ(container, cfg, onDone) {
                 feedback.textContent = "Not quite. " + (cfg.explanation || "");
                 feedback.classList.add("wrong");
             }
+            isolateArabicRuns(feedback);   // M14.2 — explanations cite Arabic
             // M28 — after a minimal-pair answer, show where the word occurs in
             // the Qur'an (quranic / both learners only). cfg.pairRef is set on
             // the compiled minimal-pair drills.
