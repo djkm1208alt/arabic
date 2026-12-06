@@ -6477,6 +6477,7 @@ function updateCard() {
     const noteWrap = document.getElementById("noteWrap");
     if (card.note) {
         document.getElementById("noteText").textContent = card.note;
+        isolateArabicRuns(document.getElementById("noteText"));   // M14.2 — lexeme notes cite Arabic
         noteWrap.style.display = "";
     } else {
         noteWrap.style.display = "none";
@@ -8465,6 +8466,7 @@ function selectVocabWord(id) {
             : ""}
         ${word.notes ? `<p class="word-detail-notes">${word.notes}</p>` : ""}
     `;
+    isolateArabicRuns(detail);   // M14.2 — notes / example glosses cite Arabic
 
     document.getElementById("wordSpeakBtn").disabled = !speechOk;
     document.getElementById("wordSpeakBtn").onclick = () => {
@@ -8835,11 +8837,12 @@ function renderPlacement() {
     if (!body) return;
     const st = placementState;
     if (!st) { setView("home"); return; }
-    if (st.phase === "intro") return placementRenderIntro(body);
-    if (st.phase === "picker") return placementRenderPicker(body);
-    if (st.phase === "run") return placementRenderItem(body);
-    if (st.phase === "selfrate") return placementRenderSelfRate(body);
-    if (st.phase === "results") return placementRenderResults(body);
+    if (st.phase === "intro") placementRenderIntro(body);
+    else if (st.phase === "picker") placementRenderPicker(body);
+    else if (st.phase === "run") placementRenderItem(body);
+    else if (st.phase === "selfrate") placementRenderSelfRate(body);
+    else if (st.phase === "results") placementRenderResults(body);
+    isolateArabicRuns(body);   // M14.2 — can-do descriptors and item prompts cite Arabic
 }
 
 function placementHeader(title, sub) {
@@ -9285,6 +9288,7 @@ function renderAlphabetGrid() {
     document.getElementById("articulationZoneList").innerHTML = renderArticulationZoneList();
     alphabetRendered = true;
     selectLetter(arabicAlphabet[0].id);
+    isolateArabicRuns(document.getElementById("view-alphabet"));   // M14.2 — articulation overview / zone list
 }
 
 function selectLetter(id) {
@@ -9324,6 +9328,7 @@ function selectLetter(id) {
         ${renderArticulationDiagram(letter.id)}
         <button class="pill show-btn" style="margin-top:16px;" onclick="practiceLetterWriting('${letter.id}')">✍️ Practice Writing This Letter</button>
     `;
+    isolateArabicRuns(detail);   // M14.2 — articulation captions cite Arabic, e.g. "(أ / إ)"
 
     document.getElementById("letterSpeakBtn").disabled = !speechOk;
     document.getElementById("letterSpeakBtn").onclick = () => {
