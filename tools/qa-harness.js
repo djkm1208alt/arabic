@@ -430,13 +430,13 @@ async function main() {
                 const totalChars = (text.match(NON_SPACE_RE) || []).length;
                 // Policy (see UI_BASELINE.md): dedicated Arabic content — where
                 // Arabic makes up the majority of the text node — must carry
-                // lang="ar" dir="rtl". A short Arabic term or phrase cited
-                // inline within otherwise-English prose (a grammar rule, a
-                // curriculum blurb) is deliberately left unmarked — wrapping a
-                // substring mid-sentence is a different, riskier class of edit
-                // than tagging a whole dedicated-Arabic element, and this
-                // project has consistently chosen not to do it. Only the
-                // majority case is a real coverage gap.
+                // lang="ar" dir="rtl". Arabic cited inline within otherwise-
+                // English prose (a grammar rule, a curriculum blurb) is not
+                // tagged in the source; since M14.2 the renderer isolates it
+                // at render time (isolateArabicRuns → span.ar-run, itself
+                // lang="ar" dir="rtl") on the surfaces it covers. Content
+                // strings are never split. Only the majority case is a
+                // coverage gap this check enforces.
                 if (arabicChars / totalChars < 0.5) continue;
                 const el = node.parentElement;
                 const langEl = el && el.closest("[lang]");
@@ -665,6 +665,175 @@ async function main() {
         });
         await context.close();
         assert(offenders.length === 0, `label steps found in lower-level lessons: ${offenders.join(", ")}`);
+    });
+
+    // M14.2 — Arabic cited inside English prose is bidi-isolated, so the
+    // m28b6 passive blurb "(كَتَبَ → كُتِبَ)" reads first form → second form,
+    // left to right. Before M14.2 the whole span was one RTL run (reversed).
+    await check("M14.2 — Arabic → Arabic in a Learn blurb renders in LTR order", async () => {
+        const { context, page } = await freshPage(browser);
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await gotoApp(page);
+        await page.click('.nav-btn[data-view="learn"]');
+        await page.waitForSelector("#view-learn:not([hidden])", { timeout: 5000 });
+        const m = await page.evaluate(() => {
+            const needle = "كَتَبَ → كُتِبَ";
+            const el = [...document.querySelectorAll("#view-learn .lesson-item p")].find(p => p.textContent.includes(needle));
+            if (!el) return null;
+            const nodes = []; let pos = 0, n;
+            const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            while ((n = w.nextNode())) { nodes.push([n, pos]); pos += n.nodeValue.length; }
+            const at = o => { for (let k = nodes.length - 1; k >= 0; k--) if (o >= nodes[k][1]) return [nodes[k][0], o - nodes[k][1]]; };
+            const box = (start, len) => {
+                const r = document.createRange(), [sn, so] = at(start), [en, eo] = at(start + len - 1);
+                r.setStart(sn, so); r.setEnd(en, eo + 1);
+                const b = r.getBoundingClientRect(); return { left: b.left, top: b.top };
+            };
+            const i = el.textContent.indexOf(needle);
+            return { first: box(i, 6), arrow: box(i + 7, 1), second: box(i + 9, 6) };
+        });
+        await context.close();
+        assert(m, "passive blurb with (كَتَبَ → كُتِبَ) not found in the Learn view");
+        assert(Math.abs(m.first.top - m.second.top) < 2, "the measured pair wrapped across lines — measurement not meaningful");
+        assert(m.first.left < m.arrow.left && m.arrow.left < m.second.left,
+            `expected كَتَبَ < → < كُتِبَ left-to-right, got x=${Math.round(m.first.left)}, ${Math.round(m.arrow.left)}, ${Math.round(m.second.left)}`);
+    });
+
+    // M14.2 — option direction is per question: a set with any mixed-script
+    // label (every grammar name) renders LTR with its Arabic isolated; a
+    // pure-Arabic set keeps RTL + quiz-opt-ar. Feedback explanations isolate too.
+    await check("M14.2 — mixed-script MCQ options render LTR; pure-Arabic options stay RTL", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const host = document.createElement("div");
+            document.body.appendChild(host);
+            renderMCQ(host, {
+                prompt: "Which rule is this?",
+                explanation: "كَتَبَ → كُتِبَ (ḍamma, then kasra).",
+                options: GRAMMAR_POINTS.map((g, i) => ({ label: g.name, correct: i === 0 })),
+            }, () => {});
+            const mixed = [...host.querySelectorAll(".quiz-opt")].filter(b => /[؀-ۿ]/.test(b.textContent));
+            const badDir = mixed.filter(b => getComputedStyle(b).direction !== "ltr" || b.classList.contains("quiz-opt-ar")).map(b => b.textContent);
+            // every Arabic character in a mixed label sits inside an isolated run
+            const loose = mixed.filter(b => {
+                const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) if (/[؀-ۿ]/.test(n.nodeValue) && !n.parentElement.closest('span.ar-run[lang="ar"][dir="rtl"]')) return true;
+                return false;
+            }).map(b => b.textContent);
+            host.querySelector(".quiz-opt").click();
+            const fbRuns = [...host.querySelectorAll(".quiz-feedback span.ar-run")].map(s => s.textContent);
+            host.innerHTML = "";
+            renderMCQ(host, { prompt: "Which one?", options: [{ label: "الَّذِي", correct: true }, { label: "الَّتِي" }] }, () => {});
+            const pure = [...host.querySelectorAll(".quiz-opt")].map(b => ({ dir: getComputedStyle(b).direction, ar: b.classList.contains("quiz-opt-ar"), lang: b.lang }));
+            host.remove();
+            return { mixedCount: mixed.length, badDir, loose, fbRuns, pure };
+        });
+        await context.close();
+        assert(r.mixedCount > 0, "no Arabic-bearing grammar names rendered");
+        assert(r.badDir.length === 0, `${r.badDir.length} mixed label(s) not LTR — e.g. "${r.badDir[0]}"`);
+        assert(r.loose.length === 0, `${r.loose.length} mixed label(s) with Arabic outside span.ar-run — e.g. "${r.loose[0]}"`);
+        assert(r.fbRuns.join("|") === "كَتَبَ|كُتِبَ", `feedback runs not isolated as expected: ${JSON.stringify(r.fbRuns)}`);
+        assert(r.pure.every(o => o.dir === "rtl" && o.ar && o.lang === "ar"), `pure-Arabic options changed: ${JSON.stringify(r.pure)}`);
+    });
+
+    // M14.2 — isolateArabicRuns' run boundaries (joiners kept from the
+    // corpus), idempotence, escape-safety, and skipping of Arabic elements.
+    await check("M14.2 — isolateArabicRuns: run boundaries, idempotent, escape-safe, skips Arabic elements", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const runs = (text) => {
+                const p = document.createElement("p"); p.textContent = text;
+                isolateArabicRuns(p);
+                return [...p.querySelectorAll("span.ar-run")].map(s => s.textContent);
+            };
+            const cases = {
+                arrow: runs("the doer (كَتَبَ → كُتِبَ), and"),
+                slash: runs("الَّذِي/الَّتِي (singular)"),
+                plus: runs("from the city (مِنْ + الـ → مِنَ)"),
+                colon: runs("sisters of إنّ: كَأَنَّ (\"as if\")"),
+                leftArrow: runs("add ـَانِ: كِتَابٌ ← كِتَابَانِ (two books)"),
+                root: runs("How ك-ت-ب gives كِتَاب"),
+                arabicComma: runs("roles — مبتدأ، خبر، فاعل — on"),
+                ellipsis: runs("they: يَـ…ونَ (they)"),
+            };
+            // idempotent + escape-safe: markup-looking text stays text
+            const p = document.createElement("p");
+            p.textContent = "<b>x</b> كَتَبَ → كُتِبَ";
+            isolateArabicRuns(p); const once = p.innerHTML; isolateArabicRuns(p);
+            const idempotent = p.innerHTML === once, noTagInjected = !p.querySelector("b");
+            // dedicated-Arabic element left untouched
+            const d = document.createElement("div");
+            d.innerHTML = '<span lang="ar" dir="rtl">كَتَبَ → كُتِبَ</span>';
+            const before = d.innerHTML; isolateArabicRuns(d);
+            return { cases, idempotent, noTagInjected, untouched: d.innerHTML === before };
+        });
+        await context.close();
+        const want = {
+            arrow: ["كَتَبَ", "كُتِبَ"],
+            slash: ["الَّذِي", "الَّتِي"],
+            plus: ["مِنْ", "الـ", "مِنَ"],
+            colon: ["إنّ", "كَأَنَّ"],
+            leftArrow: ["ـَانِ", "كِتَابٌ ← كِتَابَانِ"],
+            root: ["ك-ت-ب", "كِتَاب"],
+            arabicComma: ["مبتدأ، خبر، فاعل"],
+            ellipsis: ["يَـ…ونَ"],
+        };
+        Object.keys(want).forEach(k => assert(JSON.stringify(r.cases[k]) === JSON.stringify(want[k]),
+            `${k}: expected runs ${JSON.stringify(want[k])}, got ${JSON.stringify(r.cases[k])}`));
+        assert(r.idempotent, "a second isolateArabicRuns call changed the DOM");
+        assert(r.noTagInjected, "markup-looking text was parsed as HTML");
+        assert(r.untouched, "an existing lang=\"ar\" dir=\"rtl\" element was modified");
+    });
+
+    // M14.2 follow-up — the Alphabet view (letter detail + articulation
+    // captions), the Vocabulary word bank and Placement's self-rating screens
+    // isolate Arabic cited in English prose too: after rendering, no Arabic
+    // text node is left outside an Arabic element or an isolated run, and the
+    // caption "(أ / إ)" reads أ, /, إ left to right.
+    await check("M14.2 — follow-up views (Alphabet, word bank, Placement self-rating) isolate inline Arabic", async () => {
+        const { context, page } = await freshPage(browser);
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const offenders = [];
+            const scan = (where, root) => {
+                if (!root) return;
+                const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) {
+                    if (!/[؀-ۿ]/.test(n.nodeValue)) continue;
+                    if (n.parentElement.closest(AR_RUN_SKIP)) continue;
+                    offenders.push(`${where}: ${n.nodeValue.trim().slice(0, 50)}`);
+                }
+            };
+            setView("alphabet");
+            let captionLetter = null;
+            arabicAlphabet.forEach(l => {
+                selectLetter(l.id);
+                scan("alphabet " + l.id, document.getElementById("view-alphabet"));
+                if (!captionLetter && [...document.querySelectorAll("#letterDetail .articulation-caption")].some(p => p.textContent.includes("أ / إ"))) captionLetter = l.id;
+            });
+            // #letterDetail lives in the letter modal — open it so the caption has layout.
+            let caption = null;
+            if (captionLetter) {
+                openLetterModal(captionLetter);
+                const c = [...document.querySelectorAll("#letterDetail .articulation-caption")].find(p => p.textContent.includes("أ / إ"));
+                const runs = c ? [...c.querySelectorAll("span.ar-run")] : [];
+                const a = runs.find(s => s.textContent === "أ"), b = runs.find(s => s.textContent === "إ");
+                caption = a && b ? { a: a.getBoundingClientRect(), b: b.getBoundingClientRect() } : { missing: runs.map(s => s.textContent) };
+                closeLetterModal();
+            }
+            setView("vocabulary"); setMode("wordbank");
+            vocabulary.forEach(w => { selectVocabWord(w.id); scan("word " + w.id, document.getElementById("wordBankDetail")); });
+            PLACEMENT_SELF_RATE.forEach(sid => { startPlacement(sid); scan("placement " + sid, document.getElementById("placementBody")); exitPlacement("home"); });
+            return { offenders, caption: caption && (caption.missing ? caption : { a: caption.a.left, b: caption.b.left, sameLine: Math.abs(caption.a.top - caption.b.top) < 2 }) };
+        });
+        await context.close();
+        assert(r.offenders.length === 0, `${r.offenders.length} unisolated Arabic text node(s) — e.g. "${r.offenders[0]}"`);
+        assert(r.caption && !r.caption.missing, `articulation caption "(أ / إ)" not isolated as two runs: ${JSON.stringify(r.caption)}`);
+        assert(r.caption.sameLine && r.caption.a > 0, `caption pair not laid out on one line (x=${Math.round(r.caption.a)}, ${Math.round(r.caption.b)})`);
+        assert(r.caption.a < r.caption.b, `expected أ left of إ, got x=${Math.round(r.caption.a)}, ${Math.round(r.caption.b)}`);
     });
 
     await browser.close();
