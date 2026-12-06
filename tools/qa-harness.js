@@ -667,6 +667,91 @@ async function main() {
         assert(offenders.length === 0, `label steps found in lower-level lessons: ${offenders.join(", ")}`);
     });
 
+    // M17 fix — the grammar placement strand must only ask about grammar at
+    // the band being tested: no B1/B2 example (weak verbs, the passive,
+    // Qur'anic verses…) in any A0–A2 band, one correct answer + ≤3
+    // distractors per item, and enough A1/A2 items to fill a batch.
+    await check("M17 — grammar placement bands hold only A0–A2 examples, ≤4 options each", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const problems = [];
+            const counts = {};
+            const ownerOf = id => GRAMMAR_POINTS.find(g => (g.examples || []).indexOf(id) !== -1);
+            // Distractors are shuffled — sample several builds.
+            for (let run = 0; run < 25; run++) {
+                const items = buildPlacementItems("grammar");
+                PLACEMENT_BANDS.forEach(band => {
+                    const list = items[band] || [];
+                    if (run === 0) counts[band] = list.length;
+                    list.forEach(it => {
+                        const owner = ownerOf(it._objectId);
+                        const where = `${band} ${it._objectId}`;
+                        if (!owner) { problems.push(`${where}: no owning grammar point`); return; }
+                        if (PLACEMENT_BANDS.indexOf(owner.level) === -1) problems.push(`${where}: owner ${owner.id} is ${owner.level}`);
+                        else if (owner.level !== band) problems.push(`${where}: owner ${owner.id} is ${owner.level}, filed under ${band}`);
+                        const opts = it.options || [];
+                        if (opts.length > 4) problems.push(`${where}: ${opts.length} options`);
+                        if (opts.filter(o => o.correct).length !== 1) problems.push(`${where}: not exactly one correct option`);
+                        if (new Set(opts.map(o => o.label)).size !== opts.length) problems.push(`${where}: duplicate option labels`);
+                        opts.filter(o => !o.correct).forEach(o => {
+                            const g = GRAMMAR_POINTS.find(x => x.name === o.label);
+                            if (g && PLACEMENT_BANDS.indexOf(g.level) === -1) problems.push(`${where}: distractor ${g.id} is ${g.level}`);
+                        });
+                    });
+                });
+            }
+            // Banding problems first: they are the regression this guards.
+            const uniq = [...new Set(problems)];
+            const banding = uniq.filter(p => p.indexOf(": owner ") !== -1);
+            return { problems: banding.concat(uniq.filter(p => banding.indexOf(p) === -1)), counts, batch: PLACEMENT_BATCH };
+        });
+        await context.close();
+        assert(r.problems.length === 0, r.problems.slice(0, 20).join(" | "));
+        ["A1", "A2"].forEach(b => assert((r.counts[b] || 0) >= r.batch,
+            `grammar placement band ${b} has ${r.counts[b] || 0} item(s), fewer than PLACEMENT_BATCH (${r.batch})`));
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
+    // M14.2 in placement — placementRenderItem builds its own option buttons,
+    // so it must apply renderMCQ's rule too: mixed-script grammar names render
+    // LTR with each Arabic run isolated, e.g. "Demonstratives (هَذَا / هَذِهِ /
+    // هَؤُلَاءِ)" reads هَذَا → هَذِهِ → هَؤُلَاءِ left to right, not reversed.
+    await check("M14.2 — placement options isolate Arabic in mixed-script grammar names", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            startPlacement("grammar");
+            const item = placementState.run.batch[0];
+            // Distractors are random — pin a set of real in-band mixed-script names.
+            const pick = ["gr:demonstratives", "gr:core-prepositions", "gr:root-pattern"].map(id => GRAMMAR_POINTS.find(g => g.id === id));
+            item.options = [{ label: item.options.find(o => o.correct).label, correct: true }]
+                .concat(pick.filter(g => g && g.name !== item.options.find(o => o.correct).label).map(g => ({ label: g.name, correct: false })));
+            renderPlacement();
+            const btns = [...document.querySelectorAll("#placementItem .placement-opt")];
+            const isAr = /[؀-ۿ]/;
+            const mixed = btns.filter(b => isAr.test(b.textContent));
+            const badDir = mixed.filter(b => getComputedStyle(b).direction !== "ltr").map(b => b.textContent);
+            const loose = mixed.filter(b => {
+                const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) if (isAr.test(n.nodeValue) && !n.parentElement.closest('span.ar-run[lang="ar"][dir="rtl"]')) return true;
+                return false;
+            }).map(b => b.textContent);
+            const demo = btns.find(b => b.textContent.indexOf("هَؤُلَاءِ") !== -1);
+            const xs = demo ? [...demo.querySelectorAll("span.ar-run")].map(s => ({ t: s.textContent, x: s.getBoundingClientRect().left })) : null;
+            return { count: btns.length, mixedCount: mixed.length, badDir, loose, xs };
+        });
+        await context.close();
+        assert(r.count === 4, `expected 4 placement options, got ${r.count}`);
+        assert(r.mixedCount >= 3, `expected ≥3 mixed-script options, got ${r.mixedCount}`);
+        assert(r.badDir.length === 0, `${r.badDir.length} mixed option(s) not LTR — e.g. "${r.badDir[0]}"`);
+        assert(r.loose.length === 0, `${r.loose.length} option(s) with Arabic outside span.ar-run — e.g. "${r.loose[0]}"`);
+        assert(r.xs && r.xs.map(s => s.t).join("|") === "هَذَا|هَذِهِ|هَؤُلَاءِ", `demonstratives runs wrong: ${JSON.stringify(r.xs)}`);
+        assert(r.xs[0].x < r.xs[1].x && r.xs[1].x < r.xs[2].x, `demonstratives not in LTR order: ${JSON.stringify(r.xs)}`);
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
     // M14.2 — Arabic cited inside English prose is bidi-isolated, so the
     // m28b6 passive blurb "(كَتَبَ → كُتِبَ)" reads first form → second form,
     // left to right. Before M14.2 the whole span was one RTL run (reversed).

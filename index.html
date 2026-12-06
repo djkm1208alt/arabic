@@ -6317,13 +6317,21 @@ function buildPlacementItems(skillId) {
     }
 
     if (skillId === "grammar") {
+        // Only grammar points at a placement level feed the check: a B1/B2
+        // example (weak verbs, the passive, Qur'anic verses…) must never be
+        // asked of a learner being placed at A0–A2. Distractors come from the
+        // same in-band points (never a point that also lists this sentence),
+        // one correct answer + 3, like every other placement item.
+        const inBand = GRAMMAR_POINTS.filter(g => PLACEMENT_BANDS.indexOf(g.level) !== -1);
         for (const t of TEXTS) {
             const owner = GRAMMAR_POINTS.find(g => (g.examples || []).indexOf(t.id) !== -1);
-            if (!owner) continue;
-            add(owner.level === "A2" ? "A2" : "A1", {
+            if (!owner || PLACEMENT_BANDS.indexOf(owner.level) === -1) continue;
+            const distr = plShuffle(inBand.filter(g => g.id !== owner.id && g.name !== owner.name && (g.examples || []).indexOf(t.id) === -1)).slice(0, 3);
+            add(owner.level, {
+                _objectId: t.id,
                 arabicPrompt: t.vowelled,
                 prompt: `“${t.en}” — what does this sentence show?`,
-                options: plShuffle([owner].concat(GRAMMAR_POINTS.filter(g => g.id !== owner.id))).map(g => ({ label: g.name, correct: g.id === owner.id })),
+                options: plShuffle([owner].concat(distr)).map(g => ({ label: g.name, correct: g.id === owner.id })),
             });
         }
     }
@@ -8998,13 +9006,21 @@ function placementRenderItem(body) {
     const q = document.createElement("p");
     q.className = "placement-item-q";
     q.textContent = item.prompt;
+    isolateArabicRuns(q);   // M14.2
     host.appendChild(q);
     const opts = document.createElement("div");
     opts.className = "placement-options";
+    // M14.2 — same per-question rule as renderMCQ: a set with any mixed-script
+    // label (grammar names like "Demonstratives (هَذَا / …)") renders LTR with
+    // its Arabic isolated; a pure-Arabic set stays RTL.
+    const mixedSet = item.options.some(o => AR_LETTER_RE.test(o.label || "") && LATIN_LETTER_RE.test(o.label || ""));
     item.options.forEach(opt => {
         const b = document.createElement("button");
         b.className = "placement-opt";
+        const isArabicOpt = !mixedSet && isArabicText(opt.label);
+        if (isArabicOpt) { b.lang = "ar"; b.dir = "rtl"; }
         b.textContent = opt.label;
+        if (!isArabicOpt) isolateArabicRuns(b);
         b.onclick = () => {
             opts.querySelectorAll("button").forEach(x => x.disabled = true);
             b.classList.add(opt.correct ? "chosen-right" : "chosen-wrong");
