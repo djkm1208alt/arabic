@@ -787,6 +787,55 @@ async function main() {
         assert(r.untouched, "an existing lang=\"ar\" dir=\"rtl\" element was modified");
     });
 
+    // M14.2 follow-up — the Alphabet view (letter detail + articulation
+    // captions), the Vocabulary word bank and Placement's self-rating screens
+    // isolate Arabic cited in English prose too: after rendering, no Arabic
+    // text node is left outside an Arabic element or an isolated run, and the
+    // caption "(أ / إ)" reads أ, /, إ left to right.
+    await check("M14.2 — follow-up views (Alphabet, word bank, Placement self-rating) isolate inline Arabic", async () => {
+        const { context, page } = await freshPage(browser);
+        await page.setViewportSize({ width: 1024, height: 900 });
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const offenders = [];
+            const scan = (where, root) => {
+                if (!root) return;
+                const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) {
+                    if (!/[؀-ۿ]/.test(n.nodeValue)) continue;
+                    if (n.parentElement.closest(AR_RUN_SKIP)) continue;
+                    offenders.push(`${where}: ${n.nodeValue.trim().slice(0, 50)}`);
+                }
+            };
+            setView("alphabet");
+            let captionLetter = null;
+            arabicAlphabet.forEach(l => {
+                selectLetter(l.id);
+                scan("alphabet " + l.id, document.getElementById("view-alphabet"));
+                if (!captionLetter && [...document.querySelectorAll("#letterDetail .articulation-caption")].some(p => p.textContent.includes("أ / إ"))) captionLetter = l.id;
+            });
+            // #letterDetail lives in the letter modal — open it so the caption has layout.
+            let caption = null;
+            if (captionLetter) {
+                openLetterModal(captionLetter);
+                const c = [...document.querySelectorAll("#letterDetail .articulation-caption")].find(p => p.textContent.includes("أ / إ"));
+                const runs = c ? [...c.querySelectorAll("span.ar-run")] : [];
+                const a = runs.find(s => s.textContent === "أ"), b = runs.find(s => s.textContent === "إ");
+                caption = a && b ? { a: a.getBoundingClientRect(), b: b.getBoundingClientRect() } : { missing: runs.map(s => s.textContent) };
+                closeLetterModal();
+            }
+            setView("vocabulary"); setMode("wordbank");
+            vocabulary.forEach(w => { selectVocabWord(w.id); scan("word " + w.id, document.getElementById("wordBankDetail")); });
+            PLACEMENT_SELF_RATE.forEach(sid => { startPlacement(sid); scan("placement " + sid, document.getElementById("placementBody")); exitPlacement("home"); });
+            return { offenders, caption: caption && (caption.missing ? caption : { a: caption.a.left, b: caption.b.left, sameLine: Math.abs(caption.a.top - caption.b.top) < 2 }) };
+        });
+        await context.close();
+        assert(r.offenders.length === 0, `${r.offenders.length} unisolated Arabic text node(s) — e.g. "${r.offenders[0]}"`);
+        assert(r.caption && !r.caption.missing, `articulation caption "(أ / إ)" not isolated as two runs: ${JSON.stringify(r.caption)}`);
+        assert(r.caption.sameLine && r.caption.a > 0, `caption pair not laid out on one line (x=${Math.round(r.caption.a)}, ${Math.round(r.caption.b)})`);
+        assert(r.caption.a < r.caption.b, `expected أ left of إ, got x=${Math.round(r.caption.a)}, ${Math.round(r.caption.b)}`);
+    });
+
     await browser.close();
 
     const failed = results.filter(r => !r.ok);
