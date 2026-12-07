@@ -11,10 +11,10 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
 ## Architecture — read before making changes
 
 - **The shipped app is `index.html` itself** (single file, ~5,000+ lines,
-  zero runtime dependencies, zero runtime dependencies and zero runtime fetches on the
-  signed-out path — nothing loads from a CDN or external API at runtime;
-  the one exception is signed-in cross-device sync, see "Things that must
-  never regress"). A handful of same-origin static files
+  zero runtime dependencies and zero runtime fetches on the signed-out
+  path — nothing loads from a CDN or external API at runtime; the one
+  exception is signed-in cross-device sync, see "Things that must never
+  regress"). A handful of same-origin static files
   sit alongside it (`icons/`, `manifest.json`, `assets/`) — that's fine,
   "no build step / no third-party dependency" is the actual rule, not
   "must literally be one file."
