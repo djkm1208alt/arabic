@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Draft for review. No code yet. D4–D7 and the email-confirmation question are decided (§4). §4.1 spells out how D4 and D7 apply to the data the app actually stores; its proposals, and D8, need confirmation before implementation (§8).
+**Status:** 📝 Scope decided (2026-12-07). No code yet. D1–D8, the email-confirmation question, and §4.1's per-field details are all decided; next is the implementation plan (§8).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 
@@ -49,9 +49,9 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 **D3. Sync model: local-first, then push.** Writes always go to local storage first. Sync then sends them to the server in the background. The UI never waits on the network.
 
-**D4. Conflict rule — DECIDED.** Per-field resolution. Each event carries a Hybrid Logical Clock (HLC). For fields edited by both events, the higher HLC wins. Ties break by the lexicographically larger device ID. Fields edited by only one event survive.
+**D4. Conflict rule — DECIDED.** Per-field resolution. Each event carries a Hybrid Logical Clock (HLC). For fields edited by both events, the higher HLC wins. Ties break by the lexicographically larger device ID. Fields edited by only one event survive. *Refined in §4.1:* single values use this rule as written, set items carry their own clock, and add-only sets, counters and caches follow §4.1's table.
 
-**D5. Sign-up — DECIDED.** Signed-out local progress is uploaded to the new account. If the account already has progress, the local events are treated as a batch and merged via D4.
+**D5. Sign-up — DECIDED.** Signed-out local progress is uploaded to the new account. If the account already has progress, the local events are treated as a batch and merged via D4. *Refined in §4.1:* the account's single values win; study work from both sides merges.
 
 **D6. Invariant — DECIDED.** The CLAUDE.md "zero runtime fetches" rule is replaced by this text:
 
@@ -59,18 +59,18 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 *Done:* CLAUDE.md carries this wording on `main` (PR #60), ahead of any sync code.
 
-**D7. Event log — DECIDED.** Sync a snapshot of derived review state plus the last 30 days of events. If a device has been offline for more than 30 days, it downloads the snapshot and reconciles its unsynced local events via D4. The client compacts at idle when the log since the last snapshot exceeds 90 days or about 10,000 events. Events not yet covered by a durable snapshot are never deleted.
+**D7. Event log — DECIDED.** Sync a snapshot of derived review state plus the last 30 days of events. If a device has been offline for more than 30 days, it downloads the snapshot and reconciles its unsynced local events via D4. The client compacts at idle when the log since the last snapshot exceeds 90 days or about 10,000 events. Events not yet covered by a durable snapshot are never deleted. *Refined in §4.1:* compaction writes a snapshot and keeps events; events are deleted only under storage pressure.
 
-**Email confirmation — DECIDED.** Disabled at launch. `signUp()` returns the user and session immediately, so the D5 upload flow is not interrupted. It can be re-enabled later for account recovery or sensitive operations.
+**Email confirmation — DECIDED.** Disabled at launch. The sign-up call (`POST /auth/v1/signup`, see D8) returns the user and session immediately, so the D5 upload flow is not interrupted. It can be re-enabled later for account recovery or sensitive operations.
 
-**D8. Supabase client — OPEN.** The `signUp()` call above is supabase-js's API, but CLAUDE.md's rule is still "no build step / no third-party dependency", and D6 doesn't change that. Options:
-- **(a) Plain `fetch`, no library — recommended.** Call Supabase Auth (`/auth/v1/signup`, `/auth/v1/token`) and the REST API (`/rest/v1/rpc/...`) directly. The app stores the session and refreshes the token itself. No third-party code, and the CLAUDE.md rule stands unchanged. With email confirmation disabled, the sign-up response already includes the session that D5 needs.
-- **(b) Bundle supabase-js** as a same-origin file under `assets/`, loaded only after sign-in. Less code to write, but it is a third-party dependency, so CLAUDE.md would need its own amendment PR first, as D6 had.
+**D8. Supabase client — DECIDED: plain `fetch`.** CLAUDE.md's rule is "no build step / no third-party dependency", and D6 doesn't change that, so the app uses no Supabase library.
+- **Chosen — plain `fetch`, no library.** Call Supabase Auth (`/auth/v1/signup`, `/auth/v1/token`) and the REST API (`/rest/v1/rpc/...`) directly. The app stores the session and refreshes the token itself. No third-party code, and the CLAUDE.md rule stands unchanged. With email confirmation disabled, the sign-up response already includes the session that D5 needs.
+- **Not chosen — bundled supabase-js** as a same-origin file under `assets/`. Less code to write, but it is a third-party dependency and would have needed its own CLAUDE.md amendment.
 - Loading supabase-js from a CDN is ruled out by D6.
 
-Either way, the project URL and anon key are embedded in `index.html`. That key is public by Supabase's design; RLS is what protects the data.
+The project URL and anon key are embedded in `index.html`. That key is public by Supabase's design; RLS is what protects the data.
 
-### 4.1 How D4 and D7 apply to the stored data — proposed, needs confirmation
+### 4.1 How D4, D5 and D7 apply to the stored data — DECIDED (2026-12-07)
 
 The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is not a log of field edits. Some fields are single values, some are sets that gain and lose items, some are counters, and some are caches recomputed from other data. One "higher HLC wins" rule per whole field would lose study work: if device A completes lesson 3 and device B completes lesson 4, a whole-field rule keeps only one of the two `lessonsCompleted` lists. This section applies D4 at the right level for each field.
 
@@ -97,14 +97,14 @@ The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is no
 
 **Review state.** `foldReviewState()` only folds events newer than `reviewCursor`, so an event that arrives from another device with an older timestamp would be skipped silently. After a merge brings in any event older than the cursor, the client re-folds from the latest snapshot (D7): it starts from the snapshot's per-object state and replays every later event in HLC order. Each object's review state is one unit; its fields (`reps`, `ease`, `intervalD`, `dueDate`, …) are never mixed from two devices. When a device returns after more than 30 days offline, its late events are replayed on top of the newer snapshot. The scheduler depends on order, so for objects both devices studied the result is close to, not exactly, a full replay. This is accepted.
 
-**Where the merge runs.** If each client pulled, merged and then overwrote server rows, two devices syncing at the same moment could overwrite each other's changes. Proposed: the client sends its changes (values and set items with their clocks, plus new events) to one Postgres function, `sync_push`, which applies the rules above in a single transaction and returns the merged state. It runs as the calling user (`security invoker`), so RLS still applies. The client applies the same rules locally; both are checked against one shared set of test cases.
+**Where the merge runs.** If each client pulled, merged and then overwrote server rows, two devices syncing at the same moment could overwrite each other's changes. So the client sends its changes (values and set items with their clocks, plus new events) to one Postgres function, `sync_push`, which applies the rules above in a single transaction and returns the merged state. It runs as the calling user (`security invoker`), so RLS still applies. The client applies the same rules locally; both are checked against one shared set of test cases.
 
-**Sign-up into an account that already has progress (D5).** Values changed while signed out have no clock. Proposed: for single values (`emphasis`, `dailyGoal`, `placementResult`), the account's value wins, and the device's value fills in only where the account has none. That stops a new phone's default settings from overwriting a learner's real ones. Set items from the device count as added at upload time. Counters and events merge with the rules above, so no study work on either side is lost.
+**Sign-up into an account that already has progress (D5).** Values changed while signed out have no clock. For single values (`emphasis`, `dailyGoal`, `placementResult`), the account's value wins, and the device's value fills in only where the account has none. That stops a new phone's default settings from overwriting a learner's real ones. Set items from the device count as added at upload time. Counters and events merge with the rules above, so no study work on either side is lost.
 
-**Compaction (D7).** Proposed details:
+**Compaction (D7).**
 - Signed-out devices never compact. Their IndexedDB log stays unbounded, as today (D2).
 - A snapshot is durable once `sync_push` has stored it and returned.
-- Compaction writes a new snapshot so that replays start from it. **It does not delete events by default.** M21.5's "export your data" (`exportLearnerDataAsJson()`) promises the full interaction history, and the server only keeps 30 days, so deleting local events would silently shrink that export. The 90-day / 10,000-event thresholds then bound replay cost, not storage. *This narrows D7's "compacts" — confirm.*
+- Compaction writes a new snapshot so that replays start from it. **It does not delete events by default.** M21.5's "export your data" (`exportLearnerDataAsJson()`) promises the full interaction history, and the server only keeps 30 days, so deleting local events would silently shrink that export. The 90-day / 10,000-event thresholds then bound replay cost, not storage. This narrows D7's "compacts", as decided.
 - Under storage pressure (an IndexedDB write fails, or `navigator.storage.estimate()` reports the quota nearly used), events covered by a durable snapshot may be deleted oldest first. The export then states the date its history starts from.
 - The server trims events older than 30 days inside `sync_push`, once a stored snapshot covers them. No scheduled job is needed.
 
@@ -138,10 +138,12 @@ The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is no
 
 ## 8. Open items
 
-D4–D7 and the email-confirmation question are decided (§4), and CLAUDE.md carries the D6 wording (PR #60). Each item below needs a yes or a change before implementation:
+None. Decided on 2026-12-07:
 
-1. §4.1's merge rule per field, including per-item tombstones for `lessonsCompleted` and `mastered`.
-2. §4.1's sign-up rule: the account's single values win over a signed-out device's.
-3. §4.1's reading of D7 compaction: snapshot without deleting events; delete only under storage pressure.
-4. §4.1's server-side merge in one `sync_push` function.
-5. D8: plain `fetch` (recommended) or bundled supabase-js.
+1. Each field merges by §4.1's table, with per-item tombstones for `lessonsCompleted` and `mastered`.
+2. On sign-in to an account with progress, the account's single values win; study work merges (§4.1).
+3. Compaction writes snapshots and keeps events; events are deleted only under storage pressure (§4.1).
+4. Merges run server-side in one `sync_push` function, with the same rules on the client for offline merges (§4.1).
+5. D8: plain `fetch`, no Supabase library.
+
+Next: an implementation plan that splits M22 into reviewable PRs.
