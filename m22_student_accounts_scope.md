@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Draft for review. No code yet. Decisions marked **OPEN** need the user's answer before implementation starts.
+**Status:** 📝 Draft for review. No code yet. D4–D7 are decided in principle; the items in §8 must be specified before implementation starts.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 
@@ -49,30 +49,13 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 **D3. Sync model: local-first, then push.** Writes always go to local storage first. Sync then sends them to the server in the background. The UI never waits on the network.
 
-**D4. Conflict rule** — **OPEN.** Two devices can edit the same learner's data while offline. Options:
-- (a) Last write wins, per record. Simple, but can silently drop progress.
-- (b) Merge by event. Store append-only events and derive progress from them, as M19 already does. This matches the existing design but needs the event log on the server.
+**D4. Conflict rule — DECIDED: merge by event, with per-field resolution.** Store append-only events on the server and derive progress from them, as M19 already does. Where two events touch the same field, resolve per field rather than per record. *The exact per-field rule (ordering and tie-break) is not yet specified; it must be written into this doc before implementation.*
 
-*Recommendation:* (b), because the app already derives review state from events. It's more work, though.
+**D5. Sign-up — DECIDED: upload local progress into the new account.** Nobody loses work when they create an account.
 
-**D5. What happens to local progress at sign-up** — **OPEN.** When a signed-out learner creates an account, do they:
-- (a) Upload their local progress into the new account, or
-- (b) Start the account empty?
+**D6. Runtime dependency and network calls — DECIDED in principle: narrower amendment.** The "zero runtime fetches" invariant is amended, but only for signed-in learners, and only for Supabase calls. The signed-out app stays dependency-free and makes no network calls. *The exact wording of the amended invariant is not yet written; it must be drafted and reviewed before implementation.*
 
-*Recommendation:* (a), so nobody loses work when they sign up.
-
-**D6. Runtime dependency and network calls — conflicts with CLAUDE.md** — **OPEN, needs your decision.** CLAUDE.md says "zero runtime dependencies, zero runtime fetches." Syncing needs both:
-- Calls to the Supabase API at runtime.
-- Either the `supabase-js` client (a runtime dependency) or hand-written `fetch` calls to Supabase's REST API.
-
-Options:
-- (a) Amend the invariant: allow Supabase sync calls, and only those, and only for signed-in learners. The offline app stays dependency-free.
-- (b) Hand-write the REST calls with `fetch`, with no library. This still makes runtime fetches, so it still needs (a).
-- (c) Drop server sync and keep local-only. This contradicts the roadmap.
-
-*Recommendation:* (a), with the signed-out path unchanged. The invariant's purpose is an app that works offline and doesn't depend on third parties. Syncing for signed-in learners doesn't break that purpose.
-
-**D7. Event log size** — **OPEN.** The M19.5 event log is unbounded. Syncing all of it may be too heavy for mobile. Options: sync a rolling window, or sync only derived state and keep the raw log local.
+**D7. Event log size — DECIDED: compacted snapshot plus a recent window.** The server holds a compacted snapshot of derived progress plus a window of recent raw events. The full unbounded log stays on-device. *The window size and compaction schedule are not yet set.*
 
 ## 5. Invariants that must not break
 
@@ -101,10 +84,12 @@ Options:
 - Password reset flows beyond Supabase Auth's defaults, unless added to this scope later.
 - Teacher or family accounts.
 
-## 8. Open questions for you
+## 8. Open items
 
-1. **D4:** conflict rule (a) last-write-wins or (b) event merge?
-2. **D5:** on sign-up, upload local progress or start empty?
-3. **D6:** amend the "zero runtime fetches" invariant to allow Supabase sync for signed-in learners?
-4. **D7:** sync the full event log, a rolling window, or only derived state?
-5. Is email confirmation required before sign-in?
+Decided (see §4): D4 merge by event with per-field resolution, D5 upload on sign-up, D6 narrower invariant amendment for signed-in learners only, D7 compacted snapshot plus recent window.
+
+Still to specify before implementation:
+1. **D4:** the per-field resolution rule (ordering and tie-break).
+2. **D6:** the wording of the amended invariant.
+3. **D7:** the recent-window size and the compaction schedule.
+4. Is email confirmation required before sign-in?
