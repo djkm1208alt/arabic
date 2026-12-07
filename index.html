@@ -6295,6 +6295,20 @@ function buildPlacementItems(skillId) {
     const out = { A0: [], A1: [], A2: [] };
     const lexAt = lvl => LEXEMES.filter(l => l.level === lvl);
     const add = (band, cfg) => { if (cfg && out[band]) out[band].push(Object.assign({ _skill: skillId, _band: band }, cfg)); };
+    // Single sentences at a placement level only, as in grammar below: a
+    // B1/B2 text is never asked in an A0–A2 band, and its English meaning is
+    // never a distractor there. Dialogues and paragraphs are left out too —
+    // they run to several screens in the large placement font. One correct
+    // meaning + 3 distinct in-band meanings.
+    // Every sentence strand (grammar too) adds its items in shuffled order: a
+    // band visit asks only its first PLACEMENT_BATCH items, so a fixed order
+    // gave every learner the same sentences in every skill.
+    const sentencesInBand = TEXTS.filter(t => t.textType === "sentence" && PLACEMENT_BANDS.indexOf(t.level) !== -1);
+    const textMeaningOptions = t => {
+        const glosses = new Set([t.en]), distr = [];
+        for (const x of plShuffle(sentencesInBand)) if (distr.length < 3 && !glosses.has(x.en)) { glosses.add(x.en); distr.push(x); }
+        return plShuffle([t].concat(distr)).map(o => ({ label: o.en, correct: o.id === t.id }));
+    };
 
     if (skillId === "vocabulary") {
         for (const band of ["A0", "A1"]) for (const w of plShuffle(lexAt(band)).slice(0, 4))
@@ -6310,10 +6324,8 @@ function buildPlacementItems(skillId) {
             const distr = plShuffle(LEXEMES.filter(l => l.id !== w.id && l.translit !== w.translit)).slice(0, 3);
             add("A1", { arabicPrompt: w.ar, prompt: "How is this word read aloud?", options: plShuffle([w].concat(distr)).map(o => ({ label: o.translit, correct: o.id === w.id })) });
         }
-        for (const t of TEXTS.filter(x => x.level === "A2")) {
-            const distr = plShuffle(TEXTS.filter(x => x.id !== t.id && x.en !== t.en)).slice(0, 3);
-            add("A2", { arabicPrompt: t.reduced || t.vowelled, prompt: "What does this say?", options: plShuffle([t].concat(distr)).map(o => ({ label: o.en, correct: o.id === t.id })) });
-        }
+        for (const t of plShuffle(sentencesInBand.filter(x => x.level === "A2")))
+            add("A2", { _objectId: t.id, arabicPrompt: t.reduced || t.vowelled, prompt: "What does this say?", options: textMeaningOptions(t) });
     }
 
     if (skillId === "grammar") {
@@ -6323,7 +6335,7 @@ function buildPlacementItems(skillId) {
         // same in-band points (never a point that also lists this sentence),
         // one correct answer + 3, like every other placement item.
         const inBand = GRAMMAR_POINTS.filter(g => PLACEMENT_BANDS.indexOf(g.level) !== -1);
-        for (const t of TEXTS) {
+        for (const t of plShuffle(TEXTS)) {
             const owner = GRAMMAR_POINTS.find(g => (g.examples || []).indexOf(t.id) !== -1);
             if (!owner || PLACEMENT_BANDS.indexOf(owner.level) === -1) continue;
             const distr = plShuffle(inBand.filter(g => g.id !== owner.id && g.name !== owner.name && (g.examples || []).indexOf(t.id) === -1)).slice(0, 3);
@@ -6341,17 +6353,13 @@ function buildPlacementItems(skillId) {
             const distr = plShuffle(LEXEMES.filter(l => l.id !== w.id && l.en !== w.en)).slice(0, 3);
             add(band, { audioText: w.ar, prompt: "Listen. What does this word mean?", options: plShuffle([w].concat(distr)).map(o => ({ label: o.en, correct: o.id === w.id })) });
         }
-        for (const t of TEXTS) {
-            const distr = plShuffle(TEXTS.filter(x => x.id !== t.id && x.en !== t.en)).slice(0, 3);
-            add(t.level === "A2" ? "A2" : "A1", { audioText: t.audio || t.vowelled, prompt: "Listen. What does this sentence mean?", options: plShuffle([t].concat(distr)).map(o => ({ label: o.en, correct: o.id === t.id })) });
-        }
+        for (const t of plShuffle(sentencesInBand))
+            add(t.level, { _objectId: t.id, audioText: t.audio || t.vowelled, prompt: "Listen. What does this sentence mean?", options: textMeaningOptions(t) });
     }
 
     if (skillId === "comprehension") {
-        for (const t of TEXTS) {
-            const distr = plShuffle(TEXTS.filter(x => x.id !== t.id && x.en !== t.en)).slice(0, 3);
-            add(t.level === "A2" ? "A2" : "A1", { arabicPrompt: t.unvowelled || t.reduced || t.vowelled, prompt: "What does this say?", options: plShuffle([t].concat(distr)).map(o => ({ label: o.en, correct: o.id === t.id })) });
-        }
+        for (const t of plShuffle(sentencesInBand))
+            add(t.level, { _objectId: t.id, arabicPrompt: t.unvowelled || t.reduced || t.vowelled, prompt: "What does this say?", options: textMeaningOptions(t) });
     }
 
     return out;
@@ -8845,7 +8853,7 @@ function descriptorText(skillId, levelId) {
 }
 
 function startPlacement(onlyStrand) {
-    placementState = { phase: "intro", measured: [], selfRate: [], queue: [], qi: 0, results: {}, run: null };
+    placementState = { phase: "intro", measured: [], selfRate: [], queue: [], qi: 0, results: {}, run: null, askedIds: [] };
     if (onlyStrand) {
         placementState.measured = PLACEMENT_MEASURED.indexOf(onlyStrand) !== -1 ? [onlyStrand] : [];
         placementState.selfRate = PLACEMENT_SELF_RATE.indexOf(onlyStrand) !== -1 ? [onlyStrand] : [];
@@ -8948,7 +8956,7 @@ function placementBeginStrand() {
 /* Evaluate the batch just answered, decide the next band, and load the next
    batch of items. Ends the strand when the walk says done or we run dry. */
 function placementFillBatch() {
-    const r = placementState.run;
+    const st = placementState, r = st.run;
     if (r.batchAsked > 0) {
         r.visited.push(r.bandIdx);
         const step = placementStep(r.bandIdx, r.batchCorrect, r.batchAsked, r.visited, r.topBandIdx);
@@ -8959,10 +8967,15 @@ function placementFillBatch() {
     }
     let guard = 0;
     while (guard++ < PLACEMENT_BANDS.length + 1) {
-        const pool = (r.items[PLACEMENT_BANDS[r.bandIdx]] || []).filter(it => r.used.indexOf(it) === -1);
+        const left = (r.items[PLACEMENT_BANDS[r.bandIdx]] || []).filter(it => r.used.indexOf(it) === -1);
+        // A sentence an earlier skill already asked goes last: seeing it again
+        // gives the answer away (the grammar check even prints its meaning).
+        // It stays as a fallback, so a band never runs dry because of this.
+        const seen = it => !!it._objectId && st.askedIds.indexOf(it._objectId) !== -1;
+        const pool = left.filter(it => !seen(it)).concat(left.filter(seen));
         if (pool.length) {
             r.batch = pool.slice(0, PLACEMENT_BATCH);
-            r.batch.forEach(it => r.used.push(it));
+            r.batch.forEach(it => { r.used.push(it); if (it._objectId) st.askedIds.push(it._objectId); });
             return;
         }
         // nothing left at this band — let the walk decide where to go (or stop)

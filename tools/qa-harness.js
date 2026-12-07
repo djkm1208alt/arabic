@@ -713,6 +713,113 @@ async function main() {
         assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
     });
 
+    // M17 fix — same rule for the sentence items of the reading, listening and
+    // comprehension strands: a B1/B2 text is never filed in an A0–A2 band (it
+    // used to land in A1 as "not A2"), and no distractor is a B1/B2 sentence's
+    // English meaning. Single sentences only — no dialogue or paragraph, as a
+    // prompt or as a distractor. One correct answer + ≤3 distinct distractors.
+    await check("M17 — reading/listening/comprehension placement items are single A0–A2 sentences, ≤4 options each", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const problems = [];
+            const counts = {};
+            const byId = Object.fromEntries(TEXTS.map(t => [t.id, t]));
+            const textGloss = new Set(TEXTS.map(t => t.en));
+            const inBandGloss = new Set(TEXTS.filter(t => t.textType === "sentence" && PLACEMENT_BANDS.indexOf(t.level) !== -1).map(t => t.en));
+            // Distractors are shuffled — sample several builds.
+            for (let run = 0; run < 25; run++) ["reading", "listening", "comprehension"].forEach(strand => {
+                const items = buildPlacementItems(strand);
+                PLACEMENT_BANDS.forEach(band => {
+                    (items[band] || []).forEach(it => {
+                        const opts = it.options || [];
+                        const right = opts.find(o => o.correct);
+                        if (!right || !textGloss.has(right.label)) return;   // a word / syllable item
+                        if (run === 0) counts[`${strand} ${band}`] = (counts[`${strand} ${band}`] || 0) + 1;
+                        const t = byId[it._objectId] || TEXTS.find(x => x.en === right.label);
+                        const where = `${strand} ${band} ${t.id}`;
+                        if (PLACEMENT_BANDS.indexOf(t.level) === -1) problems.push(`${where}: text is ${t.level}`);
+                        else if (t.level !== band) problems.push(`${where}: text is ${t.level}, filed under ${band}`);
+                        if (t.textType !== "sentence") problems.push(`${where}: text is a ${t.textType}`);
+                        if (right.label !== t.en) problems.push(`${where}: right answer is not this text's meaning`);
+                        if (opts.length > 4) problems.push(`${where}: ${opts.length} options`);
+                        if (opts.filter(o => o.correct).length !== 1) problems.push(`${where}: not exactly one correct option`);
+                        if (new Set(opts.map(o => o.label)).size !== opts.length) problems.push(`${where}: duplicate option labels`);
+                        opts.filter(o => !o.correct && !inBandGloss.has(o.label))
+                            .forEach(o => problems.push(`${where}: distractor "${o.label}" is not a single A0–A2 sentence`));
+                    });
+                });
+            });
+            // Banding problems first: they are the regression this guards.
+            const uniq = [...new Set(problems)];
+            const banding = uniq.filter(p => p.indexOf(": text is ") !== -1);
+            return { problems: banding.concat(uniq.filter(p => banding.indexOf(p) === -1)), counts, batch: PLACEMENT_BATCH };
+        });
+        await context.close();
+        assert(r.problems.length === 0, r.problems.slice(0, 20).join(" | "));
+        ["reading A2", "listening A2", "comprehension A1", "comprehension A2"].forEach(k => assert((r.counts[k] || 0) >= r.batch,
+            `${k} has ${r.counts[k] || 0} sentence item(s), fewer than PLACEMENT_BATCH (${r.batch})`));
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
+    // M17 fix — a band visit asks only its first PLACEMENT_BATCH items, and
+    // sentence items used to sit in fixed TEXTS order: every learner got the
+    // same sentences, and reading, grammar, listening and comprehension all
+    // asked the same two at A2 (the grammar prompt even prints the meaning).
+    // Drive full "check everything" placements, answering every question right
+    // so each skill climbs to A2: no sentence may be asked twice in one
+    // placement, and which sentences get asked must vary between placements.
+    await check("M17 — a full placement never asks a sentence twice, and its sentences vary between runs", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const repeats = [], notTop = [], firstCompA2 = new Set(), perRun = [];
+            // A sentence item is tagged with its text id; an untagged one is
+            // matched by its right answer + the Arabic it shows or plays.
+            const sentenceOf = it => {
+                if (it._objectId) return it._objectId;
+                const right = it.options.find(o => o.correct).label, shown = it.arabicPrompt || it.audioText;
+                const t = TEXTS.find(x => x.en === right && [x.vowelled, x.reduced, x.unvowelled, x.audio].indexOf(shown) !== -1);
+                return t ? t.id : null;
+            };
+            for (let run = 0; run < 10; run++) {
+                startPlacement();
+                placementState.phase = "picker";
+                renderPlacement();
+                placementPreset("all");
+                placementBegin();
+                const asked = {};
+                let guard = 0, compA2 = null;
+                while (placementState && placementState.phase === "run" && guard++ < 200) {
+                    const pr = placementState.run, it = pr.batch[0], id = sentenceOf(it);
+                    if (id) {
+                        const where = `${pr.strand} ${it._band}`;
+                        if (asked[id]) repeats.push(`${id}: ${asked[id]}, then ${where}`);
+                        else asked[id] = where;
+                        if (where === "comprehension A2" && !compA2) compA2 = id;
+                    }
+                    const right = it.options.find(o => o.correct).label;
+                    [...document.querySelectorAll("#placementBody .placement-opt")].find(b => b.textContent === right).click();
+                    document.querySelector("#placementBody .placement-next").click();
+                }
+                ["reading", "grammar", "listening", "comprehension"].forEach(s => {
+                    const res = placementState.results[s];
+                    if (!res || res.level !== "A2") notTop.push(`run ${run}: ${s} ended at ${res ? res.level : "nothing"}`);
+                });
+                firstCompA2.add(compA2);
+                perRun.push(Object.keys(asked).length);
+                exitPlacement("home");
+            }
+            return { repeats: [...new Set(repeats)], notTop, firstCompA2: [...firstCompA2], perRun };
+        });
+        await context.close();
+        assert(r.notTop.length === 0, `driver didn't reach A2: ${r.notTop.slice(0, 5).join(" | ")}`);
+        assert(r.repeats.length === 0, `sentence asked twice in one placement: ${r.repeats.slice(0, 10).join(" | ")}`);
+        assert(r.firstCompA2.length >= 2, `every placement asked the same first A2 comprehension sentence: ${r.firstCompA2.join(", ")}`);
+        assert(Math.min(...r.perRun) >= 8, `too few sentence items asked per placement: ${r.perRun.join(", ")}`);
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+    });
+
     // M14.2 in placement — placementRenderItem builds its own option buttons,
     // so it must apply renderMCQ's rule too: mixed-script grammar names render
     // LTR with each Arabic run isolated, e.g. "Demonstratives (هَذَا / هَذِهِ /
@@ -723,9 +830,13 @@ async function main() {
         await gotoApp(page);
         const r = await page.evaluate(() => {
             startPlacement("grammar");
-            const item = placementState.run.batch[0];
             // Distractors are random — pin a set of real in-band mixed-script names.
             const pick = ["gr:demonstratives", "gr:core-prepositions", "gr:root-pattern"].map(id => GRAMMAR_POINTS.find(g => g.id === id));
+            // Items are shuffled too: show one whose answer isn't a pinned name,
+            // so the pinned set always gives 4 distinct options.
+            const run = placementState.run;
+            const item = run.items[PLACEMENT_BANDS[run.bandIdx]].find(it => !pick.some(g => g && g.name === it.options.find(o => o.correct).label));
+            run.batch[0] = item;
             item.options = [{ label: item.options.find(o => o.correct).label, correct: true }]
                 .concat(pick.filter(g => g && g.name !== item.options.find(o => o.correct).label).map(g => ({ label: g.name, correct: false })));
             renderPlacement();
