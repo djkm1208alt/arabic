@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Draft for review. No code yet. D4–D7 are decided in principle; the items in §8 must be specified before implementation starts.
+**Status:** 📝 Draft for review. No code yet. D4–D7 and the email-confirmation question are decided (§4). The items in §8 remain before implementation.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 
@@ -49,13 +49,19 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 **D3. Sync model: local-first, then push.** Writes always go to local storage first. Sync then sends them to the server in the background. The UI never waits on the network.
 
-**D4. Conflict rule — DECIDED: merge by event, with per-field resolution.** Store append-only events on the server and derive progress from them, as M19 already does. Where two events touch the same field, resolve per field rather than per record. *The exact per-field rule (ordering and tie-break) is not yet specified; it must be written into this doc before implementation.*
+**D4. Conflict rule — DECIDED.** Per-field resolution. Each event carries a Hybrid Logical Clock (HLC). For fields edited by both events, the higher HLC wins. Ties break by the lexicographically larger device ID. Fields edited by only one event survive.
 
-**D5. Sign-up — DECIDED: upload local progress into the new account.** Nobody loses work when they create an account.
+**D5. Sign-up — DECIDED.** Signed-out local progress is uploaded to the new account. If the account already has progress, the local events are treated as a batch and merged via D4.
 
-**D6. Runtime dependency and network calls — DECIDED in principle: narrower amendment.** The "zero runtime fetches" invariant is amended, but only for signed-in learners, and only for Supabase calls. The signed-out app stays dependency-free and makes no network calls. *The exact wording of the amended invariant is not yet written; it must be drafted and reviewed before implementation.*
+**D6. Invariant — DECIDED.** The CLAUDE.md "zero runtime fetches" rule is replaced by this text:
 
-**D7. Event log size — DECIDED: compacted snapshot plus a recent window.** The server holds a compacted snapshot of derived progress plus a window of recent raw events. The full unbounded log stays on-device. *The window size and compaction schedule are not yet set.*
+> The signed-out learner path has zero runtime dependencies and performs zero runtime fetches. Core learning and review work fully offline. The only exception is cross-device sync for signed-in learners, which calls Supabase. No signed-out code path may trigger a runtime fetch; any such call violates this invariant.
+
+*Action required:* CLAUDE.md still has the old wording. It must be updated in its own PR, using this text, before any sync code lands.
+
+**D7. Event log — DECIDED.** Sync a snapshot of derived review state plus the last 30 days of events. If a device has been offline for more than 30 days, it downloads the snapshot and reconciles its unsynced local events via D4. The client compacts at idle when the log since the last snapshot exceeds 90 days or about 10,000 events. Events not yet covered by a durable snapshot are never deleted.
+
+**Email confirmation — DECIDED.** Disabled at launch. `signUp()` returns the user and session immediately, so the D5 upload flow is not interrupted. It can be re-enabled later for account recovery or sensitive operations.
 
 ## 5. Invariants that must not break
 
@@ -86,10 +92,7 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 ## 8. Open items
 
-Decided (see §4): D4 merge by event with per-field resolution, D5 upload on sign-up, D6 narrower invariant amendment for signed-in learners only, D7 compacted snapshot plus recent window.
+All of D4–D7 and the email-confirmation question are decided (§4). Remaining before implementation:
 
-Still to specify before implementation:
-1. **D4:** the per-field resolution rule (ordering and tie-break).
-2. **D6:** the wording of the amended invariant.
-3. **D7:** the recent-window size and the compaction schedule.
-4. Is email confirmation required before sign-in?
+1. Update the CLAUDE.md invariant to the D6 wording, in its own PR.
+2. Write the D4 per-field rule and the D7 compaction details into a scope doc section, if they need more than §4 says.
