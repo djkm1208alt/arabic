@@ -11,8 +11,10 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
 ## Architecture — read before making changes
 
 - **The shipped app is `index.html` itself** (single file, ~5,000+ lines,
-  zero runtime dependencies, zero runtime fetches — nothing loads from a
-  CDN or external API at runtime). A handful of same-origin static files
+  zero runtime dependencies and zero runtime fetches on the signed-out
+  path — nothing loads from a CDN or external API at runtime; the one
+  exception is signed-in cross-device sync, see "Things that must never
+  regress"). A handful of same-origin static files
   sit alongside it (`icons/`, `manifest.json`, `assets/`) — that's fine,
   "no build step / no third-party dependency" is the actual rule, not
   "must literally be one file."
@@ -54,7 +56,11 @@ scope doc already exists or is expected first.
 
 - `buildAudioControl()` / `playArabicAudio()` behavior — the audio system
   is explicitly protected across multiple milestones (M13/M15.5).
-- Zero runtime dependencies / zero runtime fetches.
+- The signed-out learner path has zero runtime dependencies and performs zero
+  runtime fetches. Core learning and review work fully offline. The only
+  exception is cross-device sync for signed-in learners, which calls Supabase.
+  No signed-out code path may trigger a runtime fetch; any such call violates
+  this invariant.
 - `content/*.json` schemas — additive changes only unless a scope doc says
   otherwise.
 - The QA/a11y baseline (`npm run qa`, `node tools/a11y-audit.js`) — treat a
