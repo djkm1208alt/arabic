@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). Nothing else is built yet.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -19,7 +19,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | **M22.1** | Server storage and `sync_push` (`supabase/sync.sql`) | — | No. ✅ Applied to the live project; PR #62 |
 | **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No |
 | **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only) |
-| **M22.4** | The sync loop for single values and sets, including the first upload (D5) | M22.2, M22.3 | No (preview flag only) |
+| **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only) |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only) |
 | **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
 
@@ -113,19 +113,20 @@ Done. [supabase/sync.sql](supabase/sync.sql) adds four tables, all with RLS: `pr
 ### 5.2 One network gate (D6)
 - Every Supabase call goes through one function, `supabaseRequest()`, which refuses to run without a session. The one exception is the sign-up and sign-in call. It is made only from the account form's submit handler: the learner choosing to sign in is the first call of D6's signed-in exception.
 - QA check: a signed-out run through the main views makes **zero** requests to `*.supabase.co`. A request listener on every page fails any check that wasn't set up to expect one. This check runs from M22.3 onward.
-- No `sw.js` change is needed: the service worker handles only navigations and the font hosts, and lets every other request through untouched. The QA run confirms it.
+- No `sw.js` change is needed: the service worker handles only navigations and font files, and lets every other request through untouched. The QA run confirms it.
 
 ### 5.3 UI
 - Settings (`openSettings()`, `index.html:5699`) gets an **Account** group.
   - Signed out: one line on what an account does, and a "Sign in or create an account" button. The button opens a dialog with email and password fields and two modes.
-  - Signed in: the email address, a sync status line (M22.4), "Sync now" (M22.4) and "Sign out".
+  - Signed in: the email address, a sync status line (M22.4), "Sync now" (M22.4), "Sign out", and "Delete my account" (M22.4).
+- The sign-up mode says plainly that a forgotten password can't be recovered yet (scope §7).
 - Errors in plain words: wrong email or password, email already registered, password too short, offline, too many attempts.
 - Accessibility:
   - Real `<label>`s, plus `autocomplete="email"`, `current-password` and `new-password`.
   - Errors in an `aria-live` region.
   - 44 px targets, and both themes clean in `tools/a11y-audit.js`, which opens the dialog with the flag set.
 - Sign-in stores the session and creates the device ID. It does **not** create `progress.sync`; that waits for the first merge in M22.4.
-- Sign-out follows the decision in §11.1.
+- Sign-out, in this PR, only clears the session. Clearing the device's learner data (D9) waits for M22.4, where a last sync runs first. Clearing it here, before anything syncs, would destroy a preview tester's only copy.
 
 ### 5.4 Acceptance
 - QA runs sign-up, sign-in, wrong password, token refresh and sign-out against a Playwright route mock of the auth endpoints.
@@ -135,7 +136,7 @@ Done. [supabase/sync.sql](supabase/sync.sql) adds four tables, all with RLS: `pr
 
 ---
 
-## 6. M22.4 — the sync loop: single values and sets
+## 6. M22.4 — the sync loop: single values and sets; sign-out and deletion
 
 ### 6.1 `syncNow()`
 - Single flight: run under `navigator.locks.request("learnArabic-sync")` where available, otherwise an in-tab flag. A change made during a sync schedules one more sync.
@@ -167,11 +168,22 @@ Never awaited by UI code. A failure records `sync.lastError` and retries with ba
 ### 6.5 Settings status line
 - "Synced just now", "Syncing…", "Offline: changes will sync when you're back online" or "Couldn't sync, will retry", next to "Sync now".
 
-### 6.6 Acceptance
+### 6.6 Sign-out (D9)
+- Run `syncNow()`. If it succeeds, clear this device's learner data and the session: the `learnArabic_progress_v1` key, the IndexedDB `learnArabicLocalState` database, `learnArabic_idbBackfillDone_v1` and `learnArabic_session_v1`. The device ID and the HLC key stay; they identify the install, not the learner. Then reload into the fresh signed-out state, which includes onboarding.
+- If the sync fails, say which changes haven't synced, then offer "Cancel" or "Sign out anyway".
+
+### 6.7 Delete my account (D10)
+- Server: a new migration file in `supabase/` adds `public.delete_my_account()`, a `security definer` function with `set search_path = ''`. It deletes from `auth.users` where `id = auth.uid()`, and raises `42501` when there is no signed-in user. Execute is revoked from `public` and `anon` and granted to `authenticated`. The Supabase advisor will flag a security-definer function callable by signed-in users (lint 0029); that is the intent, and the migration's comment says so.
+- Test: extend `sync_push_test.sql` or add a sibling that also rolls back. Deleting learner A must remove A's rows in every table and leave learner B's untouched, and anon must be refused.
+- Client: "Delete my account" in the Account group opens a confirmation dialog. It names what will be deleted and needs a deliberate second action. Then call `POST /rest/v1/rpc/delete_my_account` and clear the device as in §6.6, without the sync step.
+
+### 6.8 Acceptance
 - QA, against an in-memory mock of `sync_push` written from §4.1 (not from the client code), which must itself pass the shared cases:
   - First merge: the account wins single values, and the device's sets are added.
   - Two browser contexts sharing the mock converge.
   - Offline, then online: study in `context.setOffline(true)`, reconnect, and the changes push (criterion 3).
+  - Sign-out: one last sync, then no learner data left on the device. A failed last sync shows the warning and keeps the data on "Cancel".
+  - Account deletion calls the function and clears the device (criterion 9).
 - The shared cases still pass on both runners.
 - A manual two-browser test against the live project.
 - `content:check`, `qa` and the a11y audit are clean.
@@ -219,7 +231,7 @@ Never awaited by UI code. A failure records `sync.lastError` and retries with ba
   - What is stored when signed in: email, progress, events for up to 30 days, and snapshots.
   - Where it is stored: Supabase, EU (Paris).
   - Who can read it: only the learner (RLS).
-  - How to delete it (§11.2).
+  - How to delete it: Settings → Account → Delete my account (D10).
   - Update the "Last updated" date.
 - Supabase dashboard check:
   - Email confirmation still off.
@@ -247,20 +259,17 @@ Never awaited by UI code. A failure records `sync.lastError` and retries with ba
 - **Response size.** `sync_push` returns every field and set item on every call; only events are filtered by `since_hlc`. With about 1,300 ids that is roughly 100 KB of JSON per sync, much less compressed. That's acceptable at a 5-minute cadence. If not, an additive `sync_push` change can filter set items by `hlc > since_hlc`.
 - **Several tabs.** `progress` is one `localStorage` blob that each tab overwrites, which is already the case today. Sync adds clock and refresh-token races, handled by the shared HLC key (§4.2) and `navigator.locks` (§5.1, §6.1).
 - **Shared live project.** Development tests run against the production Supabase project. QA uses mocks; manual tests create accounts that §8 deletes.
-- **Forgotten passwords.** Password reset is out of scope (§7 of the scope). A learner who forgets their password keeps their local copy but loses the server copy. The sign-up dialog should say so plainly.
+- **Forgotten passwords.** Password reset is out of scope (§7 of the scope). A learner who forgets their password keeps their local copy but loses the server copy. The sign-up dialog says so plainly (decided 2026-12-12).
 
-## 11. Open questions (need a decision before the PR that uses them)
+## 11. Decisions (2026-12-12)
 
-1. **What does sign-out do with the local data?** (M22.3.) Today's local data would be uploaded into whichever account signs in next on that device (D5). On a shared device, that's another person's account.
-   - (a) Keep the data as signed-out progress.
-   - (b) Sync one last time, then clear the device's learner data, with a warning if that last sync fails.
-   - (c) Keep it, but never merge it into a *different* account without asking.
+The draft raised four questions, each with a recommendation. All four were accepted, and the scope doc records them.
 
-   **Lean: (b).** It's the usual app pattern, the server keeps the data, and a learner who never signs in never sees it.
-2. **Account deletion.** It isn't in the scope. The data is in the EU, and the privacy policy has to say how to delete it. **Lean: add "Delete my account" in M22.4.** That is one small `security definer` function that deletes the caller's own `auth.users` row; the existing cascades remove everything else. It is a scope addition, so it needs your OK, and the scope doc gets the change.
-3. **Password reset.** It stays out of scope, as decided. **Lean: keep it out, say so at sign-up, and revisit with M23.**
-4. **`lastStudied` format.** **Lean: convert at the sync boundary (§4.5).** The alternative is migrating local storage to ISO dates.
+1. **Sign-out** syncs one last time, then clears the device's learner data, with a warning if that last sync fails (scope D9; §5.3, §6.6). Keeping the data would let the next account to sign in on a shared device absorb it through D5.
+2. **Account deletion** is in scope: "Delete my account" in M22.4, backed by one `security definer` function and the existing cascades (scope D10; §6.7). The data is in the EU, and the privacy policy has to say how to delete it.
+3. **Password reset** stays out of scope. The sign-up dialog says a forgotten password can't be recovered yet (scope §7). Revisit with M23.
+4. **`lastStudied`** is converted at the sync boundary, not migrated on the device (scope §4.1; §4.5).
 
 ## 12. What to build first
 
-M22.2. It makes no requests and has no UI, and it holds the rules every later PR depends on: device ID, HLC, stamping, merge functions and shared cases. M22.3 can go at the same time, since it touches different code. Question 1 has to be answered before M22.3's sign-out ships; question 2 before M22.4.
+M22.2. It makes no requests and has no UI, and it holds the rules every later PR depends on: device ID, HLC, stamping, merge functions and shared cases. M22.3 can go at the same time, since it touches different code. No decision is outstanding.
