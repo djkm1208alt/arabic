@@ -1524,6 +1524,21 @@
     .lang-switch button.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
     .lang-switch button[disabled] { opacity: 0.55; cursor: not-allowed; }
     .modal-note { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+
+    /* M22.3 — Account group (Settings) and the sign-in dialog */
+    .account-text { margin: 0 0 10px; font-size: 14px; }
+    .account-group .modal-note { margin: -4px 0 12px; }
+    .account-modes { margin: 4px 0 14px; }
+    .account-form label { display: block; font-weight: 600; font-size: 14px; margin: 10px 0 6px; }
+    .account-form input {
+        display: block; width: 100%; box-sizing: border-box; min-height: 44px;
+        border: 1.5px solid var(--panel-border); background: var(--bg-2); color: var(--ink);
+        border-radius: var(--radius-md); padding: 10px 12px; font-family: var(--font-body); font-size: 16px;
+    }
+    .account-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .account-error { min-height: 1.2em; margin: 10px 0 4px; color: var(--danger); font-size: 14px; font-weight: 600; }
+    .account-error:empty { margin: 0; min-height: 0; }
+    .account-dialog .modal-actions { flex-wrap: wrap; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
     /* In-lesson quick-switch (above the exercise) */
@@ -5738,6 +5753,9 @@ function openSettings() {
         + `<p class="modal-note">French interface is coming soon (M29). Lesson content already includes French where available.</p>`;
     card.appendChild(langGroup);
 
+    // M22.3 — accounts, behind the preview flag until M22.6.
+    if (isSyncPreview()) card.appendChild(buildAccountGroup());
+
     const actions = document.createElement("div");
     actions.className = "modal-actions";
     actions.innerHTML = `<button class="pill show-btn" type="button" onclick="closeEmphasisModal()">Done</button>`;
@@ -6382,6 +6400,338 @@ function syncDailyTotal(fieldRows, isoDate) {
         if (syncIsObject(r.value) && r.value.date === isoDate && typeof r.value.count === "number") total += r.value.count;
     }
     return total;
+}
+
+/* ============================================================
+   MILESTONE 22.3 — ACCOUNTS (sign-up, sign-in, sign-out over fetch)
+   Plain fetch, no Supabase library (D8). See
+   m22_implementation_scope.md §5.
+
+   - One network gate (D6): every Supabase call goes through
+     supabaseFetch(). supabaseRequest(), the refresh and sign-out
+     all need a stored session; the one call made without one is
+     authWithPassword(), and only the account form's submit
+     handler calls it: the learner choosing to sign in is the first
+     call of the signed-in exception.
+   - The Account group in Settings shows only with the preview
+     flag (`learnArabic_syncPreview` = "1", set by visiting
+     #sync-preview) until M22.6. A signed-out learner without the
+     flag never reaches any of this.
+   - Sign-out here only ends the session. Clearing the device's
+     learner data after a last sync (D9) arrives with M22.4, along
+     with the sync status, "Sync now" and account deletion.
+   ============================================================ */
+const SUPABASE_URL = "https://urhmbqovmllfvxsygone.supabase.co";
+/* The project's publishable key: public by design; RLS protects the data.
+   Never the service_role key. */
+const SUPABASE_KEY = "sb_publishable_pgRfaDMrrTFRieEw2cVHIQ_o6Y2jgUo";
+const SUPABASE_SESSION_KEY = "learnArabic_session_v1";
+const SYNC_PREVIEW_KEY = "learnArabic_syncPreview";
+const AUTH_REFRESH_MARGIN_S = 60;
+
+function isSyncPreview() {
+    return safeStorageGet(SYNC_PREVIEW_KEY) === "1";
+}
+
+function safeStorageRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* storage unavailable */ }
+}
+
+/* #sync-preview turns the account preview on in this browser and
+   #sync-preview-off turns it off; either then drops the hash (keeping the
+   current view's). Returns true when it handled the hash. */
+function handleSyncPreviewHash() {
+    const h = location.hash.slice(1);
+    if (h !== "sync-preview" && h !== "sync-preview-off") return false;
+    if (h === "sync-preview") safeStorageSet(SYNC_PREVIEW_KEY, "1");
+    else safeStorageRemove(SYNC_PREVIEW_KEY);
+    const keep = (typeof currentView === "string" && currentView && currentView !== "home") ? "#" + currentView : "";
+    try { history.replaceState(null, "", location.pathname + location.search + keep); } catch (e) { /* ignore */ }
+    return true;
+}
+
+/* ---- Session (learnArabic_session_v1) ------------------------ */
+
+function authNowS() { return Math.floor(Date.now() / 1000); }
+
+/* The stored session, or null when signed out:
+   { access_token, refresh_token, expires_at (unix s), user: { id, email } } */
+function getSession() {
+    let s = null;
+    try { s = JSON.parse(safeStorageGet(SUPABASE_SESSION_KEY) || "null"); } catch (e) { s = null; }
+    if (!s || typeof s !== "object" || typeof s.access_token !== "string" || typeof s.refresh_token !== "string"
+        || typeof s.expires_at !== "number" || !s.user || typeof s.user.id !== "string") return null;
+    return s;
+}
+
+function isSignedIn() { return getSession() !== null; }
+
+/* Store a session from an auth response (sign-up, sign-in or refresh).
+   Refresh tokens rotate, so the new one always replaces the old. */
+function storeSession(raw, previousUser) {
+    const user = raw.user || previousUser || {};
+    const s = {
+        access_token: raw.access_token,
+        refresh_token: raw.refresh_token,
+        expires_at: typeof raw.expires_at === "number" ? raw.expires_at : authNowS() + (raw.expires_in || 3600),
+        user: { id: user.id, email: user.email || "" },
+    };
+    safeStorageSet(SUPABASE_SESSION_KEY, JSON.stringify(s));
+    return s;
+}
+
+function clearSession() { safeStorageRemove(SUPABASE_SESSION_KEY); }
+
+/* ---- Errors, in plain words ---------------------------------- */
+
+function authError(kind, status, data) {
+    const e = new Error(kind);
+    e.kind = kind; e.status = status || 0; e.data = data || null;
+    return e;
+}
+
+/* Classify a failed sign-up / sign-in response. Supabase Auth answers with
+   { error_code, msg } (older versions: { error, error_description }). */
+function authErrorKind(status, data) {
+    const code = (data && (data.error_code || data.error)) || "";
+    const msg = (data && (data.msg || data.message || data.error_description)) || "";
+    if (status === 429 || /rate_limit/.test(code)) return "rate-limited";
+    if (code === "user_already_exists" || code === "email_exists" || /already (been )?registered/i.test(msg)) return "email-taken";
+    if (code === "weak_password" || /^password should/i.test(msg)) return "weak-password";
+    if (code === "invalid_credentials" || code === "invalid_grant" || /invalid login credentials/i.test(msg)) return "wrong-credentials";
+    if (code === "email_address_invalid" || /email/i.test(msg) && /invalid|valid email/i.test(msg)) return "bad-email";
+    if (code === "signup_disabled" || code === "email_provider_disabled") return "signup-disabled";
+    if (code === "email_not_confirmed") return "confirm-email";
+    return "server";
+}
+
+function authErrorText(err) {
+    const msg = (err && err.data && (err.data.msg || err.data.message)) || "";
+    switch (err && err.kind) {
+        case "missing": return "Enter your email address and a password.";
+        case "network":
+            return (typeof navigator !== "undefined" && navigator.onLine === false)
+                ? "You’re offline. Connect to the internet and try again."
+                : "Couldn’t reach the server. Check your connection and try again.";
+        case "wrong-credentials": return "Wrong email or password.";
+        case "email-taken": return "That email is already registered. Choose “Sign in” instead.";
+        case "weak-password": return /^password should/i.test(msg) ? msg : "That password is too short.";
+        // Supabase also answers email_address_invalid for example/test domains.
+        case "bad-email": return "That email address can’t be used. Check it for typos, or use another one.";
+        case "rate-limited": return "Too many attempts. Wait a few minutes, then try again.";
+        case "signup-disabled": return "New accounts can’t be created right now.";
+        case "confirm-email": return "Check your email to confirm your account, then sign in.";
+        case "session-expired": return "You’ve been signed out. Sign in again.";
+        default: return "Something went wrong on the server. Try again in a moment.";
+    }
+}
+
+/* ---- The network gate ---------------------------------------- */
+
+/* The only place the app talks to Supabase. `apikey` on every call; a
+   Bearer token only when the caller passes the session's access token. */
+async function supabaseFetch(path, opts) {
+    opts = opts || {};
+    const headers = { apikey: SUPABASE_KEY };
+    if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+    if (opts.token) headers.Authorization = "Bearer " + opts.token;
+    let res;
+    try {
+        res = await fetch(SUPABASE_URL + path, {
+            method: opts.method || "POST",
+            headers: headers,
+            body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+            keepalive: !!opts.keepalive,
+        });
+    } catch (e) {
+        throw authError("network");
+    }
+    let data = null;
+    try {
+        const text = await res.text();
+        data = text ? JSON.parse(text) : null;
+    } catch (e) { data = null; }
+    return { status: res.status, ok: res.ok, data: data };
+}
+
+/* Sign up or sign in with email and password. Called only from the account
+   form's submit handler (D6). Email confirmation is off for this project, so
+   sign-up returns a session straight away. Stores the session and creates
+   the device ID; `progress.sync` waits for the first merge (M22.4). */
+async function authWithPassword(mode, email, password) {
+    const path = mode === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
+    const r = await supabaseFetch(path, { body: { email: email, password: password } });
+    if (!r.ok) throw authError(authErrorKind(r.status, r.data), r.status, r.data);
+    if (!r.data || !r.data.access_token || !r.data.user) throw authError(mode === "signup" ? "confirm-email" : "server", r.status, r.data);
+    const s = storeSession(r.data);
+    ensureDeviceId();
+    return s;
+}
+
+/* Swap the refresh token for a new session. One refresh at a time: in this
+   tab via a shared promise, across tabs via navigator.locks where it exists,
+   so two tabs don't spend the same refresh token. Under the lock the stored
+   session is read again, and used as it is if another tab has already
+   refreshed it. A refused refresh token ends the session. */
+let _authRefreshing = null;
+function refreshSession(stale) {
+    if (_authRefreshing) return _authRefreshing;
+    const run = async () => {
+        const current = getSession();
+        if (!current) throw authError("signed-out");
+        if (stale && current.access_token !== stale.access_token && current.expires_at - authNowS() > AUTH_REFRESH_MARGIN_S) return current;
+        const r = await supabaseFetch("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: current.refresh_token } });
+        if (r.ok && r.data && r.data.access_token) return storeSession(r.data, current.user);
+        if (r.status >= 400 && r.status < 500 && r.status !== 429) {
+            const again = getSession();   // another tab may have rotated it meanwhile
+            if (again && again.refresh_token !== current.refresh_token) return again;
+            clearSession();
+            throw authError("session-expired", r.status, r.data);
+        }
+        throw authError(r.status === 429 ? "rate-limited" : "server", r.status, r.data);
+    };
+    const locks = (typeof navigator !== "undefined") && navigator.locks;
+    const p = (locks && typeof locks.request === "function") ? locks.request("learnArabic-auth-refresh", run) : run();
+    _authRefreshing = p.finally(() => { _authRefreshing = null; });
+    return _authRefreshing;
+}
+
+/* D6's gate for every signed-in call (M22.4's sync uses it): refuses to run
+   without a session, refreshes about 60 s before the access token expires,
+   and refreshes once more and retries once after a 401. */
+async function supabaseRequest(path, opts) {
+    opts = opts || {};
+    let s = getSession();
+    if (!s) throw authError("signed-out");
+    if (s.expires_at - authNowS() <= AUTH_REFRESH_MARGIN_S) s = await refreshSession(s);
+    const call = (token) => supabaseFetch(path, { method: opts.method, body: opts.body, token: token, keepalive: opts.keepalive });
+    let r = await call(s.access_token);
+    if (r.status === 401) {
+        s = await refreshSession(s);
+        r = await call(s.access_token);
+    }
+    if (!r.ok) throw authError(r.status === 429 ? "rate-limited" : r.status === 401 ? "unauthorized" : "server", r.status, r.data);
+    return r.data;
+}
+
+/* Sign-out for M22.3: forget the session here at once, and end it on the
+   server, best effort. The device ID stays: it identifies the install. */
+async function authSignOut() {
+    const s = getSession();
+    clearSession();
+    if (s) {
+        try { await supabaseFetch("/auth/v1/logout", { token: s.access_token }); } catch (e) { /* best effort */ }
+    }
+}
+
+/* ---- UI: the Account group and the sign-in dialog ------------ */
+
+function buildAccountGroup() {
+    const g = document.createElement("div");
+    g.className = "modal-pref-group account-group";
+    const label = document.createElement("span");
+    label.className = "modal-pref-label";
+    label.textContent = "Account";
+    g.appendChild(label);
+    const s = getSession();
+    const text = document.createElement("p");
+    text.className = "account-text";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    if (!s) {
+        text.textContent = "An account keeps your progress in step across your devices. It’s optional: everything works without one.";
+        btn.className = "pill show-btn";
+        btn.id = "accountOpenBtn";
+        btn.textContent = "Sign in or create an account";
+        btn.onclick = () => openAccountDialog("signin");
+        g.appendChild(text);
+        g.appendChild(btn);
+    } else {
+        text.append("Signed in as ");
+        const who = document.createElement("strong");
+        who.textContent = s.user.email || "your account";
+        text.appendChild(who);
+        text.append(".");
+        const note = document.createElement("p");
+        note.className = "modal-note";
+        note.textContent = "Preview: your progress doesn’t sync yet. Nothing has been uploaded.";
+        btn.className = "pill next-btn";
+        btn.id = "accountSignOutBtn";
+        btn.textContent = "Sign out";
+        btn.onclick = async () => {
+            btn.disabled = true;
+            await authSignOut();
+            openSettings();
+            const again = document.getElementById("accountOpenBtn");
+            if (again) again.focus();
+        };
+        g.appendChild(text);
+        g.appendChild(note);
+        g.appendChild(btn);
+    }
+    return g;
+}
+
+function openAccountDialog(mode, email) {
+    const signup = mode === "signup";
+    const card = document.createElement("div");
+    card.className = "modal-card account-dialog";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-labelledby", "accountDialogTitle");
+    card.innerHTML =
+        `<div class="modal-head"><h2 id="accountDialogTitle">${signup ? "Create an account" : "Sign in"}</h2>`
+        + `<button class="icon-btn" type="button" aria-label="Close" onclick="closeEmphasisModal()">✕</button></div>`
+        + `<div class="lang-switch account-modes" role="group" aria-label="Sign in or create an account">`
+        + `<button type="button" data-mode="signin" class="${signup ? "" : "active"}" aria-pressed="${signup ? "false" : "true"}">Sign in</button>`
+        + `<button type="button" data-mode="signup" class="${signup ? "active" : ""}" aria-pressed="${signup ? "true" : "false"}">Create account</button></div>`
+        + `<form class="account-form" novalidate>`
+        + `<label for="accountEmail">Email</label>`
+        + `<input id="accountEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>`
+        + `<label for="accountPassword">Password</label>`
+        + `<input id="accountPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" required${signup ? ` aria-describedby="accountPasswordNote"` : ""}>`
+        + (signup ? `<p class="modal-note" id="accountPasswordNote">There’s no password reset yet. If you forget this password you can’t get back into the account. Your progress on this device stays either way.</p>` : "")
+        + `<p class="account-error" id="accountError" role="alert"></p>`
+        + `<div class="modal-actions">`
+        + `<button type="button" class="pill next-btn" id="accountBackBtn">Back</button>`
+        + `<button type="submit" class="pill show-btn" id="accountSubmit">${signup ? "Create account" : "Sign in"}</button>`
+        + `</div></form>`;
+    const form = card.querySelector("form");
+    const emailInput = card.querySelector("#accountEmail");
+    if (email) emailInput.value = email;
+    card.querySelectorAll(".account-modes button").forEach(b => {
+        b.onclick = () => { if (b.dataset.mode !== mode) openAccountDialog(b.dataset.mode, emailInput.value); };
+    });
+    card.querySelector("#accountBackBtn").onclick = () => openSettings();
+    form.addEventListener("submit", (e) => submitAccountForm(e, signup ? "signup" : "signin"));
+    openEmphasisModal(card);
+    emailInput.focus();
+}
+
+/* The account form's submit handler: the only caller of authWithPassword(). */
+async function submitAccountForm(e, mode) {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.elements.email.value.trim();
+    const password = form.elements.password.value;
+    const errorEl = form.querySelector("#accountError");
+    const submit = form.querySelector("#accountSubmit");
+    errorEl.textContent = "";
+    if (!email || !password) { errorEl.textContent = authErrorText({ kind: "missing" }); return; }
+    const label = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = mode === "signup" ? "Creating account…" : "Signing in…";
+    try {
+        await authWithPassword(mode, email, password);
+        openSettings();   // now shows "Signed in as …"
+        const out = document.getElementById("accountSignOutBtn");
+        if (out) out.focus();
+    } catch (err) {
+        if (!document.body.contains(form)) return;   // the dialog was closed meanwhile
+        errorEl.textContent = authErrorText(err);
+        submit.disabled = false;
+        submit.textContent = label;
+    }
 }
 
 /* ============================================================
@@ -9045,10 +9395,14 @@ function initRouter() {
     });
     window.addEventListener("hashchange", () => {
         if (isRouting) return;
+        // M22.3 — #sync-preview / #sync-preview-off toggle the account preview.
+        if (handleSyncPreviewHash()) { if (progress.onboarded) openSettings(); return; }
         setView(location.hash.slice(1) || "home", { fromHash: true });
     });
+    const preview = handleSyncPreviewHash();
     const initial = location.hash.slice(1);
     setView(VIEW_IDS.indexOf(initial) !== -1 ? initial : "home", { fromHash: true });
+    if (preview && progress.onboarded) openSettings();
 }
 
 /* ============================================================

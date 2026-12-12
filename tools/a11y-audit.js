@@ -20,6 +20,12 @@
    QA history. This audit also waits past this app's 0.3s theme-transition
    CSS before measuring, for the same reason.
 
+   Since M22.3 it also audits the account UI (behind the preview flag until
+   M22.6) as four dialog surfaces after the views: the Settings Account
+   group signed out and signed in, and the sign-in dialog in each mode, one
+   with an error showing. Its browser context fails the run on any request
+   to *.supabase.co (D6: signed out, the app never reaches Supabase).
+
    This is advisory QA, not a linter over content or a code path the shipped
    app depends on — see tools/qa-harness.js for the regression battery this
    audit's checks feed into (M14.5).
@@ -43,12 +49,154 @@ const APP_URL = "file://" + path.join(ROOT, "index.html");
 const BREAKPOINTS = [320, 375, 390, 768, 1024, 1280];
 const THEMES = ["light", "dark"];
 const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress"];
+// M22.3 — the account UI (behind the preview flag until M22.6), audited as
+// dialog surfaces after the views. Each opens itself from a fresh state.
+const DIALOG_SURFACES = [
+    { name: "settings: account (signed out)", root: "#emphasisModal .account-group", open: async (page) => {
+        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openSettings(); });
+    } },
+    { name: "account dialog (sign in, with an error)", root: "#emphasisModal", open: async (page) => {
+        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openAccountDialog("signin"); document.getElementById("accountError").textContent = "Wrong email or password."; });
+    } },
+    { name: "account dialog (create account)", root: "#emphasisModal", open: async (page) => {
+        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openAccountDialog("signup"); });
+    } },
+    { name: "settings: account (signed in)", root: "#emphasisModal .account-group", open: async (page) => {
+        await page.evaluate(() => {
+            localStorage.setItem("learnArabic_syncPreview", "1");
+            localStorage.setItem("learnArabic_session_v1", JSON.stringify({ access_token: "a11y", refresh_token: "a11y", expires_at: 4102444800, user: { id: "00000000-0000-4000-8000-000000000000", email: "a.learner.with.a.long.address@example.invalid" } }));
+            openSettings();
+        });
+    } },
+];
+const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;
 const MIN_TARGET_PX = 44;
 const MIN_CONTRAST_NORMAL = 4.5;
 const MIN_CONTRAST_LARGE = 3.0;
 // WCAG's "large text" cutoff: >=24px, or >=18.66px (14pt) if bold.
 const LARGE_TEXT_PX = 24;
 const LARGE_TEXT_BOLD_PX = 18.66;
+
+/* Runs in the page: audits every interactive control and text node under
+   `rootSelector` (a nav view, or since M22.3 a dialog surface). */
+function auditInPage({ MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector }) {
+    function parseColor(str) {
+        const m = str.match(/rgba?\(([^)]+)\)/);
+        if (!m) return null;
+        const parts = m[1].split(",").map(s => parseFloat(s.trim()));
+        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    }
+    // Composite `fg` (with alpha) over `bg` (opaque) -> opaque color.
+    function composite(fg, bg) {
+        const a = fg.a;
+        return {
+            r: fg.r * a + bg.r * (1 - a),
+            g: fg.g * a + bg.g * (1 - a),
+            b: fg.b * a + bg.b * (1 - a),
+            a: 1,
+        };
+    }
+    // Walk from `el` up through ancestors, compositing every
+    // partially/fully-opaque background down onto a base
+    // white canvas, so the result is what a viewer actually sees.
+    function effectiveBackground(el) {
+        const chain = [];
+        let node = el;
+        while (node) {
+            const bg = parseColor(getComputedStyle(node).backgroundColor);
+            if (bg && bg.a > 0) chain.push(bg);
+            node = node.parentElement;
+        }
+        chain.reverse(); // outermost first
+        let acc = { r: 255, g: 255, b: 255, a: 1 }; // page canvas default
+        for (const layer of chain) acc = composite(layer, acc);
+        return acc;
+    }
+    function relLuminance(c) {
+        const chan = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * chan(c.r) + 0.7152 * chan(c.g) + 0.0722 * chan(c.b);
+    }
+    function contrastRatio(c1, c2) {
+        const l1 = relLuminance(c1), l2 = relLuminance(c2);
+        const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
+        return (hi + 0.05) / (lo + 0.05);
+    }
+    function isVisible(el) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return false;
+        const cs = getComputedStyle(el);
+        return cs.visibility !== "hidden" && cs.display !== "none";
+    }
+
+    const targetFindings = [];
+    const activeView = document.querySelector(rootSelector);
+    if (activeView) {
+        const interactive = activeView.querySelectorAll("button, a[href], [role='button'], input, select");
+        for (const el of interactive) {
+            if (!isVisible(el)) continue;
+            // offsetWidth/offsetHeight (the rounded border-box
+            // layout size — what min-width/min-height actually
+            // guarantee) rather than getBoundingClientRect,
+            // which can read ~1px under a flex item's true
+            // layout size inside a scrollable (overflow-x:auto)
+            // flex row due to Chromium sub-pixel positioning —
+            // a measurement artifact, not a real target-size
+            // defect (see UI_BASELINE.md).
+            const w = el.offsetWidth, h = el.offsetHeight;
+            if (w < MIN_TARGET_PX || h < MIN_TARGET_PX) {
+                targetFindings.push({
+                    selector: el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
+                    width: w,
+                    height: h,
+                    text: (el.textContent || "").trim().slice(0, 30),
+                });
+            }
+        }
+    }
+
+    const contrastFindings = [];
+    let textNodeCount = 0;
+    if (activeView) {
+        const walker = document.createTreeWalker(activeView, NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) => (n.textContent && n.textContent.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+        });
+        let node;
+        // Color emoji render from the font's own embedded
+        // palette, not the CSS `color` property — a node that
+        // is emoji only (once whitespace is stripped) has no
+        // meaningful "text color vs background" contrast to
+        // measure, so it's excluded rather than reported as an
+        // uncontrollable false positive. A node that mixes an
+        // emoji with real text (e.g. "🔀 Shuffle") keeps the
+        // real-text portion checked.
+        const EMOJI_RE = /\p{Extended_Pictographic}|️|‍/gu;
+        while ((node = walker.nextNode())) {
+            const el = node.parentElement;
+            if (!el || !isVisible(el)) continue;
+            textNodeCount++;
+            if (node.textContent.replace(EMOJI_RE, "").trim() === "") continue;
+            const cs = getComputedStyle(el);
+            const fg = parseColor(cs.color);
+            if (!fg) continue;
+            const bg = effectiveBackground(el);
+            const ratio = contrastRatio(fg, bg);
+            const fontPx = parseFloat(cs.fontSize);
+            const isBold = parseInt(cs.fontWeight, 10) >= 700;
+            const isLarge = fontPx >= LARGE_TEXT_PX || (isBold && fontPx >= LARGE_TEXT_BOLD_PX);
+            const min = isLarge ? MIN_CONTRAST_LARGE : MIN_CONTRAST_NORMAL;
+            if (ratio < min) {
+                contrastFindings.push({
+                    text: node.textContent.trim().slice(0, 30),
+                    ratio: Math.round(ratio * 100) / 100,
+                    min,
+                    tag: el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
+                });
+            }
+        }
+    }
+
+    return { targetFindings, contrastFindings, targetCount: activeView ? activeView.querySelectorAll("button, a[href], [role='button'], input, select").length : 0, textNodeCount };
+}
 
 async function main() {
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
@@ -59,6 +207,9 @@ async function main() {
     await context.addInitScript(() => {
         try { localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })); } catch (e) { /* storage blocked */ }
     });
+    // M22.3 / D6 — opening the account UI must never reach Supabase.
+    const supabaseRequests = [];
+    await context.route(SUPABASE_RE, (route) => { supabaseRequests.push(route.request().url()); return route.abort(); });
     const page = await context.newPage();
 
     const findings = { touchTargets: [], contrast: [] };
@@ -78,136 +229,39 @@ async function main() {
                 await page.click(`.nav-btn[data-view="${view}"]`);
                 await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
 
-                const result = await page.evaluate(({ MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX }) => {
-                    function parseColor(str) {
-                        const m = str.match(/rgba?\(([^)]+)\)/);
-                        if (!m) return null;
-                        const parts = m[1].split(",").map(s => parseFloat(s.trim()));
-                        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
-                    }
-                    // Composite `fg` (with alpha) over `bg` (opaque) -> opaque color.
-                    function composite(fg, bg) {
-                        const a = fg.a;
-                        return {
-                            r: fg.r * a + bg.r * (1 - a),
-                            g: fg.g * a + bg.g * (1 - a),
-                            b: fg.b * a + bg.b * (1 - a),
-                            a: 1,
-                        };
-                    }
-                    // Walk from `el` up through ancestors, compositing every
-                    // partially/fully-opaque background down onto a base
-                    // white canvas, so the result is what a viewer actually sees.
-                    function effectiveBackground(el) {
-                        const chain = [];
-                        let node = el;
-                        while (node) {
-                            const bg = parseColor(getComputedStyle(node).backgroundColor);
-                            if (bg && bg.a > 0) chain.push(bg);
-                            node = node.parentElement;
-                        }
-                        chain.reverse(); // outermost first
-                        let acc = { r: 255, g: 255, b: 255, a: 1 }; // page canvas default
-                        for (const layer of chain) acc = composite(layer, acc);
-                        return acc;
-                    }
-                    function relLuminance(c) {
-                        const chan = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-                        return 0.2126 * chan(c.r) + 0.7152 * chan(c.g) + 0.0722 * chan(c.b);
-                    }
-                    function contrastRatio(c1, c2) {
-                        const l1 = relLuminance(c1), l2 = relLuminance(c2);
-                        const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
-                        return (hi + 0.05) / (lo + 0.05);
-                    }
-                    function isVisible(el) {
-                        const r = el.getBoundingClientRect();
-                        if (r.width === 0 || r.height === 0) return false;
-                        const cs = getComputedStyle(el);
-                        return cs.visibility !== "hidden" && cs.display !== "none";
-                    }
-
-                    const targetFindings = [];
-                    const activeView = document.querySelector(".view:not([hidden])");
-                    if (activeView) {
-                        const interactive = activeView.querySelectorAll("button, a[href], [role='button'], input, select");
-                        for (const el of interactive) {
-                            if (!isVisible(el)) continue;
-                            // offsetWidth/offsetHeight (the rounded border-box
-                            // layout size — what min-width/min-height actually
-                            // guarantee) rather than getBoundingClientRect,
-                            // which can read ~1px under a flex item's true
-                            // layout size inside a scrollable (overflow-x:auto)
-                            // flex row due to Chromium sub-pixel positioning —
-                            // a measurement artifact, not a real target-size
-                            // defect (see UI_BASELINE.md).
-                            const w = el.offsetWidth, h = el.offsetHeight;
-                            if (w < MIN_TARGET_PX || h < MIN_TARGET_PX) {
-                                targetFindings.push({
-                                    selector: el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
-                                    width: w,
-                                    height: h,
-                                    text: (el.textContent || "").trim().slice(0, 30),
-                                });
-                            }
-                        }
-                    }
-
-                    const contrastFindings = [];
-                    let textNodeCount = 0;
-                    if (activeView) {
-                        const walker = document.createTreeWalker(activeView, NodeFilter.SHOW_TEXT, {
-                            acceptNode: (n) => (n.textContent && n.textContent.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-                        });
-                        let node;
-                        // Color emoji render from the font's own embedded
-                        // palette, not the CSS `color` property — a node that
-                        // is emoji only (once whitespace is stripped) has no
-                        // meaningful "text color vs background" contrast to
-                        // measure, so it's excluded rather than reported as an
-                        // uncontrollable false positive. A node that mixes an
-                        // emoji with real text (e.g. "🔀 Shuffle") keeps the
-                        // real-text portion checked.
-                        const EMOJI_RE = /\p{Extended_Pictographic}|️|‍/gu;
-                        while ((node = walker.nextNode())) {
-                            const el = node.parentElement;
-                            if (!el || !isVisible(el)) continue;
-                            textNodeCount++;
-                            if (node.textContent.replace(EMOJI_RE, "").trim() === "") continue;
-                            const cs = getComputedStyle(el);
-                            const fg = parseColor(cs.color);
-                            if (!fg) continue;
-                            const bg = effectiveBackground(el);
-                            const ratio = contrastRatio(fg, bg);
-                            const fontPx = parseFloat(cs.fontSize);
-                            const isBold = parseInt(cs.fontWeight, 10) >= 700;
-                            const isLarge = fontPx >= LARGE_TEXT_PX || (isBold && fontPx >= LARGE_TEXT_BOLD_PX);
-                            const min = isLarge ? MIN_CONTRAST_LARGE : MIN_CONTRAST_NORMAL;
-                            if (ratio < min) {
-                                contrastFindings.push({
-                                    text: node.textContent.trim().slice(0, 30),
-                                    ratio: Math.round(ratio * 100) / 100,
-                                    min,
-                                    tag: el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
-                                });
-                            }
-                        }
-                    }
-
-                    return { targetFindings, contrastFindings, targetCount: activeView ? activeView.querySelectorAll("button, a[href], [role='button'], input, select").length : 0, textNodeCount };
-                }, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX });
+                const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: ".view:not([hidden])" });
 
                 checkedTargets += result.targetCount;
                 checkedText += result.textNodeCount;
                 for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
                 for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
             }
+
+            for (const surface of DIALOG_SURFACES) {
+                await surface.open(page);
+                await page.waitForSelector(surface.root, { timeout: 5000 });
+                const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: surface.root });
+                checkedTargets += result.targetCount;
+                checkedText += result.textNodeCount;
+                const view = surface.name;
+                for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
+                for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
+                await page.evaluate(() => {
+                    closeEmphasisModal();
+                    localStorage.removeItem("learnArabic_session_v1");
+                    localStorage.removeItem("learnArabic_syncPreview");
+                });
+            }
         }
     }
 
     await browser.close();
 
-    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x ${NAV_VIEWS.length} views.`);
+    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces).`);
+    if (supabaseRequests.length) {
+        console.log(`Supabase requests while signed out (D6): ${supabaseRequests.length} — ${supabaseRequests.join(", ")}`);
+        process.exitCode = 1;
+    }
     console.log("");
     if (findings.touchTargets.length) {
         console.log(`Touch-target findings (< ${MIN_TARGET_PX}x${MIN_TARGET_PX}px): ${findings.touchTargets.length}`);
@@ -235,7 +289,8 @@ async function main() {
         console.log("Contrast: clean — every measured text node meets WCAG AA against its true rendered background.");
     }
 
-    process.exitCode = (findings.touchTargets.length || findings.contrast.length) ? 1 : 0;
+    if (findings.touchTargets.length || findings.contrast.length) process.exitCode = 1;
+    else if (process.exitCode === undefined) process.exitCode = 0;
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
