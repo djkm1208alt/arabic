@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Scope decided (2026-12-07). No code yet. D1–D8, the email-confirmation question, and §4.1's per-field details are all decided; next is the implementation plan (§8).
+**Status:** 📝 Scope decided (2026-12-07). D1–D8, the email-confirmation question, and §4.1's per-field details are all decided. The implementation plan is [m22_implementation_scope.md](m22_implementation_scope.md) (draft, 2026-12-12); M22.1, the server side, is applied to the live project (PR #62).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 
@@ -146,4 +146,4 @@ None. Decided on 2026-12-07:
 4. Merges run server-side in one `sync_push` function, with the same rules on the client for offline merges (§4.1).
 5. D8: plain `fetch`, no Supabase library.
 
-Next: an implementation plan that splits M22 into reviewable PRs.
+Next: the implementation plan, [m22_implementation_scope.md](m22_implementation_scope.md), which splits M22 into six PRs (M22.1–M22.6). Its §11 lists four questions that need decisions before the PRs that use them.
