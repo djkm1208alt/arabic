@@ -252,7 +252,7 @@ Never awaited by UI code. A failure records `sync.lastError` and retries with ba
 - **Additive learner state:** the only changes are `progress.sync`, three new `localStorage` keys created at sign-in, and the IndexedDB `gid` index. Each ships with a before/after check that signed-out data is byte-identical.
 - **Baseline:** `npm run content:check`, `npm run qa` and `node tools/a11y-audit.js` are clean before each PR is marked ready.
 
-**Pre-existing, not M22's to fix:** `index.html` loads Google Fonts on every visit (`<head>`, lines 19–21; `sw.js` caches them; `privacy.html` discloses it). That is already a runtime fetch on the signed-out path, older than D6's wording. The zero-request check in §5.2 targets Supabase, so it doesn't fail on the fonts. Self-hosting the fonts under `assets/` would make D6 literally true. That is a separate change.
+**Pre-existing, fixed separately:** `index.html` loaded Google Fonts on every visit, a runtime fetch on the signed-out path older than D6's wording. PR #64 ([chore_self_host_fonts_scope.md](chore_self_host_fonts_scope.md)) moves the fonts into `assets/fonts/` and adds a QA check that no request leaves the app. Once #64 is merged, §5.2's Supabase check is the only exception left to guard, and it can become stricter: no request to any other host at all while signed out.
 
 ## 10. Risks and known costs
 
