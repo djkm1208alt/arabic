@@ -1517,7 +1517,6 @@ async function main() {
     // with the preview flag set and a returning profile seeded once.
     async function authPage(mock, { preview = true, session = null } = {}) {
         const context = await browser.newContext();
-        await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
         if (mock) await context.route(SUPABASE_RE, mock.handler);
         await context.addInitScript(({ preview, session, SESSION_KEY, PREVIEW_KEY }) => {
             if (sessionStorage.getItem("qaSeeded")) return;
