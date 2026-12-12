@@ -11,6 +11,10 @@ for how it was verified. This directory has no effect on the app today —
 
 - `schema.sql` — tables, triggers, and RLS policies. Apply to a real
   Supabase project.
+- `sync.sql` — M22.1 sync storage (`progress_fields`, `progress_set_items`,
+  `progress_events`, `progress_snapshots`, all with RLS) and the
+  `sync_push(jsonb)` merge function. Apply after `schema.sql`. See "Sync
+  (M22.1)" below.
 - `functions/create-checkout-session/` — client-invoked Edge Function that
   starts a Stripe Checkout session.
 - `functions/stripe-webhook/` — Stripe-invoked Edge Function; the only
@@ -19,6 +23,8 @@ for how it was verified. This directory has no effect on the app today —
   of Supabase's `auth` schema to prove `schema.sql`'s RLS policies against
   a plain local Postgres install. Never apply `testing/mock_auth.sql` to a
   real Supabase project — it already provides `auth.users`/`auth.uid()`.
+  `testing/sync_push_test.sql` is the exception: it is written to run
+  against the live project and rolls itself back.
 
 ## Applying the schema to a real project
 
@@ -90,3 +96,43 @@ psql -d arabic_backend_test -f testing/rls_smoke_test.sql
 A clean run ends with `NOTICE: ALL RLS SMOKE TEST ASSERTIONS PASSED` and
 `NOTICE: CASE_ERROR DERIVATION ASSERTIONS PASSED`; any RLS regression
 raises a `FAIL:` exception instead.
+
+## Sync (M22.1)
+
+`sync.sql` is applied to the live project as migration
+`m22_1_sync_storage_and_sync_push`. The client sends its changes to one
+function, `POST /rest/v1/rpc/sync_push`, which merges them by the rules in
+[../m22_student_accounts_scope.md](../m22_student_accounts_scope.md) §4.1
+in a single transaction and returns the merged state. It runs as the
+caller (`security invoker`), so RLS applies; with no signed-in user it
+raises `42501`.
+
+What the client must match:
+
+- **HLCs** are text, `<15-digit ms>.<6-digit counter>`, for example
+  `001765500000000.000001`. The fixed width is what makes string order
+  equal clock order; the tables reject any other format.
+- **Device IDs** are lowercase `crypto.randomUUID()` strings. Ties are
+  broken by comparing device IDs as text in the database's `en_US.UTF-8`
+  collation. For IDs of one fixed format that order is the same as
+  JavaScript's `<`; for mixed formats it might not be.
+- **`streak`** is one field, `{streak, lastStudied}`, and `lastStudied`
+  must be an ISO date (`YYYY-MM-DD`). Today's app stores `toDateString()`,
+  which doesn't sort, so the client converts it before pushing.
+- **`dailyProgress`** is stored per device as the field
+  `dailyProgress/<deviceId>`. The count shown is the sum of today's entries.
+
+### Testing `sync_push`
+
+`testing/sync_push_test.sql` runs 9 checks: higher HLC wins, HLC tie
+broken by device ID, tombstones, add-only sets, event idempotence,
+trimming, RLS in both directions (plus anon refused), and the special
+single values (`quizBest`, `onboarded`, `nudgeLastShown`, `streak`,
+per-device `dailyProgress`). Run it as `postgres` in the SQL editor or
+with `psql`. It is one DO block that always ends by raising an
+exception, so everything it wrote, including its two `auth.users` rows,
+is rolled back. Read the result from the error message:
+
+```
+SYNC_PUSH_TEST PASS 9/9 (all changes rolled back)
+```
