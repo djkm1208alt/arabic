@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is built (§4.9; PR open). M22.3, auth and the account panel behind the preview flag, is built (§5.5; PR open). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -17,8 +17,8 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | PR | Delivers | Needs | Visible to learners? |
 | --- | --- | --- | --- |
 | **M22.1** | Server storage and `sync_push` (`supabase/sync.sql`) | — | No. ✅ Applied to the live project; PR #62 |
-| **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No. Built (§4.9); PR open |
-| **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). Built (§5.5); PR open |
+| **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No. ✅ Merged (§4.9); PR #65 |
+| **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). ✅ Merged (§5.5); PR #66 |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only) |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only) |
 | **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
@@ -178,6 +178,11 @@ The code is the "MILESTONE 22.3 — ACCOUNTS" block in `index.html`, right after
   - The mock answers the four Auth endpoints the way GoTrue does: rotating refresh tokens, the reuse interval, and `{error_code, msg}` errors. It also serves one fake RPC, `whoami`, to drive `supabaseRequest()`.
   - Seven checks cover the static gate and the preview flag, plus zero requests signed out with the flag on. They also run sign-up, sign-in, nine failure cases, refresh (ahead of expiry, after a 401, three calls at once, two tabs, 429, a refused token) and sign-out (with the server reachable or not).
   - Breaking the code on purpose, 11 ways, made a check fail each time: no preview gate, no early refresh, no 401 retry, no in-tab single flight (caught by a variant without `navigator.locks`, since the lock alone also serialises one tab), refresh token not rotated, a refused refresh keeping the session, sign-out keeping the session, `progress.sync` created at sign-in, no device ID at sign-in, the email set as HTML, and a signed-out `fetch` in Settings.
+- **Live test (§5.4), 2026-12-12.** Run from the local preview (`http://localhost:8000/#sync-preview`), with the service worker active, so it also confirms `sw.js` lets Supabase calls through.
+  - Sign-up returned a session at once, with the email confirmed automatically. The device ID was created; `progress.sync` and the HLC key were not.
+  - On the server: one user, one session, one live refresh token, and no rows in the four sync tables.
+  - Sign-out removed that session on the server too. A password sign-in then created a new session and moved the account's last sign-in time. The device ID stayed the same across both.
+  - The test account (created 2026-12-12 22:44 UTC, the project's only user at the time) is to be deleted before launch (§8).
 - **a11y audit.** `tools/a11y-audit.js` now also audits four account surfaces in both themes at all six widths: the Account group signed out and signed in, and the dialog in each mode, one of them with an error showing. Its context fails the run on any Supabase request.
 
 ---
