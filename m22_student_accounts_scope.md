@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Scope decided (2026-12-07). No code yet. D1–D8, the email-confirmation question, and §4.1's per-field details are all decided; next is the implementation plan (§8).
+**Status:** 📝 Scope decided (2026-12-07). D1–D8, the email-confirmation question, and §4.1's per-field details are all decided. D9 (sign-out) and D10 (account deletion) were added on 2026-12-12. The implementation plan is [m22_implementation_scope.md](m22_implementation_scope.md) (2026-12-12); M22.1, the server side, is applied to the live project (PR #62).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 
@@ -70,6 +70,10 @@ Every table already has RLS (users can only read and write their own rows). The 
 
 The project URL and anon key are embedded in `index.html`. That key is public by Supabase's design; RLS is what protects the data.
 
+**D9. Sign-out — DECIDED (2026-12-12).** Sign-out syncs one last time, then clears this device's learner data and the session. The learner data is the progress key and the IndexedDB event store. The device returns to a fresh signed-out state, and the account's data stays on the server. If the last sync fails, the learner is told which changes haven't synced and can cancel or sign out anyway. Why: if signed-out data were kept, D5 would upload it into whichever account signs in next on that device, and on a shared device that is someone else's account. A learner who never signs in never meets this.
+
+**D10. Account deletion — DECIDED (2026-12-12), added to scope.** A signed-in learner can delete their account from Settings, after a confirmation step. One `security definer` function, `delete_my_account()`, deletes the caller's own `auth.users` row. Every table that holds learner data references `auth.users` with `on delete cascade`, so the cascade removes the rest. Execute is granted to `authenticated` only. Afterwards the device is cleared as in D9. Why: the data is stored in the EU (Paris region), and the privacy policy has to say how a learner deletes it. M23 must revisit this, so that an active Stripe subscription is cancelled before deletion.
+
 ### 4.1 How D4, D5 and D7 apply to the stored data — DECIDED (2026-12-07)
 
 The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is not a log of field edits. Some fields are single values, some are sets that gain and lose items, some are counters, and some are caches recomputed from other data. One "higher HLC wins" rule per whole field would lose study work: if device A completes lesson 3 and device B completes lesson 4, a whole-field rule keeps only one of the two `lessonsCompleted` lists. This section applies D4 at the right level for each field.
@@ -90,7 +94,7 @@ The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is no
 | `onboarded` | Only goes from false to true | `true` wins. |
 | `nudgeLastShown` | ISO date | Later date wins. |
 | `dailyProgress` (`{date, count}`) | Counter that resets each day | Count kept per device for the current date; the shown count is the sum. A later `date` replaces an earlier one. |
-| `streak` + `lastStudied` | Updated together by `bumpStreak()` | Treated as one value: the later `lastStudied` wins, with its `streak`; on the same day, the larger `streak`. Compare as dates — `lastStudied` is a `toDateString()` string, which doesn't sort. Two devices studying on alternate days only extend each other's streak if they sync in between. |
+| `streak` + `lastStudied` | Updated together by `bumpStreak()` | Treated as one value: the later `lastStudied` wins, with its `streak`; on the same day, the larger `streak`. Compare as dates — `lastStudied` is a `toDateString()` string, which doesn't sort. *Decided 2026-12-12:* the device keeps storing `toDateString()`, and the value is converted to the local `YYYY-MM-DD` date only at the sync boundary, so signed-out storage doesn't change. Two devices studying on alternate days only extend each other's streak if they sync in between. |
 | `skillLevels` | Cache, recomputed on load and after lessons | Not merged. Recomputed after every merge; the server copy (`enrollments.skill_levels`) is written for reporting only. |
 | `reviewState` + `reviewCursor` | Cache folded from events by `foldReviewState()` | Not merged field by field — see "Review state" below. |
 | `interactionLog` (400-event ring) and IndexedDB events | Append only | Union by global event ID. |
@@ -120,7 +124,7 @@ The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is no
 
 ## 6. Acceptance criteria
 
-1. A learner can create an account, sign in, and sign out.
+1. A learner can create an account, sign in, and sign out. After sign-out the device holds no learner data from that account (D9).
 2. Progress made on device A appears on device B after both sign in.
 3. With the network off, a signed-in learner can still study. Their changes sync when the network returns.
 4. A signed-out learner's experience is unchanged from today.
@@ -128,12 +132,13 @@ The progress object (`learnArabic_progress_v1`, built by `loadProgress()`) is no
 6. Every table added in this milestone has RLS, with a test that one user can't read another's rows (extend `supabase/testing/rls_smoke_test.sql`).
 7. `npm run content:check`, `npm run qa`, and `node tools/a11y-audit.js` all pass.
 8. Sign-up, sign-in, and sync are tested in a browser, on at least one phone.
+9. A signed-in learner can delete their account, which removes every server row the account owns (D10).
 
 ## 7. Out of scope
 
 - Subscriptions and payment (M23).
 - Progress or dashboard redesign (M24).
-- Password reset flows beyond Supabase Auth's defaults, unless added to this scope later.
+- Password reset flows beyond Supabase Auth's defaults, unless added to this scope later. Confirmed 2026-12-12: the sign-up dialog says plainly that a forgotten password can't be recovered yet. Revisit with M23.
 - Teacher or family accounts.
 
 ## 8. Open items
@@ -146,4 +151,11 @@ None. Decided on 2026-12-07:
 4. Merges run server-side in one `sync_push` function, with the same rules on the client for offline merges (§4.1).
 5. D8: plain `fetch`, no Supabase library.
 
-Next: an implementation plan that splits M22 into reviewable PRs.
+Decided on 2026-12-12, from the implementation plan's open questions:
+
+6. Sign-out syncs once more, then clears the device (D9).
+7. Account deletion is in scope (D10).
+8. Password reset stays out of scope; the sign-up dialog says so (§7).
+9. `lastStudied` is converted at the sync boundary, not migrated on the device (§4.1).
+
+Next: build the implementation plan, [m22_implementation_scope.md](m22_implementation_scope.md), PR by PR (M22.1–M22.6).

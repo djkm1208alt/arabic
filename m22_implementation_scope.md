@@ -1,0 +1,275 @@
+# M22 — Implementation plan (accounts and cross-device sync)
+
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+
+**Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
+
+Line anchors are from `main` at `e69a301`. Treat them as starting points: any earlier edit moves them.
+
+---
+
+## 1. What this is
+
+M22 touches the server, learner state, the network, and the UI. One PR for all of it would be too big to review. Doing it in the wrong order would ship half a feature, because `main` deploys straight to the live site. This plan cuts it into six PRs. Each is reviewable alone, keeps `npm run qa` and the a11y audit clean, and leaves a signed-out learner's app exactly as it is today.
+
+## 2. Sequencing
+
+| PR | Delivers | Needs | Visible to learners? |
+| --- | --- | --- | --- |
+| **M22.1** | Server storage and `sync_push` (`supabase/sync.sql`) | — | No. ✅ Applied to the live project; PR #62 |
+| **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No |
+| **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only) |
+| **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only) |
+| **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only) |
+| **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
+
+**Dark launch.** GitHub Pages builds from `main`, so every merge is live. From M22.3 to M22.5 the account panel is shown only when the preview flag is set: `localStorage["learnArabic_syncPreview"] === "1"`, which visiting `#sync-preview` sets. Learners never see accounts that sync only part of their progress. M22.6 removes the flag.
+
+**Parallel work.** M22.2 and M22.3 don't depend on each other and touch different code. They can be built at the same time.
+
+---
+
+## 3. M22.1 — server storage and `sync_push` ✅
+
+Done. [supabase/sync.sql](supabase/sync.sql) adds four tables, all with RLS: `progress_fields`, `progress_set_items`, `progress_events` and `progress_snapshots`. It also adds `sync_push(jsonb)`, a `security invoker` function that applies §4.1's rules in one transaction and returns the merged state. [supabase/testing/sync_push_test.sql](supabase/testing/sync_push_test.sql) passes 9/9 on the live project and rolls itself back. [supabase/README.md](supabase/README.md) lists the formats the client must match.
+
+**Reconciling the scope's §3 table.** §3 lists homes from M21.9: `lesson_attempts`, `exercise_responses`, `profiles.preferences`. §4.1, decided later, replaces them for sync. Lessons become set items, graded answers become events, and preferences become fields. M22 does not write `lesson_attempts`, `exercise_responses` or `profiles.preferences`; they stay for later reporting work. The one M21.9 table M22 writes is `enrollments`, and only for reporting (M22.4).
+
+---
+
+## 4. M22.2 — client sync core (no network)
+
+**Goal:** everything that decides *what* to sync and *how to merge*, as plain functions with tests. Nothing in this PR makes a request, and nothing runs for a signed-out learner.
+
+### 4.1 Device ID
+- Stored in its own key, `learnArabic_deviceId_v1`. It is created at first sign-in, not at install, so a signed-out profile gains no new keys (D2).
+- `crypto.randomUUID()`, lowercase. Fall back to a v4 UUID built from `crypto.getRandomValues()`: `randomUUID` exists only in secure contexts, and phone testing over `http://<LAN IP>` isn't one.
+- Lowercase UUIDs matter: the database breaks HLC ties by comparing device IDs as text in its `en_US.UTF-8` collation. That order matches JavaScript's `<` only when every ID has the same format (see [supabase/README.md](supabase/README.md)).
+
+### 4.2 Hybrid logical clock
+- Format `<15-digit ms>.<6-digit counter>`, for example `001765500000000.000001`. The tables reject anything else.
+- `hlcNow()` for local writes, `hlcReceive(remote)` for values that arrive from the server. Standard HLC: take the larger of the wall clock and the last HLC; if they're equal, increment the counter, otherwise reset it. If the counter would pass 999999, move the ms forward by 1.
+- The last HLC lives in its own key, `learnArabic_hlc_v1`, and is read and written on every tick, so two tabs on one device share one clock.
+- Clock skew: ignore a received HLC more than 24 hours ahead of the local wall clock when advancing the local clock. Otherwise one device with a wrong clock would win every later write.
+
+### 4.3 `progress.sync` and stamping
+- A new additive sub-object, `progress.sync`. It is `null` while signed out. `loadProgress()` (`index.html:5476`) rebuilds `progress` field by field and drops any key it doesn't list, so it must pass `sync` through.
+- Clock tables in `progress.sync`:
+  - `fields[name]`: `{ hlc, json, pending }`. `json` is the value as last stamped, and it is the baseline for spotting changes.
+  - `items[set][id]`: `{ present, hlc, pending }`. Removes stay here as tombstones (`present: false`) after the id leaves the array.
+- **One hook, not one call per write site.** `saveProgress()` (`index.html:5538`) calls `syncStampChanges()` when `progress.sync` exists. That function compares each synced field and set with its clock table. Any difference gets `hlcNow()` and `pending: true`. This covers every write site found today: `setEmphasis`, `showNudgeCard`, the onboarding handler, `recordPlacement`, `markCard`, `answerQuiz`, `toggleLessonComplete`, `completeLessonRun`, `bumpStreak` and `bumpDailyGoal`. It also covers write sites added later.
+- Merges from the server write the value and its clock together, so the next stamp doesn't mistake them for local edits.
+- Cost: `emitInteraction()` saves after every answer, so the comparison runs often. It covers at most about 1,300 ids in a few sets. Measure it in the QA run. If it shows up, mark sets dirty at their write sites instead.
+
+**What syncs, under which server name:**
+
+| Local | Server | Rule (§4.1) |
+| --- | --- | --- |
+| `emphasis`, `dailyGoal`, `placementResult` | same names | Higher HLC wins, ties by device ID |
+| `quizBest` / `onboarded` / `nudgeLastShown` | same names | Larger / `true` / later date wins |
+| `streak` + `lastStudied` | `streak` = `{streak, lastStudied}` | Later date wins; same day, larger streak |
+| `dailyProgress` | `dailyProgress/<deviceId>` | Per device; the shown count is today's sum |
+| `lessonsCompleted`, `mastered` | set items | Per-item clock, tombstones |
+| `practiceLessonsCompleted`, `objectsIntroduced`, `nudgesDismissed` | set items | Add-only |
+| `skillLevels` | — (and `enrollments` for reporting, M22.4) | Not synced; recomputed by `refreshSkillLevels()` |
+| `reviewState`, `reviewCursor`, `interactionLog` | events and snapshots | M22.5 |
+
+### 4.4 Client merge rules
+- `mergeField(name, local, incoming)` and `mergeItem(set, local, incoming)` are pure functions with the same rules as `sync_push`. The client uses them for two things: applying a sync response on top of edits made while the request was in flight, and the first upload (D5).
+
+### 4.5 Dates
+- `lastStudied` and `dailyProgress.date` stay `toDateString()` strings on the device, so signed-out storage doesn't change. They are converted only at the sync boundary: `toSyncDate()` gives `YYYY-MM-DD` and `fromSyncDate()` turns it back.
+- Convert with the **local** calendar date, not `toISOString()`. `toISOString()` gives the UTC date, which would move a streak day for a learner far from UTC. Parse the `toDateString()` form with a fixed pattern rather than `new Date(string)`, whose handling of non-ISO strings varies between browsers.
+- Not chosen: migrating local storage to ISO dates. It would be cleaner, but it changes signed-out data and needs its own migration and display changes, for no learner-visible gain.
+
+### 4.6 Shared test cases (acceptance criterion 5)
+- `supabase/testing/sync_cases.json`. Each case has a starting row, a list of pushes, and the expected row. M22.2 covers a single value, a set item with a remove, and a per-device counter. M22.5 adds the review-state re-fold.
+- Client runner: a `tools/qa-harness.js` check that loads the cases and runs them through `mergeField`/`mergeItem` in the page.
+- Server runner: `tools/sync-cases-to-sql.js` writes a DO block in the style of `sync_push_test.sql` (it always raises, so it rolls back), to run on the live project.
+
+### 4.7 RLS smoke test (acceptance criterion 6)
+- Extend `supabase/testing/rls_smoke_test.sql` to the four sync tables, run locally with `mock_auth.sql`, `schema.sql` and `sync.sql`. `sync_push_test.sql` already covers RLS on the live project; this is the local check the scope asks for.
+
+### 4.8 Acceptance
+- No visible change. A signed-out QA run ends with the same stored `learnArabic_progress_v1` JSON as before this PR, and no new `localStorage` keys.
+- The shared cases pass on both runners.
+- `npm run content:check`, `npm run qa` and `node tools/a11y-audit.js` are clean.
+
+---
+
+## 5. M22.3 — auth and the account panel (preview flag)
+
+### 5.1 Auth over plain `fetch` (D8)
+- Two constants: `SUPABASE_URL` and `SUPABASE_KEY`, the project's publishable key (`sb_publishable_…`). This is the key the scope calls the "anon key". It is public by design; RLS protects the data. It is never the `service_role` key.
+- Endpoints:
+  - `POST /auth/v1/signup` and `POST /auth/v1/token?grant_type=password`, each with `{email, password}`.
+  - `POST /auth/v1/token?grant_type=refresh_token`.
+  - `POST /auth/v1/logout`, best effort.
+- Headers: `apikey` on every call, plus `Authorization: Bearer <access_token>` on REST calls.
+- Email confirmation is off (verified 2026-12-12: `mailer_autoconfirm: true`), so sign-up returns a session straight away.
+- The session lives in `learnArabic_session_v1`: `{access_token, refresh_token, expires_at, user: {id, email}}`.
+- Refresh about 60 s before `expires_at`, or once after a 401. Refresh tokens rotate, so always store the new one. Run refreshes under `navigator.locks` where it exists, so two tabs don't both spend the same refresh token.
+
+### 5.2 One network gate (D6)
+- Every Supabase call goes through one function, `supabaseRequest()`, which refuses to run without a session. The one exception is the sign-up and sign-in call. It is made only from the account form's submit handler: the learner choosing to sign in is the first call of D6's signed-in exception.
+- QA check: a signed-out run through the main views makes **zero** requests to `*.supabase.co`. A request listener on every page fails any check that wasn't set up to expect one. This check runs from M22.3 onward.
+- No `sw.js` change is needed: the service worker handles only navigations and font files, and lets every other request through untouched. The QA run confirms it.
+
+### 5.3 UI
+- Settings (`openSettings()`, `index.html:5699`) gets an **Account** group.
+  - Signed out: one line on what an account does, and a "Sign in or create an account" button. The button opens a dialog with email and password fields and two modes.
+  - Signed in: the email address, a sync status line (M22.4), "Sync now" (M22.4), "Sign out", and "Delete my account" (M22.4).
+- The sign-up mode says plainly that a forgotten password can't be recovered yet (scope §7).
+- Errors in plain words: wrong email or password, email already registered, password too short, offline, too many attempts.
+- Accessibility:
+  - Real `<label>`s, plus `autocomplete="email"`, `current-password` and `new-password`.
+  - Errors in an `aria-live` region.
+  - 44 px targets, and both themes clean in `tools/a11y-audit.js`, which opens the dialog with the flag set.
+- Sign-in stores the session and creates the device ID. It does **not** create `progress.sync`; that waits for the first merge in M22.4.
+- Sign-out, in this PR, only clears the session. Clearing the device's learner data (D9) waits for M22.4, where a last sync runs first. Clearing it here, before anything syncs, would destroy a preview tester's only copy.
+
+### 5.4 Acceptance
+- QA runs sign-up, sign-in, wrong password, token refresh and sign-out against a Playwright route mock of the auth endpoints.
+- The zero-request check passes.
+- One manual sign-up and sign-in against the live project, with the test account noted for deletion before launch.
+- `content:check`, `qa` and the a11y audit are clean.
+
+---
+
+## 6. M22.4 — the sync loop: single values and sets; sign-out and deletion
+
+### 6.1 `syncNow()`
+- Single flight: run under `navigator.locks.request("learnArabic-sync")` where available, otherwise an in-tab flag. A change made during a sync schedules one more sync.
+- Push every pending field and item: `POST /rest/v1/rpc/sync_push` with the body `{"p": {fields, set_items, since_hlc}}`.
+- Apply the response with `mergeField`/`mergeItem`, writing values and clocks together. Then call `refreshSkillLevels()` and re-render the current view.
+- An entry's `pending` flag clears only if its HLC hasn't changed since the push began. An edit made during the request stays pending.
+- After each successful sync, upsert `enrollments` (`course_slug` `arabic-core`, `skill_levels`, `placement_result`) for reporting only. The app never reads it back.
+
+### 6.2 When it runs
+- Right after sign-in (the first merge, §6.3).
+- On load, when signed in.
+- 30 s after the last `saveProgress()`.
+- On the `online` event.
+- On `visibilitychange` to hidden, with `keepalive: true`. Keepalive limits the body to 64 KB, so send at most that and leave the rest pending.
+- Every 5 minutes while the page is visible.
+
+Never awaited by UI code. A failure records `sync.lastError` and retries with backoff, from 30 s up to a 5-minute cap. If the server is down or the project is paused, sync behaves as if the device were offline.
+
+### 6.3 The first merge (D5)
+- It is pull-first. Call `sync_push` with an empty payload to read the account, then:
+  - **Single values** (`emphasis`, `dailyGoal`, `placementResult`): the account's value wins where it has one. Where it has none, stamp the device's value with `hlcNow()` and push it. This stops a new phone's defaults from overwriting real settings.
+  - **Set items** from the device count as added now: stamp them all with `hlcNow()`, as §4.1 says.
+  - **`quizBest`, `onboarded`, `nudgeLastShown`, `streak` and `dailyProgress/<deviceId>`**: push them stamped. Their rules depend on the values, not the clocks, so no study work is lost on either side.
+- Then `progress.sync` is created, and stamping runs from then on.
+
+### 6.4 Today's goal count
+- `todaysGoalCount()` (`index.html:8638`), when signed in, adds today's entries from other devices (`dailyProgress/<otherDeviceId>` rows whose date is today) to this device's count. Signed out, it is unchanged.
+
+### 6.5 Settings status line
+- "Synced just now", "Syncing…", "Offline: changes will sync when you're back online" or "Couldn't sync, will retry", next to "Sync now".
+
+### 6.6 Sign-out (D9)
+- Run `syncNow()`. If it succeeds, clear this device's learner data and the session: the `learnArabic_progress_v1` key, the IndexedDB `learnArabicLocalState` database, `learnArabic_idbBackfillDone_v1` and `learnArabic_session_v1`. The device ID and the HLC key stay; they identify the install, not the learner. Then reload into the fresh signed-out state, which includes onboarding.
+- If the sync fails, say which changes haven't synced, then offer "Cancel" or "Sign out anyway".
+
+### 6.7 Delete my account (D10)
+- Server: a new migration file in `supabase/` adds `public.delete_my_account()`, a `security definer` function with `set search_path = ''`. It deletes from `auth.users` where `id = auth.uid()`, and raises `42501` when there is no signed-in user. Execute is revoked from `public` and `anon` and granted to `authenticated`. The Supabase advisor will flag a security-definer function callable by signed-in users (lint 0029); that is the intent, and the migration's comment says so.
+- Test: extend `sync_push_test.sql` or add a sibling that also rolls back. Deleting learner A must remove A's rows in every table and leave learner B's untouched, and anon must be refused.
+- Client: "Delete my account" in the Account group opens a confirmation dialog. It names what will be deleted and needs a deliberate second action. Then call `POST /rest/v1/rpc/delete_my_account` and clear the device as in §6.6, without the sync step.
+
+### 6.8 Acceptance
+- QA, against an in-memory mock of `sync_push` written from §4.1 (not from the client code), which must itself pass the shared cases:
+  - First merge: the account wins single values, and the device's sets are added.
+  - Two browser contexts sharing the mock converge.
+  - Offline, then online: study in `context.setOffline(true)`, reconnect, and the changes push (criterion 3).
+  - Sign-out: one last sync, then no learner data left on the device. A failed last sync shows the warning and keeps the data on "Cancel".
+  - Account deletion calls the function and clears the device (criterion 9).
+- The shared cases still pass on both runners.
+- A manual two-browser test against the live project.
+- `content:check`, `qa` and the a11y audit are clean.
+
+---
+
+## 7. M22.5 — events, snapshots, review state
+
+### 7.1 Global event IDs
+- `emitInteraction()` (`index.html:5805`), when signed in, adds `hlc` and `gid = <deviceId>:<hlc>` to the event, in both `interactionLog` and the IndexedDB mirror.
+- IndexedDB goes from version 1 to 2 (`safeIdbOpen()`, `index.html:5857`), adding a unique `gid` index. The change is additive: old rows without a `gid` just aren't in the index.
+- At first sign-in, backfill `hlc` and `gid` on every stored event: the HLC comes from `ts`, with the counter separating events in the same millisecond.
+
+### 7.2 Push and pull
+- Push own events not yet pushed, in chunks of about 500.
+- First upload (D7): if the device has more than 30 days of history, push a snapshot of the review state folded from the events older than 30 days, plus the last 30 days of events. Otherwise push all events.
+- Union the pulled events into IndexedDB by `gid`, and into `interactionLog`, sorted by `ts` and kept to 400. `since_hlc` becomes the largest HLC received.
+
+### 7.3 Re-fold
+- Split the per-event step out of `foldReviewState()` (`index.html:6037`) into a pure `foldEvents(state, events)`. The signed-out path calls it exactly as today. Verify with a before/after byte-compare of `reviewState` on a seeded log, as M14 did for `migrateMastered`.
+- A re-fold is needed when:
+  - a merge brings in an event with `ts` at or before `reviewCursor`, or
+  - the server returns a snapshot newer than the one this device last folded from.
+- To re-fold, start from the latest snapshot's state and replay every known later event in HLC order. Then set `reviewCursor`. If the re-fold included this device's own late events, push a new snapshot, so the other devices get the result. §4.1 accepts that this is close to, not exactly, a full replay.
+- Add the re-fold case to `sync_cases.json`. Its server half, events after the snapshot and trimming, is already covered by `sync_push_test.sql` check 6.
+
+### 7.4 Compaction and storage pressure (D7 as narrowed by §4.1)
+- At idle (`requestIdleCallback`), when the events since the last snapshot span more than 90 days or number more than 10,000: fold and push a snapshot. Local events are kept, and the server trims its own copy.
+- Under storage pressure (an IndexedDB write fails, or `navigator.storage.estimate()` reports over 90% of quota): delete local events covered by a durable snapshot, oldest first. Record `sync.historyStartsAt`.
+- `exportLearnerDataAsJson()` (`index.html:9610`) adds `historyStartsAt` when it is set, so the export says where its history begins (scope §5).
+
+### 7.5 Acceptance
+- Two browser contexts against the mock end with the same `reviewState`, both for objects only one device studied and for objects both studied.
+- The signed-out byte-compare passes.
+- The export still contains the full local history.
+- `content:check`, `qa` and the a11y audit are clean.
+
+---
+
+## 8. M22.6 — launch
+
+- Remove the preview flag. The Account group shows for everyone.
+- **Rewrite `privacy.html`.** Today it says there are no accounts and no server. The new text covers:
+  - Accounts are optional, and signed-out use is unchanged.
+  - What is stored when signed in: email, progress, events for up to 30 days, and snapshots.
+  - Where it is stored: Supabase, EU (Paris).
+  - Who can read it: only the learner (RLS).
+  - How to delete it: Settings → Account → Delete my account (D10).
+  - Update the "Last updated" date.
+- Supabase dashboard check:
+  - Email confirmation still off.
+  - Minimum password length.
+  - Auth rate limits.
+  - Site URL set to `https://djkm1208alt.github.io/arabic/`.
+- Delete the test accounts made during M22.3–M22.5.
+- **Two-device test (criterion 8)** on the live site: desktop and a phone. Cover sign-up, sign-in on the second device, progress showing up both ways, and offline study on the phone then sync.
+- Close the M22 row in ROADMAP, and set the scope's status to done.
+
+---
+
+## 9. Cross-cutting rules (every PR)
+
+- **D2 / D6:** nothing new runs for a signed-out learner. The zero-request check (§5.2) is part of `npm run qa` from M22.3 on.
+- **No dependencies:** plain `fetch`, no Supabase library, no build step (D8).
+- **Audio untouched:** no change to `buildAudioControl()` or `playArabicAudio()`.
+- **Additive learner state:** the only changes are `progress.sync`, three new `localStorage` keys created at sign-in, and the IndexedDB `gid` index. Each ships with a before/after check that signed-out data is byte-identical.
+- **Baseline:** `npm run content:check`, `npm run qa` and `node tools/a11y-audit.js` are clean before each PR is marked ready.
+
+**Pre-existing, fixed separately:** `index.html` loaded Google Fonts on every visit, a runtime fetch on the signed-out path older than D6's wording. PR #64 ([chore_self_host_fonts_scope.md](chore_self_host_fonts_scope.md)) moves the fonts into `assets/fonts/` and adds a QA check that no request leaves the app. Once #64 is merged, §5.2's Supabase check is the only exception left to guard, and it can become stricter: no request to any other host at all while signed out.
+
+## 10. Risks and known costs
+
+- **Response size.** `sync_push` returns every field and set item on every call; only events are filtered by `since_hlc`. With about 1,300 ids that is roughly 100 KB of JSON per sync, much less compressed. That's acceptable at a 5-minute cadence. If not, an additive `sync_push` change can filter set items by `hlc > since_hlc`.
+- **Several tabs.** `progress` is one `localStorage` blob that each tab overwrites, which is already the case today. Sync adds clock and refresh-token races, handled by the shared HLC key (§4.2) and `navigator.locks` (§5.1, §6.1).
+- **Shared live project.** Development tests run against the production Supabase project. QA uses mocks; manual tests create accounts that §8 deletes.
+- **Forgotten passwords.** Password reset is out of scope (§7 of the scope). A learner who forgets their password keeps their local copy but loses the server copy. The sign-up dialog says so plainly (decided 2026-12-12).
+
+## 11. Decisions (2026-12-12)
+
+The draft raised four questions, each with a recommendation. All four were accepted, and the scope doc records them.
+
+1. **Sign-out** syncs one last time, then clears the device's learner data, with a warning if that last sync fails (scope D9; §5.3, §6.6). Keeping the data would let the next account to sign in on a shared device absorb it through D5.
+2. **Account deletion** is in scope: "Delete my account" in M22.4, backed by one `security definer` function and the existing cascades (scope D10; §6.7). The data is in the EU, and the privacy policy has to say how to delete it.
+3. **Password reset** stays out of scope. The sign-up dialog says a forgotten password can't be recovered yet (scope §7). Revisit with M23.
+4. **`lastStudied`** is converted at the sync boundary, not migrated on the device (scope §4.1; §4.5).
+
+## 12. What to build first
+
+M22.2. It makes no requests and has no UI, and it holds the rules every later PR depends on: device ID, HLC, stamping, merge functions and shared cases. M22.3 can go at the same time, since it touches different code. No decision is outstanding.
