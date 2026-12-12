@@ -53,7 +53,6 @@ const LARGE_TEXT_BOLD_PX = 18.66;
 async function main() {
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
     const context = await browser.newContext();
-    await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
     // M28 — seed a returning "both" profile so the first-run onboarding overlay
     // never blocks the audit's nav clicks. Emphasis "both" is the default state.
     await context.addInitScript(() => {
