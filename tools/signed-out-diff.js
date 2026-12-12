@@ -34,7 +34,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
-const { walkActiveLessonToCompletion, EXTERNAL_FONT_RE, NAV_VIEWS } = require("./qa-harness.js");
+const { walkActiveLessonToCompletion, NAV_VIEWS } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const REF = process.argv[2] || "origin/main";
@@ -56,7 +56,6 @@ const SEED_PROFILE = {
 
 async function runSession(browser, file) {
     const context = await browser.newContext({ timezoneId: "Asia/Riyadh" });
-    await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
     await context.addInitScript((seed) => {
         let a = 22;
         Math.random = function () {   // mulberry32

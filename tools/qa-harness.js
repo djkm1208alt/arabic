@@ -1256,7 +1256,6 @@ async function main() {
     for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "America/Santiago", "UTC"]) {
         await check(`M22.2 — toSyncDate/fromSyncDate use the local calendar date (${timezoneId})`, async () => {
             const context = await browser.newContext({ timezoneId });
-            await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
             const page = await context.newPage();
             await gotoApp(page);
             const r = await page.evaluate(() => {
@@ -1403,4 +1402,4 @@ async function main() {
 // lesson walker without running it.
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { walkActiveLessonToCompletion, EXTERNAL_FONT_RE, NAV_VIEWS };
+module.exports = { walkActiveLessonToCompletion, NAV_VIEWS };
