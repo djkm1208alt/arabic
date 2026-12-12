@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is built (§4.9; PR open). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is built (§4.9; PR open). M22.3, auth and the account panel behind the preview flag, is built (§5.5; PR open). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -18,7 +18,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | --- | --- | --- | --- |
 | **M22.1** | Server storage and `sync_push` (`supabase/sync.sql`) | — | No. ✅ Applied to the live project; PR #62 |
 | **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No. Built (§4.9); PR open |
-| **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only) |
+| **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). Built (§5.5); PR open |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only) |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only) |
 | **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
@@ -153,6 +153,32 @@ The code is the "MILESTONE 22 — SYNC CORE" block in `index.html`, after the M1
 - The zero-request check passes.
 - One manual sign-up and sign-in against the live project, with the test account noted for deletion before launch.
 - `content:check`, `qa` and the a11y audit are clean.
+
+### 5.5 As built (M22.3)
+The code is the "MILESTONE 22.3 — ACCOUNTS" block in `index.html`, right after the sync core. These details were settled while building it:
+- **The key travels only as `apikey`.** Publishable keys aren't JWTs: Supabase rejects one sent as `Authorization: Bearer` ("Invalid JWT"). `Authorization` carries only the learner's access token. `SUPABASE_KEY` is the project's `default` publishable key.
+- **One `fetch()` in the whole app.** `supabaseFetch()` holds the only `fetch(` call in `index.html`. Its four callers are `authWithPassword()`, `refreshSession()`, `supabaseRequest()` and `authSignOut()`. Only the first runs without a stored session, and only the account form's submit handler calls it. A static QA check holds all of this: exactly one `fetch(`, inside `supabaseFetch()`; no `XMLHttpRequest`, `sendBeacon`, `WebSocket` or `EventSource`; `authWithPassword()` called only from `submitAccountForm()`; the key is `sb_publishable_…`.
+- **The preview flag.** `#sync-preview` sets `learnArabic_syncPreview`, and `#sync-preview-off` removes it. Either way the hash is dropped (keeping the current view's own hash), and Settings opens if the learner is past onboarding. Both work on first load and on a hash change.
+- **Refresh.** About 60 s before `expires_at`, or once after a 401, then one retry. One refresh at a time: in a tab, callers share one promise; across tabs, the refresh runs under `navigator.locks` (`learnArabic-auth-refresh`). Under the lock the stored session is read again, and used as it is if another tab has already refreshed it.
+  - Cross-tab `localStorage` is eventually consistent (§4.9), so the second tab can still read the old token and spend it. Supabase's refresh-token reuse interval (10 s by default) answers a just-rotated token with the current session, so both tabs end on the same live session. The QA mock models this.
+  - A 4xx answer to a refresh (other than 429) ends the session, unless another tab has rotated it meanwhile. A 429 or a 5xx keeps the session and reports an error.
+  - A 401 on the retry is reported as `unauthorized` and keeps the session; M22.4 decides what to do with it.
+- **Errors in plain words**, from Supabase Auth's `error_code`: `invalid_credentials` → "Wrong email or password."; `user_already_exists`/`email_exists` → already registered; `weak_password` → the server's own message ("Password should be at least 6 characters."); `email_address_invalid` → the address can't be used; `signup_disabled`/`email_provider_disabled` → new accounts can't be created right now; any `*rate_limit*` or 429 → too many attempts; a failed `fetch` → offline (when `navigator.onLine` is false) or can't reach the server; anything else → a server error. Live Auth also answers `email_address_invalid` for example and test domains, so that message says the address can't be used, not that it isn't an email address.
+- **The UI.**
+  - The Account group sits at the end of Settings, above "Done", and only with the flag.
+  - Signed out: one sentence on what an account does, and the "Sign in or create an account" button.
+  - Signed in: "Signed in as" the email (set as text, never as HTML), a note that the preview doesn't sync yet and nothing has been uploaded, and "Sign out". The status line, "Sync now" and "Delete my account" arrive with M22.4.
+  - The dialog has a "Sign in" / "Create account" toggle (`aria-pressed`). Switching keeps the typed email and drops the password. "Back" returns to Settings.
+  - Focus goes to the email field when the dialog opens, to "Sign out" after signing in, and back to the sign-in button after signing out.
+- **Sign-out** forgets the session on the device first, then calls `/auth/v1/logout` best effort. The device ID and all learner data stay; D9's clearing waits for M22.4's last sync.
+- **Signed in, M22.3 makes no request on its own.** Nothing syncs until M22.4. The QA run reloads a signed-in page and checks that no request goes out.
+- **`sw.js` is unchanged.** Its `fetch` handler returns at once for anything that isn't a navigation, `index.html` or a font host, so Supabase calls go straight to the network. The QA harness loads the app from `file://`, where no service worker registers.
+- **QA.**
+  - Every browser context the battery creates gets a route on `*.supabase.co` that records and aborts. A request it catches fails whichever check was running. Checks that expect requests install their own mock, which takes precedence.
+  - The mock answers the four Auth endpoints the way GoTrue does: rotating refresh tokens, the reuse interval, and `{error_code, msg}` errors. It also serves one fake RPC, `whoami`, to drive `supabaseRequest()`.
+  - Seven checks cover the static gate and the preview flag, plus zero requests signed out with the flag on. They also run sign-up, sign-in, nine failure cases, refresh (ahead of expiry, after a 401, three calls at once, two tabs, 429, a refused token) and sign-out (with the server reachable or not).
+  - Breaking the code on purpose, 11 ways, made a check fail each time: no preview gate, no early refresh, no 401 retry, no in-tab single flight (caught by a variant without `navigator.locks`, since the lock alone also serialises one tab), refresh token not rotated, a refused refresh keeping the session, sign-out keeping the session, `progress.sync` created at sign-in, no device ID at sign-in, the email set as HTML, and a signed-out `fetch` in Settings.
+- **a11y audit.** `tools/a11y-audit.js` now also audits four account surfaces in both themes at all six widths: the Account group signed out and signed in, and the dialog in each mode, one of them with an error showing. Its context fails the run on any Supabase request.
 
 ---
 

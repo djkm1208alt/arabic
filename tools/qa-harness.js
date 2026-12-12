@@ -50,10 +50,21 @@ const grepFilter = grepIdx !== -1 ? args[grepIdx + 1] : null;
 /* Small test runner                                                        */
 /* -------------------------------------------------------------------------- */
 const results = [];
+// M22.3 — every context the battery creates gets a guard on *.supabase.co
+// (see main()). A check that expects such requests installs its own mock
+// route, which takes precedence; any request the guard catches fails the
+// check that was running.
+const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;
+const unexpectedSupabase = [];
+let currentCheck = null;
 async function check(name, fn) {
     if (grepFilter && !name.includes(grepFilter)) return;
+    currentCheck = name;
+    const guardBefore = unexpectedSupabase.length;
     try {
         await fn();
+        const caught = unexpectedSupabase.slice(guardBefore);
+        if (caught.length) throw new Error(`${caught.length} unexpected request(s) to Supabase: ${caught.map(c => c.url).join(", ")}`);
         results.push({ name, ok: true });
         console.log(`  PASS  ${name}`);
     } catch (e) {
@@ -219,6 +230,18 @@ async function main() {
     // (headless-shell is not present) — launch it explicitly rather than
     // via Playwright's default resolution.
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
+
+    // M22.3 / D6 — the zero-request guard on every context this battery
+    // creates. Signed out, the app must never reach Supabase.
+    const newContextUnguarded = browser.newContext.bind(browser);
+    browser.newContext = async (opts) => {
+        const ctx = await newContextUnguarded(opts);
+        await ctx.route(SUPABASE_RE, (route) => {
+            unexpectedSupabase.push({ check: currentCheck, url: route.request().url() });
+            return route.abort();
+        });
+        return ctx;
+    };
 
     await check("app loads with zero console/page errors", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
@@ -1388,6 +1411,464 @@ async function main() {
         assert(r.bigFirst === 1300, `expected 1300 new ids stamped, got ${r.bigFirst}`);
         console.log(`        stamping cost, ~1,300 ids, no change: ${r.avgMs.toFixed(3)} ms per save (JSON.stringify(progress): ${r.stringifyMs.toFixed(3)} ms)`);
         assert(r.avgMs < 5, `syncStampChanges() takes ${r.avgMs.toFixed(2)} ms per save on ~1,300 ids; mark sets dirty at their write sites instead (§4.3)`);
+    });
+
+
+    /* ---------------------------------------------------------------------- */
+    /* M22.3 — accounts: auth over fetch, the network gate, the Account panel  */
+    /* ---------------------------------------------------------------------- */
+    const INDEX_SRC = fs.readFileSync(INDEX_HTML, "utf8");
+    const keyMatch = INDEX_SRC.match(/const SUPABASE_KEY = "([^"]+)";/);
+    const APP_SUPABASE_KEY = keyMatch ? keyMatch[1] : null;
+    const SESSION_KEY = "learnArabic_session_v1";
+    const DEVICE_KEY = "learnArabic_deviceId_v1";
+    const PREVIEW_KEY = "learnArabic_syncPreview";
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+    // An in-memory stand-in for Supabase Auth, served through a Playwright
+    // route. It follows GoTrue's answers: rotating refresh tokens, with an
+    // immediately reused parent token answered by the current session (the
+    // reuse interval), and { error_code, msg } errors. One fake RPC,
+    // /rest/v1/rpc/whoami, lets the checks drive supabaseRequest().
+    function makeAuthMock(opts = {}) {
+        const m = {
+            users: new Map(),          // email -> { id, email, password }
+            calls: [],                 // every request, in order
+            seq: 0,
+            access: new Map(),         // access token -> { user, valid }
+            refresh: new Map(),        // refresh token -> { user, state: "active"|"used", child }
+            force: {},                 // path -> { status, body } | "abort"
+            refreshDelayMs: 0,
+        };
+        for (const u of opts.users || []) m.users.set(u.email, { id: u.id || `00000000-0000-4000-8000-${String(m.users.size + 1).padStart(12, "0")}`, email: u.email, password: u.password });
+        m.issue = (user) => {
+            m.seq++;
+            const at = `at-${m.seq}`, rt = `rt-${m.seq}`;
+            m.access.set(at, { user, valid: true });
+            m.refresh.set(rt, { user, state: "active", child: null });
+            return { access_token: at, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: rt, user: { id: user.id, email: user.email, aud: "authenticated", role: "authenticated" } };
+        };
+        m.seed = (email, password) => {
+            const u = { id: `00000000-0000-4000-8000-${String(m.users.size + 1).padStart(12, "0")}`, email, password };
+            m.users.set(email, u);
+            return m.issue(u);
+        };
+        const json = (route, status, body) => route.fulfill({ status, contentType: "application/json", body: body === undefined ? "" : JSON.stringify(body) });
+        const err = (route, status, code, msg) => json(route, status, { code: status, error_code: code, msg });
+        m.handler = async (route) => {
+            const req = route.request();
+            const url = new URL(req.url());
+            const key = url.pathname + url.search;
+            let body = null;
+            try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch (e) { body = "unparseable"; }
+            const h = req.headers();
+            m.calls.push({ path: key, method: req.method(), body, apikey: h.apikey || null, auth: h.authorization || null });
+            const forced = m.force[key] || m.force[url.pathname];
+            if (forced === "abort") return route.abort();
+            if (forced) return json(route, forced.status, forced.body);
+            if (req.method() !== "POST") return err(route, 405, "method_not_allowed", "POST only");
+            if (h.apikey !== APP_SUPABASE_KEY) return json(route, 401, { message: "No API key found in request" });
+            if (url.pathname === "/auth/v1/signup") {
+                if (!body || typeof body.email !== "string" || body.email.indexOf("@") < 1) return err(route, 400, "email_address_invalid", `Email address "${body && body.email}" is invalid`);
+                if (typeof body.password !== "string" || body.password.length < 6) return json(route, 422, { code: 422, error_code: "weak_password", msg: "Password should be at least 6 characters.", weak_password: { reasons: ["length"] } });
+                if (m.users.has(body.email)) return err(route, 422, "user_already_exists", "User already registered");
+                const u = { id: `00000000-0000-4000-8000-${String(m.users.size + 1).padStart(12, "0")}`, email: body.email, password: body.password };
+                m.users.set(u.email, u);
+                return json(route, 200, m.issue(u));
+            }
+            if (key === "/auth/v1/token?grant_type=password") {
+                const u = body && m.users.get(body.email);
+                if (!u || u.password !== body.password) return err(route, 400, "invalid_credentials", "Invalid login credentials");
+                return json(route, 200, m.issue(u));
+            }
+            if (key === "/auth/v1/token?grant_type=refresh_token") {
+                if (m.refreshDelayMs) await new Promise(r => setTimeout(r, m.refreshDelayMs));
+                const t = body && m.refresh.get(body.refresh_token);
+                if (!t) return err(route, 400, "refresh_token_not_found", "Invalid Refresh Token: Refresh Token Not Found");
+                if (t.state === "used") {
+                    // GoTrue's reuse interval: the parent of the active token
+                    // gets the active session back instead of a revocation.
+                    const child = t.child && m.refresh.get(t.child.refresh_token);
+                    if (child && child.state === "active") { m.reused = (m.reused || 0) + 1; return json(route, 200, t.child); }
+                    return err(route, 400, "refresh_token_already_used", "Invalid Refresh Token: Already Used");
+                }
+                t.state = "used";
+                const next = m.issue(t.user);
+                t.child = next;
+                return json(route, 200, next);
+            }
+            if (url.pathname === "/auth/v1/logout") {
+                const a = h.authorization && m.access.get(h.authorization.replace(/^Bearer /, ""));
+                if (a) a.valid = false;
+                return route.fulfill({ status: 204, body: "" });
+            }
+            if (url.pathname === "/rest/v1/rpc/whoami") {
+                const a = h.authorization && m.access.get(h.authorization.replace(/^Bearer /, ""));
+                if (!a || !a.valid) return json(route, 401, { code: "PGRST301", message: "JWT expired" });
+                return json(route, 200, { user_id: a.user.id, token: h.authorization.replace(/^Bearer /, "") });
+            }
+            return json(route, 404, { message: "not mocked: " + key });
+        };
+        m.paths = () => m.calls.map(c => c.path);
+        return m;
+    }
+
+    // A context whose Supabase traffic goes to `mock` (overriding the guard),
+    // with the preview flag set and a returning profile seeded once.
+    async function authPage(mock, { preview = true, session = null } = {}) {
+        const context = await browser.newContext();
+        if (mock) await context.route(SUPABASE_RE, mock.handler);
+        await context.addInitScript(({ preview, session, SESSION_KEY, PREVIEW_KEY }) => {
+            if (sessionStorage.getItem("qaSeeded")) return;
+            sessionStorage.setItem("qaSeeded", "1");
+            localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] }));
+            if (preview) localStorage.setItem(PREVIEW_KEY, "1");
+            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        }, { preview, session, SESSION_KEY, PREVIEW_KEY });
+        const page = await context.newPage();
+        const pageErrors = [];
+        page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
+        await page.goto(APP_URL, { waitUntil: "load" });
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        return { context, page, pageErrors };
+    }
+    const storageSnapshot = (page) => page.evaluate(() => {
+        const o = {};
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
+        return o;
+    });
+    // A session as the app stores it, from a mock-issued one.
+    const storedSession = (s, expiresAt) => ({ access_token: s.access_token, refresh_token: s.refresh_token, expires_at: expiresAt === undefined ? s.expires_at : expiresAt, user: { id: s.user.id, email: s.user.email } });
+    async function openAccountDialog(page, mode) {
+        await page.click("#settingsToggle");
+        await page.click("#accountOpenBtn");
+        await page.waitForSelector("#accountEmail");
+        if (mode === "signup") {
+            await page.click('.account-modes button[data-mode="signup"]');
+            await page.waitForSelector("#accountPasswordNote");
+        }
+    }
+    async function submitAccount(page, email, password) {
+        await page.fill("#accountEmail", email);
+        await page.fill("#accountPassword", password);
+        await page.click("#accountSubmit");
+    }
+    const errorText = async (page) => {
+        await page.waitForFunction(() => {
+            const e = document.getElementById("accountError");
+            const b = document.getElementById("accountSubmit");
+            return e && e.textContent.trim() !== "" && b && !b.disabled;
+        }, null, { timeout: 5000 });
+        return page.textContent("#accountError");
+    };
+
+    await check("M22.3 / D6: the app has one fetch() call, in supabaseFetch(); authWithPassword() is called only by the form; the key is publishable", async () => {
+        assert(APP_SUPABASE_KEY && /^sb_publishable_/.test(APP_SUPABASE_KEY), `SUPABASE_KEY is not a publishable key: ${APP_SUPABASE_KEY}`);
+        assert(!/service_role/.test(INDEX_SRC.replace(/Never the service_role key\./g, "")), "index.html mentions service_role outside the key comment");
+        const fetches = [...INDEX_SRC.matchAll(/\bfetch\(/g)].length;
+        assert(fetches === 1, `expected exactly one fetch( call in index.html (supabaseFetch), found ${fetches}`);
+        const fnStart = INDEX_SRC.indexOf("async function supabaseFetch(");
+        const fnEnd = INDEX_SRC.indexOf("\n}\n", fnStart);
+        const fetchAt = INDEX_SRC.search(/\bfetch\(/);
+        assert(fnStart > 0 && fetchAt > fnStart && fetchAt < fnEnd, "the one fetch( call is not inside supabaseFetch()");
+        for (const banned of ["XMLHttpRequest", "sendBeacon", "new WebSocket", "EventSource("]) assert(!INDEX_SRC.includes(banned), `index.html uses ${banned}`);
+        const pwCalls = [...INDEX_SRC.matchAll(/\bauthWithPassword\((?!\))/g)].length;   // skips "authWithPassword()" in comments
+        assert(pwCalls === 2, `authWithPassword( should appear twice (definition + the form's submit handler), found ${pwCalls}`);
+        const submitStart = INDEX_SRC.indexOf("async function submitAccountForm(");
+        const callAt = INDEX_SRC.indexOf("await authWithPassword(");
+        assert(submitStart > 0 && callAt > submitStart, "authWithPassword() is called outside submitAccountForm()");
+        // Every other Supabase call needs a session: supabaseFetch( appears only
+        // in its definition, authWithPassword, refreshSession, supabaseRequest
+        // and authSignOut.
+        const sfCalls = [...INDEX_SRC.matchAll(/\bsupabaseFetch\((?!\))/g)].length;
+        assert(sfCalls === 5, `supabaseFetch( should appear 5 times (definition + 4 callers), found ${sfCalls}`);
+    });
+
+    await check("M22.3: the Account group shows only with the preview flag; #sync-preview turns it on, #sync-preview-off off", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await page.click("#settingsToggle");
+        await page.waitForSelector("#emphasisModal");
+        assert(await page.locator(".account-group").count() === 0, "Account group shown without the preview flag");
+        await page.keyboard.press("Escape");
+        await page.click('.nav-btn[data-view="learn"]');
+        await page.goto(APP_URL + "#sync-preview");
+        await page.waitForSelector("#emphasisModal .account-group #accountOpenBtn", { timeout: 5000 });
+        let st = await page.evaluate((k) => ({ flag: localStorage.getItem(k), hash: location.hash, view: currentView }), PREVIEW_KEY);
+        assert(st.flag === "1", `#sync-preview did not set the flag: ${st.flag}`);
+        assert(st.hash === "#learn" && st.view === "learn", `#sync-preview should give back the current view's hash: ${JSON.stringify(st)}`);
+        // A fresh load straight into #sync-preview (the initial route).
+        await page.goto("about:blank");
+        await page.goto(APP_URL + "#sync-preview");
+        await page.waitForSelector("#emphasisModal .account-group", { timeout: 5000 });
+        st = await page.evaluate(() => ({ hash: location.hash, view: currentView }));
+        assert(st.hash === "" && st.view === "home", `initial #sync-preview should land on home without the hash: ${JSON.stringify(st)}`);
+        await page.goto(APP_URL + "#sync-preview-off");
+        await page.waitForFunction((k) => localStorage.getItem(k) === null, PREVIEW_KEY, { timeout: 5000 });
+        await page.waitForSelector("#emphasisModal");
+        assert(await page.locator(".account-group").count() === 0, "Account group still shown after #sync-preview-off");
+        const keys = await page.evaluate(() => Object.keys(localStorage).sort());
+        assert(!keys.includes(SESSION_KEY) && !keys.includes(DEVICE_KEY), `the preview flag alone created account keys: ${keys}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "preview flag");
+        await context.close();
+    });
+
+    await check("M22.3 / D6: signed out with the preview on, every view, Settings and the account dialog make zero Supabase requests", async () => {
+        const seen = [];
+        const { context, page, pageErrors } = await authPage(null);
+        context.on("request", (req) => { if (SUPABASE_RE.test(req.url())) seen.push(req.url()); });
+        for (const view of NAV_VIEWS) {
+            await page.click(`.nav-btn[data-view="${view}"]`);
+            await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+        }
+        // Visiting views already rewrites progress (skillLevels); the M22.2
+        // signed-out diff covers that path. From here on, Settings and the
+        // account dialog must change nothing at all.
+        await page.waitForTimeout(300);
+        const before = await storageSnapshot(page);
+        await openAccountDialog(page, "signin");
+        await page.fill("#accountEmail", "nobody@example.invalid");
+        await page.fill("#accountPassword", "not-submitted");
+        await page.click('.account-modes button[data-mode="signup"]');
+        assert(await page.inputValue("#accountEmail") === "nobody@example.invalid", "switching modes dropped the typed email");
+        assert(await page.inputValue("#accountPassword") === "", "switching modes kept the password");
+        await page.click("#accountBackBtn");
+        await page.waitForSelector("#emphasisModal .account-group");
+        await page.keyboard.press("Escape");
+        // Missing fields: an error, and still no request.
+        await openAccountDialog(page, "signin");
+        await page.click("#accountSubmit");
+        assert((await page.textContent("#accountError")).includes("Enter your email"), "empty form gave no plain-words error");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(200);
+        assert(seen.length === 0, `signed out, the app requested Supabase: ${seen.join(", ")}`);
+        const after = await storageSnapshot(page);
+        const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(k => before[k] !== after[k]);
+        assert(JSON.stringify(after) === JSON.stringify(before), "signed out, Settings and the account dialog changed localStorage: " + changed.map(k => `${k}: ${String(before[k]).slice(0, 200)} -> ${String(after[k]).slice(0, 200)}`).join(" | "));
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.3: sign-up stores the session and the device ID, leaves progress byte-identical, creates no progress.sync", async () => {
+        const mock = makeAuthMock();
+        const { context, page, pageErrors } = await authPage(mock);
+        const before = await storageSnapshot(page);
+        await openAccountDialog(page, "signup");
+        const a11y = await page.evaluate(() => {
+            const card = document.querySelector("#emphasisModal .modal-card");
+            return {
+                role: card.getAttribute("role"), modal: card.getAttribute("aria-modal"), title: document.getElementById(card.getAttribute("aria-labelledby")).textContent,
+                emailLabel: !!document.querySelector('label[for="accountEmail"]'), pwLabel: !!document.querySelector('label[for="accountPassword"]'),
+                emailAc: document.getElementById("accountEmail").getAttribute("autocomplete"), pwAc: document.getElementById("accountPassword").getAttribute("autocomplete"),
+                alert: document.getElementById("accountError").getAttribute("role"), focus: document.activeElement && document.activeElement.id,
+                note: document.getElementById("accountPasswordNote").textContent,
+                pressed: document.querySelector('.account-modes button[data-mode="signup"]').getAttribute("aria-pressed"),
+            };
+        });
+        assert(a11y.role === "dialog" && a11y.modal === "true" && a11y.title === "Create an account", `dialog semantics: ${JSON.stringify(a11y)}`);
+        assert(a11y.emailLabel && a11y.pwLabel && a11y.emailAc === "email" && a11y.pwAc === "new-password", `labels/autocomplete: ${JSON.stringify(a11y)}`);
+        assert(a11y.alert === "alert" && a11y.focus === "accountEmail" && a11y.pressed === "true", `error region/focus/mode: ${JSON.stringify(a11y)}`);
+        assert(/no password reset/i.test(a11y.note), `sign-up must say a forgotten password can't be recovered: ${a11y.note}`);
+        await submitAccount(page, "learner@example.invalid", "correct horse");
+        await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+        assert(await page.evaluate(() => document.activeElement && document.activeElement.id) === "accountSignOutBtn", "focus did not move to Sign out");
+        assert((await page.textContent(".account-group")).includes("learner@example.invalid"), "Settings does not show the signed-in email");
+        assert(mock.calls.length === 1, `expected one request, got ${JSON.stringify(mock.paths())}`);
+        const c = mock.calls[0];
+        assert(c.path === "/auth/v1/signup" && c.method === "POST" && c.apikey === APP_SUPABASE_KEY && c.auth === null, `sign-up request: ${JSON.stringify(c)}`);
+        assert(c.body && c.body.email === "learner@example.invalid" && c.body.password === "correct horse" && Object.keys(c.body).length === 2, `sign-up body: ${JSON.stringify(c.body)}`);
+        const after = await storageSnapshot(page);
+        const s = JSON.parse(after[SESSION_KEY] || "null");
+        const issued = mock.refresh.get("rt-1");
+        assert(s && s.access_token === "at-1" && s.refresh_token === "rt-1" && typeof s.expires_at === "number" && issued
+            && s.user.id === issued.user.id && s.user.email === "learner@example.invalid", `stored session: ${after[SESSION_KEY]}`);
+        assert(UUID_RE.test(after[DEVICE_KEY] || ""), `device ID not created at sign-up: ${after[DEVICE_KEY]}`);
+        assert(after["learnArabic_progress_v1"] === before["learnArabic_progress_v1"], "sign-up changed learnArabic_progress_v1");
+        assert(!("sync" in JSON.parse(after["learnArabic_progress_v1"])), "sign-up created progress.sync (that waits for the first merge, M22.4)");
+        const added = Object.keys(after).filter(k => !(k in before)).sort();
+        assert(JSON.stringify(added) === JSON.stringify([DEVICE_KEY, SESSION_KEY].sort()), `sign-up created unexpected keys: ${added}`);
+        // A reload keeps the session; signed in, the app makes no request on its own yet (M22.4 adds sync).
+        await page.reload({ waitUntil: "load" });
+        await page.waitForSelector("#view-home:not([hidden])");
+        await page.click("#settingsToggle");
+        await page.waitForSelector("#accountSignOutBtn");
+        assert(mock.calls.length === 1, `signed in, the app made requests on its own: ${JSON.stringify(mock.paths())}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.3: sign-in, and each failure in plain words (wrong password, email taken, weak password, bad email, rate limit, offline, server down)", async () => {
+        const mock = makeAuthMock({ users: [{ email: "known@example.invalid", password: "right-password" }] });
+        const { context, page, pageErrors } = await authPage(mock);
+        const fail = [];
+        async function attempt(mode, email, password, expectRe, label) {
+            await openAccountDialog(page, mode);
+            await submitAccount(page, email, password);
+            let t;
+            try { t = await errorText(page); } catch (e) { fail.push(`${label}: no error shown (${await page.textContent("#accountError").catch(() => "?")}, submit "${await page.textContent("#accountSubmit").catch(() => "?")}")`); await page.keyboard.press("Escape"); return; }
+            if (!expectRe.test(t)) fail.push(`${label}: "${t}"`);
+            const st = await page.evaluate((k) => ({ s: localStorage.getItem(k[0]), d: localStorage.getItem(k[1]), label: document.getElementById("accountSubmit").textContent }), [SESSION_KEY, DEVICE_KEY]);
+            if (st.s !== null || st.d !== null) fail.push(`${label}: a failed attempt stored a session or device ID`);
+            if (!/^(Sign in|Create account)$/.test(st.label)) fail.push(`${label}: submit label not restored: ${st.label}`);
+            await page.keyboard.press("Escape");
+        }
+        await attempt("signin", "known@example.invalid", "wrong-password", /^Wrong email or password\.$/, "wrong password");
+        await attempt("signin", "stranger@example.invalid", "whatever1", /^Wrong email or password\.$/, "unknown email");
+        await attempt("signup", "known@example.invalid", "another-pass", /already registered/, "email taken");
+        await attempt("signup", "new@example.invalid", "abc", /^Password should be at least 6 characters\.$/, "weak password");
+        await attempt("signup", "not-an-email", "long-enough", /^That email address can.t be used\./, "bad email");
+        mock.force["/auth/v1/token"] = { status: 429, body: { code: 429, error_code: "over_request_rate_limit", msg: "Request rate limit reached" } };
+        await attempt("signin", "known@example.invalid", "right-password", /Too many attempts/, "rate limit");
+        mock.force["/auth/v1/token"] = { status: 500, body: { code: 500, error_code: "unexpected_failure", msg: "boom" } };
+        await attempt("signin", "known@example.invalid", "right-password", /went wrong on the server/, "server error");
+        mock.force["/auth/v1/token"] = "abort";
+        await attempt("signin", "known@example.invalid", "right-password", /Couldn.t reach the server/, "unreachable");
+        // Offline: Playwright routes still answer an offline context, so the
+        // route aborts too, as a real offline request never reaches a server.
+        await context.setOffline(true);
+        await attempt("signin", "known@example.invalid", "right-password", /You.re offline/, "offline");
+        await context.setOffline(false);
+        delete mock.force["/auth/v1/token"];
+        assert(fail.length === 0, fail.join("\n"));
+        // Then the right password signs in.
+        const progressBefore = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v1"));
+        await openAccountDialog(page, "signin");
+        assert(await page.getAttribute("#accountPassword", "autocomplete") === "current-password", "sign-in password field should be current-password");
+        assert(await page.locator("#accountPasswordNote").count() === 0, "the no-reset note belongs to sign-up only");
+        await submitAccount(page, "known@example.invalid", "right-password");
+        await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+        const last = mock.calls[mock.calls.length - 1];
+        assert(last.path === "/auth/v1/token?grant_type=password" && last.auth === null && last.apikey === APP_SUPABASE_KEY, `sign-in request: ${JSON.stringify(last)}`);
+        const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]), p: localStorage.getItem("learnArabic_progress_v1") }), [SESSION_KEY, DEVICE_KEY]);
+        assert(st.s && st.s.user.email === "known@example.invalid" && UUID_RE.test(st.d || ""), `sign-in did not store the session and device ID: ${JSON.stringify(st)}`);
+        assert(st.p === progressBefore, "sign-in changed learnArabic_progress_v1");
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.3: supabaseRequest() refreshes ahead of expiry and after a 401, one refresh at a time, and a refused refresh token signs out", async () => {
+        const mock = makeAuthMock();
+        const fail = [];
+        const call = (page) => page.evaluate(() => supabaseRequest("/rest/v1/rpc/whoami", { body: {} })
+            .then(d => ({ ok: true, d }), e => ({ ok: false, kind: e.kind, status: e.status })));
+        const now = () => Math.floor(Date.now() / 1000);
+
+        // (a) Without a session it refuses, and sends nothing.
+        let { context, page, pageErrors } = await authPage(mock);
+        let r = await call(page);
+        if (r.ok || r.kind !== "signed-out" || mock.calls.length !== 0) fail.push(`no session: ${JSON.stringify(r)}, ${mock.calls.length} request(s)`);
+        await context.close();
+
+        // (b) 30 s before expiry: refresh first, then call with the new token.
+        let s0 = mock.seed("a@example.invalid", "pw-aaaaaa");
+        ({ context, page, pageErrors } = await authPage(mock, { session: storedSession(s0, now() + 30) }));
+        mock.calls.length = 0;
+        r = await call(page);
+        let st = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SESSION_KEY);
+        if (!r.ok || JSON.stringify(mock.paths()) !== JSON.stringify(["/auth/v1/token?grant_type=refresh_token", "/rest/v1/rpc/whoami"])) fail.push(`ahead of expiry: ${JSON.stringify(r)} ${JSON.stringify(mock.paths())}`);
+        else {
+            if (mock.calls[0].body.refresh_token !== s0.refresh_token || mock.calls[0].auth !== null) fail.push(`refresh request: ${JSON.stringify(mock.calls[0])}`);
+            if (mock.calls[1].auth !== "Bearer " + st.access_token || st.access_token === s0.access_token) fail.push("the call after a refresh did not use the new access token");
+            if (st.refresh_token === s0.refresh_token || st.expires_at < now() + 3000 || st.user.email !== "a@example.invalid") fail.push(`rotated session not stored: ${JSON.stringify(st)}`);
+        }
+        // (c) A valid-looking token the server rejects: one refresh, one retry.
+        mock.access.get(st.access_token).valid = false;
+        mock.calls.length = 0;
+        r = await call(page);
+        if (!r.ok || JSON.stringify(mock.paths()) !== JSON.stringify(["/rest/v1/rpc/whoami", "/auth/v1/token?grant_type=refresh_token", "/rest/v1/rpc/whoami"])) fail.push(`after a 401: ${JSON.stringify(r)} ${JSON.stringify(mock.paths())}`);
+        // (d) Three calls at once near expiry: one refresh between them.
+        await page.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); s.expires_at = Math.floor(Date.now() / 1000) + 10; localStorage.setItem(k, JSON.stringify(s)); }, SESSION_KEY);
+        mock.calls.length = 0;
+        mock.refreshDelayMs = 150;
+        const three = await page.evaluate(() => Promise.all([1, 2, 3].map(() => supabaseRequest("/rest/v1/rpc/whoami", { body: {} }).then(d => d.token, e => "ERR " + e.kind))));
+        mock.refreshDelayMs = 0;
+        const refreshes = mock.paths().filter(p => p.includes("refresh_token")).length;
+        if (refreshes !== 1 || new Set(three).size !== 1 || three[0].startsWith("ERR")) fail.push(`concurrent calls: ${refreshes} refreshes, tokens ${JSON.stringify(three)}`);
+        // (d2) The same without navigator.locks (older browsers): the in-tab
+        // shared promise alone must keep it to one refresh.
+        await page.evaluate((k) => {
+            Object.defineProperty(navigator, "locks", { get: () => undefined, configurable: true });
+            const s = JSON.parse(localStorage.getItem(k)); s.expires_at = Math.floor(Date.now() / 1000) + 10; localStorage.setItem(k, JSON.stringify(s));
+        }, SESSION_KEY);
+        mock.calls.length = 0;
+        mock.refreshDelayMs = 150;
+        const threeNoLocks = await page.evaluate(() => Promise.all([1, 2, 3].map(() => supabaseRequest("/rest/v1/rpc/whoami", { body: {} }).then(d => d.token, e => "ERR " + e.kind))));
+        mock.refreshDelayMs = 0;
+        const refreshesNoLocks = mock.paths().filter(p => p.includes("refresh_token")).length;
+        if (refreshesNoLocks !== 1 || new Set(threeNoLocks).size !== 1 || threeNoLocks[0].startsWith("ERR")) fail.push(`concurrent calls without navigator.locks: ${refreshesNoLocks} refreshes, tokens ${JSON.stringify(threeNoLocks)}`);
+        // (e) 429 on refresh: an error, and the session is kept.
+        await page.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); s.expires_at = Math.floor(Date.now() / 1000) + 10; localStorage.setItem(k, JSON.stringify(s)); }, SESSION_KEY);
+        mock.force["/auth/v1/token"] = { status: 429, body: { code: 429, error_code: "over_request_rate_limit", msg: "Request rate limit reached" } };
+        r = await call(page);
+        delete mock.force["/auth/v1/token"];
+        st = await page.evaluate((k) => localStorage.getItem(k), SESSION_KEY);
+        if (r.ok || r.kind !== "rate-limited" || !st) fail.push(`refresh 429: ${JSON.stringify(r)}, session ${st ? "kept" : "lost"}`);
+        // (f) A refused refresh token ends the session; the device ID stays.
+        await page.evaluate((k) => { localStorage.setItem("learnArabic_deviceId_v1", "11111111-1111-4111-8111-111111111111"); const s = JSON.parse(localStorage.getItem(k)); s.refresh_token = "rt-unknown"; localStorage.setItem(k, JSON.stringify(s)); }, SESSION_KEY);
+        r = await call(page);
+        st = await page.evaluate((k) => ({ s: localStorage.getItem(k), d: localStorage.getItem("learnArabic_deviceId_v1") }), SESSION_KEY);
+        if (r.ok || r.kind !== "session-expired" || st.s !== null || !st.d) fail.push(`refused refresh: ${JSON.stringify(r)} ${JSON.stringify(st)}`);
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+
+        // (g) Two tabs, one expiring session: navigator.locks serialises the
+        // refreshes. The second tab may still read the old token (cross-tab
+        // localStorage is eventually consistent, see §4.9); GoTrue's reuse
+        // interval then answers it with the current session. Both tabs must
+        // end on the same, live session.
+        const s1 = mock.seed("b@example.invalid", "pw-bbbbbb");
+        ({ context, page, pageErrors } = await authPage(mock, { session: storedSession(s1, now() + 10) }));
+        const page2 = await context.newPage();
+        await page2.goto(APP_URL, { waitUntil: "load" });
+        await page2.waitForSelector("#view-home:not([hidden])");
+        const locks = await page.evaluate(() => !!(navigator.locks && navigator.locks.request));
+        mock.calls.length = 0; mock.reused = 0;
+        mock.refreshDelayMs = 300;
+        const both = await Promise.all([call(page), call(page2)]);
+        mock.refreshDelayMs = 0;
+        const rf = mock.calls.filter(c => c.path.includes("refresh_token"));
+        const final = await Promise.all([page, page2].map(p => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), SESSION_KEY)));
+        const active = [...mock.refresh.entries()].filter(([, v]) => v.state === "active" && v.user.email === "b@example.invalid").map(([k]) => k);
+        if (!locks) fail.push("navigator.locks is missing in this Chromium; the cross-tab refresh guard is not exercised");
+        if (!both[0].ok || !both[1].ok) fail.push(`two tabs: ${JSON.stringify(both)}`);
+        if (rf.length < 1 || rf.length > 2 || rf.length === 2 && mock.reused !== 1) fail.push(`two tabs: ${rf.length} refreshes, ${mock.reused} reuse(s)`);
+        if (active.length !== 1 || !final[0] || !final[1]) fail.push(`two tabs: ${active.length} live refresh token(s); stored ${JSON.stringify(final.map(f => f && f.refresh_token))}`);
+        console.log(`        two tabs: ${rf.length} refresh request(s) (${mock.reused} answered from the reuse interval); navigator.locks ${locks ? "present" : "missing"}`);
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.3: sign-out ends the session here and on the server (best effort), keeps the device ID and progress, escapes the email", async () => {
+        const fail = [];
+        for (const variant of ["ok", "server unreachable"]) {
+            const mock = makeAuthMock();
+            const s = mock.seed("<img src=x onerror=window.__xss=1>@example.invalid", "pw-cccccc");
+            const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+            await page.evaluate(() => localStorage.setItem("learnArabic_deviceId_v1", "22222222-2222-4222-8222-222222222222"));
+            const before = await storageSnapshot(page);
+            await page.click("#settingsToggle");
+            await page.waitForSelector("#accountSignOutBtn");
+            const shown = await page.evaluate(() => ({ text: document.querySelector(".account-group").textContent, img: document.querySelectorAll(".account-group img").length }));
+            if (!shown.text.includes("<img src=x") || shown.img !== 0) fail.push(`${variant}: the email was not shown as text: ${JSON.stringify(shown)}`);
+            if (!/doesn.t sync yet/.test(shown.text)) fail.push(`${variant}: the preview note is missing`);
+            if (variant !== "ok") mock.force["/auth/v1/logout"] = "abort";
+            mock.calls.length = 0;
+            await page.click("#accountSignOutBtn");
+            await page.waitForSelector("#accountOpenBtn", { timeout: 5000 });
+            if (await page.evaluate(() => document.activeElement && document.activeElement.id) !== "accountOpenBtn") fail.push(`${variant}: focus did not return to the sign-in button`);
+            const after = await storageSnapshot(page);
+            if (after[SESSION_KEY] !== undefined) fail.push(`${variant}: the session is still stored`);
+            if (after[DEVICE_KEY] !== before[DEVICE_KEY]) fail.push(`${variant}: sign-out changed the device ID`);
+            if (after["learnArabic_progress_v1"] !== before["learnArabic_progress_v1"]) fail.push(`${variant}: sign-out changed progress (D9's clearing waits for M22.4)`);
+            const lo = mock.calls.filter(c => c.path === "/auth/v1/logout");
+            if (lo.length !== 1 || lo[0].auth !== "Bearer " + s.access_token || lo[0].apikey !== APP_SUPABASE_KEY) fail.push(`${variant}: logout request ${JSON.stringify(lo)}`);
+            if (variant === "ok" && mock.access.get(s.access_token).valid) fail.push("the server session was not ended");
+            if (await page.evaluate(() => window.__xss)) fail.push(`${variant}: injected markup ran`);
+            if (pageErrors.length) fail.push(`${variant}: ${pageErrors.join(" | ")}`);
+            await context.close();
+        }
+        assert(fail.length === 0, fail.join("\n"));
     });
 
     await browser.close();
