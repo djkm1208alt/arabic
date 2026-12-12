@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is built (§4.9; PR open). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -17,7 +17,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | PR | Delivers | Needs | Visible to learners? |
 | --- | --- | --- | --- |
 | **M22.1** | Server storage and `sync_push` (`supabase/sync.sql`) | — | No. ✅ Applied to the live project; PR #62 |
-| **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No |
+| **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No. Built (§4.9); PR open |
 | **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only) |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only) |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only) |
@@ -94,6 +94,26 @@ Done. [supabase/sync.sql](supabase/sync.sql) adds four tables, all with RLS: `pr
 - No visible change. A signed-out QA run ends with the same stored `learnArabic_progress_v1` JSON as before this PR, and no new `localStorage` keys.
 - The shared cases pass on both runners.
 - `npm run content:check`, `npm run qa` and `node tools/a11y-audit.js` are clean.
+
+### 4.9 As built (M22.2)
+The code is the "MILESTONE 22 — SYNC CORE" block in `index.html`, after the M19.5 IndexedDB block. These details were settled while building it:
+- **`progress.sync` is absent, not `null`, while signed out.** A `"sync": null` would change every signed-out save. `loadProgress()` keeps the key only when it was stored, and code tests `if (progress.sync)`.
+- **Clock entries also carry `device`**, the device that wrote the clock: `fields[name] = {hlc, device, json, pending}` and `items[set][id] = {present, hlc, device, pending}`. The local merge needs it for `sync_push`'s device-ID tie-break.
+- **`json` is canonical JSON** (sorted keys). Postgres `jsonb` reorders object keys, so a value merged from the server must compare equal to the same value built on the device.
+- **A missing value is never stamped or pushed.** `placementResult`, `nudgeLastShown`, `streak` (until `lastStudied` is set) and `dailyProgress` (until it has a date) stay out of the clock tables until they have a value. Two reasons:
+  - For `quizBest`, `nudgeLastShown` and `streak`, `sync_push` compares values. A comparison with a stored JSON `null` is SQL `NULL`, which keeps the stored row, so a pushed `null` would never be replaced.
+  - For the D4 fields, a fresh device's `null` would count as "the account's value" at another device's first merge (D5).
+- **One HLC per save.** Everything one `saveProgress()` stamps shares one tick.
+- **The shared HLC key is eventually consistent across tabs.** Chromium propagates `localStorage` writes between tabs asynchronously. Two tabs ticking within moments of each other can therefore issue the same HLC from the same device; the QA run caught this once. A tab that has seen the other tab's latest value always ticks past it, and the QA check tests exactly that.
+  - Fields and set items: harmless. Two same-clock writes to one field from one device collapse to one, just as the single `progress` blob already does across tabs (§10).
+  - M22.5: event IDs `<deviceId>:<hlc>` could collide, and `sync_push` would drop the second event as a re-send. M22.5 needs a per-tab part in the event ID, or HLC ticks under a lock.
+- **`syncApplyField`/`syncApplyItem`** write a merged server row's value and clock together, not pending. This is §4.3's last bullet; M22.4 calls them.
+- **`mergeField` mirrors `sync_push` exactly, asymmetries included.** For `quizBest`, `onboarded` and `nudgeLastShown`, the stored clock becomes the newer HLC with the device that sent it, even when the other value wins. For `streak`, the device follows the winning value. A comparison `sync_push` can't make keeps the stored value.
+- **`syncDailyTotal(rows, date)`** sums the per-device counters for one day. It is for M22.4's `todaysGoalCount()`.
+- **Stamping cost**, measured in the QA run: 0.45–1 ms per save across runs, with about 1,300 synced ids and nothing changed. The save's own `JSON.stringify(progress)` takes about 1.1–1.3 ms. No dirty-marking is needed.
+- **Signed-out check:** `node tools/signed-out-diff.js [ref]` runs one seeded, fixed-clock signed-out session against `index.html` at a git ref and in the working tree, then byte-compares every `localStorage` key and the IndexedDB events. This is the before/after check §9 asks of every M22 PR. The QA run separately asserts that no sync function runs and no new key appears while signed out.
+- **RLS smoke test (§4.7):** `rls_smoke_test.sql` gains a sync-tables block, and `mock_auth.sql` gains the `anon` role. The block covers isolation both ways in all four tables, append-only events and snapshots, and anon seeing nothing with `sync_push` refused. It uses explicit user IDs, so it also runs on a real project. On 2026-12-12 it was run on the live project with its final `notice` changed to an `exception`, and it passed, rolled back. It has not yet been run on a local Postgres: the build environment had none, and no network to install one.
+- **Found while building, not fixed here:** the M19.5 IndexedDB mirror writes are fire-and-forget, so a reload right after an answer can drop the newest events from IndexedDB. They are still in `interactionLog`. This doesn't matter today. It does matter for M22.5, which pushes events from IndexedDB.
 
 ---
 

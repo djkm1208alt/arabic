@@ -31,6 +31,7 @@
 
 "use strict";
 
+const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 
@@ -1032,6 +1033,358 @@ async function main() {
         assert(r.caption.a < r.caption.b, `expected أ left of إ, got x=${Math.round(r.caption.a)}, ${Math.round(r.caption.b)}`);
     });
 
+    /* ---------------------------------------------------------------------- */
+    /* M22.2 — sync core (m22_implementation_scope.md §4). No network, no UI. */
+    /* ---------------------------------------------------------------------- */
+
+    // D2: nothing new runs for a signed-out learner. Every write site is
+    // exercised (a lesson walked to completion, flashcards, the Learn
+    // checkbox both ways, emphasis, placement, streak, daily goal, every nav
+    // view); afterwards no sync function has run, no key outside the pre-M22
+    // set exists, and the saved progress has no `sync` key. (The byte-for-byte
+    // comparison against the previous index.html is tools/signed-out-diff.js.)
+    await check("M22.2 — signed out: nothing stamped, no new localStorage keys, no `sync` in saved progress", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => {
+            window.__m22calls = {};
+            ["syncStampChanges", "hlcNow", "hlcReceive", "ensureDeviceId", "syncApplyField", "syncApplyItem"].forEach(name => {
+                const f = window[name];
+                window.__m22calls[name] = 0;
+                window[name] = function () { window.__m22calls[name]++; return f.apply(this, arguments); };
+            });
+        });
+        const lessonId = await page.evaluate(() => Object.keys(lessons)[0]);
+        await page.evaluate((id) => startLesson(id), lessonId);
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await walkActiveLessonToCompletion(page, lessonId);
+        const r = await page.evaluate((views) => {
+            setView("vocabulary"); setMode("flash");
+            markCard(true); markCard(true); markCard(false);
+            const node = CURRICULUM.lessons.find(l => l.status !== "planned");
+            toggleLessonComplete(node.id); toggleLessonComplete(node.id);
+            setEmphasis("quranic"); setEmphasis("both");
+            recordPlacement("reading", "A1", "medium", "qa", false);
+            bumpStreak(); bumpDailyGoal();
+            views.forEach(v => setView(v));
+            const saved = localStorage.getItem("learnArabic_progress_v1");
+            return {
+                calls: window.__m22calls,
+                keys: Object.keys(localStorage).sort(),
+                savedHasSync: "sync" in JSON.parse(saved),
+                liveHasSync: "sync" in progress,
+            };
+        }, NAV_VIEWS);
+        await context.close();
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "signed-out flow");
+        const called = Object.keys(r.calls).filter(k => r.calls[k] > 0);
+        assert(called.length === 0, `sync code ran while signed out: ${called.map(k => `${k}×${r.calls[k]}`).join(", ")}`);
+        const PRE_M22_KEYS = ["learnArabic_idbBackfillDone_v1", "learnArabic_progress_v1", "learnArabic_theme"];
+        const extra = r.keys.filter(k => !PRE_M22_KEYS.includes(k));
+        assert(extra.length === 0, `new localStorage key(s) while signed out: ${extra.join(", ")}`);
+        assert(!r.savedHasSync && !r.liveHasSync, "progress has a `sync` key while signed out");
+    });
+
+    // Acceptance criterion 5: the shared cases, client side. The server side
+    // is tools/sync-cases-to-sql.js against the live sync_push.
+    await check("M22.2 — shared sync cases (supabase/testing/sync_cases.json) pass through mergeField/mergeItem", async () => {
+        const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase", "testing", "sync_cases.json"), "utf8"));
+        assert(Array.isArray(doc.cases) && doc.cases.length >= 3, "sync_cases.json has no cases");
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const got = await page.evaluate((cases) => cases.map(c => {
+            const before = JSON.stringify(c);
+            const fields = new Map(), items = new Map();
+            for (const r of (c.start && c.start.fields) || []) fields.set(r.field, { value: r.value, hlc: r.hlc, device_id: r.device_id });
+            for (const r of (c.start && c.start.set_items) || []) {
+                items.set(r.set + "\u0000" + r.item, { set: r.set, item: r.item, row: { present: r.present, hlc: r.hlc, device_id: r.device_id } });
+            }
+            let error = null;
+            try {
+                for (const p of c.pushes) {
+                    for (const r of p.fields || []) fields.set(r.field, mergeField(r.field, fields.get(r.field) || null, r));
+                    for (const r of p.set_items || []) {
+                        const k = r.set + "\u0000" + r.item, cur = items.get(k);
+                        items.set(k, { set: r.set, item: r.item, row: mergeItem(r.set, cur ? cur.row : null, r) });
+                    }
+                }
+            } catch (e) { error = e.message; }
+            const fieldRows = [...fields].map(([field, v]) => ({ field, value: v.value, hlc: v.hlc, device_id: v.device_id }));
+            const itemRows = [...items.values()].map(x => ({ set: x.set, item: x.item, present: x.row.present, hlc: x.row.hlc, device_id: x.row.device_id }));
+            const totals = {};
+            Object.keys((c.expected && c.expected.daily_totals) || {}).forEach(d => { totals[d] = syncDailyTotal(fieldRows, d); });
+            return { id: c.id, error, fields: fieldRows, set_items: itemRows, daily_totals: totals, mutated: JSON.stringify(c) !== before };
+        }), doc.cases);
+        await context.close();
+
+        const canon = (v) => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]"
+            : (v && typeof v === "object") ? "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}"
+            : JSON.stringify(v);
+        const sortRows = (rows, keys) => rows.slice().sort((a, b) => {
+            for (const k of keys) { if (a[k] < b[k]) return -1; if (a[k] > b[k]) return 1; }
+            return 0;
+        });
+        const failures = [];
+        doc.cases.forEach((c, i) => {
+            const g = got[i];
+            if (g.error) { failures.push(`${c.id}: threw ${g.error}`); return; }
+            if (g.mutated) failures.push(`${c.id}: the merge functions changed their inputs`);
+            const want = { fields: sortRows(c.expected.fields, ["field"]), set_items: sortRows(c.expected.set_items, ["set", "item"]), daily_totals: c.expected.daily_totals || {} };
+            const have = { fields: sortRows(g.fields, ["field"]), set_items: sortRows(g.set_items, ["set", "item"]), daily_totals: g.daily_totals };
+            if (canon(want) !== canon(have)) failures.push(`${c.id}:\n  expected ${canon(want)}\n  got      ${canon(have)}`);
+        });
+        assert(failures.length === 0, `${failures.length} of ${doc.cases.length} case(s) failed\n${failures.join("\n")}`);
+    });
+
+    await check("M22.2 — HLC: fixed format, monotonic, counter rollover, receive, 24 h skew guard, shared by two tabs", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const KEY = "learnArabic_hlc_v1", W = 1765500000000, H = 3600000;
+            const reset = (v) => { _hlcLast = null; if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); };
+            const out = {};
+            reset();
+            out.first = [hlcNow(W), hlcNow(W), hlcNow(W - 5000), hlcNow(W + 10)];
+            out.stored = localStorage.getItem(KEY);
+            reset(hlcFormat(W, 999999));
+            out.rollover = hlcNow(W);
+            reset();
+            out.receive = hlcReceive(hlcFormat(W + H, 7), W);
+            out.afterReceive = hlcNow(W);
+            reset(hlcFormat(W, 3));
+            out.receiveOlder = hlcReceive(hlcFormat(W - H, 50), W);
+            reset();
+            out.receiveSameMs = [hlcNow(W), hlcReceive(hlcFormat(W, 9), W)];
+            reset();
+            out.skewIgnored = hlcReceive(hlcFormat(W + 25 * H, 0), W);
+            reset();
+            out.skewEdge = hlcReceive(hlcFormat(W + 24 * H, 0), W);
+            reset();
+            out.malformed = [hlcReceive("1765500000000.1", W), hlcReceive(null, W)];
+            // A random walk with the wall clock jumping back and forth never
+            // repeats or goes backwards, and every value is in the fixed format.
+            reset();
+            let prev = "", bad = 0, wall = W;
+            for (let i = 0; i < 3000; i++) {
+                wall += Math.floor(Math.random() * 7) - 3;
+                const h = (i % 5 === 0) ? hlcReceive(hlcFormat(wall + Math.floor(Math.random() * 2000) - 1000, Math.floor(Math.random() * 999999)), wall) : hlcNow(wall);
+                if (!/^[0-9]{15}\.[0-9]{6}$/.test(h) || h <= prev) bad++;
+                prev = h;
+            }
+            out.walkBad = bad;
+            reset();
+            return out;
+        });
+        const f = (ms, c) => String(ms).padStart(15, "0") + "." + String(c).padStart(6, "0");
+        const W = 1765500000000, H = 3600000;
+        const expect = (label, got, want) => assert(JSON.stringify(got) === JSON.stringify(want), `${label}: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
+        expect("ticks", r.first, [f(W, 0), f(W, 1), f(W, 2), f(W + 10, 0)]);
+        expect("stored in learnArabic_hlc_v1", r.stored, f(W + 10, 0));
+        expect("counter past 999999 moves ms forward", r.rollover, f(W + 1, 0));
+        expect("receive a newer remote", [r.receive, r.afterReceive], [f(W + H, 8), f(W + H, 9)]);
+        expect("receive an older remote", r.receiveOlder, f(W, 4));
+        expect("receive at the same ms", r.receiveSameMs, [f(W, 0), f(W, 10)]);
+        expect("remote > 24 h ahead is ignored", r.skewIgnored, f(W, 0));
+        expect("remote exactly 24 h ahead is accepted", r.skewEdge, f(W + 24 * H, 1));
+        expect("malformed remote is ignored", r.malformed, [f(W, 0), f(W, 1)]);
+        assert(r.walkBad === 0, `${r.walkBad} HLC(s) out of format or not strictly increasing in a 3000-step random walk`);
+
+        // Two tabs on one device share the clock through the key: once a tab
+        // has seen the other tab's latest HLC, its next tick is past it.
+        // Chromium propagates localStorage between tabs asynchronously, so
+        // each step first waits for the write to arrive; without that wait
+        // two tabs can briefly issue the same HLC (m22_implementation_scope.md §4.9).
+        const page2 = await context.newPage();
+        await page2.goto(APP_URL, { waitUntil: "load" });
+        const seq = [];
+        for (let i = 0; i < 20; i++) {
+            const tab = i % 2 ? page2 : page;
+            if (seq.length) await tab.waitForFunction((v) => localStorage.getItem("learnArabic_hlc_v1") === v, seq[seq.length - 1], { timeout: 5000 });
+            seq.push(await tab.evaluate(() => hlcNow(1765500000000)));
+        }
+        await context.close();
+        const sorted = seq.slice().sort();
+        assert(new Set(seq).size === seq.length && JSON.stringify(sorted) === JSON.stringify(seq),
+            `two tabs alternating hlcNow() did not produce one increasing sequence: ${seq.join(" ")}`);
+
+        // Storage blocked: the clock still never goes backwards within the tab.
+        const blocked = await freshPage(browser, { blockStorage: true });
+        await gotoApp(blocked.page);
+        const b = await blocked.page.evaluate(() => [hlcNow(1765500000000), hlcNow(1765500000000), hlcNow(1765400000000)]);
+        await blocked.context.close();
+        expect("storage blocked", b, [f(W, 0), f(W, 1), f(W, 2)]);
+    });
+
+    await check("M22.2 — device ID: lowercase v4 UUID, getRandomValues fallback, created only by ensureDeviceId()", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const KEY = "learnArabic_deviceId_v1";
+            const out = { before: getDeviceId(), keyBefore: localStorage.getItem(KEY) };
+            out.id1 = ensureDeviceId(); out.id2 = ensureDeviceId(); out.read = getDeviceId(); out.stored = localStorage.getItem(KEY);
+            // Fallback: hide crypto.randomUUID, as in a non-secure context.
+            Object.defineProperty(crypto, "randomUUID", { value: undefined, configurable: true, writable: true });
+            out.fallback = []; for (let i = 0; i < 300; i++) out.fallback.push(syncNewUuid());
+            delete crypto.randomUUID;
+            out.restored = typeof crypto.randomUUID === "function";
+            // A corrupt stored ID is not trusted, and ensureDeviceId() replaces it.
+            localStorage.setItem(KEY, "NOT-A-UUID");
+            out.corruptRead = getDeviceId(); out.replaced = ensureDeviceId();
+            localStorage.removeItem(KEY);
+            return out;
+        });
+        await context.close();
+        const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+        assert(r.before === null && r.keyBefore === null, "a device ID exists before sign-in");
+        assert(V4.test(r.id1), `not a lowercase v4 UUID: ${r.id1}`);
+        assert(r.id2 === r.id1 && r.read === r.id1 && r.stored === r.id1, "ensureDeviceId() is not stable, or not stored in learnArabic_deviceId_v1");
+        const badFallback = r.fallback.filter(id => !V4.test(id));
+        assert(badFallback.length === 0, `getRandomValues fallback made non-v4 IDs: ${badFallback.slice(0, 3).join(", ")}`);
+        assert(new Set(r.fallback).size === r.fallback.length, "getRandomValues fallback repeated an ID");
+        assert(r.restored, "crypto.randomUUID was not restored after the fallback test");
+        assert(r.corruptRead === null && V4.test(r.replaced), "a corrupt stored device ID was trusted or not replaced");
+    });
+
+    // §4.5: the local calendar date, in time zones far either side of UTC and
+    // one that changes DST at midnight; fixed-pattern parsing only.
+    for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "America/Santiago", "UTC"]) {
+        await check(`M22.2 — toSyncDate/fromSyncDate use the local calendar date (${timezoneId})`, async () => {
+            const context = await browser.newContext({ timezoneId });
+            await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
+            const page = await context.newPage();
+            await gotoApp(page);
+            const r = await page.evaluate(() => {
+                const pad = (n) => String(n).padStart(2, "0");
+                const bad = [];
+                for (let i = 0; i < 900; i++) {
+                    for (const hour of [0, 5, 23]) {
+                        const d = new Date(2026, 0, 1 + i, hour, 30);
+                        const s = d.toDateString();
+                        const want = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+                        if (toSyncDate(s) !== want || toSyncDate(d) !== want || fromSyncDate(want) !== s) bad.push(`${s} → ${toSyncDate(s)} → ${fromSyncDate(toSyncDate(s))}`);
+                    }
+                }
+                const odd = {
+                    iso: toSyncDate("2026-12-12"), leap: toSyncDate("Tue Feb 29 2028"),
+                    notLeap: toSyncDate("Sun Feb 29 2026"), dayOutOfRange: toSyncDate("Sat Dec 32 2026"),
+                    isoTime: toSyncDate("2026-12-12T00:00:00Z"), noWeekday: toSyncDate("Dec 12 2026"), lowercase: toSyncDate("sat dec 12 2026"),
+                    nul: toSyncDate(null), invalidDate: toSyncDate(new Date(NaN)),
+                    badMonth: fromSyncDate("2026-13-01"), badDay: fromSyncDate("2026-02-30"), notIso: fromSyncDate("12/12/2026"),
+                };
+                return { bad, odd, utcDiffers: new Date(2026, 11, 12, 5, 0).toISOString().slice(0, 10) !== "2026-12-12" };
+            });
+            await context.close();
+            assert(r.bad.length === 0, `${r.bad.length} local date(s) did not round-trip, e.g. ${r.bad.slice(0, 3).join(" | ")}`);
+            const want = { iso: "2026-12-12", leap: "2028-02-29", notLeap: null, dayOutOfRange: null, isoTime: null, noWeekday: null, lowercase: null, nul: null, invalidDate: null, badMonth: null, badDay: null, notIso: null };
+            assert(JSON.stringify(r.odd) === JSON.stringify(want), `edge cases: expected ${JSON.stringify(want)}, got ${JSON.stringify(r.odd)}`);
+            if (timezoneId === "Pacific/Kiritimati") assert(r.utcDiffers, "UTC+14 should be a zone where toISOString() gives a different date (the case §4.5 guards against)");
+        });
+    }
+
+    // §4.3: with `progress.sync` present, saveProgress() stamps each change
+    // once (one HLC per save), removes from lessonsCompleted/mastered become
+    // tombstones, add-only sets never tombstone, merged rows written with
+    // syncApplyField/syncApplyItem are not re-stamped, and loadProgress()
+    // passes `sync` through. Also measures the stamping cost on a large
+    // profile (the plan's open question).
+    await check("M22.2 — stamping: each change stamped once, tombstones, add-only sets, merges not re-stamped, sync survives reload", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const out = {};
+            localStorage.removeItem("learnArabic_hlc_v1"); _hlcLast = null;
+            const dev = ensureDeviceId();
+            progress.sync = newSyncState();
+            saveProgress();
+            const s = progress.sync;
+            out.firstFields = Object.keys(s.fields).sort();
+            out.firstAllPending = Object.values(s.fields).every(e => e.pending && e.device === dev);
+            out.oneHlcPerSave = new Set(Object.values(s.fields).map(e => e.hlc)).size === 1;
+            out.noChange = syncStampChanges(progress);
+
+            const firstHlc = s.fields.emphasis.hlc;
+            const lid = CURRICULUM.lessons.find(l => l.status !== "planned" && lessonObjectives(l.id).length).id;
+            toggleLessonComplete(lid);
+            const added = s.items.lessonsCompleted[lid];
+            out.added = added && added.present === true && added.pending === true && added.hlc > firstHlc;
+            const objs = lessonObjectives(lid);
+            out.objectsStamped = objs.every(o => s.items.objectsIntroduced[o] && s.items.objectsIntroduced[o].present);
+            toggleLessonComplete(lid);
+            const removed = s.items.lessonsCompleted[lid];
+            out.tombstone = removed && removed.present === false && removed.pending === true && removed.hlc > added.hlc;
+            out.objectsKept = objs.every(o => s.items.objectsIntroduced[o].present);
+            progress.objectsIntroduced = progress.objectsIntroduced.filter(o => o !== objs[0]);
+            out.addOnlyNoTombstone = syncStampChanges(progress) === 0 && s.items.objectsIntroduced[objs[0]].present === true;
+
+            bumpStreak(); bumpDailyGoal(); bumpDailyGoal();
+            const today = toSyncDate(new Date());
+            out.streakJson = s.fields.streak && s.fields.streak.json;
+            out.wantStreakJson = syncCanonicalJson({ streak: 1, lastStudied: today });
+            out.dailyJson = s.fields["dailyProgress/" + dev] && s.fields["dailyProgress/" + dev].json;
+            out.wantDailyJson = syncCanonicalJson({ date: today, count: 2 });
+
+            // Merged rows: value and clock written together, not pending, not re-stamped.
+            syncApplyField(progress, { field: "emphasis", value: "general", hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyField(progress, { field: "streak", value: { streak: 7, lastStudied: "2026-12-01" }, hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyField(progress, { field: "dailyProgress/other-device", value: { date: today, count: 4 }, hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyField(progress, { field: "placementResult", value: { reading: { level: "A2" } }, hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyItem(progress, { set: "lessonsCompleted", item: "remote-lesson", present: true, hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyItem(progress, { set: "mastered", item: "remote-card", present: true, hlc: "001800000000000.000000", device_id: "other-device" });
+            syncApplyItem(progress, { set: "mastered", item: "remote-card", present: false, hlc: "001800000000000.000001", device_id: "other-device" });
+            syncApplyItem(progress, { set: "objectsIntroduced", item: "remote-obj", present: false, hlc: "001800000000000.000000", device_id: "other-device" });
+            out.applied = {
+                emphasis: progress.emphasis, streak: progress.streak, lastStudied: progress.lastStudied,
+                ownDaily: progress.dailyProgress.count, placement: progress.placementResult && progress.placementResult.reading.level,
+                remoteLesson: progress.lessonsCompleted.includes("remote-lesson"), remoteCard: progress.mastered.includes("remote-card"),
+                remoteObj: progress.objectsIntroduced.includes("remote-obj"),
+                total: syncDailyTotal(Object.keys(s.fields).filter(k => k.indexOf("dailyProgress/") === 0).map(k => ({ field: k, value: JSON.parse(s.fields[k].json) })), today),
+            };
+            out.appliedNotPending = !s.fields.emphasis.pending && !s.items.mastered["remote-card"].pending && s.items.mastered["remote-card"].present === false;
+            out.notReStamped = syncStampChanges(progress);
+
+            // loadProgress() passes `sync` through; a corrupt one is dropped.
+            saveProgress();
+            out.roundTrip = JSON.stringify(loadProgress().sync) === JSON.stringify(progress.sync);
+            const saved = localStorage.getItem("learnArabic_progress_v1");
+            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(Object.assign(JSON.parse(saved), { sync: 5 })));
+            out.corruptDropped = !("sync" in loadProgress());
+            localStorage.setItem("learnArabic_progress_v1", saved);
+
+            // Cost: ~1,300 synced ids, as the plan estimates.
+            for (let i = 0; i < 650; i++) { progress.mastered.push("qa-card-" + i); progress.objectsIntroduced.push("qa-obj-" + i); }
+            out.bigFirst = syncStampChanges(progress);
+            const N = 200, t0 = performance.now();
+            for (let i = 0; i < N; i++) syncStampChanges(progress);
+            out.avgMs = (performance.now() - t0) / N;
+            const t1 = performance.now();
+            for (let i = 0; i < N; i++) JSON.stringify(progress);
+            out.stringifyMs = (performance.now() - t1) / N;
+            return out;
+        });
+        await context.close();
+        assert(pageErrors.length === 0, `pageerror(s): ${pageErrors.join(" | ")}`);
+        const wantFirst = ["dailyGoal", "emphasis", "onboarded", "quizBest"];
+        assert(JSON.stringify(r.firstFields) === JSON.stringify(wantFirst), `first stamp: expected fields ${wantFirst}, got ${r.firstFields} (nulls must not be stamped)`);
+        assert(r.firstAllPending && r.oneHlcPerSave, "first stamp: entries not pending, wrong device, or more than one HLC in one save");
+        assert(r.noChange === 0, `an unchanged profile re-stamped ${r.noChange} entr(ies)`);
+        assert(r.added && r.objectsStamped, "toggleLessonComplete() add was not stamped (lesson or its objectives)");
+        assert(r.tombstone, "toggleLessonComplete() remove did not leave a newer tombstone");
+        assert(r.objectsKept && r.addOnlyNoTombstone, "an add-only set was tombstoned");
+        assert(r.streakJson === r.wantStreakJson, `streak stamp: expected ${r.wantStreakJson}, got ${r.streakJson}`);
+        assert(r.dailyJson === r.wantDailyJson, `dailyProgress stamp: expected ${r.wantDailyJson}, got ${r.dailyJson}`);
+        const a = r.applied;
+        assert(a.emphasis === "general" && a.streak === 7 && a.lastStudied === "Tue Dec 01 2026" && a.ownDaily === 2 && a.placement === "A2",
+            `merged field values not written: ${JSON.stringify(a)}`);
+        assert(a.remoteLesson && !a.remoteCard && a.remoteObj, `merged set items not written: ${JSON.stringify(a)}`);
+        assert(a.total === 6, `today's total across devices: expected 6, got ${a.total}`);
+        assert(r.appliedNotPending, "a merged row was marked pending, or its tombstone was lost");
+        assert(r.notReStamped === 0, `merged rows were re-stamped as local edits (${r.notReStamped})`);
+        assert(r.roundTrip && r.corruptDropped, "loadProgress() did not pass `sync` through, or kept a corrupt one");
+        assert(r.bigFirst === 1300, `expected 1300 new ids stamped, got ${r.bigFirst}`);
+        console.log(`        stamping cost, ~1,300 ids, no change: ${r.avgMs.toFixed(3)} ms per save (JSON.stringify(progress): ${r.stringifyMs.toFixed(3)} ms)`);
+        assert(r.avgMs < 5, `syncStampChanges() takes ${r.avgMs.toFixed(2)} ms per save on ~1,300 ids; mark sets dirty at their write sites instead (§4.3)`);
+    });
+
     await browser.close();
 
     const failed = results.filter(r => !r.ok);
@@ -1040,4 +1393,8 @@ async function main() {
     process.exit(failed.length ? 1 : 0);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+// Run the battery when invoked directly; tools/signed-out-diff.js reuses the
+// lesson walker without running it.
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+
+module.exports = { walkActiveLessonToCompletion, EXTERNAL_FONT_RE, NAV_VIEWS };

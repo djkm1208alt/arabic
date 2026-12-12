@@ -1,0 +1,187 @@
+{
+  "about": "M22 shared sync merge cases (m22_implementation_scope.md §4.6; acceptance criterion 5 of m22_student_accounts_scope.md). Each case starts from some stored rows, applies a list of pushes in order, and states every row that must be stored afterwards. The same cases run on the client, through mergeField/mergeItem in index.html (tools/qa-harness.js), and on the server, through sync_push (tools/sync-cases-to-sql.js writes a DO block that rolls itself back). Rows use sync_push's shapes: a field row is {field, value, hlc, device_id}, a set-item row is {set, item, present, hlc, device_id}. A push is a sync_push payload ({fields, set_items}). `daily_totals` maps an ISO date to the sum of that day's dailyProgress/<deviceId> rows. HLCs used: H1 = 001765500000000.000001, H2 = 001765500000000.000002, H3 = 001765600000000.000000. M22.5 adds the review-state re-fold case.",
+  "cases": [
+    {
+      "id": "single-value-higher-hlc-wins",
+      "kind": "single value",
+      "about": "emphasis: an older push loses to the stored value; a newer one replaces it, with its clock and device.",
+      "start": {
+        "fields": [{ "field": "emphasis", "value": "general", "hlc": "001765500000000.000002", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "emphasis", "value": "quranic", "hlc": "001765500000000.000001", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "emphasis", "value": "both", "hlc": "001765600000000.000000", "device_id": "dev-b" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "emphasis", "value": "both", "hlc": "001765600000000.000000", "device_id": "dev-b" }],
+        "set_items": []
+      }
+    },
+    {
+      "id": "single-value-hlc-tie-larger-device-wins",
+      "kind": "single value",
+      "about": "dailyGoal: on equal HLCs the larger device ID wins, whichever order the pushes arrive in.",
+      "start": {},
+      "pushes": [
+        { "fields": [{ "field": "dailyGoal", "value": 10, "hlc": "001765500000000.000002", "device_id": "dev-a" }] },
+        { "fields": [{ "field": "dailyGoal", "value": 20, "hlc": "001765500000000.000002", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "dailyGoal", "value": 30, "hlc": "001765500000000.000002", "device_id": "dev-a" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "dailyGoal", "value": 20, "hlc": "001765500000000.000002", "device_id": "dev-b" }],
+        "set_items": []
+      }
+    },
+    {
+      "id": "set-item-remove-beats-older-add",
+      "kind": "set item with a remove",
+      "about": "lessonsCompleted: a newer remove leaves a tombstone, and a later-arriving older add does not bring the lesson back.",
+      "start": {
+        "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": true, "hlc": "001765500000000.000001", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": false, "hlc": "001765500000000.000002", "device_id": "dev-b" }] },
+        { "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": true, "hlc": "001765500000000.000001", "device_id": "dev-c" }] }
+      ],
+      "expected": {
+        "fields": [],
+        "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": false, "hlc": "001765500000000.000002", "device_id": "dev-b" }]
+      }
+    },
+    {
+      "id": "set-item-newer-add-beats-tombstone",
+      "kind": "set item with a remove",
+      "about": "lessonsCompleted: an add newer than the tombstone brings the lesson back.",
+      "start": {
+        "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": false, "hlc": "001765500000000.000002", "device_id": "dev-b" }]
+      },
+      "pushes": [
+        { "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": true, "hlc": "001765600000000.000000", "device_id": "dev-a" }] }
+      ],
+      "expected": {
+        "fields": [],
+        "set_items": [{ "set": "lessonsCompleted", "item": "a1-u1-l1", "present": true, "hlc": "001765600000000.000000", "device_id": "dev-a" }]
+      }
+    },
+    {
+      "id": "set-item-hlc-tie-larger-device-wins",
+      "kind": "set item with a remove",
+      "about": "mastered: on equal HLCs the larger device ID wins, for a remove as for an add.",
+      "start": {},
+      "pushes": [
+        { "set_items": [{ "set": "mastered", "item": "lex:bayt", "present": false, "hlc": "001765500000000.000002", "device_id": "dev-a" }] },
+        { "set_items": [{ "set": "mastered", "item": "lex:bayt", "present": true, "hlc": "001765500000000.000002", "device_id": "dev-b" }] },
+        { "set_items": [{ "set": "mastered", "item": "lex:bayt", "present": false, "hlc": "001765500000000.000002", "device_id": "dev-a" }] }
+      ],
+      "expected": {
+        "fields": [],
+        "set_items": [{ "set": "mastered", "item": "lex:bayt", "present": true, "hlc": "001765500000000.000002", "device_id": "dev-b" }]
+      }
+    },
+    {
+      "id": "add-only-set-never-removes",
+      "kind": "add-only set",
+      "about": "objectsIntroduced: union; the first add is kept as it is, and a remove (even a newer one) never removes.",
+      "start": {},
+      "pushes": [
+        { "set_items": [{ "set": "objectsIntroduced", "item": "lex:kitab", "present": true, "hlc": "001765500000000.000002", "device_id": "dev-a" }] },
+        { "set_items": [{ "set": "objectsIntroduced", "item": "lex:qalam", "present": true, "hlc": "001765500000000.000001", "device_id": "dev-b" }] },
+        { "set_items": [
+          { "set": "objectsIntroduced", "item": "lex:kitab", "present": false, "hlc": "001765600000000.000000", "device_id": "dev-b" },
+          { "set": "objectsIntroduced", "item": "lex:kitab", "present": true, "hlc": "001765600000000.000000", "device_id": "dev-c" }
+        ] }
+      ],
+      "expected": {
+        "fields": [],
+        "set_items": [
+          { "set": "objectsIntroduced", "item": "lex:kitab", "present": true, "hlc": "001765500000000.000002", "device_id": "dev-a" },
+          { "set": "objectsIntroduced", "item": "lex:qalam", "present": true, "hlc": "001765500000000.000001", "device_id": "dev-b" }
+        ]
+      }
+    },
+    {
+      "id": "per-device-counter",
+      "kind": "per-device counter",
+      "about": "dailyProgress: each device keeps its own row, a later day replaces an earlier one on the same device, a stale re-send changes nothing, and the day's total is the sum across devices.",
+      "start": {
+        "fields": [{ "field": "dailyProgress/dev-a", "value": { "date": "2026-12-11", "count": 5 }, "hlc": "001765500000000.000001", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "dailyProgress/dev-a", "value": { "date": "2026-12-12", "count": 3 }, "hlc": "001765500000000.000002", "device_id": "dev-a" }] },
+        { "fields": [{ "field": "dailyProgress/dev-b", "value": { "date": "2026-12-12", "count": 4 }, "hlc": "001765500000000.000001", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "dailyProgress/dev-a", "value": { "date": "2026-12-11", "count": 5 }, "hlc": "001765500000000.000001", "device_id": "dev-a" }] }
+      ],
+      "expected": {
+        "fields": [
+          { "field": "dailyProgress/dev-a", "value": { "date": "2026-12-12", "count": 3 }, "hlc": "001765500000000.000002", "device_id": "dev-a" },
+          { "field": "dailyProgress/dev-b", "value": { "date": "2026-12-12", "count": 4 }, "hlc": "001765500000000.000001", "device_id": "dev-b" }
+        ],
+        "set_items": [],
+        "daily_totals": { "2026-12-11": 0, "2026-12-12": 7 }
+      }
+    },
+    {
+      "id": "quizBest-larger-wins",
+      "kind": "single value (value-ordered)",
+      "about": "quizBest: the larger score wins whatever its clock; the stored clock is the newer one, and its device is the one that sent the newer clock.",
+      "start": {
+        "fields": [{ "field": "quizBest", "value": 80, "hlc": "001765500000000.000002", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "quizBest", "value": 70, "hlc": "001765600000000.000000", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "quizBest", "value": 90, "hlc": "001765500000000.000001", "device_id": "dev-c" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "quizBest", "value": 90, "hlc": "001765600000000.000000", "device_id": "dev-b" }],
+        "set_items": []
+      }
+    },
+    {
+      "id": "onboarded-true-wins",
+      "kind": "single value (value-ordered)",
+      "about": "onboarded: true wins over a newer false.",
+      "start": {
+        "fields": [{ "field": "onboarded", "value": true, "hlc": "001765500000000.000001", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "onboarded", "value": false, "hlc": "001765600000000.000000", "device_id": "dev-b" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "onboarded", "value": true, "hlc": "001765600000000.000000", "device_id": "dev-b" }],
+        "set_items": []
+      }
+    },
+    {
+      "id": "nudgeLastShown-later-date-wins",
+      "kind": "single value (value-ordered)",
+      "about": "nudgeLastShown: the later date wins over a newer clock carrying an earlier date.",
+      "start": {
+        "fields": [{ "field": "nudgeLastShown", "value": "2026-12-10", "hlc": "001765500000000.000001", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "nudgeLastShown", "value": "2026-12-01", "hlc": "001765600000000.000000", "device_id": "dev-b" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "nudgeLastShown", "value": "2026-12-10", "hlc": "001765600000000.000000", "device_id": "dev-b" }],
+        "set_items": []
+      }
+    },
+    {
+      "id": "streak-later-day-then-larger-streak",
+      "kind": "single value (value-ordered)",
+      "about": "streak: an earlier lastStudied loses even with a newer clock; on the same day the larger streak wins; a later day wins with its own streak. The device is the one whose value won.",
+      "start": {
+        "fields": [{ "field": "streak", "value": { "streak": 5, "lastStudied": "2026-12-10" }, "hlc": "001765500000000.000001", "device_id": "dev-a" }]
+      },
+      "pushes": [
+        { "fields": [{ "field": "streak", "value": { "streak": 9, "lastStudied": "2026-12-09" }, "hlc": "001765600000000.000000", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "streak", "value": { "streak": 6, "lastStudied": "2026-12-10" }, "hlc": "001765500000000.000002", "device_id": "dev-b" }] },
+        { "fields": [{ "field": "streak", "value": { "streak": 1, "lastStudied": "2026-12-11" }, "hlc": "001765500000000.000001", "device_id": "dev-c" }] }
+      ],
+      "expected": {
+        "fields": [{ "field": "streak", "value": { "streak": 1, "lastStudied": "2026-12-11" }, "hlc": "001765600000000.000000", "device_id": "dev-c" }],
+        "set_items": []
+      }
+    }
+  ]
+}

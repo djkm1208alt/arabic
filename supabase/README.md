@@ -90,12 +90,18 @@ Requires a local Postgres server (no Supabase CLI or Docker needed):
 createdb arabic_backend_test
 psql -d arabic_backend_test -f testing/mock_auth.sql
 psql -d arabic_backend_test -f schema.sql
+psql -d arabic_backend_test -f sync.sql
 psql -d arabic_backend_test -f testing/rls_smoke_test.sql
 ```
 
-A clean run ends with `NOTICE: ALL RLS SMOKE TEST ASSERTIONS PASSED` and
-`NOTICE: CASE_ERROR DERIVATION ASSERTIONS PASSED`; any RLS regression
-raises a `FAIL:` exception instead.
+A clean run ends with `NOTICE: ALL RLS SMOKE TEST ASSERTIONS PASSED`,
+`NOTICE: CASE_ERROR DERIVATION ASSERTIONS PASSED` and
+`NOTICE: SYNC TABLES RLS ASSERTIONS PASSED`; any RLS regression raises a
+`FAIL:` exception instead. The last block covers the four sync tables
+(M22.2): isolation both ways, append-only events and snapshots, and anon
+refused. It uses explicit user ids, so it can also be pasted on its own
+into a real project, with its final `raise notice` changed to
+`raise exception` so that everything rolls back.
 
 ## Sync (M22.1)
 
@@ -136,3 +142,25 @@ is rolled back. Read the result from the error message:
 ```
 SYNC_PUSH_TEST PASS 9/9 (all changes rolled back)
 ```
+
+### Shared sync cases (M22.2)
+
+`testing/sync_cases.json` holds merge cases that both sides must pass:
+the client's `mergeField`/`mergeItem` in `index.html` and the server's
+`sync_push`. Each case gives some stored rows, a list of pushes, and every
+row expected afterwards. They cover a single value, a set item with a
+remove, the add-only sets, a per-device counter, and the value-ordered
+fields (`quizBest`, `onboarded`, `nudgeLastShown`, `streak`).
+
+- Client: `npm run qa` runs them in the page (the "M22.2 — shared sync
+  cases" check).
+- Server: `node tools/sync-cases-to-sql.js > /tmp/sync_cases_test.sql` writes
+  one DO block in the style of `sync_push_test.sql`. Each case gets its own
+  throwaway learner. Run it as `postgres`; it always raises, so it rolls
+  back. A pass reads:
+
+```
+SYNC_CASES PASS 11/11 (all changes rolled back)
+```
+
+Add a case to the JSON file, not to either runner.

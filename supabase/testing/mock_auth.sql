@@ -24,18 +24,23 @@ begin
     if not exists (select 1 from pg_roles where rolname = 'authenticated') then
         create role authenticated nologin;
     end if;
+    -- M22: anon (no session) is the role sync_push must refuse; Supabase
+    -- grants it table privileges too and relies on RLS to block it.
+    if not exists (select 1 from pg_roles where rolname = 'anon') then
+        create role anon nologin;
+    end if;
     if not exists (select 1 from pg_roles where rolname = 'service_role') then
         create role service_role nologin bypassrls;
     end if;
 end
 $$;
 
-grant usage on schema auth, public to authenticated, service_role;
+grant usage on schema auth, public to anon, authenticated, service_role;
 grant select on auth.users to authenticated, service_role;
 
 -- schema.sql's tables don't exist yet when this file runs (mock_auth.sql
 -- applies first) — default privileges cover tables created afterward, so
 -- schema.sql needs no grants of its own (Supabase configures this for real
 -- projects; this is the local equivalent).
-alter default privileges in schema public grant all on tables to authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant usage, select on sequences to authenticated, service_role;
