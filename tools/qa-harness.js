@@ -83,14 +83,6 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 // never leak into the next check's assertions.
 async function freshPage(browser, { blockStorage } = {}) {
     const context = await browser.newContext();
-    // Abort the Google Fonts request at the Playwright layer instead of
-    // letting it hit the real network: this sandbox has no outbound path to
-    // it, so an un-intercepted attempt still fails, but only after a long OS
-    // connection timeout (~12s per page load, observed) that blocks
-    // page.goto's "load" event the whole time. Aborting resolves it near-
-    // instantly and produces the identical "Failed to load resource" console
-    // message + requestfailed event that assertNoErrors() already reconciles.
-    await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
     if (blockStorage) {
         await context.addInitScript(() => {
             const throwing = () => { throw new DOMException("blocked for QA resilience test", "SecurityError"); };
@@ -101,10 +93,16 @@ async function freshPage(browser, { blockStorage } = {}) {
     const pageErrors = [];
     const consoleErrors = [];
     const failedRequestUrls = [];
+    // Every request the page makes that isn't one of the app's own files.
+    // The app is self-contained (fonts included, see
+    // chore_self_host_fonts_scope.md), so on the signed-out path this must
+    // stay empty: the "no request leaves the app" check asserts it.
+    const externalRequestUrls = [];
     page.on("requestfailed", (req) => failedRequestUrls.push(req.url()));
+    page.on("request", (req) => { if (!/^(file|data|blob):/.test(req.url())) externalRequestUrls.push(req.url()); });
     page.on("pageerror", (err) => pageErrors.push(err.message || String(err)));
     page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
-    return { context, page, pageErrors, consoleErrors, failedRequestUrls };
+    return { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls };
 }
 
 async function gotoApp(page) {
@@ -120,29 +118,15 @@ async function gotoApp(page) {
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
 }
 
-const GENERIC_RESOURCE_FAIL_RE = /^Failed to load resource: net::ERR_/;
-const EXTERNAL_FONT_RE = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
-
-// index.html links Google Fonts (fonts.googleapis.com / fonts.gstatic.com —
-// see index.html's <head>). A real user's browser fetches that fine; this QA
-// sandbox's browser process has no outbound network path to reach it, so it
-// always fails here — an environment limitation, not an app defect. Console
-// and network events aren't guaranteed to arrive in a fixed order, so this
-// reconciles the two lists after the fact rather than filtering live: every
-// generic "Failed to load resource" console message is matched off against
-// an actual failed request to a known-external-font host; anything left
-// over (a different message, or more generic failures than known-safe
-// requests explain) is treated as real.
+// Every console error is a real error. (Until the fonts were self-hosted,
+// this reconciled the Google Fonts requests this sandbox can't reach; that
+// workaround went with them.) A missing same-origin file, such as a font
+// path typo, shows up here as "Failed to load resource" plus its URL.
 function assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, label) {
     assert(pageErrors.length === 0, `${label}: ${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
 
-    let safeFontFailures = failedRequestUrls.filter(u => EXTERNAL_FONT_RE.test(u)).length;
-    const realErrors = [];
-    for (const text of consoleErrors) {
-        if (GENERIC_RESOURCE_FAIL_RE.test(text) && safeFontFailures > 0) { safeFontFailures--; continue; }
-        realErrors.push(text);
-    }
-    assert(realErrors.length === 0, `${label}: ${realErrors.length} console.error(s) — ${realErrors.join(" | ")}`);
+    const failed = failedRequestUrls.length ? ` (failed requests: ${failedRequestUrls.join(", ")})` : "";
+    assert(consoleErrors.length === 0, `${label}: ${consoleErrors.length} console.error(s) — ${consoleErrors.join(" | ")}${failed}`);
 }
 
 // A step rendered by the M18 exerciseTypes registry (match/cloze/build/order —
@@ -288,6 +272,28 @@ async function main() {
         await page.click("#themeToggle"); // back to original, so later checks in this run see the default
         await page.waitForTimeout(250);
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "theme toggle");
+        await context.close();
+    });
+
+    await check("no request leaves the app, and the self-hosted fonts load", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        for (const view of NAV_VIEWS) {
+            await page.click(`.nav-btn[data-view="${view}"]`);
+            await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+        }
+        await page.evaluate(() => startLesson(Object.keys(lessons)[0]));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.evaluate(() => document.fonts.ready);
+        const fonts = await page.evaluate(() => Array.from(document.fonts).map(f => ({ family: f.family.replace(/["']/g, ""), status: f.status })));
+        assert(externalRequestUrls.length === 0, `${externalRequestUrls.length} request(s) left the app — ${[...new Set(externalRequestUrls)].join(", ")}`);
+        const errored = fonts.filter(f => f.status === "error");
+        assert(errored.length === 0, `${errored.length} font face(s) failed to load: ${errored.map(f => f.family).join(", ")}`);
+        const loaded = new Set(fonts.filter(f => f.status === "loaded").map(f => f.family));
+        for (const fam of ["Amiri", "Inter", "Fraunces"]) {
+            assert(loaded.has(fam), `self-hosted ${fam} never loaded (loaded: ${[...loaded].join(", ") || "none"})`);
+        }
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "no-external-request walk");
         await context.close();
     });
 
@@ -1273,7 +1279,6 @@ async function main() {
     for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "America/Santiago", "UTC"]) {
         await check(`M22.2 — toSyncDate/fromSyncDate use the local calendar date (${timezoneId})`, async () => {
             const context = await browser.newContext({ timezoneId });
-            await context.route(EXTERNAL_FONT_RE, (route) => route.abort());
             const page = await context.newPage();
             await gotoApp(page);
             const r = await page.evaluate(() => {
@@ -1879,4 +1884,4 @@ async function main() {
 // lesson walker without running it.
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { walkActiveLessonToCompletion, EXTERNAL_FONT_RE, NAV_VIEWS };
+module.exports = { walkActiveLessonToCompletion, NAV_VIEWS };

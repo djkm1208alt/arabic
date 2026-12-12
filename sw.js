@@ -1,10 +1,12 @@
 /* Minimal service worker — PWA groundwork only.
-   Caches the core app shell (index.html) and the two Google Fonts
-   hosts (stylesheet + font files for Amiri, Cairo, Inter, Fraunces).
-   Everything else passes through to the network untouched. */
-const CACHE_NAME = "learn-arabic-v2";
+   Caches the core app shell (index.html) and the self-hosted font files
+   under assets/fonts/ (Amiri, Cairo, Inter, Fraunces — see
+   chore_self_host_fonts_scope.md). Everything else passes through to the
+   network untouched. v3: the fonts moved from Google Fonts to same-origin
+   files, so activating v3 also deletes v2's cached copies of Google's. */
+const CACHE_NAME = "learn-arabic-v3";
 const CORE_ASSETS = ["./", "./index.html"];
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+const FONT_DIR = "/assets/fonts/";
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
@@ -25,7 +27,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     const url = new URL(event.request.url);
     const isCoreAsset = event.request.mode === "navigate" || url.pathname.endsWith("/index.html");
-    const isFont = FONT_HOSTS.includes(url.hostname);
+    const isFont = url.origin === self.location.origin && url.pathname.includes(FONT_DIR);
     if (!isCoreAsset && !isFont) return; // let everything else (unhandled) hit the network normally
 
     if (isCoreAsset) {
@@ -46,7 +48,8 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Fonts don't change once published — cache-first is safe and saves a round trip.
+    // Font files never change in place (a new font gets a new path), so
+    // cache-first is safe and saves a round trip.
     event.respondWith(
         caches.match(event.request).then((cached) => {
             if (cached) return cached;
