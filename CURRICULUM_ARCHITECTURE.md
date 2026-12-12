@@ -8,7 +8,7 @@
 
 ## 1. What exists today (audit)
 
-Single `index.html`, ~5,300 lines, inline `<style>`+`<script>`, no build, no framework, no runtime dependencies except Google Fonts. Auto-deploys `main` → GitHub Pages. Seven hash-routed views: Home, Learn, Alphabet, Vocabulary, Practice, Progress, Lesson.
+Single `index.html`, ~5,300 lines, inline `<style>`+`<script>`, no build, no framework, no runtime dependencies (fonts are self-hosted under `assets/fonts/`). Auto-deploys `main` → GitHub Pages. Seven hash-routed views: Home, Learn, Alphabet, Vocabulary, Practice, Progress, Lesson.
 
 ### 1.1 The good — keep and build on
 
