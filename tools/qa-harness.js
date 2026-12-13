@@ -34,6 +34,7 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
+const { createSyncServer } = require("./sync-push-mock.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const INDEX_HTML = path.join(ROOT, "index.html");
@@ -1077,7 +1078,8 @@ async function main() {
         await gotoApp(page);
         await page.evaluate(() => {
             window.__m22calls = {};
-            ["syncStampChanges", "hlcNow", "hlcReceive", "ensureDeviceId", "syncApplyField", "syncApplyItem"].forEach(name => {
+            ["syncStampChanges", "hlcNow", "hlcReceive", "ensureDeviceId", "syncApplyField", "syncApplyItem",
+             "syncNow", "syncRun", "syncScheduleAfterSave", "syncFirstMerge", "supabaseRequest"].forEach(name => {
                 const f = window[name];
                 window.__m22calls[name] = 0;
                 window[name] = function () { window.__m22calls[name]++; return f.apply(this, arguments); };
@@ -1096,6 +1098,9 @@ async function main() {
             recordPlacement("reading", "A1", "medium", "qa", false);
             bumpStreak(); bumpDailyGoal();
             views.forEach(v => setView(v));
+            // M22.4's triggers are installed only for a signed-in learner.
+            window.dispatchEvent(new Event("online"));
+            document.dispatchEvent(new Event("visibilitychange"));
             const saved = localStorage.getItem("learnArabic_progress_v1");
             return {
                 calls: window.__m22calls,
@@ -1439,6 +1444,12 @@ async function main() {
             refresh: new Map(),        // refresh token -> { user, state: "active"|"used", child }
             force: {},                 // path -> { status, body } | "abort"
             refreshDelayMs: 0,
+            // M22.4 — the data API: sync_push (tools/sync-push-mock.js, ported
+            // from supabase/sync.sql), delete_my_account, the enrollments upsert.
+            sync: createSyncServer(),
+            syncHold: null,            // a promise sync_push waits on before answering
+            enrollments: new Map(),    // user id -> { body, prefer, search }
+            deleted: new Set(),        // user ids removed by delete_my_account
         };
         for (const u of opts.users || []) m.users.set(u.email, { id: u.id || `00000000-0000-4000-8000-${String(m.users.size + 1).padStart(12, "0")}`, email: u.email, password: u.password });
         m.issue = (user) => {
@@ -1507,6 +1518,44 @@ async function main() {
                 if (!a || !a.valid) return json(route, 401, { code: "PGRST301", message: "JWT expired" });
                 return json(route, 200, { user_id: a.user.id, token: h.authorization.replace(/^Bearer /, "") });
             }
+            // M22.4 — PostgREST. After delete_my_account an access token
+            // stays valid until it expires, as a real JWT does; the refresh
+            // tokens are gone with the user, and a write fails on the
+            // foreign key to auth.users.
+            const bearer = () => {
+                const a = h.authorization && m.access.get(h.authorization.replace(/^Bearer /, ""));
+                return a && a.valid ? a : null;
+            };
+            const noJwt = (route) => json(route, 401, { code: "PGRST301", message: "JWT expired" });
+            if (url.pathname === "/rest/v1/rpc/sync_push") {
+                if (m.syncHold) await m.syncHold;
+                const a = bearer();
+                if (!a) return noJwt(route);
+                const p = body && body.p;
+                if (m.deleted.has(a.user.id)) {
+                    if (p && ((p.fields || []).length || (p.set_items || []).length)) return json(route, 409, { code: "23503", message: "insert or update violates foreign key constraint" });
+                    return json(route, 200, { fields: [], set_items: [], events: [], snapshot: null });
+                }
+                try { return json(route, 200, m.sync.push(a.user.id, p)); }
+                catch (e) { return json(route, 400, { code: e.code || "XX000", message: e.message }); }
+            }
+            if (url.pathname === "/rest/v1/rpc/delete_my_account") {
+                const a = bearer();
+                if (!a) return noJwt(route);
+                m.deleted.add(a.user.id);
+                m.users.delete(a.user.email);
+                m.sync.drop(a.user.id);
+                m.enrollments.delete(a.user.id);
+                for (const [k, t] of m.refresh) if (t.user.id === a.user.id) m.refresh.delete(k);
+                return route.fulfill({ status: 204, body: "" });
+            }
+            if (url.pathname === "/rest/v1/enrollments") {
+                const a = bearer();
+                if (!a) return noJwt(route);
+                if (!body || body.user_id !== a.user.id) return json(route, 403, { code: "42501", message: "new row violates row-level security policy" });
+                m.enrollments.set(a.user.id, { body, prefer: h.prefer || null, search: url.search });
+                return route.fulfill({ status: 201, body: "" });
+            }
             return json(route, 404, { message: "not mocked: " + key });
         };
         m.paths = () => m.calls.map(c => c.path);
@@ -1515,23 +1564,36 @@ async function main() {
 
     // A context whose Supabase traffic goes to `mock` (overriding the guard),
     // with the preview flag set and a returning profile seeded once.
-    async function authPage(mock, { preview = true, session = null } = {}) {
+    // `sessionAfterLoad` stores the session only after the app has booted,
+    // so M22.4's boot-time sync doesn't run (the refresh checks drive
+    // supabaseRequest() themselves).
+    const DEFAULT_SEED = { onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] };
+    async function authPage(mock, { preview = true, session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
         const context = await browser.newContext();
         if (mock) await context.route(SUPABASE_RE, mock.handler);
-        await context.addInitScript(({ preview, session, SESSION_KEY, PREVIEW_KEY }) => {
+        await context.addInitScript(({ preview, session, progress, SESSION_KEY, PREVIEW_KEY }) => {
             if (sessionStorage.getItem("qaSeeded")) return;
             sessionStorage.setItem("qaSeeded", "1");
-            localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] }));
+            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
             if (preview) localStorage.setItem(PREVIEW_KEY, "1");
             if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        }, { preview, session, SESSION_KEY, PREVIEW_KEY });
+        }, { preview, session: sessionAfterLoad ? null : session, progress, SESSION_KEY, PREVIEW_KEY });
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
         await page.goto(APP_URL, { waitUntil: "load" });
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        if (session && sessionAfterLoad) await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [SESSION_KEY, session]);
         return { context, page, pageErrors };
     }
+    // M22.4 — wait for the running sync (and the one it may chain) to end.
+    const settle = (page) => page.evaluate(async () => {
+        for (let i = 0; i < 20 && _syncRunning; i++) await _syncRunning;
+        return { state: syncState, pending: syncPendingCount(), lastSyncAt: progress.sync ? progress.sync.lastSyncAt || null : null };
+    });
+    const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x)) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x);
+    // A saved progress string without its `sync` entry, comparable.
+    const learnerData = (json) => { const p = JSON.parse(json || "{}"); delete p.sync; return canon(p); };
     const storageSnapshot = (page) => page.evaluate(() => {
         const o = {};
         for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
@@ -1649,7 +1711,7 @@ async function main() {
         await context.close();
     });
 
-    await check("M22.3: sign-up stores the session and the device ID, leaves progress byte-identical, creates no progress.sync", async () => {
+    await check("M22.3: sign-up stores the session and the device ID and leaves the learner's progress as it was (M22.4: then the first merge adds progress.sync)", async () => {
         const mock = makeAuthMock();
         const { context, page, pageErrors } = await authPage(mock);
         const before = await storageSnapshot(page);
@@ -1673,26 +1735,34 @@ async function main() {
         await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
         assert(await page.evaluate(() => document.activeElement && document.activeElement.id) === "accountSignOutBtn", "focus did not move to Sign out");
         assert((await page.textContent(".account-group")).includes("learner@example.invalid"), "Settings does not show the signed-in email");
-        assert(mock.calls.length === 1, `expected one request, got ${JSON.stringify(mock.paths())}`);
-        const c = mock.calls[0];
+        // M22.4 — signing in starts the first merge; auth is still one request.
+        const authCalls = mock.calls.filter(x => x.path.startsWith("/auth/"));
+        assert(authCalls.length === 1, `expected one auth request, got ${JSON.stringify(mock.paths())}`);
+        const c = authCalls[0];
         assert(c.path === "/auth/v1/signup" && c.method === "POST" && c.apikey === APP_SUPABASE_KEY && c.auth === null, `sign-up request: ${JSON.stringify(c)}`);
         assert(c.body && c.body.email === "learner@example.invalid" && c.body.password === "correct horse" && Object.keys(c.body).length === 2, `sign-up body: ${JSON.stringify(c.body)}`);
+        await settle(page);
+        await page.waitForFunction(() => progress.sync && progress.sync.enrollmentJson, null, { timeout: 5000 });
         const after = await storageSnapshot(page);
         const s = JSON.parse(after[SESSION_KEY] || "null");
         const issued = mock.refresh.get("rt-1");
         assert(s && s.access_token === "at-1" && s.refresh_token === "rt-1" && typeof s.expires_at === "number" && issued
             && s.user.id === issued.user.id && s.user.email === "learner@example.invalid", `stored session: ${after[SESSION_KEY]}`);
         assert(UUID_RE.test(after[DEVICE_KEY] || ""), `device ID not created at sign-up: ${after[DEVICE_KEY]}`);
-        assert(after["learnArabic_progress_v1"] === before["learnArabic_progress_v1"], "sign-up changed learnArabic_progress_v1");
-        assert(!("sync" in JSON.parse(after["learnArabic_progress_v1"])), "sign-up created progress.sync (that waits for the first merge, M22.4)");
+        assert(learnerData(after["learnArabic_progress_v1"]) === learnerData(before["learnArabic_progress_v1"]), "sign-up (and the first merge with an empty account) changed the learner's progress");
+        const synced = JSON.parse(after["learnArabic_progress_v1"]).sync;
+        assert(synced && synced.userId === issued.user.id && synced.lastSyncAt, `the first merge did not record the account: ${JSON.stringify(synced)}`);
         const added = Object.keys(after).filter(k => !(k in before)).sort();
-        assert(JSON.stringify(added) === JSON.stringify([DEVICE_KEY, SESSION_KEY].sort()), `sign-up created unexpected keys: ${added}`);
-        // A reload keeps the session; signed in, the app makes no request on its own yet (M22.4 adds sync).
+        assert(JSON.stringify(added) === JSON.stringify([DEVICE_KEY, SESSION_KEY, "learnArabic_hlc_v1"].sort()), `sign-up created unexpected keys: ${added}`);
+        // A reload keeps the session and syncs once: no second first merge,
+        // no auth request, no repeat of the unchanged enrollment row.
+        mock.calls.length = 0;
         await page.reload({ waitUntil: "load" });
         await page.waitForSelector("#view-home:not([hidden])");
+        await settle(page);
         await page.click("#settingsToggle");
         await page.waitForSelector("#accountSignOutBtn");
-        assert(mock.calls.length === 1, `signed in, the app made requests on its own: ${JSON.stringify(mock.paths())}`);
+        assert(JSON.stringify(mock.paths()) === JSON.stringify(["/rest/v1/rpc/sync_push"]), `after a reload: ${JSON.stringify(mock.paths())}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });
@@ -1737,11 +1807,12 @@ async function main() {
         assert(await page.locator("#accountPasswordNote").count() === 0, "the no-reset note belongs to sign-up only");
         await submitAccount(page, "known@example.invalid", "right-password");
         await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
-        const last = mock.calls[mock.calls.length - 1];
+        const last = mock.calls.filter(x => x.path.startsWith("/auth/")).pop();
         assert(last.path === "/auth/v1/token?grant_type=password" && last.auth === null && last.apikey === APP_SUPABASE_KEY, `sign-in request: ${JSON.stringify(last)}`);
+        await settle(page);
         const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]), p: localStorage.getItem("learnArabic_progress_v1") }), [SESSION_KEY, DEVICE_KEY]);
         assert(st.s && st.s.user.email === "known@example.invalid" && UUID_RE.test(st.d || ""), `sign-in did not store the session and device ID: ${JSON.stringify(st)}`);
-        assert(st.p === progressBefore, "sign-in changed learnArabic_progress_v1");
+        assert(learnerData(st.p) === learnerData(progressBefore), "sign-in (and the first merge with an empty account) changed the learner's progress");
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });
@@ -1761,7 +1832,7 @@ async function main() {
 
         // (b) 30 s before expiry: refresh first, then call with the new token.
         let s0 = mock.seed("a@example.invalid", "pw-aaaaaa");
-        ({ context, page, pageErrors } = await authPage(mock, { session: storedSession(s0, now() + 30) }));
+        ({ context, page, pageErrors } = await authPage(mock, { session: storedSession(s0, now() + 30), sessionAfterLoad: true }));
         mock.calls.length = 0;
         r = await call(page);
         let st = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SESSION_KEY);
@@ -1816,11 +1887,15 @@ async function main() {
         // localStorage is eventually consistent, see §4.9); GoTrue's reuse
         // interval then answers it with the current session. Both tabs must
         // end on the same, live session.
+        // Both tabs boot signed out and then share the session, so neither
+        // one's boot-time sync (M22.4) refreshes before the race.
         const s1 = mock.seed("b@example.invalid", "pw-bbbbbb");
-        ({ context, page, pageErrors } = await authPage(mock, { session: storedSession(s1, now() + 10) }));
+        ({ context, page, pageErrors } = await authPage(mock));
         const page2 = await context.newPage();
         await page2.goto(APP_URL, { waitUntil: "load" });
         await page2.waitForSelector("#view-home:not([hidden])");
+        await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [SESSION_KEY, storedSession(s1, now() + 10)]);
+        await page2.waitForFunction((k) => !!localStorage.getItem(k), SESSION_KEY);
         const locks = await page.evaluate(() => !!(navigator.locks && navigator.locks.request));
         mock.calls.length = 0; mock.reused = 0;
         mock.refreshDelayMs = 300;
@@ -1839,28 +1914,78 @@ async function main() {
         assert(fail.length === 0, fail.join("\n"));
     });
 
-    await check("M22.3: sign-out ends the session here and on the server (best effort), keeps the device ID and progress, escapes the email", async () => {
+    // M22.4 — sign-out is D9's: one last sync, then the device is cleared.
+    // What's left after the reload is a fresh, signed-out app.
+    const SYNC_PUSH = "/rest/v1/rpc/sync_push";
+    const idbEventCount = (page) => page.evaluate(async () => {
+        const db = await safeIdbOpen();
+        if (!db) return -1;
+        return new Promise((resolve) => {
+            try {
+                const q = db.transaction(IDB_STORE_EVENTS).objectStore(IDB_STORE_EVENTS).count();
+                q.onsuccess = () => resolve(q.result);
+                q.onerror = () => resolve(-2);
+            } catch (e) { resolve(-3); }
+        });
+    });
+    const addIdbEvent = (page) => page.evaluate(() => safeIdbPut(IDB_STORE_EVENTS, { objectId: "lex_kitab", ts: Date.now(), type: "qa" }));
+    // After the device was cleared and reloaded: what learner data is left.
+    async function clearedState(page) {
+        await page.waitForSelector("#emphasisModal .emphasis-option", { timeout: 5000 });   // onboarding
+        const after = await storageSnapshot(page);
+        const prog = JSON.parse(after["learnArabic_progress_v1"] || "{}");
+        return {
+            after,
+            leftovers: [
+                after[SESSION_KEY] !== undefined && "the session",
+                "sync" in prog && "progress.sync",
+                prog.onboarded === true && "onboarded",
+                (prog.lessonsCompleted || []).length && "lessonsCompleted",
+                (prog.mastered || []).length && "mastered",
+                (await idbEventCount(page)) !== 0 && "IndexedDB events",
+            ].filter(Boolean),
+        };
+    }
+    const itemOnServer = (mock, uid, set, item) => mock.sync.rows(uid).set_items.find(r => r.set === set && r.item === item);
+
+    await check("M22.3 / M22.4 (D9): sign-out syncs first, ends the session here and on the server (best effort), clears the learner's data, keeps the device ID, escapes the email", async () => {
         const fail = [];
-        for (const variant of ["ok", "server unreachable"]) {
+        for (const variant of ["ok", "logout unreachable"]) {
             const mock = makeAuthMock();
             const s = mock.seed("<img src=x onerror=window.__xss=1>@example.invalid", "pw-cccccc");
             const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
-            await page.evaluate(() => localStorage.setItem("learnArabic_deviceId_v1", "22222222-2222-4222-8222-222222222222"));
+            await settle(page);
+            // A change not synced yet, and an interaction event in IndexedDB.
+            await page.evaluate(() => { progress.lessonsCompleted.push("a1-u1-l2"); saveProgress(); });
+            await addIdbEvent(page);
             const before = await storageSnapshot(page);
             await page.click("#settingsToggle");
             await page.waitForSelector("#accountSignOutBtn");
-            const shown = await page.evaluate(() => ({ text: document.querySelector(".account-group").textContent, img: document.querySelectorAll(".account-group img").length }));
+            const shown = await page.evaluate(() => ({
+                text: document.querySelector(".account-group").textContent, img: document.querySelectorAll(".account-group img").length,
+                status: document.getElementById("syncStatus") && document.getElementById("syncStatus").textContent,
+                role: document.getElementById("syncStatus") && document.getElementById("syncStatus").getAttribute("role"),
+            }));
             if (!shown.text.includes("<img src=x") || shown.img !== 0) fail.push(`${variant}: the email was not shown as text: ${JSON.stringify(shown)}`);
-            if (!/doesn.t sync yet/.test(shown.text)) fail.push(`${variant}: the preview note is missing`);
+            if (shown.role !== "status" || !/^Synced just now$/.test(shown.status || "")) fail.push(`${variant}: sync status line: ${JSON.stringify(shown)}`);
+            if (/doesn.t sync yet/.test(shown.text)) fail.push(`${variant}: M22.3's preview note is still shown`);
             if (variant !== "ok") mock.force["/auth/v1/logout"] = "abort";
+            // A save that lands while the device is being cleared (a timer,
+            // a late callback) must not write the learner's data back.
+            await page.evaluate(() => {
+                const del = indexedDB.deleteDatabase.bind(indexedDB);
+                indexedDB.deleteDatabase = (name) => { progress.lessonsCompleted.push("late-save"); saveProgress(); return del(name); };
+            });
             mock.calls.length = 0;
-            await page.click("#accountSignOutBtn");
-            await page.waitForSelector("#accountOpenBtn", { timeout: 5000 });
-            if (await page.evaluate(() => document.activeElement && document.activeElement.id) !== "accountOpenBtn") fail.push(`${variant}: focus did not return to the sign-in button`);
-            const after = await storageSnapshot(page);
-            if (after[SESSION_KEY] !== undefined) fail.push(`${variant}: the session is still stored`);
-            if (after[DEVICE_KEY] !== before[DEVICE_KEY]) fail.push(`${variant}: sign-out changed the device ID`);
-            if (after["learnArabic_progress_v1"] !== before["learnArabic_progress_v1"]) fail.push(`${variant}: sign-out changed progress (D9's clearing waits for M22.4)`);
+            await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#accountSignOutBtn")]);
+            const { after, leftovers } = await clearedState(page);
+            if (leftovers.length) fail.push(`${variant}: left on the device after sign-out: ${leftovers.join(", ")}`);
+            if (after[DEVICE_KEY] !== before[DEVICE_KEY] || !after["learnArabic_hlc_v1"]) fail.push(`${variant}: sign-out changed the device ID or the HLC key`);
+            const paths = mock.paths();
+            const iPush = paths.indexOf(SYNC_PUSH), iOut = paths.indexOf("/auth/v1/logout");
+            if (iPush === -1 || iOut === -1 || iPush > iOut) fail.push(`${variant}: expected the last sync, then logout: ${JSON.stringify(paths)}`);
+            const pushed = itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l2");
+            if (!pushed || pushed.present !== true) fail.push(`${variant}: the last sync did not push the unsynced lesson`);
             const lo = mock.calls.filter(c => c.path === "/auth/v1/logout");
             if (lo.length !== 1 || lo[0].auth !== "Bearer " + s.access_token || lo[0].apikey !== APP_SUPABASE_KEY) fail.push(`${variant}: logout request ${JSON.stringify(lo)}`);
             if (variant === "ok" && mock.access.get(s.access_token).valid) fail.push("the server session was not ended");
@@ -1869,6 +1994,341 @@ async function main() {
             await context.close();
         }
         assert(fail.length === 0, fail.join("\n"));
+    });
+
+    /* ---------------------------------------------------------------------- */
+    /* M22.4 — the sync loop (m22_implementation_scope.md §6), against        */
+    /* tools/sync-push-mock.js                                                */
+    /* ---------------------------------------------------------------------- */
+    await check("M22.4: the sync_push mock (tools/sync-push-mock.js, ported from sync.sql) passes the shared cases", async () => {
+        const { cases } = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/testing/sync_cases.json"), "utf8"));
+        const byKey = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+        const fail = [];
+        for (const c of cases) {
+            const srv = createSyncServer();
+            srv.seed("u", c.start || {});
+            try { for (const p of c.pushes) srv.push("u", p); } catch (e) { fail.push(`${c.id}: threw ${e.message}`); continue; }
+            const got = srv.rows("u");
+            const gf = canon(got.fields.slice().sort(byKey(r => r.field))), wf = canon((c.expected.fields || []).slice().sort(byKey(r => r.field)));
+            const gi = canon(got.set_items.slice().sort(byKey(r => r.set + "\u0000" + r.item))), wi = canon((c.expected.set_items || []).slice().sort(byKey(r => r.set + "\u0000" + r.item)));
+            if (gf !== wf) fail.push(`${c.id} fields:\n  got  ${gf}\n  want ${wf}`);
+            if (gi !== wi) fail.push(`${c.id} set_items:\n  got  ${gi}\n  want ${wi}`);
+            for (const [day, n] of Object.entries(c.expected.daily_totals || {})) {
+                const t = got.fields.filter(r => r.field.startsWith("dailyProgress/") && r.value && r.value.date === day).reduce((sum, r) => sum + r.value.count, 0);
+                if (t !== n) fail.push(`${c.id}: daily total ${day} = ${t}, want ${n}`);
+            }
+        }
+        // A push is applied whole or not at all, as one transaction.
+        const srv = createSyncServer();
+        let threw = null;
+        try { srv.push("u", { fields: [{ field: "emphasis", value: "general", hlc: "000000000000001.000000", device_id: "d" }, { field: "dailyGoal", value: 5, hlc: "bad", device_id: "d" }] }); } catch (e) { threw = e.code; }
+        if (threw !== "23514" || srv.rows("u").fields.length !== 0) fail.push(`a push with a bad row: threw ${threw}, stored ${srv.rows("u").fields.length} row(s)`);
+        console.log(`        ${cases.length} shared case(s) through the mock`);
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.4 / D5: the first merge — the account wins single values, the device's set items are added, value-ordered fields merge by value, today's goal counts other devices", async () => {
+        const mock = makeAuthMock({ users: [{ email: "g@example.invalid", password: "pw-gggggg" }] });
+        const uid = mock.users.get("g@example.invalid").id;
+        const old = "000000000000100.000000";
+        const todayLocal = new Date();
+        const today = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, "0")}-${String(todayLocal.getDate()).padStart(2, "0")}`;
+        const row = (field, value) => ({ field, value, hlc: old, device_id: "dev-other" });
+        const OWN_DEV = "33333333-3333-4333-8333-333333333333";
+        const item = (set, id, present) => ({ set, item: id, present, hlc: old, device_id: "dev-other" });
+        mock.sync.seed(uid, {
+            fields: [row("emphasis", "quranic"), row("dailyGoal", 25), row("quizBest", 15), row("onboarded", true),
+                row("dailyProgress/dev-other", { date: today, count: 3 }), row("dailyProgress/dev-older", { date: "2020-01-01", count: 9 }),
+                // This device signed in here earlier today, and was cleared since (D9).
+                { field: "dailyProgress/" + OWN_DEV, value: { date: today, count: 4 }, hlc: old, device_id: OWN_DEV }],
+            set_items: [
+                item("lessonsCompleted", "a1-u1-l1", false),   // removed on the account, earlier: the device's copy wins
+                item("lessonsCompleted", "a1-u1-l2", true),
+                item("mastered", "lex_bayt", true),
+                item("mastered", "lex_qalam", false),          // a removal the device has nothing to say about
+            ],
+        });
+        const seed = { onboarded: true, emphasis: "both", dailyGoal: 10, quizBest: 12, lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"],
+            placementResult: { reading: { level: "A1" } }, dailyProgress: { date: todayLocal.toDateString(), count: 2 } };
+        const { context, page, pageErrors } = await authPage(mock, { progress: seed });
+        await page.evaluate((d) => localStorage.setItem("learnArabic_deviceId_v1", d), OWN_DEV);
+        assert(await page.evaluate(() => todaysGoalCount()) === 2, "signed out, today's goal should count this device only");
+        await openAccountDialog(page, "signin");
+        await submitAccount(page, "g@example.invalid", "pw-gggggg");
+        await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+        const done = await settle(page);
+        const dev = await page.evaluate(() => getDeviceId());
+        const st = await page.evaluate(() => ({
+            emphasis: progress.emphasis, dailyGoal: progress.dailyGoal, quizBest: progress.quizBest, onboarded: progress.onboarded,
+            placement: progress.placementResult, lessons: progress.lessonsCompleted.slice().sort(), mastered: progress.mastered.slice().sort(),
+            goal: todaysGoalCount(), userId: progress.sync.userId,
+        }));
+        const fail = [];
+        if (done.pending !== 0 || done.state !== "idle") fail.push(`not settled: ${JSON.stringify(done)}`);
+        if (st.userId !== uid) fail.push(`progress.sync.userId ${st.userId}`);
+        if (st.emphasis !== "quranic" || st.dailyGoal !== 25) fail.push(`the account's single values should win: emphasis ${st.emphasis}, dailyGoal ${st.dailyGoal}`);
+        if (canon(st.placement) !== canon(seed.placementResult)) fail.push(`the device's placement should stay (the account has none): ${JSON.stringify(st.placement)}`);
+        if (st.quizBest !== 15 || st.onboarded !== true) fail.push(`value-ordered fields: quizBest ${st.quizBest} (the account's 15 is larger), onboarded ${st.onboarded}`);
+        if (canon(st.lessons) !== canon(["a1-u1-l1", "a1-u1-l2"])) fail.push(`lessonsCompleted ${JSON.stringify(st.lessons)}`);
+        if (canon(st.mastered) !== canon(["lex_bayt", "lex_kitab"])) fail.push(`mastered ${JSON.stringify(st.mastered)}`);
+        if (st.goal !== 7) fail.push(`today's goal should be 4 here (the account's earlier count for this device is larger) + 3 on the other device, got ${st.goal}`);
+        const server = mock.sync.rows(uid);
+        const f = (name) => { const r = server.fields.find(x => x.field === name); return r && r.value; };
+        if (f("emphasis") !== "quranic" || f("dailyGoal") !== 25 || f("quizBest") !== 15) fail.push(`server single values: ${canon(server.fields)}`);
+        const emRow = server.fields.find(x => x.field === "emphasis");
+        if (emRow.hlc !== old || emRow.device_id !== "dev-other") fail.push(`the account's emphasis should win untouched, not be pushed back: ${canon(emRow)}`);
+        if (canon(f("placementResult")) !== canon(seed.placementResult)) fail.push(`the device's placement was not pushed: ${canon(f("placementResult"))}`);
+        if (dev !== OWN_DEV) fail.push(`the device ID changed at sign-in: ${dev}`);
+        if (canon(f("dailyProgress/" + dev)) !== canon({ date: today, count: 4 })) fail.push(`this device's daily row: ${canon(f("dailyProgress/" + dev))}`);
+        const l1 = itemOnServer(mock, uid, "lessonsCompleted", "a1-u1-l1");
+        if (!l1 || l1.present !== true || l1.device_id !== dev || !(l1.hlc > old)) fail.push(`the device's lesson should beat the older removal: ${canon(l1)}`);
+        const kitab = itemOnServer(mock, uid, "mastered", "lex_kitab"), qalam = itemOnServer(mock, uid, "mastered", "lex_qalam");
+        if (!kitab || kitab.present !== true) fail.push(`the device's mastered word was not pushed: ${canon(kitab)}`);
+        if (!qalam || qalam.present !== false) fail.push(`an untouched removal changed: ${canon(qalam)}`);
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.4: two browser contexts sharing the mock converge (added and removed set items, single values, the later edit wins)", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("h@example.invalid", "pw-hhhhhh");
+        const s2 = mock.issue(mock.users.get("h@example.invalid"));
+        const A = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] } });
+        await settle(A.page);
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both", lessonsCompleted: [], mastered: ["lex_bayt"], quizBest: 4 } });
+        await settle(B.page);
+        await A.page.evaluate(() => syncNow());
+        await A.page.evaluate(() => { progress.lessonsCompleted.push("a1-u1-l3"); progress.mastered = progress.mastered.filter(x => x !== "lex_bayt"); saveProgress(); });
+        await B.page.evaluate(() => { progress.emphasis = "general"; saveProgress(); });
+        await A.page.waitForTimeout(20);   // A's edit is later on the wall clock
+        await A.page.evaluate(() => { progress.emphasis = "quranic"; saveProgress(); });
+        for (const p of [B.page, A.page, B.page]) await p.evaluate(() => syncNow());
+        const view = (page) => page.evaluate(() => ({ emphasis: progress.emphasis, quizBest: progress.quizBest, lessons: progress.lessonsCompleted.slice().sort(), mastered: progress.mastered.slice().sort(), pending: syncPendingCount(), goal: todaysGoalCount() }));
+        const va = await view(A.page), vb = await view(B.page);
+        const want = { emphasis: "quranic", quizBest: 4, lessons: ["a1-u1-l1", "a1-u1-l3"], mastered: ["lex_kitab"], pending: 0, goal: 0 };
+        const errs = [...A.pageErrors, ...B.pageErrors];
+        await A.context.close();
+        await B.context.close();
+        assert(canon(va) === canon(want) && canon(vb) === canon(want), `A ${canon(va)}\nB ${canon(vb)}\nwant ${canon(want)}`);
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
+    await check("M22.4: an edit made while a sync is in flight keeps its newer clock, stays pending, and goes out on the next sync", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("j@example.invalid", "pw-jjjjjj");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        let release;
+        mock.syncHold = new Promise((r) => { release = r; });
+        mock.calls.length = 0;
+        await page.evaluate(() => { window.__qaSync = syncNow(); });
+        await page.waitForFunction(() => syncState === "syncing");
+        for (let i = 0; i < 50 && !mock.paths().includes(SYNC_PUSH); i++) await page.waitForTimeout(20);
+        assert(mock.paths().includes(SYNC_PUSH), "the sync request never reached the mock");
+        await page.evaluate(() => { progress.emphasis = "general"; progress.lessonsCompleted = progress.lessonsCompleted.filter(x => x !== "a1-u1-l1"); progress.lessonsCompleted.push("a1-u1-l4"); saveProgress(); });
+        mock.syncHold = null;
+        release();
+        await page.evaluate(() => window.__qaSync);
+        const mid = await page.evaluate(() => ({ emphasis: progress.emphasis, lessons: progress.lessonsCompleted.slice(), pending: syncPendingCount() }));
+        assert(mid.emphasis === "general" && mid.lessons.includes("a1-u1-l4") && !mid.lessons.includes("a1-u1-l1"), `the response overwrote an edit made during the sync: ${canon(mid)}`);
+        await settle(page);
+        const server = mock.sync.rows(s.user.id);
+        const emph = server.fields.find(r => r.field === "emphasis");
+        const l4 = itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l4"), l1 = itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l1");
+        assert(emph && emph.value === "general" && l4 && l4.present === true && l1 && l1.present === false, `the edit never reached the account: ${canon(emph)} ${canon(l4)} ${canon(l1)}`);
+        assert(await page.evaluate(() => syncPendingCount()) === 0, "still pending after the follow-up sync");
+        assert(mock.paths().filter(p => p === SYNC_PUSH).length === 2, `expected two syncs, got ${JSON.stringify(mock.paths())}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.4: offline, a lesson studied, then online — the change pushes on reconnect (criterion 3); saves schedule a sync, the status line and “Sync now” follow", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("i@example.invalid", "pw-iiiiii");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        const fail = [];
+        // A save that changed nothing schedules nothing.
+        if (await page.evaluate(() => { saveProgress(); return !!_syncTimer; })) fail.push("a save with no change scheduled a sync");
+        // Offline: Playwright routes still answer an offline context, so the route aborts too.
+        await context.setOffline(true);
+        mock.force[SYNC_PUSH] = "abort";
+        const before = await page.evaluate(() => ({ lessons: progress.lessonsCompleted.slice(), practice: (progress.practiceLessonsCompleted || []).slice() }));
+        const lessonId = await page.evaluate(() => Object.keys(lessons)[0]);
+        await page.evaluate((id) => startLesson(id), lessonId);
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await walkActiveLessonToCompletion(page, lessonId);
+        const queued = await page.evaluate(() => ({ timer: !!_syncTimer, pending: syncPendingCount(), state: syncState }));
+        if (!queued.timer || queued.pending === 0) fail.push(`studying offline should leave pending changes and a scheduled sync: ${canon(queued)}`);
+        if (queued.state !== "offline") fail.push(`going offline should show in the state: ${queued.state}`);
+        // The scheduled sync runs (now, not in 30 s): it fails and backs off.
+        const r = await page.evaluate(() => syncNow().then(x => ({ ok: x.ok, kind: x.error && x.error.kind })));
+        if (r.ok || r.kind !== "network") fail.push(`offline sync: ${canon(r)}`);
+        await page.click("#settingsToggle");
+        await page.waitForSelector("#syncStatus");
+        const offlineText = await page.textContent("#syncStatus");
+        if (!/^Offline: changes will sync when you.re back online$/.test(offlineText)) fail.push(`offline status: "${offlineText}"`);
+        if (!(await page.evaluate(() => !!_syncTimer && syncPendingCount() > 0))) fail.push("a failed sync should keep the changes pending and retry later");
+        // Reconnect: the `online` event syncs.
+        delete mock.force[SYNC_PUSH];
+        mock.calls.length = 0;
+        await context.setOffline(false);
+        try { await page.waitForFunction(() => syncPendingCount() === 0 && !_syncRunning && syncState === "idle", null, { timeout: 5000 }); }
+        catch (e) { fail.push(`reconnecting did not sync: ${JSON.stringify(mock.paths())}`); }
+        const after = await page.evaluate(() => ({ lessons: progress.lessonsCompleted.slice(), practice: (progress.practiceLessonsCompleted || []).slice() }));
+        const added = [...after.lessons.filter(x => !before.lessons.includes(x)).map(x => ["lessonsCompleted", x]), ...after.practice.filter(x => !before.practice.includes(x)).map(x => ["practiceLessonsCompleted", x])];
+        if (!added.length) fail.push("finishing the lesson added nothing to a synced set");
+        for (const [set, id] of added) { const it = itemOnServer(mock, s.user.id, set, id); if (!it || it.present !== true) fail.push(`${set}/${id} did not reach the account`); }
+        const onlineText = await page.textContent("#syncStatus");
+        if (onlineText !== "Synced just now") fail.push(`status after reconnecting: "${onlineText}"`);
+        // A sync that fails while online says so.
+        mock.force[SYNC_PUSH] = { status: 500, body: { code: "XX000", message: "boom" } };
+        await page.evaluate(() => syncNow());
+        const errText = await page.textContent("#syncStatus");
+        if (errText !== "Couldn’t sync, will retry") fail.push(`status after a server error: "${errText}"`);
+        delete mock.force[SYNC_PUSH];
+        // "Sync now".
+        mock.calls.length = 0;
+        await page.click("#accountSyncBtn");
+        await page.waitForFunction(() => !_syncRunning && syncState === "idle" && document.getElementById("syncStatus").textContent === "Synced just now", null, { timeout: 5000 }).catch(() => fail.push(`“Sync now” did not end synced: ${JSON.stringify(mock.paths())}`));
+        if (!mock.paths().includes(SYNC_PUSH)) fail.push("“Sync now” sent no sync");
+        // Hiding the page syncs (keepalive).
+        mock.calls.length = 0;
+        await page.evaluate(() => { progress.emphasis = "general"; saveProgress(); Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+        await settle(page);
+        if (!mock.paths().includes(SYNC_PUSH) || !mock.sync.rows(s.user.id).fields.some(x => x.field === "emphasis" && x.value === "general")) fail.push(`hiding the page did not sync: ${JSON.stringify(mock.paths())}`);
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.4 / D9: a failed last sync says what hasn't synced; Cancel keeps everything, “Sign out anyway” clears the device", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("d@example.invalid", "pw-dddddd");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        await page.evaluate(() => { progress.lessonsCompleted.push("a1-u1-l2"); progress.mastered.push("lex_bayt", "lex_qalam"); saveProgress(); });
+        await addIdbEvent(page);
+        mock.force[SYNC_PUSH] = "abort";
+        const before = await storageSnapshot(page);
+        const fail = [];
+        await page.click("#settingsToggle");
+        await page.click("#accountSignOutBtn");
+        await page.waitForSelector("#signOutWarnTitle", { timeout: 5000 });
+        const warn = await page.evaluate(() => {
+            const card = document.querySelector("#emphasisModal .modal-card");
+            return {
+                role: card.getAttribute("role"), modal: card.getAttribute("aria-modal"), title: document.getElementById(card.getAttribute("aria-labelledby")).textContent,
+                text: document.getElementById("signOutWarnText").textContent, items: [...document.querySelectorAll("#signOutWarnList li")].map(li => li.textContent),
+                focus: document.activeElement && document.activeElement.id,
+            };
+        });
+        if (warn.role !== "dialog" || warn.modal !== "true" || warn.title !== "Sign out without syncing?") fail.push(`warning semantics: ${canon(warn)}`);
+        if (!/couldn.t be synced/.test(warn.text) || !/these are lost/.test(warn.text) || /offline/i.test(warn.text)) fail.push(`warning text: "${warn.text}"`);
+        if (canon(warn.items) !== canon(["1 lesson", "2 mastered words"])) fail.push(`what hasn't synced: ${JSON.stringify(warn.items)}`);
+        if (warn.focus !== "signOutCancelBtn") fail.push(`focus: ${warn.focus}`);
+        await page.keyboard.press("Escape");
+        if (!(await page.$("#signOutWarnTitle"))) fail.push("Escape closed the warning without a choice");
+        await page.click("#signOutCancelBtn");
+        await page.waitForSelector("#accountSignOutBtn");
+        const kept = await storageSnapshot(page);
+        const back = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, disabled: [...document.querySelectorAll(".account-group button")].filter(b => b.disabled).map(b => b.id), pending: syncPendingCount() }));
+        if (back.focus !== "accountSignOutBtn" || back.disabled.length) fail.push(`after Cancel: ${canon(back)}`);
+        if (kept[SESSION_KEY] !== before[SESSION_KEY] || learnerData(kept["learnArabic_progress_v1"]) !== learnerData(before["learnArabic_progress_v1"]) || back.pending !== 3) fail.push("Cancel did not keep the session and the unsynced changes");
+        if (await idbEventCount(page) !== 1) fail.push("Cancel did not keep IndexedDB");
+        // The same offline: the text says so.
+        await context.setOffline(true);
+        await page.click("#accountSignOutBtn");
+        await page.waitForSelector("#signOutWarnTitle", { timeout: 5000 });
+        const offlineText = await page.textContent("#signOutWarnText");
+        if (!/^You.re offline/.test(offlineText)) fail.push(`offline warning: "${offlineText}"`);
+        await context.setOffline(false);
+        mock.calls.length = 0;
+        await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#signOutAnywayBtn")]);
+        const { after, leftovers } = await clearedState(page);
+        if (leftovers.length) fail.push(`left on the device after “Sign out anyway”: ${leftovers.join(", ")}`);
+        if (after[DEVICE_KEY] !== before[DEVICE_KEY]) fail.push("“Sign out anyway” changed the device ID");
+        if (!mock.paths().includes("/auth/v1/logout")) fail.push(`no logout: ${JSON.stringify(mock.paths())}`);
+        if (itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l2")) fail.push("the unsynced lesson reached the account after all");
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.4 / D10: “Delete my account” needs a deliberate confirmation, calls delete_my_account, then clears the device; a failure deletes nothing", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("e@example.invalid", "pw-eeeeee");
+        const other = mock.seed("f@example.invalid", "pw-ffffff");
+        mock.sync.seed(other.user.id, { fields: [{ field: "emphasis", value: "quranic", hlc: "000000000000001.000000", device_id: "dev-b" }] });
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        await addIdbEvent(page);
+        const fail = [];
+        if (!mock.sync.rows(s.user.id).set_items.length) fail.push("the account had no rows to delete");
+        const before = await storageSnapshot(page);
+        await page.click("#settingsToggle");
+        await page.click("#accountDeleteBtn");
+        await page.waitForSelector("#deleteAccountTitle");
+        const d = await page.evaluate(() => {
+            const card = document.querySelector("#emphasisModal .modal-card");
+            const box = document.getElementById("deleteConfirm");
+            return {
+                role: card.getAttribute("role"), modal: card.getAttribute("aria-modal"), title: document.getElementById(card.getAttribute("aria-labelledby")).textContent,
+                items: [...card.querySelectorAll(".account-list li")].map(li => li.textContent), labelled: !!box.closest("label"),
+                disabled: document.getElementById("deleteAccountConfirmBtn").disabled, focus: document.activeElement && document.activeElement.id,
+                alert: document.getElementById("deleteError").getAttribute("role"),
+            };
+        });
+        if (d.role !== "dialog" || d.modal !== "true" || d.title !== "Delete your account?" || d.alert !== "alert") fail.push(`dialog semantics: ${canon(d)}`);
+        if (d.items.length !== 3 || !/email/.test(d.items[0]) || !/progress saved to it/.test(d.items[1]) || !/this device/.test(d.items[2])) fail.push(`what it deletes: ${JSON.stringify(d.items)}`);
+        if (!d.disabled || !d.labelled || d.focus !== "deleteConfirm") fail.push(`the delete button needs the checkbox first: ${canon(d)}`);
+        mock.calls.length = 0;
+        await page.click("#deleteAccountConfirmBtn", { force: true });
+        if (mock.calls.length) fail.push("the disabled delete button sent a request");
+        await page.check("#deleteConfirm");
+        if (await page.evaluate(() => document.getElementById("deleteAccountConfirmBtn").disabled)) fail.push("checking the box did not enable the delete button");
+        // A server error: nothing is deleted, and the dialog says so.
+        mock.force["/rest/v1/rpc/delete_my_account"] = { status: 500, body: { code: "XX000", message: "boom" } };
+        await page.click("#deleteAccountConfirmBtn");
+        await page.waitForFunction(() => document.getElementById("deleteError").textContent.trim() !== "" && !document.getElementById("deleteAccountConfirmBtn").disabled, null, { timeout: 5000 });
+        const errText = await page.textContent("#deleteError");
+        if (!/Nothing was deleted/.test(errText)) fail.push(`error text: "${errText}"`);
+        const mid = await storageSnapshot(page);
+        if (mid[SESSION_KEY] !== before[SESSION_KEY] || learnerData(mid["learnArabic_progress_v1"]) !== learnerData(before["learnArabic_progress_v1"]) || !mock.users.has("e@example.invalid")) fail.push("a failed deletion changed something");
+        delete mock.force["/rest/v1/rpc/delete_my_account"];
+        mock.calls.length = 0;
+        await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#deleteAccountConfirmBtn")]);
+        const { after, leftovers } = await clearedState(page);
+        if (leftovers.length) fail.push(`left on the device after deletion: ${leftovers.join(", ")}`);
+        if (after[DEVICE_KEY] !== before[DEVICE_KEY]) fail.push("deletion changed the device ID");
+        if (JSON.stringify(mock.paths()) !== JSON.stringify(["/rest/v1/rpc/delete_my_account"])) fail.push(`expected only the delete call (no sync, no logout): ${JSON.stringify(mock.paths())}`);
+        else if (mock.calls[0].auth !== "Bearer " + s.access_token || mock.calls[0].apikey !== APP_SUPABASE_KEY) fail.push(`delete request: ${canon(mock.calls[0])}`);
+        if (mock.users.has("e@example.invalid") || mock.sync.rows(s.user.id).set_items.length || mock.sync.rows(s.user.id).fields.length) fail.push("the account or its rows are still on the server");
+        if (mock.sync.rows(other.user.id).fields.length !== 1 || !mock.users.has("f@example.invalid")) fail.push("another learner's account changed");
+        if (pageErrors.length) fail.push(pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.4: another tab signing out clears and reloads this tab too, without writing the learner's data back", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("k@example.invalid", "pw-kkkkkk");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        const page2 = await context.newPage();
+        await page2.goto(APP_URL, { waitUntil: "load" });
+        await page2.waitForSelector("#view-home:not([hidden])");
+        await settle(page2);
+        const reloaded = page2.waitForEvent("load", { timeout: 10000 });
+        await page.click("#settingsToggle");
+        await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#accountSignOutBtn")]);
+        await reloaded;
+        await page2.waitForSelector("#view-home", { timeout: 5000 });
+        const left = await page2.evaluate(() => { const p = JSON.parse(localStorage.getItem("learnArabic_progress_v1") || "{}"); return { session: localStorage.getItem("learnArabic_session_v1"), sync: "sync" in p, lessons: (p.lessonsCompleted || []).length }; });
+        assert(!left.session && !left.sync && left.lessons === 0, `the other tab wrote learner data back: ${canon(left)}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
     });
 
     await browser.close();

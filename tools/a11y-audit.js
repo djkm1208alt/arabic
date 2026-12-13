@@ -21,10 +21,13 @@
    CSS before measuring, for the same reason.
 
    Since M22.3 it also audits the account UI (behind the preview flag until
-   M22.6) as four dialog surfaces after the views: the Settings Account
-   group signed out and signed in, and the sign-in dialog in each mode, one
-   with an error showing. Its browser context fails the run on any request
-   to *.supabase.co (D6: signed out, the app never reaches Supabase).
+   M22.6) as dialog surfaces after the views: the Settings Account group
+   signed out and signed in (M22.4: with the sync status, "Sync now" and
+   "Delete my account"), the sign-in dialog in each mode, one with an error
+   showing, and M22.4's sign-out warning and account deletion dialog. Its
+   browser context fails the run on any request to *.supabase.co (D6:
+   signed out, the app never reaches Supabase; the signed-in surfaces are
+   opened without a sync).
 
    This is advisory QA, not a linter over content or a code path the shipped
    app depends on — see tools/qa-harness.js for the regression battery this
@@ -66,6 +69,19 @@ const DIALOG_SURFACES = [
             localStorage.setItem("learnArabic_syncPreview", "1");
             localStorage.setItem("learnArabic_session_v1", JSON.stringify({ access_token: "a11y", refresh_token: "a11y", expires_at: 4102444800, user: { id: "00000000-0000-4000-8000-000000000000", email: "a.learner.with.a.long.address@example.invalid" } }));
             openSettings();
+        });
+    } },
+    // M22.4 — sign-out's warning when the last sync failed (D9), and the
+    // account deletion dialog with the box ticked and an error showing (D10).
+    { name: "sign-out warning (last sync failed)", root: "#emphasisModal", open: async (page) => {
+        await page.evaluate(() => { window.syncPendingSummary = () => ["1 lesson", "12 mastered words", "3 settings and stats"]; openSignOutWarning(); });
+    } },
+    { name: "delete account dialog (confirmed, with an error)", root: "#emphasisModal", open: async (page) => {
+        await page.evaluate(() => {
+            openDeleteAccountDialog();
+            document.getElementById("deleteConfirm").checked = true;
+            document.getElementById("deleteConfirm").dispatchEvent(new Event("change"));
+            document.getElementById("deleteError").textContent = "Couldn’t delete your account. Nothing was deleted. Try again in a moment.";
         });
     } },
 ];
