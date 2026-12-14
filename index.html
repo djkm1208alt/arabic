@@ -1573,6 +1573,21 @@
     .account-error { min-height: 1.2em; margin: 10px 0 4px; color: var(--danger); font-size: 14px; font-weight: 600; }
     .account-error:empty { margin: 0; min-height: 0; }
     .account-dialog .modal-actions { flex-wrap: wrap; }
+    /* M22.4 — sync status, account actions, sign-out warning, deletion */
+    .account-status { margin: -4px 0 12px; }
+    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .account-list { margin: 0 0 10px; padding-inline-start: 22px; font-size: 14px; }
+    .account-list li { margin: 3px 0; }
+    .account-confirm { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .account-confirm input {
+        appearance: none; -webkit-appearance: none; flex-shrink: 0; margin: 0;
+        width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+        border: 2px solid var(--panel-border); background: var(--bg-2);
+        display: grid; place-content: center;
+    }
+    .account-confirm input:checked { background: var(--accent); border-color: var(--accent); }
+    .account-confirm input:checked::before { content: "✓"; color: var(--accent-ink); font-weight: 700; font-size: 22px; line-height: 1; }
+    .account-confirm input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
     /* In-lesson quick-switch (above the exercise) */
@@ -5591,12 +5606,17 @@ function profileHasActivity(saved) {
 }
 
 function saveProgress() {
+    // M22.4 — the device is being cleared (sign-out or account deletion):
+    // nothing is written back. Always false for a signed-out learner.
+    if (syncDeviceCleared) return;
     // M22 — signed in: stamp what changed since the last save with an HLC
-    // (syncStampChanges, MILESTONE 22 — SYNC CORE). Signed out there is no
-    // `progress.sync`, and nothing runs. A stamping failure never blocks
-    // the save itself.
+    // (syncStampChanges, MILESTONE 22 — SYNC CORE), and sync 30 s later if
+    // anything did (M22.4). Signed out there is no `progress.sync`, and
+    // nothing runs. A stamping failure never blocks the save itself.
     if (progress.sync) {
-        try { syncStampChanges(progress); } catch (e) { /* keep saving */ }
+        let stamped = 0;
+        try { stamped = syncStampChanges(progress); } catch (e) { /* keep saving */ }
+        if (stamped) { try { syncScheduleAfterSave(); } catch (e) { /* keep saving */ } }
     }
     safeStorageSet(STORAGE_KEY, JSON.stringify(progress));
 }
@@ -6451,9 +6471,9 @@ function syncDailyTotal(fieldRows, isoDate) {
      flag (`learnArabic_syncPreview` = "1", set by visiting
      #sync-preview) until M22.6. A signed-out learner without the
      flag never reaches any of this.
-   - Sign-out here only ends the session. Clearing the device's
-     learner data after a last sync (D9) arrives with M22.4, along
-     with the sync status, "Sync now" and account deletion.
+   - Sign-out, the sync status, "Sync now" and account deletion are
+     M22.4's (MILESTONE 22.4 — SYNC LOOP, below); authSignOut() here
+     only ends the session.
    ============================================================ */
 const SUPABASE_URL = "https://urhmbqovmllfvxsygone.supabase.co";
 /* The project's publishable key: public by design; RLS protects the data.
@@ -6569,6 +6589,7 @@ async function supabaseFetch(path, opts) {
     const headers = { apikey: SUPABASE_KEY };
     if (opts.body !== undefined) headers["Content-Type"] = "application/json";
     if (opts.token) headers.Authorization = "Bearer " + opts.token;
+    if (opts.prefer) headers.Prefer = opts.prefer;
     let res;
     try {
         res = await fetch(SUPABASE_URL + path, {
@@ -6638,7 +6659,7 @@ async function supabaseRequest(path, opts) {
     let s = getSession();
     if (!s) throw authError("signed-out");
     if (s.expires_at - authNowS() <= AUTH_REFRESH_MARGIN_S) s = await refreshSession(s);
-    const call = (token) => supabaseFetch(path, { method: opts.method, body: opts.body, token: token, keepalive: opts.keepalive });
+    const call = (token) => supabaseFetch(path, { method: opts.method, body: opts.body, token: token, keepalive: opts.keepalive, prefer: opts.prefer });
     let r = await call(s.access_token);
     if (r.status === 401) {
         s = await refreshSession(s);
@@ -6654,7 +6675,9 @@ async function authSignOut() {
     const s = getSession();
     clearSession();
     if (s) {
-        try { await supabaseFetch("/auth/v1/logout", { token: s.access_token }); } catch (e) { /* best effort */ }
+        // `scope=local` ends this device's session only. Without it Supabase
+        // signs the learner out everywhere (its default scope is global).
+        try { await supabaseFetch("/auth/v1/logout?scope=local", { token: s.access_token }); } catch (e) { /* best effort */ }
     }
 }
 
@@ -6686,22 +6709,40 @@ function buildAccountGroup() {
         who.textContent = s.user.email || "your account";
         text.appendChild(who);
         text.append(".");
-        const note = document.createElement("p");
-        note.className = "modal-note";
-        note.textContent = "Preview: your progress doesn’t sync yet. Nothing has been uploaded.";
+        // M22.4 — sync status, "Sync now", sign-out (D9) and deletion (D10).
+        const status = document.createElement("p");
+        status.className = "modal-note account-status";
+        status.id = "syncStatus";
+        status.setAttribute("role", "status");
+        status.textContent = syncStatusText();
+        const row = document.createElement("div");
+        row.className = "account-actions";
+        const syncBtn = document.createElement("button");
+        syncBtn.type = "button";
+        syncBtn.className = "pill show-btn";
+        syncBtn.id = "accountSyncBtn";
+        syncBtn.textContent = "Sync now";
+        syncBtn.onclick = async () => {
+            syncBtn.disabled = true;
+            await syncNow();
+            if (document.body.contains(syncBtn)) syncBtn.disabled = false;
+        };
         btn.className = "pill next-btn";
         btn.id = "accountSignOutBtn";
         btn.textContent = "Sign out";
-        btn.onclick = async () => {
-            btn.disabled = true;
-            await authSignOut();
-            openSettings();
-            const again = document.getElementById("accountOpenBtn");
-            if (again) again.focus();
-        };
+        btn.onclick = () => accountSignOut();
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "pill review-btn";
+        del.id = "accountDeleteBtn";
+        del.textContent = "Delete my account";
+        del.onclick = () => openDeleteAccountDialog();
+        row.appendChild(syncBtn);
+        row.appendChild(btn);
+        row.appendChild(del);
         g.appendChild(text);
-        g.appendChild(note);
-        g.appendChild(btn);
+        g.appendChild(status);
+        g.appendChild(row);
     }
     return g;
 }
@@ -6760,12 +6801,577 @@ async function submitAccountForm(e, mode) {
         openSettings();   // now shows "Signed in as …"
         const out = document.getElementById("accountSignOutBtn");
         if (out) out.focus();
+        syncStart();   // M22.4 — the first merge (D5)
     } catch (err) {
         if (!document.body.contains(form)) return;   // the dialog was closed meanwhile
         errorEl.textContent = authErrorText(err);
         submit.disabled = false;
         submit.textContent = label;
     }
+}
+
+/* ============================================================
+   MILESTONE 22.4 — SYNC LOOP (single values and sets)
+   m22_implementation_scope.md §6. Signed in only: syncStart() returns at
+   once without a session, and nothing here runs for a signed-out learner.
+
+   - syncNow(): one sync at a time (navigator.locks across tabs, a shared
+     promise in a tab). Pushes every pending clock entry to sync_push and
+     applies the merged state it returns. An entry edited while the request
+     was in flight keeps its newer clock and stays pending.
+   - The first merge (D5) runs when the device has no `progress.sync` for
+     this account: pull first, then the account wins the single values,
+     the device's set items count as added now, and the value-ordered
+     fields are pushed to be merged by value.
+   - Runs after sign-in, on load, 30 s after a save that changed something,
+     on `online`, on hiding the page (keepalive, at most ~60 KB) and every
+     5 minutes while visible. Never awaited by UI code except sign-out.
+     Failures back off from 30 s to 5 minutes.
+   - Events (M22.5) are not pushed or pulled yet.
+   ============================================================ */
+var SYNC_DEBOUNCE_MS = 30 * 1000;
+var SYNC_INTERVAL_MS = 5 * 60 * 1000;
+var SYNC_BACKOFF_MIN_MS = 30 * 1000;
+var SYNC_BACKOFF_MAX_MS = 5 * 60 * 1000;
+var SYNC_KEEPALIVE_MAX_CHARS = 60 * 1024;   // keepalive bodies are capped at 64 KB
+var SYNC_NO_EVENTS_HLC = "999999999999999.999999";   // ask sync_push for no events (M22.5's)
+var SYNC_ACCOUNT_WINS = ["emphasis", "dailyGoal", "placementResult"];   // D5
+var SYNC_COURSE_SLUG = "arabic-core";
+
+// `var`, not `let`: saveProgress() reads these, and must never hit a
+// binding that isn't initialised yet.
+var syncState = "idle";          // idle | syncing | offline | error
+var syncDeviceCleared = false;   // set while signing out or deleting: no more writes
+var _syncRunning = null;
+var _syncAgain = false;
+var _syncTimer = null;
+var _syncBackoffMs = 0;
+var _syncStarted = false;
+
+/* Start syncing for a signed-in learner: install the triggers once, then
+   sync now. Called at boot and right after sign-in. */
+function syncStart() {
+    if (!getSession()) return;
+    if (!_syncStarted) {
+        _syncStarted = true;
+        window.addEventListener("online", () => { syncNow(); });
+        window.addEventListener("offline", () => { if (getSession() && syncState !== "syncing") syncSetState("offline"); });
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") syncNow({ keepalive: true });
+        });
+        setInterval(() => { if (document.visibilityState === "visible") syncNow(); }, SYNC_INTERVAL_MS);
+        // Another tab signed out or deleted the account and cleared this
+        // device: stop writing and reload into the fresh state.
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGE_KEY && e.newValue === null && !syncDeviceCleared) {
+                syncDeviceCleared = true;
+                syncCloseIdb().then(() => location.reload());
+            }
+        });
+    }
+    syncNow();
+}
+
+/* saveProgress() calls this when its stamping changed something. */
+function syncScheduleAfterSave() {
+    if (!syncDeviceCleared && getSession()) syncSchedule(SYNC_DEBOUNCE_MS);
+}
+
+function syncSchedule(ms) {
+    if (_syncTimer) clearTimeout(_syncTimer);
+    _syncTimer = setTimeout(() => { _syncTimer = null; syncNow(); }, ms);
+}
+
+/* Run one sync. Resolves to { ok, changed?, error? }; never rejects. */
+function syncNow(opts) {
+    opts = opts || {};
+    if (syncDeviceCleared || !getSession()) return Promise.resolve({ ok: false, skipped: true });
+    if (_syncRunning) { _syncAgain = true; return _syncRunning; }
+    if (_syncTimer) { clearTimeout(_syncTimer); _syncTimer = null; }
+    const run = () => syncRun(opts);
+    const locks = (typeof navigator !== "undefined") && navigator.locks;
+    const p = (locks && typeof locks.request === "function") ? locks.request("learnArabic-sync", run) : run();
+    _syncRunning = Promise.resolve(p).then(r => r, e => ({ ok: false, error: e })).then((r) => {
+        _syncRunning = null;
+        const again = _syncAgain;
+        _syncAgain = false;
+        // A change made during the sync gets one more sync.
+        if (r.ok && (again || syncPendingCount() > 0)) syncNow();
+        return r;
+    });
+    return _syncRunning;
+}
+
+async function syncRun(opts) {
+    const session = getSession();
+    if (!session || syncDeviceCleared) return { ok: false, skipped: true };
+    const dev = ensureDeviceId();
+    syncSetState("syncing");
+    try {
+        let changed = false;
+        if (!progress.sync || progress.sync.userId !== session.user.id) changed = await syncFirstMerge(session, dev);
+        if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+        syncStampChanges(progress);   // anything changed but not yet saved
+        const push = syncBuildPush(progress.sync, opts.keepalive ? SYNC_KEEPALIVE_MAX_CHARS : 0);
+        const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: push.body }, keepalive: !!opts.keepalive });
+        if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+        if (syncApplyResponse(progress, res, push.pushed)) changed = true;
+        progress.sync.lastSyncAt = Date.now();
+        delete progress.sync.lastError;
+        saveProgress();
+        _syncBackoffMs = 0;
+        syncSetState("idle");
+        if (changed) syncAfterRemoteChange();
+        syncUpsertEnrollment(session);
+        return { ok: true, changed: changed };
+    } catch (e) {
+        return syncFailed(e);
+    }
+}
+
+function syncFailed(e) {
+    const kind = (e && e.kind) || "server";
+    if (kind === "signed-out" || kind === "session-expired") {
+        // The session is gone (refused refresh). The device keeps its data;
+        // signing in again picks up from here.
+        syncSetState("idle");
+        syncRefreshSettings();
+        return { ok: false, error: e };
+    }
+    if (progress.sync) {
+        progress.sync.lastError = { kind: kind, status: (e && e.status) || 0, at: Date.now() };
+        saveProgress();
+    }
+    syncSetState(navigator.onLine === false ? "offline" : "error");
+    _syncBackoffMs = Math.min(SYNC_BACKOFF_MAX_MS, Math.max(SYNC_BACKOFF_MIN_MS, _syncBackoffMs * 2));
+    syncSchedule(_syncBackoffMs);
+    return { ok: false, error: e };
+}
+
+/* sync_push's response, with missing arrays as empty ones. */
+function syncResponseRows(res) {
+    return {
+        fields: (res && Array.isArray(res.fields)) ? res.fields.filter(r => r && typeof r.field === "string" && typeof r.hlc === "string") : [],
+        set_items: (res && Array.isArray(res.set_items)) ? res.set_items.filter(r => r && typeof r.set === "string" && typeof r.hlc === "string") : [],
+    };
+}
+
+function syncMaxHlc(rows) {
+    let max = "";
+    for (const r of rows.fields) if (r.hlc > max) max = r.hlc;
+    for (const r of rows.set_items) if (r.hlc > max) max = r.hlc;
+    return max;
+}
+
+/* D5, the first merge for this account on this device (§6.3). Pull first;
+   then build `progress.sync`:
+     - emphasis, dailyGoal, placementResult: the account's value wins where
+       it has one; otherwise the device's value is stamped and pushed;
+     - set items: the account's are added to the device, and the device's
+       count as added now (stamped with hlcNow(), so they beat an older
+       remove on the account); items already on the account need no push;
+     - quizBest, onboarded, nudgeLastShown, streak and this device's
+       dailyProgress: stamped and pushed, merged by value on the server.
+   Returns true when the account changed something on the device. */
+async function syncFirstMerge(session, dev) {
+    const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: { since_hlc: SYNC_NO_EVENTS_HLC } } });
+    if (syncDeviceCleared) return false;
+    const rows = syncResponseRows(res);
+    const max = syncMaxHlc(rows);
+    if (max) hlcReceive(max);
+    const p = progress;
+    const before = syncCanonicalJson(SYNC_FIELDS.map(f => syncReadField(p, f)).concat(SYNC_SETS.map(s => (p[s] || []).map(String).sort())));
+    const deviceValues = {};
+    for (const local of SYNC_FIELDS) deviceValues[local] = syncReadField(p, local);
+    // This device signed in here before (D9 cleared it since): its own
+    // daily row on the account, from the same day, keeps the larger count,
+    // so signing back in loses none of today's goal.
+    const ownDaily = rows.fields.find(r => r.field === syncServerFieldName("dailyProgress", dev));
+    const dv = deviceValues.dailyProgress;
+    if (ownDaily && dv && syncIsObject(ownDaily.value) && ownDaily.value.date === dv.date && ownDaily.value.count > dv.count) {
+        syncWriteField(p, "dailyProgress", ownDaily.value);
+        deviceValues.dailyProgress = syncReadField(p, "dailyProgress");
+    }
+    const deviceSets = {};
+    for (const set of SYNC_SETS) deviceSets[set] = (Array.isArray(p[set]) ? p[set] : []).map(String);
+
+    p.sync = newSyncState();
+    p.sync.userId = session.user.id;
+    for (const row of rows.fields) {
+        const local = syncLocalFieldName(row.field, dev);
+        // The account's single values, and other devices' counters, are
+        // taken as they are. The value-ordered fields wait for the push.
+        if (local === null || SYNC_ACCOUNT_WINS.indexOf(local) !== -1) syncApplyField(p, row);
+    }
+    for (const row of rows.set_items) syncApplyItem(p, row);
+
+    let hlc = null;
+    const tick = () => hlc || (hlc = hlcNow());
+    for (const local of SYNC_FIELDS) {
+        const value = deviceValues[local];
+        if (value === undefined) continue;
+        const name = syncServerFieldName(local, dev);
+        if (SYNC_ACCOUNT_WINS.indexOf(local) !== -1 && syncOwn(p.sync.fields, name)) continue;
+        p.sync.fields[name] = { hlc: tick(), device: dev, json: syncCanonicalJson(value), pending: true };
+    }
+    for (const set of SYNC_SETS) {
+        if (!syncIsObject(p.sync.items[set])) p.sync.items[set] = {};
+        const table = p.sync.items[set];
+        if (!Array.isArray(p[set])) p[set] = [];
+        for (const id of deviceSets[set]) {
+            const e = syncOwn(table, id) ? table[id] : null;
+            if (e && e.present) continue;
+            if (!p[set].some(x => String(x) === id)) p[set].push(id);
+            table[id] = { present: true, hlc: tick(), device: dev, pending: true };
+        }
+    }
+    saveProgress();
+    const after = syncCanonicalJson(SYNC_FIELDS.map(f => syncReadField(p, f)).concat(SYNC_SETS.map(s => (p[s] || []).map(String).sort())));
+    return after !== before;
+}
+
+/* The pending entries as a sync_push payload. `pushed` records the clock
+   each entry was sent with. With `maxChars`, stops before the body would
+   pass it (keepalive); what's left stays pending for the next sync. */
+function syncBuildPush(s, maxChars) {
+    const fields = [], setItems = [], pushed = { fields: {}, items: {} };
+    let size = 120, full = false;
+    const fits = (row) => {
+        if (!maxChars) return true;
+        const n = JSON.stringify(row).length + 1;
+        if (size + n > maxChars) { full = true; return false; }
+        size += n;
+        return true;
+    };
+    for (const name in s.fields) {
+        if (full) break;
+        const e = syncOwn(s.fields, name) ? s.fields[name] : null;
+        if (!e || !e.pending) continue;
+        let value;
+        try { value = JSON.parse(e.json); } catch (x) { continue; }
+        if (value === null || value === undefined) continue;   // never push a null (§4.9)
+        const row = { field: name, value: value, hlc: e.hlc, device_id: e.device };
+        if (!fits(row)) break;
+        fields.push(row);
+        pushed.fields[name] = e.hlc;
+    }
+    for (const set of SYNC_SETS) {
+        const table = s.items[set];
+        if (full || !syncIsObject(table)) continue;
+        for (const id in table) {
+            const e = syncOwn(table, id) ? table[id] : null;
+            if (!e || !e.pending) continue;
+            const row = { set: set, item: id, present: e.present === true, hlc: e.hlc, device_id: e.device };
+            if (!fits(row)) break;
+            setItems.push(row);
+            (pushed.items[set] = pushed.items[set] || {})[id] = e.hlc;
+        }
+    }
+    return { body: { fields: fields, set_items: setItems, since_hlc: SYNC_NO_EVENTS_HLC }, pushed: pushed, complete: !full };
+}
+
+/* Apply sync_push's merged state. A row replaces the device's value and
+   clock unless the device's entry is pending with a clock other than the
+   one pushed: that is an edit made while the request was in flight, and it
+   stays pending for the next sync. Returns true when a value on the device
+   changed. */
+function syncApplyResponse(p, res, pushed) {
+    const s = p.sync;
+    const rows = syncResponseRows(res);
+    const max = syncMaxHlc(rows);
+    if (max) hlcReceive(max);
+    let changed = false;
+    for (const row of rows.fields) {
+        const e = syncOwn(s.fields, row.field) ? s.fields[row.field] : null;
+        if (e && e.pending && pushed.fields[row.field] !== e.hlc) continue;
+        const before = e ? e.json : undefined;
+        syncApplyField(p, row);
+        if (s.fields[row.field].json !== before) changed = true;
+    }
+    for (const row of rows.set_items) {
+        if (SYNC_SETS.indexOf(row.set) === -1) continue;
+        const id = String(row.item);
+        const table = syncIsObject(s.items[row.set]) ? s.items[row.set] : {};
+        const e = syncOwn(table, id) ? table[id] : null;
+        if (e && e.pending && !(pushed.items[row.set] && pushed.items[row.set][id] === e.hlc)) continue;
+        const had = Array.isArray(p[row.set]) && p[row.set].some(x => String(x) === id);
+        syncApplyItem(p, row);
+        const has = p[row.set].some(x => String(x) === id);
+        if (had !== has) changed = true;
+    }
+    return changed;
+}
+
+function syncPendingCount() {
+    const s = progress.sync;
+    if (!s) return 0;
+    let n = 0;
+    for (const name in s.fields) if (syncOwn(s.fields, name) && s.fields[name] && s.fields[name].pending) n++;
+    for (const set in s.items) {
+        if (!syncOwn(s.items, set) || !syncIsObject(s.items[set])) continue;
+        for (const id in s.items[set]) if (syncOwn(s.items[set], id) && s.items[set][id] && s.items[set][id].pending) n++;
+    }
+    return n;
+}
+
+/* What hasn't synced, in plain words, for the sign-out warning. */
+function syncPendingSummary() {
+    const s = progress.sync;
+    if (!s) return ["All your progress on this device: none of it has synced yet"];
+    const groups = [
+        { sets: null, one: "setting or stat", many: "settings and stats" },
+        { sets: ["lessonsCompleted", "practiceLessonsCompleted"], one: "lesson", many: "lessons" },
+        { sets: ["mastered"], one: "mastered word", many: "mastered words" },
+        { sets: ["objectsIntroduced", "nudgesDismissed"], one: "other item", many: "other items" },
+    ];
+    const lines = [];
+    for (const g of groups) {
+        let n = 0;
+        if (!g.sets) {
+            for (const name in s.fields) if (syncOwn(s.fields, name) && s.fields[name] && s.fields[name].pending) n++;
+        } else {
+            for (const set of g.sets) {
+                const t = s.items[set];
+                if (!syncIsObject(t)) continue;
+                for (const id in t) if (syncOwn(t, id) && t[id] && t[id].pending) n++;
+            }
+        }
+        if (n) lines.push(n + " " + (n === 1 ? g.one : g.many));
+    }
+    return lines;
+}
+
+/* After the account changed something here: skill levels, then the
+   dashboard views. Views with work in progress (a lesson, flashcards,
+   placement) pick the change up the next time they open. */
+function syncAfterRemoteChange() {
+    try { refreshSkillLevels(); } catch (e) { /* keep going */ }
+    // Render in place: setView() would scroll back to the top.
+    try {
+        if (currentView === "home") renderHome();
+        else if (currentView === "learn") renderLearn();
+        else if (currentView === "progress") renderProgress();
+    } catch (e) { /* keep going */ }
+    syncRefreshSettings();
+}
+
+/* Re-render Settings if it's open on the Account group, keeping focus on
+   the same control. */
+function syncRefreshSettings() {
+    const group = document.querySelector("#emphasisModal .account-group");
+    if (!group) return;
+    const focusId = document.activeElement && document.activeElement.id;
+    openSettings();
+    const again = focusId && document.getElementById(focusId);
+    if (again) again.focus();
+}
+
+/* Reporting only (§6.1): the account's enrollment row mirrors the skill
+   levels and placement. The app never reads it back. Sent only when it
+   changed; a failure is ignored. */
+function syncUpsertEnrollment(session) {
+    if (!progress.sync) return;
+    const body = {
+        user_id: session.user.id,
+        course_slug: SYNC_COURSE_SLUG,
+        skill_levels: syncIsObject(progress.skillLevels) ? progress.skillLevels : {},
+        placement_result: progress.placementResult === undefined ? null : progress.placementResult,
+    };
+    const json = syncCanonicalJson(body);
+    if (progress.sync.enrollmentJson === json) return;
+    supabaseRequest("/rest/v1/enrollments?on_conflict=user_id,course_slug", { body: body, prefer: "resolution=merge-duplicates,return=minimal" })
+        .then(() => {
+            if (progress.sync && !syncDeviceCleared) { progress.sync.enrollmentJson = json; saveProgress(); }
+        }, () => { /* reporting only */ });
+}
+
+/* Today's goal from this device's own sync rows for other devices. */
+function syncOtherDevicesToday() {
+    const s = progress.sync;
+    const dev = getDeviceId();
+    if (!s || !dev) return 0;
+    const rows = [];
+    for (const name in s.fields) {
+        if (!syncOwn(s.fields, name) || name.indexOf(SYNC_DAILY_PREFIX) !== 0 || name === SYNC_DAILY_PREFIX + dev) continue;
+        try { rows.push({ field: name, value: JSON.parse(s.fields[name].json) }); } catch (e) { /* skip */ }
+    }
+    return syncDailyTotal(rows, toSyncDate(new Date()));
+}
+
+/* ---- Status (§6.5) ------------------------------------------- */
+
+function syncSetState(state) {
+    syncState = state;
+    renderSyncStatus();
+}
+
+function syncStatusText() {
+    if (syncState === "syncing") return "Syncing…";
+    if (syncState === "offline") return "Offline: changes will sync when you’re back online";
+    if (syncState === "error") return "Couldn’t sync, will retry";
+    const at = progress.sync && progress.sync.lastSyncAt;
+    if (!at) return "Not synced yet";
+    const min = Math.floor((Date.now() - at) / 60000);
+    if (min < 1) return "Synced just now";
+    if (min < 60) return "Synced " + min + " min ago";
+    return "Synced at " + new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function renderSyncStatus() {
+    const el = document.getElementById("syncStatus");
+    if (el) el.textContent = syncStatusText();
+}
+
+/* ---- Sign-out (D9) and account deletion (D10) ---------------- */
+
+/* Sign-out: one last sync, then clear this device's learner data. If the
+   sync fails, say what hasn't synced and let the learner choose. */
+async function accountSignOut() {
+    const btns = document.querySelectorAll(".account-group button");
+    btns.forEach(b => { b.disabled = true; });
+    const status = document.getElementById("syncStatus");
+    if (status) status.textContent = "Syncing your last changes…";
+    let r = await syncNow();
+    if (r.ok && syncPendingCount() > 0) r = await syncNow();
+    if (r.ok && progress.sync && syncPendingCount() === 0) {
+        await syncClearDevice({ signOut: true });
+        return;
+    }
+    openSignOutWarning();
+}
+
+function openSignOutWarning() {
+    // Offline only when the browser says so; an unreachable server is "couldn't".
+    const offline = navigator.onLine === false;
+    const card = document.createElement("div");
+    card.className = "modal-card account-dialog";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-labelledby", "signOutWarnTitle");
+    card.setAttribute("aria-describedby", "signOutWarnText");
+    card.innerHTML =
+        `<div class="modal-head"><h2 id="signOutWarnTitle">Sign out without syncing?</h2></div>`
+        + `<p class="account-text" id="signOutWarnText"></p>`
+        + `<ul class="account-list" id="signOutWarnList"></ul>`
+        + `<p class="modal-note">Your account keeps everything that synced before. Signing out clears this device either way.</p>`
+        + `<div class="modal-actions">`
+        + `<button type="button" class="pill next-btn" id="signOutCancelBtn">Cancel</button>`
+        + `<button type="button" class="pill review-btn" id="signOutAnywayBtn">Sign out anyway</button>`
+        + `</div>`;
+    card.querySelector("#signOutWarnText").textContent = (offline
+        ? "You’re offline, so your last changes couldn’t be synced."
+        : "Your last changes couldn’t be synced.") + " If you sign out now, these are lost:";
+    const list = card.querySelector("#signOutWarnList");
+    for (const line of syncPendingSummary()) {
+        const li = document.createElement("li");
+        li.textContent = line;
+        list.appendChild(li);
+    }
+    card.querySelector("#signOutCancelBtn").onclick = () => {
+        openSettings();
+        const b = document.getElementById("accountSignOutBtn");
+        if (b) b.focus();
+    };
+    card.querySelector("#signOutAnywayBtn").onclick = (e) => {
+        e.target.disabled = true;
+        syncClearDevice({ signOut: true });
+    };
+    openEmphasisModal(card, { dismissible: false });
+    card.querySelector("#signOutCancelBtn").focus();
+}
+
+function openDeleteAccountDialog() {
+    const card = document.createElement("div");
+    card.className = "modal-card account-dialog";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-labelledby", "deleteAccountTitle");
+    card.innerHTML =
+        `<div class="modal-head"><h2 id="deleteAccountTitle">Delete your account?</h2>`
+        + `<button class="icon-btn" type="button" aria-label="Close" id="deleteCloseBtn">✕</button></div>`
+        + `<p class="account-text">This permanently deletes:</p>`
+        + `<ul class="account-list">`
+        + `<li>your account and its email address</li>`
+        + `<li>all the progress saved to it</li>`
+        + `<li>your progress on this device, which then starts fresh</li>`
+        + `</ul>`
+        + `<p class="modal-note">Other devices you’re signed in on keep their own copy of your progress, and are signed out within an hour.</p>`
+        + `<label class="account-confirm"><input type="checkbox" id="deleteConfirm"> <span>I understand this can’t be undone.</span></label>`
+        + `<p class="account-error" id="deleteError" role="alert"></p>`
+        + `<div class="modal-actions">`
+        + `<button type="button" class="pill next-btn" id="deleteCancelBtn">Cancel</button>`
+        + `<button type="button" class="pill review-btn" id="deleteAccountConfirmBtn" disabled>Delete my account</button>`
+        + `</div>`;
+    const back = () => {
+        openSettings();
+        const b = document.getElementById("accountDeleteBtn");
+        if (b) b.focus();
+    };
+    const confirm = card.querySelector("#deleteConfirm");
+    const go = card.querySelector("#deleteAccountConfirmBtn");
+    confirm.onchange = () => { go.disabled = !confirm.checked; };
+    card.querySelector("#deleteCancelBtn").onclick = back;
+    card.querySelector("#deleteCloseBtn").onclick = back;
+    go.onclick = () => accountDelete(card);
+    openEmphasisModal(card);
+    confirm.focus();
+}
+
+/* D10: delete the account on the server, then clear this device (no sync
+   first: there is no account left to sync to). */
+async function accountDelete(card) {
+    const go = card.querySelector("#deleteAccountConfirmBtn");
+    const err = card.querySelector("#deleteError");
+    const label = go.textContent;
+    go.disabled = true;
+    go.textContent = "Deleting…";
+    err.textContent = "";
+    try {
+        await supabaseRequest("/rest/v1/rpc/delete_my_account", { body: {} });
+    } catch (e) {
+        if (!document.body.contains(card)) return;
+        err.textContent = (e && e.kind === "network")
+            ? authErrorText(e) + " Nothing was deleted."
+            : "Couldn’t delete your account. Nothing was deleted. Try again in a moment.";
+        go.textContent = label;
+        go.disabled = !card.querySelector("#deleteConfirm").checked;
+        return;
+    }
+    await syncClearDevice({ signOut: false });
+}
+
+/* Clear this device's learner data (D9): the progress key, the IndexedDB
+   database, the backfill flag and the session. The device ID and the HLC
+   key stay: they identify the install, not the learner. Then reload into
+   the fresh signed-out state, which starts with onboarding. */
+async function syncClearDevice(opts) {
+    syncDeviceCleared = true;
+    if (_syncTimer) { clearTimeout(_syncTimer); _syncTimer = null; }
+    if (opts && opts.signOut) await authSignOut();   // ends the session here, then on the server
+    else clearSession();                          // deleted: the server session is already gone
+    safeStorageRemove(STORAGE_KEY);
+    safeStorageRemove(IDB_BACKFILL_FLAG);
+    await syncCloseIdb();
+    await new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        try {
+            const req = indexedDB.deleteDatabase(IDB_NAME);
+            req.onsuccess = finish;
+            req.onerror = finish;
+            req.onblocked = finish;   // another tab holds it; it goes when that tab reloads
+        } catch (e) { finish(); }
+        setTimeout(finish, 3000);
+    });
+    location.reload();
+}
+
+/* Close the app's IndexedDB connection and keep it from reopening, so the
+   database can be deleted. */
+async function syncCloseIdb() {
+    const open = _idbOpenPromise;
+    _idbOpenPromise = Promise.resolve(null);
+    try { const db = await open; if (db) db.close(); } catch (e) { /* already closed */ }
 }
 
 /* ============================================================
@@ -9448,7 +10054,9 @@ function computeMasteryStats() {
 
 function todaysGoalCount() {
     const today = new Date().toDateString();
-    return (progress.dailyProgress && progress.dailyProgress.date === today) ? progress.dailyProgress.count : 0;
+    const own = (progress.dailyProgress && progress.dailyProgress.date === today) ? progress.dailyProgress.count : 0;
+    // M22.4 — signed in, today's entries from the learner's other devices count too.
+    return progress.sync ? own + syncOtherDevicesToday() : own;
 }
 
 function totalLessonCount() {
@@ -11487,6 +12095,7 @@ renderAlphabetGrid();
 initRouter();
 maybeShowOnboarding(); // M28 — first-run goal step (returning learners skip it)
 backfillInteractionEventsToIdb(); // M19.5 — fire-and-forget, never blocks boot
+syncStart(); // M22.4 — signed in only; returns at once without a session
 
 /* PWA groundwork — cache-first service worker for offline core shell
    + fonts. Registered after load so it never competes with initial
