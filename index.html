@@ -6675,7 +6675,9 @@ async function authSignOut() {
     const s = getSession();
     clearSession();
     if (s) {
-        try { await supabaseFetch("/auth/v1/logout", { token: s.access_token }); } catch (e) { /* best effort */ }
+        // `scope=local` ends this device's session only. Without it Supabase
+        // signs the learner out everywhere (its default scope is global).
+        try { await supabaseFetch("/auth/v1/logout?scope=local", { token: s.access_token }); } catch (e) { /* best effort */ }
     }
 }
 

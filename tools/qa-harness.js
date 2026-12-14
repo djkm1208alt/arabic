@@ -1452,11 +1452,13 @@ async function main() {
             deleted: new Set(),        // user ids removed by delete_my_account
         };
         for (const u of opts.users || []) m.users.set(u.email, { id: u.id || `00000000-0000-4000-8000-${String(m.users.size + 1).padStart(12, "0")}`, email: u.email, password: u.password });
-        m.issue = (user) => {
+        // Each sign-in starts a session; a refresh rotates tokens within it.
+        m.issue = (user, session) => {
             m.seq++;
             const at = `at-${m.seq}`, rt = `rt-${m.seq}`;
-            m.access.set(at, { user, valid: true });
-            m.refresh.set(rt, { user, state: "active", child: null });
+            session = session || `session-${m.seq}`;
+            m.access.set(at, { user, valid: true, session });
+            m.refresh.set(rt, { user, state: "active", child: null, session });
             return { access_token: at, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: rt, user: { id: user.id, email: user.email, aud: "authenticated", role: "authenticated" } };
         };
         m.seed = (email, password) => {
@@ -1504,13 +1506,24 @@ async function main() {
                     return err(route, 400, "refresh_token_already_used", "Invalid Refresh Token: Already Used");
                 }
                 t.state = "used";
-                const next = m.issue(t.user);
+                const next = m.issue(t.user, t.session);
                 t.child = next;
                 return json(route, 200, next);
             }
             if (url.pathname === "/auth/v1/logout") {
+                // GoTrue's scopes: global (the default) ends every session of
+                // the user, local only this one, others all but this one. An
+                // ended session's refresh tokens stop working.
                 const a = h.authorization && m.access.get(h.authorization.replace(/^Bearer /, ""));
-                if (a) a.valid = false;
+                if (a) {
+                    const scope = url.searchParams.get("scope") || "global";
+                    a.valid = false;
+                    for (const [k, t] of m.refresh) {
+                        if (t.user.id !== a.user.id) continue;
+                        const same = t.session === a.session;
+                        if (scope === "global" || (scope === "local" && same) || (scope === "others" && !same)) m.refresh.delete(k);
+                    }
+                }
                 return route.fulfill({ status: 204, body: "" });
             }
             if (url.pathname === "/rest/v1/rpc/whoami") {
@@ -1970,6 +1983,8 @@ async function main() {
             if (shown.role !== "status" || !/^Synced just now$/.test(shown.status || "")) fail.push(`${variant}: sync status line: ${JSON.stringify(shown)}`);
             if (/doesn.t sync yet/.test(shown.text)) fail.push(`${variant}: M22.3's preview note is still shown`);
             if (variant !== "ok") mock.force["/auth/v1/logout"] = "abort";
+            // The same learner on another device, with its own session.
+            const elsewhere = mock.issue(mock.users.get(s.user.email));
             // A save that lands while the device is being cleared (a timer,
             // a late callback) must not write the learner's data back.
             await page.evaluate(() => {
@@ -1982,13 +1997,15 @@ async function main() {
             if (leftovers.length) fail.push(`${variant}: left on the device after sign-out: ${leftovers.join(", ")}`);
             if (after[DEVICE_KEY] !== before[DEVICE_KEY] || !after["learnArabic_hlc_v1"]) fail.push(`${variant}: sign-out changed the device ID or the HLC key`);
             const paths = mock.paths();
-            const iPush = paths.indexOf(SYNC_PUSH), iOut = paths.indexOf("/auth/v1/logout");
+            const iPush = paths.indexOf(SYNC_PUSH), iOut = paths.indexOf("/auth/v1/logout?scope=local");
             if (iPush === -1 || iOut === -1 || iPush > iOut) fail.push(`${variant}: expected the last sync, then logout: ${JSON.stringify(paths)}`);
             const pushed = itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l2");
             if (!pushed || pushed.present !== true) fail.push(`${variant}: the last sync did not push the unsynced lesson`);
-            const lo = mock.calls.filter(c => c.path === "/auth/v1/logout");
-            if (lo.length !== 1 || lo[0].auth !== "Bearer " + s.access_token || lo[0].apikey !== APP_SUPABASE_KEY) fail.push(`${variant}: logout request ${JSON.stringify(lo)}`);
-            if (variant === "ok" && mock.access.get(s.access_token).valid) fail.push("the server session was not ended");
+            const lo = mock.calls.filter(c => c.path.startsWith("/auth/v1/logout"));
+            if (lo.length !== 1 || lo[0].path !== "/auth/v1/logout?scope=local" || lo[0].auth !== "Bearer " + s.access_token || lo[0].apikey !== APP_SUPABASE_KEY) fail.push(`${variant}: logout request ${JSON.stringify(lo)}`);
+            if (variant === "ok" && (mock.access.get(s.access_token).valid || mock.refresh.has(s.refresh_token))) fail.push("the server session was not ended");
+            const other = mock.refresh.get(elsewhere.refresh_token);
+            if (!other || other.state !== "active") fail.push(`${variant}: signing out here ended the learner's session on another device`);
             if (await page.evaluate(() => window.__xss)) fail.push(`${variant}: injected markup ran`);
             if (pageErrors.length) fail.push(`${variant}: ${pageErrors.join(" | ")}`);
             await context.close();
@@ -2249,7 +2266,7 @@ async function main() {
         const { after, leftovers } = await clearedState(page);
         if (leftovers.length) fail.push(`left on the device after “Sign out anyway”: ${leftovers.join(", ")}`);
         if (after[DEVICE_KEY] !== before[DEVICE_KEY]) fail.push("“Sign out anyway” changed the device ID");
-        if (!mock.paths().includes("/auth/v1/logout")) fail.push(`no logout: ${JSON.stringify(mock.paths())}`);
+        if (!mock.paths().includes("/auth/v1/logout?scope=local")) fail.push(`no logout for this session: ${JSON.stringify(mock.paths())}`);
         if (itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l2")) fail.push("the unsynced lesson reached the account after all");
         if (pageErrors.length) fail.push(pageErrors.join(" | "));
         await context.close();
