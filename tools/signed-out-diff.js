@@ -15,7 +15,8 @@
    seeded Math.random and a constant performance.now(). It starts from a
    seeded returning profile and goes through the write sites: a catalog
    lesson and a curriculum lesson walked to completion, flashcards marked
-   both ways, the Learn checkbox on and off, emphasis, placement, streak,
+   both ways, the Vocabulary quiz answered both ways (since M18.1), the
+   Learn checkbox on and off, emphasis, placement, streak,
    daily goal, every nav view, and a reload. The ref's version is run twice
    first, as a control: if those two runs differ, the session isn't
    deterministic and the comparison means nothing.
@@ -98,6 +99,14 @@ async function runSession(browser, file) {
     await page.evaluate((views) => {
         setView("vocabulary"); setMode("flash");
         markCard(true); markCard(true); markCard(false); markCard(true);
+        // M18.1 — the Vocabulary quiz, one right and one wrong answer,
+        // through its own buttons.
+        setMode("quiz");
+        const pick = (right) => {
+            const q = quizPool[quizIndex - 1];
+            [...document.querySelectorAll("#quizOptions .quiz-opt")].find(b => (b.textContent === q.english) === right).click();
+        };
+        pick(true); nextQuizQuestion(); pick(false);
         const node = CURRICULUM.lessons.find(l => l.status !== "planned");
         toggleLessonComplete(node.id); toggleLessonComplete(node.id); toggleLessonComplete(node.id);
         setEmphasis("quranic"); setEmphasis("both");

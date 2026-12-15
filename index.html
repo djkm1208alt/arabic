@@ -5885,9 +5885,10 @@ function quranicOccurrenceEl(pairRef) {
 /* ============================================================
    MILESTONE 18 — INTERACTION EVENTS
    Every graded answer (the new exerciseTypes and the legacy
-   quiz / practice-choice / audio-exercise steps) appends one
-   InteractionEvent per referenced object. Placement (M17) does
-   NOT emit — a diagnostic is not practice.
+   quiz / practice-choice / audio-exercise steps, plus the
+   Vocabulary quiz since M18.1) appends one InteractionEvent per
+   referenced object. Placement (M17) does NOT emit — a diagnostic
+   is not practice.
    ============================================================ */
 const INTERACTION_LOG_CAP = 400;
 
@@ -10515,6 +10516,11 @@ function answerQuiz(btn, isCorrect, question) {
 
     bumpStreak();
     bumpDailyGoal();
+    // M18.1 — a quiz answer is a review answer: the same event the Review
+    // runner records for this word's choice item (lexeme id, vocabulary,
+    // choice, no latency, like every multiple-choice answer). See
+    // m18.1_vocab_quiz_answers_scope.md.
+    emitInteraction(question.id, "vocabulary", "choice", isCorrect, null);
     updateQuizScore();
     document.getElementById("quizNextBtn").style.visibility = "visible";
 }
