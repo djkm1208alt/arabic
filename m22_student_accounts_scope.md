@@ -1,6 +1,6 @@
 # M22 — Student accounts / personal state
 
-**Status:** 📝 Scope decided (2026-12-07). D1–D8, the email-confirmation question, and §4.1's per-field details are all decided. D9 (sign-out) and D10 (account deletion) were added on 2026-12-12. The implementation plan is [m22_implementation_scope.md](m22_implementation_scope.md) (2026-12-12); M22.1, the server side, is applied to the live project (PR #62).
+**Status:** ✅ Done (2026-12-15): built as M22.1–M22.6, see [m22_implementation_scope.md](m22_implementation_scope.md). 📝 Scope decided (2026-12-07). D1–D8, the email-confirmation question, and §4.1's per-field details are all decided. D9 (sign-out) and D10 (account deletion) were added on 2026-12-12. The implementation plan is [m22_implementation_scope.md](m22_implementation_scope.md) (2026-12-12); M22.1, the server side, is applied to the live project (PR #62).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M22. Builds on the infrastructure in [m22_backend_foundation_scope.md](m22_backend_foundation_scope.md) (M21.9): Supabase schema, row-level security, and the `profiles` signup trigger are already on `main`.
 

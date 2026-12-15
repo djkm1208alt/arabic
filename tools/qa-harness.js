@@ -1692,7 +1692,7 @@ async function main() {
         await context.close();
     });
 
-    await check("M22.6: the password field has a Show / Hide button, and submitting hides the password again", async () => {
+    await check("M22.6: the password field has a Show / Hide button, submitting hides the password again, and Enter in the email field moves to the password", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
         await gotoApp(page);
         for (const mode of ["signin", "signup"]) {
@@ -1717,6 +1717,22 @@ async function main() {
             await page.waitForFunction(() => document.getElementById("accountError").textContent !== "", null, { timeout: 5000 });
             st = await read();
             assert(st.type === "password" && st.text === "Show", `${mode}: submitting should hide the password: ${JSON.stringify(st)}`);
+            // Enter in the email field, in a fresh dialog: to the password while
+            // it's empty, nothing sent.
+            await page.evaluate((m) => openAccountDialog(m), mode);
+            await page.waitForSelector("#accountPasswordToggle", { timeout: 5000 });
+            await page.fill("#accountEmail", "learner@example.invalid");
+            await page.focus("#accountEmail");
+            await page.keyboard.press("Enter");
+            const moved = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, error: document.getElementById("accountError").textContent }));
+            assert(moved.focus === "accountPassword" && moved.error === "", `${mode}: Enter in the email field should move to the password: ${JSON.stringify(moved)}`);
+            // With a password already filled in, Enter in the email field submits
+            // (the email is cleared here, so the form stops at "missing" and sends nothing).
+            await page.fill("#accountPassword", "correct horse");
+            await page.fill("#accountEmail", "");
+            await page.focus("#accountEmail");
+            await page.keyboard.press("Enter");
+            await page.waitForFunction(() => document.getElementById("accountError").textContent !== "", null, { timeout: 5000 });
             await page.evaluate(() => closeEmphasisModal());
         }
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "show password");

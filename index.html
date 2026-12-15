@@ -6826,6 +6826,13 @@ function openAccountDialog(mode, email) {
     });
     card.querySelector("#accountBackBtn").onclick = () => openSettings();
     card.querySelector("#accountPasswordToggle").onclick = () => setPasswordShown(form, form.elements.password.type === "password");
+    // Enter in the email field moves on to the password while it's empty;
+    // with a password already there (a password manager), it submits.
+    emailInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing || form.elements.password.value) return;
+        e.preventDefault();
+        form.elements.password.focus();
+    });
     form.addEventListener("submit", (e) => submitAccountForm(e, signup ? "signup" : "signin"));
     openEmphasisModal(card);
     emailInput.focus();
