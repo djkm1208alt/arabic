@@ -2893,6 +2893,107 @@ async function main() {
         await context.close();
     });
 
+    /* ---------------------------------------------------------------------- */
+    /* M18.1 — Vocabulary quiz answers are review answers                     */
+    /* (m18.1_vocab_quiz_answers_scope.md)                                    */
+    /* ---------------------------------------------------------------------- */
+    // Open Vocabulary → Quiz through its tab button.
+    const openVocabQuiz = async (page) => {
+        await page.evaluate(() => setView("vocabulary"));
+        await page.click("#tabQuiz");
+        await page.waitForSelector("#quizOptions .quiz-opt:not([disabled])", { timeout: 5000 });
+    };
+    // Click the right meaning, or a wrong one, on the question shown, through
+    // the quiz's own buttons. Returns the word asked: { id, english }.
+    const answerVocabQuiz = async (page, right) => {
+        const word = await page.evaluate(() => { const q = quizPool[quizIndex - 1]; return { id: q.id, english: q.english }; });
+        const opts = page.locator("#quizOptions .quiz-opt");
+        const texts = await opts.allTextContents();
+        const i = texts.findIndex(t => (t === word.english) === right);
+        assert(i !== -1, `no ${right ? "right" : "wrong"} option for ${word.english} in ${JSON.stringify(texts)}`);
+        await opts.nth(i).click();
+        return word;
+    };
+    const todaysGoal = (page) => page.evaluate(() => (progress.dailyProgress && progress.dailyProgress.date === new Date().toDateString()) ? progress.dailyProgress.count : 0);
+
+    await check("M18.1: a Vocabulary quiz answer lands in interactionLog, IndexedDB and reviewState (right → good, wrong → mistakes); the goal counts each answer once; signed out, no new key, no hlc/gid", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await openVocabQuiz(page);
+        const keysBefore = await page.evaluate(() => Object.keys(localStorage).sort());
+        const logBefore = await page.evaluate(() => (progress.interactionLog || []).length);
+        const goalBefore = await todaysGoal(page);
+
+        const right = await answerVocabQuiz(page, true);
+        const feedback = await page.textContent("#quizFeedback");
+        await page.click("#quizNextBtn");
+        await page.waitForSelector("#quizOptions .quiz-opt:not([disabled])", { timeout: 5000 });
+        const wrong = await answerVocabQuiz(page, false);
+        assert(right.id !== wrong.id, `the quiz asked ${right.id} twice in a row`);
+        assert(/^lex:/.test(right.id) && /^lex:/.test(wrong.id), `quiz words aren't lexeme ids: ${right.id}, ${wrong.id}`);
+        assert(/Correct/.test(feedback || ""), `the quiz's own feedback changed: ${JSON.stringify(feedback)}`);
+
+        // The IndexedDB mirror is fire-and-forget (M19.5): wait for both rows.
+        await page.waitForFunction(() => safeIdbGetAll(IDB_STORE_EVENTS).then(r => r.length >= 2), null, { timeout: 5000, polling: 100 });
+        const r = await page.evaluate(async () => ({
+            log: progress.interactionLog.slice(-2),
+            logLength: progress.interactionLog.length,
+            idb: (await safeIdbGetAll(IDB_STORE_EVENTS)).map(e => { const c = Object.assign({}, e); delete c.id; return c; }).sort((x, y) => (x.ts < y.ts ? -1 : 1)).slice(-2),
+            rs: progress.reviewState, cursor: progress.reviewCursor,
+            mistakes: reviewQueue("mistakes"),
+            keys: Object.keys(localStorage).sort(), sync: "sync" in progress,
+        }));
+        const want = (w, correct) => ({ objectId: w.id, skill: "vocabulary", itemType: "choice", correct, latencyMs: null });
+        const six = (e) => ({ objectId: e.objectId, skill: e.skill, itemType: e.itemType, correct: e.correct, latencyMs: e.latencyMs });
+        assert(r.logLength === logBefore + 2, `interactionLog grew by ${r.logLength - logBefore}, want 2`);
+        assert(canon(r.log.map(six)) === canon([want(right, true), want(wrong, false)]), `interactionLog: ${canon(r.log)}`);
+        for (const e of r.log.concat(r.idb)) {
+            assert(canon(Object.keys(e).sort()) === canon(["correct", "itemType", "latencyMs", "objectId", "skill", "ts"]), `a signed-out quiz answer has keys ${JSON.stringify(Object.keys(e))}`);
+        }
+        assert(canon(r.idb) === canon(r.log), `IndexedDB doesn't mirror the log:\n  log ${canon(r.log)}\n  idb ${canon(r.idb)}`);
+        const a = r.rs[right.id] || {}, b = r.rs[wrong.id] || {};
+        assert(a.reps === 1 && a.lastResult === "good" && (a.lapses || 0) === 0 && a.skill === "vocabulary" && !!a.dueDate, `right answer's review state: ${canon(a)}`);
+        assert(b.reps === 0 && b.lastResult === "again" && b.lastSeen === r.log[1].ts, `wrong answer's review state: ${canon(b)}`);
+        assert(r.cursor === r.log[1].ts, `reviewCursor ${r.cursor}, want the last answer's ts ${r.log[1].ts}`);
+        assert(r.mistakes.includes(wrong.id) && !r.mistakes.includes(right.id), `mistakes queue: ${JSON.stringify(r.mistakes)}`);
+        assert((await todaysGoal(page)) === goalBefore + 2, `today's goal went from ${goalBefore} to ${await todaysGoal(page)}, want +2`);
+        assert(canon(r.keys) === canon(keysBefore) && !r.sync, `signed out, the quiz added ${JSON.stringify(r.keys.filter(k => !keysBefore.includes(k)))}${r.sync ? " and progress.sync" : ""}`);
+        assert(externalRequestUrls.length === 0, `signed out, the quiz made requests: ${externalRequestUrls.join(", ")}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "vocabulary quiz");
+        await context.close();
+    });
+
+    await check("M18.1: signed in, a Vocabulary quiz answer gets a gid, goes up with the next sync, and a second device on the account gets the word in its reviewState", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("q@example.invalid", "pw-qqqqqq");
+        const s2 = mock.issue(mock.users.get("q@example.invalid"));
+        const uid = s.user.id;
+        const A = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both" } });
+        await settle(A.page);
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both" } });
+        await settle(B.page);
+        await openVocabQuiz(A.page);
+        const word = await answerVocabQuiz(A.page, false);
+        const ev = await A.page.evaluate(() => progress.interactionLog[progress.interactionLog.length - 1]);
+        await syncTwice(A.page);
+        await syncTwice(B.page);
+        const fail = [];
+        if (ev.objectId !== word.id || ev.itemType !== "choice" || ev.skill !== "vocabulary" || !ev.gid || !ev.hlc) fail.push(`A's answer: ${canon(ev)}`);
+        const onServer = mock.sync.events(uid).filter(e => e.payload.objectId === word.id);
+        if (onServer.length !== 1 || onServer[0].event_id !== ev.gid || onServer[0].payload.itemType !== "choice" || onServer[0].payload.correct !== false) fail.push(`the account has ${onServer.length} answer(s) on ${word.id}: ${canon(onServer)}`);
+        const va = await reviewOf(A.page), vb = await reviewOf(B.page);
+        const st = vb.rs[word.id];
+        if (!st || st.lastResult !== "again") fail.push(`B's review state for ${word.id}: ${canon(st || null)}`);
+        if (canon(va.rs) !== canon(vb.rs)) fail.push(`A and B differ:\nA ${canon(va.rs)}\nB ${canon(vb.rs)}`);
+        const bMistakes = await B.page.evaluate(() => reviewQueue("mistakes"));
+        if (!bMistakes.includes(word.id)) fail.push(`B's mistakes queue: ${JSON.stringify(bMistakes)}`);
+        const errs = [...A.pageErrors, ...B.pageErrors];
+        await A.context.close();
+        await B.context.close();
+        assert(fail.length === 0, fail.join("\n"));
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
     await browser.close();
 
     const failed = results.filter(r => !r.ok);
