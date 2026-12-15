@@ -1,5 +1,5 @@
 {
-  "about": "M22 shared sync merge cases (m22_implementation_scope.md §4.6; acceptance criterion 5 of m22_student_accounts_scope.md). Each case starts from some stored rows, applies a list of pushes in order, and states every row that must be stored afterwards. The same cases run on the client, through mergeField/mergeItem in index.html (tools/qa-harness.js), and on the server, through sync_push (tools/sync-cases-to-sql.js writes a DO block that rolls itself back). Rows use sync_push's shapes: a field row is {field, value, hlc, device_id}, a set-item row is {set, item, present, hlc, device_id}. A push is a sync_push payload ({fields, set_items}). `daily_totals` maps an ISO date to the sum of that day's dailyProgress/<deviceId> rows. HLCs used: H1 = 001765500000000.000001, H2 = 001765500000000.000002, H3 = 001765600000000.000000. M22.5 adds the review-state re-fold case.",
+  "about": "M22 shared sync merge cases (m22_implementation_scope.md §4.6; acceptance criterion 5 of m22_student_accounts_scope.md). Each case starts from some stored rows, applies a list of pushes in order, and states every row that must be stored afterwards. The same cases run on the client, through mergeField/mergeItem in index.html (tools/qa-harness.js), and on the server, through sync_push (tools/sync-cases-to-sql.js writes a DO block that rolls itself back). Rows use sync_push's shapes: a field row is {field, value, hlc, device_id}, a set-item row is {set, item, present, hlc, device_id}. A push is a sync_push payload ({fields, set_items}). `daily_totals` maps an ISO date to the sum of that day's dailyProgress/<deviceId> rows. HLCs used: H1 = 001765500000000.000001, H2 = 001765500000000.000002, H3 = 001765600000000.000000. The review-state re-fold case (M22.5) also pushes `events` and a `snapshot`, and expects the event ids a pull from seq 0 returns (`events`, in seq order), the latest snapshot (`snapshot_hlc`) and, on the client only, the re-folded `review_state`; it needs supabase/sync_events.sql. Its HLCs are the ms of its January 2025 timestamps.",
   "cases": [
     {
       "id": "single-value-higher-hlc-wins",
@@ -181,6 +181,39 @@
       "expected": {
         "fields": [{ "field": "streak", "value": { "streak": 1, "lastStudied": "2026-12-11" }, "hlc": "001765600000000.000000", "device_id": "dev-c" }],
         "set_items": []
+      }
+    },
+    {
+      "id": "review-state-refold",
+      "kind": "review-state re-fold",
+      "about": "Events and snapshots from January 2025, so every event is older than 30 days whenever this runs. dev-a pushes two answers on obj-1, then a snapshot covering both: they are trimmed (old and covered). dev-b then pushes a late answer on obj-1, older than the snapshot, and one on obj-2: they get a higher seq, so they aren't covered and aren't trimmed, however old. A second snapshot built on no snapshot is refused (compare-and-set). A pull from seq 0 returns only dev-b's two events and the first snapshot. The re-fold replays them on top of the snapshot's state in (ts, gid) order: the late wrong answer resets obj-1 on top of its two good ones (close to, not exactly, a full replay; scope §4.1), and obj-2 starts from the fast correct answer. A snapshot's `covers` lists event ids; a runner sends covers_seq, the largest seq among them.",
+      "start": {},
+      "pushes": [
+        { "events": [
+          { "event_id": "dev-a:001736503200000.000000", "hlc": "001736503200000.000000", "device_id": "dev-a", "ts": "2025-01-10T10:00:00.000Z", "payload": { "objectId": "obj-1", "skill": "reading", "itemType": "choice", "correct": true, "latencyMs": 5000 } },
+          { "event_id": "dev-a:001736676000000.000000", "hlc": "001736676000000.000000", "device_id": "dev-a", "ts": "2025-01-12T10:00:00.000Z", "payload": { "objectId": "obj-1", "skill": "reading", "itemType": "choice", "correct": true, "latencyMs": 5000 } }
+        ] },
+        { "snapshot": { "as_of_hlc": "001736679600000.000000", "base_hlc": null, "covers": ["dev-a:001736503200000.000000", "dev-a:001736676000000.000000"],
+          "body": { "v": 1, "by": "dev-a", "devices": { "dev-a": "001736676000000.000000" }, "cursor": "2025-01-12T10:00:00.000Z",
+            "state": { "obj-1": { "objectId": "obj-1", "skill": "reading", "reps": 2, "ease": 2.5, "intervalD": 4, "lapses": 0, "lastResult": "good", "lastSeen": "2025-01-12T10:00:00.000Z", "dueDate": "2025-01-16T10:00:00.000Z" } } } },
+          "expect_stored": true },
+        { "events": [
+          { "event_id": "dev-b:001736589600000.000000", "hlc": "001736589600000.000000", "device_id": "dev-b", "ts": "2025-01-11T10:00:00.000Z", "payload": { "objectId": "obj-1", "skill": "reading", "itemType": "choice", "correct": false, "latencyMs": 5000 } },
+          { "event_id": "dev-b:001736762400000.000000", "hlc": "001736762400000.000000", "device_id": "dev-b", "ts": "2025-01-13T10:00:00.000Z", "payload": { "objectId": "obj-2", "skill": "reading", "itemType": "choice", "correct": true, "latencyMs": 1000 } }
+        ] },
+        { "snapshot": { "as_of_hlc": "001736845200000.000000", "base_hlc": null, "covers": [],
+          "body": { "v": 1, "by": "dev-b", "devices": {}, "cursor": "2025-01-13T10:00:00.000Z", "state": {} } },
+          "expect_stored": false }
+      ],
+      "expected": {
+        "fields": [],
+        "set_items": [],
+        "events": ["dev-b:001736589600000.000000", "dev-b:001736762400000.000000"],
+        "snapshot_hlc": "001736679600000.000000",
+        "review_state": {
+          "obj-1": { "objectId": "obj-1", "skill": "reading", "reps": 0, "ease": 2.3, "intervalD": 1, "lapses": 1, "lastResult": "again", "lastSeen": "2025-01-11T10:00:00.000Z", "dueDate": "2025-01-12T10:00:00.000Z" },
+          "obj-2": { "objectId": "obj-2", "skill": "reading", "reps": 1, "ease": 2.65, "intervalD": 1, "lapses": 0, "lastResult": "easy", "lastSeen": "2025-01-13T10:00:00.000Z", "dueDate": "2025-01-14T10:00:00.000Z" }
+        }
       }
     }
   ]

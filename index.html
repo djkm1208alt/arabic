@@ -5895,14 +5895,25 @@ function emitInteraction(objectId, skill, itemType, correct, latencyMs) {
     const last = progress.interactionLog[progress.interactionLog.length - 1];
     let ts = new Date().toISOString();
     if (last && ts <= last.ts) ts = new Date(new Date(last.ts).getTime() + 1).toISOString();
-    progress.interactionLog.push({
+    // M22.5, signed in only: every answer gets an HLC and a global id
+    // (gid), and lands after the review cursor even when a re-fold moved
+    // the cursor past the last logged answer (foldReviewState() only folds
+    // `ts > reviewCursor`).
+    const dev = progress.sync ? getDeviceId() : null;
+    if (dev && progress.reviewCursor && ts <= progress.reviewCursor) ts = new Date(new Date(progress.reviewCursor).getTime() + 1).toISOString();
+    const event = {
         objectId: objectId || null,
         skill: skill || (objectId ? skillOfObject(objectId) : null),
         itemType: itemType || "choice",
         correct: !!correct,
         latencyMs: (typeof latencyMs === "number" && isFinite(latencyMs)) ? Math.round(latencyMs) : null,
         ts: ts,
-    });
+    };
+    if (dev) {
+        event.hlc = hlcNow();
+        event.gid = dev + ":" + event.hlc;
+    }
+    progress.interactionLog.push(event);
     if (progress.interactionLog.length > INTERACTION_LOG_CAP) {
         progress.interactionLog = progress.interactionLog.slice(-INTERACTION_LOG_CAP);
     }
@@ -5913,7 +5924,11 @@ function emitInteraction(objectId, skill, itemType, correct, latencyMs) {
     // awaited: emitInteraction() is called synchronously from click handlers
     // throughout the app and must not become async.
     if (typeof mirrorInteractionToIdb === "function") {
-        mirrorInteractionToIdb({ objectId: objectId || null, skill: skill || (objectId ? skillOfObject(objectId) : null), itemType: itemType || "choice", correct: !!correct, latencyMs: (typeof latencyMs === "number" && isFinite(latencyMs)) ? Math.round(latencyMs) : null, ts: ts });
+        mirrorInteractionToIdb(Object.assign({}, event), event);
+    }
+    if (dev) {
+        _syncEventsPending++;
+        syncScheduleAfterSave();
     }
 }
 
@@ -5935,8 +5950,12 @@ function skillOfObject(objectId) {
    m19.5_local_learner_state_scope.md for the full reasoning.
    ============================================================ */
 const IDB_NAME = "learnArabicLocalState";
-const IDB_VERSION = 1;
+// v2 (M22.5): a unique `gid` index on events (rows without a gid, from
+// before sign-in, aren't in it) and the `syncMeta` store. Additive: v1's
+// rows are kept as they are.
+const IDB_VERSION = 2;
 const IDB_STORE_EVENTS = "interactionEvents";
+const IDB_STORE_META = "syncMeta";
 
 let _idbOpenPromise = null;
 function safeIdbOpen() {
@@ -5948,13 +5967,27 @@ function safeIdbOpen() {
         catch (e) { resolve(null); return; }
         req.onupgradeneeded = () => {
             const db = req.result;
+            let store;
             if (!db.objectStoreNames.contains(IDB_STORE_EVENTS)) {
-                const store = db.createObjectStore(IDB_STORE_EVENTS, { keyPath: "id", autoIncrement: true });
+                store = db.createObjectStore(IDB_STORE_EVENTS, { keyPath: "id", autoIncrement: true });
                 store.createIndex("objectId", "objectId", { unique: false });
                 store.createIndex("ts", "ts", { unique: false });
+            } else {
+                store = req.transaction.objectStore(IDB_STORE_EVENTS);
             }
+            if (!store.indexNames.contains("gid")) store.createIndex("gid", "gid", { unique: true });
+            if (!db.objectStoreNames.contains(IDB_STORE_META)) db.createObjectStore(IDB_STORE_META, { keyPath: "key" });
         };
-        req.onsuccess = () => resolve(req.result);
+        req.onsuccess = () => {
+            const db = req.result;
+            // A newer version (another tab) or a delete (sign-out in another
+            // tab) is waiting on this connection: let it go, and don't reopen.
+            db.onversionchange = () => {
+                try { db.close(); } catch (e) { /* already closed */ }
+                _idbOpenPromise = Promise.resolve(null);
+            };
+            resolve(db);
+        };
         req.onerror = () => resolve(null);
         req.onblocked = () => resolve(null);
     });
@@ -6012,8 +6045,12 @@ async function safeIdbGetAll(storeName) {
     });
 }
 
-function mirrorInteractionToIdb(event) {
-    safeIdbPut(IDB_STORE_EVENTS, event);
+function mirrorInteractionToIdb(event, logged) {
+    // M22.5: an own answer with a gid goes in through the sync module.
+    if (logged && logged.gid && typeof syncMirrorOwnAnswer === "function") { syncMirrorOwnAnswer(logged, 0); return; }
+    const put = safeIdbPut(IDB_STORE_EVENTS, event);
+    // M22.5: signed in, a failed write may mean storage is full (§7.4).
+    if (progress.sync) put.then((ok) => { if (!ok) _syncStoragePressure = true; });
 }
 
 /* Every event ever recorded for one object, not just whatever survived the
@@ -6037,7 +6074,14 @@ async function getAllInteractionEvents() {
    Versioned via a localStorage flag so it runs once per learner; safe to
    re-run regardless (re-puts the same rows under the same ids). */
 const IDB_BACKFILL_FLAG = "learnArabic_idbBackfillDone_v1";
-async function backfillInteractionEventsToIdb() {
+// One run a page load: M22.5's first merge waits on the same run, so the
+// two never copy the log at the same time.
+let _idbBackfillRun = null;
+function backfillInteractionEventsToIdb() {
+    if (!_idbBackfillRun) _idbBackfillRun = backfillInteractionEventsOnce();
+    return _idbBackfillRun;
+}
+async function backfillInteractionEventsOnce() {
     if (safeStorageGet(IDB_BACKFILL_FLAG) === "1") return;
     const events = Array.isArray(progress.interactionLog) ? progress.interactionLog : [];
     for (const e of events) {
@@ -6827,14 +6871,14 @@ async function submitAccountForm(e, mode) {
      on `online`, on hiding the page (keepalive, at most ~60 KB) and every
      5 minutes while visible. Never awaited by UI code except sign-out.
      Failures back off from 30 s to 5 minutes.
-   - Events (M22.5) are not pushed or pulled yet.
+   - Answers (events), snapshots and review state are M22.5's, below.
    ============================================================ */
 var SYNC_DEBOUNCE_MS = 30 * 1000;
 var SYNC_INTERVAL_MS = 5 * 60 * 1000;
 var SYNC_BACKOFF_MIN_MS = 30 * 1000;
 var SYNC_BACKOFF_MAX_MS = 5 * 60 * 1000;
 var SYNC_KEEPALIVE_MAX_CHARS = 60 * 1024;   // keepalive bodies are capped at 64 KB
-var SYNC_NO_EVENTS_HLC = "999999999999999.999999";   // ask sync_push for no events (M22.5's)
+var SYNC_NO_EVENTS_HLC = "999999999999999.999999";   // as since_hlc / snapshot_hlc: no events, no snapshot body
 var SYNC_ACCOUNT_WINS = ["emphasis", "dailyGoal", "placementResult"];   // D5
 var SYNC_COURSE_SLUG = "arabic-core";
 
@@ -6895,8 +6939,9 @@ function syncNow(opts) {
         _syncRunning = null;
         const again = _syncAgain;
         _syncAgain = false;
-        // A change made during the sync gets one more sync.
-        if (r.ok && (again || syncPendingCount() > 0)) syncNow();
+        // A change made during the sync gets one more sync, as do answers
+        // still to push or pull (M22.5).
+        if (r.ok && (again || r.more || syncPendingCount() > 0)) syncNow();
         return r;
     });
     return _syncRunning;
@@ -6911,11 +6956,25 @@ async function syncRun(opts) {
         let changed = false;
         if (!progress.sync || progress.sync.userId !== session.user.id) changed = await syncFirstMerge(session, dev);
         if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+        // M22.5: answers and review state join once, then every sync.
+        if (!syncEventsState().merged && !opts.keepalive && (await safeIdbOpen())) {
+            if (await syncEventsFirstMerge(session, dev)) changed = true;
+            if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+        }
         syncStampChanges(progress);   // anything changed but not yet saved
-        const push = syncBuildPush(progress.sync, opts.keepalive ? SYNC_KEEPALIVE_MAX_CHARS : 0);
+        const ev = await syncEventsOutgoing(dev);
+        if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+        const push = syncBuildPush(progress.sync, opts.keepalive ? SYNC_KEEPALIVE_MAX_CHARS : 0, ev);
         const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: push.body }, keepalive: !!opts.keepalive });
         if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
         if (syncApplyResponse(progress, res, push.pushed)) changed = true;
+        let more = false;
+        if (ev) {
+            const r = await syncEventsApply(res, ev, push.sent, session, dev);
+            if (syncDeviceCleared || !progress.sync) return { ok: false, skipped: true };
+            if (r.changed) changed = true;
+            more = r.more;
+        }
         progress.sync.lastSyncAt = Date.now();
         delete progress.sync.lastError;
         saveProgress();
@@ -6923,7 +6982,15 @@ async function syncRun(opts) {
         syncSetState("idle");
         if (changed) syncAfterRemoteChange();
         syncUpsertEnrollment(session);
-        return { ok: true, changed: changed };
+        // Compaction and storage pressure wait for an idle moment, once a
+        // page load or after a failed write (§7.4).
+        if (ev && !opts.keepalive && (!_syncIdleDone || _syncStoragePressure)) {
+            _syncIdleDone = true;
+            const idle = () => { syncIdleWork(session, dev).then(() => { _syncStoragePressure = false; }, () => {}); };
+            if (typeof requestIdleCallback === "function") requestIdleCallback(idle, { timeout: 60000 });
+            else setTimeout(idle, 5000);
+        }
+        return { ok: true, changed: changed, more: more };
     } catch (e) {
         return syncFailed(e);
     }
@@ -6974,7 +7041,9 @@ function syncMaxHlc(rows) {
        dailyProgress: stamped and pushed, merged by value on the server.
    Returns true when the account changed something on the device. */
 async function syncFirstMerge(session, dev) {
-    const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: { since_hlc: SYNC_NO_EVENTS_HLC } } });
+    const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: {
+        since_hlc: SYNC_NO_EVENTS_HLC, since_seq: SYNC_MAX_SEQ, events_limit: 1, snapshot_hlc: SYNC_NO_EVENTS_HLC,
+    } } });
     if (syncDeviceCleared) return false;
     const rows = syncResponseRows(res);
     const max = syncMaxHlc(rows);
@@ -7032,8 +7101,10 @@ async function syncFirstMerge(session, dev) {
 
 /* The pending entries as a sync_push payload. `pushed` records the clock
    each entry was sent with. With `maxChars`, stops before the body would
-   pass it (keepalive); what's left stays pending for the next sync. */
-function syncBuildPush(s, maxChars) {
+   pass it (keepalive); what's left stays pending for the next sync. With
+   `ev` (M22.5), own answers go up too (`sent`: the ones that fitted), and
+   the pull asks for answers past `events.since`; without it, for none. */
+function syncBuildPush(s, maxChars, ev) {
     const fields = [], setItems = [], pushed = { fields: {}, items: {} };
     let size = 120, full = false;
     const fits = (row) => {
@@ -7067,7 +7138,27 @@ function syncBuildPush(s, maxChars) {
             (pushed.items[set] = pushed.items[set] || {})[id] = e.hlc;
         }
     }
-    return { body: { fields: fields, set_items: setItems, since_hlc: SYNC_NO_EVENTS_HLC }, pushed: pushed, complete: !full };
+    const body = { fields: fields, set_items: setItems, since_hlc: SYNC_NO_EVENTS_HLC };
+    const sent = [];
+    if (ev) {
+        const rows = [];
+        for (const e of ev.events) {
+            if (full) break;
+            const row = syncEventRow(e);
+            if (!fits(row)) break;
+            rows.push(row);
+            sent.push(e);
+        }
+        body.events = rows;
+        body.since_seq = syncEventsState().since;
+        body.events_limit = SYNC_EVENTS_PAGE;
+        if (ev.base) body.snapshot_hlc = ev.base.as_of_hlc;
+    } else {
+        body.since_seq = SYNC_MAX_SEQ;
+        body.events_limit = 1;
+        body.snapshot_hlc = SYNC_NO_EVENTS_HLC;
+    }
+    return { body: body, pushed: pushed, sent: sent, complete: !full };
 }
 
 /* Apply sync_push's merged state. A row replaces the device's value and
@@ -7100,6 +7191,579 @@ function syncApplyResponse(p, res, pushed) {
         if (had !== has) changed = true;
     }
     return changed;
+}
+
+/* ============================================================
+   MILESTONE 22.5 — EVENTS, SNAPSHOTS, REVIEW STATE
+   m22_implementation_scope.md §7.0; the server half is
+   supabase/sync_events.sql. Signed in only: nothing here runs
+   without `progress.sync`.
+
+   - Every answer has a global id, `gid` = "<deviceId>:<hlc>". Own
+     answers not yet on the server are those with an HLC above
+     `progress.sync.events.pushed`; they go up in HLC order, up to 500
+     a sync.
+   - Pulls use the server's `seq` cursor (`events.since`), page by page.
+     Pulled answers are added to IndexedDB (by gid) and interactionLog.
+   - A snapshot is {as_of_hlc, covers_seq, body: {v, by, devices,
+     cursor, state}}. The latest one this device has folded from is the
+     "base": its header in `events.base`, its body in IndexedDB's
+     syncMeta store. An answer is covered by the base if its seq is at
+     most covers_seq, or its HLC at most body.devices[its device].
+   - reviewState is always the base's state plus every known answer the
+     base doesn't cover, folded in (ts, gid) order. New answers later
+     than the cursor are folded on; anything else re-folds from the base.
+   - Events sync needs IndexedDB. Without it, answers stay on the device
+     and the rest of sync carries on.
+   ============================================================ */
+var SYNC_EVENTS_CHUNK = 500;                 // own answers per push
+var SYNC_EVENTS_PAGE = 1000;                 // answers per pull
+var SYNC_EVENTS_FIRST_PAGE = 5000;           // answers per pull in the first merge
+var SYNC_RECENT_MS = 30 * 86400000;          // the first merge pushes the last 30 days
+var SYNC_SNAPSHOT_TRIES = 5;                 // compare-and-set attempts in the first merge
+var SYNC_COMPACT_EVENTS = 10000;             // §7.4: snapshot past this many uncovered answers…
+var SYNC_COMPACT_SPAN_MS = 90 * 86400000;    // …or this old
+var SYNC_STORAGE_FULL = 0.9;                 // §7.4: storage pressure above 90% of quota
+var SYNC_MAX_SEQ = 9007199254740991;         // since_seq that asks for no events
+var SYNC_LATE_MS = 60000;                    // own answers this far below the push watermark go again until confirmed
+var _syncEventsPending = 0;                  // own answers not on the server, as last counted
+var _syncStoragePressure = false;            // an IndexedDB write failed while signed in
+var _syncIdleDone = false;                   // compaction checked this page load
+
+function syncEventsState() {
+    const s = progress.sync;
+    if (!s) return null;
+    if (!syncIsObject(s.events)) s.events = { merged: false, since: 0, pushed: "", base: null };
+    return s.events;
+}
+
+/* sync_push answered in M22.5's mode (sync_events.sql is applied). */
+function syncSeqMode(res) {
+    return !!res && typeof res === "object" && Array.isArray(res.events) && "events_more" in res;
+}
+
+function syncEventDevice(e) {
+    const i = (e && typeof e.gid === "string") ? e.gid.lastIndexOf(":") : -1;
+    return i > 0 ? e.gid.slice(0, i) : "";
+}
+
+/* A local answer as sync_push stores it. */
+function syncEventRow(e) {
+    return {
+        event_id: e.gid, hlc: e.hlc, device_id: syncEventDevice(e), ts: e.ts,
+        payload: { objectId: e.objectId, skill: e.skill, itemType: e.itemType, correct: e.correct, latencyMs: e.latencyMs },
+    };
+}
+
+/* A local answer from a response row, or null if it's malformed. The
+   server gives ts in Postgres's form (…+00:00); toISOString() gives the
+   app's, which sorts. */
+function syncEventFromRow(r) {
+    if (!r || typeof r.event_id !== "string" || !HLC_RE.test(r.hlc || "") || typeof r.seq !== "number") return null;
+    const t = new Date(r.ts);
+    if (isNaN(t.getTime())) return null;
+    const p = syncIsObject(r.payload) ? r.payload : {};
+    return {
+        objectId: typeof p.objectId === "string" && p.objectId ? p.objectId : null,
+        skill: typeof p.skill === "string" ? p.skill : null,
+        itemType: typeof p.itemType === "string" ? p.itemType : "choice",
+        correct: p.correct === true,
+        latencyMs: (typeof p.latencyMs === "number" && isFinite(p.latencyMs)) ? Math.round(p.latencyMs) : null,
+        ts: t.toISOString(), hlc: r.hlc, gid: r.event_id, seq: r.seq,
+    };
+}
+
+/* The answer as interactionLog and IndexedDB keep it. */
+function syncEventLocal(e) {
+    const out = { objectId: e.objectId, skill: e.skill, itemType: e.itemType, correct: e.correct, latencyMs: e.latencyMs, ts: e.ts, hlc: e.hlc, gid: e.gid };
+    if (typeof e.seq === "number") out.seq = e.seq;
+    return out;
+}
+
+/* Whether a snapshot already includes an answer (§7.0). */
+function syncEventCovered(e, base) {
+    if (!base || !e || !e.gid) return false;
+    if (typeof e.seq === "number" && typeof base.covers_seq === "number" && e.seq <= base.covers_seq) return true;
+    const d = (base.body && syncIsObject(base.body.devices)) ? base.body.devices : null;
+    const dev = syncEventDevice(e);
+    const h = (d && syncOwn(d, dev)) ? d[dev] : null;
+    return typeof h === "string" && e.hlc <= h;
+}
+
+function syncClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+/* ---- IndexedDB -------------------------------------------------- */
+
+/* One transaction. `work(tx, out)` queues requests and fills `out`;
+   resolves to `out` once the transaction commits, or null. */
+async function syncIdb(stores, mode, work) {
+    const db = await safeIdbOpen();
+    if (!db) return null;
+    return new Promise((resolve) => {
+        const out = {};
+        let done = false;
+        const finish = (v) => { if (!done) { done = true; resolve(v); } };
+        try {
+            const tx = db.transaction(stores, mode);
+            tx.oncomplete = () => finish(out);
+            tx.onerror = () => finish(null);
+            tx.onabort = () => finish(null);
+            work(tx, out);
+        } catch (e) { finish(null); }
+    });
+}
+
+/* Add the answers IndexedDB doesn't have (by gid), and record the seq of
+   those it has. Resolves to the answers added, or null on failure. */
+async function syncIdbUnion(events) {
+    const seen = new Set(), list = [];
+    for (const e of events) if (e && e.gid && !seen.has(e.gid)) { seen.add(e.gid); list.push(e); }
+    if (!list.length) return (await safeIdbOpen()) ? [] : null;
+    const out = await syncIdb([IDB_STORE_EVENTS], "readwrite", (tx, o) => {
+        o.added = [];
+        const store = tx.objectStore(IDB_STORE_EVENTS), idx = store.index("gid");
+        for (const e of list) {
+            const req = idx.get(e.gid);
+            req.onsuccess = () => {
+                const cur = req.result;
+                if (!cur) { store.add(syncEventLocal(e)); o.added.push(e); }
+                else if (typeof e.seq === "number" && cur.seq !== e.seq) { cur.seq = e.seq; store.put(cur); }
+            };
+        }
+    });
+    return out ? out.added : null;
+}
+
+/* Every answer this device knows, from IndexedDB plus any in
+   interactionLog it's missing. */
+async function syncKnownEvents() {
+    const rows = await safeIdbGetAll(IDB_STORE_EVENTS);
+    const gids = new Set(), out = [];
+    for (const r of rows) {
+        if (!r.gid || gids.has(r.gid)) continue;
+        gids.add(r.gid);
+        out.push(r);
+    }
+    for (const e of progress.interactionLog || []) if (e.gid && !gids.has(e.gid)) { gids.add(e.gid); out.push(e); }
+    return out;
+}
+
+/* This device's answers with an HLC above `after`, in HLC order, at most
+   `max`, and how many there are in all. */
+function syncOwnPending(dev, after, max) {
+    return syncIdb([IDB_STORE_EVENTS], "readonly", (tx, out) => {
+        const idx = tx.objectStore(IDB_STORE_EVENTS).index("gid");
+        const range = IDBKeyRange.bound(dev + ":" + (after || ""), dev + ":￿", true, false);
+        const a = idx.getAll(range, max);
+        a.onsuccess = () => { out.events = a.result || []; };
+        const c = idx.count(range);
+        c.onsuccess = () => { out.count = c.result || 0; };
+    });
+}
+
+/* Own answers just below the push watermark that the server hasn't
+   confirmed (no seq yet). Another tab can answer with a clock that hasn't
+   caught up with this one, so its answer can land in IndexedDB below a
+   watermark this tab already raised. They go again; a re-send is a no-op
+   on the server. Answers older than 30 days never go (the first merge
+   leaves those on the device). */
+async function syncOwnLate(dev, pushed) {
+    const p = hlcParse(pushed);
+    if (!p) return [];
+    const from = hlcFormat(Math.max(0, p.ms - SYNC_LATE_MS), 0);
+    const cutoff = new Date(Date.now() - SYNC_RECENT_MS).toISOString();
+    const out = await syncIdb([IDB_STORE_EVENTS], "readonly", (tx, o) => {
+        const req = tx.objectStore(IDB_STORE_EVENTS).index("gid").getAll(IDBKeyRange.bound(dev + ":" + from, dev + ":" + pushed));
+        req.onsuccess = () => { o.rows = (req.result || []).filter(e => typeof e.seq !== "number" && typeof e.ts === "string" && e.ts >= cutoff); };
+    });
+    return out ? (out.rows || []) : null;
+}
+
+/* An own answer into IndexedDB. Two tabs can tick the shared clock to the
+   same HLC before either sees the other's write (§4.9), and so give two
+   answers one gid. IndexedDB runs the two writes one after the other, and
+   the second fails on the unique gid index: that answer takes a fresh HLC,
+   in the log too, and goes in again. Any other failure may mean storage is
+   full (§7.4). */
+async function syncMirrorOwnAnswer(logged, tries) {
+    const db = await safeIdbOpen();
+    if (!db) { _syncStoragePressure = true; return; }
+    const result = await new Promise((resolve) => {
+        try {
+            const tx = db.transaction(IDB_STORE_EVENTS, "readwrite");
+            const req = tx.objectStore(IDB_STORE_EVENTS).put(Object.assign({}, logged));
+            let taken = false;
+            req.onerror = () => { taken = !!(req.error && req.error.name === "ConstraintError"); };
+            tx.oncomplete = () => resolve("ok");
+            tx.onabort = () => resolve(taken ? "taken" : "failed");
+        } catch (e) { resolve("failed"); }
+    });
+    if (result === "ok") return;
+    const dev = syncEventDevice(logged);
+    if (result === "taken" && dev && tries < 5) {
+        logged.hlc = hlcNow();
+        logged.gid = dev + ":" + logged.hlc;
+        saveProgress();
+        return syncMirrorOwnAnswer(logged, tries + 1);
+    }
+    _syncStoragePressure = true;
+}
+
+/* The base snapshot's body is too big for the progress key; it lives in
+   IndexedDB, tagged with the account it belongs to. */
+async function syncLoadBase(userId) {
+    const out = await syncIdb([IDB_STORE_META], "readonly", (tx, o) => {
+        const req = tx.objectStore(IDB_STORE_META).get("base");
+        req.onsuccess = () => { o.base = req.result || null; };
+    });
+    const b = out && out.base;
+    return (b && b.userId === userId && syncIsObject(b.body)) ? { as_of_hlc: b.as_of_hlc, covers_seq: b.covers_seq, body: b.body } : null;
+}
+
+async function syncSaveBase(base, userId) {
+    const out = await syncIdb([IDB_STORE_META], "readwrite", (tx) => {
+        tx.objectStore(IDB_STORE_META).put({ key: "base", userId: userId, as_of_hlc: base.as_of_hlc, covers_seq: base.covers_seq, body: base.body });
+    });
+    return !!out;
+}
+
+/* Add answers to interactionLog (kept to the latest 400 by ts), and the
+   seq of those it already has. */
+function syncAddToLog(events) {
+    const log = Array.isArray(progress.interactionLog) ? progress.interactionLog : [];
+    const byGid = new Map();
+    for (const e of log) if (e.gid) byGid.set(e.gid, e);
+    const add = [];
+    for (const e of events) {
+        const cur = byGid.get(e.gid);
+        if (cur) { if (typeof e.seq === "number") cur.seq = e.seq; continue; }
+        const l = syncEventLocal(e);
+        byGid.set(e.gid, l);
+        add.push(l);
+    }
+    if (add.length) progress.interactionLog = log.concat(add).sort(reviewEventOrder).slice(-INTERACTION_LOG_CAP);
+}
+
+/* ---- Folding ---------------------------------------------------- */
+
+/* reviewState from the base plus every known answer it doesn't cover, in
+   (ts, gid) order. The cursor passes every known answer, so
+   foldReviewState() never folds one twice. */
+async function syncRefold(base) {
+    const before = JSON.stringify([progress.reviewState || null, progress.reviewCursor || null]);
+    const all = await syncKnownEvents();
+    const rs = (base && base.body && syncIsObject(base.body.state)) ? syncClone(base.body.state) : {};
+    foldEvents(rs, all.filter(e => e.objectId && !syncEventCovered(e, base)).sort(reviewEventOrder));
+    let cursor = (base && base.body && typeof base.body.cursor === "string") ? base.body.cursor : "";
+    for (const e of all) if (typeof e.ts === "string" && e.ts > cursor) cursor = e.ts;
+    progress.reviewState = rs;
+    progress.reviewCursor = cursor || new Date(0).toISOString();
+    saveProgress();
+    // Whether the review state changed (callers then refresh skill levels
+    // and the views; an unchanged state leaves the learner's data alone).
+    return JSON.stringify([rs, progress.reviewCursor]) !== before;
+}
+
+/* New answers, all later than the cursor: fold them on. */
+function syncFoldNew(events) {
+    const rs = syncIsObject(progress.reviewState) ? progress.reviewState : {};
+    foldEvents(rs, events.filter(e => e.objectId).sort(reviewEventOrder));
+    for (const e of events) if (!progress.reviewCursor || e.ts > progress.reviewCursor) progress.reviewCursor = e.ts;
+    progress.reviewState = rs;
+}
+
+/* A snapshot of `state`, built on `base`. `devices` is carried forward and
+   this device's entry raised to its largest HLC folded in. */
+function syncBuildSnapshot(dev, base, state, cursor, ownMaxHlc, coversSeq) {
+    const devices = Object.assign({}, (base && base.body && syncIsObject(base.body.devices)) ? base.body.devices : {});
+    if (ownMaxHlc && !(typeof devices[dev] === "string" && devices[dev] >= ownMaxHlc)) devices[dev] = ownMaxHlc;
+    const baseCovers = (base && typeof base.covers_seq === "number") ? base.covers_seq : 0;
+    return {
+        as_of_hlc: hlcNow(),
+        base_hlc: base ? base.as_of_hlc : null,
+        covers_seq: Math.max(coversSeq || 0, baseCovers),
+        body: { v: 1, by: dev, devices: devices, cursor: cursor || new Date(0).toISOString(), state: state },
+    };
+}
+
+function syncOwnMaxHlc(events, dev) {
+    let max = "";
+    for (const e of events) if (e.gid && syncEventDevice(e) === dev && e.hlc > max) max = e.hlc;
+    return max;
+}
+
+/* ---- First merge (D5 for answers) -------------------------------- */
+
+/* §7.1: every local answer without one gets an HLC and gid, the HLC from
+   its ts (the counter separates answers in the same millisecond). The
+   same answer in IndexedDB and interactionLog gets the same gid; a second
+   IndexedDB row of one answer is deleted. Then interactionLog answers
+   IndexedDB is missing are added to it. */
+async function syncBackfillGids(dev) {
+    await backfillInteractionEventsToIdb();   // M19.5's copy of the log, if it hasn't run
+    const key = (e) => JSON.stringify([e.ts, e.objectId, e.skill, e.itemType, e.correct, e.latencyMs]);
+    const rows = await safeIdbGetAll(IDB_STORE_EVENTS);
+    const log = Array.isArray(progress.interactionLog) ? progress.interactionLog : [];
+    const taken = new Set();
+    for (const e of rows.concat(log)) if (e.gid) taken.add(e.gid);
+    const ids = new Map(), need = [];
+    for (const e of rows.concat(log)) {
+        if (e.gid) continue;
+        const k = key(e);
+        if (!ids.has(k)) { ids.set(k, null); need.push({ k: k, ts: String(e.ts) }); }
+    }
+    need.sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : a.k < b.k ? -1 : a.k > b.k ? 1 : 0));
+    let max = "";
+    const counters = new Map();
+    for (const n of need) {
+        const t = Date.parse(n.ts), ms = isNaN(t) ? 0 : t;
+        let c = counters.get(ms) || 0, hlc, gid;
+        do { hlc = hlcFormat(ms, Math.min(c, HLC_COUNTER_MAX)); gid = dev + ":" + hlc; c++; } while (taken.has(gid) && c <= HLC_COUNTER_MAX);
+        counters.set(ms, c);
+        taken.add(gid);
+        ids.set(n.k, { hlc: hlc, gid: gid });
+        if (hlc > max) max = hlc;
+    }
+    if (need.length) {
+        const ok = await syncIdb([IDB_STORE_EVENTS], "readwrite", (tx) => {
+            const store = tx.objectStore(IDB_STORE_EVENTS), done = new Set();
+            for (const r of rows) {
+                if (r.gid) continue;
+                const k = key(r);
+                if (done.has(k)) { store.delete(r.id); continue; }
+                done.add(k);
+                Object.assign(r, ids.get(k));
+                store.put(r);
+            }
+        });
+        if (!ok) return false;
+        for (const e of log) if (!e.gid) Object.assign(e, ids.get(key(e)));
+        hlcReceive(max);
+        saveProgress();
+    }
+    return (await syncIdbUnion(log.filter(e => e.gid))) !== null;
+}
+
+/* Every stored answer and the latest snapshot, page by page from seq 0. */
+async function syncPullAll() {
+    let since = 0, base = null;
+    const events = [];
+    for (;;) {
+        const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: {
+            since_hlc: SYNC_NO_EVENTS_HLC, since_seq: since, events_limit: SYNC_EVENTS_FIRST_PAGE,
+            snapshot_hlc: base ? base.as_of_hlc : undefined,
+        } } });
+        if (syncDeviceCleared || !progress.sync) return null;
+        if (!syncSeqMode(res)) return null;   // sync_events.sql isn't applied: answers wait
+        let top = since;
+        for (const r of res.events) {
+            if (r && typeof r.seq === "number" && r.seq > top) top = r.seq;
+            const e = syncEventFromRow(r);
+            if (e) events.push(e);
+        }
+        const sn = res.snapshot;
+        if (sn && typeof sn.as_of_hlc === "string" && syncIsObject(sn.body)) {
+            base = { as_of_hlc: sn.as_of_hlc, covers_seq: typeof sn.covers_seq === "number" ? sn.covers_seq : null, body: sn.body };
+        }
+        if (!res.events_more || top === since) return { events: events, since: top, base: base };
+        since = top;
+    }
+}
+
+/* §7.0's first merge. The account's review state is its snapshot plus the
+   answers it doesn't cover. Without local review state, that's the
+   result. With it, an object only the device has keeps the device's
+   state, and for an object both have the device's answers the account
+   lacks are replayed on top; that is pushed as a snapshot built on the
+   account's, and a refusal means another device got there first: merge
+   again onto its snapshot. Own answers from the last 30 days go up as
+   answers too; older ones stay here (the snapshot's `devices` covers
+   them). Returns true when review state changed. */
+async function syncEventsFirstMerge(session, dev) {
+    const st = syncEventsState();
+    if (!(await syncBackfillGids(dev))) return false;
+    for (let attempt = 0; attempt < SYNC_SNAPSHOT_TRIES; attempt++) {
+        const pulled = await syncPullAll();
+        if (!pulled || syncDeviceCleared || !progress.sync) return false;
+        let base = pulled.base;
+        if (base) hlcReceive(base.as_of_hlc);
+        let maxHlc = "";
+        for (const e of pulled.events) if (e.hlc > maxHlc) maxHlc = e.hlc;
+        if (maxHlc) hlcReceive(maxHlc);
+        // Keep what was pulled before anything goes up: once a snapshot is
+        // stored, nothing here may fail and send the merge round again.
+        if ((await syncIdbUnion(pulled.events)) === null) return false;
+
+        const accountGids = new Set(pulled.events.map(e => e.gid));
+        const local = (await syncKnownEvents()).filter(e => !accountGids.has(e.gid));   // the device's answers the account lacks
+        const localRs = syncIsObject(progress.reviewState) ? progress.reviewState : {};
+        if (Object.keys(localRs).length) {
+            const merged = (base && base.body && syncIsObject(base.body.state)) ? syncClone(base.body.state) : {};
+            const acctEvents = pulled.events.filter(e => !syncEventCovered(e, base)).sort(reviewEventOrder);
+            foldEvents(merged, acctEvents);
+            const both = new Set();
+            for (const id in localRs) {
+                if (!syncOwn(localRs, id)) continue;
+                if (syncOwn(merged, id)) both.add(id);
+                else merged[id] = syncClone(localRs[id]);
+            }
+            foldEvents(merged, local.filter(e => both.has(e.objectId)).sort(reviewEventOrder));
+            let cursor = (base && base.body && typeof base.body.cursor === "string") ? base.body.cursor : "";
+            for (const e of acctEvents.concat(local)) if (typeof e.ts === "string" && e.ts > cursor) cursor = e.ts;
+            if (typeof progress.reviewCursor === "string" && progress.reviewCursor > cursor) cursor = progress.reviewCursor;
+            const snap = syncBuildSnapshot(dev, base, merged, cursor, syncOwnMaxHlc(local, dev), pulled.since);
+            const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: {
+                since_hlc: SYNC_NO_EVENTS_HLC, since_seq: SYNC_MAX_SEQ, events_limit: 1, snapshot_hlc: snap.as_of_hlc, snapshot: snap,
+            } } });
+            if (syncDeviceCleared || !progress.sync) return false;
+            if (!res || res.snapshot_stored !== true) continue;
+            base = { as_of_hlc: snap.as_of_hlc, covers_seq: snap.covers_seq, body: snap.body };
+        }
+        // If the body can't be saved here, the next sync asks for it again.
+        if (base) await syncSaveBase(base, session.user.id);
+        syncAddToLog(pulled.events);
+        st.base = base ? { as_of_hlc: base.as_of_hlc, covers_seq: base.covers_seq } : null;
+        st.since = pulled.since;
+        // Own answers older than 30 days aren't pushed: the watermark starts
+        // just above them.
+        const cutoff = new Date(Date.now() - SYNC_RECENT_MS).toISOString();
+        let pushed = "";
+        for (const e of local) if (syncEventDevice(e) === dev && e.ts < cutoff && e.hlc > pushed) pushed = e.hlc;
+        st.pushed = pushed;
+        st.merged = true;
+        st.refold = false;
+        return await syncRefold(base);
+    }
+    return false;   // still racing other devices: the next sync tries again
+}
+
+/* ---- Every sync after the first merge ---------------------------- */
+
+/* What this sync sends for answers, or null when answers don't sync (no
+   IndexedDB, or the first merge hasn't happened). */
+async function syncEventsOutgoing(dev) {
+    const st = syncEventsState();
+    if (!st || !st.merged) return null;
+    // interactionLog answers IndexedDB missed (a failed write) go in first.
+    if ((await syncIdbUnion((progress.interactionLog || []).filter(e => e.gid))) === null) return null;
+    const own = await syncOwnPending(dev, st.pushed, SYNC_EVENTS_CHUNK);
+    if (!own) return null;
+    const late = st.pushed ? await syncOwnLate(dev, st.pushed) : [];
+    if (!late) return null;
+    _syncEventsPending = (own.count || 0) + late.length;
+    let base = null;
+    if (st.base) {
+        base = await syncLoadBase(progress.sync.userId);
+        if (base && base.as_of_hlc !== st.base.as_of_hlc) base = null;   // stale: ask for the body again
+    }
+    // Late ones first: the watermark is raised to the last answer sent.
+    return { events: late.concat(own.events || []), total: (own.count || 0) + late.length, base: base };
+}
+
+/* After sync_push answered. Own answers it took are on the server; union
+   what it returned; take a newer snapshot; then fold on, or re-fold once
+   the last page is in. Returns { changed, more }. */
+async function syncEventsApply(res, out, sent, session, dev) {
+    const st = syncEventsState();
+    if (!st || !syncSeqMode(res)) return { changed: false, more: false };
+    if (sent.length) {
+        const top = sent[sent.length - 1].hlc;
+        if (top > st.pushed) st.pushed = top;
+        _syncEventsPending = Math.max(0, out.total - sent.length);
+    }
+    const pulled = [];
+    let top = st.since, maxHlc = "";
+    for (const r of res.events) {
+        if (r && typeof r.seq === "number" && r.seq > top) top = r.seq;
+        const e = syncEventFromRow(r);
+        if (e) { pulled.push(e); if (e.hlc > maxHlc) maxHlc = e.hlc; }
+    }
+    const added = await syncIdbUnion(pulled);
+    if (added === null) { saveProgress(); return { changed: false, more: false }; }   // try these again next time
+    if (maxHlc) hlcReceive(maxHlc);
+    syncAddToLog(pulled);
+    st.since = top;
+
+    let base = out.base, newBase = false;
+    const sn = res.snapshot;
+    if (sn && typeof sn.as_of_hlc === "string" && syncIsObject(sn.body)) {
+        newBase = !st.base || sn.as_of_hlc !== st.base.as_of_hlc;
+        base = { as_of_hlc: sn.as_of_hlc, covers_seq: typeof sn.covers_seq === "number" ? sn.covers_seq : null, body: sn.body };
+        hlcReceive(base.as_of_hlc);
+        if (!(await syncSaveBase(base, session.user.id))) { saveProgress(); return { changed: false, more: false }; }
+        st.base = { as_of_hlc: base.as_of_hlc, covers_seq: base.covers_seq };
+    }
+    const fresh = added.filter(e => !syncEventCovered(e, base));
+    if (newBase || fresh.some(e => !progress.reviewCursor || e.ts <= progress.reviewCursor)) st.refold = true;
+    else if (fresh.length && !st.refold) syncFoldNew(fresh);
+    const more = res.events_more === true;
+    let changed = fresh.length > 0;
+    if (st.refold && !more && (base || !st.base)) {
+        if (await syncRefold(base)) changed = true;
+        st.refold = false;
+    }
+    saveProgress();
+    return { changed: changed, more: more || _syncEventsPending > 0 };
+}
+
+/* ---- Compaction and storage pressure (§7.4) ---------------------- */
+
+/* At idle, once a page load (and again after a failed write): push a
+   snapshot when the answers the base doesn't cover pass 10,000 or span
+   more than 90 days; under storage pressure, drop the oldest half of the
+   local answers the base covers, and record where history now starts. */
+async function syncIdleWork(session, dev) {
+    _syncIdleDone = true;
+    const st = syncEventsState();
+    if (!st || !st.merged || st.refold) return;
+    let base = st.base ? await syncLoadBase(session.user.id) : null;
+    if (st.base && (!base || base.as_of_hlc !== st.base.as_of_hlc)) return;
+    const all = await syncKnownEvents();
+    if (!all.length) return;
+    const open = all.filter(e => !syncEventCovered(e, base));
+    let oldest = "";
+    for (const e of open) if (!oldest || e.ts < oldest) oldest = e.ts;
+    if (open.length > SYNC_COMPACT_EVENTS || (oldest && Date.now() - Date.parse(oldest) > SYNC_COMPACT_SPAN_MS)) {
+        const snap = syncBuildSnapshot(dev, base, syncClone(progress.reviewState || {}), progress.reviewCursor, syncOwnMaxHlc(all, dev), st.since);
+        const res = await supabaseRequest("/rest/v1/rpc/sync_push", { body: { p: {
+            since_hlc: SYNC_NO_EVENTS_HLC, since_seq: SYNC_MAX_SEQ, events_limit: 1, snapshot_hlc: snap.as_of_hlc, snapshot: snap,
+        } } });
+        if (syncDeviceCleared || !progress.sync) return;
+        if (res && res.snapshot_stored === true) {
+            base = { as_of_hlc: snap.as_of_hlc, covers_seq: snap.covers_seq, body: snap.body };
+            if (await syncSaveBase(base, session.user.id)) {
+                st.base = { as_of_hlc: base.as_of_hlc, covers_seq: base.covers_seq };
+                saveProgress();
+            }
+        }
+    }
+    let full = _syncStoragePressure;
+    if (!full) {
+        try {
+            if (navigator.storage && typeof navigator.storage.estimate === "function") {
+                const est = await navigator.storage.estimate();
+                full = est.quota > 0 && est.usage / est.quota > SYNC_STORAGE_FULL;
+            }
+        } catch (e) { /* no estimate */ }
+    }
+    if (full && st.base) await syncTrimLocal(base);
+}
+
+async function syncTrimLocal(base) {
+    const rows = (await safeIdbGetAll(IDB_STORE_EVENTS)).sort(reviewEventOrder);
+    const covered = rows.filter(r => syncEventCovered(r, base));
+    if (!covered.length) return;
+    const drop = covered.slice(0, Math.ceil(covered.length / 2));
+    const gone = new Set(drop.map(r => r.id));
+    const ok = await syncIdb([IDB_STORE_EVENTS], "readwrite", (tx) => {
+        const store = tx.objectStore(IDB_STORE_EVENTS);
+        for (const r of drop) store.delete(r.id);
+    });
+    if (!ok || !progress.sync) return;
+    const kept = rows.find(r => !gone.has(r.id));
+    progress.sync.historyStartsAt = kept ? kept.ts : drop[drop.length - 1].ts;
+    _syncStoragePressure = false;
+    saveProgress();
 }
 
 function syncPendingCount() {
@@ -7138,6 +7802,7 @@ function syncPendingSummary() {
         }
         if (n) lines.push(n + " " + (n === 1 ? g.one : g.many));
     }
+    if (_syncEventsPending > 0) lines.push(_syncEventsPending + " " + (_syncEventsPending === 1 ? "answer" : "answers"));
     return lines;
 }
 
@@ -7232,8 +7897,8 @@ async function accountSignOut() {
     const status = document.getElementById("syncStatus");
     if (status) status.textContent = "Syncing your last changes…";
     let r = await syncNow();
-    if (r.ok && syncPendingCount() > 0) r = await syncNow();
-    if (r.ok && progress.sync && syncPendingCount() === 0) {
+    if (r.ok && (syncPendingCount() > 0 || _syncEventsPending > 0)) r = await syncNow();
+    if (r.ok && progress.sync && syncPendingCount() === 0 && _syncEventsPending === 0) {
         await syncClearDevice({ signOut: true });
         return;
     }
@@ -7444,6 +8109,31 @@ function newReviewState(objectId) {
     return { objectId: objectId, skill: skillOfObject(objectId), reps: 0, ease: 2.5, intervalD: 0, lapses: 0, lastResult: null, lastSeen: null, dueDate: null };
 }
 
+/* The order every fold uses: by ts, then gid (M22.5). Signed out no event
+   has a gid and ts is strictly increasing, so this is plain ts order. */
+function reviewEventOrder(a, b) {
+    if (a.ts !== b.ts) return a.ts < b.ts ? -1 : 1;
+    const ga = a.gid || "", gb = b.gid || "";
+    return ga < gb ? -1 : ga > gb ? 1 : 0;
+}
+
+/* Fold events, already in reviewEventOrder, into a review state through
+   the scheduler. Mutates and returns `rs`. The one place an event changes
+   review state: foldReviewState() and M22.5's re-fold both use it. */
+function foldEvents(rs, events) {
+    for (const e of events) {
+        if (!e.objectId) continue;
+        const st = rs[e.objectId] || newReviewState(e.objectId);
+        const q = gradeQuality(e.correct, e.latencyMs);
+        Object.assign(st, scheduler.next(st, q, e.ts), {
+            lastResult: q, lastSeen: e.ts,
+            skill: st.skill || e.skill || skillOfObject(e.objectId),
+        });
+        rs[e.objectId] = st;
+    }
+    return rs;
+}
+
 /* Seed once from `mastered`, then fold every interaction newer than
    progress.reviewCursor through the scheduler. Idempotent past the cursor,
    so it survives the interactionLog ring-buffer rotation. */
@@ -7466,17 +8156,9 @@ function foldReviewState() {
     let maxTs = cursor;
     const events = (progress.interactionLog || [])
         .filter(e => e.objectId && (!cursor || e.ts > cursor))
-        .sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
-    for (const e of events) {
-        const st = rs[e.objectId] || newReviewState(e.objectId);
-        const q = gradeQuality(e.correct, e.latencyMs);
-        Object.assign(st, scheduler.next(st, q, e.ts), {
-            lastResult: q, lastSeen: e.ts,
-            skill: st.skill || e.skill || skillOfObject(e.objectId),
-        });
-        rs[e.objectId] = st;
-        if (!maxTs || e.ts > maxTs) maxTs = e.ts;
-    }
+        .sort(reviewEventOrder);
+    foldEvents(rs, events);
+    for (const e of events) if (!maxTs || e.ts > maxTs) maxTs = e.ts;
     progress.reviewState = rs;
     progress.reviewCursor = maxTs || new Date(0).toISOString();
     saveProgress();
@@ -11038,6 +11720,8 @@ async function exportLearnerDataAsJson() {
             progress: progress,
             fullInteractionHistory: fullHistory,
         };
+        // M22.5 §7.4: storage pressure dropped answers older than this.
+        if (progress.sync && progress.sync.historyStartsAt) payload.historyStartsAt = progress.sync.historyStartsAt;
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
