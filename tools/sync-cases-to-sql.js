@@ -15,6 +15,14 @@
      - a final sync_push('{}') returns the stored state, which must equal
        the case's expected rows (and daily totals, where given).
 
+   A case that pushes `events` or a `snapshot` (M22.5's re-fold case) needs
+   supabase/sync_events.sql. Its pushes are sent with since_seq, a snapshot's
+   `covers` (event ids) becomes covers_seq (the largest seq among them), a
+   push's `expect_stored` is checked against snapshot_stored, and the final
+   call is sync_push('{"since_seq":0}'): its event ids, in seq order, must
+   equal `expected.events`, and its snapshot `expected.snapshot_hlc`.
+   `expected.review_state` is for the client runner only.
+
    The block ALWAYS ends by raising an exception, so everything it wrote,
    including the auth.users rows, is rolled back. It is safe to run against
    the live project, as `postgres`, in the SQL editor or with psql. Read the
@@ -78,6 +86,24 @@ function checkItemRow(where, r) {
     if (typeof r.device_id !== "string" || !r.device_id) fail(`${where}: set-item row "${r.set}/${r.item}" needs a "device_id"`);
 }
 
+function checkEvent(where, e) {
+    if (!e || typeof e.event_id !== "string" || !e.event_id) fail(`${where}: event needs an "event_id"`);
+    if (!HLC_RE.test(e.hlc || "")) fail(`${where}: event "${e.event_id}" has a bad hlc "${e.hlc}"`);
+    if (typeof e.device_id !== "string" || !e.device_id) fail(`${where}: event "${e.event_id}" needs a "device_id"`);
+    if (typeof e.ts !== "string" || isNaN(Date.parse(e.ts))) fail(`${where}: event "${e.event_id}" needs an ISO "ts"`);
+    if (!e.payload || typeof e.payload !== "object") fail(`${where}: event "${e.event_id}" needs a "payload" object`);
+}
+
+function checkSnapshot(where, sn) {
+    if (!sn || typeof sn !== "object") fail(`${where}: snapshot must be an object`);
+    if (!HLC_RE.test(sn.as_of_hlc || "")) fail(`${where}: snapshot has a bad as_of_hlc "${sn.as_of_hlc}"`);
+    if (!sn.body || typeof sn.body !== "object") fail(`${where}: snapshot needs a "body" object`);
+    if (sn.covers !== undefined && !Array.isArray(sn.covers)) fail(`${where}: snapshot "covers" must be a list of event ids`);
+}
+
+/* A case with events or snapshots runs in M22.5's seq mode. */
+const usesEvents = (c) => c.pushes.some(p => p.events || p.snapshot);
+
 function validate(doc) {
     if (!doc || !Array.isArray(doc.cases) || !doc.cases.length) fail("no cases found");
     const ids = new Set();
@@ -93,6 +119,9 @@ function validate(doc) {
         c.pushes.forEach((p, j) => {
             (p.fields || []).forEach(r => checkFieldRow(`${where} push ${j + 1}`, r));
             (p.set_items || []).forEach(r => checkItemRow(`${where} push ${j + 1}`, r));
+            (p.events || []).forEach(e => checkEvent(`${where} push ${j + 1}`, e));
+            if (p.snapshot !== undefined) checkSnapshot(`${where} push ${j + 1}`, p.snapshot);
+            if (p.expect_stored !== undefined && typeof p.expect_stored !== "boolean") fail(`${where} push ${j + 1}: expect_stored must be true or false`);
         });
         const exp = c.expected;
         if (!exp || !Array.isArray(exp.fields) || !Array.isArray(exp.set_items)) fail(`${where}: "expected" needs "fields" and "set_items" arrays`);
@@ -101,6 +130,9 @@ function validate(doc) {
         Object.keys(exp.daily_totals || {}).forEach(d => {
             if (!ISO_DATE_RE.test(d) || !Number.isInteger(exp.daily_totals[d])) fail(`${where}: bad daily_totals entry ${d}`);
         });
+        if (exp.events !== undefined && (!Array.isArray(exp.events) || exp.events.some(x => typeof x !== "string"))) fail(`${where}: expected "events" must be a list of event ids`);
+        if (exp.snapshot_hlc !== undefined && exp.snapshot_hlc !== null && !HLC_RE.test(exp.snapshot_hlc)) fail(`${where}: bad expected snapshot_hlc`);
+        if ((exp.events !== undefined || exp.snapshot_hlc !== undefined) && !usesEvents(c)) fail(`${where}: expects events but pushes none`);
     });
 }
 
@@ -130,13 +162,32 @@ function caseBlock(c, n) {
         L.push(`        insert into public.progress_set_items (user_id, set_name, item_id, present, hlc, device_id)`);
         L.push(`            values (uid, ${lit(r.set)}, ${lit(r.item)}, ${r.present}, ${lit(r.hlc)}, ${lit(r.device_id)});`);
     }
-    for (const p of c.pushes) {
+    const seqMode = usesEvents(c);
+    c.pushes.forEach((p, j) => {
         const payload = {};
         if (p.fields) payload.fields = p.fields;
         if (p.set_items) payload.set_items = p.set_items;
-        L.push(`        perform public.sync_push(${jsonLit(payload)});`);
-    }
-    L.push(`        r := public.sync_push('{}');`);
+        if (p.events) payload.events = p.events;
+        if (seqMode) payload.since_seq = 0;
+        let expr = jsonLit(payload);
+        if (p.snapshot) {
+            const snap = Object.assign({}, p.snapshot);
+            const covers = snap.covers || [];
+            delete snap.covers;
+            expr = `jsonb_set(${jsonLit(Object.assign(payload, { snapshot: snap }))}, '{snapshot,covers_seq}', to_jsonb(`
+                + `(select coalesce(max(seq), 0) from public.progress_events where user_id = uid and event_id in (`
+                + (covers.length ? covers.map(lit).join(", ") : "null") + `))))`;
+        }
+        if (p.expect_stored === undefined) {
+            L.push(`        perform public.sync_push(${expr});`);
+        } else {
+            L.push(`        r := public.sync_push(${expr});`);
+            L.push(`        if (r->>'snapshot_stored')::boolean is distinct from ${p.expect_stored} then`);
+            L.push(`            raise exception 'push ${j + 1}: snapshot_stored is %, expected ${p.expect_stored}', r->'snapshot_stored';`);
+            L.push(`        end if;`);
+        }
+    });
+    L.push(`        r := public.sync_push(${seqMode ? `'{"since_seq":0}'` : `'{}'`});`);
     L.push(`        got := jsonb_build_object(`);
     L.push(`            'fields', coalesce((select jsonb_agg(f order by (f->>'field') collate "C")`);
     L.push(`                from jsonb_array_elements(r->'fields') f), '[]'::jsonb),`);
@@ -146,6 +197,18 @@ function caseBlock(c, n) {
     L.push(`        if got is distinct from want then`);
     L.push(`            raise exception 'expected %, got %', want, got;`);
     L.push(`        end if;`);
+    if (c.expected.events !== undefined) {
+        L.push(`        got := coalesce((select jsonb_agg(e->>'event_id' order by (e->>'seq')::bigint)`);
+        L.push(`            from jsonb_array_elements(r->'events') e), '[]'::jsonb);`);
+        L.push(`        if got is distinct from ${jsonLit(c.expected.events)} then`);
+        L.push(`            raise exception 'events from seq 0: expected %, got %', ${jsonLit(c.expected.events)}, got;`);
+        L.push(`        end if;`);
+    }
+    if (c.expected.snapshot_hlc !== undefined) {
+        L.push(`        if (r->'snapshot'->>'as_of_hlc') is distinct from ${c.expected.snapshot_hlc === null ? "null" : lit(c.expected.snapshot_hlc)} then`);
+        L.push(`            raise exception 'latest snapshot: expected ${c.expected.snapshot_hlc}, got %', r->'snapshot'->>'as_of_hlc';`);
+        L.push(`        end if;`);
+    }
     const totals = c.expected.daily_totals || {};
     for (const day of Object.keys(totals).sort()) {
         L.push(`        select coalesce(sum((f->'value'->>'count')::int), 0) into n`);
@@ -176,7 +239,8 @@ function main() {
     out.push(`-- Shared sync cases, server runner. GENERATED by tools/sync-cases-to-sql.js`);
     out.push(`-- from ${rel} (${doc.cases.length} cases); do not edit by hand.`);
     out.push(`--`);
-    out.push(`-- Run as \`postgres\` on a database with schema.sql and sync.sql applied: the`);
+    out.push(`-- Run as \`postgres\` on a database with schema.sql, sync.sql and`);
+    out.push(`-- sync_events.sql applied (the re-fold case needs the last): the`);
     out.push(`-- live project (SQL editor or psql), or a local Postgres with mock_auth.sql`);
     out.push(`-- applied first. One DO block that ALWAYS ends by raising an exception, so`);
     out.push(`-- everything it wrote is rolled back, including its auth.users rows. Read the`);

@@ -1,12 +1,13 @@
 /* =============================================================================
-   sync-push-mock.js  —  M22.4: an in-memory stand-in for public.sync_push
+   sync-push-mock.js  —  M22.4/M22.5: an in-memory stand-in for public.sync_push
    =============================================================================
 
    DEVELOPMENT / QA-TIME TOOL, never shipped. tools/qa-harness.js serves it
    through a Playwright route as POST /rest/v1/rpc/sync_push, so the M22.4
    checks can run the sync loop without the live project.
 
-   It is ported from supabase/sync.sql (the server's merge rules, scope §4.1),
+   It is ported from supabase/sync.sql and supabase/sync_events.sql (the
+   server's merge rules, scope §4.1, and M22.5's event cursor, plan §7.0),
    NOT from index.html's mergeField/mergeItem, so QA compares two independent
    implementations. Like the SQL it:
      - inserts a row it hasn't seen as it is;
@@ -17,8 +18,16 @@
      - add-only sets ignore a second write; the other sets keep the newer
        clock per item, tombstones included;
      - applies a whole push or nothing (one transaction);
-     - returns every field and set item, and events above since_hlc / the
-       latest snapshot.
+     - gives each new event the next `seq` (one counter for every learner, as
+       an identity column does), in (hlc, event_id) order;
+     - stores a snapshot sent with `base_hlc` only on top of the latest one;
+     - trims events older than 30 days covered by the latest snapshot (by
+       covers_seq when it has one, otherwise by HLC);
+     - returns every field and set item, and either (since_seq) events with
+       seq > since_seq, paged, or (no since_seq) events above since_hlc / the
+       latest snapshot; event timestamps come back in Postgres's JSON form
+       ("2026-12-14T22:45:21.12+00:00"), as `to_jsonb(timestamptz)` writes
+       them in a UTC session.
    Device-ID ties compare with JavaScript's `>`, which matches the database's
    en_US.UTF-8 collation for IDs of one fixed format (supabase/README.md).
 
@@ -80,8 +89,19 @@ function checkHlc(v, what) {
     if (!HLC_RE.test(v)) throw new SqlError("23514", `check constraint on "${what}" violated: ${v}`);
 }
 
+// to_jsonb(timestamptz) in a UTC session: microseconds, trailing zeros dropped.
+function pgTimestamp(ts) {
+    const d = new Date(ts);
+    if (isNaN(d.getTime())) throw new SqlError("22007", `invalid input syntax for type timestamp with time zone: "${ts}"`);
+    const iso = d.toISOString().slice(0, -1);   // drop the Z
+    const [whole, frac] = iso.split(".");
+    const f = (frac || "").replace(/0+$/, "");
+    return whole + (f ? "." + f : "") + "+00:00";
+}
+
 function createSyncServer() {
     const users = new Map();
+    let nextSeq = 1;   // an identity column: one sequence for every learner
 
     function stateOf(uid) {
         if (!users.has(uid)) users.set(uid, { fields: new Map(), items: new Map(), events: new Map(), snapshots: [] });
@@ -148,31 +168,71 @@ function createSyncServer() {
         const st = stateOf(uid);
         const fields = new Map(st.fields), items = new Map(st.items), events = new Map(st.events);
         const snapshots = st.snapshots.slice();
+        let seq = nextSeq;
         for (const inc of Array.isArray(p.fields) ? p.fields : []) mergeFieldRow(fields, inc);
         for (const inc of Array.isArray(p.set_items) ? p.set_items : []) mergeItemRow(items, inc);
-        for (const e of Array.isArray(p.events) ? p.events : []) {
+        const incoming = (Array.isArray(p.events) ? p.events : []).slice()
+            .sort((a, b) => (a.hlc < b.hlc ? -1 : a.hlc > b.hlc ? 1 : a.event_id < b.event_id ? -1 : a.event_id > b.event_id ? 1 : 0));
+        for (const e of incoming) {
             checkText(e.event_id, 1, 400, "event_id"); checkHlc(e.hlc, "hlc"); checkText(e.device_id, 1, 200, "device_id");
-            if (!events.has(e.event_id)) events.set(e.event_id, { event_id: e.event_id, hlc: e.hlc, device_id: e.device_id, ts: e.ts, payload: e.payload });
+            const ts = pgTimestamp(e.ts);
+            if (e.payload === null || e.payload === undefined) throw new SqlError("23502", 'null value in column "payload"');
+            if (!events.has(e.event_id)) events.set(e.event_id, { seq: seq++, event_id: e.event_id, hlc: e.hlc, device_id: e.device_id, ts: ts, payload: e.payload });
         }
-        if (p.snapshot && typeof p.snapshot === "object" && !Array.isArray(p.snapshot)) {
-            checkHlc(p.snapshot.as_of_hlc, "as_of_hlc");
-            snapshots.push({ as_of_hlc: p.snapshot.as_of_hlc, body: p.snapshot.body });
+        const latestOf = (list) => list.reduce((m, s) => (m === null || s.as_of_hlc > m.as_of_hlc ? s : m), null);
+        let stored = null;
+        const snap = p.snapshot;
+        if (snap && typeof snap === "object" && !Array.isArray(snap)) {
+            const cur = latestOf(snapshots);
+            const curHlc = cur ? cur.as_of_hlc : null;
+            const base = ("base_hlc" in snap) ? (typeof snap.base_hlc === "string" ? snap.base_hlc : null) : undefined;
+            if (base !== undefined && (curHlc !== base || (curHlc !== null && !(snap.as_of_hlc > curHlc)))) {
+                stored = false;
+            } else {
+                checkHlc(snap.as_of_hlc, "as_of_hlc");
+                if (snap.body === null || snap.body === undefined) throw new SqlError("23502", 'null value in column "body"');
+                const covers = (typeof snap.covers_seq === "number") ? Math.round(snap.covers_seq) : null;
+                if (covers !== null && covers < 0) throw new SqlError("23514", 'check constraint on "covers_seq" violated');
+                snapshots.push({ as_of_hlc: snap.as_of_hlc, covers_seq: covers, body: snap.body });
+                stored = true;
+            }
         }
-        const latest = snapshots.reduce((m, s) => (m === null || s.as_of_hlc > m ? s.as_of_hlc : m), null);
+        const latest = latestOf(snapshots);
         if (latest !== null) {
             const cutoffTs = Date.now() - 30 * 24 * 3600 * 1000;
-            for (const [id, e] of events) if (new Date(e.ts).getTime() < cutoffTs && e.hlc <= latest) events.delete(id);
+            for (const [id, e] of events) {
+                const old = new Date(e.ts).getTime() < cutoffTs;
+                const covered = latest.covers_seq !== null && latest.covers_seq !== undefined ? e.seq <= latest.covers_seq : e.hlc <= latest.as_of_hlc;
+                if (old && covered) events.delete(id);
+            }
         }
         // Commit: the push applied whole.
         st.fields = fields; st.items = items; st.events = events; st.snapshots = snapshots;
-        const cutoff = greatest(typeof p.since_hlc === "string" ? p.since_hlc : "", latest || "");
-        const snap = snapshots.slice().sort((a, b) => (a.as_of_hlc < b.as_of_hlc ? 1 : -1))[0] || null;
-        return {
+        nextSeq = seq;
+        const out = {
             fields: [...fields.values()].map(r => ({ field: r.field, value: r.value, hlc: r.hlc, device_id: r.device_id })),
             set_items: [...items.values()].map(r => ({ set: r.set, item: r.item, present: r.present, hlc: r.hlc, device_id: r.device_id })),
-            events: [...events.values()].filter(e => e.hlc > cutoff).sort((a, b) => (a.hlc < b.hlc ? -1 : 1)),
-            snapshot: snap,
         };
+        if (typeof p.since_seq !== "number") {
+            const cutoff = greatest(typeof p.since_hlc === "string" ? p.since_hlc : "", latest ? latest.as_of_hlc : "");
+            out.events = [...events.values()].filter(e => e.hlc > cutoff).sort((a, b) => (a.hlc < b.hlc ? -1 : 1))
+                .map(e => ({ event_id: e.event_id, hlc: e.hlc, device_id: e.device_id, ts: e.ts, payload: e.payload }));
+            out.snapshot = latest ? { as_of_hlc: latest.as_of_hlc, body: latest.body } : null;
+            return out;
+        }
+        const since = Math.max(Math.round(p.since_seq), 0);
+        const lim = Math.min(Math.max(typeof p.events_limit === "number" ? Math.round(p.events_limit) : 1000, 1), 5000);
+        const after = [...events.values()].filter(e => e.seq > since).sort((a, b) => a.seq - b.seq);
+        out.events = after.slice(0, lim).map(e => ({ seq: e.seq, event_id: e.event_id, hlc: e.hlc, device_id: e.device_id, ts: e.ts, payload: e.payload }));
+        out.events_more = after.length > lim;
+        const known = typeof p.snapshot_hlc === "string" ? p.snapshot_hlc : "";
+        out.snapshot = latest
+            ? (latest.as_of_hlc > known
+                ? { as_of_hlc: latest.as_of_hlc, covers_seq: latest.covers_seq, body: latest.body }
+                : { as_of_hlc: latest.as_of_hlc, covers_seq: latest.covers_seq })
+            : null;
+        out.snapshot_stored = stored;
+        return out;
     }
 
     /* Rows as stored, for seeding (a case's `start`) and for assertions. */
@@ -185,9 +245,12 @@ function createSyncServer() {
         const st = stateOf(uid);
         return { fields: [...st.fields.values()], set_items: [...st.items.values()] };
     }
+    /* Stored events (seq order) and snapshots (oldest first), for assertions. */
+    function events(uid) { return [...stateOf(uid).events.values()].sort((a, b) => a.seq - b.seq); }
+    function snapshots(uid) { return stateOf(uid).snapshots.slice(); }
     function drop(uid) { users.delete(uid); }
 
-    return { push, seed, rows, drop };
+    return { push, seed, rows, events, snapshots, drop };
 }
 
 module.exports = { createSyncServer, SqlError };

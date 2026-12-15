@@ -1,6 +1,7 @@
 -- ============================================================================
--- sync_push() test: 9 checks against the M22.1 merge rules in ../sync.sql
--- (m22_student_accounts_scope.md §4.1).
+-- sync_push() test: 14 checks against the M22.1 merge rules in ../sync.sql
+-- (m22_student_accounts_scope.md §4.1) and M22.5's event cursor in
+-- ../sync_events.sql (m22_implementation_scope.md §7.0).
 --
 --   1. single value: higher HLC wins
 --   2. single value: equal HLCs, larger device_id wins
@@ -11,17 +12,26 @@
 --   7. RLS: learner B cannot read or write learner A's rows
 --   8. RLS: learner A cannot read or write learner B's rows; anon is refused
 --   9. quizBest / onboarded / nudgeLastShown / streak / per-device dailyProgress
+--  10. since_seq: an event with an old HLC still reaches a device whose
+--      cursor has passed it; each event carries its seq; the M22.4 call
+--      (no since_seq) answers as before
+--  11. since_seq paging: events_limit and events_more
+--  12. snapshots: compare-and-set on base_hlc; the body only when newer
+--  13. trimming by covers_seq: old AND covered by seq, whatever the HLC, in
+--      sync_push and in the RLS delete policy
+--  14. sync_push holds the per-learner advisory lock
 --
--- Run it as `postgres` on a database with schema.sql and sync.sql applied:
+-- Run it as `postgres` on a database with schema.sql, sync.sql and
+-- sync_events.sql applied (checks 1-9 also pass without sync_events.sql):
 -- the live project (SQL editor or `psql`), or a local Postgres with
 -- mock_auth.sql applied first.
 --
 -- The script is one DO block that ALWAYS ends by raising an exception, so
--- everything it wrote is rolled back, including its two auth.users rows. It
+-- everything it wrote is rolled back, including its five auth.users rows. It
 -- is safe to run against the live project. Read the result from the error
 -- message:
---     SYNC_PUSH_TEST PASS 9/9 (all changes rolled back)
---     SYNC_PUSH_TEST FAIL 7/9 ... with a FAIL line for each failed check
+--     SYNC_PUSH_TEST PASS 14/14 (all changes rolled back)
+--     SYNC_PUSH_TEST FAIL 12/14 ... with a FAIL line for each failed check
 --
 -- HLCs used (fixed width, so string order is clock order):
 --     H1 = 001765500000000.000001   H2 = 001765500000000.000002
@@ -31,7 +41,13 @@ do $$
 declare
     user_a uuid := gen_random_uuid();
     user_b uuid := gen_random_uuid();
+    user_c uuid := gen_random_uuid();
+    user_d uuid := gen_random_uuid();
+    user_e uuid := gen_random_uuid();
     r jsonb;
+    seq_a1 bigint;
+    seq_b1 bigint;
+    s1 bigint;
     v jsonb;
     n int;
     passed int := 0;
@@ -40,7 +56,10 @@ declare
 begin
     insert into auth.users (id, email) values
         (user_a, 'sync-push-test-a@example.invalid'),
-        (user_b, 'sync-push-test-b@example.invalid');
+        (user_b, 'sync-push-test-b@example.invalid'),
+        (user_c, 'sync-push-test-c@example.invalid'),
+        (user_d, 'sync-push-test-d@example.invalid'),
+        (user_e, 'sync-push-test-e@example.invalid');
 
     -- 1. Single value: higher HLC wins -----------------------------------
     total := total + 1;
@@ -431,6 +450,189 @@ begin
         report := report || E'\n  ok 9 quizBest / onboarded / nudgeLastShown / streak / dailyProgress';
     exception when others then
         report := report || E'\n  FAIL 9 special single values: ' || sqlerrm;
+    end;
+
+    -- 10. since_seq: a late event still arrives ------------------------------
+    -- Device A answers at H 0017658..., device B later at 0017659...; B's
+    -- event reaches the server first. Then A pushes an answer with an HLC
+    -- between the two. B's cursor (a seq) has passed only what it received,
+    -- so the late event still reaches it. (A since_hlc cursor at B's HLC
+    -- would skip it for ever.)
+    total := total + 1;
+    begin
+        reset role;
+        perform set_config('request.jwt.claims', json_build_object('sub', user_c)::text, true);
+        set local role authenticated;
+
+        r := public.sync_push(jsonb_build_object('since_seq', 0, 'events', jsonb_build_array(
+            jsonb_build_object('event_id', 'dev-a:001765800000000.000000', 'hlc', '001765800000000.000000', 'device_id', 'dev-a', 'ts', now(), 'payload', '{"n":1}'::jsonb))));
+        seq_a1 := (r->'events'->0->>'seq')::bigint;
+        if jsonb_array_length(r->'events') <> 1 or seq_a1 is null then
+            raise exception 'the pushed event did not come back with a seq: %', r->'events';
+        end if;
+        r := public.sync_push(jsonb_build_object('since_seq', 0, 'events', jsonb_build_array(
+            jsonb_build_object('event_id', 'dev-b:001765900000000.000000', 'hlc', '001765900000000.000000', 'device_id', 'dev-b', 'ts', now(), 'payload', '{"n":2}'::jsonb))));
+        seq_b1 := (select max((e->>'seq')::bigint) from jsonb_array_elements(r->'events') e);
+        if jsonb_array_length(r->'events') <> 2 or seq_b1 <= seq_a1 then
+            raise exception 'device B should get both events, in seq order: %', r->'events';
+        end if;
+        r := public.sync_push(jsonb_build_object('since_seq', seq_a1, 'events', jsonb_build_array(
+            jsonb_build_object('event_id', 'dev-a:001765850000000.000000', 'hlc', '001765850000000.000000', 'device_id', 'dev-a', 'ts', now(), 'payload', '{"n":3}'::jsonb))));
+        if jsonb_array_length(r->'events') <> 2 then
+            raise exception 'device A should get B''s event and its own late one: %', r->'events';
+        end if;
+        r := public.sync_push(jsonb_build_object('since_seq', seq_b1));
+        if jsonb_array_length(r->'events') <> 1
+           or r->'events'->0->>'event_id' is distinct from 'dev-a:001765850000000.000000'
+           or (r->'events'->0->>'seq')::bigint <= seq_b1 then
+            raise exception 'the late event did not reach device B: %', r->'events';
+        end if;
+        if r->'events_more' is distinct from 'false'::jsonb or not (r ? 'snapshot') or r->'snapshot_stored' is distinct from 'null'::jsonb then
+            raise exception 'the since_seq response is missing events_more, snapshot or snapshot_stored: %', r - 'fields' - 'set_items';
+        end if;
+
+        -- The M22.4 call: no since_seq, so no seq, events_more or snapshot_stored.
+        r := public.sync_push('{"since_hlc":"001765850000000.000000"}');
+        if (r ? 'events_more') or (r ? 'snapshot_stored')
+           or exists (select 1 from jsonb_array_elements(r->'events') e where e ? 'seq')
+           or jsonb_array_length(r->'events') <> 1
+           or r->'events'->0->>'event_id' is distinct from 'dev-b:001765900000000.000000' then
+            raise exception 'a call without since_seq no longer answers as before: %', r - 'fields' - 'set_items';
+        end if;
+
+        passed := passed + 1;
+        report := report || E'\n  ok 10 since_seq: a late event still arrives; the M22.4 call is unchanged';
+    exception when others then
+        report := report || E'\n  FAIL 10 since_seq: ' || sqlerrm;
+    end;
+
+    -- 11. since_seq paging --------------------------------------------------
+    total := total + 1;
+    begin
+        reset role;
+        perform set_config('request.jwt.claims', json_build_object('sub', user_c)::text, true);
+        set local role authenticated;
+
+        r := public.sync_push('{"since_seq":0,"events_limit":2}');
+        if jsonb_array_length(r->'events') <> 2 or r->'events_more' is distinct from 'true'::jsonb then
+            raise exception 'expected 2 events and events_more = true, got % and %', jsonb_array_length(r->'events'), r->'events_more';
+        end if;
+        s1 := (r->'events'->1->>'seq')::bigint;
+        r := public.sync_push(jsonb_build_object('since_seq', s1, 'events_limit', 2));
+        if jsonb_array_length(r->'events') <> 1 or r->'events_more' is distinct from 'false'::jsonb
+           or (r->'events'->0->>'seq')::bigint <= s1 then
+            raise exception 'the second page is wrong: % (events_more %)', r->'events', r->'events_more';
+        end if;
+
+        passed := passed + 1;
+        report := report || E'\n  ok 11 since_seq paging: events_limit and events_more';
+    exception when others then
+        report := report || E'\n  FAIL 11 paging: ' || sqlerrm;
+    end;
+
+    -- 12. Snapshots: compare-and-set, body only when newer ------------------
+    total := total + 1;
+    begin
+        reset role;
+        perform set_config('request.jwt.claims', json_build_object('sub', user_d)::text, true);
+        set local role authenticated;
+
+        r := public.sync_push('{"since_seq":0,"snapshot":{"as_of_hlc":"001765500000000.000000","base_hlc":"001765400000000.000000","covers_seq":0,"body":{"n":0}}}');
+        if r->'snapshot_stored' is distinct from 'false'::jsonb or r->'snapshot' is distinct from 'null'::jsonb then
+            raise exception 'a snapshot built on one that doesn''t exist was stored: %', r - 'fields' - 'set_items';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot":{"as_of_hlc":"001765500000000.000000","base_hlc":null,"covers_seq":0,"body":{"n":1}}}');
+        if r->'snapshot_stored' is distinct from 'true'::jsonb or r->'snapshot'->'body' is distinct from '{"n":1}'::jsonb
+           or r->'snapshot'->'covers_seq' is distinct from '0'::jsonb then
+            raise exception 'the first snapshot was not stored: %', r - 'fields' - 'set_items';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot":{"as_of_hlc":"001765600000000.000000","base_hlc":null,"covers_seq":0,"body":{"n":2}}}');
+        if r->'snapshot_stored' is distinct from 'false'::jsonb then
+            raise exception 'a snapshot built on no snapshot replaced the stored one';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot":{"as_of_hlc":"001765400000000.000000","base_hlc":"001765500000000.000000","covers_seq":0,"body":{"n":3}}}');
+        if r->'snapshot_stored' is distinct from 'false'::jsonb then
+            raise exception 'a snapshot older than its base was stored';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot":{"as_of_hlc":"001765700000000.000000","base_hlc":"001765500000000.000000","covers_seq":0,"body":{"n":4}}}');
+        if r->'snapshot_stored' is distinct from 'true'::jsonb or r->'snapshot'->>'as_of_hlc' is distinct from '001765700000000.000000' then
+            raise exception 'a snapshot built on the latest was refused: %', r - 'fields' - 'set_items';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot_hlc":"001765700000000.000000"}');
+        if r->'snapshot' ? 'body' or r->'snapshot'->>'as_of_hlc' is distinct from '001765700000000.000000' or not (r->'snapshot' ? 'covers_seq') then
+            raise exception 'an unchanged snapshot was sent again, or its header is wrong: %', r->'snapshot';
+        end if;
+        r := public.sync_push('{"since_seq":0,"snapshot_hlc":"001765500000000.000000"}');
+        if r->'snapshot'->'body' is distinct from '{"n":4}'::jsonb then
+            raise exception 'a newer snapshot came without its body: %', r->'snapshot';
+        end if;
+        select count(*) into n from public.progress_snapshots where user_id = user_d;
+        if n <> 2 then raise exception 'expected 2 stored snapshots, found %', n; end if;
+
+        passed := passed + 1;
+        report := report || E'\n  ok 12 snapshots: compare-and-set on base_hlc; body only when newer';
+    exception when others then
+        report := report || E'\n  FAIL 12 snapshots: ' || sqlerrm;
+    end;
+
+    -- 13. Trimming by covers_seq --------------------------------------------
+    -- O1 has a high HLC and the lowest seq; O2 a low HLC and a higher seq.
+    -- A snapshot covering only O1's seq trims O1 (old, covered by seq) and
+    -- keeps O2 (old, not covered), the opposite of what the HLC would say.
+    total := total + 1;
+    begin
+        reset role;
+        perform set_config('request.jwt.claims', json_build_object('sub', user_e)::text, true);
+        set local role authenticated;
+
+        r := public.sync_push(jsonb_build_object('since_seq', 0, 'events', jsonb_build_array(
+            jsonb_build_object('event_id', 'o1', 'hlc', '001765990000000.000000', 'device_id', 'dev-a', 'ts', now() - interval '40 days', 'payload', '{}'::jsonb))));
+        s1 := (r->'events'->0->>'seq')::bigint;
+        perform public.sync_push(jsonb_build_object('since_seq', 0, 'events', jsonb_build_array(
+            jsonb_build_object('event_id', 'o2', 'hlc', '001764000000000.000000', 'device_id', 'dev-b', 'ts', now() - interval '40 days', 'payload', '{}'::jsonb),
+            jsonb_build_object('event_id', 'r1', 'hlc', '001765000000001.000000', 'device_id', 'dev-b', 'ts', now() - interval '5 days', 'payload', '{}'::jsonb))));
+        r := public.sync_push(jsonb_build_object('since_seq', 0, 'snapshot', jsonb_build_object(
+            'as_of_hlc', '001765000000000.000000', 'base_hlc', null, 'covers_seq', s1, 'body', '{}'::jsonb)));
+        if r->'snapshot_stored' is distinct from 'true'::jsonb then raise exception 'the snapshot was not stored'; end if;
+        if exists (select 1 from public.progress_events where user_id = user_e and event_id = 'o1') then
+            raise exception 'an old event covered by covers_seq was not trimmed';
+        end if;
+        select count(*) into n from public.progress_events where user_id = user_e and event_id in ('o2', 'r1');
+        if n <> 2 then
+            raise exception 'an event not covered by covers_seq was trimmed (% of 2 left)', n;
+        end if;
+        -- The delete policy agrees: o2 is old and below the snapshot's HLC,
+        -- but its seq isn't covered.
+        delete from public.progress_events where user_id = user_e and event_id = 'o2';
+        get diagnostics n = row_count;
+        if n <> 0 then
+            raise exception 'the delete policy allowed deleting an event covers_seq doesn''t cover';
+        end if;
+
+        passed := passed + 1;
+        report := report || E'\n  ok 13 trimming by covers_seq: old AND covered by seq';
+    exception when others then
+        report := report || E'\n  FAIL 13 trimming by covers_seq: ' || sqlerrm;
+    end;
+
+    -- 14. The per-learner lock ------------------------------------------------
+    -- Checks 10 and 11 called sync_push as learner C in this transaction, so
+    -- its transaction-level advisory lock is still held.
+    total := total + 1;
+    begin
+        reset role;
+        if not exists (
+            select 1 from pg_locks
+            where locktype = 'advisory' and pid = pg_backend_pid() and granted and objsubid = 2
+              and classid::bigint = (hashtext('sync_push')::bigint + 4294967296) % 4294967296
+              and objid::bigint = (hashtext(user_c::text)::bigint + 4294967296) % 4294967296) then
+            raise exception 'sync_push did not take the per-learner advisory lock';
+        end if;
+
+        passed := passed + 1;
+        report := report || E'\n  ok 14 sync_push holds the per-learner advisory lock';
+    exception when others then
+        report := report || E'\n  FAIL 14 per-learner lock: ' || sqlerrm;
     end;
 
     reset role;

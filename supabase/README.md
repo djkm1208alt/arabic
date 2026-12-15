@@ -17,6 +17,10 @@ upsert (M22.4). Signed out, it makes no request at all.
   `progress_events`, `progress_snapshots`, all with RLS) and the
   `sync_push(jsonb)` merge function. Apply after `schema.sql`. See "Sync
   (M22.1)" below.
+- `sync_events.sql` — M22.5: an event cursor for `sync_push` (a `seq`
+  column on `progress_events`, `covers_seq` on `progress_snapshots`), paged
+  events, compare-and-set snapshots, and a per-learner lock. Apply after
+  `sync.sql`. See "Events and snapshots (M22.5)" below.
 - `delete_my_account.sql` — M22.4 / D10: `delete_my_account()`, which
   deletes the caller's `auth.users` row and so all of their data. Apply
   after `sync.sql`. See "Account deletion (M22.4)" below.
@@ -97,6 +101,7 @@ createdb arabic_backend_test
 psql -d arabic_backend_test -f testing/mock_auth.sql
 psql -d arabic_backend_test -f schema.sql
 psql -d arabic_backend_test -f sync.sql
+psql -d arabic_backend_test -f sync_events.sql
 psql -d arabic_backend_test -f testing/rls_smoke_test.sql
 ```
 
@@ -136,18 +141,26 @@ What the client must match:
 
 ### Testing `sync_push`
 
-`testing/sync_push_test.sql` runs 9 checks: higher HLC wins, HLC tie
+`testing/sync_push_test.sql` runs 14 checks: higher HLC wins, HLC tie
 broken by device ID, tombstones, add-only sets, event idempotence,
 trimming, RLS in both directions (plus anon refused), and the special
 single values (`quizBest`, `onboarded`, `nudgeLastShown`, `streak`,
-per-device `dailyProgress`). Run it as `postgres` in the SQL editor or
-with `psql`. It is one DO block that always ends by raising an
-exception, so everything it wrote, including its two `auth.users` rows,
-is rolled back. Read the result from the error message:
+per-device `dailyProgress`); then, for `sync_events.sql`, the `since_seq`
+cursor (a late event still arrives; a call without it answers as before),
+paging, snapshot compare-and-set, trimming by `covers_seq`, and the
+per-learner lock. Checks 1–9 also pass on `sync.sql` alone. Run it as
+`postgres` in the SQL editor or with `psql`. It is one DO block that
+always ends by raising an exception, so everything it wrote, including its
+`auth.users` rows, is rolled back. Read the result from the error message:
 
 ```
-SYNC_PUSH_TEST PASS 9/9 (all changes rolled back)
+SYNC_PUSH_TEST PASS 14/14 (all changes rolled back)
 ```
+
+To try a change to a migration before applying it, paste its statements
+into the test as `execute` statements just after the DO block's `begin`:
+they roll back with the rest. (Give the DO block a named dollar quote, such
+as `$test$`, so the migration's own `$$` doesn't end it.)
 
 ### Shared sync cases (M22.2)
 
@@ -172,10 +185,45 @@ fields (`quizBest`, `onboarded`, `nudgeLastShown`, `streak`).
   back. A pass reads:
 
 ```
-SYNC_CASES PASS 11/11 (all changes rolled back)
+SYNC_CASES PASS 12/12 (all changes rolled back)
 ```
 
+The review-state re-fold case (M22.5) also pushes events and snapshots, so
+the server runner needs `sync_events.sql`, and the client runner also
+checks the review state that the snapshot plus the pulled events fold to.
+
 Add a case to the JSON file, not to either runner.
+
+## Events and snapshots (M22.5)
+
+`sync_events.sql` is applied after `sync.sql` as migration
+`m22_5_event_cursor` (m22_implementation_scope.md §7.0). It replaces
+`sync_push` with a version that a signed-in client calls with `since_seq`:
+
+- **Cursor.** Every stored event gets a `seq` from an identity column, in
+  the order the server stored it. The client keeps the highest `seq` it
+  has seen and asks for `since_seq`. An event with an old HLC that arrives
+  late still gets a new `seq`, so it still reaches every device (a cursor
+  on the HLC would skip it).
+- **Paging.** `events_limit` (default 1000, at most 5000) caps the events
+  in one response; `events_more` says whether more are waiting.
+- **Snapshots.** A snapshot carries `covers_seq`, the highest `seq` its
+  state includes. A snapshot sent with `base_hlc` is stored only if the
+  latest stored snapshot has exactly that `as_of_hlc` (null for none);
+  `snapshot_stored` says whether it was. The response always carries the
+  latest snapshot's `as_of_hlc` and `covers_seq`, and its body only when
+  it is newer than the client's `snapshot_hlc`.
+- **Trimming.** Events older than 30 days are deleted once the latest
+  snapshot covers them: by `seq <= covers_seq` when it has one, else by HLC.
+  `sync_push` runs as the caller, so its delete goes through RLS:
+  `sync_events.sql` replaces the `progress_events_trim_covered` delete
+  policy with this same rule (sync.sql's policy only knew the HLC, and
+  would have kept every event a `covers_seq` snapshot covers but whose HLC
+  is later than the snapshot's).
+- **Lock.** `sync_push` takes a transaction-level advisory lock per
+  learner, so two pushes for the same learner run one after the other.
+
+A call without `since_seq` (an M22.4 client) gets the M22.1 response.
 
 ## Account deletion (M22.4)
 

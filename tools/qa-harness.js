@@ -1607,6 +1607,13 @@ async function main() {
     const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x)) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x);
     // A saved progress string without its `sync` entry, comparable.
     const learnerData = (json) => { const p = JSON.parse(json || "{}"); delete p.sync; return canon(p); };
+    // Which top-level progress keys differ, for a failure message.
+    const learnerDiff = (a, b) => {
+        const x = JSON.parse(a || "{}"), y = JSON.parse(b || "{}");
+        delete x.sync; delete y.sync;
+        return [...new Set([...Object.keys(x), ...Object.keys(y)])].filter(k => canon(x[k]) !== canon(y[k]))
+            .map(k => `${k}: ${JSON.stringify(x[k]).slice(0, 300)} -> ${JSON.stringify(y[k]).slice(0, 300)}`).join("; ");
+    };
     const storageSnapshot = (page) => page.evaluate(() => {
         const o = {};
         for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
@@ -1762,7 +1769,7 @@ async function main() {
         assert(s && s.access_token === "at-1" && s.refresh_token === "rt-1" && typeof s.expires_at === "number" && issued
             && s.user.id === issued.user.id && s.user.email === "learner@example.invalid", `stored session: ${after[SESSION_KEY]}`);
         assert(UUID_RE.test(after[DEVICE_KEY] || ""), `device ID not created at sign-up: ${after[DEVICE_KEY]}`);
-        assert(learnerData(after["learnArabic_progress_v1"]) === learnerData(before["learnArabic_progress_v1"]), "sign-up (and the first merge with an empty account) changed the learner's progress");
+        assert(learnerData(after["learnArabic_progress_v1"]) === learnerData(before["learnArabic_progress_v1"]), `sign-up (and the first merge with an empty account) changed the learner's progress: ${learnerDiff(before["learnArabic_progress_v1"], after["learnArabic_progress_v1"])}`);
         const synced = JSON.parse(after["learnArabic_progress_v1"]).sync;
         assert(synced && synced.userId === issued.user.id && synced.lastSyncAt, `the first merge did not record the account: ${JSON.stringify(synced)}`);
         const added = Object.keys(after).filter(k => !(k in before)).sort();
@@ -1825,7 +1832,7 @@ async function main() {
         await settle(page);
         const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]), p: localStorage.getItem("learnArabic_progress_v1") }), [SESSION_KEY, DEVICE_KEY]);
         assert(st.s && st.s.user.email === "known@example.invalid" && UUID_RE.test(st.d || ""), `sign-in did not store the session and device ID: ${JSON.stringify(st)}`);
-        assert(learnerData(st.p) === learnerData(progressBefore), "sign-in (and the first merge with an empty account) changed the learner's progress");
+        assert(learnerData(st.p) === learnerData(progressBefore), `sign-in (and the first merge with an empty account) changed the learner's progress: ${learnerDiff(progressBefore, st.p)}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });
@@ -2017,14 +2024,48 @@ async function main() {
     /* M22.4 — the sync loop (m22_implementation_scope.md §6), against        */
     /* tools/sync-push-mock.js                                                */
     /* ---------------------------------------------------------------------- */
-    await check("M22.4: the sync_push mock (tools/sync-push-mock.js, ported from sync.sql) passes the shared cases", async () => {
+    // A shared case through the mock, as tools/sync-cases-to-sql.js runs it
+    // through sync_push: a case with events or snapshots runs in seq mode, a
+    // snapshot's `covers` (event ids) becomes covers_seq (the largest seq
+    // among them), and the last call pulls from seq 0. Throws what the mock
+    // throws; a wrong snapshot_stored goes into `fail`.
+    function caseThroughMock(c, fail) {
+        const srv = createSyncServer();
+        srv.seed("u", c.start || {});
+        const seqMode = c.pushes.some(p => p.events || p.snapshot);
+        c.pushes.forEach((p, j) => {
+            const body = {};
+            if (p.fields) body.fields = p.fields;
+            if (p.set_items) body.set_items = p.set_items;
+            if (p.events) body.events = p.events;
+            if (seqMode) body.since_seq = 0;
+            if (p.snapshot) {
+                const { covers, ...snap } = p.snapshot;
+                const ids = new Set(covers || []);
+                snap.covers_seq = srv.events("u").filter(e => ids.has(e.event_id)).reduce((m, e) => Math.max(m, e.seq), 0);
+                body.snapshot = snap;
+            }
+            const r = srv.push("u", body);
+            if (p.expect_stored !== undefined && r.snapshot_stored !== p.expect_stored) fail.push(`${c.id} push ${j + 1}: snapshot_stored ${r.snapshot_stored}, want ${p.expect_stored}`);
+        });
+        return { srv, last: seqMode ? srv.push("u", { since_seq: 0 }) : null };
+    }
+
+    await check("M22.4: the sync_push mock (tools/sync-push-mock.js, ported from sync.sql and sync_events.sql) passes the shared cases", async () => {
         const { cases } = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/testing/sync_cases.json"), "utf8"));
         const byKey = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
         const fail = [];
         for (const c of cases) {
-            const srv = createSyncServer();
-            srv.seed("u", c.start || {});
-            try { for (const p of c.pushes) srv.push("u", p); } catch (e) { fail.push(`${c.id}: threw ${e.message}`); continue; }
+            let srv, last;
+            try { ({ srv, last } = caseThroughMock(c, fail)); } catch (e) { fail.push(`${c.id}: threw ${e.message}`); continue; }
+            if (c.expected.events !== undefined) {
+                const ids = last.events.map(e => e.event_id);
+                if (canon(ids) !== canon(c.expected.events)) fail.push(`${c.id} events from seq 0:\n  got  ${canon(ids)}\n  want ${canon(c.expected.events)}`);
+            }
+            if (c.expected.snapshot_hlc !== undefined) {
+                const h = last.snapshot ? last.snapshot.as_of_hlc : null;
+                if (h !== c.expected.snapshot_hlc) fail.push(`${c.id}: latest snapshot ${h}, want ${c.expected.snapshot_hlc}`);
+            }
             const got = srv.rows("u");
             const gf = canon(got.fields.slice().sort(byKey(r => r.field))), wf = canon((c.expected.fields || []).slice().sort(byKey(r => r.field)));
             const gi = canon(got.set_items.slice().sort(byKey(r => r.set + "\u0000" + r.item))), wi = canon((c.expected.set_items || []).slice().sort(byKey(r => r.set + "\u0000" + r.item)));
@@ -2344,6 +2385,466 @@ async function main() {
         await page2.waitForSelector("#view-home", { timeout: 5000 });
         const left = await page2.evaluate(() => { const p = JSON.parse(localStorage.getItem("learnArabic_progress_v1") || "{}"); return { session: localStorage.getItem("learnArabic_session_v1"), sync: "sync" in p, lessons: (p.lessonsCompleted || []).length }; });
         assert(!left.session && !left.sync && left.lessons === 0, `the other tab wrote learner data back: ${canon(left)}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    /* ---------------------------------------------------------------------- */
+    /* M22.5 — answers (events), snapshots and review state                   */
+    /* (m22_implementation_scope.md §7.0), against tools/sync-push-mock.js    */
+    /* ---------------------------------------------------------------------- */
+    // M19's foldReviewState(), as main had it before M22.5 split foldEvents()
+    // out of it: the reference for the signed-out byte-compare (§7.3).
+    const M19_FOLD_REVIEW_STATE = "function foldReviewState() {\n    const rs = (progress.reviewState && typeof progress.reviewState === \"object\") ? progress.reviewState : {};\n\n    if (!progress.reviewCursor) {\n        const seededAt = new Date();\n        for (const id of progress.mastered || []) {\n            if (rs[id]) continue;\n            rs[id] = Object.assign(newReviewState(id), {\n                reps: MASTERED_SEED.reps, ease: MASTERED_SEED.ease, intervalD: MASTERED_SEED.intervalD,\n                lastResult: \"good\", lastSeen: seededAt.toISOString(),\n                dueDate: new Date(seededAt.getTime() + MASTERED_SEED.intervalD * 86400000).toISOString(),\n            });\n        }\n    }\n\n    const cursor = progress.reviewCursor;\n    let maxTs = cursor;\n    const events = (progress.interactionLog || [])\n        .filter(e => e.objectId && (!cursor || e.ts > cursor))\n        .sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));\n    for (const e of events) {\n        const st = rs[e.objectId] || newReviewState(e.objectId);\n        const q = gradeQuality(e.correct, e.latencyMs);\n        Object.assign(st, scheduler.next(st, q, e.ts), {\n            lastResult: q, lastSeen: e.ts,\n            skill: st.skill || e.skill || skillOfObject(e.objectId),\n        });\n        rs[e.objectId] = st;\n        if (!maxTs || e.ts > maxTs) maxTs = e.ts;\n    }\n    progress.reviewState = rs;\n    progress.reviewCursor = maxTs || new Date(0).toISOString();\n    saveProgress();\n    return rs;\n}";
+    const answer = (page, list) => page.evaluate((list) => {
+        for (const a of list) emitInteraction(a[0], "reading", "choice", a[1], a[2]);
+    }, list);
+    const reviewOf = (page) => page.evaluate(() => ({ rs: progress.reviewState, cursor: progress.reviewCursor }));
+    const idbRows = (page) => page.evaluate(() => safeIdbGetAll(IDB_STORE_EVENTS));
+    const syncTwice = async (page) => { await page.evaluate(() => syncNow()); await settle(page); };
+
+    await check("M22.5 / §7.3: signed out, foldEvents() split out of foldReviewState() gives byte-identical reviewState and cursor; answers get no hlc or gid, and no new key", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate((OLD) => {
+            const oldFold = (0, eval)("(" + OLD + ")");
+            const RealDate = Date;
+            class FixedDate extends RealDate {
+                constructor(...a) { if (a.length) super(...a); else super(1765500000000); }
+                static now() { return 1765500000000; }
+            }
+            const base = 1765400000000, at = (m) => new RealDate(base + m * 60000).toISOString();
+            // Interleaved objects, right and wrong, fast/slow/unknown latency, an
+            // answer with no object, and two with one ts (logs from before the
+            // strictly-increasing fix can have them).
+            const log1 = [
+                ["lex_kitab", true, 2000, 1], ["lex_bayt", false, 8000, 2], ["lex_kitab", true, 25000, 3], [null, true, 1000, 4],
+                ["lex_qalam", true, null, 5], ["lex_bayt", true, 9000, 5], ["lex_kitab", false, 4000, 6], ["lex_bayt", true, 1500, 7],
+            ].map(([o, c, l, m]) => ({ objectId: o, skill: o ? "reading" : null, itemType: "choice", correct: c, latencyMs: l, ts: at(m) }));
+            const log2 = [["lex_qalam", true, 2500, 8], ["lex_kitab", true, 6000, 9], ["lex_bab", false, 3000, 10]]
+                .map(([o, c, l, m]) => ({ objectId: o, skill: "reading", itemType: "choice", correct: c, latencyMs: l, ts: at(m) }));
+            const run = (fold) => {
+                window.Date = FixedDate;
+                try {
+                    progress = { mastered: ["lex_kitab", "lex_shams"], interactionLog: log1.map(e => Object.assign({}, e)) };
+                    fold();
+                    const one = JSON.stringify([progress.reviewState, progress.reviewCursor]);
+                    progress.interactionLog.push(...log2.map(e => Object.assign({}, e)));
+                    fold();
+                    return [one, JSON.stringify([progress.reviewState, progress.reviewCursor])];
+                } finally { window.Date = RealDate; }
+            };
+            const saved = progress;
+            const before = run(oldFold), after = run(foldReviewState);
+            progress = saved;
+            return { before, after };
+        }, M19_FOLD_REVIEW_STATE);
+        assert(r.before[0] === r.after[0], `first fold differs:\n  M19   ${r.before[0]}\n  M22.5 ${r.after[0]}`);
+        assert(r.before[1] === r.after[1], `incremental fold differs:\n  M19   ${r.before[1]}\n  M22.5 ${r.after[1]}`);
+
+        const keysBefore = await page.evaluate(() => Object.keys(localStorage).sort());
+        await answer(page, [["lex_kitab", true, 2000], ["lex_bayt", false, 4000]]);
+        await page.waitForTimeout(100);
+        const got = await page.evaluate(async () => ({
+            log: progress.interactionLog.slice(-2).map(e => Object.keys(e)),
+            idb: (await safeIdbGetAll(IDB_STORE_EVENTS)).slice(-2).map(e => Object.keys(e).filter(k => k !== "id")),
+            keys: Object.keys(localStorage).sort(), sync: "sync" in progress,
+        }));
+        const six = ["objectId", "skill", "itemType", "correct", "latencyMs", "ts"];
+        for (const k of got.log.concat(got.idb)) assert(canon(k) === canon(six), `a signed-out answer has keys ${JSON.stringify(k)}`);
+        assert(canon(got.keys) === canon(keysBefore) && !got.sync, `signed out, answering added ${JSON.stringify(got.keys.filter(k => !keysBefore.includes(k)))}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.5: the shared re-fold case — the mock's pull from seq 0, folded onto its snapshot by the page's own functions, gives the expected review state", async () => {
+        const { cases } = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/testing/sync_cases.json"), "utf8"));
+        const withState = cases.filter(c => c.expected && c.expected.review_state);
+        assert(withState.length >= 1, "no shared case has an expected review_state");
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const fail = [];
+        for (const c of withState) {
+            const { last } = caseThroughMock(c, fail);
+            const got = await page.evaluate((res) => {
+                const sn = res.snapshot;
+                const base = sn && sn.body ? { as_of_hlc: sn.as_of_hlc, covers_seq: sn.covers_seq, body: sn.body } : null;
+                const events = res.events.map(syncEventFromRow).filter(Boolean);
+                const rs = base ? JSON.parse(JSON.stringify(base.body.state)) : {};
+                return foldEvents(rs, events.filter(e => !syncEventCovered(e, base)).sort(reviewEventOrder));
+            }, JSON.parse(JSON.stringify(last)));
+            if (canon(got) !== canon(c.expected.review_state)) fail.push(`${c.id}:\n  got  ${canon(got)}\n  want ${canon(c.expected.review_state)}`);
+        }
+        // Two devices' answers with the same ts: the gid decides the order,
+        // whichever order a device happens to hold them in.
+        const tie = await page.evaluate(() => {
+            const ts = "2026-01-01T10:00:00.000Z";
+            const a = { objectId: "obj-tie", skill: "reading", itemType: "choice", correct: false, latencyMs: 5000, ts: ts, hlc: "001767261600000.000000", gid: "dev-z:001767261600000.000000" };
+            const b = Object.assign({}, a, { correct: true, latencyMs: 1000, hlc: "001767261600000.000001", gid: "dev-a:001767261600000.000001" });
+            return [JSON.stringify(foldEvents({}, [a, b].sort(reviewEventOrder))), JSON.stringify(foldEvents({}, [b, a].sort(reviewEventOrder)))];
+        });
+        if (tie[0] !== tie[1]) fail.push(`same-ts answers fold differently by input order:\n  ${tie[0]}\n  ${tie[1]}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M22.5 (criterion 1): two devices end with the same reviewState — objects only one studied, objects both studied, a late answer re-folds, both devices' seeds merge into one snapshot", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("m@example.invalid", "pw-mmmmmm");
+        const s2 = mock.issue(mock.users.get("m@example.invalid"));
+        const uid = s.user.id;
+        const A = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both", mastered: ["lex_kitab"] } });
+        await settle(A.page);
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both", mastered: ["lex_bayt"] } });
+        await settle(B.page);
+        const fail = [];
+        // B answers first, so its answer on obj-both is the earlier one, but
+        // syncs last: A gets it after its own later answer and must re-fold.
+        await answer(B.page, [["obj-both", false, 5000], ["obj-b", true, 1000]]);
+        await A.page.waitForTimeout(10);
+        await answer(A.page, [["obj-a", true, 5000], ["obj-both", true, 2000]]);
+        for (const p of [A.page, B.page, A.page, B.page]) await syncTwice(p);
+        const va = await reviewOf(A.page), vb = await reviewOf(B.page);
+        if (canon(va) !== canon(vb)) fail.push(`A ${canon(va)}\nB ${canon(vb)}`);
+        const ids = Object.keys(va.rs).sort();
+        if (canon(ids) !== canon(["lex_bayt", "lex_kitab", "obj-a", "obj-b", "obj-both"])) fail.push(`objects: ${JSON.stringify(ids)}`);
+        const both = va.rs["obj-both"] || {};
+        // B's wrong answer first (a lapse), then A's fast right one.
+        if (both.lapses !== 1 || both.reps !== 1 || both.lastResult !== "easy") fail.push(`obj-both was folded out of order: ${canon(both)}`);
+        const snaps = mock.sync.snapshots(uid);
+        if (snaps.length !== 2) fail.push(`expected A's first-merge snapshot and B's on top of it, got ${snaps.length}`);
+        const top = snaps[snaps.length - 1];
+        if (!top || !top.body.state.lex_kitab || !top.body.state.lex_bayt) fail.push(`B's snapshot lost a device's seed: ${canon(top && Object.keys(top.body.state))}`);
+        // Every answer on both devices, with its seq.
+        for (const [name, p] of [["A", A.page], ["B", B.page]]) {
+            const rows = await idbRows(p);
+            if (rows.length !== 4 || rows.some(r => !r.gid || typeof r.seq !== "number")) fail.push(`${name}'s IndexedDB: ${canon(rows.map(r => [r.objectId, r.gid && r.gid.slice(-8), r.seq]))}`);
+            const logGids = await p.evaluate(() => progress.interactionLog.map(e => e.gid).filter(Boolean).sort());
+            if (canon(logGids) !== canon(rows.map(r => r.gid).sort())) fail.push(`${name}'s interactionLog doesn't have every answer: ${logGids.length} of ${rows.length}`);
+        }
+        if (mock.sync.events(uid).length !== 4) fail.push(`the account has ${mock.sync.events(uid).length} answers, want 4`);
+        // A third device joins with only a seed: its snapshot is the one
+        // change A gets (no new answers), and A must re-fold onto it.
+        const C = await authPage(mock, { session: storedSession(mock.issue(mock.users.get("m@example.invalid"))), progress: { onboarded: true, emphasis: "both", mastered: ["lex_qalam"] } });
+        await settle(C.page);
+        await syncTwice(C.page);
+        await syncTwice(A.page);
+        const va2 = await reviewOf(A.page), vc = await reviewOf(C.page);
+        if (!va2.rs.lex_qalam) fail.push(`A didn't re-fold onto C's newer snapshot: ${canon(Object.keys(va2.rs).sort())}`);
+        else if (canon(va2.rs) !== canon(vc.rs)) fail.push(`A and C differ:\nA ${canon(va2.rs)}\nC ${canon(vc.rs)}`);
+        const errs = [...A.pageErrors, ...B.pageErrors, ...C.pageErrors];
+        await A.context.close();
+        await B.context.close();
+        await C.context.close();
+        assert(fail.length === 0, fail.join("\n"));
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
+    await check("M22.5 / D5: the first merge with history — gids backfilled in IndexedDB and the log, only the last 30 days pushed, a refused snapshot merges again onto the newer one, objects only on the device keep their state", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("n@example.invalid", "pw-nnnnnn");
+        const uid = s.user.id;
+        const day = 86400000, now = Date.now(), iso = (ms) => new Date(ms).toISOString();
+        const st = (reps, intervalD) => ({ objectId: null, skill: "reading", reps, ease: 2.5, intervalD, lapses: 0, lastResult: "good", lastSeen: iso(now - 3 * day), dueDate: iso(now + day) });
+        const named = (o, id) => Object.assign(o, { objectId: id });
+        const H1 = "001765000000000.000000", H2 = "001765000000001.000000";
+        mock.sync.push(uid, { since_seq: 0, snapshot: { as_of_hlc: H1, base_hlc: null, covers_seq: 0,
+            body: { v: 1, by: "dev-x", devices: {}, cursor: iso(now - 3 * day), state: { "obj-shared": named(st(2, 4), "obj-shared"), "obj-x": named(st(1, 1), "obj-x") } } } });
+        // Between this device's pull and its snapshot, dev-y stores one on top.
+        const realPush = mock.sync.push;
+        let raced = 0;
+        mock.sync.push = (u, p) => {
+            if (!raced && p && p.snapshot) {
+                raced++;
+                realPush(u, { since_seq: 0, snapshot: { as_of_hlc: H2, base_hlc: H1, covers_seq: 0,
+                    body: { v: 1, by: "dev-y", devices: {}, cursor: iso(now - 3 * day), state: { "obj-shared": named(st(2, 4), "obj-shared"), "obj-x": named(st(1, 1), "obj-x"), "obj-y": named(st(1, 1), "obj-y") } } } });
+            }
+            return realPush(u, p);
+        };
+        const ev = (o, c, l, ms) => ({ objectId: o, skill: "reading", itemType: "choice", correct: c, latencyMs: l, ts: iso(ms) });
+        const log = [ev("obj-old", true, 5000, now - 60 * day), ev("obj-old", true, 5000, now - 50 * day), ev("obj-new", false, 5000, now - 2 * day), ev("obj-shared", true, 5000, now - day)];
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both", interactionLog: log } });
+        await settle(page);
+        const fail = [];
+        const local = await page.evaluate(async () => ({
+            rs: progress.reviewState, dev: getDeviceId(), log: progress.interactionLog.map(e => e.gid || null),
+            idb: (await safeIdbGetAll(IDB_STORE_EVENTS)).map(e => e.gid || null), st: progress.sync.events,
+        }));
+        const snaps = mock.sync.snapshots(uid);
+        const mine = snaps[snaps.length - 1];
+        if (raced !== 1 || snaps.length !== 3 || mine.body.by !== local.dev) fail.push(`expected dev-x's, dev-y's, then this device's snapshot; got ${snaps.map(x => x.body.by).join(", ")} (raced ${raced})`);
+        else {
+            const keys = Object.keys(mine.body.state).sort();
+            if (canon(keys) !== canon(["obj-new", "obj-old", "obj-shared", "obj-x", "obj-y"])) fail.push(`the merged snapshot's objects: ${JSON.stringify(keys)}`);
+            if (mine.body.state["obj-shared"].reps !== 3) fail.push(`obj-shared: the device's answer wasn't replayed on the account's state: ${canon(mine.body.state["obj-shared"])}`);
+            if (mine.body.state["obj-old"].reps !== 2) fail.push(`obj-old (device only) lost its state: ${canon(mine.body.state["obj-old"])}`);
+            const maxOwn = local.log.filter(Boolean).sort().pop().split(":").pop();
+            if (mine.body.devices[local.dev] !== maxOwn) fail.push(`devices[this device] = ${mine.body.devices[local.dev]}, want ${maxOwn}`);
+            if (canon(mine.body.state) !== canon(local.rs)) fail.push(`local reviewState isn't the snapshot's state:\n  local ${canon(local.rs)}\n  snap  ${canon(mine.body.state)}`);
+            if (local.st.base.as_of_hlc !== mine.as_of_hlc) fail.push(`the base isn't the stored snapshot: ${canon(local.st.base)}`);
+        }
+        if (local.log.some(g => !g) || local.idb.some(g => !g) || canon(local.log.slice().sort()) !== canon(local.idb.slice().sort())) fail.push(`gids: log ${canon(local.log)} idb ${canon(local.idb)}`);
+        const onServer = mock.sync.events(uid).map(e => e.payload.objectId).sort();
+        if (canon(onServer) !== canon(["obj-new", "obj-shared"])) fail.push(`the account's answers: ${JSON.stringify(onServer)} (want the last 30 days only)`);
+        // A second device joining now gets the same state.
+        const s2 = mock.issue(mock.users.get("n@example.invalid"));
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both" } });
+        await settle(B.page);
+        const vb = await reviewOf(B.page);
+        if (canon(vb.rs) !== canon(local.rs)) fail.push(`a new device's reviewState differs:\n  B ${canon(vb.rs)}\n  A ${canon(local.rs)}`);
+        const errs = [...pageErrors, ...B.pageErrors];
+        await B.context.close();
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
+    await check("M22.5: answers page through events_more, in the first merge and later; pushes go up in chunks until none are pending", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("o@example.invalid", "pw-oooooo");
+        const s2 = mock.issue(mock.users.get("o@example.invalid"));
+        const uid = s.user.id;
+        const A = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both" } });
+        await settle(A.page);
+        await A.page.evaluate(() => { SYNC_EVENTS_CHUNK = 3; });
+        await answer(A.page, [["p1", true, 5000], ["p2", false, 5000], ["p3", true, 1000], ["p1", true, 2000], ["p4", true, 30000], ["p2", true, 5000], ["p5", false, 5000]]);
+        mock.calls.length = 0;
+        await syncTwice(A.page);
+        const fail = [];
+        const pushes = mock.paths().filter(p => p === SYNC_PUSH).length;
+        if (mock.sync.events(uid).length !== 7 || pushes < 3) fail.push(`7 answers in chunks of 3: the account has ${mock.sync.events(uid).length} after ${pushes} sync_push call(s)`);
+        if (await A.page.evaluate(() => _syncEventsPending) !== 0) fail.push("answers still pending after the chained syncs");
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both" }, sessionAfterLoad: true });
+        await B.page.evaluate(() => { SYNC_EVENTS_FIRST_PAGE = 2; SYNC_EVENTS_PAGE = 2; });
+        mock.calls.length = 0;
+        await B.page.evaluate(() => syncStart());
+        await settle(B.page);
+        if (mock.paths().filter(p => p === SYNC_PUSH).length < 5) fail.push(`the first merge pulled 7 answers 2 at a time in ${mock.paths().filter(p => p === SYNC_PUSH).length} call(s)`);
+        await answer(A.page, [["p6", true, 5000], ["p3", false, 5000], ["p7", true, 5000], ["p1", true, 5000], ["p8", true, 5000]]);
+        await syncTwice(A.page);
+        mock.calls.length = 0;
+        await syncTwice(B.page);
+        if (mock.paths().filter(p => p === SYNC_PUSH).length < 3) fail.push(`5 more answers 2 a page came in ${mock.paths().filter(p => p === SYNC_PUSH).length} call(s)`);
+        const va = await reviewOf(A.page), vb = await reviewOf(B.page);
+        if (canon(va) !== canon(vb)) fail.push(`A ${canon(va)}\nB ${canon(vb)}`);
+        if ((await idbRows(B.page)).length !== 12) fail.push(`B has ${(await idbRows(B.page)).length} answers, want 12`);
+        const errs = [...A.pageErrors, ...B.pageErrors];
+        await A.context.close();
+        await B.context.close();
+        assert(fail.length === 0, fail.join("\n"));
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
+    await check("M22.5: after a re-fold onto a snapshot whose cursor is ahead of every logged answer, a new answer still lands after the cursor and is folded", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("v@example.invalid", "pw-vvvvvv");
+        const ahead = new Date(Date.now() + 2 * 3600000).toISOString();   // a device whose clock runs fast
+        mock.sync.push(s.user.id, { since_seq: 0, snapshot: { as_of_hlc: "001765000000000.000000", base_hlc: null, covers_seq: 0,
+            body: { v: 1, by: "dev-fast", devices: {}, cursor: ahead, state: {} } } });
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both" } });
+        await settle(page);
+        await answer(page, [["w1", true, 5000]]);
+        const r = await page.evaluate(() => ({ cursor: progress.reviewCursor, ts: progress.interactionLog[progress.interactionLog.length - 1].ts, w1: progress.reviewState.w1 || null }));
+        assert(r.w1 && r.w1.reps === 1 && r.ts > ahead && r.cursor === r.ts, `the answer was skipped: ${canon(r)} (snapshot cursor ${ahead})`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.5: IndexedDB v1 → v2 keeps every row, adds the unique gid index and the syncMeta store", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(async () => {
+            await syncCloseIdb();
+            await new Promise((res) => { const q = indexedDB.deleteDatabase(IDB_NAME); q.onsuccess = q.onerror = q.onblocked = () => res(); });
+            const rows = [
+                { objectId: "lex_kitab", skill: "reading", itemType: "choice", correct: true, latencyMs: 2000, ts: "2026-01-01T00:00:00.000Z" },
+                { objectId: "lex_bayt", skill: "reading", itemType: "choice", correct: false, latencyMs: null, ts: "2026-01-02T00:00:00.000Z" },
+            ];
+            await new Promise((res, rej) => {
+                const q = indexedDB.open(IDB_NAME, 1);
+                q.onupgradeneeded = () => {
+                    const st = q.result.createObjectStore(IDB_STORE_EVENTS, { keyPath: "id", autoIncrement: true });
+                    st.createIndex("objectId", "objectId", { unique: false });
+                    st.createIndex("ts", "ts", { unique: false });
+                    for (const r of rows) st.add(r);
+                };
+                q.onsuccess = () => { q.result.close(); res(); };
+                q.onerror = () => rej(q.error);
+            });
+            _idbOpenPromise = null;
+            const db = await safeIdbOpen();
+            const tx = db.transaction([IDB_STORE_EVENTS, IDB_STORE_META]);
+            const store = tx.objectStore(IDB_STORE_EVENTS);
+            return {
+                version: db.version, stores: [...db.objectStoreNames].sort(), indexes: [...store.indexNames].sort(),
+                gidUnique: store.index("gid").unique, rows: (await safeIdbGetAll(IDB_STORE_EVENTS)).map(r => { const o = Object.assign({}, r); delete o.id; return o; }), want: rows,
+            };
+        });
+        assert(r.version === 2 && canon(r.stores) === canon(["interactionEvents", "syncMeta"]) && canon(r.indexes) === canon(["gid", "objectId", "ts"]) && r.gidUnique === true, `schema: ${canon(r)}`);
+        assert(canon(r.rows) === canon(r.want), `rows changed: ${canon(r.rows)}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.5 / §7.4: idle compaction pushes a snapshot of the review state; storage pressure drops the oldest half of the covered answers; the export keeps the rest and says where history starts", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("q@example.invalid", "pw-qqqqqq");
+        const uid = s.user.id;
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both" } });
+        await settle(page);
+        await answer(page, [["c1", true, 5000], ["c2", false, 5000], ["c1", true, 1000], ["c3", true, 5000], ["c2", true, 5000], ["c4", true, 5000]]);
+        await syncTwice(page);
+        const fail = [];
+        // Under the threshold nothing happens; over it, a snapshot.
+        await page.evaluate(() => syncIdleWork(getSession(), getDeviceId()));
+        if (mock.sync.snapshots(uid).length !== 0) fail.push("compaction ran under its thresholds");
+        await page.evaluate(() => { SYNC_COMPACT_EVENTS = 3; return syncIdleWork(getSession(), getDeviceId()); });
+        const snaps = mock.sync.snapshots(uid);
+        const local = await page.evaluate(() => ({ rs: progress.reviewState, base: progress.sync.events.base, since: progress.sync.events.since }));
+        if (snaps.length !== 1) fail.push(`expected one snapshot, got ${snaps.length}`);
+        else {
+            if (canon(snaps[0].body.state) !== canon(local.rs)) fail.push("the snapshot isn't this device's reviewState");
+            if (snaps[0].covers_seq !== local.since || !local.base || local.base.as_of_hlc !== snaps[0].as_of_hlc) fail.push(`covers_seq ${snaps[0].covers_seq}, since ${local.since}, base ${canon(local.base)}`);
+        }
+        // Storage pressure: three of the six covered answers go, oldest first.
+        const all = (await idbRows(page)).sort((a, b) => (a.ts < b.ts ? -1 : 1));
+        await page.evaluate(() => { _syncStoragePressure = true; return syncIdleWork(getSession(), getDeviceId()); });
+        const kept = (await idbRows(page)).sort((a, b) => (a.ts < b.ts ? -1 : 1));
+        const starts = await page.evaluate(() => progress.sync.historyStartsAt);
+        if (canon(kept.map(r => r.gid)) !== canon(all.slice(3).map(r => r.gid))) fail.push(`kept ${kept.length} of ${all.length}: ${canon(kept.map(r => r.objectId))}`);
+        if (starts !== all[3].ts) fail.push(`historyStartsAt ${starts}, want ${all[3].ts}`);
+        // The review state is the snapshot's, whatever was dropped.
+        if (canon((await reviewOf(page)).rs) !== canon(local.rs)) fail.push("dropping covered answers changed reviewState");
+        await page.evaluate(() => setView("progress"));
+        await page.waitForSelector("#progExportBtn");
+        const [download] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.click("#progExportBtn")]);
+        const exported = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+        if (exported.historyStartsAt !== all[3].ts || (exported.fullInteractionHistory || []).length !== 3) fail.push(`export: historyStartsAt ${exported.historyStartsAt}, ${(exported.fullInteractionHistory || []).length} answers`);
+        assert(fail.length === 0, fail.join("\n"));
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.5 (criterion 3): the export has the full local history, other devices' answers included", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("r@example.invalid", "pw-rrrrrr");
+        const s2 = mock.issue(mock.users.get("r@example.invalid"));
+        const A = await authPage(mock, { session: storedSession(s), progress: { onboarded: true, emphasis: "both" } });
+        await settle(A.page);
+        const B = await authPage(mock, { session: storedSession(s2), progress: { onboarded: true, emphasis: "both" } });
+        await settle(B.page);
+        await answer(B.page, [["x1", true, 5000], ["x2", false, 5000]]);
+        await syncTwice(B.page);
+        await answer(A.page, [["x1", true, 2000]]);
+        await syncTwice(A.page);
+        await A.page.evaluate(() => setView("progress"));
+        await A.page.waitForSelector("#progExportBtn");
+        const [download] = await Promise.all([A.page.waitForEvent("download", { timeout: 5000 }), A.page.click("#progExportBtn")]);
+        const exported = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+        const objs = (exported.fullInteractionHistory || []).map(e => e.objectId).sort();
+        const errs = [...A.pageErrors, ...B.pageErrors];
+        await A.context.close();
+        await B.context.close();
+        assert(canon(objs) === canon(["x1", "x1", "x2"]) && !("historyStartsAt" in exported), `export: ${canon(objs)}, historyStartsAt ${exported.historyStartsAt}`);
+        assert(errs.length === 0, errs.join(" | "));
+    });
+
+    await check("M22.5: two tabs — an answer whose gid another tab already used takes a new HLC; an own answer that lands below the push watermark still goes up, and confirmed ones don't go again", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("w@example.invalid", "pw-wwwwww");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        const fail = [];
+        // Another tab's answer is already in IndexedDB under the HLC this
+        // tab's clock is about to give (it hasn't seen the other tab's tick).
+        const taken = await page.evaluate(async () => {
+            const h = hlcNow(), dev = getDeviceId();
+            await safeIdbPut(IDB_STORE_EVENTS, { objectId: "obj-other-tab", skill: "reading", itemType: "choice", correct: true, latencyMs: 2000, ts: new Date().toISOString(), hlc: h, gid: dev + ":" + h });
+            const real = window.hlcNow;
+            window.hlcNow = function () { window.hlcNow = real; return h; };
+            emitInteraction("obj-this-tab", "reading", "choice", true, 3000);
+            return dev + ":" + h;
+        });
+        for (let i = 0; i < 50 && (await idbRows(page)).length < 2; i++) await page.waitForTimeout(20);
+        const rows = await idbRows(page);
+        const mine = rows.find(r => r.objectId === "obj-this-tab");
+        const logged = await page.evaluate(() => progress.interactionLog.filter(e => e.objectId === "obj-this-tab").map(e => e.gid));
+        if (rows.length !== 2 || !mine || mine.gid === taken) fail.push(`IndexedDB after the clash: ${canon(rows.map(r => [r.objectId, r.gid]))}`);
+        if (!mine || canon(logged) !== canon([mine.gid])) fail.push(`the log keeps the old gid: ${canon(logged)} vs ${mine && mine.gid}`);
+        if (await page.evaluate(() => _syncStoragePressure)) fail.push("a gid clash was taken for storage pressure");
+        await syncTwice(page);
+        const onServer = mock.sync.events(s.user.id).map(e => e.payload && e.payload.objectId).sort();
+        if (canon(onServer) !== canon(["obj-other-tab", "obj-this-tab"])) fail.push(`after the clash, the account has ${canon(onServer)}`);
+        // Another tab's answer lands below the watermark this tab raised.
+        const pushedBefore = await page.evaluate(() => progress.sync.events.pushed);
+        await page.evaluate(async () => {
+            const p = hlcParse(progress.sync.events.pushed);
+            const h = hlcFormat(p.ms - 1000, 0);
+            await safeIdbPut(IDB_STORE_EVENTS, { objectId: "obj-late", skill: "reading", itemType: "choice", correct: false, latencyMs: 4000, ts: new Date().toISOString(), hlc: h, gid: getDeviceId() + ":" + h });
+        });
+        const callsBefore = mock.calls.length;
+        await syncTwice(page);
+        const sentNow = mock.calls.slice(callsBefore).filter(c => c.path === SYNC_PUSH).flatMap(c => (c.body && c.body.p && c.body.p.events) || []).map(e => e.payload && e.payload.objectId);
+        if (!mock.sync.events(s.user.id).some(e => e.payload && e.payload.objectId === "obj-late")) fail.push(`an answer below the watermark (${pushedBefore}) never went up; sent ${canon(sentNow)}`);
+        if (sentNow.some(o => o === "obj-this-tab" || o === "obj-other-tab")) fail.push(`answers the server confirmed went again: ${canon(sentNow)}`);
+        const late = (await idbRows(page)).find(r => r.objectId === "obj-late");
+        if (!late || typeof late.seq !== "number") fail.push(`the late answer has no seq after its sync: ${canon(late)}`);
+        const left = await page.evaluate(() => _syncEventsPending);
+        if (left !== 0) fail.push(`${left} answer(s) still pending`);
+        assert(fail.length === 0, fail.join("\n"));
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+    await check("M22.5: unsynced answers count — the sign-out warning lists them when the last sync fails", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("t@example.invalid", "pw-tttttt");
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        await answer(page, [["lex_kitab", true, 2000], ["lex_bayt", false, 4000]]);
+        mock.force[SYNC_PUSH] = "abort";
+        await page.click("#settingsToggle");
+        await page.click("#accountSignOutBtn");
+        await page.waitForSelector("#signOutWarnTitle", { timeout: 5000 });
+        const items = await page.evaluate(() => [...document.querySelectorAll("#signOutWarnList li")].map(li => li.textContent));
+        await page.click("#signOutCancelBtn");
+        delete mock.force[SYNC_PUSH];
+        await syncTwice(page);
+        const left = await page.evaluate(() => _syncEventsPending);
+        assert(items.includes("2 answers"), `what hasn't synced: ${JSON.stringify(items)}`);
+        assert(left === 0 && mock.sync.events(s.user.id).length === 2, `after reconnecting: ${left} pending, ${mock.sync.events(s.user.id).length} on the account`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M22.5: against a server without sync_events.sql, fields still sync and answers wait on the device (no loop, no error)", async () => {
+        const mock = makeAuthMock();
+        const s = mock.seed("u@example.invalid", "pw-uuuuuu");
+        const realPush = mock.sync.push;
+        mock.sync.push = (u, p) => {
+            const legacy = Object.assign({}, p || {});
+            delete legacy.since_seq;
+            const r = realPush(u, legacy);
+            return { fields: r.fields, set_items: r.set_items, events: (r.events || []).map(({ seq, ...e }) => e), snapshot: r.snapshot };
+        };
+        const { context, page, pageErrors } = await authPage(mock, { session: storedSession(s) });
+        await settle(page);
+        await answer(page, [["lex_kitab", true, 2000]]);
+        await page.evaluate(() => { progress.lessonsCompleted.push("a1-u1-l2"); saveProgress(); });
+        const r = await page.evaluate(() => syncNow());
+        await settle(page);
+        const st = await page.evaluate(() => ({ merged: progress.sync.events.merged, pending: _syncEventsPending, state: syncState }));
+        const lesson = itemOnServer(mock, s.user.id, "lessonsCompleted", "a1-u1-l2");
+        assert(r.ok && lesson && lesson.present === true && st.state === "idle", `sync: ${canon(r)} lesson ${canon(lesson)} ${canon(st)}`);
+        assert(st.merged === false && st.pending === 1 && mock.sync.events(s.user.id).length === 0, `answers: ${canon(st)}, ${mock.sync.events(s.user.id).length} on the server`);
+        // The sync itself succeeds, but signing out would lose the answer:
+        // the warning still lists it.
+        await page.click("#settingsToggle");
+        await page.click("#accountSignOutBtn");
+        await page.waitForSelector("#signOutWarnTitle", { timeout: 5000 });
+        const items = await page.evaluate(() => [...document.querySelectorAll("#signOutWarnList li")].map(li => li.textContent));
+        await page.click("#signOutCancelBtn");
+        assert(items.includes("1 answer"), `sign-out warning: ${JSON.stringify(items)}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });

@@ -19,6 +19,11 @@
 --   - dailyProgress is stored per device as the field `dailyProgress/<deviceId>`.
 --
 -- Tested by testing/sync_push_test.sql.
+--
+-- M22.5's sync_events.sql, applied after this file, replaces sync_push() with
+-- a version that adds an event cursor (seq), paging, compare-and-set
+-- snapshots and trimming by covers_seq. A call without since_seq gets the
+-- response described here.
 -- ============================================================================
 
 create table public.progress_fields (
