@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is in review (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is merged (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -20,7 +20,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | **M22.2** | Client sync core: device ID, HLC, clock tables, the client merge rules, shared test cases. No network code. | M22.1 | No. ✅ Merged (§4.9); PR #65 |
 | **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). ✅ Merged (§5.5); PR #66 |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only). ✅ Merged (§6.9); PR #68 |
-| **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only). In review (§7.6); PR #70 |
+| **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only). ✅ Merged (§7.6); PR #70 |
 | **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
 
 **Dark launch.** GitHub Pages builds from `main`, so every merge is live. From M22.3 to M22.5 the account panel is shown only when the preview flag is set: `localStorage["learnArabic_syncPreview"] === "1"`, which visiting `#sync-preview` sets. Learners never see accounts that sync only part of their progress. M22.6 removes the flag.
