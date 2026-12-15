@@ -1427,7 +1427,7 @@ async function main() {
     const APP_SUPABASE_KEY = keyMatch ? keyMatch[1] : null;
     const SESSION_KEY = "learnArabic_session_v1";
     const DEVICE_KEY = "learnArabic_deviceId_v1";
-    const PREVIEW_KEY = "learnArabic_syncPreview";
+    const PREVIEW_KEY = "learnArabic_syncPreview";   // retired in M22.6
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
     // An in-memory stand-in for Supabase Auth, served through a Playwright
@@ -1576,21 +1576,20 @@ async function main() {
     }
 
     // A context whose Supabase traffic goes to `mock` (overriding the guard),
-    // with the preview flag set and a returning profile seeded once.
+    // with a returning profile seeded once.
     // `sessionAfterLoad` stores the session only after the app has booted,
     // so M22.4's boot-time sync doesn't run (the refresh checks drive
     // supabaseRequest() themselves).
     const DEFAULT_SEED = { onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] };
-    async function authPage(mock, { preview = true, session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
+    async function authPage(mock, { session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
         const context = await browser.newContext();
         if (mock) await context.route(SUPABASE_RE, mock.handler);
-        await context.addInitScript(({ preview, session, progress, SESSION_KEY, PREVIEW_KEY }) => {
+        await context.addInitScript(({ session, progress, SESSION_KEY }) => {
             if (sessionStorage.getItem("qaSeeded")) return;
             sessionStorage.setItem("qaSeeded", "1");
             localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
-            if (preview) localStorage.setItem(PREVIEW_KEY, "1");
             if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        }, { preview, session: sessionAfterLoad ? null : session, progress, SESSION_KEY, PREVIEW_KEY });
+        }, { session: sessionAfterLoad ? null : session, progress, SESSION_KEY });
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
@@ -1666,36 +1665,65 @@ async function main() {
         assert(sfCalls === 5, `supabaseFetch( should appear 5 times (definition + 4 callers), found ${sfCalls}`);
     });
 
-    await check("M22.3: the Account group shows only with the preview flag; #sync-preview turns it on, #sync-preview-off off", async () => {
+    await check("M22.6: the Account group shows for everyone; an old #sync-preview link opens Settings, and the retired flag is deleted", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
         await gotoApp(page);
         await page.click("#settingsToggle");
-        await page.waitForSelector("#emphasisModal");
-        assert(await page.locator(".account-group").count() === 0, "Account group shown without the preview flag");
+        await page.waitForSelector("#emphasisModal .account-group #accountOpenBtn", { timeout: 5000 });
         await page.keyboard.press("Escape");
         await page.click('.nav-btn[data-view="learn"]');
-        await page.goto(APP_URL + "#sync-preview");
-        await page.waitForSelector("#emphasisModal .account-group #accountOpenBtn", { timeout: 5000 });
-        let st = await page.evaluate((k) => ({ flag: localStorage.getItem(k), hash: location.hash, view: currentView }), PREVIEW_KEY);
-        assert(st.flag === "1", `#sync-preview did not set the flag: ${st.flag}`);
-        assert(st.hash === "#learn" && st.view === "learn", `#sync-preview should give back the current view's hash: ${JSON.stringify(st)}`);
-        // A fresh load straight into #sync-preview (the initial route).
-        await page.goto("about:blank");
+        // An old link while the app is open: Settings opens, the view keeps its hash.
         await page.goto(APP_URL + "#sync-preview");
         await page.waitForSelector("#emphasisModal .account-group", { timeout: 5000 });
-        st = await page.evaluate(() => ({ hash: location.hash, view: currentView }));
-        assert(st.hash === "" && st.view === "home", `initial #sync-preview should land on home without the hash: ${JSON.stringify(st)}`);
+        let st = await page.evaluate(() => ({ hash: location.hash, view: currentView }));
+        assert(st.hash === "#learn" && st.view === "learn", `#sync-preview should give back the current view's hash: ${JSON.stringify(st)}`);
+        await page.keyboard.press("Escape");
+        // A browser that still has M22.3–M22.5's flag, loading an old link fresh.
+        await page.evaluate((k) => localStorage.setItem(k, "1"), PREVIEW_KEY);
+        await page.goto("about:blank");
         await page.goto(APP_URL + "#sync-preview-off");
-        await page.waitForFunction((k) => localStorage.getItem(k) === null, PREVIEW_KEY, { timeout: 5000 });
-        await page.waitForSelector("#emphasisModal");
-        assert(await page.locator(".account-group").count() === 0, "Account group still shown after #sync-preview-off");
+        await page.waitForSelector("#emphasisModal .account-group", { timeout: 5000 });
+        st = await page.evaluate((k) => ({ flag: localStorage.getItem(k), hash: location.hash, view: currentView }), PREVIEW_KEY);
+        assert(st.flag === null, `the retired preview flag was not deleted: ${st.flag}`);
+        assert(st.hash === "" && st.view === "home", `an initial #sync-preview-off should land on home without the hash: ${JSON.stringify(st)}`);
         const keys = await page.evaluate(() => Object.keys(localStorage).sort());
-        assert(!keys.includes(SESSION_KEY) && !keys.includes(DEVICE_KEY), `the preview flag alone created account keys: ${keys}`);
-        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "preview flag");
+        assert(!keys.includes(SESSION_KEY) && !keys.includes(DEVICE_KEY), `showing the Account group created account keys: ${keys}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "account group for everyone");
         await context.close();
     });
 
-    await check("M22.3 / D6: signed out with the preview on, every view, Settings and the account dialog make zero Supabase requests", async () => {
+    await check("M22.6: the password field has a Show / Hide button, and submitting hides the password again", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        for (const mode of ["signin", "signup"]) {
+            await page.evaluate((m) => openAccountDialog(m), mode);
+            await page.waitForSelector("#accountPasswordToggle", { timeout: 5000 });
+            await page.fill("#accountPassword", "correct horse");
+            const read = () => page.evaluate(() => {
+                const t = document.getElementById("accountPasswordToggle");
+                return { type: document.getElementById("accountPassword").type, text: t.textContent, name: t.getAttribute("aria-label"), focused: document.activeElement === t, value: document.getElementById("accountPassword").value };
+            });
+            let st = await read();
+            assert(st.type === "password" && st.text === "Show" && st.name === "Show password", `${mode}: starts hidden: ${JSON.stringify(st)}`);
+            await page.click("#accountPasswordToggle");
+            st = await read();
+            assert(st.type === "text" && st.text === "Hide" && st.name === "Hide password" && st.focused && st.value === "correct horse", `${mode}: Show: ${JSON.stringify(st)}`);
+            await page.keyboard.press("Enter");   // the button has focus: Enter presses it
+            st = await read();
+            assert(st.type === "password" && st.text === "Show" && st.name === "Show password", `${mode}: Hide: ${JSON.stringify(st)}`);
+            // Shown, then submitted (with no email, so nothing is sent): hidden again.
+            await page.click("#accountPasswordToggle");
+            await page.click("#accountSubmit");
+            await page.waitForFunction(() => document.getElementById("accountError").textContent !== "", null, { timeout: 5000 });
+            st = await read();
+            assert(st.type === "password" && st.text === "Show", `${mode}: submitting should hide the password: ${JSON.stringify(st)}`);
+            await page.evaluate(() => closeEmphasisModal());
+        }
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "show password");
+        await context.close();
+    });
+
+    await check("M22.3 / D6: signed out, every view, Settings and the account dialog make zero Supabase requests", async () => {
         const seen = [];
         const { context, page, pageErrors } = await authPage(null);
         context.on("request", (req) => { if (SUPABASE_RE.test(req.url())) seen.push(req.url()); });

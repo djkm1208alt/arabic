@@ -56,17 +56,16 @@ const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progr
 // dialog surfaces after the views. Each opens itself from a fresh state.
 const DIALOG_SURFACES = [
     { name: "settings: account (signed out)", root: "#emphasisModal .account-group", open: async (page) => {
-        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openSettings(); });
+        await page.evaluate(() => { openSettings(); });
     } },
     { name: "account dialog (sign in, with an error)", root: "#emphasisModal", open: async (page) => {
-        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openAccountDialog("signin"); document.getElementById("accountError").textContent = "Wrong email or password."; });
+        await page.evaluate(() => { openAccountDialog("signin"); document.getElementById("accountError").textContent = "Wrong email or password."; });
     } },
     { name: "account dialog (create account)", root: "#emphasisModal", open: async (page) => {
-        await page.evaluate(() => { localStorage.setItem("learnArabic_syncPreview", "1"); openAccountDialog("signup"); });
+        await page.evaluate(() => { openAccountDialog("signup"); });
     } },
     { name: "settings: account (signed in)", root: "#emphasisModal .account-group", open: async (page) => {
         await page.evaluate(() => {
-            localStorage.setItem("learnArabic_syncPreview", "1");
             localStorage.setItem("learnArabic_session_v1", JSON.stringify({ access_token: "a11y", refresh_token: "a11y", expires_at: 4102444800, user: { id: "00000000-0000-4000-8000-000000000000", email: "a.learner.with.a.long.address@example.invalid" } }));
             openSettings();
         });
@@ -264,7 +263,6 @@ async function main() {
                 await page.evaluate(() => {
                     closeEmphasisModal();
                     localStorage.removeItem("learnArabic_session_v1");
-                    localStorage.removeItem("learnArabic_syncPreview");
                 });
             }
         }

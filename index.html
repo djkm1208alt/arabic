@@ -1570,6 +1570,10 @@
         border-radius: var(--radius-md); padding: 10px 12px; font-family: var(--font-body); font-size: 16px;
     }
     .account-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    /* M22.6 — the password field's Show / Hide button */
+    .password-row { display: flex; gap: 8px; align-items: stretch; }
+    .password-row input { flex: 1 1 auto; min-width: 0; }
+    .password-toggle { flex: none; min-height: 44px; min-width: 72px; }
     .account-error { min-height: 1.2em; margin: 10px 0 4px; color: var(--danger); font-size: 14px; font-weight: 600; }
     .account-error:empty { margin: 0; min-height: 0; }
     .account-dialog .modal-actions { flex-wrap: wrap; }
@@ -5807,8 +5811,8 @@ function openSettings() {
         + `<p class="modal-note">French interface is coming soon (M29). Lesson content already includes French where available.</p>`;
     card.appendChild(langGroup);
 
-    // M22.3 — accounts, behind the preview flag until M22.6.
-    if (isSyncPreview()) card.appendChild(buildAccountGroup());
+    // M22.3 — accounts (behind a preview flag until M22.6).
+    card.appendChild(buildAccountGroup());
 
     const actions = document.createElement("div");
     actions.className = "modal-actions";
@@ -6511,10 +6515,10 @@ function syncDailyTotal(fieldRows, isoDate) {
      authWithPassword(), and only the account form's submit
      handler calls it: the learner choosing to sign in is the first
      call of the signed-in exception.
-   - The Account group in Settings shows only with the preview
-     flag (`learnArabic_syncPreview` = "1", set by visiting
-     #sync-preview) until M22.6. A signed-out learner without the
-     flag never reaches any of this.
+   - The Account group in Settings shows for everyone (M22.6; until
+     then it sat behind a preview flag). Showing it calls nothing:
+     signed out, no Supabase request is made until the learner
+     submits the account form.
    - Sign-out, the sync status, "Sync now" and account deletion are
      M22.4's (MILESTONE 22.4 — SYNC LOOP, below); authSignOut() here
      only ends the session.
@@ -6524,25 +6528,21 @@ const SUPABASE_URL = "https://urhmbqovmllfvxsygone.supabase.co";
    Never the service_role key. */
 const SUPABASE_KEY = "sb_publishable_pgRfaDMrrTFRieEw2cVHIQ_o6Y2jgUo";
 const SUPABASE_SESSION_KEY = "learnArabic_session_v1";
-const SYNC_PREVIEW_KEY = "learnArabic_syncPreview";
+/* M22.3–M22.5's preview flag, retired in M22.6: deleted on load. */
+const RETIRED_SYNC_PREVIEW_KEY = "learnArabic_syncPreview";
 const AUTH_REFRESH_MARGIN_S = 60;
-
-function isSyncPreview() {
-    return safeStorageGet(SYNC_PREVIEW_KEY) === "1";
-}
 
 function safeStorageRemove(key) {
     try { localStorage.removeItem(key); } catch (e) { /* storage unavailable */ }
 }
 
-/* #sync-preview turns the account preview on in this browser and
-   #sync-preview-off turns it off; either then drops the hash (keeping the
-   current view's). Returns true when it handled the hash. */
-function handleSyncPreviewHash() {
+/* An old #sync-preview / #sync-preview-off link (the M22.3–M22.5 preview)
+   drops the hash, keeping the current view's; the caller opens Settings,
+   where the Account group now always is. Returns true when it handled the
+   hash. */
+function handleRetiredSyncPreviewHash() {
     const h = location.hash.slice(1);
     if (h !== "sync-preview" && h !== "sync-preview-off") return false;
-    if (h === "sync-preview") safeStorageSet(SYNC_PREVIEW_KEY, "1");
-    else safeStorageRemove(SYNC_PREVIEW_KEY);
     const keep = (typeof currentView === "string" && currentView && currentView !== "home") ? "#" + currentView : "";
     try { history.replaceState(null, "", location.pathname + location.search + keep); } catch (e) { /* ignore */ }
     return true;
@@ -6808,7 +6808,10 @@ function openAccountDialog(mode, email) {
         + `<label for="accountEmail">Email</label>`
         + `<input id="accountEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>`
         + `<label for="accountPassword">Password</label>`
+        + `<div class="password-row">`
         + `<input id="accountPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" required${signup ? ` aria-describedby="accountPasswordNote"` : ""}>`
+        + `<button type="button" class="pill next-btn password-toggle" id="accountPasswordToggle" aria-controls="accountPassword" aria-label="Show password">Show</button>`
+        + `</div>`
         + (signup ? `<p class="modal-note" id="accountPasswordNote">There’s no password reset yet. If you forget this password you can’t get back into the account. Your progress on this device stays either way.</p>` : "")
         + `<p class="account-error" id="accountError" role="alert"></p>`
         + `<div class="modal-actions">`
@@ -6822,15 +6825,28 @@ function openAccountDialog(mode, email) {
         b.onclick = () => { if (b.dataset.mode !== mode) openAccountDialog(b.dataset.mode, emailInput.value); };
     });
     card.querySelector("#accountBackBtn").onclick = () => openSettings();
+    card.querySelector("#accountPasswordToggle").onclick = () => setPasswordShown(form, form.elements.password.type === "password");
     form.addEventListener("submit", (e) => submitAccountForm(e, signup ? "signup" : "signin"));
     openEmphasisModal(card);
     emailInput.focus();
+}
+
+/* M22.6 — Show / Hide for the password field. The button keeps focus; its
+   name says what the next press does. */
+function setPasswordShown(form, shown) {
+    const input = form.elements.password;
+    const toggle = form.querySelector("#accountPasswordToggle");
+    input.type = shown ? "text" : "password";
+    toggle.textContent = shown ? "Hide" : "Show";
+    toggle.setAttribute("aria-label", shown ? "Hide password" : "Show password");
 }
 
 /* The account form's submit handler: the only caller of authWithPassword(). */
 async function submitAccountForm(e, mode) {
     e.preventDefault();
     const form = e.target;
+    // Hidden again before anything else, so password managers see a password field.
+    setPasswordShown(form, false);
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
     const errorEl = form.querySelector("#accountError");
@@ -10717,11 +10733,12 @@ function initRouter() {
     });
     window.addEventListener("hashchange", () => {
         if (isRouting) return;
-        // M22.3 — #sync-preview / #sync-preview-off toggle the account preview.
-        if (handleSyncPreviewHash()) { if (progress.onboarded) openSettings(); return; }
+        // M22.6 — an old #sync-preview link opens Settings.
+        if (handleRetiredSyncPreviewHash()) { if (progress.onboarded) openSettings(); return; }
         setView(location.hash.slice(1) || "home", { fromHash: true });
     });
-    const preview = handleSyncPreviewHash();
+    safeStorageRemove(RETIRED_SYNC_PREVIEW_KEY);
+    const preview = handleRetiredSyncPreviewHash();
     const initial = location.hash.slice(1);
     setView(VIEW_IDS.indexOf(initial) !== -1 ? initial : "home", { fromHash: true });
     if (preview && progress.onboarded) openSettings();

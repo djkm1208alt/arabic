@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is merged (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). Nothing else is built yet. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is merged (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). M22.6, the launch, is in review (§8.1; PR #72): the preview flag is removed and `privacy.html` rewritten; the dashboard check, deleting the test accounts and the live two-device test come after the merge. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -21,7 +21,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). ✅ Merged (§5.5); PR #66 |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only). ✅ Merged (§6.9); PR #68 |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only). ✅ Merged (§7.6); PR #70 |
-| **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes** |
+| **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes**. In review (§8.1); PR #72 |
 
 **Dark launch.** GitHub Pages builds from `main`, so every merge is live. From M22.3 to M22.5 the account panel is shown only when the preview flag is set: `localStorage["learnArabic_syncPreview"] === "1"`, which visiting `#sync-preview` sets. Learners never see accounts that sync only part of their progress. M22.6 removes the flag.
 
@@ -389,6 +389,16 @@ The client is the "MILESTONE 22.5 — EVENTS, SNAPSHOTS, REVIEW STATE" block in 
 - Delete the test accounts made during M22.3–M22.5.
 - **Two-device test (criterion 8)** on the live site: desktop and a phone. Cover sign-up, sign-in on the second device, progress showing up both ways, and offline study on the phone then sync.
 - Close the M22 row in ROADMAP, and set the scope's status to done.
+
+### 8.1 As built (M22.6)
+- **The flag is gone.** Settings always shows the Account group. Showing it calls nothing: signed out, no Supabase request is made until the learner submits the account form, and QA's D6 check (every view, Settings and the account dialog, zero Supabase requests) now runs with no flag at all, on top of the guard on every QA browser context. `isSyncPreview()` and the key are removed; the old key, `learnArabic_syncPreview`, is deleted on load, and an old `#sync-preview` or `#sync-preview-off` link opens Settings and drops the hash. M22.3's flag check is replaced by an M22.6 one (the group shows without a flag; an old link opens Settings, keeping the view's hash; a load with the old key deletes it; showing the group creates no account keys). QA's `authPage()` and the a11y audit's account surfaces no longer set the flag. Signed out, the stored data is still byte-identical to `main` (`tools/signed-out-diff.js`).
+- **`privacy.html`** is rewritten (last updated December 15, 2026): without an account nothing leaves the device; with one, what is stored (email and hashed password, progress, answers, snapshots, a random device ID), where (Supabase, `eu-west-3`, Paris), who can see it, signing out and Delete my account; Supabase joins GitHub Pages under third-party services, and the children's paragraph now says an account needs an email address. Two points differ from the list above, because the list wasn't accurate:
+  - **Retention.** Answers aren't kept "up to 30 days". `sync_push` deletes an answer only when it is older than 30 days *and* covered by the latest snapshot, and a device builds a snapshot in idle work only past 10,000 uncovered answers or once the oldest is 90 days old (`SYNC_COMPACT_EVENTS`, `SYNC_COMPACT_SPAN_MS`; §7.6). The page says answers are summarized while the learner uses the app, at the latest at about 90 days, and that covered answers older than 30 days are then removed. Snapshots are never deleted except with the account, and the page says so.
+  - **Who can read it.** RLS keeps every other user out, but the project's owner has administrator access (the dashboard, the service role). The page says both.
+  - It also says Supabase records request information (IP address, browser) in its logs and with sign-in sessions, as the live tests' auth logs show.
+- **Show password** (asked for by the owner while testing). The password field has a Show / Hide button, 44 px tall, whose name ("Show password" / "Hide password") says what the next press does; it keeps focus. Submitting hides the password again first, so password managers still see a password field.
+- **Checks.** QA 172/172, with two new M22.6 checks (the flag's removal; Show / Hide in both dialogs, including the hide on submit). The a11y audit is clean in both themes at all six widths, the button included. `content:check` is in sync.
+- **After the merge** (the owner's steps): the Supabase dashboard check above; deleting the test accounts (two made on 2026-12-15, plus any from the final test that aren't kept); the two-device test on the live site (criterion 8); then the M22 row and this plan's status.
 
 ---
 
