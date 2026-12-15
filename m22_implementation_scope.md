@@ -1,6 +1,6 @@
 # M22 — Implementation plan (accounts and cross-device sync)
 
-**Status:** Draft for review (2026-12-12). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is merged (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). M22.6, the launch, is in review (§8.1; PR #72): the preview flag is removed and `privacy.html` rewritten; the dashboard check, deleting the test accounts and the live two-device test come after the merge. The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
+**Status:** ✅ Done (2026-12-15). It splits M22 into PRs and records how each is built and checked. M22.1 is done (PR #62). M22.2, the client sync core, is merged (§4.9; PR #65). M22.3, auth and the account panel behind the preview flag, is merged (§5.5; PR #66), and its live test is done. M22.4, the sync loop with sign-out and account deletion, is merged (§6.9; PR #68), and its live test is done. M22.5, events, snapshots and the review state, is merged (§7.6; PR #70); its migration is applied to the live project, and its live test is done (2026-12-15). M22.6, the launch, is merged (§8.1; PRs #72 and #73): accounts are live for everyone, and the final live test is done (2026-12-15). The four questions this plan raised were decided on 2026-12-12 (§11); the scope doc records them as D9, D10, §4.1 and §7.
 
 **Parent:** [m22_student_accounts_scope.md](m22_student_accounts_scope.md) (scope decided 2026-12-07) · [ROADMAP.md](ROADMAP.md) M22. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -21,7 +21,7 @@ M22 touches the server, learner state, the network, and the UI. One PR for all o
 | **M22.3** | Sign-up, sign-in, sign-out over plain `fetch`; the account panel in Settings, behind a preview flag | — | No (preview flag only). ✅ Merged (§5.5); PR #66 |
 | **M22.4** | The sync loop for single values and sets, including the first upload (D5); sign-out (D9) and account deletion (D10) | M22.2, M22.3 | No (preview flag only). ✅ Merged (§6.9); PR #68 |
 | **M22.5** | Events, snapshots, review-state re-fold, compaction | M22.4 | No (preview flag only). ✅ Merged (§7.6); PR #70 |
-| **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes**. In review (§8.1); PR #72 |
+| **M22.6** | Launch: privacy policy, two-device and phone test, flag removed | all | **Yes**. ✅ Merged (§8.1); PRs #72, #73 |
 
 **Dark launch.** GitHub Pages builds from `main`, so every merge is live. From M22.3 to M22.5 the account panel is shown only when the preview flag is set: `localStorage["learnArabic_syncPreview"] === "1"`, which visiting `#sync-preview` sets. Learners never see accounts that sync only part of their progress. M22.6 removes the flag.
 
@@ -398,7 +398,15 @@ The client is the "MILESTONE 22.5 — EVENTS, SNAPSHOTS, REVIEW STATE" block in 
   - It also says Supabase records request information (IP address, browser) in its logs and with sign-in sessions, as the live tests' auth logs show.
 - **Show password** (asked for by the owner while testing). The password field has a Show / Hide button, 44 px tall, whose name ("Show password" / "Hide password") says what the next press does; it keeps focus. Submitting hides the password again first, so password managers still see a password field.
 - **Checks.** QA 172/172, with two new M22.6 checks (the flag's removal; Show / Hide in both dialogs, including the hide on submit). The a11y audit is clean in both themes at all six widths, the button included. `content:check` is in sync.
-- **After the merge** (the owner's steps): the Supabase dashboard check above; deleting the test accounts (two made on 2026-12-15, plus any from the final test that aren't kept); the two-device test on the live site (criterion 8); then the M22 row and this plan's status.
+- **Dashboard check** (the owner, 2026-12-15, after the merge): sign-ups on, Confirm email off, minimum password length and Site URL set. Rate limits stay at Supabase's defaults: sign-ups and sign-ins 30 per 5 minutes per IP, token refreshes 150 per 5 minutes per IP. A class signing in together on one network would share the first.
+- **Test accounts deleted** (2026-12-15, with the owner's OK): the two made that day, by deleting their `auth.users` rows, as `delete_my_account` does. Afterwards every `auth` and `public` table was empty.
+- **Enter in the email field** (found in the live test; PR #73): it moves to the password while that is empty; with a password already filled in (a password manager), it submits.
+- **Live test (criterion 8), 2026-12-15**, on the live site: the desktop (the app's browser pane) and an Android phone.
+  - The owner's account was created on the desktop; the phone signed in to it.
+  - Today's goal: each device counted its own reviews (9 and 17), and both Progress screens showed 26; at the end, 55 on both (9 + 46).
+  - Offline: in airplane mode the phone rated flashcards, and the status said it was offline. With the network back it synced without a tap. All 26 of the phone's answers reached the server (`seq` 7–32), and the desktop pulled them: its review state (6 words) matched a fresh fold of every answer.
+  - Not covered live: answers going from the desktop to the phone (the desktop rated no flashcards). QA covers it, and §7.6's test covered a pull on a phone.
+  - Found, older than M22: the vocabulary quiz (`answerQuiz()`) counts toward today's goal but records no review answer; a flashcard counts when it is flipped but records an answer only when rated.
 
 ---
 
