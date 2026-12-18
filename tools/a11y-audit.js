@@ -84,6 +84,27 @@ const DIALOG_SURFACES = [
         });
     } },
 ];
+// M24.1 — the Search view (reached from the header 🔍, not the main nav) in
+// each of its states, plus the header controls that now carry the 🔍 button.
+const searchState = (q, expand) => async (page) => {
+    await page.evaluate(({ q, expand }) => {
+        setView("search");
+        document.getElementById("searchInput").value = q;
+        searchExpanded = {};
+        renderSearchResults();
+        if (expand) { searchExpanded[expand] = true; renderSearchResults({ keepExpanded: true }); }
+    }, { q, expand });
+};
+const SEARCH_SURFACES = [
+    { name: "header controls (🔍 ⚙️ 🌙)", root: "header .header-controls", open: async () => {} },
+    { name: "search: empty state", root: "#view-search", open: searchState("") },
+    { name: "search: adverbs (note, lessons, grammar, words)", root: "#view-search", open: searchState("adverbs") },
+    { name: "search: house (words with audio, Learn it in / Find it in Vocabulary)", root: "#view-search", open: searchState("house") },
+    { name: "search: listening (skill with Arabic name, every lesson shown)", root: "#view-search", open: searchState("listening", "lessons") },
+    { name: "search: news (In development)", root: "#view-search", open: searchState("news") },
+    { name: "search: future tense (Not in the course yet)", root: "#view-search", open: searchState("future tense") },
+    { name: "search: no results", root: "#view-search", open: searchState("zzqxv") },
+];
 const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;
 const MIN_TARGET_PX = 44;
 const MIN_CONTRAST_NORMAL = 4.5;
@@ -265,12 +286,23 @@ async function main() {
                     localStorage.removeItem("learnArabic_session_v1");
                 });
             }
+
+            for (const surface of SEARCH_SURFACES) {
+                await surface.open(page);
+                await page.waitForSelector(surface.root, { timeout: 5000 });
+                const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: surface.root });
+                checkedTargets += result.targetCount;
+                checkedText += result.textNodeCount;
+                const view = surface.name;
+                for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
+                for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
+            }
         }
     }
 
     await browser.close();
 
-    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces).`);
+    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces + ${SEARCH_SURFACES.length} search surfaces).`);
     if (supabaseRequests.length) {
         console.log(`Supabase requests while signed out (D6): ${supabaseRequests.length} — ${supabaseRequests.join(", ")}`);
         process.exitCode = 1;
