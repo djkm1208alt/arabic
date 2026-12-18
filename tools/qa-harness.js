@@ -32,13 +32,19 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
 const { createSyncServer } = require("./sync-push-mock.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const INDEX_HTML = path.join(ROOT, "index.html");
 const APP_URL = "file://" + INDEX_HTML;
+// A blank page on the app's origin (in Chromium every file: URL shares one
+// localStorage), written in main(): authPage() seeds storage from it.
+const SEED_HTML = path.join(os.tmpdir(), "arabic-qa-seed.html");
+const SEED_URL = pathToFileURL(SEED_HTML).href;
 
 const BREAKPOINTS = [320, 375, 390, 768, 1024, 1280];
 const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress"];
@@ -231,6 +237,7 @@ async function main() {
     // (headless-shell is not present) — launch it explicitly rather than
     // via Playwright's default resolution.
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
+    fs.writeFileSync(SEED_HTML, "<!doctype html><title>QA seed</title>\n");
 
     // M22.3 / D6 — the zero-request guard on every context this battery
     // creates. Signed out, the app must never reach Supabase.
@@ -1228,11 +1235,14 @@ async function main() {
         // Chromium propagates localStorage between tabs asynchronously, so
         // each step first waits for the write to arrive; without that wait
         // two tabs can briefly issue the same HLC (m22_implementation_scope.md §4.9).
-        const page2 = await context.newPage();
-        await page2.goto(APP_URL, { waitUntil: "load" });
+        // Both are new tabs without an init script: gotoApp()'s seed runs at
+        // document start, which can cut `page` off from the other tabs (see
+        // authPage()), and then no write would ever arrive.
+        const tabs = [await context.newPage(), await context.newPage()];
+        for (const tab of tabs) await tab.goto(APP_URL, { waitUntil: "load" });
         const seq = [];
         for (let i = 0; i < 20; i++) {
-            const tab = i % 2 ? page2 : page;
+            const tab = tabs[i % 2];
             if (seq.length) await tab.waitForFunction((v) => localStorage.getItem("learnArabic_hlc_v1") === v, seq[seq.length - 1], { timeout: 5000 });
             seq.push(await tab.evaluate(() => hlcNow(1765500000000)));
         }
@@ -1576,23 +1586,32 @@ async function main() {
     }
 
     // A context whose Supabase traffic goes to `mock` (overriding the guard),
-    // with a returning profile seeded once.
+    // with a returning profile seeded once, before the app's first load.
     // `sessionAfterLoad` stores the session only after the app has booted,
     // so M22.4's boot-time sync doesn't run (the refresh checks drive
     // supabaseRequest() themselves).
+    //
+    // The seed is written by a blank file: page after it has loaded, never by
+    // an init script. In Chromium, a tab whose init script touches storage at
+    // document start is sometimes cut off from the browser's copy (5 contexts
+    // in 60 under load here, none when seeded from a loaded page): its writes
+    // never reach other tabs or the next load, it gets no `storage` events,
+    // and a reload can start with an empty sessionStorage (so a seed-once
+    // flag kept there re-seeds). Checks that reload into a cleared device or
+    // use two tabs failed at random on that. Tabs opened later share this
+    // localStorage, as in a real browser, and aren't seeded again.
     const DEFAULT_SEED = { onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] };
     async function authPage(mock, { session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
         const context = await browser.newContext();
         if (mock) await context.route(SUPABASE_RE, mock.handler);
-        await context.addInitScript(({ session, progress, SESSION_KEY }) => {
-            if (sessionStorage.getItem("qaSeeded")) return;
-            sessionStorage.setItem("qaSeeded", "1");
-            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
-            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        }, { session: sessionAfterLoad ? null : session, progress, SESSION_KEY });
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
+        await page.goto(SEED_URL, { waitUntil: "load" });
+        await page.evaluate(({ session, progress, SESSION_KEY }) => {
+            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
+            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        }, { session: sessionAfterLoad ? null : session, progress, SESSION_KEY });
         await page.goto(APP_URL, { waitUntil: "load" });
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         if (session && sessionAfterLoad) await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [SESSION_KEY, session]);
