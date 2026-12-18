@@ -119,6 +119,21 @@ async function gotoApp(page) {
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
 }
 
+// Seed localStorage once, then load the app. Checks that reload or open a
+// second tab use this, not an init script: Chromium sometimes binds a
+// document that touches storage while it is being created (as an init script
+// does) to a private storage area. A reload then starts from empty
+// sessionStorage, and other tabs never see that document's localStorage
+// writes (fix_m22_qa_flakes_scope.md). The seed is written from an
+// already-loaded file:// document instead. Every file:// page shares the
+// app's storage origin, and manifest.json loads as a page with no scripts.
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
+async function seedThenGoto(page, entries) {
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    await page.evaluate((entries) => { for (const [k, v] of entries) localStorage.setItem(k, v); }, entries);
+    await page.goto(APP_URL, { waitUntil: "load" });
+}
+
 // Every console error is a real error. (Until the fonts were self-hosted,
 // this reconciled the Google Fonts requests this sandbox can't reach; that
 // workaround went with them.) A missing same-origin file, such as a font
@@ -1172,7 +1187,10 @@ async function main() {
 
     await check("M22.2 — HLC: fixed format, monotonic, counter rollover, receive, 24 h skew guard, shared by two tabs", async () => {
         const { context, page } = await freshPage(browser);
-        await gotoApp(page);
+        // Not gotoApp(): its init script could leave this tab on storage the
+        // second tab below never sees (see seedThenGoto).
+        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         const r = await page.evaluate(() => {
             const KEY = "learnArabic_hlc_v1", W = 1765500000000, H = 3600000;
             const reset = (v) => { _hlcLast = null; if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); };
@@ -1576,7 +1594,8 @@ async function main() {
     }
 
     // A context whose Supabase traffic goes to `mock` (overriding the guard),
-    // with a returning profile seeded once.
+    // with a returning profile seeded once (seedThenGoto). Reloads (sign-out,
+    // deletion) and second tabs see the device as the app left it.
     // `sessionAfterLoad` stores the session only after the app has booted,
     // so M22.4's boot-time sync doesn't run (the refresh checks drive
     // supabaseRequest() themselves).
@@ -1584,16 +1603,12 @@ async function main() {
     async function authPage(mock, { session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
         const context = await browser.newContext();
         if (mock) await context.route(SUPABASE_RE, mock.handler);
-        await context.addInitScript(({ session, progress, SESSION_KEY }) => {
-            if (sessionStorage.getItem("qaSeeded")) return;
-            sessionStorage.setItem("qaSeeded", "1");
-            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
-            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        }, { session: sessionAfterLoad ? null : session, progress, SESSION_KEY });
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
-        await page.goto(APP_URL, { waitUntil: "load" });
+        const seed = [["learnArabic_progress_v1", JSON.stringify(progress)]];
+        if (session && !sessionAfterLoad) seed.push([SESSION_KEY, JSON.stringify(session)]);
+        await seedThenGoto(page, seed);
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         if (session && sessionAfterLoad) await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [SESSION_KEY, session]);
         return { context, page, pageErrors };
