@@ -32,19 +32,13 @@
 "use strict";
 
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
-const { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
 const { createSyncServer } = require("./sync-push-mock.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const INDEX_HTML = path.join(ROOT, "index.html");
 const APP_URL = "file://" + INDEX_HTML;
-// A blank page on the app's origin (in Chromium every file: URL shares one
-// localStorage), written in main(): authPage() seeds storage from it.
-const SEED_HTML = path.join(os.tmpdir(), "arabic-qa-seed.html");
-const SEED_URL = pathToFileURL(SEED_HTML).href;
 
 const BREAKPOINTS = [320, 375, 390, 768, 1024, 1280];
 const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress"];
@@ -123,6 +117,21 @@ async function gotoApp(page) {
     });
     await page.goto(APP_URL, { waitUntil: "load" });
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+}
+
+// Seed localStorage once, then load the app. Checks that reload or open a
+// second tab use this, not an init script: Chromium sometimes binds a
+// document that touches storage while it is being created (as an init script
+// does) to a private storage area. A reload then starts from empty
+// sessionStorage, and other tabs never see that document's localStorage
+// writes (fix_m22_qa_flakes_scope.md). The seed is written from an
+// already-loaded file:// document instead. Every file:// page shares the
+// app's storage origin, and manifest.json loads as a page with no scripts.
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
+async function seedThenGoto(page, entries) {
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    await page.evaluate((entries) => { for (const [k, v] of entries) localStorage.setItem(k, v); }, entries);
+    await page.goto(APP_URL, { waitUntil: "load" });
 }
 
 // Every console error is a real error. (Until the fonts were self-hosted,
@@ -237,7 +246,6 @@ async function main() {
     // (headless-shell is not present) — launch it explicitly rather than
     // via Playwright's default resolution.
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
-    fs.writeFileSync(SEED_HTML, "<!doctype html><title>QA seed</title>\n");
 
     // M22.3 / D6 — the zero-request guard on every context this battery
     // creates. Signed out, the app must never reach Supabase.
@@ -1179,7 +1187,10 @@ async function main() {
 
     await check("M22.2 — HLC: fixed format, monotonic, counter rollover, receive, 24 h skew guard, shared by two tabs", async () => {
         const { context, page } = await freshPage(browser);
-        await gotoApp(page);
+        // Not gotoApp(): its init script could leave this tab on storage the
+        // second tab below never sees (see seedThenGoto).
+        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         const r = await page.evaluate(() => {
             const KEY = "learnArabic_hlc_v1", W = 1765500000000, H = 3600000;
             const reset = (v) => { _hlcLast = null; if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); };
@@ -1235,14 +1246,11 @@ async function main() {
         // Chromium propagates localStorage between tabs asynchronously, so
         // each step first waits for the write to arrive; without that wait
         // two tabs can briefly issue the same HLC (m22_implementation_scope.md §4.9).
-        // Both are new tabs without an init script: gotoApp()'s seed runs at
-        // document start, which can cut `page` off from the other tabs (see
-        // authPage()), and then no write would ever arrive.
-        const tabs = [await context.newPage(), await context.newPage()];
-        for (const tab of tabs) await tab.goto(APP_URL, { waitUntil: "load" });
+        const page2 = await context.newPage();
+        await page2.goto(APP_URL, { waitUntil: "load" });
         const seq = [];
         for (let i = 0; i < 20; i++) {
-            const tab = tabs[i % 2];
+            const tab = i % 2 ? page2 : page;
             if (seq.length) await tab.waitForFunction((v) => localStorage.getItem("learnArabic_hlc_v1") === v, seq[seq.length - 1], { timeout: 5000 });
             seq.push(await tab.evaluate(() => hlcNow(1765500000000)));
         }
@@ -1586,20 +1594,11 @@ async function main() {
     }
 
     // A context whose Supabase traffic goes to `mock` (overriding the guard),
-    // with a returning profile seeded once, before the app's first load.
+    // with a returning profile seeded once (seedThenGoto). Reloads (sign-out,
+    // deletion) and second tabs see the device as the app left it.
     // `sessionAfterLoad` stores the session only after the app has booted,
     // so M22.4's boot-time sync doesn't run (the refresh checks drive
     // supabaseRequest() themselves).
-    //
-    // The seed is written by a blank file: page after it has loaded, never by
-    // an init script. In Chromium, a tab whose init script touches storage at
-    // document start is sometimes cut off from the browser's copy (5 contexts
-    // in 60 under load here, none when seeded from a loaded page): its writes
-    // never reach other tabs or the next load, it gets no `storage` events,
-    // and a reload can start with an empty sessionStorage (so a seed-once
-    // flag kept there re-seeds). Checks that reload into a cleared device or
-    // use two tabs failed at random on that. Tabs opened later share this
-    // localStorage, as in a real browser, and aren't seeded again.
     const DEFAULT_SEED = { onboarded: true, emphasis: "both", lessonsCompleted: ["a1-u1-l1"], mastered: ["lex_kitab"] };
     async function authPage(mock, { session = null, progress = DEFAULT_SEED, sessionAfterLoad = false } = {}) {
         const context = await browser.newContext();
@@ -1607,12 +1606,9 @@ async function main() {
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
-        await page.goto(SEED_URL, { waitUntil: "load" });
-        await page.evaluate(({ session, progress, SESSION_KEY }) => {
-            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(progress));
-            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        }, { session: sessionAfterLoad ? null : session, progress, SESSION_KEY });
-        await page.goto(APP_URL, { waitUntil: "load" });
+        const seed = [["learnArabic_progress_v1", JSON.stringify(progress)]];
+        if (session && !sessionAfterLoad) seed.push([SESSION_KEY, JSON.stringify(session)]);
+        await seedThenGoto(page, seed);
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         if (session && sessionAfterLoad) await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [SESSION_KEY, session]);
         return { context, page, pageErrors };
@@ -3011,6 +3007,330 @@ async function main() {
         await B.context.close();
         assert(fail.length === 0, fail.join("\n"));
         assert(errs.length === 0, errs.join(" | "));
+    });
+
+    /* ======================================================================
+       M24.1 — Search (English in, Arabic out). See m24.1_search_scope.md §6.
+       ====================================================================== */
+    // Opens the search view with `q` typed, waits past the 120ms debounce for
+    // the status line to name the query, and returns the page.
+    async function searchFor(page, q) {
+        if (await page.$("#view-search[hidden]")) await page.click("#searchToggle");
+        await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
+        await page.fill("#searchInput", q);
+        await page.waitForFunction((qq) => (document.getElementById("searchStatus").textContent || "").indexOf("“" + qq + "”") !== -1, q, { timeout: 5000 });
+    }
+    // The pure core, for table-driven checks: the first `n` items of a group,
+    // as { id, title, planned }.
+    async function searchTop(page, q, group, n) {
+        return page.evaluate(({ q, group, n }) => {
+            const res = searchRun(q);
+            const g = res.groups.find(x => x.key === group);
+            return (g ? g.items : []).slice(0, n || 1).map(r => {
+                const d = r.doc;
+                const title = d.type === "lesson" ? d.node.title : d.type === "unit" ? d.unit.title
+                    : d.type === "word" ? d.lex.en : d.type === "grammar" ? d.g.name : d.s.name;
+                return { id: d.id, title, planned: !!d.planned, ar: d.type === "word" ? d.lex.ar : d.type === "skill" ? d.s.ar : "" };
+            });
+        }, { q, group, n });
+    }
+
+    await check("M24.1: the 🔍 header button and “/” open Search (#search); the main nav stays at six tabs; the empty state offers four examples", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        assert((await page.$$(".nav-btn")).length === 6, "main nav no longer has exactly six tabs");
+        await page.click("#searchToggle");
+        await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
+        assert(await page.evaluate(() => location.hash === "#search"), "the search view isn't routed at #search");
+        assert(await page.evaluate(() => document.activeElement && document.activeElement.id === "searchInput"), "opening search doesn't focus the input");
+        assert(await page.evaluate(() => document.getElementById("searchToggle").getAttribute("aria-current") === "page"), "the 🔍 button doesn't mark search as current");
+        const chips = await page.$$eval("[data-search-example]", els => els.map(e => e.textContent.trim()));
+        assert(JSON.stringify(chips) === JSON.stringify(["past tense", "numbers", "house", "listening"]), `empty-state examples: ${chips.join(", ")}`);
+        await page.click('[data-search-example="house"]');
+        await page.waitForFunction(() => /“house”/.test(document.getElementById("searchStatus").textContent), null, { timeout: 5000 });
+        // "/" from another view, not while typing
+        await page.click('.nav-btn[data-view="learn"]');
+        await page.waitForSelector("#view-learn:not([hidden])");
+        await page.keyboard.press("/");
+        await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
+        assert(await page.evaluate(() => document.activeElement.id === "searchInput"), "“/” didn't focus the search input");
+        await page.fill("#searchInput", "a/b");
+        assert(await page.inputValue("#searchInput") === "a/b", "typing “/” in the input was swallowed");
+        // Esc clears
+        await page.press("#searchInput", "Escape");
+        assert(await page.inputValue("#searchInput") === "", "Esc didn't clear the query");
+        assert(!!(await page.$("[data-search-example]")), "clearing didn't bring back the empty state");
+        // reload on #search lands on the view
+        await page.reload({ waitUntil: "load" });
+        await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
+        // "/" is ignored mid-lesson (a stray key mustn't end the run)
+        await page.evaluate(() => startCurriculumLesson("a2-verbal-sentence", "learn"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.locator("body").press("/");
+        assert(await page.$("#view-search[hidden]"), "“/” left a lesson in progress");
+        await page.evaluate(() => exitLesson());
+        // "/" is ignored while Settings is open
+        await page.click('.nav-btn[data-view="home"]');
+        await page.click("#settingsToggle");
+        await page.waitForSelector(".modal-overlay", { timeout: 5000 });
+        await page.keyboard.press("/");
+        assert(await page.$("#view-search[hidden]"), "“/” opened search behind the Settings dialog");
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "search open");
+        await context.close();
+    });
+
+    await check("M24.1 §6: fixed English queries put the expected result first, with its Arabic", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const table = [
+            // [query, group, expected first title (exact) or RegExp, expected Arabic (words/skills)]
+            ["house", "words", "house", "بَيْت"],
+            ["past tense", "lessons", "The Verbal Sentence: Past Tense & كَانَ"],
+            ["possession", "lessons", "Possession — “X of Y”"],
+            ["relative clauses", "lessons", "Relative Clauses — الَّذِي / الَّتِي"],
+            ["case endings", "lessons", /^The Case System — First Look/],
+            ["listening", "skills", "Listening", "الِاسْتِمَاع"],
+            ["numbers", "lessons", "Counting 1-10"],
+            ["colors", "lessons", "Colours"],
+            ["colours", "lessons", "Colours"],
+            ["food", "words", "food", "طَعَام"],
+            ["verb forms", "lessons", /^Derived Verb Forms — Form II/],
+            ["telling time", "lessons", "Telling Time"],
+            ["verbal noun", "lessons", "Verbal Nouns (Maṣdar)"],
+            ["who", "lessons", "Relative Clauses — الَّذِي / الَّتِي"],
+            ["idafa", "lessons", "The Genitive Construct (Iḍāfa)"],
+            ["iḍāfa", "lessons", "The Genitive Construct (Iḍāfa)"],
+            ["bayt", "words", "house", "بَيْت"],
+            ["بيت", "words", "house", "بَيْت"],
+            ["بَيْت", "words", "house", "بَيْت"],
+            ["posession", "lessons", "Possession — “X of Y”"],          // one-letter typo
+        ];
+        const fail = [];
+        for (const [q, group, want, ar] of table) {
+            const [top] = await searchTop(page, q, group, 1);
+            const ok = top && (want instanceof RegExp ? want.test(top.title) : top.title === want) && (!ar || top.ar === ar);
+            if (!ok) fail.push(`“${q}” → ${group}[0] = ${top ? top.title + " " + top.ar : "(none)"}, expected ${want}${ar ? " " + ar : ""}`);
+        }
+        // "listening" leads with the Skills group; "house" with Words
+        const firstGroup = (q) => page.evaluate((q) => (searchRun(q).groups[0] || {}).key, q);
+        if (await firstGroup("listening") !== "skills") fail.push("“listening” doesn't lead with the Skills group");
+        if (await firstGroup("house") !== "words") fail.push("“house” doesn't lead with the Words group");
+        // the grammar point carries its Arabic term
+        const gr = await searchTop(page, "possession", "grammar", 2);
+        if (!gr.some(g => g.id === "gr:idafa" && /إِضَافَة/.test(g.title))) fail.push("“possession” doesn't list the iḍāfa grammar point with إِضَافَة");
+        // the rendered list agrees with the core: house → بَيْت → Learn it in: First Arabic Words
+        await searchFor(page, "house");
+        const first = await page.$eval("#searchResults .search-item", el => ({
+            ar: (el.querySelector(".search-word-ar") || {}).textContent, link: (el.querySelector(".search-link") || {}).textContent,
+            audio: !!el.querySelector(".audio-control") }));
+        if (first.ar !== "بَيْت" || !/Learn it in: First Arabic Words/.test(first.link || "") || !first.audio)
+            fail.push(`rendered “house” result: ${JSON.stringify(first)}`);
+        assert(fail.length === 0, fail.join("\n"));
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M24.1 §4.6: the crosswalk — present perfect's note and the past-tense lesson; adverbs lists all three roles; future tense says “Not in the course yet”", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await searchFor(page, "present perfect");
+        const note = await page.$eval("#searchResults .search-note", el => el.textContent);
+        assert(/Arabic has no separate present perfect/.test(note), `present perfect note: ${note}`);
+        const [pp] = await searchTop(page, "present perfect", "lessons", 1);
+        assert(pp && pp.title === "The Verbal Sentence: Past Tense & كَانَ", `present perfect → ${pp && pp.title}`);
+        const firstGroup = await page.$eval("#searchResults .search-group", el => el.dataset.searchGroup);
+        assert(firstGroup === "lessons", `present perfect: first group is ${firstGroup}`);
+
+        const adv = await page.evaluate(() => {
+            const res = searchRun("adverbs");
+            const ids = (k) => ((res.groups.find(g => g.key === k) || { items: [] }).items).filter(r => r.xw).map(r => r.doc.id);
+            return { notes: res.notes.map(n => n.note), grammar: ids("grammar"), lessons: ids("lessons") };
+        });
+        for (const g of ["gr:maful-fihi", "gr:hal", "gr:maful-mutlaq"]) assert(adv.grammar.includes(g), `adverbs: grammar ${g} missing`);
+        const teach = await page.evaluate(() => ["gr:maful-fihi", "gr:hal", "gr:maful-mutlaq"].map(g =>
+            CURRICULUM.lessons.filter(l => (l.objectives || []).includes(g)).map(l => l.id)));
+        teach.forEach((ids, i) => assert(ids.some(id => adv.lessons.includes(id)), `adverbs: no lesson for role ${i + 1} (${ids.join(", ")})`));
+        assert(/no single adverb class/.test(adv.notes.join(" ")), "adverbs: note missing");
+
+        await searchFor(page, "future tense");
+        const fut = await page.$eval("#searchResults", el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
+        assert(/Not in the course yet/.test(fut.text), "future tense: no “Not in the course yet”");
+        assert(fut.buttons === 0, `future tense: ${fut.buttons} button(s) on a known gap`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "crosswalk");
+        await context.close();
+    });
+
+    await check("M24.1: planned content shows “In development” with no Start button (Reading the News, He, She, They)", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await searchFor(page, "news");
+        const unit = await page.$eval('#searchResults [data-search-id="b2-u4"]', el => ({
+            text: el.textContent, buttons: el.querySelectorAll("button").length, dashed: el.classList.contains("is-planned") }));
+        assert(/Reading the News/.test(unit.text) && /In development/.test(unit.text), `news: ${unit.text}`);
+        assert(unit.buttons === 0 && unit.dashed, "a planned unit has a button or isn't marked planned");
+        await searchFor(page, "pronouns");
+        const pl = await page.$eval('#searchResults [data-search-id="a1-pronouns"]', el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
+        assert(/In development/.test(pl.text) && pl.buttons === 0, `planned lesson: ${pl.text}`);
+        // openable results rank above planned ones when neither is a crosswalk target
+        const order = await page.evaluate(() => {
+            const g = searchRun("news").groups.find(x => x.key === "lessons");
+            return g.items.map(r => !!r.doc.planned);
+        });
+        assert(order.indexOf(false) === -1 || order.indexOf(true) > order.lastIndexOf(false), "a planned result ranked above an openable one");
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M24.1: results follow the M28 emphasis (a Quranic-track word hides on the General track, and the reverse)", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const has = (q, id) => page.evaluate(({ q, id }) => searchRun(q).groups.some(g => g.items.some(r => r.doc.id === id)), { q, id });
+        assert(await has("prayer niche", "lex:pla-22"), "both: the Quranic-track word is missing");
+        assert(await has("letter message", "lex:obj-10"), "both: the General-track word is missing");
+        await page.evaluate(() => setEmphasis("general", { silent: true }));
+        assert(!(await has("prayer niche", "lex:pla-22")), "general: a Quranic-track word still shows");
+        assert(await has("letter message", "lex:obj-10"), "general: the General-track word is missing");
+        await page.evaluate(() => setEmphasis("quranic", { silent: true }));
+        assert(await has("prayer niche", "lex:pla-22"), "quranic: the Quranic-track word is missing");
+        assert(!(await has("letter message", "lex:obj-10")), "quranic: a General-track word still shows");
+        // the lesson list filter matches Learn's: every lesson search can return is one Learn shows
+        const mismatch = await page.evaluate(() => {
+            const res = searchRun("a");   // falls back to every token "a" — and the crosswalk; use a broad word instead
+            const broad = searchRun("reading");
+            return (broad.groups.find(g => g.key === "lessons") || { items: [] }).items
+                .filter(r => r.doc.type === "lesson" && !isVisibleUnderEmphasis(emphasisOfLesson(r.doc.id))).map(r => r.doc.id);
+        });
+        assert(mismatch.length === 0, `lessons Learn hides came back in search: ${mismatch.join(", ")}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M24.1: open a lesson from search, exit, and land back on search with the query and results intact", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await searchFor(page, "past tense");
+        await page.click('#searchResults [data-search-lesson="a2-verbal-sentence"].pill');
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.evaluate(() => exitLesson());
+        await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
+        assert(await page.inputValue("#searchInput") === "past tense", "the query was lost");
+        assert(!!(await page.$('#searchResults [data-search-lesson="a2-verbal-sentence"]')), "the results were lost");
+        // a word with no lesson opens Vocabulary → Word Bank on that word
+        await searchFor(page, "prayer niche");
+        await page.click('#searchResults [data-search-vocab="lex:pla-22"]');
+        await page.waitForSelector("#view-vocabulary:not([hidden])", { timeout: 5000 });
+        const sel = await page.evaluate(() => ({ mode, id: selectedVocabId, detail: document.getElementById("wordBankDetail").textContent }));
+        assert(sel.mode === "wordbank" && sel.id === "pla-22" && /مِحْرَاب/.test(sel.detail), `Find it in Vocabulary: ${JSON.stringify(sel).slice(0, 200)}`);
+        // no result: the message, and Browse Learn works
+        await searchFor(page, "zzqxv");
+        const none = await page.$eval("#searchResults", el => el.textContent);
+        assert(/Nothing matches “zzqxv”\. Try one simpler word/.test(none), `no-result message: ${none}`);
+        await page.click("[data-search-learn]");
+        await page.waitForSelector("#view-learn:not([hidden])", { timeout: 5000 });
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "search round trip");
+        await context.close();
+    });
+
+    await check("M24.1: search is read-only — no progress write, no interaction, no daily-goal count, no request leaves the app", async () => {
+        const { context, page, pageErrors, externalRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        const snap = () => page.evaluate(() => {
+            const o = {};
+            for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
+            return JSON.stringify(o) + "|" + todaysGoalCount();
+        });
+        await page.click("#searchToggle");
+        await page.waitForSelector("#view-search:not([hidden])");
+        const before = await snap();
+        for (const q of ["house", "adverbs", "present perfect", "listening", "news", "بيت", "posession", "zzqxv"]) {
+            await searchFor(page, q);
+            const more = await page.$("[data-search-more]");
+            if (more) await more.click();
+        }
+        assert(await snap() === before, "searching changed localStorage or the daily goal");
+        assert(externalRequestUrls.length === 0, `search made requests: ${externalRequestUrls.join(", ")}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M24.1 §4.7: everything in the course is findable by its own name — every lesson and unit by title, every word by its English, every grammar point and skill by name", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const misses = await page.evaluate(() => {
+            const out = [];
+            const found = (q, id) => searchRun(q).groups.some(g => g.items.some(r => r.doc.id === id));
+            CURRICULUM.lessons.forEach(l => { if (!found(l.title, l.id)) out.push(`lesson ${l.id} “${l.title}”`); });
+            CURRICULUM.units.filter(u => !CURRICULUM.lessons.some(l => l.unitId === u.id))
+                .forEach(u => { if (!found(u.title, u.id)) out.push(`unit ${u.id} “${u.title}”`); });
+            LEXEMES.forEach(l => { if (!found(l.en, l.id)) out.push(`word ${l.id} “${l.en}”`); });
+            GRAMMAR_POINTS.forEach(g => { if (!found(g.name, g.id)) out.push(`grammar ${g.id}`); });
+            SKILLS.forEach(s => { if (!found(s.name, s.id) || !found(s.ar, s.id)) out.push(`skill ${s.id}`); });
+            // every crosswalk target resolves to something search can show
+            (CONTENT.searchTerms || []).forEach(e => e.targets.forEach(t => {
+                if (!searchIndex.byId.has(t) && !CURRICULUM.units.some(u => u.id === t)) out.push(`crosswalk ${e.id} → ${t}`);
+            }));
+            return out;
+        });
+        assert(misses.length === 0, `${misses.length} not findable:\n${misses.slice(0, 20).join("\n")}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M24.1: “Show all” reveals the rest of a group and moves focus to the first new result", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await searchFor(page, "numbers");
+        const before = await page.$$eval('[data-search-group="words"] .search-item', els => els.length);
+        await page.click('[data-search-more="words"]');
+        const after = await page.$$eval('[data-search-group="words"] .search-item', els => els.length);
+        const total = await page.evaluate(() => searchRun("numbers").groups.find(g => g.key === "words").items.length);
+        assert(before === 4 && after === total && after > before, `words: ${before} → ${after} of ${total}`);
+        const focusIn = await page.evaluate((i) => {
+            const item = document.querySelectorAll('[data-search-group="words"] .search-item')[i];
+            return !!item && item.contains(document.activeElement);
+        }, before);
+        assert(focusIn, "focus didn't move to the first newly shown result");
+        assert(!(await page.$('[data-search-more="words"]')), "the Show all button stayed");
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    for (const width of BREAKPOINTS) {
+        await check(`M24.1: no horizontal overflow on Search at ${width}px (empty, results, crosswalk note, no results)`, async () => {
+            const { context, page } = await freshPage(browser);
+            await page.setViewportSize({ width, height: 900 });
+            await gotoApp(page);
+            await page.click("#searchToggle");
+            await page.waitForSelector("#view-search:not([hidden])");
+            for (const q of ["", "adverbs", "house", "listening", "future tense", "zzqxv"]) {
+                if (q) await searchFor(page, q);
+                const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+                assert(overflow <= 1, `“${q}” @ ${width}px: horizontal overflow of ${overflow}px`);
+            }
+            await context.close();
+        });
+    }
+
+    await check("M24.1: Arabic in search results is tagged (lang=\"ar\" dir=\"rtl\", or isolated inside English)", async () => {
+        const { context, page } = await freshPage(browser);
+        await gotoApp(page);
+        const offenders = [];
+        for (const q of ["adverbs", "house", "listening", "possession", "case endings"]) {
+            await searchFor(page, q);
+            offenders.push(...await page.evaluate(() => {
+                const found = [];
+                const walker = document.createTreeWalker(document.getElementById("searchResults"), NodeFilter.SHOW_TEXT);
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (!/[؀-ۿ]/.test(node.textContent)) continue;
+                    const host = node.parentElement.closest('[lang|="ar"]');
+                    if (!host) found.push(node.textContent.trim().slice(0, 40));
+                }
+                return found;
+            }));
+        }
+        assert(offenders.length === 0, `untagged Arabic: ${offenders.slice(0, 10).join(" | ")}`);
+        await context.close();
     });
 
     await browser.close();
