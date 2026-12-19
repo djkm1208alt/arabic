@@ -2109,7 +2109,7 @@
       "unitId": "b1-u1",
       "order": 1,
       "title": "Derived Verb Forms — Form II (فَعَّلَ)",
-      "blurb": "The doubled-middle-consonant pattern, already sitting in جَرَّبَ (\"to try\") — Form II's causative/intensive meaning tendency.",
+      "blurb": "A doubled middle letter, already in جَرَّبَ (\"to try\") — usually causative: دَرَسَ \"to study\" → دَرَّسَ \"to teach\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2117,19 +2117,33 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-30",
+        "gr:form-ii",
         "gr:derived-verb-forms",
-        "txt:gram-form2-jarraba"
+        "lex:ver-30",
+        "lex:ver-43",
+        "lex:ver-45",
+        "lex:ver-46",
+        "lex:ver-44",
+        "txt:gram-form2-jarraba",
+        "txt:gram-form2-darrasa",
+        "txt:gram-form2-allama",
+        "txt:gram-form2-kallama",
+        "txt:gram-form2-nazzala",
+        "txt:quran-hijr-9-form2"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-ii"
+      "source": "steps:b1-derived-forms-ii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme II (فَعَّلَ)",
+        "blurb": "Une lettre du milieu redoublée, déjà dans جَرَّبَ (« essayer ») — le plus souvent causative : دَرَسَ « étudier » → دَرَّسَ « enseigner »."
+      }
     },
     {
       "id": "b1-derived-forms-iii",
       "unitId": "b1-u1",
       "order": 2,
       "title": "Derived Verb Forms — Form III (فَاعَلَ)",
-      "blurb": "The long-alif-after-the-first-letter pattern, already sitting in سَافَرَ (\"to travel\") — Form III's reciprocal/effort-toward-someone meaning tendency.",
+      "blurb": "A long ā after the first letter, already in سَافَرَ (\"to travel\") — usually aiming the action at someone: سَاعَدَ \"to help\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2137,19 +2151,31 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-26",
+        "gr:form-iii",
         "gr:derived-verb-forms",
-        "txt:gram-form3-safara"
+        "lex:ver-26",
+        "lex:ver-47",
+        "lex:ver-49",
+        "lex:ver-48",
+        "txt:gram-form3-safara",
+        "txt:gram-form3-saada",
+        "txt:gram-form3-hajara",
+        "txt:gram-form3-baraka",
+        "txt:quran-isra-1-form3"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-iii"
+      "source": "steps:b1-derived-forms-iii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme III (فَاعَلَ)",
+        "blurb": "Un ā long après la première lettre, déjà dans سَافَرَ (« voyager ») — qui dirige le plus souvent l'action vers quelqu'un : سَاعَدَ « aider »."
+      }
     },
     {
       "id": "b1-derived-forms-iv",
       "unitId": "b1-u1",
       "order": 3,
       "title": "Derived Verb Forms — Form IV (أَفْعَلَ)",
-      "blurb": "The أَ-prefix pattern, already sitting in أَرَادَ (\"to want\") and أَغْلَقَ (\"to close\") — Form IV's causative meaning tendency.",
+      "blurb": "أَ in front, already in أَرَادَ (\"to want\") and أَغْلَقَ (\"to close\") — usually causative, and gone again in the present: يُرْسِلُ.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2157,20 +2183,32 @@
         "reading"
       ],
       "objectives": [
+        "gr:form-iv",
+        "gr:derived-verb-forms",
         "lex:ver-16",
         "lex:ver-20",
-        "gr:derived-verb-forms",
-        "txt:gram-form4-aghlaqa"
+        "lex:ver-50",
+        "lex:ver-52",
+        "lex:ver-51",
+        "txt:gram-form4-aghlaqa",
+        "txt:gram-form4-akhbara",
+        "txt:gram-form4-arsala",
+        "txt:gram-form4-anzala",
+        "txt:quran-qadr-1-form4"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-iv"
+      "source": "steps:b1-derived-forms-iv",
+      "fr": {
+        "title": "Formes verbales dérivées — forme IV (أَفْعَلَ)",
+        "blurb": "أَ devant, déjà dans أَرَادَ (« vouloir ») et أَغْلَقَ (« fermer ») — le plus souvent causative, et disparu à nouveau au présent : يُرْسِلُ."
+      }
     },
     {
       "id": "b1-derived-forms-v",
       "unitId": "b1-u1",
       "order": 4,
       "title": "Derived Verb Forms — Form V (تَفَعَّلَ)",
-      "blurb": "تَ added to Form II's own pattern, already sitting in تَكَلَّمَ (\"to speak\") — Form V's reflexive meaning tendency.",
+      "blurb": "تَ on Form II's doubled pattern, already in تَكَلَّمَ (\"to speak\") — turning the action back on the subject: عَلَّمَ \"to teach\" → تَعَلَّمَ \"to learn\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2178,17 +2216,29 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-06",
+        "gr:form-v",
         "gr:derived-verb-forms",
-        "txt:gram-form5-takallama"
+        "lex:ver-06",
+        "lex:ver-53",
+        "lex:ver-55",
+        "lex:ver-54",
+        "txt:gram-form5-takallama",
+        "txt:gram-form5-taallama",
+        "txt:gram-form5-tadhakkara",
+        "txt:gram-form5-tawakkala",
+        "txt:quran-imran-160-form5"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-v"
+      "source": "steps:b1-derived-forms-v",
+      "fr": {
+        "title": "Formes verbales dérivées — forme V (تَفَعَّلَ)",
+        "blurb": "تَ sur le schème redoublé de la forme II, déjà dans تَكَلَّمَ (« parler ») — qui retourne l'action vers le sujet : عَلَّمَ « enseigner » → تَعَلَّمَ « apprendre »."
+      }
     },
     {
       "id": "b1-derived-forms-vi",
       "unitId": "b1-u1",
-      "order": 5,
+      "order": 6,
       "title": "Derived Verb Forms — Form VI (تَفَاعَلَ)",
       "blurb": "تَ added to Form III's own pattern, in the new word تَكَاتَبَ (\"to correspond\") — Form VI's reciprocal meaning tendency.",
       "level": "B1",
@@ -2208,9 +2258,9 @@
     {
       "id": "b1-derived-forms-vii",
       "unitId": "b1-u1",
-      "order": 6,
+      "order": 7,
       "title": "Derived Verb Forms — Form VII (اِنْفَعَلَ)",
-      "blurb": "The اِنْ-prefix pattern, in the new pair اِنْفَتَحَ/اِنْغَلَقَ (\"to open/close by itself\") — Form VII never takes a human subject.",
+      "blurb": "The اِنْ-prefix pattern, in the new pair اِنْفَتَحَ/اِنْغَلَقَ (\"to open/close by itself\") — Form VII never takes an object or names a doer.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2229,7 +2279,7 @@
     {
       "id": "b1-derived-forms-viii",
       "unitId": "b1-u1",
-      "order": 7,
+      "order": 8,
       "title": "Derived Verb Forms — Form VIII (اِفْتَعَلَ)",
       "blurb": "A ت infixed after the first root letter, already sitting in اِشْتَرَى (\"to buy\") — Form VIII's middle-voice/reflexive meaning tendency.",
       "level": "B1",
@@ -2249,7 +2299,7 @@
     {
       "id": "b1-derived-forms-x",
       "unitId": "b1-u1",
-      "order": 8,
+      "order": 9,
       "title": "Derived Verb Forms — Form X (اِسْتَفْعَلَ)",
       "blurb": "The اِسْتَ-prefix pattern, already sitting in اِسْتَيْقَظَ (\"to wake up\") — Form X's \"seek/consider X\" meaning tendency, and a closing review across all eight forms taught so far.",
       "level": "B1",
@@ -2265,6 +2315,32 @@
       ],
       "status": "available",
       "source": "steps:b1-derived-forms-x"
+    },
+    {
+      "id": "b1-derived-forms-checkpoint",
+      "unitId": "b1-u1",
+      "order": 5,
+      "title": "Checkpoint — Derived Verb Forms II to V",
+      "blurb": "Tell Forms II to V apart on sight and pick the right one in a sentence: 8 questions, a matching round and two sentences.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:form-ii",
+        "gr:form-iii",
+        "gr:form-iv",
+        "gr:form-v",
+        "gr:derived-verb-forms"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-forms-checkpoint",
+      "fr": {
+        "title": "Point d'étape — formes verbales dérivées II à V",
+        "blurb": "Distinguer les formes II à V au premier coup d'œil et choisir la bonne dans une phrase : 8 questions, une série d'associations et deux phrases."
+      }
     },
     {
       "id": "b1-relative-clauses",

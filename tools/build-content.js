@@ -497,6 +497,27 @@ function load() {
                             errors.push(`lesson ${L.id}: step[${j}] role-pattern token role "${tk.role}" is not topic|doer|receiver|description`);
                     }
                 }
+                // M28-B9 — an authored quiz step (its first data-lesson use): a
+                // non-empty questions[], each with a prompt and at least two
+                // options, unique labels (renderMCQ finds the right answer by its
+                // label) and exactly one correct. A question's optional
+                // `_objectId` — and a practice-choice step's — must resolve, so
+                // the answer is logged against a real object.
+                if (s && s.type === "quiz") {
+                    if (!Array.isArray(s.questions) || !s.questions.length) errors.push(`lesson ${L.id}: step[${j}] quiz needs a non-empty questions[]`);
+                    else s.questions.forEach((q, k) => {
+                        const at = `lesson ${L.id}: step[${j}] quiz question[${k}]`;
+                        if (!q || !String(q.prompt || "").trim()) errors.push(`${at} needs a prompt`);
+                        const opts = q && Array.isArray(q.options) ? q.options : [];
+                        if (opts.length < 2) errors.push(`${at} needs at least two options`);
+                        if (opts.some(o => !o || !String(o.label || "").trim())) errors.push(`${at} has an option with an empty label`);
+                        if (new Set(opts.map(o => o && o.label)).size !== opts.length) errors.push(`${at} has duplicate option labels`);
+                        if (opts.filter(o => o && o.correct === true).length !== 1) errors.push(`${at} must have exactly one correct option`);
+                        if (q && q._objectId != null && !allIds.has(q._objectId)) errors.push(`${at} _objectId "${q._objectId}" does not resolve`);
+                    });
+                }
+                if (s && s.type === "practice-choice" && s._objectId != null && !allIds.has(s._objectId))
+                    errors.push(`lesson ${L.id}: step[${j}] practice-choice _objectId "${s._objectId}" does not resolve`);
                 if (s && s.fromObjectives && !FROM_OBJECTIVES_OK.has(s.type))
                     errors.push(`lesson ${L.id}: step[${j}] "fromObjectives" is only valid on ${[...FROM_OBJECTIVES_OK].join(" / ")}`);
                 // M28 — a step may carry its own emphasisTag (else it inherits the lesson's).
