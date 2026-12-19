@@ -43,7 +43,7 @@ A new helper, `seedThenGoto(page, entries)`, next to `gotoApp()`. It navigates t
 
 Not changed, deliberately:
 
-- **`gotoApp()`** (used by most checks) still seeds from an init script on every load. Single-tab checks don't care which storage area a document gets, and some may rely on a reload re-seeding the profile. Changing it would widen this fix for no observed failure. New checks that open a second tab, or need data to survive a reload, should use `seedThenGoto()`. The helper's comment says so.
+- **`gotoApp()`** (used by most checks) still seeds from an init script on every load. Single-tab checks don't care which storage area a document gets, and some may rely on a reload re-seeding the profile. Changing it would widen this fix for no observed failure. New checks that open a second tab, or need data to survive a reload, should use `seedThenGoto()`. The helper's comment says so. *(Since changed: see "Follow-up: `gotoApp()`" below.)*
 - **No assertion, timeout or retry** was relaxed or added. Longer timeouts couldn't help: the data was in the wrong storage area, not late.
 - **Serving the harness over `http://127.0.0.1`** avoided the split in a quick trial, but it was rejected. Over localhost the app registers its service worker (`index.html`, "serviceWorker" block), whose fetches bypass Playwright's Supabase route mocks. Every "no request leaves the app" assertion also keys on `file:`. That is a much larger change than the bug needs.
 
@@ -56,3 +56,39 @@ The two-tab checks (M22.3 refresh `(g)` and "another tab signing out…") used t
 - `node tools/qa-harness.js --grep M22`: 14 consecutive runs, 37/37 each (518 check runs, 0 failures). Eight of them ran as parallel pairs to add CPU load. `main`: 7 failures in 3 runs.
 - `npm run qa`: 190/190, twice.
 - `npm run content:check`: in sync. `node tools/lint-fixtures.js`: all behave. `node tools/a11y-audit.js`: clean.
+
+## Follow-up: `gotoApp()`
+
+**Status:** Implemented. Harness-only: `index.html` and `content/*.json` are untouched, and no existing assertion, timeout or retry was relaxed.
+
+### Why it needed changing after all
+
+Leaving `gotoApp()` on its init script was safe for checks that stay in one document. It wasn't safe for a check that writes storage and then reloads or navigates. If the tab was cut off, the write stayed in that one document. The next load never had it, and an assertion about what the app did with it could pass without testing anything. The clearest case was **"M22.6: … the retired flag is deleted"**. It sets `learnArabic_syncPreview`, loads the app fresh, then asserts `flag === null`. From a cut-off tab the flag never reached the browser, so `null` held whether the app deleted it or not. The init script's re-seed on every load also hid this: the fresh load always came up onboarded, so the check couldn't fail the other way either.
+
+This was shown, not just argued. Each scratch run gave the app document a private in-memory `localStorage`, as a cut-off tab has. The old M22.6 and "mid-lesson reload" checks still passed. The new ones fail and name the cause, e.g. "the preview flag, before the fresh load: the browser's storage holds {"learnArabic_syncPreview":null}, not {"learnArabic_syncPreview":"1"}".
+
+### What changed
+
+- **`gotoApp()`** seeds `{ onboarded: true, emphasis: "both" }` with `seedThenGoto()`, once, before the first load, the same way `authPage()` does. `seedThenGoto()` now does nothing when `localStorage` itself throws, as in a `freshPage({ blockStorage })` context. That keeps the two storage-blocked checks working as they did with the old init script's `try`/`catch`. A failed `setItem` still fails the check.
+- **Reloads and same-tab `goto`s** now load storage as the app left it, as on a real device, instead of being re-seeded. Onboarding still never intercepts, because the app saves `onboarded: true` itself at boot. Every check that reloads or navigates after `gotoApp()` was reviewed:
+  - "mid-lesson reload does not crash": confirms the reload is a returning learner's, see below.
+  - "M22.6: … the retired flag is deleted": see below.
+  - "M24.1: the 🔍 header button …" reloads on `#search`. It writes nothing first (search persists nothing), and it clicks through Settings afterwards, so a re-shown onboarding overlay would fail it, not pass it.
+  - "stale #lesson hash …" doesn't use `gotoApp()`, runs no init script and writes no storage. It is unchanged.
+  - The M22.6 `#sync-preview` step before the flag is a same-document hash change, not a load.
+- **New `assertStored(context, expected, label)`** reads the browser's own copy of localStorage from a new blank tab in the context. It waits up to 5 s, as the other cross-tab waits do, because tabs share localStorage asynchronously. The writing document can't do this check itself: it reads its own writes back even when they never left it.
+  - **M22.6** confirms the flag is in the browser's storage before the fresh load, and gone from it afterwards. So the deletion is now proven against storage the next load really reads.
+  - **"mid-lesson reload"** confirms the profile the app saved is in the browser's storage before the reload. After the reload it asserts `progress.onboarded` and no onboarding dialog. So the reload is tested from the learner's saved state, which the old re-seed always overwrote.
+- **The HLC check** uses `gotoApp()` again in place of its hand-rolled `seedThenGoto()` call. That call existed only to dodge `gotoApp()`'s init script.
+
+### Left as is
+
+The "M28 — first-run onboarding" check still runs a page init script that removes `learnArabic_progress_v1` before load. In a fresh context nothing is there to remove. The check reads only in-memory state in one document, so a cut-off tab can't change its result.
+
+### Proof
+
+- `npm run qa`: 3 runs in a row, then 12 runs four at a time for CPU load, 190/190 each (2,850 check runs, 0 failures). `main` before the change: 190/190.
+- The touched checks on their own (`--grep`): mid-lesson reload, M22.6 Account group, HLC, localStorage-throwing resilience, stale `#lesson` hash, app loads, M24.1 search open, M28 Settings: all pass.
+- The cut-off simulations above: the old checks pass, the new ones fail with the cause.
+- `node tools/a11y-audit.js`: clean. `npm run content:check`: in sync.
+- Run with the cloud sandbox's preinstalled Playwright 1.63.0 and its Chromium. `package.json` pins 1.56.1, which wasn't installed there.
