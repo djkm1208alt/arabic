@@ -19,7 +19,8 @@
     "txt:gram-form3-safara",
     "txt:gram-form3-saada",
     "txt:gram-form3-hajara",
-    "txt:gram-form3-baraka"
+    "txt:gram-form3-baraka",
+    "txt:quran-isra-1-form3"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -93,6 +94,12 @@
           "translit": "hājara n-nabiyyu min makkata ilā l-madīnati",
           "english": "The Prophet emigrated from Makkah to Madinah.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الَّذِي بَارَكْنَا حَوْلَهُ",
+          "translit": "alladhī bāraknā ḥawlahu",
+          "english": "[the Farthest Mosque,] whose surroundings We have blessed (Qur'an 17:1)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -135,7 +142,8 @@
             }
           },
           "quranic": {
-            "arabicPrompt": "بَارَكَ",
+            "arabicPrompt": "الَّذِي بَارَكْنَا حَوْلَهُ",
+            "prompt": "Which form is بَارَكْنَا (\"We blessed\") in this verse?",
             "options": [
               {
                 "label": "Form III — فَاعَلَ",
@@ -150,9 +158,10 @@
                 "correct": false
               }
             ],
-            "explanation": "بَارَكَ has a long ā after its first letter — Form III. Its root ب-ر-ك also gives بَرَكَة, \"blessing\".",
+            "explanation": "بَارَكْنَا is بَارَكَ with نَا, \"we\". It has a long ā after its first letter, so it is Form III. Its root ب-ر-ك also gives بَرَكَة, \"blessing\".",
             "fr": {
-              "explanation": "بَارَكَ a un ā long après sa première lettre — forme III. Sa racine ب-ر-ك donne aussi بَرَكَة, « bénédiction »."
+              "prompt": "À quelle forme appartient بَارَكْنَا (« Nous avons béni ») dans ce verset ?",
+              "explanation": "بَارَكْنَا, c'est بَارَكَ avec نَا, « nous ». Il a un ā long après sa première lettre : c'est la forme III. Sa racine ب-ر-ك donne aussi بَرَكَة, « bénédiction »."
             }
           },
           "both": {

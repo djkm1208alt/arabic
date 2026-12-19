@@ -1,8 +1,9 @@
 # M28-B9 — B1 Unit 1 expansion: Derived Verb Forms II–X, deeper, with exams and the dual-track layer
 
-**Status:** ✅ Approved 2026-12-19: the user took every §10 recommendation ("Use recommendations"). That means two PRs; per-form grammar objects; the §5.2 verb list as drafted (اِهْتَدَى, اِنْفَطَرَ, بَارَكَ); exams as in §5.5; provisional French; no Smart Nudges. **Verses (§10.4) are held:** none is built until the user has checked it against a muṣḥaf. **PR A** (corrections, Forms II–V, checkpoint) is built on branch `claude/m28b9-b1-u1-expansion-a`, awaiting review: QA and the a11y audit clean, with 4 new QA checks (every `b1-u1` lesson walked under each emphasis; a lesson check's scoring and logging). **PR B** (Forms VI–X, root families, the present tense, the unit test) comes next. Three adjustments made while building:
+**Status:** ✅ Approved 2026-12-19: the user took every §10 recommendation ("Use recommendations"). That means two PRs; per-form grammar objects; the §5.2 verb list as drafted (اِهْتَدَى, اِنْفَطَرَ, بَارَكَ); exams as in §5.5; provisional French; no Smart Nudges. **Verses (§10.4) are held:** none is built until the user has checked it against a muṣḥaf. The user checked the II–V verses (15:9, 17:1, 97:1, 3:160) and the PR A Arabic on 2026-12-19; those verses are in PR A, and VI–X wait for PR B. **PR A** (corrections, Forms II–V, checkpoint) is built on branch `claude/m28b9-b1-u1-expansion-a`, awaiting review: QA and the a11y audit clean, with 4 new QA checks (every `b1-u1` lesson walked under each emphasis; a lesson check's scoring and logging). **PR B** (Forms VI–X, root families, the present tense, the unit test) comes next. Four adjustments made while building:
 - **PR A adds only the II–V verbs** (13 of the 25); the VI–X verbs land with their lessons in PR B, so no verb appears in flashcards before its lesson exists.
-- **نَزَّلَ is glossed "to send down", not "to send down (in stages)".** The "in stages" reading of Form II is common in learner materials but unreliable: the Qur'an itself uses نُزِّلَ for sending down "all at once" (25:32). Its lexeme note says instead that نَزَّلَ and أَنْزَلَ mean much the same.
+- **نَزَّلَ is glossed "to send down (Form II)", not "to send down (in stages)".** The "in stages" reading of Form II is common in learner materials but unreliable: the Qur'an itself uses نُزِّلَ for sending down "all at once" (25:32). Its lexeme note says instead that نَزَّلَ and أَنْزَلَ mean much the same. Because their English is the same, each gloss names its form (أَنْزَلَ is "to send down, to reveal (Form IV)"); otherwise a vocabulary quiz could offer both as answers to one word, and only the form tells them apart.
+- **The Form V verse (3:160) is for reading only.** Its verb فَلْيَتَوَكَّلْ is a command form, which §2 keeps out of drills. The II–IV verses also become the Quranic version of each lesson's "which form is this?" question.
 - **A deepened lesson has 8 steps, not "about 9":** the 8 listed in §5.4. Form IV's cloze drills its present tense rather than Form I against Form IV, because the Form I partners (خَبَرَ, رَسَلَ) are not everyday verbs.
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u1`, which shipped in M21 batches 11–12 ([m21b11-12_b1_derived_verb_forms_recovery_scope.md](m21b11-12_b1_derived_verb_forms_recovery_scope.md)). The number is m28b9 because m28b8 stays reserved for the three B2 skill units. It reuses all the m28 machinery: the payload selector, per-track `variants`, track-tagged reading items, the dual-label convention and `cloze`/`match`/`build`.
 
@@ -69,9 +70,9 @@ There is no pack for B1. Every string is authored from the app's leveled lexicon
 
 | Form | General | Quranic | Both | Already known (kept) |
 |---|---|---|---|---|
-| **II** فَعَّلَ | دَرَّسَ / يُدَرِّسُ "to teach (a subject)", from known دَرَسَ | نَزَّلَ / يُنَزِّلُ "to send down" | عَلَّمَ / يُعَلِّمُ "to teach (someone)", same root as عِلْم · كَلَّمَ / يُكَلِّمُ "to speak to" (§3) | جَرَّبَ · صَلَّى |
+| **II** فَعَّلَ | دَرَّسَ / يُدَرِّسُ "to teach (a subject)", from known دَرَسَ | نَزَّلَ / يُنَزِّلُ "to send down (Form II)" | عَلَّمَ / يُعَلِّمُ "to teach (someone)", same root as عِلْم · كَلَّمَ / يُكَلِّمُ "to speak to" (§3) | جَرَّبَ · صَلَّى |
 | **III** فَاعَلَ | سَاعَدَ / يُسَاعِدُ "to help" | بَارَكَ / يُبَارِكُ "to bless" | هَاجَرَ / يُهَاجِرُ "to emigrate" | سَافَرَ |
-| **IV** أَفْعَلَ | أَخْبَرَ / يُخْبِرُ "to inform, tell", from خَبَر "news" | أَنْزَلَ / يُنْزِلُ "to send down, reveal" | أَرْسَلَ / يُرْسِلُ "to send", root of رَسُول and رِسَالَة | أَرَادَ · أَغْلَقَ |
+| **IV** أَفْعَلَ | أَخْبَرَ / يُخْبِرُ "to inform, tell", from خَبَر "news" | أَنْزَلَ / يُنْزِلُ "to send down, reveal (Form IV)" | أَرْسَلَ / يُرْسِلُ "to send", root of رَسُول and رِسَالَة | أَرَادَ · أَغْلَقَ |
 | **V** تَفَعَّلَ | تَعَلَّمَ / يَتَعَلَّمُ "to learn", Form V of عَلَّمَ | تَوَكَّلَ / يَتَوَكَّلُ (عَلَى) "to put one's trust (in)" | تَذَكَّرَ / يَتَذَكَّرُ "to remember, recall", same root as ذَكَرَ | تَكَلَّمَ |
 | **VI** تَفَاعَلَ | تَبَادَلَ / يَتَبَادَلُ "to exchange" | تَعَارَفَ / يَتَعَارَفُ "to get to know one another" | تَعَاوَنَ / يَتَعَاوَنُ "to cooperate" | تَكَاتَبَ |
 | **VII** اِنْفَعَلَ | اِنْكَسَرَ / يَنْكَسِرُ "to break (get broken)" | اِنْفَطَرَ / يَنْفَطِرُ "to split open", from فَطَرَ | اِنْصَرَفَ / يَنْصَرِفُ "to leave, go away" (human subject, §3) | اِنْفَتَحَ · اِنْغَلَقَ |
@@ -116,7 +117,7 @@ Choices worth noting:
   | اِسْتَغْفَرَ | أَسْتَغْفِرُ اللهَ. | I ask God's forgiveness. |
 
   اِنْفَطَرَ's only example would be its verse (below).
-- **Qurʾānic verse candidates, one per form.** These are **all pending the user's muṣḥaf check**, chosen because each verse's verb *is* the form being taught. Fragments are marked; every one is shown whole as cited:
+- **Qurʾānic verse candidates, one per form.** The II–V verses were **checked against a muṣḥaf by the user on 2026-12-19** and are built in PR A; VI–X are **pending that check**. They were chosen because each verse's verb *is* the form being taught. Fragments are marked; every one is shown whole as cited:
 
   | Form | Ref | Text | The form |
   |---|---|---|---|

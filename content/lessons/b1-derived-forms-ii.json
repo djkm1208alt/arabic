@@ -21,7 +21,8 @@
     "txt:gram-form2-darrasa",
     "txt:gram-form2-allama",
     "txt:gram-form2-kallama",
-    "txt:gram-form2-nazzala"
+    "txt:gram-form2-nazzala",
+    "txt:quran-hijr-9-form2"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -97,6 +98,12 @@
           "translit": "ṣallā llāhu ʿalayhi wa-sallama",
           "english": "May God bless him and grant him peace.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          "translit": "innā naḥnu nazzalnā dh-dhikra wa-innā lahu la-ḥāfiẓūna",
+          "english": "Truly, We Ourselves sent down the Reminder, and truly We are its guardians. (Qur'an 15:9)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -139,7 +146,8 @@
             }
           },
           "quranic": {
-            "arabicPrompt": "نَزَّلَ",
+            "arabicPrompt": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+            "prompt": "Which form is نَزَّلْنَا (\"We sent down\") in this verse?",
             "options": [
               {
                 "label": "Form I — فَعَلَ",
@@ -154,9 +162,10 @@
                 "correct": false
               }
             ],
-            "explanation": "نَزَّلَ doubles its middle letter (the shaddah on the ز) — Form II. Form I نَزَلَ means \"to come down\"; Form II makes something come down.",
+            "explanation": "نَزَّلْنَا is نَزَّلَ with نَا, \"we\". Its middle letter is doubled (the shaddah on the ز), so it is Form II. Form I نَزَلَ means \"to come down\"; Form II makes something come down.",
             "fr": {
-              "explanation": "نَزَّلَ redouble sa lettre du milieu (la shadda sur le ز) — forme II. La forme I نَزَلَ signifie « descendre » ; la forme II fait descendre quelque chose."
+              "prompt": "À quelle forme appartient نَزَّلْنَا (« Nous avons fait descendre ») dans ce verset ?",
+              "explanation": "نَزَّلْنَا, c'est نَزَّلَ avec نَا, « nous ». Sa lettre du milieu est redoublée (la shadda sur le ز) : c'est la forme II. La forme I نَزَلَ signifie « descendre » ; la forme II fait descendre quelque chose."
             }
           },
           "both": {

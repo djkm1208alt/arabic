@@ -20,7 +20,8 @@
     "txt:gram-form4-aghlaqa",
     "txt:gram-form4-akhbara",
     "txt:gram-form4-arsala",
-    "txt:gram-form4-anzala"
+    "txt:gram-form4-anzala",
+    "txt:quran-qadr-1-form4"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -94,6 +95,12 @@
           "translit": "arsala llāhu r-rusula",
           "english": "God sent the messengers.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+          "translit": "innā anzalnāhu fī laylati l-qadri",
+          "english": "Truly, We sent it down on the Night of al-Qadr. (Qur'an 97:1)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -136,7 +143,8 @@
             }
           },
           "quranic": {
-            "arabicPrompt": "أَنْزَلَ",
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "prompt": "Which form is أَنْزَلْنَاهُ (\"We sent it down\") in this verse?",
             "options": [
               {
                 "label": "Form II — فَعَّلَ",
@@ -151,9 +159,10 @@
                 "correct": false
               }
             ],
-            "explanation": "أَنْزَلَ puts أَ in front of the root ن-ز-ل — Form IV. Its Form II partner نَزَّلَ doubles the ز instead; both mean \"to send down\".",
+            "explanation": "أَنْزَلْنَاهُ is أَنْزَلَ with نَا, \"we\", and هُ, \"it\". It puts أَ in front of the root ن-ز-ل, so it is Form IV. Its Form II partner نَزَّلَ doubles the ز instead; both mean \"to send down\".",
             "fr": {
-              "explanation": "أَنْزَلَ place أَ devant la racine ن-ز-ل — forme IV. Sa partenaire de forme II, نَزَّلَ, redouble plutôt le ز ; les deux signifient « faire descendre »."
+              "prompt": "À quelle forme appartient أَنْزَلْنَاهُ (« Nous l'avons fait descendre ») dans ce verset ?",
+              "explanation": "أَنْزَلْنَاهُ, c'est أَنْزَلَ avec نَا, « nous », et هُ, « le ». Il place أَ devant la racine ن-ز-ل : c'est la forme IV. Sa partenaire de forme II, نَزَّلَ, redouble plutôt le ز ; les deux signifient « faire descendre »."
             }
           },
           "both": {
