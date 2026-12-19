@@ -4,36 +4,321 @@
   "curriculumLessonId": "b1-derived-forms-iv",
   "title": "Derived Verb Forms — Form IV (أَفْعَلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-16", "lex:ver-20", "gr:derived-verb-forms", "txt:gram-form4-aghlaqa"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-iv",
+    "gr:derived-verb-forms",
+    "lex:ver-16",
+    "lex:ver-20",
+    "lex:ver-50",
+    "lex:ver-52",
+    "lex:ver-51",
+    "txt:gram-form4-aghlaqa",
+    "txt:gram-form4-akhbara",
+    "txt:gram-form4-arsala",
+    "txt:gram-form4-anzala"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme IV (أَفْعَلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "A hamza out front",
+      "title": "أَ in front: Form IV",
       "body": [
-        "Form IV's signature is a hamza prefixed to the root, giving the shape أَفْعَلَ — no doubling, no long alif, just أَ added at the front.",
-        "Two verbs you already know are Form IV: أَرَادَ (\"to want,\" its present tense أُرِيدُ you've used since your very first \"I would like...\" phrase) and أَغْلَقَ (\"to close\"): أَغْلَقَ الرَّجُلُ الْبَابَ, \"the man closed the door,\" present tense يُغْلِقُ.",
-        "Form IV often adds a causative sense, similar to Form II — but it's more often built from a plain noun or adjective rather than another verb, or simply lexicalized on its own the way أَرَادَ and أَغْلَقَ are."
+        "Form IV (أَفْعَلَ) → causative. Its mark is أَ in front of the root, with a sukūn on the first root letter: ر-س-ل → أَرْسَلَ \"to send\". You already know two: أَغْلَقَ (\"to close\") and أَرَادَ (\"to want\").",
+        "Like Form II, it mostly makes the plain meaning causative, often from a plain verb or a noun: نَزَلَ \"to come down\" → أَنْزَلَ \"to send down\"; خَبَر \"news\" → أَخْبَرَ \"to inform\". Form II and Form IV of one root can even mean much the same: نَزَّلَ and أَنْزَلَ both mean \"to send down\", and the Qur'an uses both.",
+        "In the present tense the أَ disappears and the verb opens on yu-, with a kasra before the last letter: أَرْسَلَ → يُرْسِلُ, أَغْلَقَ → يُغْلِقُ. You have been saying one for a long time: أُرِيدُ, \"I want\". أَرَادَ only looks irregular because its middle root letter is weak — a B2 unit on weak verbs explains why."
       ],
-      "previewSymbols": ["أَرَادَ", "أَغْلَقَ", "أَفْعَلَ"]
+      "fr": {
+        "title": "أَ devant : la forme IV",
+        "body": [
+          "Forme IV (أَفْعَلَ) → causatif. Sa marque : أَ devant la racine, avec un sukūn sur la première lettre radicale : ر-س-ل → أَرْسَلَ « envoyer ». Vous en connaissez déjà deux : أَغْلَقَ (« fermer ») et أَرَادَ (« vouloir »).",
+          "Comme la forme II, elle rend surtout le sens simple causatif, souvent à partir d'un verbe simple ou d'un nom : نَزَلَ « descendre » → أَنْزَلَ « faire descendre » ; خَبَر « nouvelle » → أَخْبَرَ « informer ». Les formes II et IV d'une même racine peuvent même signifier à peu près la même chose : نَزَّلَ et أَنْزَلَ signifient tous deux « faire descendre », et le Coran emploie les deux.",
+          "Au présent, le أَ disparaît et le verbe commence par yu-, avec une kasra avant la dernière lettre : أَرْسَلَ → يُرْسِلُ, أَغْلَقَ → يُغْلِقُ. Vous en dites un depuis longtemps : أُرِيدُ, « je veux ». أَرَادَ ne paraît irrégulier que parce que sa lettre radicale du milieu est faible — une unité de B2 sur les verbes faibles explique pourquoi."
+        ]
+      },
+      "previewSymbols": [
+        "أَفْعَلَ",
+        "أَرْسَلَ",
+        "أَنْزَلَ",
+        "يُرْسِلُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form IV in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form IV. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form IV in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every past-tense verb here starts with أَ; in the present, that أَ is gone.",
+      "fr": {
+        "title": "La forme IV en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe au passé commence ici par أَ ; au présent, ce أَ disparaît."
+      },
+      "items": [
+        {
+          "arabic": "أَغْلَقَ الرَّجُلُ الْبَابَ",
+          "translit": "aghlaqa ar-rajulu al-bāba",
+          "english": "The man closed the door.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أَخْبَرَنِي صَدِيقِي بِالْخَبَرِ",
+          "translit": "akhbaranī ṣadīqī bi-l-khabari",
+          "english": "My friend told me the news.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هَلْ تُرِيدُ قَهْوَةً؟",
+          "translit": "hal turīdu qahwatan?",
+          "english": "Do you want coffee?",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَرْسَلْتُ رِسَالَةً إِلَى أُمِّي",
+          "translit": "arsaltu risālatan ilā ummī",
+          "english": "I sent a letter to my mother.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أَنْزَلَ اللهُ الْقُرْآنَ فِي رَمَضَانَ",
+          "translit": "anzala llāhu l-qurʾāna fī ramaḍāna",
+          "english": "God sent down the Qur'an in Ramadan.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَرْسَلَ اللهُ الرُّسُلَ",
+          "translit": "arsala llāhu r-rusula",
+          "english": "God sent the messengers.",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "A form you already knew",
-      "arabicPrompt": "أَرَادَ",
-      "prompt": "أَرَادَ (to want) starts with أَ. Which form is that?",
-      "options": [
-        { "label": "Form IV — أَفْعَلَ", "correct": true },
-        { "label": "Form VII — اِنْفَعَلَ", "correct": false },
-        { "label": "Form VI — تَفَاعَلَ", "correct": false }
-      ],
-      "explanation": "أَفْعَلَ prefixes أَ to the root — you've said أُرِيدُ (its present tense) many times without naming this pattern until now."
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-iv"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "أَخْبَرَ",
+            "options": [
+              {
+                "label": "Form IV — أَفْعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form I — فَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "أَخْبَرَ puts أَ in front of the root خ-ب-ر — Form IV, built from خَبَر, \"news\".",
+            "fr": {
+              "explanation": "أَخْبَرَ place أَ devant la racine خ-ب-ر — forme IV, formée sur خَبَر, « nouvelle »."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "أَنْزَلَ",
+            "options": [
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form IV — أَفْعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "أَنْزَلَ puts أَ in front of the root ن-ز-ل — Form IV. Its Form II partner نَزَّلَ doubles the ز instead; both mean \"to send down\".",
+            "fr": {
+              "explanation": "أَنْزَلَ place أَ devant la racine ن-ز-ل — forme IV. Sa partenaire de forme II, نَزَّلَ, redouble plutôt le ز ; les deux signifient « faire descendre »."
+            }
+          },
+          "both": {
+            "arabicPrompt": "أَرْسَلَ",
+            "options": [
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form I — فَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form IV — أَفْعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "أَرْسَلَ puts أَ in front of the root ر-س-ل — Form IV. The same root gives رَسُول, \"messenger\": one who is sent.",
+            "fr": {
+              "explanation": "أَرْسَلَ place أَ devant la racine ر-س-ل — forme IV. La même racine donne رَسُول, « messager » : celui qui est envoyé."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-iv"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "أَخْبَرَ",
+                "b": "to inform, to tell",
+                "objectId": "lex:ver-50"
+              },
+              {
+                "a": "أَغْلَقَ",
+                "b": "to close",
+                "objectId": "lex:ver-20"
+              },
+              {
+                "a": "سَاعَدَ",
+                "b": "to help",
+                "objectId": "lex:ver-47"
+              },
+              {
+                "a": "دَرَّسَ",
+                "b": "to teach (a subject)",
+                "objectId": "lex:ver-43"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "أَنْزَلَ",
+                "b": "to send down",
+                "objectId": "lex:ver-51"
+              },
+              {
+                "a": "أَرْسَلَ",
+                "b": "to send",
+                "objectId": "lex:ver-52"
+              },
+              {
+                "a": "بَارَكَ",
+                "b": "to bless",
+                "objectId": "lex:ver-48"
+              },
+              {
+                "a": "صَلَّى",
+                "b": "to pray",
+                "objectId": "lex:ver-36"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "أَرْسَلَ",
+                "b": "to send",
+                "objectId": "lex:ver-52"
+              },
+              {
+                "a": "أَغْلَقَ",
+                "b": "to close",
+                "objectId": "lex:ver-20"
+              },
+              {
+                "a": "هَاجَرَ",
+                "b": "to emigrate",
+                "objectId": "lex:ver-49"
+              },
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The present tense of Form IV",
+      "fr": {
+        "title": "Le présent de la forme IV"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-iv",
+        "objectIds": [
+          "gr:form-iv"
+        ],
+        "prompt": "In the present tense, Form IV's أَ disappears and the verb opens on yu-. Choose the verb.",
+        "fr": {
+          "prompt": "Au présent, le أَ de la forme IV disparaît et le verbe commence par yu-. Choisissez le verbe."
+        },
+        "variants": {
+          "general": {
+            "before": "الْمُعَلِّمُ ",
+            "after": " الطُّلَّابَ بِالْخَبَرِ",
+            "options": [
+              "يَخْبُرُ",
+              "يُخْبِرُ"
+            ],
+            "answer": "يُخْبِرُ"
+          },
+          "quranic": {
+            "before": "اللهُ ",
+            "after": " الْمَطَرَ مِنَ السَّمَاءِ",
+            "options": [
+              "يُنْزِلُ",
+              "يَنْزِلُ"
+            ],
+            "answer": "يُنْزِلُ"
+          },
+          "both": {
+            "before": "أَخِي ",
+            "after": " رِسَالَةً إِلَى أُمِّي",
+            "options": [
+              "يَرْسُلُ",
+              "يُرْسِلُ"
+            ],
+            "answer": "يُرْسِلُ"
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
@@ -41,17 +326,121 @@
       "arabicPrompt": "أَغْلَقَ الرَّجُلُ الْبَابَ",
       "prompt": "What tendency does Form IV often share with Form II?",
       "options": [
-        { "label": "A causative sense — \"to make X happen\"", "correct": true },
-        { "label": "A reciprocal sense — doing the action with someone", "correct": false },
-        { "label": "No human subject is ever possible", "correct": false }
+        {
+          "label": "A causative sense — making something happen",
+          "correct": true
+        },
+        {
+          "label": "A reciprocal sense — doing the action with each other",
+          "correct": false
+        },
+        {
+          "label": "No doer can ever be named",
+          "correct": false
+        }
       ],
-      "explanation": "Both II and IV often make a verb causative, though they're built differently — II by doubling, IV by prefixing أَ. (This sentence's own الرَّجُلُ, \"the man,\" is a human subject doing the closing — the opposite of the third option.)"
+      "explanation": "Both II and IV often make a verb causative, though they're built differently — II by doubling, IV by prefixing أَ. (This sentence names its doer, الرَّجُلُ, \"the man\" — the opposite of the third option, which describes Form VII.)",
+      "_objectId": "gr:form-iv",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "Quelle tendance la forme IV partage-t-elle souvent avec la forme II ?",
+        "explanation": "Les formes II et IV rendent souvent un verbe causatif, mais elles sont construites différemment — la II par redoublement, la IV par le préfixe أَ. (Cette phrase nomme son auteur, الرَّجُلُ, « l'homme » — le contraire de la troisième option, qui décrit la forme VII.)"
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "أَرْسَلَ",
+          "prompt": "What is the present tense of أَرْسَلَ?",
+          "options": [
+            {
+              "label": "يَرْسُلُ",
+              "correct": false
+            },
+            {
+              "label": "يُرْسِلُ",
+              "correct": true
+            },
+            {
+              "label": "يَتَرَسَّلُ",
+              "correct": false
+            }
+          ],
+          "explanation": "The أَ disappears and the present opens on yu-, with a kasra before the last letter: يُرْسِلُ.",
+          "_objectId": "gr:form-iv",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le présent de أَرْسَلَ ?",
+            "explanation": "Le أَ disparaît et le présent commence par yu-, avec une kasra avant la dernière lettre : يُرْسِلُ."
+          }
+        },
+        {
+          "prompt": "Which pair shares a root and much the same meaning?",
+          "options": [
+            {
+              "label": "سَافَرَ and أَرْسَلَ",
+              "correct": false
+            },
+            {
+              "label": "دَرَسَ and أَخْبَرَ",
+              "correct": false
+            },
+            {
+              "label": "نَزَّلَ and أَنْزَلَ",
+              "correct": true
+            }
+          ],
+          "explanation": "نَزَّلَ (Form II) and أَنْزَلَ (Form IV) both come from ن-ز-ل and both mean \"to send down\" — Forms II and IV often share the causative sense.",
+          "_objectId": "gr:form-iv",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle paire partage une racine et à peu près le même sens ?",
+            "explanation": "نَزَّلَ (forme II) et أَنْزَلَ (forme IV) viennent tous deux de ن-ز-ل et signifient tous deux « faire descendre » — les formes II et IV partagent souvent le sens causatif."
+          }
+        },
+        {
+          "arabicPrompt": "سَاعَدَ · أَخْبَرَ",
+          "prompt": "Which forms are سَاعَدَ and أَخْبَرَ?",
+          "options": [
+            {
+              "label": "سَاعَدَ is Form III; أَخْبَرَ is Form IV",
+              "correct": true
+            },
+            {
+              "label": "سَاعَدَ is Form II; أَخْبَرَ is Form IV",
+              "correct": false
+            },
+            {
+              "label": "سَاعَدَ is Form IV; أَخْبَرَ is Form III",
+              "correct": false
+            }
+          ],
+          "explanation": "سَاعَدَ has a long ā after its first letter (Form III); أَخْبَرَ puts أَ in front of the root (Form IV).",
+          "_objectId": "gr:form-iii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelles formes appartiennent سَاعَدَ et أَخْبَرَ ?",
+            "explanation": "سَاعَدَ a un ā long après sa première lettre (forme III) ; أَخْبَرَ place أَ devant la racine (forme IV)."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "Three forms down",
-      "message": "Form IV — أَ prefixed, often causative like Form II but shaped differently. On to Form V.",
-      "finishLabel": "Continue"
+      "message": "Form IV — أَ in front, usually causative, and gone again in the present: أَرْسَلَ → يُرْسِلُ. Next comes Form V, which turns Form II back on the subject.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Trois formes acquises",
+        "message": "Forme IV — أَ devant, le plus souvent causative, et disparu à nouveau au présent : أَرْسَلَ → يُرْسِلُ. Ensuite vient la forme V, qui retourne la forme II vers le sujet.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

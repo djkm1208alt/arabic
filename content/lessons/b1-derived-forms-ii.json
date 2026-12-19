@@ -4,54 +4,454 @@
   "curriculumLessonId": "b1-derived-forms-ii",
   "title": "Derived Verb Forms — Form II (فَعَّلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-30", "gr:derived-verb-forms", "txt:gram-form2-jarraba"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-ii",
+    "gr:derived-verb-forms",
+    "lex:ver-30",
+    "lex:ver-43",
+    "lex:ver-45",
+    "lex:ver-46",
+    "lex:ver-44",
+    "txt:gram-form2-jarraba",
+    "txt:gram-form2-darrasa",
+    "txt:gram-form2-allama",
+    "txt:gram-form2-kallama",
+    "txt:gram-form2-nazzala"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme II (فَعَّلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "The same root, poured into a different pattern",
+      "title": "One root, a new pattern: Form II",
       "body": [
-        "A root can be poured into more than one verb pattern, not just Form I's bare فَعَلَ. Nine more patterns — Forms II through X — build related but distinct verbs from the same three consonants, each with its own shape and its own tendency of meaning. This is the same root-and-pattern idea from root & pattern, applied to verbs instead of nouns.",
-        "Form II's signature is a doubled middle root consonant — a shaddah on the second radical — giving the shape فَعَّلَ. جَرَّبَ (\"to try / to try on\"), already in your vocabulary since A2, is a Form II verb: جَرَّبَ, present tense يُجَرِّبُ.",
-        "Form II most often adds a causative or intensive sense to a Form I verb, or turns a noun/adjective directly into a verb (a denominative). جَرَّبَ itself has no everyday Form I \"جَرَبَ\" behind it — the pattern's tendency still holds even when the \"paired\" plain form isn't a common word, a warning worth keeping for every form ahead."
+        "A root can be poured into more than one verb pattern, not just Form I's plain فَعَلَ. Nine more patterns — Forms II to X — build related but distinct verbs from the same three letters, each with its own shape and its own tendency of meaning. It is the root-and-pattern idea you met with nouns, applied to verbs.",
+        "Form II (فَعَّلَ) → causative / intensive. Its mark is a doubled middle root letter — a shaddah: دَرَسَ \"to study\" becomes دَرَّسَ \"to teach\". You already know one: جَرَّبَ (\"to try\"), in your vocabulary since A2.",
+        "Its strongest tendency is causative — making someone do the plain meaning: دَرَّسَ is to make someone study, and عَلَّمَ (from عِلْم, \"knowledge\") is to make someone know. It can also build a verb straight from a noun: كَلِمَة \"word\" → كَلَّمَ \"to speak to (someone)\".",
+        "Many devotional phrases use Form II too: صَلَّى (\"to pray\") is one. In the present tense, Form II opens on yu- and has a kasra before the last letter: يُدَرِّسُ, يُعَلِّمُ, يُكَلِّمُ."
       ],
-      "previewSymbols": ["جَرَّبَ", "فَعَّلَ", "يُجَرِّبُ"]
+      "fr": {
+        "title": "Une racine, un nouveau schème : la forme II",
+        "body": [
+          "Une racine peut se couler dans plus d'un schème verbal, pas seulement le simple فَعَلَ de la forme I. Neuf autres schèmes — les formes II à X — forment, à partir des trois mêmes lettres, des verbes apparentés mais distincts, chacun avec sa forme et sa tendance de sens. C'est l'idée racine-et-schème vue avec les noms, appliquée aux verbes.",
+          "Forme II (فَعَّلَ) → causatif / intensif. Sa marque : la lettre radicale du milieu redoublée — une shadda : دَرَسَ « étudier » devient دَرَّسَ « enseigner ». Vous en connaissez déjà un : جَرَّبَ (« essayer »), dans votre vocabulaire depuis l'A2.",
+          "Sa tendance la plus forte est causative — faire faire l'action simple : دَرَّسَ, c'est faire étudier quelqu'un, et عَلَّمَ (de عِلْم, « savoir »), c'est faire savoir. Elle peut aussi former un verbe directement à partir d'un nom : كَلِمَة « mot » → كَلَّمَ « parler à (quelqu'un) ».",
+          "Beaucoup de formules de dévotion sont aussi à la forme II : صَلَّى (« prier ») en est une. Au présent, la forme II commence par yu- et porte une kasra avant la dernière lettre : يُدَرِّسُ, يُعَلِّمُ, يُكَلِّمُ."
+        ]
+      },
+      "previewSymbols": [
+        "فَعَّلَ",
+        "دَرَّسَ",
+        "عَلَّمَ",
+        "يُدَرِّسُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form II in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form II. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form II in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here doubles its middle letter.",
+      "fr": {
+        "title": "La forme II en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici redouble sa lettre du milieu."
+      },
+      "items": [
+        {
+          "arabic": "جَرَّبَ الرَّجُلُ الطَّعَامَ",
+          "translit": "jarraba ar-rajulu aṭ-ṭaʿāma",
+          "english": "The man tried the food.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْمُعَلِّمُ يُدَرِّسُ الْعَرَبِيَّةَ",
+          "translit": "al-muʿallimu yudarrisu l-ʿarabiyyata",
+          "english": "The teacher teaches Arabic.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "عَلَّمَتْنِي أُمِّي الْقِرَاءَةَ",
+          "translit": "ʿallamatnī ummī l-qirāʾata",
+          "english": "My mother taught me to read.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "كَلَّمْتُ صَدِيقِي بِالْهَاتِفِ",
+          "translit": "kallamtu ṣadīqī bi-l-hātifi",
+          "english": "I spoke to my friend on the phone.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "نَزَّلَ اللهُ الْقُرْآنَ",
+          "translit": "nazzala llāhu l-qurʾāna",
+          "english": "God sent down the Qur'an.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ",
+          "translit": "ṣallā llāhu ʿalayhi wa-sallama",
+          "english": "May God bless him and grant him peace.",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "جَرَّبَ",
-      "prompt": "جَرَّبَ (to try) has a doubled middle letter. Which form is that?",
-      "options": [
-        { "label": "Form II — فَعَّلَ", "correct": true },
-        { "label": "Form I — فَعَلَ", "correct": false },
-        { "label": "Form X — اِسْتَفْعَلَ", "correct": false }
-      ],
-      "explanation": "فَعَّلَ doubles the middle root letter (the shaddah on the ر in جَرَّبَ) — the mark of Form II."
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-ii"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "دَرَّسَ",
+            "options": [
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": true
+              },
+              {
+                "label": "Form I — فَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "دَرَّسَ doubles its middle letter (the shaddah on the ر) — Form II. Without the shaddah it is Form I دَرَسَ, \"to study\".",
+            "fr": {
+              "explanation": "دَرَّسَ redouble sa lettre du milieu (la shadda sur le ر) — forme II. Sans la shadda, c'est la forme I دَرَسَ, « étudier »."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "نَزَّلَ",
+            "options": [
+              {
+                "label": "Form I — فَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": true
+              },
+              {
+                "label": "Form IV — أَفْعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "نَزَّلَ doubles its middle letter (the shaddah on the ز) — Form II. Form I نَزَلَ means \"to come down\"; Form II makes something come down.",
+            "fr": {
+              "explanation": "نَزَّلَ redouble sa lettre du milieu (la shadda sur le ز) — forme II. La forme I نَزَلَ signifie « descendre » ; la forme II fait descendre quelque chose."
+            }
+          },
+          "both": {
+            "arabicPrompt": "عَلَّمَ",
+            "options": [
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form I — فَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "عَلَّمَ doubles its middle letter (the shaddah on the ل) — Form II, \"to teach\", from the root of عِلْم, \"knowledge\".",
+            "fr": {
+              "explanation": "عَلَّمَ redouble sa lettre du milieu (la shadda sur le ل) — forme II, « enseigner », de la racine de عِلْم, « savoir »."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-ii"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "دَرَسَ",
+                "b": "to study",
+                "objectId": "lex:ver-14"
+              },
+              {
+                "a": "دَرَّسَ",
+                "b": "to teach (a subject)",
+                "objectId": "lex:ver-43"
+              },
+              {
+                "a": "كَلَّمَ",
+                "b": "to speak to (someone)",
+                "objectId": "lex:ver-46"
+              },
+              {
+                "a": "جَرَّبَ",
+                "b": "to try",
+                "objectId": "lex:ver-30"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "نَزَّلَ",
+                "b": "to send down",
+                "objectId": "lex:ver-44"
+              },
+              {
+                "a": "صَلَّى",
+                "b": "to pray",
+                "objectId": "lex:ver-36"
+              },
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              },
+              {
+                "a": "كَلَّمَ",
+                "b": "to speak to (someone)",
+                "objectId": "lex:ver-46"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              },
+              {
+                "a": "كَلَّمَ",
+                "b": "to speak to (someone)",
+                "objectId": "lex:ver-46"
+              },
+              {
+                "a": "جَرَّبَ",
+                "b": "to try",
+                "objectId": "lex:ver-30"
+              },
+              {
+                "a": "دَرَسَ",
+                "b": "to study",
+                "objectId": "lex:ver-14"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Plain or Form II?",
+      "fr": {
+        "title": "Forme simple ou forme II ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-ii",
+        "objectIds": [
+          "gr:form-ii"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "The teacher makes the students study Arabic. Choose the verb.",
+            "before": "الْمُعَلِّمُ ",
+            "after": " الطُّلَّابَ الْعَرَبِيَّةَ",
+            "options": [
+              "يَدْرُسُ",
+              "يُدَرِّسُ"
+            ],
+            "answer": "يُدَرِّسُ",
+            "fr": {
+              "prompt": "Le professeur fait étudier l'arabe aux élèves. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "God made the Qur'an come down. Choose the verb.",
+            "before": "",
+            "after": " اللهُ الْقُرْآنَ",
+            "options": [
+              "نَزَّلَ",
+              "نَزَلَ"
+            ],
+            "answer": "نَزَّلَ",
+            "fr": {
+              "prompt": "Dieu a fait descendre le Coran. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The mother makes her son able to read. Choose the verb.",
+            "before": "الْأُمُّ ",
+            "after": " ابْنَهَا الْقِرَاءَةَ",
+            "options": [
+              "تَعْلَمُ",
+              "تُعَلِّمُ"
+            ],
+            "answer": "تُعَلِّمُ",
+            "fr": {
+              "prompt": "La mère apprend à lire à son fils. Choisissez le verbe."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "Meaning tendency",
       "arabicPrompt": "فَعَّلَ (Form II)",
-      "prompt": "What does Form II most often add to a Form I verb's meaning?",
+      "prompt": "دَرَسَ is \"to study\"; دَرَّسَ is \"to teach\". What does Form II most often add?",
       "options": [
-        { "label": "A causative or intensive sense — \"to make X happen\" or \"to X thoroughly\"", "correct": true },
-        { "label": "A reciprocal sense — doing the action with someone", "correct": false },
-        { "label": "Something happening on its own, with no one performing it", "correct": false }
+        {
+          "label": "A reciprocal sense — doing the action with each other",
+          "correct": false
+        },
+        {
+          "label": "A causative sense — making someone do the plain meaning",
+          "correct": true
+        },
+        {
+          "label": "Something happening by itself, with no doer named",
+          "correct": false
+        }
       ],
-      "explanation": "Form II's doubled middle consonant most often causes or intensifies the Form I meaning. The reciprocal sense belongs to Form III, and the \"no one performing it\" sense belongs to Form VII — both still ahead."
+      "explanation": "Form II most often makes the plain meaning causative: to teach is to make someone study. Doing something with each other belongs to Form VI, and happening by itself, with no doer, to Form VII — both still ahead.",
+      "_objectId": "gr:form-ii",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "دَرَسَ signifie « étudier » ; دَرَّسَ signifie « enseigner ». Qu'ajoute le plus souvent la forme II ?",
+        "explanation": "La forme II rend le plus souvent le sens simple causatif : enseigner, c'est faire étudier. Faire quelque chose l'un avec l'autre relève de la forme VI, et arriver tout seul, sans auteur, de la forme VII — toutes deux encore à venir."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "كَلَّمَ",
+          "prompt": "Which root letter does Form II double?",
+          "options": [
+            {
+              "label": "The first root letter",
+              "correct": false
+            },
+            {
+              "label": "The middle root letter",
+              "correct": true
+            },
+            {
+              "label": "The last root letter",
+              "correct": false
+            }
+          ],
+          "explanation": "Form II doubles the middle root letter: ك-ل-م → كَلَّمَ, with the shaddah on the ل.",
+          "_objectId": "gr:form-ii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle lettre radicale la forme II redouble-t-elle ?",
+            "explanation": "La forme II redouble la lettre radicale du milieu : ك-ل-م → كَلَّمَ, avec la shadda sur le ل."
+          }
+        },
+        {
+          "arabicPrompt": "دَرَّسَ",
+          "prompt": "What is the present tense of دَرَّسَ?",
+          "options": [
+            {
+              "label": "يُدَرِّسُ",
+              "correct": true
+            },
+            {
+              "label": "يَدْرُسُ",
+              "correct": false
+            },
+            {
+              "label": "يَدَرَّسُ",
+              "correct": false
+            }
+          ],
+          "explanation": "Form II's present opens on yu- and has a kasra before the last letter: يُدَرِّسُ. يَدْرُسُ is Form I, \"he studies\".",
+          "_objectId": "gr:form-ii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le présent de دَرَّسَ ?",
+            "explanation": "Le présent de la forme II commence par yu- et porte une kasra avant la dernière lettre : يُدَرِّسُ. يَدْرُسُ est la forme I, « il étudie »."
+          }
+        },
+        {
+          "prompt": "Which of these is NOT a Form II verb?",
+          "options": [
+            {
+              "label": "عَلَّمَ",
+              "correct": false
+            },
+            {
+              "label": "جَرَّبَ",
+              "correct": false
+            },
+            {
+              "label": "سَافَرَ",
+              "correct": true
+            }
+          ],
+          "explanation": "سَافَرَ has a long ā after its first letter, not a doubled middle letter — that is Form III, the next lesson. عَلَّمَ and جَرَّبَ both double the middle letter.",
+          "_objectId": "gr:form-ii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel de ces verbes n'est PAS à la forme II ?",
+            "explanation": "سَافَرَ a un ā long après sa première lettre, pas une lettre du milieu redoublée — c'est la forme III, la leçon suivante. عَلَّمَ et جَرَّبَ redoublent tous deux la lettre du milieu."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "You've met your first derived verb form",
-      "message": "Form II — doubled middle consonant, often causative or intensive. Seven more forms are ahead, most already hiding in verbs you know.",
-      "finishLabel": "Continue"
+      "title": "You've met your first derived form",
+      "message": "Form II — a doubled middle letter, usually causative: دَرَسَ \"to study\" → دَرَّسَ \"to teach\". Seven more forms are ahead, most already hiding in verbs you know.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Vous avez rencontré votre première forme dérivée",
+        "message": "Forme II — une lettre du milieu redoublée, le plus souvent causative : دَرَسَ « étudier » → دَرَّسَ « enseigner ». Sept autres formes vous attendent, la plupart déjà cachées dans des verbes que vous connaissez.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

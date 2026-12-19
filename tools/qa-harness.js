@@ -605,6 +605,78 @@ async function main() {
         });
     }
 
+    // M28-B9 — b1-u1 stays completable under every emphasis: each of its
+    // available lessons walks to completion as a general, a Quranic and a
+    // "both" learner, and every track-tagged reading step shows that learner
+    // at least three items (m28b9 scope §7, acceptance criteria 2–3).
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B9 — every b1-u1 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            // Seeded once, as gotoApp() does; each later reload keeps the
+            // emphasis because the app saves it with the rest of progress.
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const open = async () => {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                const now = await page.evaluate(() => getEmphasis());
+                assert(now === pref, `emphasis is "${now}" after a reload, expected "${pref}"`);
+            };
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u1" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const tagged = ids.map(id => lessons[id]).filter(Boolean).flatMap(L => L.steps
+                    .filter(s => s.type === "reading-practice" && Array.isArray(s.items) && s.items.some(it => it.emphasisTag))
+                    .map(s => ({ id: L.id, n: filterByEmphasis(s.items).length })));
+                return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3) };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            assert(info.ids.length >= 9, `b1-u1 has ${info.ids.length} available lessons, expected at least 9`);
+            assert(info.taggedSteps >= 4, `expected at least 4 track-tagged reading steps in b1-u1, found ${info.taggedSteps}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            for (const id of info.ids) {
+                await open();
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u1 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B9 — the first authored quiz step: a b1-u1 lesson check shows its
+    // score, frees Next only after the last question, and logs every answer
+    // against the grammar object its question names.
+    await check("M28-B9 — a b1-u1 lesson check scores itself and logs each answer against its object", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => startCurriculumLesson("b1-derived-forms-ii"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const quizIdx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "quiz"));
+        assert(quizIdx > 0, "no quiz step in b1-derived-forms-ii");
+        for (let i = 0; i < quizIdx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const before = await page.evaluate(() => (progress.interactionLog || []).length);
+        const qs = await page.evaluate((i) => activeLesson.steps[i].questions.map(q => ({ label: q.options.find(o => o.correct).label, objectId: q._objectId })), quizIdx);
+        for (let k = 0; k < qs.length; k++) {
+            if (k === qs.length - 1) assert(await page.locator("#lessonNextBtn").isDisabled(), "Next is enabled before the last quiz question is answered");
+            await page.evaluate((label) => [...document.querySelectorAll("#lessonStepBody .quiz-opt")].find(b => b.textContent === label).click(), qs[k].label);
+            if (k < qs.length - 1) await page.locator("#lessonStepBody button.next-btn").click();
+        }
+        const out = await page.evaluate((b) => ({
+            summary: (document.querySelector("#lessonStepBody .lesson-quiz-summary") || {}).textContent || "",
+            events: (progress.interactionLog || []).slice(b).map(e => ({ objectId: e.objectId, correct: e.correct, itemType: e.itemType })),
+            nextEnabled: !document.getElementById("lessonNextBtn").disabled,
+        }), before);
+        assert(out.summary === `You got ${qs.length} / ${qs.length} correct.`, `summary was "${out.summary}"`);
+        assert(out.events.length === qs.length, `expected ${qs.length} logged answers, got ${JSON.stringify(out.events)}`);
+        out.events.forEach((e, k) => assert(e.objectId === qs[k].objectId && e.objectId && e.correct === true && e.itemType === "choice",
+            `answer ${k} logged as ${JSON.stringify(e)}, expected ${qs[k].objectId}, correct`));
+        assert(out.nextEnabled, "Next stays disabled after the last quiz question");
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the lesson-check test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M21.6 — the label exercise type, driven end-to-end against a synthetic
     // fixture pushed into TEXTS/OBJECT_BY_ID at runtime and popped back out
     // immediately after. Never touches content/texts.json — this milestone

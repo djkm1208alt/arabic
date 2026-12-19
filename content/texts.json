@@ -3891,7 +3891,7 @@
       {
         "surface": "اِنْفَتَحَ",
         "translit": "infataḥa",
-        "gloss": "it opened, by itself (Form VII اِنْفَعَلَ — اِنْ prefixed; no human subject)"
+        "gloss": "it opened, by itself (Form VII اِنْفَعَلَ — اِنْ prefixed; no object, no named doer)"
       },
       {
         "surface": "الْبَابُ",
@@ -6587,5 +6587,278 @@
       "reading"
     ],
     "prereqs": []
+  },
+  {
+    "id": "txt:gram-form2-darrasa",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "general",
+    "vowelled": "الْمُعَلِّمُ يُدَرِّسُ الْعَرَبِيَّةَ",
+    "translit": "al-muʿallimu yudarrisu l-ʿarabiyyata",
+    "en": "The teacher teaches Arabic.",
+    "notes": "Form II (فَعَّلَ): دَرَّسَ (lex:ver-43). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-ii"
+    ]
+  },
+  {
+    "id": "txt:gram-form2-nazzala",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "quranic",
+    "vowelled": "نَزَّلَ اللهُ الْقُرْآنَ",
+    "translit": "nazzala llāhu l-qurʾāna",
+    "en": "God sent down the Qur'an.",
+    "notes": "Form II (فَعَّلَ): نَزَّلَ (lex:ver-44). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-ii"
+    ]
+  },
+  {
+    "id": "txt:gram-form2-allama",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "both",
+    "vowelled": "عَلَّمَتْنِي أُمِّي الْقِرَاءَةَ",
+    "translit": "ʿallamatnī ummī l-qirāʾata",
+    "en": "My mother taught me to read.",
+    "notes": "Form II (فَعَّلَ): عَلَّمَ (lex:ver-45). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-ii"
+    ]
+  },
+  {
+    "id": "txt:gram-form2-kallama",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "both",
+    "vowelled": "كَلَّمْتُ صَدِيقِي بِالْهَاتِفِ",
+    "translit": "kallamtu ṣadīqī bi-l-hātifi",
+    "en": "I spoke to my friend on the phone.",
+    "notes": "Form II (فَعَّلَ): كَلَّمَ (lex:ver-46). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-ii"
+    ]
+  },
+  {
+    "id": "txt:gram-form3-saada",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "general",
+    "vowelled": "سَاعَدْتُ أَخِي فِي الْوَاجِبِ",
+    "translit": "sāʿadtu akhī fī l-wājibi",
+    "en": "I helped my brother with the homework.",
+    "notes": "Form III (فَاعَلَ): سَاعَدَ (lex:ver-47). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iii"
+    ]
+  },
+  {
+    "id": "txt:gram-form3-baraka",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "quranic",
+    "vowelled": "بَارَكَ اللهُ فِيكَ",
+    "translit": "bāraka llāhu fīka",
+    "en": "May God bless you.",
+    "notes": "Form III (فَاعَلَ): بَارَكَ (lex:ver-48). The past tense here works as a wish (\"may God bless you\"), as is common in supplications. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iii"
+    ]
+  },
+  {
+    "id": "txt:gram-form3-hajara",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "both",
+    "vowelled": "هَاجَرَتْ عَائِلَتُهُ إِلَى بَلَدٍ جَدِيدٍ",
+    "translit": "hājarat ʿāʾilatuhu ilā baladin jadīdin",
+    "en": "His family emigrated to a new country.",
+    "notes": "Form III (فَاعَلَ): هَاجَرَ (lex:ver-49). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iii"
+    ]
+  },
+  {
+    "id": "txt:gram-form4-akhbara",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "general",
+    "vowelled": "أَخْبَرَنِي صَدِيقِي بِالْخَبَرِ",
+    "translit": "akhbaranī ṣadīqī bi-l-khabari",
+    "en": "My friend told me the news.",
+    "notes": "Form IV (أَفْعَلَ): أَخْبَرَ (lex:ver-50). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iv"
+    ]
+  },
+  {
+    "id": "txt:gram-form4-anzala",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "quranic",
+    "vowelled": "أَنْزَلَ اللهُ الْقُرْآنَ فِي رَمَضَانَ",
+    "translit": "anzala llāhu l-qurʾāna fī ramaḍāna",
+    "en": "God sent down the Qur'an in Ramadan.",
+    "notes": "Form IV (أَفْعَلَ): أَنْزَلَ (lex:ver-51). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iv"
+    ]
+  },
+  {
+    "id": "txt:gram-form4-arsala",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "both",
+    "vowelled": "أَرْسَلْتُ رِسَالَةً إِلَى أُمِّي",
+    "translit": "arsaltu risālatan ilā ummī",
+    "en": "I sent a letter to my mother.",
+    "notes": "Form IV (أَفْعَلَ): أَرْسَلَ (lex:ver-52). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-iv"
+    ]
+  },
+  {
+    "id": "txt:gram-form5-taallama",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "general",
+    "vowelled": "تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
+    "translit": "taʿallamtu l-ʿarabiyyata fī l-madrasati",
+    "en": "I learned Arabic at school.",
+    "notes": "Form V (تَفَعَّلَ): تَعَلَّمَ (lex:ver-53). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-v"
+    ]
+  },
+  {
+    "id": "txt:gram-form5-tawakkala",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "quranic",
+    "vowelled": "تَوَكَّلْتُ عَلَى اللهِ",
+    "translit": "tawakkaltu ʿalā llāhi",
+    "en": "I put my trust in God.",
+    "notes": "Form V (تَفَعَّلَ): تَوَكَّلَ (lex:ver-54). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-v"
+    ]
+  },
+  {
+    "id": "txt:gram-form5-tadhakkara",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "derived-verb-forms",
+    "emphasisTag": "both",
+    "vowelled": "تَذَكَّرْتُ اسْمَهُ",
+    "translit": "tadhakkartu smahu",
+    "en": "I remembered his name.",
+    "notes": "Form V (تَفَعَّلَ): تَذَكَّرَ (lex:ver-55). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:form-v"
+    ]
   }
 ]
