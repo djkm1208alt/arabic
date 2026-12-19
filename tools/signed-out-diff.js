@@ -35,7 +35,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
-const { walkActiveLessonToCompletion, NAV_VIEWS } = require("./qa-harness.js");
+const { walkActiveLessonToCompletion, NAV_VIEWS, seedThenGoto } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const REF = process.argv[2] || "origin/main";
@@ -57,7 +57,7 @@ const SEED_PROFILE = {
 
 async function runSession(browser, file) {
     const context = await browser.newContext({ timezoneId: "Asia/Riyadh" });
-    await context.addInitScript((seed) => {
+    await context.addInitScript(() => {
         let a = 22;
         Math.random = function () {   // mulberry32
             a = (a + 0x6D2B79F5) | 0;
@@ -68,17 +68,15 @@ async function runSession(browser, file) {
         // A constant: how often the page calls it depends on timing, so a
         // stepped counter would not repeat; every latency comes out as 0.
         performance.now = function () { return 1000; };
-        try {
-            if (!sessionStorage.getItem("__seeded")) {
-                localStorage.setItem("learnArabic_progress_v1", JSON.stringify(seed));
-                sessionStorage.setItem("__seeded", "1");
-            }
-        } catch (e) { /* storage blocked */ }
-    }, SEED_PROFILE);
+    });
     const page = await context.newPage();
     await page.clock.setFixedTime(FIXED_TIME);
     const url = "file://" + file;
-    await page.goto(url, { waitUntil: "load" });
+    // Seeded once from a loaded page, not by the init script above: a
+    // document that touches storage while it's being created can get a
+    // private storage area in Chromium, and the reload below could then
+    // re-seed over the session's data (fix_m22_qa_flakes_scope.md).
+    await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify(SEED_PROFILE)]], url);
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 10000 });
 
     const catalogId = await page.evaluate(() => Object.keys(lessons)[0]);
