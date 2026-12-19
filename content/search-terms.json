@@ -1,0 +1,162 @@
+[
+  {
+    "id": "st:present-perfect",
+    "terms": ["present perfect", "have done", "has done", "perfect tense"],
+    "targets": ["gr:verbal-sentence"],
+    "note": "Arabic has no separate present perfect: the past tense covers both “I did” and “I have done.”"
+  },
+  {
+    "id": "st:present-continuous",
+    "terms": ["present continuous", "present progressive", "present simple", "simple present"],
+    "targets": ["gr:present-tense"],
+    "note": "Arabic’s present tense covers both “I write” and “I am writing.”"
+  },
+  {
+    "id": "st:past-tense",
+    "terms": ["past tense", "simple past", "past simple", "preterite"],
+    "targets": ["gr:verbal-sentence"]
+  },
+  {
+    "id": "st:was-were",
+    "terms": ["was", "were"],
+    "targets": ["gr:kana"]
+  },
+  {
+    "id": "st:adverb",
+    "terms": ["adverb", "adverbial"],
+    "targets": ["gr:maful-fihi", "gr:hal", "gr:maful-mutlaq"],
+    "note": "Arabic has no single adverb class. Its job is split across three accusative roles: time or place, manner or state, and emphasis."
+  },
+  {
+    "id": "st:participle",
+    "terms": ["participle", "present participle", "past participle", "active participle", "passive participle"],
+    "targets": ["b1-dual-participles"],
+    "note": "Arabic’s active participle covers English “-ing” and “-er” (writing, writer); its passive participle covers “-ed / -en” (written)."
+  },
+  {
+    "id": "st:infinitive",
+    "terms": ["infinitive", "gerund"],
+    "targets": ["b1-dual-verbal-nouns", "gr:mudari-mood"],
+    "note": "Arabic has no infinitive. “To write” is either the verbal noun, or “that” + the present tense."
+  },
+  {
+    "id": "st:to-be",
+    "terms": ["to be", "verb to be", "is", "are", "am", "copula"],
+    "targets": ["gr:nominal-sentence"],
+    "note": "Arabic has no “is / are” in the present: “the house is big” is literally “the house big.”"
+  },
+  {
+    "id": "st:adjective",
+    "terms": ["adjective", "describing word"],
+    "targets": ["gr:gender-agreement", "gr:naat", "a1-describing"],
+    "note": "Arabic adjectives come after the noun and match it."
+  },
+  {
+    "id": "st:irregular-verbs",
+    "terms": ["irregular verb", "weak verb"],
+    "targets": ["gr:mithal", "gr:ajwaf", "gr:naqis"],
+    "note": "Arabic’s irregular-looking verbs are mostly weak verbs, whose root contains wāw or yāʾ."
+  },
+  {
+    "id": "st:future",
+    "terms": ["future", "future tense", "will", "shall"],
+    "targets": [],
+    "note": "The future tense isn’t taught in the course yet."
+  },
+  {
+    "id": "st:comparative",
+    "terms": ["comparative", "superlative", "comparison", "more", "most"],
+    "targets": [],
+    "note": "Comparatives and superlatives (“bigger”, “biggest”) aren’t taught in the course yet."
+  },
+  {
+    "id": "st:imperative",
+    "terms": ["imperative", "command", "prohibition", "giving orders"],
+    "targets": ["b2-dual-jussive-commands"]
+  },
+  {
+    "id": "st:mood",
+    "terms": ["subjunctive", "jussive", "mood"],
+    "targets": ["gr:mudari-mood"]
+  },
+  {
+    "id": "st:possession",
+    "terms": ["possessive", "possession", "genitive construct"],
+    "targets": ["gr:idafa", "gr:attached-possessive"]
+  },
+  {
+    "id": "st:my-your",
+    "terms": ["my", "your", "his", "her", "our", "their", "possessive pronoun"],
+    "targets": ["gr:attached-possessive"]
+  },
+  {
+    "id": "st:pronoun",
+    "terms": ["pronoun", "subject pronoun", "personal pronoun", "i", "you", "he", "she", "we", "they"],
+    "targets": ["a1-connectors", "a1-pronouns"]
+  },
+  {
+    "id": "st:article",
+    "terms": ["article", "definite article", "indefinite article", "the", "a", "an"],
+    "targets": ["gr:definiteness", "gr:sun-moon"]
+  },
+  {
+    "id": "st:number",
+    "terms": ["plural", "dual", "singular"],
+    "targets": ["gr:noun-number"]
+  },
+  {
+    "id": "st:gender",
+    "terms": ["masculine", "feminine", "gender"],
+    "targets": ["gr:gender-agreement"]
+  },
+  {
+    "id": "st:preposition",
+    "terms": ["preposition", "in", "on", "from", "to", "with"],
+    "targets": ["gr:core-prepositions"]
+  },
+  {
+    "id": "st:conjunction",
+    "terms": ["conjunction", "and", "or", "but"],
+    "targets": ["gr:atf-nasaq", "a1-connectors"]
+  },
+  {
+    "id": "st:demonstrative",
+    "terms": ["demonstrative", "this", "that", "these", "those"],
+    "targets": ["gr:demonstratives"]
+  },
+  {
+    "id": "st:relative",
+    "terms": ["relative pronoun", "relative clause", "who", "which"],
+    "targets": ["gr:relative-clauses"]
+  },
+  {
+    "id": "st:case",
+    "terms": ["nominative", "accusative", "genitive", "declension", "case ending"],
+    "targets": ["gr:case-system"]
+  },
+  {
+    "id": "st:verb-forms",
+    "terms": ["verb form", "verb pattern", "measure"],
+    "targets": ["gr:derived-verb-forms"]
+  },
+  {
+    "id": "st:sentence-parts",
+    "terms": ["subject", "predicate", "direct object", "sentence structure", "parsing"],
+    "targets": ["b1-role-recognition", "gr:nominal-sentence", "gr:verbal-sentence"]
+  },
+  {
+    "id": "st:negation",
+    "terms": ["negation", "negative", "not", "no"],
+    "targets": ["gr:negation-a1", "gr:mudari-mood", "gr:la-nafiya-jins"]
+  },
+  {
+    "id": "st:passive",
+    "terms": ["passive voice"],
+    "targets": ["gr:passive"]
+  },
+  {
+    "id": "st:conditional",
+    "terms": ["if", "conditional", "condition"],
+    "targets": ["gr:conditional"]
+  }
+]

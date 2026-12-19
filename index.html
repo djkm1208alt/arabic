@@ -1639,6 +1639,75 @@
     }
     .quranic-occurrence .qo-ar { font-family: var(--font-arabic); font-size: 17px; }
     .quranic-occurrence .qo-ref { color: var(--ink-soft); font-size: 12px; }
+    /* ===== M24.1 — Search (English in, Arabic out) ===== */
+    .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .icon-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .search-bar { display: flex; gap: 8px; align-items: stretch; margin: 0 0 8px; }
+    .search-bar input {
+        flex: 1 1 auto; min-width: 0; box-sizing: border-box; min-height: 48px;
+        border: 1.5px solid var(--ink-soft); background: var(--panel); color: var(--ink);
+        border-radius: var(--radius-md); padding: 10px 14px;
+        font-family: var(--font-body); font-size: 16px;
+    }
+    .search-bar input::placeholder { color: var(--ink-soft); opacity: 1; }
+    .search-bar input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .search-clear {
+        flex: 0 0 auto; min-width: 48px; min-height: 48px; border-radius: var(--radius-md);
+        border: 1.5px solid var(--panel-border); background: var(--panel); color: var(--ink);
+        font-size: 16px; cursor: pointer;
+    }
+    .search-status { margin: 4px 0 14px; font-size: 13px; color: var(--ink-soft); min-height: 18px; }
+    .search-examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+    .search-intro p { margin: 0 0 6px; font-size: 14.5px; }
+    .search-note {
+        background: var(--gold-soft); border-inline-start: 4px solid var(--gold);
+        border-radius: var(--radius-md); padding: 12px 16px; margin: 0 0 16px; color: var(--ink);
+    }
+    .search-note p { margin: 0; font-size: 14px; line-height: 1.5; }
+    .search-note .search-note-term { font-weight: 700; margin-bottom: 4px; }
+    .search-note .badge { margin-top: 8px; }
+    .search-group { margin: 0 0 22px; }
+    .search-group-title {
+        font-family: var(--font-ui); font-size: 13px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.6px; color: var(--ink-soft); margin: 0 0 10px; display: flex; gap: 8px; align-items: baseline;
+    }
+    .search-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .search-item {
+        background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius-md);
+        padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .search-item.is-planned { border-style: dashed; }
+    .search-item-main { flex: 1 1 240px; min-width: 0; }
+    .search-item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-soft); }
+    .search-item-title { margin: 6px 0 2px; font-size: 15.5px; overflow-wrap: anywhere; }
+    .search-ar { margin: 4px 0 0; font-family: var(--font-arabic); font-size: 21px; color: var(--accent); text-align: left; }
+    .search-why { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .search-why .ar-run { font-family: var(--font-arabic); font-size: 15px; color: var(--ink); }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-item-actions .pill { padding: 8px 14px; font-size: 13.5px; }
+    /* Amiri's stacked marks (shaddah + ḥarakah, tanwīn, kasrah under يـ) need
+       room above and below the 28px line, or they touch the badge row and gloss. */
+    .search-word-ar { font-family: var(--font-arabic); font-size: 28px; line-height: 1.9; color: var(--ink); margin: 2px 0 0; text-align: left; }
+    .search-word-sub { margin: 0; font-size: 14px; }
+    .search-word-sub .translit { font-style: italic; color: var(--ink-soft); margin: 0 0 0 6px; display: inline; font-size: 13.5px; }
+    .search-item .audio-control { justify-content: flex-start; margin: 6px 0 0; }
+    .search-links { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 0; }
+    .search-link {
+        text-align: left; min-height: 44px; border: 1px solid var(--panel-border); background: var(--bg-2); color: var(--ink);
+        border-radius: 12px; padding: 8px 12px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+    .search-link:hover { border-color: var(--accent); }
+    .search-more { margin-top: 10px; }
+    .search-empty p { margin: 0 0 10px; }
+    @media (max-width: 560px) {
+        .search-item-actions { width: 100%; }
+        .search-ar { font-size: 19px; }
+    }
 </style>
 </head>
 
@@ -1655,6 +1724,7 @@
             <p class="tagline ar-tagline" lang="ar" dir="rtl">تَعَلَّمْ قِرَاءَةَ الْعَرَبِيَّةِ وَكِتَابَتَهَا وَفَهْمَهَا وَالتَّحَدُّثَ بِهَا</p>
         </div>
         <div class="header-controls">
+            <button class="icon-btn" id="searchToggle" onclick="openSearch()" aria-label="Search lessons, words and grammar" title="Search (press /)">🔍</button>
             <button class="icon-btn" id="settingsToggle" onclick="openSettings()" aria-label="Settings" title="Settings">⚙️</button>
             <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
         </div>
@@ -1974,6 +2044,21 @@
         <div id="reviewBody"></div>
     </section>
 
+    <!-- ================= SEARCH (M24.1 — the header 🔍 button or "/", not the main nav) ================= -->
+    <section id="view-search" class="view" hidden>
+        <h2 class="view-title">Search</h2>
+        <p class="view-sub">Type in English and find the lesson, word or grammar point in Arabic.</p>
+        <form class="search-bar" role="search" onsubmit="searchSubmit(event)">
+            <label for="searchInput" class="sr-only">Search lessons, words and grammar</label>
+            <input id="searchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   placeholder="e.g. past tense, house, numbers" aria-describedby="searchStatus" aria-controls="searchResults"
+                   oninput="searchOnInput()" onkeydown="searchOnKeydown(event)">
+            <button type="button" class="search-clear" id="searchClear" onclick="searchClear()" aria-label="Clear search" hidden>✕</button>
+        </form>
+        <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+        <div id="searchResults"></div>
+    </section>
+
     <details class="roadmap">
         <summary>What's built &amp; what's next</summary>
         <div class="roadmap-grid">
@@ -2023,14 +2108,14 @@
      node tools/build-content.js --write-app */
 const CONTENT = {
 "skills": [
-  {"id":"reading","name":"Reading","blurb":"Decoding the script and understanding written Arabic — from letters to unvowelled authentic text.","assess":"reliable"},
-  {"id":"writing","name":"Writing","blurb":"Letter formation, joining, spelling, and composition. Composition is self-assessed against a rubric.","assess":"partial"},
-  {"id":"listening","name":"Listening","blurb":"Understanding spoken Arabic — from phoneme discrimination to extended broadcast audio.","assess":"reliable"},
-  {"id":"speaking","name":"Speaking","blurb":"Interaction and spoken production. Never machine-scored — self-assessed against model recordings.","assess":"self-report"},
-  {"id":"vocabulary","name":"Vocabulary","blurb":"Breadth and control of known words, phrases, collocations, and word families.","assess":"reliable"},
-  {"id":"grammar","name":"Grammar","blurb":"Sentence structure, agreement, tense, derived forms, case (iʿrāb), and syntax.","assess":"reliable"},
-  {"id":"pronunciation","name":"Pronunciation","blurb":"Producing and recognising Arabic sounds and prosody. Recognition is scored; production is compared to a model.","assess":"partial"},
-  {"id":"comprehension","name":"Comprehension","blurb":"Inferential and integrated understanding — gist, inference, stance, argument, tone — applied to read and heard texts alike.","assess":"reliable"},
+  {"id":"reading","name":"Reading","ar":"الْقِرَاءَة","translit":"al-qirāʾah","blurb":"Decoding the script and understanding written Arabic — from letters to unvowelled authentic text.","assess":"reliable"},
+  {"id":"writing","name":"Writing","ar":"الْكِتَابَة","translit":"al-kitābah","blurb":"Letter formation, joining, spelling, and composition. Composition is self-assessed against a rubric.","assess":"partial"},
+  {"id":"listening","name":"Listening","ar":"الِاسْتِمَاع","translit":"al-istimāʿ","blurb":"Understanding spoken Arabic — from phoneme discrimination to extended broadcast audio.","assess":"reliable"},
+  {"id":"speaking","name":"Speaking","ar":"التَّحَدُّث","translit":"at-taḥadduth","blurb":"Interaction and spoken production. Never machine-scored — self-assessed against model recordings.","assess":"self-report"},
+  {"id":"vocabulary","name":"Vocabulary","ar":"الْمُفْرَدَات","translit":"al-mufradāt","blurb":"Breadth and control of known words, phrases, collocations, and word families.","assess":"reliable"},
+  {"id":"grammar","name":"Grammar","ar":"الْقَوَاعِد","translit":"al-qawāʿid","blurb":"Sentence structure, agreement, tense, derived forms, case (iʿrāb), and syntax.","assess":"reliable"},
+  {"id":"pronunciation","name":"Pronunciation","ar":"النُّطْق","translit":"an-nuṭq","blurb":"Producing and recognising Arabic sounds and prosody. Recognition is scored; production is compared to a model.","assess":"partial"},
+  {"id":"comprehension","name":"Comprehension","ar":"الْفَهْم","translit":"al-fahm","blurb":"Inferential and integrated understanding — gist, inference, stance, argument, tone — applied to read and heard texts alike.","assess":"reliable"},
 ],
 "levels": [
   {"id":"A0","name":"Pre-A1 · Absolute Beginner","blurb":"The Arabic script and sound system: letters, forms, joining, ḥarakāt, syllables, first words."},
@@ -2893,6 +2978,38 @@ const CONTENT = {
   {"id":"mp:dad-dal-dalla","kind":"minimal-pair","contrastPhonemes":["let:dad","let:dal"],"position":"initial","level":"A0","emphasisTag":"both","skills":["listening","pronunciation"],"words":[{"phoneme":"let:dad","ar":"ضَلَّ","translit":"ḍalla","en":"to go astray","fr":"s'égarer","emphasisTag":"both","audioKey":"pairs/dalla-dad","frequencyRank":null,"quranic":{"ref":"53:2","form":"ضَلَّ"}},{"phoneme":"let:dal","ar":"دَلَّ","translit":"dalla","en":"to guide, to point the way","fr":"guider, indiquer le chemin","emphasisTag":"both","audioKey":"pairs/dalla-dal","frequencyRank":null,"quranic":{"ref":"34:14","form":"دَلَّهُمْ"}}]},
   {"id":"mp:qaf-kaf-qalb","kind":"minimal-pair","contrastPhonemes":["let:qaf","let:kaf"],"position":"initial","level":"A0","emphasisTag":"both","skills":["listening","pronunciation"],"words":[{"phoneme":"let:qaf","ar":"قَلْب","translit":"qalb","en":"heart","fr":"cœur","emphasisTag":"both","audioKey":"pairs/qalb-qaf","frequencyRank":null,"quranic":{"ref":"26:89","form":"بِقَلْبٍ"}},{"phoneme":"let:kaf","ar":"كَلْب","translit":"kalb","en":"dog","fr":"chien","emphasisTag":"both","audioKey":"pairs/kalb-kaf","frequencyRank":null,"quranic":{"ref":"18:18","form":"وَكَلْبُهُم"}}]},
   {"id":"mp:qaf-kaf-qala","kind":"minimal-pair","contrastPhonemes":["let:qaf","let:kaf"],"position":"initial","level":"A0","emphasisTag":"both","skills":["listening","pronunciation"],"words":[{"phoneme":"let:qaf","ar":"قَالَ","translit":"qāla","en":"to say","fr":"dire","emphasisTag":"both","audioKey":"pairs/qala-qaf","frequencyRank":null,"quranic":{"ref":"2:30","form":"قَالَ"}},{"phoneme":"let:kaf","ar":"كَالَ","translit":"kāla","en":"to measure out (by volume)","fr":"mesurer (en volume)","emphasisTag":"both","audioKey":"pairs/kala-kaf","frequencyRank":null,"quranic":{"ref":"83:3","form":"كَالُوهُمْ"},"notes":"كَيْل (measuring by volume) is distinct from وَزْن (weighing); 83:3 uses both: كَالُوهُمْ أَو وَّزَنُوهُمْ."}]},
+],
+"searchTerms": [
+  {"id":"st:present-perfect","terms":["present perfect","have done","has done","perfect tense"],"targets":["gr:verbal-sentence"],"note":"Arabic has no separate present perfect: the past tense covers both “I did” and “I have done.”"},
+  {"id":"st:present-continuous","terms":["present continuous","present progressive","present simple","simple present"],"targets":["gr:present-tense"],"note":"Arabic’s present tense covers both “I write” and “I am writing.”"},
+  {"id":"st:past-tense","terms":["past tense","simple past","past simple","preterite"],"targets":["gr:verbal-sentence"]},
+  {"id":"st:was-were","terms":["was","were"],"targets":["gr:kana"]},
+  {"id":"st:adverb","terms":["adverb","adverbial"],"targets":["gr:maful-fihi","gr:hal","gr:maful-mutlaq"],"note":"Arabic has no single adverb class. Its job is split across three accusative roles: time or place, manner or state, and emphasis."},
+  {"id":"st:participle","terms":["participle","present participle","past participle","active participle","passive participle"],"targets":["b1-dual-participles"],"note":"Arabic’s active participle covers English “-ing” and “-er” (writing, writer); its passive participle covers “-ed / -en” (written)."},
+  {"id":"st:infinitive","terms":["infinitive","gerund"],"targets":["b1-dual-verbal-nouns","gr:mudari-mood"],"note":"Arabic has no infinitive. “To write” is either the verbal noun, or “that” + the present tense."},
+  {"id":"st:to-be","terms":["to be","verb to be","is","are","am","copula"],"targets":["gr:nominal-sentence"],"note":"Arabic has no “is / are” in the present: “the house is big” is literally “the house big.”"},
+  {"id":"st:adjective","terms":["adjective","describing word"],"targets":["gr:gender-agreement","gr:naat","a1-describing"],"note":"Arabic adjectives come after the noun and match it."},
+  {"id":"st:irregular-verbs","terms":["irregular verb","weak verb"],"targets":["gr:mithal","gr:ajwaf","gr:naqis"],"note":"Arabic’s irregular-looking verbs are mostly weak verbs, whose root contains wāw or yāʾ."},
+  {"id":"st:future","terms":["future","future tense","will","shall"],"targets":[],"note":"The future tense isn’t taught in the course yet."},
+  {"id":"st:comparative","terms":["comparative","superlative","comparison","more","most"],"targets":[],"note":"Comparatives and superlatives (“bigger”, “biggest”) aren’t taught in the course yet."},
+  {"id":"st:imperative","terms":["imperative","command","prohibition","giving orders"],"targets":["b2-dual-jussive-commands"]},
+  {"id":"st:mood","terms":["subjunctive","jussive","mood"],"targets":["gr:mudari-mood"]},
+  {"id":"st:possession","terms":["possessive","possession","genitive construct"],"targets":["gr:idafa","gr:attached-possessive"]},
+  {"id":"st:my-your","terms":["my","your","his","her","our","their","possessive pronoun"],"targets":["gr:attached-possessive"]},
+  {"id":"st:pronoun","terms":["pronoun","subject pronoun","personal pronoun","i","you","he","she","we","they"],"targets":["a1-connectors","a1-pronouns"]},
+  {"id":"st:article","terms":["article","definite article","indefinite article","the","a","an"],"targets":["gr:definiteness","gr:sun-moon"]},
+  {"id":"st:number","terms":["plural","dual","singular"],"targets":["gr:noun-number"]},
+  {"id":"st:gender","terms":["masculine","feminine","gender"],"targets":["gr:gender-agreement"]},
+  {"id":"st:preposition","terms":["preposition","in","on","from","to","with"],"targets":["gr:core-prepositions"]},
+  {"id":"st:conjunction","terms":["conjunction","and","or","but"],"targets":["gr:atf-nasaq","a1-connectors"]},
+  {"id":"st:demonstrative","terms":["demonstrative","this","that","these","those"],"targets":["gr:demonstratives"]},
+  {"id":"st:relative","terms":["relative pronoun","relative clause","who","which"],"targets":["gr:relative-clauses"]},
+  {"id":"st:case","terms":["nominative","accusative","genitive","declension","case ending"],"targets":["gr:case-system"]},
+  {"id":"st:verb-forms","terms":["verb form","verb pattern","measure"],"targets":["gr:derived-verb-forms"]},
+  {"id":"st:sentence-parts","terms":["subject","predicate","direct object","sentence structure","parsing"],"targets":["b1-role-recognition","gr:nominal-sentence","gr:verbal-sentence"]},
+  {"id":"st:negation","terms":["negation","negative","not","no"],"targets":["gr:negation-a1","gr:mudari-mood","gr:la-nafiya-jins"]},
+  {"id":"st:passive","terms":["passive voice"],"targets":["gr:passive"]},
+  {"id":"st:conditional","terms":["if","conditional","condition"],"targets":["gr:conditional"]},
 ],
 "curriculum": {
   "levels": [
@@ -10696,7 +10813,7 @@ function initTheme() {
    markup, so even before this script runs (or if it throws)
    at most one panel can be visible.
    ============================================================ */
-const VIEW_IDS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress", "lesson", "placement", "review"];
+const VIEW_IDS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress", "lesson", "placement", "review", "search"];
 
 function setView(id, opts) {
     opts = opts || {};
@@ -10733,6 +10850,12 @@ function setView(id, opts) {
         if (active) btn.setAttribute("aria-current", "page");
         else btn.removeAttribute("aria-current");
     });
+    const searchBtn = document.getElementById("searchToggle");   // M24.1 — the header 🔍 shows when search is open
+    if (searchBtn) {
+        searchBtn.classList.toggle("active", id === "search");
+        if (id === "search") searchBtn.setAttribute("aria-current", "page");
+        else searchBtn.removeAttribute("aria-current");
+    }
 
     if (!opts.fromHash && location.hash.slice(1) !== id) {
         isRouting = true;
@@ -10747,6 +10870,7 @@ function setView(id, opts) {
     if (id === "practice") renderPracticeReviewCard();
     if (id === "review") renderReview();
     if (id === "alphabet" && !alphabetRendered) renderAlphabetGrid();
+    if (id === "search") renderSearch();   // M24.1
 
     // The lesson runner (trace-letter steps especially) needs its canvas
     // visible without extra scrolling. Scrolling to page (0,0) leaves the
@@ -12829,6 +12953,562 @@ document.addEventListener("keydown", function (event) {
         if (document.getElementById("answer").classList.contains("hidden")) showAnswer();
     }
     if (event.code === "ArrowRight") nextCard();
+});
+
+/* ============================================================
+   MILESTONE 24.1 — SEARCH (English in, Arabic out)
+   A read-only view over the curriculum. Type English (or a
+   transliteration, or Arabic with or without ḥarakāt) and get the
+   lessons, words, grammar points and skills that teach it, each
+   with its Arabic. English grammar words Arabic doesn't share
+   ("present perfect", "adverb") go through CONTENT.searchTerms —
+   content/search-terms.json, validated by tools/build-content.js.
+   The index is built on first use from CURRICULUM / LEXEMES /
+   GRAMMAR_POINTS / SKILLS, so anything content:write adds is
+   searchable with no change here. Search never writes progress,
+   never emits interactions, never counts toward the daily goal,
+   never syncs and never fetches. See m24.1_search_scope.md.
+   ============================================================ */
+const SEARCH_TERMS = CONTENT.searchTerms || [];
+/* Ordinary matching ignores these (a query made only of them falls back to
+   using them). Crosswalk terms that are one of these match only when they
+   are the whole query — so "is" finds the nominal sentence, but "what is
+   the past tense" doesn't drag it in. */
+const SEARCH_STOPWORDS = new Set(("a an the to of in on at for with from by and or but nor is are am was were be been " +
+    "being it its this that these those my your his her our their i you he she we they me him us them how what " +
+    "who whom which do does did say said in arabic lesson lessons unit units").split(" "));
+const SEARCH_UK_US = { grey: "gray", centre: "center", theatre: "theater", metre: "meter", litre: "liter",
+    practise: "practice", programme: "program", aeroplane: "airplane", jewellery: "jewelry", pyjamas: "pajamas" };
+const SEARCH_NO_STEM = new Set(["news", "always", "perhaps", "series", "species", "yes", "plus", "physics", "mathematics"]);
+const SEARCH_GROUP_ORDER = ["lessons", "grammar", "words", "skills"];
+const SEARCH_GROUP_META = {
+    lessons: { label: "Lessons", limit: 5 },
+    grammar: { label: "Grammar", limit: 3 },
+    words:   { label: "Words",   limit: 4 },
+    skills:  { label: "Skills",  limit: 3 },
+};
+const SEARCH_EXAMPLES = ["past tense", "numbers", "house", "listening"];
+const SEARCH_XW = 1000;   // a crosswalk target always ranks first in its group
+let searchIndex = null;
+let searchQuery = "";
+let searchTimer = null;
+let searchExpanded = {};
+
+/* -------- normalising -------- */
+function searchFold(str) {
+    return String(str == null ? "" : str).toLowerCase()
+        .replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/[ئى]/g, "ي").replace(/ة/g, "ه")
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")          // ḥarakāt, dagger alif, tatweel
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")                     // ā ḥ ṣ ḍ → a h s d
+        .replace(/[ʿʾʼʻ'’‘`]/g, "")                                           // ʿayn / hamza marks, apostrophes
+        .replace(/(colo|favo|neighbo|behavio|flavo|harbo|hono|labo)ur/g, "$1r");
+}
+function searchStem(t) {
+    if (SEARCH_STOPWORDS.has(t) || SEARCH_NO_STEM.has(t)) return t;
+    if (/^[\u0621-\u06D3]+$/.test(t)) return (t.length >= 4 && t.indexOf("ال") === 0) ? t.slice(2) : t;   // drop the article
+    if (SEARCH_UK_US[t]) t = SEARCH_UK_US[t];
+    if (t.length <= 3 || /\d/.test(t)) return t;
+    if (/ies$/.test(t) && t.length > 4) return t.slice(0, -3) + "y";
+    if (/(sses|ches|shes|xes)$/.test(t)) return t.slice(0, -2);
+    if (/s$/.test(t) && !/(ss|us|is)$/.test(t)) return t.slice(0, -1);
+    return t;
+}
+function searchTokens(str) {
+    return (searchFold(str).match(/[a-z0-9]+|[\u0621-\u064A\u0671-\u06D3]+/g) || []).map(searchStem);
+}
+function searchIsStop(t) { return SEARCH_STOPWORDS.has(t); }
+function searchOneEdit(a, b) {           // Damerau: one substitution, insertion, deletion or swap
+    if (a === b) return false;
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    let i = 0;
+    while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) return a.slice(i + 1) === b.slice(i + 1)
+        || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function searchSeqIndex(hay, needle) {
+    outer: for (let i = 0; i + needle.length <= hay.length; i++) {
+        for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+        return i;
+    }
+    return -1;
+}
+function searchArabicTerm(name) {         // first Arabic run in a grammar name, e.g. إِضَافَة
+    const m = String(name || "").match(AR_RUN_RE);
+    return m ? m[0] : "";
+}
+
+/* -------- the index (lazy; rebuilt only on reload) -------- */
+function searchLessonRunnable(node) { return node.status === "available" || node.status === "preview"; }
+function searchBuildIndex() {
+    const docs = [], byId = new Map(), vocab = new Set();
+    const lvl = id => Math.max(0, LEVEL_ORDER.indexOf(id));
+    const unitById = new Map(CURRICULUM.units.map(u => [u.id, u]));
+    const skillById = new Map(SKILLS.map(s => [s.id, s]));
+    const grById = new Map(GRAMMAR_POINTS.map(g => [g.id, g]));
+    const lessonOrder = l => { const u = unitById.get(l.unitId) || {}; return lvl(u.level || l.level) * 1e6 + (u.order || 0) * 1e3 + (l.order || 0); };
+    const ordered = CURRICULUM.lessons.slice().sort((a, b) => lessonOrder(a) - lessonOrder(b));
+    const teachers = new Map();      // object id → lesson nodes that teach it, curriculum order
+    ordered.forEach(l => (l.objectives || []).forEach(o => {
+        if (!teachers.has(o)) teachers.set(o, []);
+        teachers.get(o).push(l);
+    }));
+    const field = (text, w, why) => {
+        const toks = searchTokens(text);
+        toks.forEach(t => vocab.add(t));
+        const core = toks.filter(t => !searchIsStop(t));
+        return { w, toks, core: core.length ? core : toks, why: why || null };
+    };
+    const add = (doc) => { doc.fields = doc.fields.filter(f => f.toks.length); docs.push(doc); byId.set(doc.id, doc); };
+
+    ordered.forEach(node => {
+        const unit = unitById.get(node.unitId) || {};
+        const f = [field(node.title, 10), field(unit.title, 4, { kind: "unit", text: unit.title }), field(node.blurb, 2), field(node.level, 1)];
+        const topics = new Set();
+        let grCount = 0;
+        (node.objectives || []).forEach(oid => {
+            const o = OBJECT_BY_ID.get(oid);
+            if (!o) return;
+            if (o.kind === "grammar") {
+                grCount++;
+                f.push(field(o.name, 6, { kind: "grammar", text: o.name }));
+            } else if (o.kind === "lexeme") {
+                const why = { kind: "lexeme", ar: o.ar, en: o.en };
+                f.push(field(o.en, 5, why), field(o.ar, 5, why), field(o.translit, 4, why));
+                if (o.topic) topics.add(o.topic);
+            }
+        });
+        topics.forEach(t => f.push(field(t, 3, { kind: "topic", text: t })));
+        (node.skills || []).forEach(sid => {
+            const s = skillById.get(sid);
+            if (s) f.push(field(s.name + " " + (s.ar || ""), 1.5, { kind: "skill", text: s.name.toLowerCase() }));
+        });
+        add({ type: "lesson", group: "lessons", id: node.id, node, unit, order: lessonOrder(node), grCount,
+              planned: !searchLessonRunnable(node), fields: f });
+    });
+    // a planned unit with no lessons yet still shows up — "In development"
+    CURRICULUM.units.forEach(u => {
+        if (CURRICULUM.lessons.some(l => l.unitId === u.id)) return;
+        const f = [field(u.title, 10), field(u.blurb, 2), field(u.level, 1)];
+        (u.skills || []).forEach(sid => { const s = skillById.get(sid); if (s) f.push(field(s.name, 1.5)); });
+        add({ type: "unit", group: "lessons", id: u.id, unit: u, order: lvl(u.level) * 1e6 + (u.order || 0) * 1e3, planned: true, fields: f });
+    });
+    LEXEMES.forEach((l, i) => {
+        const f = [field(l.en, 10), field(l.ar, 10), field(l.translit, 8), field(l.topic, 3, { kind: "topic", text: l.topic }), field(l.pos, 1)];
+        if (l.plural) f.push(field(l.plural.ar, 6), field(l.plural.translit, 5));
+        add({ type: "word", group: "words", id: l.id, lex: l, order: lvl(l.level) * 1e4 + i, fields: f });
+    });
+    GRAMMAR_POINTS.forEach((g, i) => {
+        add({ type: "grammar", group: "grammar", id: g.id, g, order: lvl(g.level) * 1e3 + i,
+              fields: [field(g.name, 10), field(g.rule, 1.5)] });
+    });
+    SKILLS.forEach((s, i) => {
+        add({ type: "skill", group: "skills", id: s.id, s, order: i,
+              fields: [field(s.name, 10), field(s.ar, 10), field(s.translit, 8), field(s.blurb, 2)] });
+    });
+    const terms = SEARCH_TERMS.map(e => ({ entry: e, terms: (e.terms || []).map(t => ({ text: t, toks: searchTokens(t) })) }));
+    return { docs, byId, vocab, teachers, terms, grById };
+}
+
+/* -------- matching -------- */
+function searchPrepare(raw) {
+    const all = searchTokens(raw);
+    let toks = all.filter(t => !searchIsStop(t));
+    const onlyStop = !toks.length;
+    if (onlyStop) toks = all.slice();
+    toks = Array.from(new Set(toks));
+    // one-letter typo fallback: only for a 5+-letter word nothing in the index matches
+    const alts = new Map();
+    toks.forEach(qt => {
+        if (qt.length < 5 || !/^[a-z]+$/.test(qt)) return;
+        for (const t of searchIndex.vocab) if (t.indexOf(qt) === 0) return;
+        const set = new Set();
+        for (const t of searchIndex.vocab) if (t.length >= 4 && searchOneEdit(qt, t)) set.add(t);
+        if (set.size) alts.set(qt, set);
+    });
+    return { raw, all, toks, onlyStop, alts };
+}
+function searchTokenHit(qt, t, q) {
+    if (t === qt) return 1;
+    if (qt.length >= 3 && t.indexOf(qt) === 0) return 0.7;
+    const a = q.alts.get(qt);
+    return a && a.has(t) ? 0.5 : 0;
+}
+function searchScoreDoc(doc, q) {
+    // A query made only of common words ("he", "and", "how are you") matches
+    // only a field that says exactly that — the word هُوَ, not every blurb.
+    if (q.onlyStop && !doc.fields.some(f => f.w >= 4 && f.toks.join(" ") === q.all.join(" "))) return null;
+    let total = 0;
+    const contrib = new Map();
+    for (const qt of q.toks) {
+        let best = 0, bestF = null;
+        for (const f of doc.fields) {
+            let m = 0;
+            for (const t of f.toks) { const v = searchTokenHit(qt, t, q); if (v > m) { m = v; if (m === 1) break; } }
+            if (m * f.w > best) { best = m * f.w; bestF = f; }
+        }
+        if (!best) return null;                 // every query word must match somewhere
+        total += best;
+        contrib.set(bestF, (contrib.get(bestF) || 0) + best);
+    }
+    // bonus: how much of one field the query covers, plus a phrase bonus
+    let bonus = 0, bonusF = null;
+    for (const f of doc.fields) {
+        let covered = 0;
+        for (const t of f.core) if (q.toks.some(qt => searchTokenHit(qt, t, q))) covered++;
+        let b = f.w * covered / f.core.length;
+        if (q.toks.length > 1 && searchSeqIndex(f.core, q.toks) !== -1) b += f.w;
+        if (b > bonus) { bonus = b; bonusF = f; }
+    }
+    total += bonus;
+    if (bonusF) contrib.set(bonusF, (contrib.get(bonusF) || 0) + bonus);
+    let why = null, top = -1;
+    contrib.forEach((v, f) => { if (v > top) { top = v; why = f.why; } });
+    return { score: total, why };
+}
+function searchCrosswalk(q) {
+    const hits = [];
+    searchIndex.terms.forEach(({ entry, terms }) => {
+        let best = null;
+        terms.forEach(t => {
+            if (!t.toks.length) return;
+            let at = -1;
+            if (t.toks.length === 1 && searchIsStop(t.toks[0])) at = (q.all.length === 1 && q.all[0] === t.toks[0]) ? 0 : -1;
+            else at = searchSeqIndex(q.all, t.toks);
+            if (at !== -1 && (!best || t.toks.length > best.len)) best = { entry, term: t.text, start: at, len: t.toks.length };
+        });
+        if (best) hits.push(best);
+    });
+    hits.sort((a, b) => b.len - a.len);
+    const kept = [];
+    hits.forEach(h => {
+        const inside = kept.some(k => h.start >= k.start && h.start + h.len <= k.start + k.len && h.len < k.len);
+        if (!inside) kept.push(h);
+    });
+    return kept;
+}
+
+/* The pure core: query string → { notes, groups:[{key, items}], total }. Read-only. */
+function searchRun(raw) {
+    if (!searchIndex) searchIndex = searchBuildIndex();
+    const q = searchPrepare(raw);
+    const xw = searchCrosswalk(q);
+    const pref = getEmphasis();
+    const found = new Map();     // doc id → { doc, score, why, xw }
+    const put = (doc, score, why, isXw) => {
+        if (!doc) return;
+        const cur = found.get(doc.id);
+        if (!cur) { found.set(doc.id, { doc, score, why, xw: !!isXw }); return; }
+        if (isXw && !cur.xw) { cur.xw = true; cur.score += score; if (why) cur.why = why; }
+        else if (score > cur.score) { cur.score = score; if (why) cur.why = why; }
+    };
+    // A lesson whose title shares words with the grammar point (the lesson that
+    // teaches it, not one that reviews it) ranks first among a target's lessons.
+    const putTeachers = (oid, why, nameText) => {
+        const nameCore = nameText ? searchTokens(nameText).filter(t => !searchIsStop(t)) : [];
+        (searchIndex.teachers.get(oid) || []).forEach(node => {
+            const d = searchIndex.byId.get(node.id);
+            const titleCore = new Set(d.fields[0].core);
+            const overlap = nameCore.length ? nameCore.filter(t => titleCore.has(t)).length / nameCore.length : 0;
+            put(d, SEARCH_XW + 10 * overlap, why, true);
+        });
+    };
+    // ordinary matching first, so a crosswalk target keeps its own score on top of SEARCH_XW
+    if (q.toks.length) searchIndex.docs.forEach(doc => { const r = searchScoreDoc(doc, q); if (r) put(doc, r.score, r.why, false); });
+    xw.forEach(h => h.entry.targets.forEach(id => {
+        const d = searchIndex.byId.get(id);
+        if (!d) return;
+        if (d.type === "grammar") { put(d, SEARCH_XW, null, true); putTeachers(id, { kind: "grammar", text: d.g.name }, d.g.name); }
+        else if (d.type === "word") { put(d, SEARCH_XW, null, true); putTeachers(id, { kind: "lexeme", ar: d.lex.ar, en: d.lex.en }); }
+        else put(d, SEARCH_XW, { kind: "xw", text: h.term }, true);
+    }));
+    // an available unit as a target means its lessons
+    xw.forEach(h => h.entry.targets.forEach(id => {
+        if (searchIndex.byId.has(id)) return;
+        CURRICULUM.lessons.filter(l => l.unitId === id).forEach(l => put(searchIndex.byId.get(l.id), SEARCH_XW, { kind: "xw", text: h.term }, true));
+    }));
+    const visible = (r) => {
+        const d = r.doc;
+        if (d.type === "lesson") return isVisibleUnderEmphasis(emphasisOfLesson(d.id), pref);
+        if (d.type === "word") return isVisibleUnderEmphasis(d.lex.emphasisTag, pref);
+        if (d.type === "grammar") return isVisibleUnderEmphasis(d.g.emphasisTag, pref);
+        return true;
+    };
+    // A match only on a low-weight field (a blurb, a grammar rule) is dropped
+    // when the query has much stronger hits elsewhere — "house" shouldn't list
+    // every grammar rule that happens to use the word in an example.
+    let top = 0;
+    found.forEach(r => { if (!r.xw && visible(r) && r.score > top) top = r.score; });
+    const weak = (r) => !r.xw && r.score < 2 && r.score < 0.25 * top;
+    const groups = {};
+    found.forEach(r => {
+        if (!visible(r) || weak(r)) return;
+        (groups[r.doc.group] = groups[r.doc.group] || []).push(r);
+    });
+    const out = [];
+    let total = 0;
+    SEARCH_GROUP_ORDER.forEach(key => {
+        const items = groups[key];
+        if (!items || !items.length) return;
+        items.sort((a, b) => (b.xw - a.xw) || ((a.doc.planned ? 1 : 0) - (b.doc.planned ? 1 : 0))
+            || (b.score - a.score) || (a.doc.order - b.doc.order));
+        total += items.length;
+        out.push({ key, items });
+    });
+    // Groups ordered by their best item; ties keep Lessons → Grammar → Words → Skills.
+    // Groups led by a crosswalk target all tie, so those always read Lessons first.
+    const rank = g => g.items[0].xw ? SEARCH_XW * 2 : g.items[0].score + (g.items[0].doc.planned ? -SEARCH_XW / 2 : 0);
+    out.sort((a, b) => (rank(b) - rank(a)) || (SEARCH_GROUP_ORDER.indexOf(a.key) - SEARCH_GROUP_ORDER.indexOf(b.key)));
+    const notes = xw.filter(h => h.entry.note || !h.entry.targets.length)
+        .map(h => ({ term: h.term, note: h.entry.note || "", gap: !h.entry.targets.length }));
+    return { query: raw, notes, groups: out, total };
+}
+
+/* -------- lessons a result links to (runnable + visible under emphasis) -------- */
+function searchLessonsTeaching(oid, max) {
+    const pref = getEmphasis();
+    return (searchIndex.teachers.get(oid) || [])
+        .filter(n => searchLessonRunnable(n) && isVisibleUnderEmphasis(emphasisOfLesson(n.id), pref))
+        .slice(0, max || 3);
+}
+function searchLessonsForSkill(sid, max) {
+    const pref = getEmphasis();
+    const all = searchIndex.docs.filter(d => d.type === "lesson" && !d.planned && (d.node.skills || []).indexOf(sid) !== -1
+        && isVisibleUnderEmphasis(emphasisOfLesson(d.id), pref));
+    return { count: all.length, lessons: all.slice(0, max || 3).map(d => d.node) };
+}
+/* The Arabic a lesson teaches, for its result line: a grammar point's Arabic
+   term, else up to three of its words, else its first short text. Omitted
+   when the title already carries Arabic. */
+function searchLessonArabic(node) {
+    if (AR_RUN_TEST_RE.test(node.title)) return "";
+    const objs = (node.objectives || []).map(id => OBJECT_BY_ID.get(id)).filter(Boolean);
+    const gr = objs.find(o => o.kind === "grammar" && searchArabicTerm(o.name));
+    if (gr) return searchArabicTerm(gr.name);
+    const lx = objs.filter(o => o.kind === "lexeme").slice(0, 3).map(o => o.ar);
+    if (lx.length) return lx.join(" · ");
+    const tx = objs.find(o => o.kind === "text" && o.vowelled && o.vowelled.length <= 40);
+    return tx ? tx.vowelled : "";
+}
+
+/* -------- rendering -------- */
+function searchEsc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function searchLessonAction(node) {
+    if (!searchLessonRunnable(node)) return "";
+    const label = node.status === "preview" ? "Preview" : (curriculumLessonDone(node) ? "Review" : "Start");
+    return `<button type="button" class="pill show-btn" data-search-lesson="${searchEsc(node.id)}" aria-label="${label} lesson: ${searchEsc(node.title)}">${label} →</button>`;
+}
+function searchLessonLink(node, prefix) {
+    return `<button type="button" class="search-link" data-search-lesson="${searchEsc(node.id)}" aria-label="${prefix ? searchEsc(prefix) : "Open lesson: "}${searchEsc(node.title)}">${prefix ? searchEsc(prefix) : ""}${searchEsc(node.title)} →</button>`;
+}
+function searchWhyHtml(why) {
+    if (!why) return "";
+    if (why.kind === "lexeme") return `teaches ${searchEsc(why.ar)} — ${searchEsc(why.en)}`;
+    if (why.kind === "grammar") return `teaches: ${searchEsc(why.text)}`;
+    if (why.kind === "unit") return `in the unit ${searchEsc(why.text)}`;
+    if (why.kind === "topic") return `words about ${searchEsc(why.text)}`;
+    if (why.kind === "skill") return `practises ${searchEsc(why.text)}`;
+    if (why.kind === "xw") return `closest match for “${searchEsc(why.text)}”`;
+    return "";
+}
+function searchItemHtml(r, idx) {
+    const d = r.doc;
+    if (d.type === "lesson" || d.type === "unit") {
+        const node = d.type === "lesson" ? d.node : null;
+        const title = node ? node.title : d.unit.title;
+        const level = node ? node.level : d.unit.level;
+        const ar = node ? searchLessonArabic(node) : "";
+        const unitLabel = node ? (d.unit.title || "") : "Unit";
+        const why = node ? searchWhyHtml(r.why) : "";
+        const badge = d.planned ? `<span class="badge badge-upcoming">In development</span>` : "";
+        return `<li class="search-item${d.planned ? " is-planned" : ""}" data-search-id="${searchEsc(d.id)}">
+            <div class="search-item-main">
+                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(level)}</span>${badge}<span>${searchEsc(unitLabel)}</span></div>
+                <h4 class="search-item-title">${searchEsc(title)}</h4>
+                ${ar ? `<p class="search-ar" lang="ar" dir="rtl">${searchEsc(ar)}</p>` : ""}
+                ${why ? `<p class="search-why">${why}</p>` : ""}
+            </div>
+            ${node && !d.planned ? `<div class="search-item-actions">${searchLessonAction(node)}</div>` : ""}
+        </li>`;
+    }
+    if (d.type === "word") {
+        const l = d.lex;
+        const teach = searchLessonsTeaching(l.id, 1)[0];
+        const action = teach
+            ? searchLessonLink(teach, "Learn it in: ")
+            : `<button type="button" class="pill next-btn" data-search-vocab="${searchEsc(l.id)}" aria-label="Find ${searchEsc(l.en)} in Vocabulary">Find it in Vocabulary →</button>`;
+        return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
+            <div class="search-item-main">
+                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(l.level)}</span><span>${searchEsc(l.topic || "")}</span></div>
+                <p class="search-word-ar" lang="ar" dir="rtl">${searchEsc(l.ar)}</p>
+                <p class="search-word-sub">${searchEsc(l.en)}<span class="translit">${searchEsc(l.translit)}</span></p>
+                <div class="search-audio" data-search-audio="${idx}"></div>
+            </div>
+            <div class="search-item-actions">${action}</div>
+        </li>`;
+    }
+    if (d.type === "grammar") {
+        const g = d.g;
+        const ls = searchLessonsTeaching(g.id, 3);
+        return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
+            <div class="search-item-main">
+                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(g.level)}</span><span>Grammar point</span></div>
+                <h4 class="search-item-title">${searchEsc(g.name)}</h4>
+                ${ls.length ? `<p class="search-why">Taught in:</p><div class="search-links">${ls.map(n => searchLessonLink(n)).join("")}</div>`
+                            : `<p class="search-why">In development</p>`}
+            </div>
+        </li>`;
+    }
+    const s = d.s;   // skill
+    const { count, lessons: ls } = searchLessonsForSkill(s.id, 3);
+    return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
+        <div class="search-item-main">
+            <div class="search-item-meta"><span>Skill</span></div>
+            <h4 class="search-item-title">${searchEsc(s.name)}</h4>
+            ${s.ar ? `<p class="search-ar" lang="ar" dir="rtl">${searchEsc(s.ar)}</p><p class="search-why">${searchEsc(s.translit || "")}</p>` : ""}
+            <p class="search-why">${count} lesson${count === 1 ? "" : "s"} practise this. Start with:</p>
+            <div class="search-links">${ls.map(n => searchLessonLink(n)).join("")}</div>
+        </div>
+    </li>`;
+}
+function searchIntroHtml() {
+    return `<div class="search-intro">
+        <p>Search lessons, words and grammar in English.</p>
+        <p class="view-sub">Try one of these:</p>
+        <div class="search-examples">${SEARCH_EXAMPLES.map(t =>
+            `<button type="button" class="chip" data-search-example="${searchEsc(t)}">${searchEsc(t)}</button>`).join("")}</div>
+    </div>`;
+}
+
+function renderSearch() {
+    // called by setView("search"): the input keeps its value, so coming back
+    // from a lesson shows the same query and results
+    renderSearchResults({ keepExpanded: true });
+}
+function renderSearchResults(opts) {
+    opts = opts || {};
+    const input = document.getElementById("searchInput");
+    const box = document.getElementById("searchResults");
+    const status = document.getElementById("searchStatus");
+    const raw = input.value.trim();
+    document.getElementById("searchClear").hidden = !input.value;
+    if (raw !== searchQuery && !opts.keepExpanded) searchExpanded = {};
+    searchQuery = raw;
+    if (!raw) { box.innerHTML = searchIntroHtml(); status.textContent = ""; return; }
+
+    const res = searchRun(raw);
+    if (!res.total && !res.notes.length) {
+        box.innerHTML = `<div class="search-empty">
+            <p>Nothing matches “${searchEsc(raw)}”. Try one simpler word, or browse the course.</p>
+            <button type="button" class="pill next-btn" data-search-learn="1">Browse Learn →</button></div>`;
+        status.textContent = `No results for “${raw}”.`;
+        return;
+    }
+    const audio = [];
+    let html = res.notes.map(n => `<div class="search-note" role="note">
+        <p class="search-note-term">“${searchEsc(n.term)}”</p>
+        ${n.note ? `<p>${searchEsc(n.note)}</p>` : ""}
+        ${n.gap ? `<span class="badge badge-upcoming">Not in the course yet</span>` : ""}
+    </div>`).join("");
+    res.groups.forEach(g => {
+        const meta = SEARCH_GROUP_META[g.key];
+        const shown = searchExpanded[g.key] ? g.items : g.items.slice(0, meta.limit);
+        html += `<section class="search-group" data-search-group="${g.key}" aria-labelledby="searchGroup-${g.key}">
+            <h3 class="search-group-title" id="searchGroup-${g.key}">${meta.label} <span>${g.items.length}</span></h3>
+            <ul class="search-list">${shown.map(r => {
+                if (r.doc.type === "word") audio.push(r.doc.lex);
+                return searchItemHtml(r, audio.length - 1);
+            }).join("")}</ul>
+            ${shown.length < g.items.length ? `<button type="button" class="pill next-btn search-more" data-search-more="${g.key}">Show all ${g.items.length} ${meta.label.toLowerCase()}</button>` : ""}
+        </section>`;
+    });
+    box.innerHTML = html;
+    box.querySelectorAll("[data-search-audio]").forEach(el => {
+        const l = audio[Number(el.dataset.searchAudio)];
+        if (l) el.replaceWith(buildAudioControl(l.ar, { ariaLabel: `Listen to ${l.en} in Arabic` }));
+    });
+    isolateArabicRuns(box);   // M14.2 — Arabic inside English titles, notes and "teaches …" lines
+    status.textContent = res.total
+        ? `${res.total} result${res.total === 1 ? "" : "s"} for “${raw}”${res.notes.length ? ", with a note" : ""}.`
+        : `No lessons for “${raw}” yet — see the note.`;
+}
+
+function openSearch() {
+    if (currentView !== "search") setView("search");
+    const input = document.getElementById("searchInput");
+    input.focus();
+    if (input.value) input.select();
+}
+function searchOnInput() {
+    clearTimeout(searchTimer);
+    document.getElementById("searchClear").hidden = !document.getElementById("searchInput").value;
+    searchTimer = setTimeout(renderSearchResults, 120);
+}
+function searchSubmit(event) {
+    if (event) event.preventDefault();
+    clearTimeout(searchTimer);
+    renderSearchResults();
+}
+function searchOnKeydown(event) {
+    if (event.key === "Escape" && event.target.value) {
+        event.preventDefault();
+        searchClear();
+    }
+}
+function searchClear() {
+    const input = document.getElementById("searchInput");
+    input.value = "";
+    clearTimeout(searchTimer);
+    renderSearchResults();
+    input.focus();
+}
+/* Open a word in Vocabulary → Word Bank, selected and scrolled into view. */
+function searchOpenInVocabulary(lexId) {
+    const id = String(lexId).replace(/^lex:/, "");
+    setView("vocabulary");
+    setMode("wordbank");
+    if (vocabActiveCategory !== "all") selectVocabCategory("all");
+    selectVocabWord(id);
+    const tile = Array.from(document.querySelectorAll("#wordBankGrid .word-tile")).find(el => el.dataset.wordId === id);
+    if (tile) tile.scrollIntoView({ block: "center" });
+}
+document.getElementById("searchResults").addEventListener("click", (event) => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.searchLesson) { startCurriculumLesson(btn.dataset.searchLesson, "search"); return; }
+    if (btn.dataset.searchVocab) { searchOpenInVocabulary(btn.dataset.searchVocab); return; }
+    if (btn.dataset.searchLearn) { setView("learn"); return; }
+    if (btn.dataset.searchExample) {
+        const input = document.getElementById("searchInput");
+        input.value = btn.dataset.searchExample;
+        renderSearchResults();
+        input.focus();
+        return;
+    }
+    if (btn.dataset.searchMore) {
+        const key = btn.dataset.searchMore;
+        const before = document.querySelectorAll(`[data-search-group="${key}"] .search-item`).length;
+        searchExpanded[key] = true;
+        renderSearchResults({ keepExpanded: true });
+        const first = document.querySelectorAll(`[data-search-group="${key}"] .search-item`)[before];
+        const target = first && first.querySelector("button");
+        if (target) target.focus();
+    }
+});
+/* "/" opens search from anywhere — unless the learner is typing, a dialog is
+   open, or a lesson / placement check / review is in progress (a stray key
+   mustn't pull them out of it; the 🔍 button still works deliberately). */
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const el = document.activeElement;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (document.querySelector(".modal-overlay") || isLetterModalOpen()) return;
+    if (currentView === "lesson" || currentView === "placement" || currentView === "review") return;
+    event.preventDefault();
+    openSearch();
 });
 
 /* ============================================================

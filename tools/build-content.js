@@ -119,6 +119,18 @@ function load() {
         } catch (e) { errors.push(`${file}: cannot parse — ${e.message}`); }
     }
 
+    // M24.1 — the search crosswalk (English grammar words → their closest
+    // Arabic equivalent, or an honest known gap). Optional: absent → [].
+    data.searchTerms = [];
+    const stPath = path.join(CONTENT_DIR, "search-terms.json");
+    if (fs.existsSync(stPath)) {
+        try {
+            const arr = readJSON(stPath);
+            if (!Array.isArray(arr)) errors.push("search-terms.json: expected a JSON array");
+            else data.searchTerms = arr;
+        } catch (e) { errors.push(`search-terms.json: cannot parse — ${e.message}`); }
+    }
+
     // M16 curriculum spine — an object { levels, units, lessons }, not an array.
     try {
         const cur = readJSON(path.join(CONTENT_DIR, "curriculum.json"));
@@ -261,6 +273,12 @@ function load() {
     if (new Set(levelIds).size !== levelIds.length) errors.push("levels.json: duplicate level id");
     for (const s of data.skills || []) if (!["reliable", "partial", "self-report"].includes(s.assess))
         errors.push(`skill ${s.id}: assess "${s.assess}" must be reliable | partial | self-report`);
+    // M24.1 — optional Arabic name + transliteration (shown in search results).
+    for (const s of data.skills || []) for (const k of ["ar", "translit"]) {
+        if (k in s && (typeof s[k] !== "string" || !s[k].trim())) errors.push(`skill ${s.id}: "${k}" must be a non-empty string when present`);
+    }
+    for (const s of data.skills || []) if (("ar" in s) !== ("translit" in s))
+        errors.push(`skill ${s.id}: "ar" and "translit" go together — give both or neither`);
 
     /* descriptors: exactly one per (skill × level), each with canDo + source */
     if (data.descriptors && data.skills && data.levels) {
@@ -404,6 +422,18 @@ function load() {
             const owned = cur.lessons.filter(l => l.unitId === u.id).length;
             if (u.status === "available" && owned === 0) errors.push(`curriculum unit ${u.id}: status "available" but has no lessons`);
         }
+    }
+
+    /* -------- M24.1: search crosswalk targets resolve -------- */
+    {
+        const known = new Set(allIds);
+        if (data.curriculum) {
+            for (const u of data.curriculum.units) known.add(u.id);
+            for (const l of data.curriculum.lessons) known.add(l.id);
+        }
+        const st = validateSearchTerms(data.searchTerms, known);
+        errors.push(...st.errors);
+        data._searchTermGaps = st.gaps;
     }
 
     /* -------- M20: lessons authored as data (content/lessons/*.json) -------- */
@@ -783,6 +813,7 @@ function compile(data, legacyMap) {
         section("grammar") + ",",
         section("texts") + ",",
         section("minimalPairs") + ",",
+        section("searchTerms") + ",",
         curriculumBlock() + ",",
         `"lessons": [\n${compiledLessons.map(o => "  " + JSON.stringify(o) + ",").join("\n")}\n]` + ",",
         `"legacyFlashcardId": {\n${mapRows.join("\n")}\n}`,
@@ -804,6 +835,8 @@ function extractBlock(html) {
 // M20's linguistic linter is a separate pure module; alias it so it doesn't
 // collide with this file's own advisory `lint()` (M14.5 + M20.5).
 const { lint: linguisticLint } = require("./content-lint.js");
+// M24.1 — the search crosswalk's validator (pure; shared with lint-fixtures.js).
+const { validateSearchTerms } = require("./search-terms.js");
 
 function main() {
     const args = new Set(process.argv.slice(2));
@@ -830,6 +863,8 @@ function main() {
         const warnings = [
             ...ling.warnings.map(w => "linguistic — " + w),
             ...lint(data, legacyMap),
+            // M24.1 — the crosswalk's honest gaps, so they stay visible to authors.
+            ...(data._searchTermGaps || []).map(g => `search known gap: ${g.id} ("${g.terms.join('", "')}") — not in the course yet`),
         ];
         if (warnings.length) {
             console.log(`content lint — ${warnings.length} advisory warning(s):`);
@@ -874,6 +909,7 @@ function main() {
     console.log("  taxonomy       " + (data.skills || []).length + " skills, " + (data.levels || []).length + " levels, " + (data.descriptors || []).length + " descriptors");
     if (data.curriculum) console.log("  curriculum     " + data.curriculum.units.length + " units, " + data.curriculum.lessons.length + " lessons");
     console.log("  lessons (data) " + (data.lessons || []).length);
+    console.log("  search terms   " + (data.searchTerms || []).length + " crosswalk entries, " + (data._searchTermGaps || []).length + " known gaps");
     if (!args.has("--write-app")) console.log("\n(run with --write-app to splice into index.html, or --check to verify)");
 }
 

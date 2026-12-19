@@ -161,5 +161,32 @@ const bareLamBad = lint({ lexemes: [lex({ id: "lex:pfx2", ar: "بلغ", translit
 ok(bareLamBad.warnings.some(w => w.indexOf("harakat") === 0),
    "[harakat] a genuinely unvowelled ل elsewhere still warns");
 
+/* M24.1: the search crosswalk (content/search-terms.json). Each broken entry
+   carries exactly one fault; build-content.js treats every one as a hard
+   error, so a crosswalk pointing at a renamed or deleted id can't ship. */
+const { validateSearchTerms } = require("./search-terms.js");
+const stKnown = new Set(["gr:verbal-sentence", "gr:present-tense", "a1-describing", "b2-u4"]);
+const stGood = [
+    { id: "st:pp", terms: ["present perfect"], targets: ["gr:verbal-sentence"], note: "Covered by the past tense." },
+    { id: "st:pc", terms: ["present continuous"], targets: ["gr:present-tense"] },
+    { id: "st:adj", terms: ["adjective"], targets: ["a1-describing", "b2-u4"] },      // planned lesson + planned unit resolve
+    { id: "st:fut", terms: ["future"], targets: [], note: "Not in the course yet." },   // a known gap with its note
+];
+const stOK = validateSearchTerms(stGood, stKnown);
+ok(stOK.errors.length === 0, "[searchterm] a well-formed crosswalk is clean");
+ok(stOK.gaps.length === 1 && stOK.gaps[0].id === "st:fut", "[searchterm] an empty-targets entry is reported as a known gap");
+const stBroken = [
+    ["a target id that doesn't resolve", [{ id: "st:x", terms: ["past tense"], targets: ["gr:no-such-point"] }], "does not resolve"],
+    ["an empty-targets entry without a note", [{ id: "st:x", terms: ["future"], targets: [] }], "must carry a note"],
+    ["a term claimed by two entries", [{ id: "st:x", terms: ["adverb"], targets: ["gr:present-tense"] },
+                                       { id: "st:y", terms: ["Adverb"], targets: ["gr:verbal-sentence"] }], "already claimed"],
+    ["an id without the st: prefix", [{ id: "x", terms: ["past tense"], targets: ["gr:verbal-sentence"] }], 'starting "st:"'],
+    ["an entry with no terms", [{ id: "st:x", terms: [], targets: ["gr:verbal-sentence"] }], "non-empty array"],
+];
+for (const [label, entries, expect] of stBroken) {
+    const r = validateSearchTerms(entries, stKnown);
+    ok(r.errors.some(e => e.indexOf("searchterm") === 0 && e.indexOf(expect) !== -1), `[searchterm] ${label} is a hard error`);
+}
+
 console.log("\n" + (fails === 0 ? "✅ ALL LINT FIXTURES BEHAVE" : "❌ " + fails + " FAILURE(S)"));
 process.exit(fails ? 1 : 0);

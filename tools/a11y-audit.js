@@ -29,6 +29,10 @@
    signed out, the app never reaches Supabase; the signed-in surfaces are
    opened without a sync).
 
+   The Vocabulary view is measured on a fixed flashcard, the first in deck
+   order with a note, rather than on whichever card the shuffle shows. That
+   keeps runs repeatable and the optional note always measured.
+
    This is advisory QA, not a linter over content or a code path the shipped
    app depends on — see tools/qa-harness.js for the regression battery this
    audit's checks feed into (M14.5).
@@ -45,9 +49,14 @@
 
 const path = require("path");
 const { chromium } = require("playwright");
+// Pins the Vocabulary view to one flashcard with a note, so runs are repeatable.
+const { pinFlashcard } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_URL = "file://" + path.join(ROOT, "index.html");
+// The page the seed is written from: every file:// page shares the app's
+// storage origin, and manifest.json loads with no scripts.
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
 
 const BREAKPOINTS = [320, 375, 390, 768, 1024, 1280];
 const THEMES = ["light", "dark"];
@@ -83,6 +92,27 @@ const DIALOG_SURFACES = [
             document.getElementById("deleteError").textContent = "Couldn’t delete your account. Nothing was deleted. Try again in a moment.";
         });
     } },
+];
+// M24.1 — the Search view (reached from the header 🔍, not the main nav) in
+// each of its states, plus the header controls that now carry the 🔍 button.
+const searchState = (q, expand) => async (page) => {
+    await page.evaluate(({ q, expand }) => {
+        setView("search");
+        document.getElementById("searchInput").value = q;
+        searchExpanded = {};
+        renderSearchResults();
+        if (expand) { searchExpanded[expand] = true; renderSearchResults({ keepExpanded: true }); }
+    }, { q, expand });
+};
+const SEARCH_SURFACES = [
+    { name: "header controls (🔍 ⚙️ 🌙)", root: "header .header-controls", open: async () => {} },
+    { name: "search: empty state", root: "#view-search", open: searchState("") },
+    { name: "search: adverbs (note, lessons, grammar, words)", root: "#view-search", open: searchState("adverbs") },
+    { name: "search: house (words with audio, Learn it in / Find it in Vocabulary)", root: "#view-search", open: searchState("house") },
+    { name: "search: listening (skill with Arabic name, every lesson shown)", root: "#view-search", open: searchState("listening", "lessons") },
+    { name: "search: news (In development)", root: "#view-search", open: searchState("news") },
+    { name: "search: future tense (Not in the course yet)", root: "#view-search", open: searchState("future tense") },
+    { name: "search: no results", root: "#view-search", open: searchState("zzqxv") },
 ];
 const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;
 const MIN_TARGET_PX = 44;
@@ -216,15 +246,19 @@ function auditInPage({ MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, L
 async function main() {
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
     const context = await browser.newContext();
-    // M28 — seed a returning "both" profile so the first-run onboarding overlay
-    // never blocks the audit's nav clicks. Emphasis "both" is the default state.
-    await context.addInitScript(() => {
-        try { localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })); } catch (e) { /* storage blocked */ }
-    });
     // M22.3 / D6 — opening the account UI must never reach Supabase.
     const supabaseRequests = [];
     await context.route(SUPABASE_RE, (route) => { supabaseRequests.push(route.request().url()); return route.abort(); });
     const page = await context.newPage();
+    // M28 — seed a returning "both" profile so the first-run onboarding overlay
+    // never blocks the audit's nav clicks. Emphasis "both" is the default state.
+    // Seeded once, from a loaded page, not from an init script: Chromium
+    // sometimes gives a document that touches storage while it's being created
+    // a private storage area (fix_m22_qa_flakes_scope.md; tools/qa-harness.js
+    // seeds the same way). Each load below starts from the profile the app
+    // saved, which keeps `onboarded: true`.
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    await page.evaluate(() => localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })));
 
     const findings = { touchTargets: [], contrast: [] };
     let checkedTargets = 0, checkedText = 0;
@@ -234,6 +268,10 @@ async function main() {
             await page.setViewportSize({ width, height: 900 });
             await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            // Onboarding over a view would block the clicks below and colour what
+            // gets measured, so every load must come up as the seeded returning learner.
+            const onboarding = await page.evaluate(() => progress.onboarded !== true || !!document.getElementById("emphasisModal"));
+            if (onboarding) throw new Error(`the app did not start from the seeded profile (${theme} @ ${width}px): onboarding is showing`);
             if (theme === "dark") {
                 await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
                 await page.waitForTimeout(350); // past the 0.3s CSS background/color transition
@@ -242,6 +280,7 @@ async function main() {
             for (const view of NAV_VIEWS) {
                 await page.click(`.nav-btn[data-view="${view}"]`);
                 await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+                if (view === "vocabulary") await page.evaluate(pinFlashcard);
 
                 const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: ".view:not([hidden])" });
 
@@ -265,12 +304,23 @@ async function main() {
                     localStorage.removeItem("learnArabic_session_v1");
                 });
             }
+
+            for (const surface of SEARCH_SURFACES) {
+                await surface.open(page);
+                await page.waitForSelector(surface.root, { timeout: 5000 });
+                const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: surface.root });
+                checkedTargets += result.targetCount;
+                checkedText += result.textNodeCount;
+                const view = surface.name;
+                for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
+                for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
+            }
         }
     }
 
     await browser.close();
 
-    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces).`);
+    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces + ${SEARCH_SURFACES.length} search surfaces).`);
     if (supabaseRequests.length) {
         console.log(`Supabase requests while signed out (D6): ${supabaseRequests.length} — ${supabaseRequests.join(", ")}`);
         process.exitCode = 1;
