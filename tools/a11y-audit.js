@@ -29,6 +29,10 @@
    signed out, the app never reaches Supabase; the signed-in surfaces are
    opened without a sync).
 
+   The Vocabulary view is measured on a fixed flashcard, the first in deck
+   order with a note, rather than on whichever card the shuffle shows. That
+   keeps runs repeatable and the optional note always measured.
+
    This is advisory QA, not a linter over content or a code path the shipped
    app depends on — see tools/qa-harness.js for the regression battery this
    audit's checks feed into (M14.5).
@@ -98,6 +102,16 @@ const searchState = (q, expand) => async (page) => {
         if (expand) { searchExpanded[expand] = true; renderSearchResults({ keepExpanded: true }); }
     }, { q, expand });
 };
+// The Vocabulary view opens on a shuffled flashcard deck (Math.random), so
+// each load measured a random card. Only a few cards have the optional note,
+// so most loads never showed it, and the counts drifted from run to run.
+// Show the first card in deck order that has a note instead, so every run
+// measures the same card, note included.
+function pinFlashcard() {
+    cards = [...flashcards];
+    currentCard = Math.max(0, cards.findIndex((w) => w.note));
+    updateCard();
+}
 const SEARCH_SURFACES = [
     { name: "header controls (🔍 ⚙️ 🌙)", root: "header .header-controls", open: async () => {} },
     { name: "search: empty state", root: "#view-search", open: searchState("") },
@@ -274,6 +288,7 @@ async function main() {
             for (const view of NAV_VIEWS) {
                 await page.click(`.nav-btn[data-view="${view}"]`);
                 await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+                if (view === "vocabulary") await page.evaluate(pinFlashcard);
 
                 const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: ".view:not([hidden])" });
 
