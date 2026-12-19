@@ -29,6 +29,10 @@
    signed out, the app never reaches Supabase; the signed-in surfaces are
    opened without a sync).
 
+   The Vocabulary view is measured on a fixed flashcard, the first in deck
+   order with a note, rather than on whichever card the shuffle shows. That
+   keeps runs repeatable and the optional note always measured.
+
    This is advisory QA, not a linter over content or a code path the shipped
    app depends on — see tools/qa-harness.js for the regression battery this
    audit's checks feed into (M14.5).
@@ -45,6 +49,8 @@
 
 const path = require("path");
 const { chromium } = require("playwright");
+// Pins the Vocabulary view to one flashcard with a note, so runs are repeatable.
+const { pinFlashcard } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_URL = "file://" + path.join(ROOT, "index.html");
@@ -274,6 +280,7 @@ async function main() {
             for (const view of NAV_VIEWS) {
                 await page.click(`.nav-btn[data-view="${view}"]`);
                 await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+                if (view === "vocabulary") await page.evaluate(pinFlashcard);
 
                 const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: ".view:not([hidden])" });
 
