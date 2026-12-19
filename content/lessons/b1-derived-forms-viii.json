@@ -50,7 +50,8 @@
         "اِسْتَمَعَ",
         "اِنْتَظَرَ",
         "يَسْتَمِعُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -141,7 +142,8 @@
             "explanation": "اِنْتَظَرَ looks like Form VII, but its root is ن-ظ-ر: the ن is a root letter, and the ت after it is the Form VIII mark.",
             "fr": {
               "explanation": "اِنْتَظَرَ ressemble à la forme VII, mais sa racine est ن-ظ-ر : le ن est une lettre radicale, et le ت qui le suit est la marque de la forme VIII."
-            }
+            },
+            "audioText": "اِنْتَظَرَ"
           },
           "quranic": {
             "arabicPrompt": "اِهْتَدَى",
@@ -162,7 +164,8 @@
             "explanation": "اِهْتَدَى has a ت right after the first root letter ه (root ه-د-ي) — Form VIII: to let yourself be guided, from هَدَى, \"to guide\".",
             "fr": {
               "explanation": "اِهْتَدَى a un ت juste après la première lettre radicale ه (racine ه-د-ي) — forme VIII : se laisser guider, de هَدَى, « guider »."
-            }
+            },
+            "audioText": "اِهْتَدَى"
           },
           "both": {
             "arabicPrompt": "اِسْتَمَعَ",
@@ -183,7 +186,8 @@
             "explanation": "اِسْتَمَعَ looks like Form X, but its root is س-م-ع: the س is a root letter, and only the ت was added after it — Form VIII.",
             "fr": {
               "explanation": "اِسْتَمَعَ ressemble à la forme X, mais sa racine est س-م-ع : le س est une lettre radicale, et seul le ت a été ajouté après lui — forme VIII."
-            }
+            },
+            "audioText": "اِسْتَمَعَ"
           }
         }
       }
@@ -277,7 +281,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -333,7 +338,8 @@
               "prompt": "Avec attention, pas seulement entendre. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -362,7 +368,8 @@
         "title": "Tendance de sens",
         "prompt": "سَمِعَ signifie « entendre » ; اِسْتَمَعَ signifie « écouter ». Qu'ajoute souvent la forme VIII ?",
         "explanation": "La forme VIII ajoute souvent l'idée de faire l'action délibérément ou pour soi : on entend sans effort, mais on écoute exprès. Une action partagée, c'est la tendance de la forme VI ; demander quelque chose, celle de la forme X."
-      }
+      },
+      "audioText": "سَمِعَ، اِسْتَمَعَ"
     },
     {
       "type": "quiz",
@@ -394,7 +401,8 @@
           "fr": {
             "prompt": "Quelle est sa racine ?",
             "explanation": "ن-ظ-ر, comme dans نَظَرَ, « regarder ». Le ت après le ن est la marque de la forme VIII, donc اِنْتَظَرَ est à la forme VIII, pas à la forme VII."
-          }
+          },
+          "audioText": "اِنْتَظَرَ"
         },
         {
           "arabicPrompt": "اِسْتَمَعَ",
@@ -419,7 +427,8 @@
           "fr": {
             "prompt": "Quel est son présent ?",
             "explanation": "Le اِ disparaît et le présent commence par ya- : يَسْتَمِعُ. يَسْمَعُ est la forme I, « il entend »."
-          }
+          },
+          "audioText": "اِسْتَمَعَ"
         },
         {
           "arabicPrompt": "اِنْصَرَفَ · اِنْتَظَرَ",
@@ -444,7 +453,8 @@
           "fr": {
             "prompt": "Les deux commencent par اِنْ. Lequel est à la forme VII ?",
             "explanation": "Dans اِنْصَرَفَ, اِنْ s'ajoute à ص-ر-ف — forme VII. Dans اِنْتَظَرَ, le ن appartient à la racine ن-ظ-ر, et le ت est la marque de la forme VIII."
-          }
+          },
+          "audioText": "اِنْصَرَفَ، اِنْتَظَرَ"
         }
       ]
     },

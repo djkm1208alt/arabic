@@ -50,7 +50,8 @@
         "تَعَلَّمَ",
         "تَذَكَّرَ",
         "يَتَعَلَّمُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -141,7 +142,8 @@
             "explanation": "تَعَلَّمَ has تَ in front and a doubled middle letter (the shaddah on the ل) — Form V. Form VI would have a long ā after the first root letter instead.",
             "fr": {
               "explanation": "تَعَلَّمَ a تَ devant et une lettre du milieu redoublée (la shadda sur le ل) — forme V. La forme VI aurait plutôt un ā long après la première lettre radicale."
-            }
+            },
+            "audioText": "تَعَلَّمَ"
           },
           "quranic": {
             "arabicPrompt": "تَوَكَّلَ",
@@ -162,7 +164,8 @@
             "explanation": "تَوَكَّلَ has تَ in front and a doubled middle letter (the shaddah on the ك) — Form V, the reflexive of وَكَّلَ, \"to entrust\".",
             "fr": {
               "explanation": "تَوَكَّلَ a تَ devant et une lettre du milieu redoublée (la shadda sur le ك) — forme V, le réfléchi de وَكَّلَ, « confier »."
-            }
+            },
+            "audioText": "تَوَكَّلَ"
           },
           "both": {
             "arabicPrompt": "تَذَكَّرَ",
@@ -183,7 +186,8 @@
             "explanation": "تَذَكَّرَ has تَ in front and a doubled middle letter — Form V, the reflexive of ذَكَّرَ, \"to remind\".",
             "fr": {
               "explanation": "تَذَكَّرَ a تَ devant et une lettre du milieu redoublée — forme V, le réfléchi de ذَكَّرَ, « rappeler »."
-            }
+            },
+            "audioText": "تَذَكَّرَ"
           }
         }
       }
@@ -277,7 +281,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -333,7 +338,8 @@
               "prompt": "Le nom m'est revenu. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -362,7 +368,8 @@
         "title": "Tendance de sens",
         "prompt": "عَلَّمَ signifie « enseigner » ; تَعَلَّمَ signifie « apprendre ». Que fait généralement la forme V d'un verbe de forme II ?",
         "explanation": "La forme V est le réfléchi de la forme II : apprendre, c'est s'enseigner à soi-même, et se souvenir, c'est se rappeler à soi-même. Diriger l'action vers quelqu'un est le sens de la forme III ; aucun auteur du tout, celui de la forme VII."
-      }
+      },
+      "audioText": "عَلَّمَ، تَعَلَّمَ"
     },
     {
       "type": "quiz",
@@ -394,7 +401,8 @@
           "fr": {
             "prompt": "Quel est son présent ?",
             "explanation": "Le présent de la forme V commence par ya- et garde ses fatḥas : يَتَعَلَّمُ. يُعَلِّمُ est la forme II, « il enseigne »."
-          }
+          },
+          "audioText": "تَعَلَّمَ"
         },
         {
           "arabicPrompt": "تَكَلَّمَ · تَكَاتَبَ",
@@ -419,7 +427,8 @@
           "fr": {
             "prompt": "Les deux commencent par تَ. Lequel est à la forme V ?",
             "explanation": "La forme V ajoute تَ à la lettre redoublée de la forme II (تَكَلَّمَ). تَكَاتَبَ ajoute تَ au ā long de la forme III — c'est la forme VI, qui vient après le point d'étape."
-          }
+          },
+          "audioText": "تَكَلَّمَ، تَكَاتَبَ"
         },
         {
           "arabicPrompt": "أَنْزَلَ",
@@ -444,7 +453,8 @@
           "fr": {
             "prompt": "À quelle forme appartient أَنْزَلَ, et quel est son présent ?",
             "explanation": "أَنْزَلَ est à la forme IV (أَ devant). Son présent perd le أَ et commence par yu- : يُنْزِلُ. يَنْزِلُ est la forme I, « il descend »."
-          }
+          },
+          "audioText": "أَنْزَلَ"
         }
       ]
     },

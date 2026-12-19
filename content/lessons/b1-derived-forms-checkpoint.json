@@ -48,7 +48,8 @@
         "فَاعَلَ",
         "أَفْعَلَ",
         "تَفَعَّلَ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "quiz",
@@ -80,7 +81,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ?",
             "explanation": "دَرَّسَ redouble sa lettre du milieu — forme II."
-          }
+          },
+          "audioText": "دَرَّسَ"
         },
         {
           "arabicPrompt": "هَاجَرَ",
@@ -105,7 +107,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ?",
             "explanation": "هَاجَرَ a un ā long après sa première lettre — forme III."
-          }
+          },
+          "audioText": "هَاجَرَ"
         },
         {
           "arabicPrompt": "أَخْبَرَ",
@@ -130,7 +133,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ?",
             "explanation": "أَخْبَرَ place أَ devant la racine خ-ب-ر — forme IV."
-          }
+          },
+          "audioText": "أَخْبَرَ"
         },
         {
           "arabicPrompt": "تَذَكَّرَ",
@@ -155,7 +159,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ?",
             "explanation": "تَذَكَّرَ a تَ devant une lettre du milieu redoublée — forme V."
-          }
+          },
+          "audioText": "تَذَكَّرَ"
         },
         {
           "arabicPrompt": "يُسَاعِدُ",
@@ -180,7 +185,8 @@
           "fr": {
             "prompt": "Ceci est un présent. De quel verbe au passé vient-il ?",
             "explanation": "يُسَاعِدُ est le présent de سَاعَدَ (forme III, « aider ») : yu-, le ā long et une kasra avant la dernière lettre. سَعِدَ (« être heureux ») donne يَسْعَدُ, et أَسْعَدَ (« rendre heureux ») donne يُسْعِدُ."
-          }
+          },
+          "audioText": "يُسَاعِدُ"
         },
         {
           "arabicPrompt": "تَعَلَّمَ",
@@ -205,7 +211,8 @@
           "fr": {
             "prompt": "Quel est le présent de ce verbe ?",
             "explanation": "Le présent de la forme V commence par ya- et garde ses fatḥas : يَتَعَلَّمُ. يُعَلِّمُ est le présent de la forme II عَلَّمَ, « enseigner »."
-          }
+          },
+          "audioText": "تَعَلَّمَ"
         },
         {
           "prompt": "Which verb means \"to teach (someone)\"?",
@@ -229,7 +236,8 @@
           "fr": {
             "prompt": "Quel verbe signifie « enseigner (à quelqu'un) » ?",
             "explanation": "عَلَّمَ (forme II), c'est faire savoir : « enseigner ». تَعَلَّمَ (forme V) signifie « apprendre », et عَلِمَ (forme I) « savoir »."
-          }
+          },
+          "audioText": "تَعَلَّمَ، عَلَّمَ، عَلِمَ"
         },
         {
           "prompt": "Which set of tendencies is right?",
@@ -346,7 +354,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -394,7 +403,8 @@
             ],
             "answer": "كَلَّمْتُ"
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -442,7 +452,8 @@
             ],
             "answer": "تَتَذَكَّرُ"
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {

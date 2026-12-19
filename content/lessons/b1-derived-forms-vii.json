@@ -48,7 +48,8 @@
         "اِنْكَسَرَ",
         "اِنْصَرَفَ",
         "يَنْكَسِرُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -139,7 +140,8 @@
             "explanation": "اِنْكَسَرَ puts اِنْ in front of the root ك-س-ر — Form VII: the thing broke, and no one is named as breaking it.",
             "fr": {
               "explanation": "اِنْكَسَرَ place اِنْ devant la racine ك-س-ر — forme VII : la chose s'est cassée, et personne n'est nommé comme l'ayant cassée."
-            }
+            },
+            "audioText": "اِنْكَسَرَ"
           },
           "quranic": {
             "arabicPrompt": "إِذَا السَّمَاءُ انْفَطَرَتْ",
@@ -160,7 +162,8 @@
             "fr": {
               "prompt": "À quelle forme appartient انْفَطَرَتْ (« s'est fendu ») dans ce verset ?",
               "explanation": "انْفَطَرَتْ, c'est اِنْفَطَرَ avec -at pour le féminin السَّمَاءُ, « le ciel ». Il place اِنْ devant la racine ف-ط-ر : c'est la forme VII. Le ciel se fend, et personne n'est nommé comme le fendant. Dans le verset, son اِ est muet, lié au mot précédent."
-            }
+            },
+            "audioText": "إِذَا السَّمَاءُ انْفَطَرَتْ"
           },
           "both": {
             "arabicPrompt": "اِنْصَرَفَ",
@@ -181,7 +184,8 @@
             "explanation": "اِنْصَرَفَ puts اِنْ in front of the root ص-ر-ف — Form VII. Its subject can be a person: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
             "fr": {
               "explanation": "اِنْصَرَفَ place اِنْ devant la racine ص-ر-ف — forme VII. Son sujet peut être une personne : اِنْصَرَفَ الطُّلَّابُ, « les étudiants sont partis »."
-            }
+            },
+            "audioText": "اِنْصَرَفَ"
           }
         }
       }
@@ -275,7 +279,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -331,7 +336,8 @@
               "prompt": "L'homme l'a fait à la porte. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -360,7 +366,8 @@
         "title": "Tendance de sens",
         "prompt": "Que fait la forme VII à la phrase ?",
         "explanation": "La forme VII supprime l'auteur et l'objet : le sujet, الْبَابُ, subit l'action. Une action partagée, c'est la tendance de la forme VI."
-      }
+      },
+      "audioText": "فَتَحَ الرَّجُلُ الْبَابَ، اِنْفَتَحَ الْبَابُ"
     },
     {
       "type": "quiz",
@@ -392,7 +399,8 @@
           "fr": {
             "prompt": "Quel est son présent ?",
             "explanation": "Le اِ disparaît et le présent commence par ya-, avec une kasra avant la dernière lettre : يَنْكَسِرُ. يَكْسِرُ est la forme I, « il casse (quelque chose) »."
-          }
+          },
+          "audioText": "اِنْكَسَرَ"
         },
         {
           "prompt": "Which sentence is correct Arabic?",
@@ -416,7 +424,8 @@
           "fr": {
             "prompt": "Quelle phrase est correcte en arabe ?",
             "explanation": "La forme VII ne prend jamais d'objet et ne nomme jamais d'auteur : اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé ». Pour nommer le garçon, on emploie la forme I : كَسَرَ الْوَلَدُ الْقَلَمَ."
-          }
+          },
+          "audioText": "اِنْكَسَرَ الْوَلَدُ الْقَلَمَ، اِنْكَسَرَ الْقَلَمُ، اِنْكَسَرَ الْقَلَمَ الْوَلَدُ"
         },
         {
           "arabicPrompt": "تَبَادَلْنَا الْكُتُبَ",
@@ -441,7 +450,8 @@
           "fr": {
             "prompt": "À quelle forme est le verbe, et qu'ajoute-t-elle ?",
             "explanation": "تَبَادَلْنَا est à la forme VI (تَ + un ā long) : nous nous sommes donné des livres, l'action allant dans les deux sens."
-          }
+          },
+          "audioText": "تَبَادَلْنَا الْكُتُبَ"
         }
       ]
     },

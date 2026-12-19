@@ -48,7 +48,8 @@
         "تَفَاعَلَ",
         "اِفْتَعَلَ",
         "اِسْتَفْعَلَ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "quiz",
@@ -80,7 +81,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ? Trouvez d'abord la racine.",
             "explanation": "Forme VIII. La racine est ن-ظ-ر, donc le ن est une lettre radicale, et le ت qui le suit est la marque de la forme VIII. Il ressemble seulement à la forme VII."
-          }
+          },
+          "audioText": "اِنْتَظَرَ"
         },
         {
           "arabicPrompt": "تَكَلَّمَ · تَكَاتَبَ",
@@ -105,7 +107,8 @@
           "fr": {
             "prompt": "Les deux commencent par تَ. Lequel est à la forme VI ?",
             "explanation": "تَكَاتَبَ ajoute تَ au ā long de la forme III — forme VI. تَكَلَّمَ ajoute تَ à la lettre redoublée de la forme II — forme V."
-          }
+          },
+          "audioText": "تَكَلَّمَ، تَكَاتَبَ"
         },
         {
           "arabicPrompt": "سَاعَدَ · دَرَّسَ",
@@ -130,7 +133,8 @@
           "fr": {
             "prompt": "Lequel est à la forme III ?",
             "explanation": "سَاعَدَ a un ā long après sa première lettre — forme III. دَرَّسَ redouble sa lettre du milieu — forme II."
-          }
+          },
+          "audioText": "سَاعَدَ، دَرَّسَ"
         },
         {
           "arabicPrompt": "أَرْسَلَ · اِسْتَقْبَلَ",
@@ -155,7 +159,8 @@
           "fr": {
             "prompt": "À quelles formes appartiennent-ils ?",
             "explanation": "أَرْسَلَ place أَ devant ر-س-ل — forme IV. اِسْتَقْبَلَ place اِسْتَ devant ق-ب-ل — forme X."
-          }
+          },
+          "audioText": "أَرْسَلَ، اِسْتَقْبَلَ"
         },
         {
           "arabicPrompt": "اِسْتَمَعَ",
@@ -180,7 +185,8 @@
           "fr": {
             "prompt": "À quelle forme ce verbe appartient-il ? Trouvez d'abord la racine.",
             "explanation": "Forme VIII. La racine est س-م-ع, donc le س est une lettre radicale et seul le ت a été ajouté. Il ressemble seulement à la forme X."
-          }
+          },
+          "audioText": "اِسْتَمَعَ"
         },
         {
           "arabicPrompt": "اِسْتَخْدَمَ",
@@ -205,7 +211,8 @@
           "fr": {
             "prompt": "Vous n'avez pas encore vu ce verbe. D'après sa forme, à quelle forme appartient-il ?",
             "explanation": "اِسْتَ devant la racine خ-د-م — forme X. (اِسْتَخْدَمَ signifie « employer, utiliser ».)"
-          }
+          },
+          "audioText": "اِسْتَخْدَمَ"
         },
         {
           "arabicPrompt": "تَقَدَّمَ",
@@ -230,7 +237,8 @@
           "fr": {
             "prompt": "Vous n'avez pas encore vu ce verbe. D'après sa forme, à quelle forme appartient-il ?",
             "explanation": "تَ devant une lettre du milieu redoublée (racine ق-د-م) — forme V. (تَقَدَّمَ signifie « avancer, progresser ».)"
-          }
+          },
+          "audioText": "تَقَدَّمَ"
         },
         {
           "arabicPrompt": "اِنْغَلَقَ",
@@ -255,7 +263,8 @@
           "fr": {
             "prompt": "Quel est son présent ?",
             "explanation": "Forme VII : le اِ disparaît et ya- prend sa place — يَنْغَلِقُ. يُغْلِقُ est le présent de la forme IV أَغْلَقَ, « il ferme (quelque chose) »."
-          }
+          },
+          "audioText": "اِنْغَلَقَ"
         },
         {
           "prompt": "Which form usually makes an action shared, done to each other?",
@@ -328,7 +337,8 @@
           "fr": {
             "prompt": "Quelle est sa racine ?",
             "explanation": "ع-م-ل, comme dans عَمِلَ, « travailler, faire ». Le اِسْتَ devant est la marque de la forme X, pas une partie de la racine."
-          }
+          },
+          "audioText": "اِسْتَعْمَلَ"
         },
         {
           "prompt": "Which of these is the present of a Form II, III or IV verb?",
@@ -352,7 +362,8 @@
           "fr": {
             "prompt": "Lequel est le présent d'un verbe de forme II, III ou IV ?",
             "explanation": "يُرْسِلُ commence par yu- avec une kasra avant la dernière lettre : c'est le présent de la forme IV أَرْسَلَ. Les présents des formes V à X commencent par ya-."
-          }
+          },
+          "audioText": "يَسْتَمِعُ، يُرْسِلُ، يَتَعَلَّمُ"
         }
       ]
     },
@@ -395,7 +406,8 @@
             "fr": {
               "prompt": "À quelle forme appartient اِنْتَظَرْنَا dans cette phrase ?",
               "explanation": "اِنْتَظَرْنَا, c'est اِنْتَظَرَ avec نَا, « nous ». Sa racine est ن-ظ-ر : le ت après le ن marque la forme VIII."
-            }
+            },
+            "audioText": "اِنْتَظَرْنَا الْحَافِلَةَ فِي الْمَحَطَّةِ"
           },
           "quranic": {
             "arabicPrompt": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -419,7 +431,8 @@
             "fr": {
               "prompt": "À quelle forme appartient تَبَارَكَ dans ce verset ?",
               "explanation": "تَ devant et un ā long après la première lettre radicale : forme VI, de ب-ر-ك, la racine de بَارَكَ. Pourtant rien ici ne se fait « l'un à l'autre » : تَبَارَكَ signifie « béni, exalté soit ». La forme se reconnaît à sa structure ; le sens n'est qu'une tendance."
-            }
+            },
+            "audioText": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
           },
           "both": {
             "arabicPrompt": "اِسْتَمَعَ الطُّلَّابُ إِلَى الْمُعَلِّمِ",
@@ -443,7 +456,8 @@
             "fr": {
               "prompt": "À quelle forme appartient اِسْتَمَعَ dans cette phrase ?",
               "explanation": "Sa racine est س-م-ع : le س appartient à la racine et seul le ت est ajouté. C'est la forme VIII, pas la forme X."
-            }
+            },
+            "audioText": "اِسْتَمَعَ الطُّلَّابُ إِلَى الْمُعَلِّمِ"
           }
         }
       }
@@ -537,7 +551,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -596,7 +611,8 @@
               "prompt": "Les étudiants s'aident les uns les autres. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -655,7 +671,8 @@
               "prompt": "La porte s'ouvre toute seule. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -690,7 +707,8 @@
             "fr": {
               "prompt": "Écrivez « il attend » : le présent de اِنْتَظَرَ.",
               "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
-            }
+            },
+            "audio": "يَنْتَظِرُ"
           },
           "quranic": {
             "prompt": "Spell \"he puts his trust\": the present of تَوَكَّلَ.",
@@ -705,7 +723,8 @@
             "fr": {
               "prompt": "Écrivez « il s'en remet » : le présent de تَوَكَّلَ.",
               "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
-            }
+            },
+            "audio": "يَتَوَكَّلُ"
           },
           "both": {
             "prompt": "Spell \"he helps\": the present of سَاعَدَ.",
@@ -720,7 +739,8 @@
             "fr": {
               "prompt": "Écrivez « il aide » : le présent de سَاعَدَ.",
               "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
-            }
+            },
+            "audio": "يُسَاعِدُ"
           }
         }
       }

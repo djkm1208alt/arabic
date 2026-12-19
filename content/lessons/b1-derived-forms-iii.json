@@ -48,7 +48,8 @@
         "سَاعَدَ",
         "هَاجَرَ",
         "يُسَاعِدُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -139,7 +140,8 @@
             "explanation": "سَاعَدَ has a long ā after its first letter — Form III. Form II would double the middle letter instead.",
             "fr": {
               "explanation": "سَاعَدَ a un ā long après sa première lettre — forme III. La forme II redoublerait plutôt la lettre du milieu."
-            }
+            },
+            "audioText": "سَاعَدَ"
           },
           "quranic": {
             "arabicPrompt": "الَّذِي بَارَكْنَا حَوْلَهُ",
@@ -162,7 +164,8 @@
             "fr": {
               "prompt": "À quelle forme appartient بَارَكْنَا (« Nous avons béni ») dans ce verset ?",
               "explanation": "بَارَكْنَا, c'est بَارَكَ avec نَا, « nous ». Il a un ā long après sa première lettre : c'est la forme III. Sa racine ب-ر-ك donne aussi بَرَكَة, « bénédiction »."
-            }
+            },
+            "audioText": "الَّذِي بَارَكْنَا حَوْلَهُ"
           },
           "both": {
             "arabicPrompt": "هَاجَرَ",
@@ -183,7 +186,8 @@
             "explanation": "هَاجَرَ has a long ā after its first letter — Form III, from the root ه-ج-ر, \"to leave\".",
             "fr": {
               "explanation": "هَاجَرَ a un ā long après sa première lettre — forme III, de la racine ه-ج-ر, « quitter »."
-            }
+            },
+            "audioText": "هَاجَرَ"
           }
         }
       }
@@ -277,7 +281,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -333,7 +338,8 @@
               "prompt": "Ils sont partis vivre dans un nouveau pays. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -362,7 +368,8 @@
         "title": "Tendance de sens",
         "prompt": "Dans سَاعَدْتُ أَخِي, « j'ai aidé mon frère », que fait le schème de la forme III ?",
         "explanation": "La forme III dirige généralement l'action vers une autre personne, qui devient le complément — ici أَخِي. Faire l'action sur soi-même est le sens de la forme V ; arriver tout seul, sans auteur, celui de la forme VII."
-      }
+      },
+      "audioText": "سَاعَدْتُ أَخِي"
     },
     {
       "type": "quiz",
@@ -394,7 +401,8 @@
           "fr": {
             "prompt": "Où se trouve le ā long de la forme III ?",
             "explanation": "ه-ج-ر → هَاجَرَ : le ا vient juste après la première lettre radicale. Ce ا appartient au schème, pas à la racine."
-          }
+          },
+          "audioText": "هَاجَرَ"
         },
         {
           "arabicPrompt": "سَاعَدَ",
@@ -419,7 +427,8 @@
           "fr": {
             "prompt": "Quel est son présent ?",
             "explanation": "Le présent de la forme III commence par yu- avec une kasra avant la dernière lettre : يُسَاعِدُ. يَسْعَدُ est la forme I, « il est heureux »."
-          }
+          },
+          "audioText": "سَاعَدَ"
         },
         {
           "arabicPrompt": "كَلَّمَ · سَافَرَ",
@@ -444,7 +453,8 @@
           "fr": {
             "prompt": "Lequel est à la forme II, et lequel à la forme III ?",
             "explanation": "كَلَّمَ redouble sa lettre du milieu (forme II) ; سَافَرَ allonge la voyelle après sa première lettre (forme III)."
-          }
+          },
+          "audioText": "كَلَّمَ، سَافَرَ"
         }
       ]
     },

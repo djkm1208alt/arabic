@@ -49,7 +49,8 @@
         "أَرْسَلَ",
         "أَنْزَلَ",
         "يُرْسِلُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -140,7 +141,8 @@
             "explanation": "أَخْبَرَ puts أَ in front of the root خ-ب-ر — Form IV, built from خَبَر, \"news\".",
             "fr": {
               "explanation": "أَخْبَرَ place أَ devant la racine خ-ب-ر — forme IV, formée sur خَبَر, « nouvelle »."
-            }
+            },
+            "audioText": "أَخْبَرَ"
           },
           "quranic": {
             "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
@@ -163,7 +165,8 @@
             "fr": {
               "prompt": "À quelle forme appartient أَنْزَلْنَاهُ (« Nous l'avons fait descendre ») dans ce verset ?",
               "explanation": "أَنْزَلْنَاهُ, c'est أَنْزَلَ avec نَا, « nous », et هُ, « le ». Il place أَ devant la racine ن-ز-ل : c'est la forme IV. Sa partenaire de forme II, نَزَّلَ, redouble plutôt le ز ; les deux signifient « faire descendre »."
-            }
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ"
           },
           "both": {
             "arabicPrompt": "أَرْسَلَ",
@@ -184,7 +187,8 @@
             "explanation": "أَرْسَلَ puts أَ in front of the root ر-س-ل — Form IV. The same root gives رَسُول, \"messenger\": one who is sent.",
             "fr": {
               "explanation": "أَرْسَلَ place أَ devant la racine ر-س-ل — forme IV. La même racine donne رَسُول, « messager » : celui qui est envoyé."
-            }
+            },
+            "audioText": "أَرْسَلَ"
           }
         }
       }
@@ -278,7 +282,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -326,7 +331,8 @@
             ],
             "answer": "يُرْسِلُ"
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -355,7 +361,8 @@
         "title": "Tendance de sens",
         "prompt": "Quelle tendance la forme IV partage-t-elle souvent avec la forme II ?",
         "explanation": "Les formes II et IV rendent souvent un verbe causatif, mais elles sont construites différemment — la II par redoublement, la IV par le préfixe أَ. (Cette phrase nomme son auteur, الرَّجُلُ, « l'homme » — le contraire de la troisième option, qui décrit la forme VII.)"
-      }
+      },
+      "audioText": "أَغْلَقَ الرَّجُلُ الْبَابَ"
     },
     {
       "type": "quiz",
@@ -387,7 +394,8 @@
           "fr": {
             "prompt": "Quel est le présent de أَرْسَلَ ?",
             "explanation": "Le أَ disparaît et le présent commence par yu-, avec une kasra avant la dernière lettre : يُرْسِلُ."
-          }
+          },
+          "audioText": "أَرْسَلَ"
         },
         {
           "prompt": "Which pair shares a root and much the same meaning?",
@@ -411,7 +419,8 @@
           "fr": {
             "prompt": "Quelle paire partage une racine et à peu près le même sens ?",
             "explanation": "نَزَّلَ (forme II) et أَنْزَلَ (forme IV) viennent tous deux de ن-ز-ل et signifient tous deux « faire descendre » — les formes II et IV partagent souvent le sens causatif."
-          }
+          },
+          "audioText": "سَافَرَ، أَرْسَلَ. دَرَسَ، أَخْبَرَ. نَزَّلَ، أَنْزَلَ"
         },
         {
           "arabicPrompt": "سَاعَدَ · أَخْبَرَ",
@@ -436,7 +445,8 @@
           "fr": {
             "prompt": "À quelles formes appartiennent سَاعَدَ et أَخْبَرَ ?",
             "explanation": "سَاعَدَ a un ā long après sa première lettre (forme III) ; أَخْبَرَ place أَ devant la racine (forme IV)."
-          }
+          },
+          "audioText": "سَاعَدَ، أَخْبَرَ"
         }
       ]
     },

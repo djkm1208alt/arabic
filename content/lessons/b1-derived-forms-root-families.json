@@ -50,7 +50,8 @@
         "عَلَّمَ",
         "تَعَلَّمَ",
         "مُعَلِّم"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -188,7 +189,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -228,7 +230,8 @@
             "fr": {
               "prompt": "Quel verbe de ع-م-ل signifie « utiliser » ?",
               "explanation": "اِسْتَعْمَلَ — forme X, faire usage de. عَمِلَ (forme I) signifie « travailler, faire » ; عَامَلَ (forme III), « traiter » quelqu'un."
-            }
+            },
+            "audioText": "عَمِلَ، اِسْتَعْمَلَ، عَامَلَ"
           },
           "quranic": {
             "prompt": "Which verb from ن-ز-ل means \"to come down\"?",
@@ -250,7 +253,8 @@
             "fr": {
               "prompt": "Quel verbe de ن-ز-ل signifie « descendre » ?",
               "explanation": "نَزَلَ, la forme I simple, signifie « descendre ». نَزَّلَ (forme II) et أَنْزَلَ (forme IV) font descendre quelque chose : « faire descendre »."
-            }
+            },
+            "audioText": "نَزَلَ، نَزَّلَ، أَنْزَلَ"
           },
           "both": {
             "prompt": "Which verb from ع-ل-م means \"to learn\"?",
@@ -272,7 +276,8 @@
             "fr": {
               "prompt": "Quel verbe de ع-ل-م signifie « apprendre » ?",
               "explanation": "تَعَلَّمَ — forme V, s'enseigner à soi-même. عَلَّمَ (forme II) signifie « enseigner » ; عَلِمَ (forme I), « savoir »."
-            }
+            },
+            "audioText": "عَلَّمَ، عَلِمَ، تَعَلَّمَ"
           }
         }
       }
@@ -303,7 +308,8 @@
         "title": "Deviner d'après la forme",
         "prompt": "Vous connaissez la racine ع-ل-م (« savoir ») et la forme X (« chercher »). Que signifie le plus probablement اِسْتَعْلَمَ ?",
         "explanation": "La forme X signifie souvent chercher, donc اِسْتَعْلَمَ signifie « se renseigner » : chercher à savoir. Une forme est un indice fort, pas une garantie : vérifiez un nouveau verbe dans son contexte."
-      }
+      },
+      "audioText": "اِسْتَعْلَمَ"
     },
     {
       "type": "complete",
