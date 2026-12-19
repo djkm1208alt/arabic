@@ -48,6 +48,9 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_URL = "file://" + path.join(ROOT, "index.html");
+// The page the seed is written from: every file:// page shares the app's
+// storage origin, and manifest.json loads with no scripts.
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
 
 const BREAKPOINTS = [320, 375, 390, 768, 1024, 1280];
 const THEMES = ["light", "dark"];
@@ -237,15 +240,19 @@ function auditInPage({ MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, L
 async function main() {
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
     const context = await browser.newContext();
-    // M28 — seed a returning "both" profile so the first-run onboarding overlay
-    // never blocks the audit's nav clicks. Emphasis "both" is the default state.
-    await context.addInitScript(() => {
-        try { localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })); } catch (e) { /* storage blocked */ }
-    });
     // M22.3 / D6 — opening the account UI must never reach Supabase.
     const supabaseRequests = [];
     await context.route(SUPABASE_RE, (route) => { supabaseRequests.push(route.request().url()); return route.abort(); });
     const page = await context.newPage();
+    // M28 — seed a returning "both" profile so the first-run onboarding overlay
+    // never blocks the audit's nav clicks. Emphasis "both" is the default state.
+    // Seeded once, from a loaded page, not from an init script: Chromium
+    // sometimes gives a document that touches storage while it's being created
+    // a private storage area (fix_m22_qa_flakes_scope.md; tools/qa-harness.js
+    // seeds the same way). Each load below starts from the profile the app
+    // saved, which keeps `onboarded: true`.
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    await page.evaluate(() => localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })));
 
     const findings = { touchTargets: [], contrast: [] };
     let checkedTargets = 0, checkedText = 0;
@@ -255,6 +262,10 @@ async function main() {
             await page.setViewportSize({ width, height: 900 });
             await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            // Onboarding over a view would block the clicks below and colour what
+            // gets measured, so every load must come up as the seeded returning learner.
+            const onboarding = await page.evaluate(() => progress.onboarded !== true || !!document.getElementById("emphasisModal"));
+            if (onboarding) throw new Error(`the app did not start from the seeded profile (${theme} @ ${width}px): onboarding is showing`);
             if (theme === "dark") {
                 await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
                 await page.waitForTimeout(350); // past the 0.3s CSS background/color transition

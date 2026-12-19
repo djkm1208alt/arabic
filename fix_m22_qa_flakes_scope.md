@@ -82,15 +82,17 @@ This was shown, not just argued. Each scratch run gave the app document a privat
 - **The HLC check** uses `gotoApp()` again in place of its hand-rolled `seedThenGoto()` call. That call existed only to dodge `gotoApp()`'s init script.
 - **`tools/signed-out-diff.js`** seeded its profile the way the old `authPage()` did: a context init script guarded by a sessionStorage flag, then a reload before the dump. djkm1208alt/arabic#81 moved it to seeding once from the loaded blank page. On top of that, the tool now fails if the app didn't boot from the seeded profile. Without that guard, a seed that never arrived would leave ref and tree agreeing on a fresh profile, and the comparison would pass. A scratch copy with the seed removed fails with "the app did not start from the seeded profile".
 - **The "M28 — first-run onboarding" check** drops its page init script (as djkm1208alt/arabic#79 did). It removed `learnArabic_progress_v1` at document start, but a new context has nothing stored, so it did nothing except touch storage early.
+- **`tools/a11y-audit.js`** seeded the returning profile from a context init script on each of its 12 loads (2 themes × 6 breakpoints). Its results couldn't change, because a cut-off document still reads back the seed it wrote itself. It now seeds once from the loaded blank page anyway, so no tool in the repo touches storage from an init script. Each later load starts from the profile the app saved, which keeps `onboarded: true`. The signed-in Settings surface writes and removes `learnArabic_session_v1` within one document, as before. A new guard fails the audit if any load comes up with onboarding showing, which would block its nav clicks and sit over what it measures. A scratch copy with the seed removed fails with "the app did not start from the seeded profile (light @ 320px): onboarding is showing".
 
 ### Left as is
 
-`tools/a11y-audit.js` still seeds the returning profile from a context init script on each of its loads. It's one tab, and it measures only what each load renders. A cut-off document still reads back the seed it wrote itself, so its results can't change. The freshPage({ blockStorage }) init script replaces the `localStorage` getter and never touches storage.
+Two init scripts remain, and neither touches storage. freshPage({ blockStorage }) replaces the `localStorage` getter. `signed-out-diff.js` seeds `Math.random` and fixes `performance.now()`.
 
 ### Proof
 
 - `npm run qa`: 3 runs in a row, then 12 runs four at a time for CPU load, 190/190 each (2,850 check runs, 0 failures). `main` before the change: 190/190.
 - The `signed-out-diff.js` guard and the M28 change, on `main` after #81: `npm run qa` 2 runs in a row and 4 runs at once, 190/190 each. `node tools/signed-out-diff.js origin/main`: 3 runs in a row and 2 alongside the parallel QA runs, each PASS with its ref-vs-ref control.
+- The a11y audit seeded once: 2 runs in a row and 4 at once, all clean, each checking 4,764 interactive-control renders, as `main`'s audit does. Text-node renders varied between 20,916 and 20,922 from run to run, and `main`'s audit drifts the same way, run alongside (20,918) and before (20,916, 20,920). `npm run qa` 190/190; `content:check` in sync.
 - The touched checks on their own (`--grep`): mid-lesson reload, M22.6 Account group, HLC, localStorage-throwing resilience, stale `#lesson` hash, app loads, M24.1 search open, M28 Settings: all pass.
 - The cut-off simulations above: the old checks pass, the new ones fail with the cause.
 - `node tools/a11y-audit.js`: clean. `npm run content:check`: in sync.
