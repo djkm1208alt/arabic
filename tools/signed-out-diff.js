@@ -84,6 +84,10 @@ async function runSession(browser, file) {
     const url = "file://" + file;
     await page.goto(url, { waitUntil: "load" });
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 10000 });
+    // Both sides must start from the seed, or they'd agree on a fresh profile.
+    const booted = await page.evaluate(() => ({ onboarded: progress.onboarded, emphasis: progress.emphasis, quizBest: progress.quizBest, dailyGoal: progress.dailyGoal }));
+    const want = { onboarded: true, emphasis: SEED_PROFILE.emphasis, quizBest: SEED_PROFILE.quizBest, dailyGoal: SEED_PROFILE.dailyGoal };
+    if (JSON.stringify(booted) !== JSON.stringify(want)) throw new Error(`the app did not start from the seeded profile: ${JSON.stringify(booted)}`);
 
     const catalogId = await page.evaluate(() => Object.keys(lessons)[0]);
     await page.evaluate((id) => startLesson(id), catalogId);

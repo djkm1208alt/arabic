@@ -342,8 +342,8 @@ async function main() {
     await check("M28 — first-run onboarding shows for a fresh profile and completing it sets the emphasis", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         // Go raw (not gotoApp, which seeds a returning profile) so the
-        // fresh-profile onboarding overlay appears.
-        await page.addInitScript(() => { try { localStorage.removeItem("learnArabic_progress_v1"); } catch (e) { /* blocked */ } });
+        // fresh-profile onboarding overlay appears. A new context starts with
+        // empty storage, so there's nothing to clear first.
         await page.goto(APP_URL, { waitUntil: "load" });
         await page.waitForSelector("#emphasisModal .emphasis-option", { timeout: 5000 });
         const count = await page.evaluate(() => document.querySelectorAll("#emphasisModal .emphasis-option").length);

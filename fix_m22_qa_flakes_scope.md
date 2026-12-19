@@ -80,14 +80,17 @@ This was shown, not just argued. Each scratch run gave the app document a privat
   - **M22.6** confirms the flag is in the browser's storage before the fresh load, and gone from it afterwards. So the deletion is now proven against storage the next load really reads.
   - **"mid-lesson reload"** confirms the profile the app saved is in the browser's storage before the reload. After the reload it asserts `progress.onboarded` and no onboarding dialog. So the reload is tested from the learner's saved state, which the old re-seed always overwrote.
 - **The HLC check** uses `gotoApp()` again in place of its hand-rolled `seedThenGoto()` call. That call existed only to dodge `gotoApp()`'s init script.
+- **`tools/signed-out-diff.js`** seeded its profile the way the old `authPage()` did: a context init script guarded by a sessionStorage flag, then a reload before the dump. djkm1208alt/arabic#81 moved it to seeding once from the loaded blank page. On top of that, the tool now fails if the app didn't boot from the seeded profile. Without that guard, a seed that never arrived would leave ref and tree agreeing on a fresh profile, and the comparison would pass. A scratch copy with the seed removed fails with "the app did not start from the seeded profile".
+- **The "M28 — first-run onboarding" check** drops its page init script (as djkm1208alt/arabic#79 did). It removed `learnArabic_progress_v1` at document start, but a new context has nothing stored, so it did nothing except touch storage early.
 
 ### Left as is
 
-The "M28 — first-run onboarding" check still runs a page init script that removes `learnArabic_progress_v1` before load. In a fresh context nothing is there to remove. The check reads only in-memory state in one document, so a cut-off tab can't change its result.
+`tools/a11y-audit.js` still seeds the returning profile from a context init script on each of its loads. It's one tab, and it measures only what each load renders. A cut-off document still reads back the seed it wrote itself, so its results can't change. The freshPage({ blockStorage }) init script replaces the `localStorage` getter and never touches storage.
 
 ### Proof
 
 - `npm run qa`: 3 runs in a row, then 12 runs four at a time for CPU load, 190/190 each (2,850 check runs, 0 failures). `main` before the change: 190/190.
+- The `signed-out-diff.js` guard and the M28 change, on `main` after #81: `npm run qa` 2 runs in a row and 4 runs at once, 190/190 each. `node tools/signed-out-diff.js origin/main`: 3 runs in a row and 2 alongside the parallel QA runs, each PASS with its ref-vs-ref control.
 - The touched checks on their own (`--grep`): mid-lesson reload, M22.6 Account group, HLC, localStorage-throwing resilience, stale `#lesson` hash, app loads, M24.1 search open, M28 Settings: all pass.
 - The cut-off simulations above: the old checks pass, the new ones fail with the cause.
 - `node tools/a11y-audit.js`: clean. `npm run content:check`: in sync.
