@@ -3056,6 +3056,215 @@ async function main() {
     });
 
     /* ======================================================================
+       M14.3 — The Flashcards deck grows with the learner.
+       See m14.3_flashcards_deck_growth_scope.md §6.
+       ====================================================================== */
+    const M143_LEXEMES = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "lexemes.json"), "utf8"));
+    const m143Profile = (extra) => [["learnArabic_progress_v1", JSON.stringify(Object.assign({ onboarded: true, emphasis: "both" }, extra))]];
+    const m143Chips = (page) => page.evaluate(() => [...document.querySelectorAll("#chipRow .chip")].map(c => c.textContent));
+
+    await check("M14.3: a fresh profile's deck is the 46 starters in their 1..46 order, with today's 10 chips; every lexeme topic has a label", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await page.click('.nav-btn[data-view="vocabulary"]');
+        const r = await page.evaluate(() => {
+            const order = Object.entries(CONTENT.legacyFlashcardId).sort((a, b) => Number(a[0]) - Number(b[0])).map(e => e[1]);
+            return {
+                deck: flashcards.map(c => c.id), order,
+                tagged: LEXEMES.filter(l => (l.tags || []).includes("legacy-flashcard")).length,
+                cards: cards.length, active: activeCategory,
+                unlabelled: [...new Set(LEXEMES.map(l => l.topic))].filter(t => !vocabCatLabel[t]),
+                fallback: topicLabel("zzz"),
+                wordBank: VOCAB_CATEGORIES.some(c => c.id === "worship" && c.label === "Worship & Faith"),
+                counts: computeMasteryStats(),
+            };
+        });
+        assert(r.tagged === 46 && r.deck.length === 46, `the fresh deck has ${r.deck.length} cards (${r.tagged} tagged), want 46`);
+        assert(r.deck.join() === r.order.join(), `the fresh deck isn't the starters in their 1..46 order: ${r.deck.join()}`);
+        assert(r.cards === 46 && r.active === "all", `the Flashcards view shows ${r.cards} cards on chip ${r.active}`);
+        const want = ["All words", "Greetings", "People & Family", "Numbers", "Food & Drink", "Home", "School & Learning", "Common Objects", "Time & Days", "Useful Expressions"];
+        const chips = await m143Chips(page);
+        assert(chips.join("|") === want.join("|"), `the fresh chips changed: ${chips.join(" | ")}`);
+        assert(r.unlabelled.length === 0, `lexeme topics with no VOCAB_CATEGORIES label: ${r.unlabelled.join(", ")}`);
+        assert(r.fallback === "Zzz", `an unknown topic's label falls back to ${JSON.stringify(r.fallback)}`);
+        assert(r.wordBank, "the worship topic has no \"Worship & Faith\" label");
+        assert(r.counts.total === 46 && r.counts.masteredCount === 0, `fresh counts: ${JSON.stringify(r.counts)}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "fresh flashcards deck");
+        await context.close();
+    });
+
+    await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+        await seedThenGoto(page, m143Profile({ quizBest: 9 }));
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        const examples = () => page.evaluate(() => JSON.stringify({
+            alphabet: arabicAlphabet.map(l => (findExampleWord(l) || {}).id || null),
+            harakat: ["َ", "ِ", "ُ", "ْ"].map(m => findHarakaExamples(m, 5).map(w => w.id)),
+        }));
+        const examplesBefore = await examples();
+
+        // 1. A curriculum lesson that teaches words: they join the deck when Vocabulary opens.
+        const lesson = await page.evaluate(() => {
+            const starters = new Set(STARTER_DECK.map(c => c.id));
+            const l = CURRICULUM.lessons.find(x => x.status === "available" && x.source === "generate"
+                && (x.objectives || []).some(o => LEXEME_BY_ID.has(o) && !starters.has(o)));
+            return l && { id: l.id, words: l.objectives.filter(o => LEXEME_BY_ID.has(o) && !starters.has(o)) };
+        });
+        assert(lesson && lesson.words.length, "no generated lesson teaches a non-starter word");
+        await page.evaluate(() => setView("vocabulary"));
+        const before = await page.evaluate(() => flashcards.length);
+        await page.evaluate((id) => startCurriculumLesson(id), lesson.id);
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await walkActiveLessonToCompletion(page, lesson.id);
+        await page.click('.nav-btn[data-view="vocabulary"]');
+        const grown = await page.evaluate((words) => ({
+            n: flashcards.length, missing: words.filter(id => !flashcards.some(c => c.id === id)),
+            inView: words.filter(id => cards.some(c => c.id === id)).length,
+            topics: [...new Set(words.map(id => LEXEME_BY_ID.get(id).topic))].map(topicLabel),
+        }), lesson.words);
+        assert(before === 46 && grown.n === 46 + lesson.words.length, `deck went ${before} → ${grown.n} after ${lesson.id} (${lesson.words.length} new words)`);
+        assert(grown.missing.length === 0 && grown.inView === lesson.words.length, `${lesson.id}'s words missing from the deck: ${grown.missing.join(", ")}; ${grown.inView} in the view`);
+        const chips1 = await m143Chips(page);
+        assert(grown.topics.every(t => chips1.includes(t)), `chips ${chips1.join(" | ")} lack ${grown.topics.join(", ")}`);
+
+        // 2. The new card's 🔊 passes its own Arabic to playArabicAudio (stubbed here).
+        const spoken = await page.evaluate((id) => {
+            window.__m143Spoken = [];
+            playArabicAudio = (text) => { window.__m143Spoken.push(text); };
+            currentCard = cards.findIndex(c => c.id === id);
+            updateCard();
+            return { arabic: cards[currentCard].arabic, shown: document.getElementById("arabicWord").textContent };
+        }, lesson.words[0]);
+        await page.click("#speakBtn");
+        const heard = await page.evaluate(() => window.__m143Spoken);
+        assert(heard.length === 1 && heard[0] === spoken.arabic && spoken.shown === spoken.arabic, `🔊 on ${lesson.words[0]} played ${JSON.stringify(heard)}, want ${JSON.stringify(spoken.arabic)}`);
+
+        // 3. "I know this" on that card persists; Home counts against the deck.
+        await page.click("#showButton");
+        await page.click("#reviewRow .know-btn");
+
+        // 4. Met words from later levels (verbs included) and a vocabulary placement.
+        const later = M143_LEXEMES.filter(l => ["A1", "A2", "B1", "B2"].includes(l.level) && !(l.tags || []).includes("legacy-flashcard") && (!l.emphasisTag || l.emphasisTag === "both"));
+        const verb = later.filter(l => l.topic === "verbs").sort((a, b) => b.level.localeCompare(a.level))[0];
+        const top = later.filter(l => l.level === later.map(x => x.level).sort().pop())[0];
+        assert(verb && top, "no later-level verb or top-level word to seed");
+        await page.evaluate((ids) => { ids.forEach(id => progress.objectsIntroduced.push(id)); saveProgress(); }, [verb.id, top.id]);
+        await page.reload({ waitUntil: "load" });
+        await page.waitForSelector("#view-vocabulary:not([hidden])", { timeout: 5000 });
+        const after = await page.evaluate(({ known, ids }) => ({
+            mastered: progress.mastered.includes(known), quizBest: progress.quizBest,
+            has: ids.filter(id => flashcards.some(c => c.id === id)),
+            counts: computeMasteryStats(), deck: flashcards.length,
+        }), { known: lesson.words[0], ids: [verb.id, top.id] });
+        assert(after.mastered, `"I know this" on ${lesson.words[0]} didn't survive a reload`);
+        assert(after.has.length === 2, `met words ${verb.id} (${verb.level} verb) and ${top.id} (${top.level}) — only ${after.has.join(", ")} in the deck`);
+        assert(after.counts.total === after.deck && after.counts.masteredCount === 1, `counts ${JSON.stringify(after.counts)} for a ${after.deck}-card deck`);
+        const chips2 = await m143Chips(page);
+        assert(chips2.includes("Common Verbs"), `no "Common Verbs" chip: ${chips2.join(" | ")}`);
+        assert(after.quizBest === 9, `quizBest is ${after.quizBest}, want 9`);
+        await page.evaluate(() => setView("home"));
+        const home = await page.evaluate(() => [document.getElementById("homeMastered").textContent, document.getElementById("homeMasteredTotal").textContent]);
+        assert(home[0] === "1" && home[1] === String(after.deck), `Home shows ${home.join("/")}, want 1/${after.deck}`);
+
+        const placed = await page.evaluate(() => {
+            const skipped = new Set();
+            CURRICULUM.lessons.filter(l => l.status !== "planned" && ["A0", "A1"].includes(l.level))
+                .forEach(l => (l.objectives || []).forEach(o => { const x = LEXEME_BY_ID.get(o); if (x && isVisibleUnderEmphasis(x.emphasisTag)) skipped.add(o); }));
+            const a2 = new Set();
+            CURRICULUM.lessons.filter(l => l.status !== "planned" && l.level === "A2")
+                .forEach(l => (l.objectives || []).forEach(o => { if (LEXEME_BY_ID.has(o) && !progress.objectsIntroduced.includes(o) && !skipped.has(o) && !STARTER_DECK.some(c => c.id === o)) a2.add(o); }));
+            const n0 = buildFlashcardDeck().length;
+            recordPlacement("vocabulary", "A2", "provisional", "qa", false);
+            const deck = new Set(buildFlashcardDeck().map(c => c.id));
+            return { n0, n: deck.size, missing: [...skipped].filter(id => !deck.has(id)), a2In: [...a2].filter(id => deck.has(id)) };
+        });
+        assert(placed.missing.length === 0, `placed at A2, A0/A1 lesson words missing: ${placed.missing.slice(0, 8).join(", ")}`);
+        assert(placed.a2In.length === 0, `placed at A2, unmet A2 lesson words came in: ${placed.a2In.slice(0, 8).join(", ")}`);
+        assert(placed.n > placed.n0, `placement didn't grow the deck (${placed.n0} → ${placed.n})`);
+        assert((await examples()) === examplesBefore, "the Alphabet / ḥarakāt example words changed with the deck");
+        assert(externalRequestUrls.length === 0, `signed out, the grown deck made requests: ${externalRequestUrls.join(", ")}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "grown flashcards deck");
+        await context.close();
+    });
+
+    await check("M14.3: the deck follows the emphasis — a met Quranic-only word hides on General, a General-only word on Quranic; chips follow, and an emptied active chip resets to All words", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        const quranic = M143_LEXEMES.find(l => l.emphasisTag === "quranic" && l.topic === "worship");
+        const general = M143_LEXEMES.find(l => l.emphasisTag === "general");
+        const both = M143_LEXEMES.find(l => l.emphasisTag === "both" && !(l.tags || []).includes("legacy-flashcard"));
+        assert(quranic && general && both, "no Quranic worship / General / Both word to seed");
+        await seedThenGoto(page, m143Profile({ objectsIntroduced: [quranic.id, general.id, both.id] }));
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        await page.click('.nav-btn[data-view="vocabulary"]');
+        await page.locator("#chipRow .chip", { hasText: "Worship & Faith" }).click();
+        const state = async () => page.evaluate((ids) => ({
+            has: ids.map(id => flashcards.some(c => c.id === id)),
+            active: activeCategory,
+            pressed: [...document.querySelectorAll("#chipRow .chip[aria-pressed=\"true\"]")].map(c => c.textContent),
+            total: computeMasteryStats().total, n: flashcards.length,
+        }), [quranic.id, general.id, both.id]);
+        const s0 = await state();
+        assert(canon(s0.has) === canon([true, true, true]) && s0.active === "worship", `both: ${canon(s0)}`);
+        await page.evaluate(() => setEmphasis("general"));
+        const s1 = await state();
+        assert(canon(s1.has) === canon([false, true, true]), `general: Quranic/General/Both present = ${canon(s1.has)}`);
+        assert(s1.active === "all" && canon(s1.pressed) === canon(["All words"]), `general: the emptied Worship chip didn't reset (${s1.active}, ${s1.pressed})`);
+        assert(!(await m143Chips(page)).includes("Worship & Faith"), "general: the Worship & Faith chip still shows");
+        await page.evaluate(() => setEmphasis("quranic"));
+        const s2 = await state();
+        assert(canon(s2.has) === canon([true, false, true]), `quranic: Quranic/General/Both present = ${canon(s2.has)}`);
+        assert((await m143Chips(page)).includes("Worship & Faith"), "quranic: no Worship & Faith chip");
+        await page.evaluate(() => setEmphasis("both"));
+        const s3 = await state();
+        assert(canon(s3.has) === canon([true, true, true]), `both again: ${canon(s3.has)}`);
+        for (const s of [s0, s1, s2, s3]) assert(s.total === s.n, `the mastered total ${s.total} isn't the deck size ${s.n}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    await check("M14.3: no quiz question offers two options with the same English, or a wrong option with the question's English or Arabic — across the whole grown deck, and in the real quiz", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await seedThenGoto(page, m143Profile({ objectsIntroduced: M143_LEXEMES.map(l => l.id) }));
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        const bad = await page.evaluate(() => {
+            refreshFlashcardDeck();
+            const key = s => String(s || "").trim().toLowerCase();
+            const out = [];
+            for (const q of flashcards) {
+                for (let i = 0; i < 25 && out.length < 5; i++) {
+                    const d = pickQuizDistractors(q, flashcards);
+                    const glosses = [q, ...d].map(w => key(w.english));
+                    if (d.length !== 3 || new Set(glosses).size !== 4 || d.some(w => w.arabic === q.arabic || w.id === q.id))
+                        out.push(`${q.id} "${q.english}": ${d.map(w => w.id + " \"" + w.english + "\"").join(", ")}`);
+                }
+            }
+            return { out, n: flashcards.length, all: LEXEMES.length };
+        });
+        assert(bad.n === bad.all, `the deck holds ${bad.n} of ${bad.all} met words`);
+        assert(bad.out.length === 0, `colliding quiz options:\n${bad.out.join("\n")}`);
+
+        // The real quiz, on the known collisions: one "mother" for أُمّ; no "hour" for سَاعَة (clock / watch).
+        await openVocabQuiz(page);
+        for (const [id, forbidden] of [["lex:peo-01", "mother"], ["lex:obj-03", "hour"]]) {
+            const texts = await page.evaluate((id) => {
+                const q = flashcards.find(c => c.id === id);
+                quizPool = [q].concat(flashcards.filter(c => c.id !== id).slice(0, 3));
+                quizIndex = 0;
+                nextQuizQuestion();
+                return [...document.querySelectorAll("#quizOptions .quiz-opt")].map(b => b.textContent);
+            }, id);
+            const n = texts.filter(t => t === forbidden).length;
+            assert(texts.length === 4 && n === (id === "lex:peo-01" ? 1 : 0), `${id}: options ${JSON.stringify(texts)}`);
+        }
+        // A grown-deck answer is still a review answer (M18.1), keyed by its lexeme id.
+        const word = await answerVocabQuiz(page, true);
+        const last = await page.evaluate(() => progress.interactionLog[progress.interactionLog.length - 1]);
+        assert(last.objectId === word.id && last.correct === true && last.itemType === "choice", `quiz answer event: ${canon(last)}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "grown-deck quiz");
+        await context.close();
+    });
+
+    /* ======================================================================
        M24.1 — Search (English in, Arabic out). See m24.1_search_scope.md §6.
        ====================================================================== */
     // Opens the search view with `q` typed, waits past the 120ms debounce for
