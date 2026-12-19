@@ -67,3 +67,9 @@ The two-tab checks (M22.3 refresh `(g)` and "another tab signing out…") used t
 - `node tools/qa-harness.js --grep M22`: 14 consecutive runs, 37/37 each (518 check runs, 0 failures). Eight of them ran as parallel pairs to add CPU load. `main`: 7 failures in 3 runs.
 - `npm run qa`: 190/190, twice.
 - `npm run content:check`: in sync. `node tools/lint-fixtures.js`: all behave. `node tools/a11y-audit.js`: clean.
+
+Follow-up (`gotoApp()` and `tools/signed-out-diff.js`):
+
+- `npm run qa`: 190/190 in each of 3 sequential runs and 3 runs in parallel (6 runs, 1,140 check runs, 0 failures). Main, as merged with djkm1208alt/arabic#78, was 190/190 on the same machine, and runtime was unchanged (3m41s before, 3m42s after).
+- `node tools/signed-out-diff.js`: 6/6 passes, run four at a time, with identical stored data each time. The old tool failed 4 of the 6 runs it did alongside.
+- `npm run content:check`: in sync. `node tools/lint-fixtures.js`: all behave. `node tools/a11y-audit.js`: clean.
