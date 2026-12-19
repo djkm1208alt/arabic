@@ -612,14 +612,16 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B9 — every b1-u1 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await page.addInitScript((p) => {
-                try { localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: p })); } catch (e) { /* storage blocked */ }
-            }, pref);
+            // Seeded once, as gotoApp() does; each later reload keeps the
+            // emphasis because the app saves it with the rest of progress.
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const open = async () => {
                 await page.goto(APP_URL, { waitUntil: "load" });
                 await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                const now = await page.evaluate(() => getEmphasis());
+                assert(now === pref, `emphasis is "${now}" after a reload, expected "${pref}"`);
             };
-            await open();
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u1" && l.status === "available")
                     .sort((a, b) => a.order - b.order).map(l => l.id);
