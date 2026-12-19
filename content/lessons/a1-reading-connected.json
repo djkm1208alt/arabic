@@ -19,7 +19,8 @@
         "لَيْسَ turns a sentence negative and puts the comment in the -an form: لَيْسَ الطَّقْسُ بَارِدًا = \"the weather is not cold.\"",
         "Read each half on its own, then put them together."
       ],
-      "previewSymbols": ["وَ", "لَكِنْ", "لَيْسَ"]
+      "previewSymbols": ["وَ", "لَكِنْ", "لَيْسَ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -31,6 +32,7 @@
       "type": "practice-choice",
       "title": "Comprehension",
       "arabicPrompt": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
+      "audioText": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
       "prompt": "Where is the mother?",
       "options": [
         { "label": "At home", "correct": true },
@@ -43,6 +45,7 @@
       "type": "practice-choice",
       "title": "Comprehension",
       "arabicPrompt": "أَنَا مُتْعَبٌ لَكِنْ سَعِيدٌ",
+      "audioText": "أَنَا مُتْعَبٌ لَكِنْ سَعِيدٌ",
       "prompt": "How does the speaker feel?",
       "options": [
         { "label": "Tired, but happy", "correct": true },

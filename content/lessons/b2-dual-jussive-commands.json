@@ -27,7 +27,8 @@
           "Notez le contraste : لَمْ تَكْتُبْ = « tu n'as pas écrit », لَا تَكْتُبْ = « n'écris pas ». Même verbe abrégé, particule différente, sens très différent."
         ]
       },
-      "previewSymbols": ["لَمْ يَكْتُبْ", "لَا تَكْتُبْ", "اُكْتُبْ"]
+      "previewSymbols": ["لَمْ يَكْتُبْ", "لَا تَكْتُبْ", "اُكْتُبْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -57,6 +58,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "كَتَبَ ← ؟",
+            "audioText": "كَتَبَ",
             "options": [
               { "label": "اُكْتُبْ", "correct": true },
               { "label": "يَكْتُبُ", "correct": false },
@@ -67,6 +69,7 @@
           },
           "quranic": {
             "arabicPrompt": "ذَكَرَ ← ؟",
+            "audioText": "ذَكَرَ",
             "options": [
               { "label": "اُذْكُرْ", "correct": true },
               { "label": "يَذْكُرُ", "correct": false },
@@ -77,6 +80,7 @@
           },
           "both": {
             "arabicPrompt": "قَرَأَ ← ؟",
+            "audioText": "قَرَأَ",
             "options": [
               { "label": "اِقْرَأْ", "correct": true },
               { "label": "يَقْرَأُ", "correct": false },
@@ -92,6 +96,7 @@
       "type": "practice-choice",
       "title": "لَمْ or لَا?",
       "arabicPrompt": "لَا تَكْتُبْ",
+      "audioText": "لَا تَكْتُبْ",
       "prompt": "What does this mean?",
       "options": [
         { "label": "Don't write. (a prohibition)", "correct": true },

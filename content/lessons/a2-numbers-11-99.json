@@ -23,7 +23,8 @@
         "أَحَدَ عَشَرَ (11) and اثْنَا عَشَرَ (12) are irregular compounds, best learned as their own pair. From 13 to 19 there's a real system: the ones-digit keeps the reversed agreement you already know from 3-10, while the \"-teen\" part (عَشَر/عَشْرَة) agrees normally with the noun instead — the two halves point in opposite directions on purpose.",
         "20 through 90 stop caring about gender entirely — عِشْرُونَ counts anything. Compounds like 21 just glue a ones-digit onto a tens word with وَ. And مِائَة (100) breaks pattern a third time: it takes a genitive noun, the same government 3-10 use, not the accusative 11-99 use."
       ],
-      "previewSymbols": ["١١", "٢٠", "١٠٠"]
+      "previewSymbols": ["١١", "٢٠", "١٠٠"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -35,6 +36,7 @@
       "type": "practice-choice",
       "title": "Singular, not plural",
       "arabicPrompt": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
+      "audioText": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
       "prompt": "Why is كِتَابًا singular here, not a plural like كُتُب?",
       "options": [
         { "label": "11-99 take a singular accusative noun, unlike 3-10's plural", "correct": true },
@@ -47,6 +49,7 @@
       "type": "practice-choice",
       "title": "Does twenty change?",
       "arabicPrompt": "عِشْرُونَ",
+      "audioText": "عِشْرُونَ",
       "prompt": "Does عِشْرُونَ change when counting a feminine noun?",
       "options": [
         { "label": "No — 20 through 90 are invariant for gender", "correct": true },
@@ -59,6 +62,7 @@
       "type": "practice-choice",
       "title": "Hundred breaks the pattern again",
       "arabicPrompt": "عِنْدِي مِائَةُ كِتَابٍ",
+      "audioText": "عِنْدِي مِائَةُ كِتَابٍ",
       "prompt": "What case is كِتَابٍ in, and why?",
       "options": [
         { "label": "Genitive — مِائَة governs a genitive noun through iḍāfa, the same government 3-10 use", "correct": true },

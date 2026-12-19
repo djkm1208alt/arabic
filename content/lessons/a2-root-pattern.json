@@ -29,7 +29,8 @@
         "A bare root isn't itself a word you can say out loud — د-ر-س only becomes pronounceable once a pattern is applied: دَرْس (lesson), مَدْرَسَة (school, literally 'the place where studying happens'). You already know both halves of eleven such pairs — this lesson just points out the shared DNA you haven't been told about yet.",
         "Sharing a root doesn't always predict an obvious connection in translation — جَدّ (grandfather) and جَدِيد (new) look completely unrelated in English, but they're a real, documented root family in Arabic. Recognising a root is a shortcut to guessing a new word's rough meaning, not a guarantee of the exact sense."
       ],
-      "previewSymbols": ["ك-ت-ب", "كِتَاب", "مَكْتَبَة"]
+      "previewSymbols": ["ك-ت-ب", "كِتَاب", "مَكْتَبَة"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -41,6 +42,7 @@
       "type": "practice-choice",
       "title": "Spot the shared root",
       "arabicPrompt": "كِتَاب",
+      "audioText": "كِتَاب",
       "prompt": "Which of these words shares a root with كِتَاب (book)?",
       "options": [
         { "label": "مَكْتَبَة (library) — same root ك-ت-ب", "correct": true },
@@ -53,6 +55,7 @@
       "type": "practice-choice",
       "title": "Numbers hiding in the weekdays",
       "arabicPrompt": "الْأَحَد / وَاحِد",
+      "audioText": "الْأَحَد، وَاحِد",
       "prompt": "الْأَحَد (Sunday) and وَاحِد (one) share a root. What does that root mean?",
       "options": [
         { "label": "One, alone", "correct": true },
@@ -65,6 +68,7 @@
       "type": "practice-choice",
       "title": "Not every pairing is obvious",
       "arabicPrompt": "جَدّ / جَدِيد",
+      "audioText": "جَدّ، جَدِيد",
       "prompt": "جَدّ (grandfather) and جَدِيد (new) share the same root letters ج-د-د. Are they really related?",
       "options": [
         { "label": "Not obvious from the translation, but yes — a real, documented root family", "correct": true },

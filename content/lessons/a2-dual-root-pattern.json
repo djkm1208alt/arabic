@@ -25,7 +25,8 @@
           "Repérez le ك-ت-ب dans chacun."
         ]
       },
-      "previewSymbols": ["كَتَبَ", "كِتَاب", "مَكْتَب", "مَكْتَبَة"]
+      "previewSymbols": ["كَتَبَ", "كِتَاب", "مَكْتَب", "مَكْتَبَة"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -43,6 +44,7 @@
       "type": "practice-choice",
       "title": "Which one is the odd word out?",
       "prompt": "Which word is NOT built on the root ك-ت-ب?",
+      "audioText": "مَدْرَسَة، كِتَاب، مَكْتَبَة",
       "arabicOptions": true,
       "options": [
         { "label": "مَدْرَسَة", "correct": true },

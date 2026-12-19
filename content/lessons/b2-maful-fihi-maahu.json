@@ -15,7 +15,8 @@
         "مَفْعُول فِيهِ names WHEN or WHERE something happened, with no preposition written but \"فِي\" implied: سَافَرْتُ صَبَاحًا (\"I traveled in the morning\") — صَبَاحًا is accusative even with no فِي in the sentence. دَرَسَ الطَّالِبُ لَيْلًا (\"the student studied at night\") follows the same pattern.",
         "مَفْعُول مَعَهُ names someone or something that came along with an action without doing it themselves, after a وَ that means \"along with\" (وَاو الْمَعِيَّة), not the plain \"and\": سَافَرْتُ وَصَدِيقًا (\"I traveled along with a friend\") — the friend didn't travel on his own; he came along. جَلَسَ الرَّجُلُ وَابْنَهُ (\"the man sat along with his son\") shows the accusative even on a noun with an attached pronoun (اِبْنَهُ, not اِبْنُهُ)."
       ],
-      "previewSymbols": ["صَبَاحًا / لَيْلًا", "وَصَدِيقًا"]
+      "previewSymbols": ["صَبَاحًا / لَيْلًا", "وَصَدِيقًا"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -27,6 +28,7 @@
       "type": "practice-choice",
       "title": "مَفْعُول فِيهِ — a time, with no فِي written",
       "arabicPrompt": "سَافَرْتُ صَبَاحًا",
+      "audioText": "سَافَرْتُ صَبَاحًا",
       "prompt": "صَبَاحًا is accusative here, with no preposition before it. Why?",
       "options": [
         { "label": "It's مَفْعُول فِيهِ — a time word implying \"في الصباح\" without writing فِي", "correct": true },
@@ -39,6 +41,7 @@
       "type": "practice-choice",
       "title": "مَفْعُول فِيهِ — same pattern, different time word",
       "arabicPrompt": "دَرَسَ الطَّالِبُ لَيْلًا",
+      "audioText": "دَرَسَ الطَّالِبُ لَيْلًا",
       "prompt": "What role does لَيْلًا play?",
       "options": [
         { "label": "مَفْعُول فِيهِ — names when الطَّالِبُ studied", "correct": true },
@@ -51,6 +54,7 @@
       "type": "practice-choice",
       "title": "مَفْعُول مَعَهُ — came along, didn't act",
       "arabicPrompt": "سَافَرْتُ وَصَدِيقًا",
+      "audioText": "سَافَرْتُ وَصَدِيقًا",
       "prompt": "صَدِيقًا is accusative. What does that tell you about the friend's role in the sentence?",
       "options": [
         { "label": "He came along with the traveling, but the sentence isn't claiming he traveled on his own — that's مَفْعُول مَعَهُ", "correct": true },
@@ -63,6 +67,7 @@
       "type": "practice-choice",
       "title": "مَفْعُول مَعَهُ — the case survives a pronoun",
       "arabicPrompt": "جَلَسَ الرَّجُلُ وَابْنَهُ",
+      "audioText": "جَلَسَ الرَّجُلُ وَابْنَهُ",
       "prompt": "اِبْنَهُ ends in a fatḥa right before the attached pronoun هُ. What does that fatḥa show?",
       "options": [
         { "label": "اِبْنَهُ is مَفْعُول مَعَهُ, accusative — the fatḥa shows the case even with a pronoun attached", "correct": true },

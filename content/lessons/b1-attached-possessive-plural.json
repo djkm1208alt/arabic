@@ -15,7 +15,8 @@
         "بَيْتُنَا (\"our house\") attaches ـنَا — no gender split, the same for any group that includes \"me.\" أَيْنَ كِتَابُكُمْ؟ (\"where is your book?\") attaches ـكُمْ when speaking to more than one person. مَدْرَسَتُهُمْ (\"their school\") attaches ـهُمْ.",
         "ـكُمْ and ـهُمْ are the masculine/mixed-group forms — the same default you already saw on the independent pronoun هُمْ (\"they, masculine/mixed group\"). Arabic also has separate forms for an all-female group (ـكُنَّ, ـهُنَّ) and for exactly two people (ـكُمَا, ـهُمَا) — rare enough at this level to name and leave for later, the same way dual relative pronouns did."
       ],
-      "previewSymbols": ["ـنَا", "ـكُمْ", "ـهُمْ"]
+      "previewSymbols": ["ـنَا", "ـكُمْ", "ـهُمْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -27,6 +28,7 @@
       "type": "practice-choice",
       "title": "Whose house?",
       "arabicPrompt": "بَيْتُنَا كَبِيرٌ",
+      "audioText": "بَيْتُنَا كَبِيرٌ",
       "prompt": "Whose house is big?",
       "options": [
         { "label": "Ours", "correct": true },
@@ -39,6 +41,7 @@
       "type": "practice-choice",
       "title": "Speaking to more than one person",
       "arabicPrompt": "أَيْنَ كِتَابُكُمْ؟",
+      "audioText": "أَيْنَ كِتَابُكُمْ؟",
       "prompt": "How many people is this question addressed to?",
       "options": [
         { "label": "More than one — ـكُمْ is the plural \"your\"", "correct": true },
@@ -51,6 +54,7 @@
       "type": "practice-choice",
       "title": "A group's school",
       "arabicPrompt": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
+      "audioText": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
       "prompt": "Why does this word end in ـهُمْ here, instead of ـهُ?",
       "options": [
         { "label": "The school belongs to a group of people, not one person", "correct": true },

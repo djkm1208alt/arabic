@@ -27,7 +27,8 @@
           "Le jussif se construit sur le présent : le و y reste donc absent — لَمْ يَصِلْ (« il n'est pas arrivé »). Le passé le garde — وَصَلْتُ (« je suis arrivé ») — et le passif aussi : يُولَدُ (« il naît »). Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
         ]
       },
-      "previewSymbols": ["وَصَلَ", "يَصِلُ", "لَمْ يَصِلْ"]
+      "previewSymbols": ["وَصَلَ", "يَصِلُ", "لَمْ يَصِلْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -56,6 +57,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "وَصَلَ ← ؟",
+            "audioText": "وَصَلَ",
             "prompt": "Which is the present tense (الْمُضَارِع) — “he arrives”?",
             "options": [
               { "label": "يَوْصِلُ", "correct": false },
@@ -67,6 +69,7 @@
           },
           "quranic": {
             "arabicPrompt": "وَلَدَ ← ؟",
+            "audioText": "وَلَدَ",
             "prompt": "Which is the present tense (الْمُضَارِع) — “he begets”?",
             "options": [
               { "label": "يُولَدُ", "correct": false },
@@ -78,6 +81,7 @@
           },
           "both": {
             "arabicPrompt": "وَعَدَ ← ؟",
+            "audioText": "وَعَدَ",
             "prompt": "Which is the present tense (الْمُضَارِع) — “he promises”?",
             "options": [
               { "label": "يَعِدُ", "correct": true },
@@ -94,6 +98,7 @@
       "type": "practice-choice",
       "title": "Find the root",
       "arabicPrompt": "يَعِدُ",
+      "audioText": "يَعِدُ",
       "prompt": "Only two root letters are visible here. Which root does this verb come from?",
       "options": [
         { "label": "ع-و-د", "correct": false },

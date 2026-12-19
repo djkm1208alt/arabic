@@ -18,7 +18,8 @@
         "The two nouns don't behave the same way. The first (مُضَاف) takes whatever case its role in the larger sentence needs, but it drops its own الـ and tanwīn — it can never carry either, even though the phrase as a whole ends up definite. The second noun (مُضَاف إِلَيْهِ) is always genitive, keeps its الـ, and is what makes the whole phrase definite: بَيْتُ الرَّجُلِ is \"the man's house\", definite, even though بَيْتُ itself has no الـ.",
         "This is called إِضَافَة (iḍāfa) — \"the backbone of Arabic phrasing\", because it's how Arabic expresses almost every possessive relationship: a country's capital, a book's title, a student's pen."
       ],
-      "previewSymbols": ["بَيْتُ", "الرَّجُلِ"]
+      "previewSymbols": ["بَيْتُ", "الرَّجُلِ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -30,6 +31,7 @@
       "type": "practice-choice",
       "title": "Which noun loses الـ?",
       "arabicPrompt": "بَابُ الْبَيْتِ",
+      "audioText": "بَابُ الْبَيْتِ",
       "prompt": "Why doesn't بَابُ carry الـ, even though \"the door of the house\" is definite?",
       "options": [
         { "label": "The first noun in an iḍāfa never takes الـ — definiteness comes from the second noun", "correct": true },
@@ -42,6 +44,7 @@
       "type": "practice-choice",
       "title": "Spot the genitive",
       "arabicPrompt": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+      "audioText": "بَيْتُ الرَّجُلِ كَبِيرٌ",
       "prompt": "What case is الرَّجُلِ in, and why?",
       "options": [
         { "label": "Genitive — the second noun in an iḍāfa is always genitive", "correct": true },
@@ -54,6 +57,7 @@
       "type": "practice-choice",
       "title": "A different pair",
       "arabicPrompt": "قَلَمُ الطَّالِبِ جَدِيدٌ",
+      "audioText": "قَلَمُ الطَّالِبِ جَدِيدٌ",
       "prompt": "Which word is مُضَاف (the possessed thing, no الـ of its own)?",
       "options": [
         { "label": "قَلَمُ — the pen", "correct": true },

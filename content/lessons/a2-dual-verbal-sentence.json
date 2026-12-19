@@ -47,6 +47,7 @@
       "fr": { "title": "Construisez — les deux ordres marchent" },
       "exercise": {
         "kind": "build",
+        "listenAfter": true,
         "unit": "word",
         "drillType": "sentence-builder",
         "skill": "reading",
@@ -74,6 +75,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "الطَّالِبُ يَقْرَأُ الرِّسَالَةَ",
+            "audioText": "الطَّالِبُ يَقْرَأُ الرِّسَالَةَ",
             "options": [
               { "label": "الطَّالِبُ", "correct": true },
               { "label": "يَقْرَأُ", "correct": false },
@@ -84,6 +86,7 @@
           },
           "quranic": {
             "arabicPrompt": "الْمُسْلِمُ يَقْرَأُ الْقُرْآنَ",
+            "audioText": "الْمُسْلِمُ يَقْرَأُ الْقُرْآنَ",
             "options": [
               { "label": "الْمُسْلِمُ", "correct": true },
               { "label": "يَقْرَأُ", "correct": false },
@@ -94,6 +97,7 @@
           },
           "both": {
             "arabicPrompt": "الْوَلَدُ يَكْتُبُ الرِّسَالَةَ",
+            "audioText": "الْوَلَدُ يَكْتُبُ الرِّسَالَةَ",
             "options": [
               { "label": "الْوَلَدُ", "correct": true },
               { "label": "يَكْتُبُ", "correct": false },

@@ -18,7 +18,8 @@
         "Take ب: on its own it is بـ at the start, ـبـ in the middle, ـب at the end. Same dot, same bowl — it just grows a joining tail.",
         "When you write a word, you are really writing one connected shape, not separate letters with gaps."
       ],
-      "previewSymbols": ["بـ", "ـبـ", "ـب"]
+      "previewSymbols": ["بـ", "ـبـ", "ـب"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -28,7 +29,8 @@
         "So after one of these six, the next letter starts fresh as if it were the beginning of the word. In وَلَد (walad, \"boy\"), the و stands alone, then لَد joins up.",
         "Every other letter joins on both sides when it can."
       ],
-      "previewSymbols": ["ا", "د", "ذ", "ر", "ز", "و"]
+      "previewSymbols": ["ا", "د", "ذ", "ر", "ز", "و"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -40,12 +42,13 @@
       "type": "exercise",
       "title": "Spell each word",
       "fromObjectives": true,
-      "exercise": { "kind": "build", "unit": "grapheme" }
+      "exercise": { "kind": "build", "audio": true, "unit": "grapheme" }
     },
     {
       "type": "practice-choice",
       "title": "Quick check",
       "prompt": "Which of these letters does NOT join to the letter that follows it?",
+      "audioText": "د، ب، ن",
       "options": [
         { "label": "د", "correct": true },
         { "label": "ب", "correct": false },

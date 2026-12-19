@@ -27,7 +27,8 @@
           "Vous l'avez déjà rencontré. لَا تَخَفْ (« n'aie pas peur »), dans la leçon sur le jussif, est تَخَافُ abrégé. Et كَانَ, que le niveau A2 présentait comme irrégulier, est simplement creux (racine ك-و-ن) : son كُنْتُ (« j'étais ») relève de la même règle. Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
         ]
       },
-      "previewSymbols": ["قَالَ", "يَقُولُ", "قُلْ"]
+      "previewSymbols": ["قَالَ", "يَقُولُ", "قُلْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -56,6 +57,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "لَمْ + يَنَامُ ← ؟",
+            "audioText": "لَمْ، يَنَامُ",
             "options": [
               { "label": "لَمْ يَنَامْ", "correct": false },
               { "label": "لَمْ يَنَامُ", "correct": false },
@@ -66,6 +68,7 @@
           },
           "quranic": {
             "arabicPrompt": "لَمْ + يَصُومُ ← ؟",
+            "audioText": "لَمْ، يَصُومُ",
             "options": [
               { "label": "لَمْ يَصُمْ", "correct": true },
               { "label": "لَمْ يَصُومْ", "correct": false },
@@ -76,6 +79,7 @@
           },
           "both": {
             "arabicPrompt": "لَمْ + يَقُولُ ← ؟",
+            "audioText": "لَمْ، يَقُولُ",
             "options": [
               { "label": "لَمْ يَقُولُ", "correct": false },
               { "label": "لَمْ يَقُلْ", "correct": true },
@@ -91,6 +95,7 @@
       "type": "practice-choice",
       "title": "Why is there no و in قُلْ?",
       "arabicPrompt": "قُلْ",
+      "audioText": "قُلْ",
       "prompt": "This is the command “say!” from قَالَ / يَقُولُ. Why is there no و?",
       "options": [
         { "label": "It comes from a different, two-letter root.", "correct": false },

@@ -767,6 +767,9 @@ function compile(data, legacyMap) {
                 const ex = s.exercise || {};
                 const objs = (L.objectives || []).map(obj).filter(Boolean);
                 const withAudio = !!ex.audio;
+                // M28-B10 — `listenAfter` (a word-order build plays its sentence only
+                // once checked) passes through to every expanded item.
+                const after = ex.listenAfter ? { listenAfter: true } : {};
                 const mk = (extra) => ({ type: "exercise", title: s.title, exercise: Object.assign({
                     kind: "build", unit: ex.unit, skill: "writing",
                     hint: ex.unit === "word" ? "Tap the words in order, right to left." : "Tap the letters in order, right to left.",
@@ -777,6 +780,7 @@ function compile(data, legacyMap) {
                         prompt: `Spell “${l.en}” (${l.translit})`,
                         target: graphemeTiles(l.ar),
                         ...(withAudio ? { audio: l.ar } : {}),
+                        ...after,
                     }));
                 }
                 return objs.filter(o => o.kind === "text" && Array.isArray(o.words) && o.words.length >= 2 && o.words.length <= 6).map(t => mk({
@@ -784,6 +788,7 @@ function compile(data, legacyMap) {
                     prompt: `Build the sentence: “${t.en}”`,
                     target: t.words.map(w => w.surface),
                     ...(withAudio ? { audio: t.vowelled } : {}),
+                    ...after,
                 }));
             }
             return s;

@@ -1,6 +1,6 @@
 # M28-B10 — Audio on every Arabic prompt, in every unit (A0–B2)
 
-**Status:** built 2026-12-19 on branch `claude/audio-all-units`, cut from M28-B9 PR B's tip (`b257c6f`). PR B is not merged yet, so this lands after it.
+**Status:** built 2026-12-19 on branch `claude/audio-all-units`, cut from M28-B9 PR B's tip (`b257c6f`). PR B is not merged yet, so this lands after it. Verified: `content:check` clean, `npm run qa` 201/201, `tools/a11y-audit.js` clean, and the §7.4 walk (12 lessons) found no mismatches, no page errors and no external requests.
 **Depends on:** M28-B9 PR B (`claude/m28b9-b1-u1-expansion-b`, commit `d073717`), which added the opt-in engine flags this pass uses. See [m28b9_b1_u1_derived_forms_expansion_scope.md](m28b9_b1_u1_derived_forms_expansion_scope.md) §12.
 
 ## 1. What this is, and why

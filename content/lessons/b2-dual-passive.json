@@ -41,7 +41,8 @@
         "كُتِبَ",
         "فُتِحَ",
         "خُلِقَ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "role-pattern",
@@ -118,6 +119,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "كَتَبَ الطَّالِبُ الرِّسَالَةَ",
+            "audioText": "كَتَبَ الطَّالِبُ الرِّسَالَةَ",
             "options": [
               {
                 "label": "كُتِبَتِ الرِّسَالَةُ",
@@ -139,6 +141,7 @@
           },
           "quranic": {
             "arabicPrompt": "خَلَقَ اللهُ الْإِنْسَانَ",
+            "audioText": "خَلَقَ اللهُ الْإِنْسَانَ",
             "options": [
               {
                 "label": "خُلِقَ الْإِنْسَانُ",
@@ -160,6 +163,7 @@
           },
           "both": {
             "arabicPrompt": "فَتَحَ الْوَلَدُ الْبَابَ",
+            "audioText": "فَتَحَ الْوَلَدُ الْبَابَ",
             "options": [
               {
                 "label": "فُتِحَ الْبَابُ",
@@ -186,6 +190,7 @@
       "type": "practice-choice",
       "title": "Why the nominative?",
       "arabicPrompt": "فُتِحَ الْبَابُ",
+      "audioText": "فُتِحَ الْبَابُ",
       "prompt": "Why does الْبَابُ carry a ḍamma here?",
       "options": [
         {

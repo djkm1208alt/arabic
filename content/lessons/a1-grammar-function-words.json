@@ -36,7 +36,8 @@
         "Before an indefinite noun they make a sentence: هَذَا كِتَابٌ — \"This is a book.\"",
         "Before a definite noun they just mean \"this …\": هَذَا الْكِتَابُ — \"this book\"."
       ],
-      "previewSymbols": ["هَذَا", "هَذِهِ"]
+      "previewSymbols": ["هَذَا", "هَذِهِ"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -45,7 +46,8 @@
         "Possession is an ending on the noun, not a separate word: ـِي (my), ـكَ (your, to a man), ـكِ (your, to a woman), ـهُ (his), ـهَا (her).",
         "كِتَابٌ (a book) → كِتَابِي (my book). A noun with one of these endings is already definite, so it takes no الـ and no tanwīn."
       ],
-      "previewSymbols": ["كِتَابِي", "بَيْتُكَ", "حَقِيبَتُهَا"]
+      "previewSymbols": ["كِتَابِي", "بَيْتُكَ", "حَقِيبَتُهَا"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -54,7 +56,8 @@
         "The common prepositions are فِي (in), عَلَى (on), مِنْ (from), إِلَى (to), مَعَ (with), plus بِـ and لِـ which attach to the next word.",
         "The noun after a preposition changes its ending to ـِ (with الـ) or ـٍ (without): فِي الْبَيْتِ — \"in the house\"."
       ],
-      "previewSymbols": ["فِي", "عَلَى", "مِنْ"]
+      "previewSymbols": ["فِي", "عَلَى", "مِنْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -66,6 +69,7 @@
       "type": "practice-choice",
       "title": "Quick check",
       "arabicPrompt": "هَذِهِ بِنْتٌ",
+      "audioText": "هَذِهِ بِنْتٌ",
       "prompt": "Why هَذِهِ and not هَذَا here?",
       "options": [
         { "label": "بِنْت (girl) is feminine, so the demonstrative is feminine too", "correct": true },
@@ -78,6 +82,7 @@
       "type": "practice-choice",
       "title": "Quick check",
       "arabicPrompt": "الْقَلَمُ عَلَى الطَّاوِلَةِ",
+      "audioText": "الْقَلَمُ عَلَى الطَّاوِلَةِ",
       "prompt": "Why does الطَّاوِلَةِ end in ـِ, not ـُ?",
       "options": [
         { "label": "It follows the preposition عَلَى, which puts the noun in the genitive (ـِ)", "correct": true },

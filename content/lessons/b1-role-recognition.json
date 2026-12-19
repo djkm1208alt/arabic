@@ -20,7 +20,8 @@
         "A2 added verb-first sentences and iḍāfa phrases, each with their own named roles: in ذَهَبَ الرَّجُلُ (\"the man went\"), الرَّجُلُ is the فَاعِل (fāʿil, \"doer\"); in قَرَأْتُ الْكِتَابَ (\"I read the book\"), الْكِتَابَ is the مَفْعُول بِهِ (mafʿūl bih, \"object\"); in بَابُ الْبَيْتِ (\"the door of the house\"), الْبَيْتِ is the مُضَاف إِلَيْهِ (muḍāf ilayhi, \"possessor\").",
         "This lesson doesn't teach anything new about how Arabic works — it names five roles you've already been building correctly, on seven sentences you've already read. Full case marking (رفع/نصب/جر) on top of these roles is B2's job."
       ],
-      "previewSymbols": ["مُبْتَدَأ", "خَبَر", "فَاعِل"]
+      "previewSymbols": ["مُبْتَدَأ", "خَبَر", "فَاعِل"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -117,6 +118,7 @@
       "type": "practice-choice",
       "title": "Two roles in one sentence",
       "arabicPrompt": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+      "audioText": "بَيْتُ الرَّجُلِ كَبِيرٌ",
       "prompt": "الرَّجُلِ and كَبِيرٌ each play a role here. Which pair is correct?",
       "options": [
         { "label": "الرَّجُلِ = مُضَاف إِلَيْهِ, كَبِيرٌ = خَبَر", "correct": true },
@@ -129,6 +131,7 @@
       "type": "practice-choice",
       "title": "Two roles in one sentence",
       "arabicPrompt": "قَلَمُ الطَّالِبِ جَدِيدٌ",
+      "audioText": "قَلَمُ الطَّالِبِ جَدِيدٌ",
       "prompt": "الطَّالِبِ and جَدِيدٌ each play a role here. Which pair is correct?",
       "options": [
         { "label": "الطَّالِبِ = مُضَاف إِلَيْهِ, جَدِيدٌ = خَبَر", "correct": true },

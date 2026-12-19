@@ -22,7 +22,8 @@
         "So read in two moves: first find the topic (usually the word with الـ), then read the comment. الطَّقْسُ حَارٌّ — \"the-weather / hot\" = \"the weather is hot.\"",
         "The comment can be a describing word (حَارٌّ), a place (فِي الْبَيْتِ), or a pointed-at thing (هَذَا بَيْتِي)."
       ],
-      "previewSymbols": ["الطَّقْسُ حَارٌّ"]
+      "previewSymbols": ["الطَّقْسُ حَارٌّ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -34,6 +35,7 @@
       "type": "practice-choice",
       "title": "Comprehension",
       "prompt": "Which sentence tells you about the weather?",
+      "audioText": "الطَّقْسُ حَارٌّ، أَنَا طَالِبٌ، هَذِهِ حَقِيبَتِي",
       "options": [
         { "label": "الطَّقْسُ حَارٌّ", "correct": true },
         { "label": "أَنَا طَالِبٌ", "correct": false },
@@ -45,6 +47,7 @@
       "type": "practice-choice",
       "title": "Comprehension",
       "arabicPrompt": "الْحَقِيبَةُ تَحْتَ الْكُرْسِيِّ",
+      "audioText": "الْحَقِيبَةُ تَحْتَ الْكُرْسِيِّ",
       "prompt": "Where is the bag?",
       "options": [
         { "label": "Under the chair", "correct": true },

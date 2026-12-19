@@ -17,7 +17,8 @@
         "Every text you've read so far has been one sentence. A paragraph is several sentences working together — and the connectors you just learned (أَوَّلًا، ثُمَّ، أَثْنَاءَ، أَخِيرًا، ذَاتَ يَوْمٍ، بَيْنَمَا، فَجْأَةً، طَبْعًا) are what tell you the order events happened in, not just that they happened.",
         "Reading for comprehension means holding the whole passage in mind, not just the sentence in front of you — a question might ask what happened first, what happened while something else was going on, or what the paragraph is mainly about."
       ],
-      "previewSymbols": ["أَوَّلًا", "ثُمَّ", "أَخِيرًا"]
+      "previewSymbols": ["أَوَّلًا", "ثُمَّ", "أَخِيرًا"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -29,6 +30,7 @@
       "type": "practice-choice",
       "title": "The main idea",
       "arabicPrompt": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً...",
+      "audioText": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً",
       "prompt": "What is the first paragraph mainly about?",
       "options": [
         { "label": "A student's train trip", "correct": true },
@@ -41,6 +43,7 @@
       "type": "practice-choice",
       "title": "Tracking the details",
       "arabicPrompt": "أَثْنَاءَ الرِّحْلَةِ...",
+      "audioText": "أَثْنَاءَ الرِّحْلَةِ",
       "prompt": "According to the paragraph, what did the student do أَثْنَاءَ (during) the trip?",
       "options": [
         { "label": "He read a book", "correct": true },
@@ -53,6 +56,7 @@
       "type": "practice-choice",
       "title": "What happened while...",
       "arabicPrompt": "بَيْنَمَا كَانَ الرَّجُلُ فِي الْحَدِيقَةِ...",
+      "audioText": "بَيْنَمَا كَانَ الرَّجُلُ فِي الْحَدِيقَةِ",
       "prompt": "What happened بَيْنَمَا (while) the man was in the garden?",
       "options": [
         { "label": "He suddenly saw a plane in the sky", "correct": true },
