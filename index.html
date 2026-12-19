@@ -3354,16 +3354,27 @@ function lexemeToVocab(l) {
 
 const vocabulary = LEXEMES.map(lexemeToVocab);
 
-/* The legacy 46-word deck. `id` is now the stable lexeme id (mastery is
-   keyed by it — see loadProgress); order preserved as the original 1..46. */
-const flashcards = LEXEMES
+/* One Flashcards / Quiz card per lexeme. `id` is the stable lexeme id
+   (mastery is keyed by it — see loadProgress). */
+function lexemeToCard(l) {
+    const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en, french: l.fr || "" };
+    if (l.notes) c.note = l.notes;
+    return c;
+}
+
+/* The 46-word starter deck (M14), in its original 1..46 order. Fixed
+   content: the ḥarakāt-lesson and Alphabet example words read it, so they
+   are the same for every learner (M14.3 §4.9). */
+const STARTER_DECK = LEXEMES
     .filter(l => l.tags && l.tags.indexOf("legacy-flashcard") !== -1)
     .sort((a, b) => NUM_BY_LEXEME[a.id] - NUM_BY_LEXEME[b.id])
-    .map(l => {
-        const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en, french: l.fr || "" };
-        if (l.notes) c.note = l.notes;
-        return c;
-    });
+    .map(lexemeToCard);
+
+/* M14.3 — the learner's deck (Flashcards, the Vocabulary Quiz, the
+   "Words mastered" counts). Starts as the starter deck; refreshFlashcardDeck()
+   (MILESTONE 14.3 block, after `progress` loads) grows it with the words the
+   learner has met. See m14.3_flashcards_deck_growth_scope.md. */
+let flashcards = STARTER_DECK.slice();
 
 const arabicAlphabet = LETTERS.map(l => ({
     id: l.id.replace(/^let:/, ""),
@@ -3748,16 +3759,27 @@ const VOCAB_CATEGORIES = [
     { id: "directions",  label: "Directions" },
     { id: "body",        label: "The Body & Health" },
     { id: "weather",     label: "Weather & Nature" },
+    { id: "worship",     label: "Worship & Faith" },
 ];
 
 const vocabCatLabel = Object.fromEntries(VOCAB_CATEGORIES.map(c => [c.id, c.label]));
 
+/* M14.3 — a topic's label for the Flashcards / Quiz card tag. Looks in the
+   full VOCAB_CATEGORIES (QA checks every lexeme topic has an entry); an
+   unknown topic falls back to its capitalised id, never "undefined". */
+function topicLabel(id) {
+    return vocabCatLabel[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : "");
+}
+
 /* Flashcards / Quiz / Progress topic chips — data-driven over the topics
-   actually present in the 46-word legacy deck (M14, approved). */
-const categories = [{ id: "all", label: "All words" }].concat(
-    VOCAB_CATEGORIES.filter(c => c.id !== "all" && flashcards.some(f => f.category === c.id))
-);
-const catLabel = Object.fromEntries(categories.map(c => [c.id, c.label]));
+   actually present in the learner's deck, in VOCAB_CATEGORIES order.
+   Recomputed with the deck (M14.3 §4.3). */
+function deckCategories(deck) {
+    return [{ id: "all", label: "All words" }].concat(
+        VOCAB_CATEGORIES.filter(c => c.id !== "all" && deck.some(f => f.category === c.id))
+    );
+}
+let categories = deckCategories(flashcards);
 
 
 /* The curriculum tree (levels / units / lessons) is compiled from
@@ -3768,7 +3790,7 @@ const catLabel = Object.fromEntries(categories.map(c => [c.id, c.label]));
 
 
 function findHarakaExamples(mark, limit) {
-    return flashcards.filter(w => w.arabic.indexOf(mark) !== -1).slice(0, limit || 2);
+    return STARTER_DECK.filter(w => w.arabic.indexOf(mark) !== -1).slice(0, limit || 2);
 }
 
 /* Builds one example-set step for a consonant + all three harakat,
@@ -8692,6 +8714,99 @@ let lessonCanProceed = true;
 let lessonReturnView = "learn";
 
 /* ============================================================
+   MILESTONE 14.3 — THE FLASHCARDS DECK GROWS WITH THE LEARNER
+   The deck behind Flashcards, the Vocabulary Quiz and the "Words
+   mastered" counts is no longer the frozen 46 starters (M14 I6/I7).
+   It is the starters, plus every word the learner has met in a
+   completed lesson (progress.objectsIntroduced), plus the lesson
+   words a vocabulary placement let them skip — each shown only if
+   the M28 emphasis rule shows it. Derived from existing progress
+   fields: no new storage, no fetch. speakCurrent() is unchanged, so
+   every card keeps its 🔊 through playArabicAudio().
+   See m14.3_flashcards_deck_growth_scope.md.
+   ============================================================ */
+
+/* The lexeme objectives of every live curriculum lesson below the
+   learner's vocabulary placement level (§4.1 set 3). */
+function placementSkippedLexemeIds() {
+    const placed = placementEntry("vocabulary");
+    if (!placed) return [];
+    const cap = LEVEL_ORDER.indexOf(placed.level);
+    const ids = [];
+    CURRICULUM.lessons.forEach(l => {
+        const lvl = LEVEL_ORDER.indexOf(l.level);
+        if (l.status === "planned" || lvl === -1 || lvl >= cap) return;
+        (l.objectives || []).forEach(o => { if (LEXEME_BY_ID.has(o)) ids.push(o); });
+    });
+    return ids;
+}
+
+/* The learner's deck, from `progress` (§4.1, §4.2, §4.5): the starters in
+   their 1..46 order, then the met words in content order, each visible
+   under the current emphasis. Pure — reads progress, writes nothing. */
+function buildFlashcardDeck() {
+    const grown = new Set(progress.objectsIntroduced || []);
+    placementSkippedLexemeIds().forEach(id => grown.add(id));
+    const visible = l => !!l && isVisibleUnderEmphasis(l.emphasisTag);
+    const starterIds = new Set(STARTER_DECK.map(c => c.id));
+    const starters = STARTER_DECK.filter(c => visible(LEXEME_BY_ID.get(c.id)));
+    const met = LEXEMES.filter(l => grown.has(l.id) && !starterIds.has(l.id) && visible(l)).map(lexemeToCard);
+    return starters.concat(met);
+}
+
+function deckSignature(deck) { return deck.map(c => c.id).join(","); }
+
+/* Adopt the current deck and its chips. Returns true when the word list
+   changed; the active chip falls back to "All words" if its topic left. */
+function refreshFlashcardDeck() {
+    const next = buildFlashcardDeck();
+    if (deckSignature(next) === deckSignature(flashcards)) return false;
+    flashcards = next;
+    categories = deckCategories(flashcards);
+    if (!categories.some(c => c.id === activeCategory)) activeCategory = "all";
+    return true;
+}
+
+/* Entering the Vocabulary view (an emphasis switch re-enters it too). Only
+   a changed deck is rebuilt, so a plain navigate-away-and-back keeps the
+   current card, quiz and shuffle exactly as before (§4.8). */
+function refreshVocabularyView() {
+    if (!refreshFlashcardDeck()) return;
+    renderChips();
+    if (mode === "flash") rebuildDeck();
+    else if (mode === "quiz") { buildQuizPool(); nextQuizQuestion(); }
+}
+
+/* "Words mastered x / y" (§4.6): y is the deck's size, x the mastered words
+   in it — so x ≤ y even when an emphasis switch hides a mastered word. */
+function masteredInDeck(deck) {
+    const inDeck = new Set(deck.map(w => w.id));
+    return progress.mastered.filter(id => inDeck.has(id)).length;
+}
+
+/* Three wrong options for a quiz question (§4.4), drawn from the deck as
+   before — but never a word with the question's English (case-insensitive)
+   or Arabic, and never two options with the same English. The grown deck
+   has real collisions: أُمّ / وَالِدَة are both "mother", and سَاعَة is both
+   "clock / watch" and "hour". The 46 starters have none, so their draws are
+   exactly what they were. */
+function pickQuizDistractors(question, deck) {
+    const key = s => String(s || "").trim().toLowerCase();
+    const clash = w => w.id === question.id || w.arabic === question.arabic || key(w.english) === key(question.english);
+    const sameCategory = deck.filter(w => w.category === question.category && !clash(w));
+    const others = deck.filter(w => w.category !== question.category && !clash(w));
+    const picked = [];
+    const seen = new Set();
+    for (const w of shuffleArray([...sameCategory, ...others])) {
+        if (picked.length === 3) break;
+        if (seen.has(key(w.english))) continue;
+        seen.add(key(w.english));
+        picked.push(w);
+    }
+    return picked;
+}
+
+/* ============================================================
    CATEGORY CHIPS
    ============================================================ */
 function renderChips() {
@@ -8782,7 +8897,7 @@ function updateCard() {
     document.getElementById("translit").textContent = card.translit;
     document.getElementById("englishWord").textContent = card.english;
     document.getElementById("frenchWord").textContent = card.french;
-    document.getElementById("catTag").textContent = catLabel[card.category];
+    document.getElementById("catTag").textContent = topicLabel(card.category);
 
     const noteWrap = document.getElementById("noteWrap");
     if (card.note) {
@@ -8802,7 +8917,7 @@ function updateCard() {
 
     document.getElementById("cardNumber").textContent = `Card ${currentCard + 1} of ${cards.length}`;
     document.getElementById("masteredCount").innerHTML =
-        `<strong>${progress.mastered.length}</strong> mastered · 🔥 <strong id="streakNum">${progress.streak}</strong> day streak`;
+        `<strong>${masteredInDeck(flashcards)}</strong> mastered · 🔥 <strong id="streakNum">${progress.streak}</strong> day streak`;
 
     const percent = ((currentCard + 1) / cards.length) * 100;
     document.getElementById("progressFill").style.width = percent + "%";
@@ -10620,15 +10735,13 @@ function nextQuizQuestion() {
 
     document.getElementById("quizArabic").textContent = question.arabic;
     document.getElementById("quizTranslit").textContent = question.translit;
-    document.getElementById("quizCatTag").textContent = catLabel[question.category];
+    document.getElementById("quizCatTag").textContent = topicLabel(question.category);
     document.getElementById("quizFeedback").textContent = "";
     document.getElementById("quizFeedback").className = "quiz-feedback";
     document.getElementById("quizNextBtn").style.visibility = "hidden";
 
-    // Build 4 options: correct + 3 distractors, preferring same category.
-    const sameCategory = flashcards.filter(w => w.category === question.category && w.id !== question.id);
-    const others = flashcards.filter(w => w.category !== question.category && w.id !== question.id);
-    const distractors = shuffleArray([...sameCategory, ...others]).slice(0, 3);
+    // Build 4 options: correct + 3 distractors (M14.3: no two options mean the same).
+    const distractors = pickQuizDistractors(question, flashcards);
     const options = shuffleArray([question, ...distractors]);
 
     const optWrap = document.getElementById("quizOptions");
@@ -10875,6 +10988,7 @@ function setView(id, opts) {
     if (id === "review") renderReview();
     if (id === "alphabet" && !alphabetRendered) renderAlphabetGrid();
     if (id === "search") renderSearch();   // M24.1
+    if (id === "vocabulary") refreshVocabularyView();   // M14.3 — words met since the last visit
 
     // The lesson runner (trace-letter steps especially) needs its canvas
     // visible without extra scrolling. Scrolling to page (0,0) leaves the
@@ -10921,7 +11035,10 @@ function initRouter() {
    HOME / DASHBOARD
    ============================================================ */
 function computeMasteryStats() {
-    return { total: flashcards.length, masteredCount: progress.mastered.length };
+    // M14.3 — counted against the learner's current deck (built fresh; the
+    // Vocabulary view adopts it itself on entry, see refreshVocabularyView).
+    const deck = buildFlashcardDeck();
+    return { total: deck.length, masteredCount: masteredInDeck(deck) };
 }
 
 function todaysGoalCount() {
@@ -11613,7 +11730,7 @@ function deriveUnvowelledForm(vowelled) {
 
 function findExampleWord(letter) {
     const target = stripArabicDiacritics(letter.isolated);
-    return flashcards.find(w => stripArabicDiacritics(w.arabic).charAt(0) === target);
+    return STARTER_DECK.find(w => stripArabicDiacritics(w.arabic).charAt(0) === target);
 }
 
 function renderAlphabetGrid() {
@@ -11945,8 +12062,9 @@ function renderProgress() {
 
     const catWrap = document.getElementById("progCategoryBreakdown");
     catWrap.innerHTML = "";
-    categories.filter(c => c.id !== "all").forEach(cat => {
-        const words = flashcards.filter(w => w.category === cat.id);
+    const deck = buildFlashcardDeck();   // M14.3 — the learner's deck, by topic
+    deckCategories(deck).filter(c => c.id !== "all").forEach(cat => {
+        const words = deck.filter(w => w.category === cat.id);
         const masteredInCat = words.filter(w => progress.mastered.includes(w.id)).length;
         const row = document.createElement("div");
         row.className = "cat-progress-row";
@@ -13519,6 +13637,7 @@ document.addEventListener("keydown", (event) => {
    INIT
    ============================================================ */
 initTheme();
+refreshFlashcardDeck();   // M14.3 — the learner's deck, now that progress has loaded
 renderChips();
 rebuildDeck();
 renderAlphabetGrid();
