@@ -2109,7 +2109,7 @@
       "unitId": "b1-u1",
       "order": 1,
       "title": "Derived Verb Forms — Form II (فَعَّلَ)",
-      "blurb": "The doubled-middle-consonant pattern, already sitting in جَرَّبَ (\"to try\") — Form II's causative/intensive meaning tendency.",
+      "blurb": "A doubled middle letter, already in جَرَّبَ (\"to try\") — usually causative: دَرَسَ \"to study\" → دَرَّسَ \"to teach\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2117,19 +2117,32 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-30",
+        "gr:form-ii",
         "gr:derived-verb-forms",
-        "txt:gram-form2-jarraba"
+        "lex:ver-30",
+        "lex:ver-43",
+        "lex:ver-45",
+        "lex:ver-46",
+        "lex:ver-44",
+        "txt:gram-form2-jarraba",
+        "txt:gram-form2-darrasa",
+        "txt:gram-form2-allama",
+        "txt:gram-form2-kallama",
+        "txt:gram-form2-nazzala"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-ii"
+      "source": "steps:b1-derived-forms-ii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme II (فَعَّلَ)",
+        "blurb": "Une lettre du milieu redoublée, déjà dans جَرَّبَ (« essayer ») — le plus souvent causative : دَرَسَ « étudier » → دَرَّسَ « enseigner »."
+      }
     },
     {
       "id": "b1-derived-forms-iii",
       "unitId": "b1-u1",
       "order": 2,
       "title": "Derived Verb Forms — Form III (فَاعَلَ)",
-      "blurb": "The long-alif-after-the-first-letter pattern, already sitting in سَافَرَ (\"to travel\") — Form III's reciprocal/effort-toward-someone meaning tendency.",
+      "blurb": "A long ā after the first letter, already in سَافَرَ (\"to travel\") — usually aiming the action at someone: سَاعَدَ \"to help\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2137,12 +2150,23 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-26",
+        "gr:form-iii",
         "gr:derived-verb-forms",
-        "txt:gram-form3-safara"
+        "lex:ver-26",
+        "lex:ver-47",
+        "lex:ver-49",
+        "lex:ver-48",
+        "txt:gram-form3-safara",
+        "txt:gram-form3-saada",
+        "txt:gram-form3-hajara",
+        "txt:gram-form3-baraka"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-iii"
+      "source": "steps:b1-derived-forms-iii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme III (فَاعَلَ)",
+        "blurb": "Un ā long après la première lettre, déjà dans سَافَرَ (« voyager ») — qui dirige le plus souvent l'action vers quelqu'un : سَاعَدَ « aider »."
+      }
     },
     {
       "id": "b1-derived-forms-iv",
