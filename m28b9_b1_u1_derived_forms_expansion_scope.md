@@ -191,7 +191,7 @@ None by default, matching the user's choice in m28b7 (§10.7). The natural one, 
 
 ## 6. Schema & engine
 
-**No runtime change.** `variants`, `match`, `cloze`, `build`, `practice-choice`, track-tagged reading items and the `quiz` step all exist in `index.html` and are routed by `stepRenderers`/`exerciseTypes`.
+**No runtime change** in the scope as approved; §12 adds three small opt-in audio options and review audio, at the user's request. `variants`, `match`, `cloze`, `build`, `practice-choice`, track-tagged reading items and the `quiz` step all exist in `index.html` and are routed by `stepRenderers`/`exerciseTypes`.
 
 **One tooling-only addition:** this is the **first authored use of the `quiz` step** (it is in `STEP_TYPES`, but no `content/lessons/*.json` uses it). `tools/build-content.js` gets a shape check for it: a non-empty `questions[]`, each with `prompt` and `options`, exactly one `correct`, and an optional `_objectId` that must resolve to a learning object, so exam answers are logged against the right object. The check is additive and touches no existing lesson.
 
@@ -251,3 +251,33 @@ There are two PRs, so the Arabic to verify comes in two manageable halves. Each 
 - **Audio.** The 25 new verbs and the new sentences use the existing synthesized-audio fallback (the same tier-1 recording gap as every B1 batch). The audio system itself is untouched.
 - **First authored `quiz` use.** A renderer that no lesson has used before may show layout or a11y issues in both themes; the a11y audit and a QA walk cover it.
 - **Scope creep.** Verbal nouns and participles of derived forms are the obvious next ask; they belong to `b1-u3`, as a follow-up batch.
+
+## 12. Audio on every Arabic prompt (added 2026-12-19, PR B)
+
+**Why.** The user asked on 2026-12-19: "in this stage the students are beginners so lessons and exercises and quiz and flashcards be with Audios not read only". Before this, only the reading cards in `b1-u1` could be heard. Every question, match, gap and spelling step was silent.
+
+**In content: every `b1-u1` lesson, no engine change.**
+- **Multiple-choice questions** (`choice` and every variant, `practice-choice`, `quiz`): every Arabic prompt carries `audioText`, which `renderMCQ` already renders as a Listen / Slower control. A prompt that pairs two words with "·" or "←" is spoken with a pause in between.
+- **Questions with Arabic choices but no Arabic prompt** (8 of them): `audioText` reads the choices in the order shown. Tapping a choice answers it, so a choice can't double as a play button.
+- **Spelling (`build`):** every item carries `audio`, which the build renderer already supports (M20-B5's dictation control). Learners hear the word, then spell it.
+
+**In the engine: three opt-in options, additive.** A lesson without the flag renders exactly as before.
+- `match` with `speakTiles: true`: tapping an Arabic tile also speaks it.
+- `cloze` with `listenAfter: true`: once the gap is answered, a Listen control plays the whole sentence with the correct word. It never appears before the answer, because the audio would give the gap away.
+- `explain` with `previewAudio: true`: each preview symbol becomes a button that speaks it, with the hint "🔊 Tap a word to hear it". Each button is at least 44 × 44 px, with contrast of 6.3:1 (light) and 5.6:1 (dark).
+
+**Review cards.** This change applies app-wide. Review is where a word or sentence comes back, so:
+- word cards and sentence cards carry `audioText`;
+- a word's spelling card carries `audio`;
+- a gap card carries `listenAfter`.
+
+Letter, mark and syllable cards stay silent: their question is "How is this read?", which the audio would answer. Lessons that `fromObjectives` generates are unchanged.
+
+**Flashcards.** The Flashcards view is M14's frozen 46-word starter deck (M14 invariants I6/I7, and the Vocabulary Quiz reads the same deck). No `b1-u1` verb is in it. That deck already speaks its cards (🔊). Growing it to the later units' words is a product decision with its own scope, not part of this PR. Until then, review is where this unit's words come back, and it now speaks them.
+
+**Invariants.** `buildAudioControl()` and `playArabicAudio()` are only called, never changed. Audio stays honest: every control shows its 🔈 Synthesized / 🎙️ Recorded tag. Nothing new is fetched. Verse audio is the same synthesized voice the reading cards already used, labelled as such; it is not a recitation.
+
+**QA.** Two new checks.
+- Every Arabic prompt in `b1-u1` has its audio field, under every emphasis. The present-tense lesson and Form VI are rendered with `playArabicAudio` stubbed, to confirm what each control plays.
+- Review word and sentence cards carry audio, and letter cards stay silent.
+
