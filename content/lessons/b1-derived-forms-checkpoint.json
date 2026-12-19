@@ -1,0 +1,460 @@
+{
+  "id": "b1-derived-forms-checkpoint",
+  "unitId": "b1-u1",
+  "curriculumLessonId": "b1-derived-forms-checkpoint",
+  "title": "Checkpoint — Derived Verb Forms II to V",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-ii",
+    "gr:form-iii",
+    "gr:form-iv",
+    "gr:form-v",
+    "gr:derived-verb-forms"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Point d'étape — formes verbales dérivées II à V"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Four shapes side by side",
+      "body": [
+        "Before the next four forms, check that you can tell the first four apart on sight. Look at what has been added to the three root letters.",
+        "Form II (فَعَّلَ) — the middle letter doubled: دَرَّسَ, عَلَّمَ. Present يُفَعِّلُ.",
+        "Form III (فَاعَلَ) — a long ā after the first letter: سَاعَدَ, هَاجَرَ. Present يُفَاعِلُ.",
+        "Form IV (أَفْعَلَ) — أَ in front, and a sukūn on the first letter: أَرْسَلَ, أَخْبَرَ. Present يُفْعِلُ.",
+        "Form V (تَفَعَّلَ) — تَ in front of Form II's doubling: تَعَلَّمَ, تَذَكَّرَ. Present يَتَفَعَّلُ.",
+        "Forms II to IV share yu- in the present; Form V has ya-. The checkpoint is 8 questions, then a matching round and two sentences. Nothing is locked: your answers go to your review queue, so any form you miss comes back."
+      ],
+      "fr": {
+        "title": "Quatre formes côte à côte",
+        "body": [
+          "Avant les quatre formes suivantes, vérifiez que vous savez distinguer les quatre premières au premier coup d'œil. Regardez ce qui s'ajoute aux trois lettres de la racine.",
+          "Forme II (فَعَّلَ) — la lettre du milieu redoublée : دَرَّسَ, عَلَّمَ. Présent يُفَعِّلُ.",
+          "Forme III (فَاعَلَ) — un ā long après la première lettre : سَاعَدَ, هَاجَرَ. Présent يُفَاعِلُ.",
+          "Forme IV (أَفْعَلَ) — أَ devant, et un sukūn sur la première lettre : أَرْسَلَ, أَخْبَرَ. Présent يُفْعِلُ.",
+          "Forme V (تَفَعَّلَ) — تَ devant le redoublement de la forme II : تَعَلَّمَ, تَذَكَّرَ. Présent يَتَفَعَّلُ.",
+          "Les formes II à IV ont yu- au présent ; la forme V a ya-. Le point d'étape compte 8 questions, puis une série d'associations et deux phrases. Rien n'est verrouillé : vos réponses vont dans votre file de révision, donc toute forme manquée reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "فَعَّلَ",
+        "فَاعَلَ",
+        "أَفْعَلَ",
+        "تَفَعَّلَ"
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "fr": {
+        "title": "Point d'étape : 8 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "دَرَّسَ",
+          "prompt": "Which form is this verb?",
+          "options": [
+            {
+              "label": "Form II",
+              "correct": true
+            },
+            {
+              "label": "Form III",
+              "correct": false
+            },
+            {
+              "label": "Form V",
+              "correct": false
+            }
+          ],
+          "explanation": "دَرَّسَ doubles its middle letter — Form II.",
+          "_objectId": "gr:form-ii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ?",
+            "explanation": "دَرَّسَ redouble sa lettre du milieu — forme II."
+          }
+        },
+        {
+          "arabicPrompt": "هَاجَرَ",
+          "prompt": "Which form is this verb?",
+          "options": [
+            {
+              "label": "Form II",
+              "correct": false
+            },
+            {
+              "label": "Form IV",
+              "correct": false
+            },
+            {
+              "label": "Form III",
+              "correct": true
+            }
+          ],
+          "explanation": "هَاجَرَ has a long ā after its first letter — Form III.",
+          "_objectId": "gr:form-iii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ?",
+            "explanation": "هَاجَرَ a un ā long après sa première lettre — forme III."
+          }
+        },
+        {
+          "arabicPrompt": "أَخْبَرَ",
+          "prompt": "Which form is this verb?",
+          "options": [
+            {
+              "label": "Form I",
+              "correct": false
+            },
+            {
+              "label": "Form IV",
+              "correct": true
+            },
+            {
+              "label": "Form V",
+              "correct": false
+            }
+          ],
+          "explanation": "أَخْبَرَ puts أَ in front of the root خ-ب-ر — Form IV.",
+          "_objectId": "gr:form-iv",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ?",
+            "explanation": "أَخْبَرَ place أَ devant la racine خ-ب-ر — forme IV."
+          }
+        },
+        {
+          "arabicPrompt": "تَذَكَّرَ",
+          "prompt": "Which form is this verb?",
+          "options": [
+            {
+              "label": "Form V",
+              "correct": true
+            },
+            {
+              "label": "Form II",
+              "correct": false
+            },
+            {
+              "label": "Form III",
+              "correct": false
+            }
+          ],
+          "explanation": "تَذَكَّرَ has تَ in front of a doubled middle letter — Form V.",
+          "_objectId": "gr:form-v",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ?",
+            "explanation": "تَذَكَّرَ a تَ devant une lettre du milieu redoublée — forme V."
+          }
+        },
+        {
+          "arabicPrompt": "يُسَاعِدُ",
+          "prompt": "This is a present tense. Which past-tense verb does it come from?",
+          "options": [
+            {
+              "label": "سَعِدَ",
+              "correct": false
+            },
+            {
+              "label": "سَاعَدَ",
+              "correct": true
+            },
+            {
+              "label": "أَسْعَدَ",
+              "correct": false
+            }
+          ],
+          "explanation": "يُسَاعِدُ is the present of سَاعَدَ (Form III, \"to help\"): yu-, the long ā, and a kasra before the last letter. سَعِدَ (\"to be happy\") gives يَسْعَدُ, and أَسْعَدَ (\"to make happy\") gives يُسْعِدُ.",
+          "_objectId": "gr:form-iii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Ceci est un présent. De quel verbe au passé vient-il ?",
+            "explanation": "يُسَاعِدُ est le présent de سَاعَدَ (forme III, « aider ») : yu-, le ā long et une kasra avant la dernière lettre. سَعِدَ (« être heureux ») donne يَسْعَدُ, et أَسْعَدَ (« rendre heureux ») donne يُسْعِدُ."
+          }
+        },
+        {
+          "arabicPrompt": "تَعَلَّمَ",
+          "prompt": "What is the present tense of this verb?",
+          "options": [
+            {
+              "label": "يُعَلِّمُ",
+              "correct": false
+            },
+            {
+              "label": "يُتَعَلِّمُ",
+              "correct": false
+            },
+            {
+              "label": "يَتَعَلَّمُ",
+              "correct": true
+            }
+          ],
+          "explanation": "Form V's present opens on ya- and keeps its fatḥas: يَتَعَلَّمُ. يُعَلِّمُ is the present of Form II عَلَّمَ, \"to teach\".",
+          "_objectId": "gr:form-v",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le présent de ce verbe ?",
+            "explanation": "Le présent de la forme V commence par ya- et garde ses fatḥas : يَتَعَلَّمُ. يُعَلِّمُ est le présent de la forme II عَلَّمَ, « enseigner »."
+          }
+        },
+        {
+          "prompt": "Which verb means \"to teach (someone)\"?",
+          "options": [
+            {
+              "label": "تَعَلَّمَ",
+              "correct": false
+            },
+            {
+              "label": "عَلَّمَ",
+              "correct": true
+            },
+            {
+              "label": "عَلِمَ",
+              "correct": false
+            }
+          ],
+          "explanation": "عَلَّمَ (Form II) is to make someone know: \"to teach\". تَعَلَّمَ (Form V) is \"to learn\", and عَلِمَ (Form I) is \"to know\".",
+          "_objectId": "gr:form-ii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel verbe signifie « enseigner (à quelqu'un) » ?",
+            "explanation": "عَلَّمَ (forme II), c'est faire savoir : « enseigner ». تَعَلَّمَ (forme V) signifie « apprendre », et عَلِمَ (forme I) « savoir »."
+          }
+        },
+        {
+          "prompt": "Which set of tendencies is right?",
+          "options": [
+            {
+              "label": "II reflexive · III causative · V aimed at someone",
+              "correct": false
+            },
+            {
+              "label": "II aimed at someone · III reflexive · V causative",
+              "correct": false
+            },
+            {
+              "label": "II causative · III aimed at someone · V reflexive of II",
+              "correct": true
+            }
+          ],
+          "explanation": "Form II is usually causative (دَرَّسَ, to make someone study); Form III aims the action at someone (سَاعَدَ, to help someone); Form V turns Form II back on the subject (تَعَلَّمَ, to teach yourself).",
+          "_objectId": "gr:derived-verb-forms",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle série de tendances est juste ?",
+            "explanation": "La forme II est le plus souvent causative (دَرَّسَ, faire étudier) ; la forme III dirige l'action vers quelqu'un (سَاعَدَ, aider quelqu'un) ; la forme V retourne la forme II vers le sujet (تَعَلَّمَ, s'enseigner à soi-même)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Each verb to its form",
+      "fr": {
+        "title": "Chaque verbe à sa forme"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:derived-verb-forms"
+        ],
+        "prompt": "Match each verb to its form.",
+        "fr": {
+          "prompt": "Associez chaque verbe à sa forme."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "دَرَّسَ",
+                "b": "Form II",
+                "objectId": "gr:form-ii"
+              },
+              {
+                "a": "سَاعَدَ",
+                "b": "Form III",
+                "objectId": "gr:form-iii"
+              },
+              {
+                "a": "أَخْبَرَ",
+                "b": "Form IV",
+                "objectId": "gr:form-iv"
+              },
+              {
+                "a": "تَعَلَّمَ",
+                "b": "Form V",
+                "objectId": "gr:form-v"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "نَزَّلَ",
+                "b": "Form II",
+                "objectId": "gr:form-ii"
+              },
+              {
+                "a": "بَارَكَ",
+                "b": "Form III",
+                "objectId": "gr:form-iii"
+              },
+              {
+                "a": "أَنْزَلَ",
+                "b": "Form IV",
+                "objectId": "gr:form-iv"
+              },
+              {
+                "a": "تَوَكَّلَ",
+                "b": "Form V",
+                "objectId": "gr:form-v"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "عَلَّمَ",
+                "b": "Form II",
+                "objectId": "gr:form-ii"
+              },
+              {
+                "a": "هَاجَرَ",
+                "b": "Form III",
+                "objectId": "gr:form-iii"
+              },
+              {
+                "a": "أَرْسَلَ",
+                "b": "Form IV",
+                "objectId": "gr:form-iv"
+              },
+              {
+                "a": "تَذَكَّرَ",
+                "b": "Form V",
+                "objectId": "gr:form-v"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right form in a sentence",
+      "fr": {
+        "title": "La bonne forme dans une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:derived-verb-forms",
+        "objectIds": [
+          "gr:derived-verb-forms"
+        ],
+        "prompt": "Read the whole sentence, then choose the verb that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le verbe qui convient."
+        },
+        "variants": {
+          "general": {
+            "before": "أَنَا ",
+            "after": " الْعَرَبِيَّةَ، وَأُمِّي تُعَلِّمُنِي",
+            "options": [
+              "أُعَلِّمُ",
+              "أَتَعَلَّمُ"
+            ],
+            "answer": "أَتَعَلَّمُ"
+          },
+          "quranic": {
+            "before": "",
+            "after": " اللهُ الْقُرْآنَ",
+            "options": [
+              "أَنْزَلَ",
+              "نَزَلَ"
+            ],
+            "answer": "أَنْزَلَ"
+          },
+          "both": {
+            "before": "",
+            "after": " أُمِّي بِالْهَاتِفِ أَمْسِ",
+            "options": [
+              "تَكَلَّمْتُ",
+              "كَلَّمْتُ"
+            ],
+            "answer": "كَلَّمْتُ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One more sentence",
+      "fr": {
+        "title": "Encore une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:derived-verb-forms",
+        "objectIds": [
+          "gr:derived-verb-forms"
+        ],
+        "prompt": "Read the whole sentence, then choose the verb that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le verbe qui convient."
+        },
+        "variants": {
+          "general": {
+            "before": "أَمْسِ ",
+            "after": " رِسَالَةً إِلَى صَدِيقِي",
+            "options": [
+              "أَرْسَلْتُ",
+              "رَسَلْتُ"
+            ],
+            "answer": "أَرْسَلْتُ"
+          },
+          "quranic": {
+            "before": "الْمُؤْمِنُ ",
+            "after": " عَلَى اللهِ",
+            "options": [
+              "يُوَكِّلُ",
+              "يَتَوَكَّلُ"
+            ],
+            "answer": "يَتَوَكَّلُ"
+          },
+          "both": {
+            "before": "هَلْ ",
+            "after": " اسْمِي؟",
+            "options": [
+              "تَتَذَكَّرُ",
+              "تُذَكِّرُ"
+            ],
+            "answer": "تَتَذَكَّرُ"
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "Forms II to V: a doubled middle letter, a long ā, أَ in front, and تَ on the doubling. Next come Forms VI to X.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Point d'étape terminé",
+        "message": "Formes II à V : une lettre du milieu redoublée, un ā long, أَ devant, et تَ sur le redoublement. Ensuite viennent les formes VI à X.",
+        "finishLabel": "Continuer"
+      }
+    }
+  ]
+}

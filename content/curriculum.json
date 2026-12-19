@@ -2234,7 +2234,7 @@
     {
       "id": "b1-derived-forms-vi",
       "unitId": "b1-u1",
-      "order": 5,
+      "order": 6,
       "title": "Derived Verb Forms — Form VI (تَفَاعَلَ)",
       "blurb": "تَ added to Form III's own pattern, in the new word تَكَاتَبَ (\"to correspond\") — Form VI's reciprocal meaning tendency.",
       "level": "B1",
@@ -2254,7 +2254,7 @@
     {
       "id": "b1-derived-forms-vii",
       "unitId": "b1-u1",
-      "order": 6,
+      "order": 7,
       "title": "Derived Verb Forms — Form VII (اِنْفَعَلَ)",
       "blurb": "The اِنْ-prefix pattern, in the new pair اِنْفَتَحَ/اِنْغَلَقَ (\"to open/close by itself\") — Form VII never takes an object or names a doer.",
       "level": "B1",
@@ -2275,7 +2275,7 @@
     {
       "id": "b1-derived-forms-viii",
       "unitId": "b1-u1",
-      "order": 7,
+      "order": 8,
       "title": "Derived Verb Forms — Form VIII (اِفْتَعَلَ)",
       "blurb": "A ت infixed after the first root letter, already sitting in اِشْتَرَى (\"to buy\") — Form VIII's middle-voice/reflexive meaning tendency.",
       "level": "B1",
@@ -2295,7 +2295,7 @@
     {
       "id": "b1-derived-forms-x",
       "unitId": "b1-u1",
-      "order": 8,
+      "order": 9,
       "title": "Derived Verb Forms — Form X (اِسْتَفْعَلَ)",
       "blurb": "The اِسْتَ-prefix pattern, already sitting in اِسْتَيْقَظَ (\"to wake up\") — Form X's \"seek/consider X\" meaning tendency, and a closing review across all eight forms taught so far.",
       "level": "B1",
@@ -2311,6 +2311,32 @@
       ],
       "status": "available",
       "source": "steps:b1-derived-forms-x"
+    },
+    {
+      "id": "b1-derived-forms-checkpoint",
+      "unitId": "b1-u1",
+      "order": 5,
+      "title": "Checkpoint — Derived Verb Forms II to V",
+      "blurb": "Tell Forms II to V apart on sight and pick the right one in a sentence: 8 questions, a matching round and two sentences.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:form-ii",
+        "gr:form-iii",
+        "gr:form-iv",
+        "gr:form-v",
+        "gr:derived-verb-forms"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-forms-checkpoint",
+      "fr": {
+        "title": "Point d'étape — formes verbales dérivées II à V",
+        "blurb": "Distinguer les formes II à V au premier coup d'œil et choisir la bonne dans une phrase : 8 questions, une série d'associations et deux phrases."
+      }
     },
     {
       "id": "b1-relative-clauses",
