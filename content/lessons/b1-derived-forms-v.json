@@ -4,54 +4,453 @@
   "curriculumLessonId": "b1-derived-forms-v",
   "title": "Derived Verb Forms — Form V (تَفَعَّلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-06", "gr:derived-verb-forms", "txt:gram-form5-takallama"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-v",
+    "gr:derived-verb-forms",
+    "lex:ver-06",
+    "lex:ver-53",
+    "lex:ver-55",
+    "lex:ver-54",
+    "txt:gram-form5-takallama",
+    "txt:gram-form5-taallama",
+    "txt:gram-form5-tadhakkara",
+    "txt:gram-form5-tawakkala"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme V (تَفَعَّلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "تَ, added to a pattern you already know",
+      "title": "تَ on Form II: Form V",
       "body": [
-        "Form V's signature is تَ prefixed to Form II's own pattern, giving the shape تَفَعَّلَ — the doubled middle consonant from Form II is still there, just with تَ added in front.",
-        "تَكَلَّمَ (\"to speak\"), already in your vocabulary since A1, is a Form V verb: تَكَلَّمَ, present tense يَتَكَلَّمُ.",
-        "Form V is most often the reflexive of Form II — doing, or becoming the target of, Form II's action yourself. تَكَلَّمَ is a clear case: Form II كَلَّمَ means \"to speak to (someone)\" — كَلَّمْتُ صَدِيقِي, \"I spoke to my friend\" — and Form V turns that action back on the speaker: تَكَلَّمَ, simply \"to speak.\""
+        "Form V (تَفَعَّلَ) → the reflexive of Form II. Its mark is تَ added in front of Form II's doubled pattern — the doubled middle letter is still there. You already know one: تَكَلَّمَ (\"to speak\"), in your vocabulary since A1.",
+        "Form V turns a Form II action back on the subject. عَلَّمَ is \"to teach\"; تَعَلَّمَ is to teach yourself — \"to learn\". كَلَّمَ is \"to speak to (someone)\"; تَكَلَّمَ is simply \"to speak\". ذَكَّرَ is \"to remind\"; تَذَكَّرَ is to remind yourself — \"to remember\".",
+        "You may know one from devotional Arabic: تَوَكَّلْتُ عَلَى اللهِ, \"I put my trust in God\" — from وَكَّلَ, \"to entrust\": to entrust yourself.",
+        "The present tense opens on ya- and keeps its fatḥas throughout: يَتَعَلَّمُ, يَتَكَلَّمُ, يَتَذَكَّرُ. Unlike Forms II–IV, there is no yu- and no kasra."
       ],
-      "previewSymbols": ["تَكَلَّمَ", "تَفَعَّلَ", "يَتَكَلَّمُ"]
+      "fr": {
+        "title": "تَ sur la forme II : la forme V",
+        "body": [
+          "Forme V (تَفَعَّلَ) → le réfléchi de la forme II. Sa marque : تَ ajouté devant le schème redoublé de la forme II — la lettre du milieu redoublée est toujours là. Vous en connaissez déjà un : تَكَلَّمَ (« parler »), dans votre vocabulaire depuis l'A1.",
+          "La forme V retourne l'action de la forme II vers le sujet. عَلَّمَ, c'est « enseigner » ; تَعَلَّمَ, c'est s'enseigner à soi-même — « apprendre ». كَلَّمَ, c'est « parler à (quelqu'un) » ; تَكَلَّمَ, c'est simplement « parler ». ذَكَّرَ, c'est « rappeler (à quelqu'un) » ; تَذَكَّرَ, c'est se rappeler à soi-même — « se souvenir ».",
+          "Vous en connaissez peut-être un en arabe de dévotion : تَوَكَّلْتُ عَلَى اللهِ, « je m'en remets à Dieu » — de وَكَّلَ, « confier » : se confier soi-même.",
+          "Le présent commence par ya- et garde ses fatḥas d'un bout à l'autre : يَتَعَلَّمُ, يَتَكَلَّمُ, يَتَذَكَّرُ. Contrairement aux formes II à IV, pas de yu- ni de kasra."
+        ]
+      },
+      "previewSymbols": [
+        "تَفَعَّلَ",
+        "تَعَلَّمَ",
+        "تَذَكَّرَ",
+        "يَتَعَلَّمُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form V in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form V. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form V in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here has تَ in front and a doubled middle letter.",
+      "fr": {
+        "title": "La forme V en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici a تَ devant et une lettre du milieu redoublée."
+      },
+      "items": [
+        {
+          "arabic": "تَكَلَّمَتِ الْمَرْأَةُ بِالْعَرَبِيَّةِ",
+          "translit": "takallamati al-marʾatu bi-al-ʿarabiyyati",
+          "english": "The woman spoke in Arabic.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
+          "translit": "taʿallamtu l-ʿarabiyyata fī l-madrasati",
+          "english": "I learned Arabic at school.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "يَتَعَلَّمُ أَخِي السِّبَاحَةَ",
+          "translit": "yataʿallamu akhī s-sibāḥata",
+          "english": "My brother is learning to swim.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "تَذَكَّرْتُ اسْمَهُ",
+          "translit": "tadhakkartu smahu",
+          "english": "I remembered his name.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "تَوَكَّلْتُ عَلَى اللهِ",
+          "translit": "tawakkaltu ʿalā llāhi",
+          "english": "I put my trust in God.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "تَعَلَّمْتُ سُورَةَ الْفَاتِحَةِ",
+          "translit": "taʿallamtu sūrata l-fātiḥati",
+          "english": "I learned Sūrat al-Fātiḥah.",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-v"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "تَعَلَّمَ",
+            "options": [
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": true
+              },
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "تَعَلَّمَ has تَ in front and a doubled middle letter (the shaddah on the ل) — Form V. Form VI would have a long ā after the first root letter instead.",
+            "fr": {
+              "explanation": "تَعَلَّمَ a تَ devant et une lettre du milieu redoublée (la shadda sur le ل) — forme V. La forme VI aurait plutôt un ā long après la première lettre radicale."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "تَوَكَّلَ",
+            "options": [
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": true
+              },
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "تَوَكَّلَ has تَ in front and a doubled middle letter (the shaddah on the ك) — Form V, the reflexive of وَكَّلَ, \"to entrust\".",
+            "fr": {
+              "explanation": "تَوَكَّلَ a تَ devant et une lettre du milieu redoublée (la shadda sur le ك) — forme V, le réfléchi de وَكَّلَ, « confier »."
+            }
+          },
+          "both": {
+            "arabicPrompt": "تَذَكَّرَ",
+            "options": [
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "تَذَكَّرَ has تَ in front and a doubled middle letter — Form V, the reflexive of ذَكَّرَ, \"to remind\".",
+            "fr": {
+              "explanation": "تَذَكَّرَ a تَ devant et une lettre du milieu redoublée — forme V, le réfléchi de ذَكَّرَ, « rappeler »."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Form II against Form V",
+      "fr": {
+        "title": "Forme II contre forme V"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-v"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "تَعَلَّمَ",
+                "b": "to learn",
+                "objectId": "lex:ver-53"
+              },
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              },
+              {
+                "a": "تَكَلَّمَ",
+                "b": "to speak",
+                "objectId": "lex:ver-06"
+              },
+              {
+                "a": "كَلَّمَ",
+                "b": "to speak to (someone)",
+                "objectId": "lex:ver-46"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "تَوَكَّلَ",
+                "b": "to put one's trust (in)",
+                "objectId": "lex:ver-54"
+              },
+              {
+                "a": "تَذَكَّرَ",
+                "b": "to remember",
+                "objectId": "lex:ver-55"
+              },
+              {
+                "a": "أَنْزَلَ",
+                "b": "to send down",
+                "objectId": "lex:ver-51"
+              },
+              {
+                "a": "بَارَكَ",
+                "b": "to bless",
+                "objectId": "lex:ver-48"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "تَذَكَّرَ",
+                "b": "to remember",
+                "objectId": "lex:ver-55"
+              },
+              {
+                "a": "تَعَلَّمَ",
+                "b": "to learn",
+                "objectId": "lex:ver-53"
+              },
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              },
+              {
+                "a": "أَرْسَلَ",
+                "b": "to send",
+                "objectId": "lex:ver-52"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Form II or Form V?",
+      "fr": {
+        "title": "Forme II ou forme V ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-v",
+        "objectIds": [
+          "gr:form-v"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "I was the student, not the teacher. Choose the verb.",
+            "before": "",
+            "after": " الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
+            "options": [
+              "عَلَّمْتُ",
+              "تَعَلَّمْتُ"
+            ],
+            "answer": "تَعَلَّمْتُ",
+            "fr": {
+              "prompt": "J'étais l'élève, pas le professeur. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "Trusting in God. Choose the verb.",
+            "before": "",
+            "after": " عَلَى اللهِ",
+            "options": [
+              "تَوَكَّلْتُ",
+              "وَكَّلْتُ"
+            ],
+            "answer": "تَوَكَّلْتُ",
+            "fr": {
+              "prompt": "S'en remettre à Dieu. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The name came back to me. Choose the verb.",
+            "before": "",
+            "after": " اسْمَهُ بَعْدَ دَقِيقَةٍ",
+            "options": [
+              "ذَكَّرْتُ",
+              "تَذَكَّرْتُ"
+            ],
+            "answer": "تَذَكَّرْتُ",
+            "fr": {
+              "prompt": "Le nom m'est revenu. Choisissez le verbe."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "تَكَلَّمَ",
-      "prompt": "تَكَلَّمَ starts with تَ and still has a doubled middle letter underneath. Which form is that?",
+      "title": "Meaning tendency",
+      "arabicPrompt": "عَلَّمَ · تَعَلَّمَ",
+      "prompt": "عَلَّمَ is \"to teach\"; تَعَلَّمَ is \"to learn\". What does Form V usually do to a Form II verb?",
       "options": [
-        { "label": "Form V — تَفَعَّلَ", "correct": true },
-        { "label": "Form II — فَعَّلَ", "correct": false },
-        { "label": "Form VI — تَفَاعَلَ", "correct": false }
+        {
+          "label": "It aims the action at someone else",
+          "correct": false
+        },
+        {
+          "label": "It turns the action back on the subject — doing it to or for yourself",
+          "correct": true
+        },
+        {
+          "label": "It makes the action happen with no doer",
+          "correct": false
+        }
       ],
-      "explanation": "تَفَعَّلَ is تَ added to Form II's own doubled-consonant pattern — the mark of Form V. Form VI instead adds تَ to Form III's long-alif pattern."
+      "explanation": "Form V is the reflexive of Form II: to learn is to teach yourself, and to remember is to remind yourself. Aiming the action at someone is Form III's sense; no doer at all is Form VII's.",
+      "_objectId": "gr:form-v",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "عَلَّمَ signifie « enseigner » ; تَعَلَّمَ signifie « apprendre ». Que fait généralement la forme V d'un verbe de forme II ?",
+        "explanation": "La forme V est le réfléchi de la forme II : apprendre, c'est s'enseigner à soi-même, et se souvenir, c'est se rappeler à soi-même. Diriger l'action vers quelqu'un est le sens de la forme III ; aucun auteur du tout, celui de la forme VII."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Meaning tendencies",
-      "arabicPrompt": "تَكَلَّمَ (Form V)",
-      "prompt": "تَكَلَّمَ is Form V — تَ added to Form II's own pattern. What does Form V often mean?",
-      "options": [
-        { "label": "The reflexive of Form II — doing (or becoming) that action to/for yourself", "correct": true },
-        { "label": "Seeking or considering something to be true", "correct": false },
-        { "label": "A color or a physical defect", "correct": false }
-      ],
-      "explanation": "Form V's تَ prefix is the same reflexive تَ you'll see again on Form VI — Form V takes Form II's causative/intensive sense and turns it back on the subject."
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "تَعَلَّمَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يُتَعَلِّمُ",
+              "correct": false
+            },
+            {
+              "label": "يَتَعَلَّمُ",
+              "correct": true
+            },
+            {
+              "label": "يُعَلِّمُ",
+              "correct": false
+            }
+          ],
+          "explanation": "Form V's present opens on ya- and keeps its fatḥas: يَتَعَلَّمُ. يُعَلِّمُ is Form II, \"he teaches\".",
+          "_objectId": "gr:form-v",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Le présent de la forme V commence par ya- et garde ses fatḥas : يَتَعَلَّمُ. يُعَلِّمُ est la forme II, « il enseigne »."
+          }
+        },
+        {
+          "arabicPrompt": "تَكَلَّمَ · تَكَاتَبَ",
+          "prompt": "Both start with تَ. Which is Form V?",
+          "options": [
+            {
+              "label": "تَكَاتَبَ — it has a long ā",
+              "correct": false
+            },
+            {
+              "label": "Both are Form V",
+              "correct": false
+            },
+            {
+              "label": "تَكَلَّمَ — it has a doubled middle letter",
+              "correct": true
+            }
+          ],
+          "explanation": "Form V adds تَ to Form II's doubled letter (تَكَلَّمَ). تَكَاتَبَ adds تَ to Form III's long ā — that is Form VI, coming after the checkpoint.",
+          "_objectId": "gr:form-v",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Les deux commencent par تَ. Lequel est à la forme V ?",
+            "explanation": "La forme V ajoute تَ à la lettre redoublée de la forme II (تَكَلَّمَ). تَكَاتَبَ ajoute تَ au ā long de la forme III — c'est la forme VI, qui vient après le point d'étape."
+          }
+        },
+        {
+          "arabicPrompt": "أَنْزَلَ",
+          "prompt": "Which form is أَنْزَلَ, and what is its present?",
+          "options": [
+            {
+              "label": "Form IV — يُنْزِلُ",
+              "correct": true
+            },
+            {
+              "label": "Form IV — يَنْزِلُ",
+              "correct": false
+            },
+            {
+              "label": "Form I — يَنْزِلُ",
+              "correct": false
+            }
+          ],
+          "explanation": "أَنْزَلَ is Form IV (أَ in front). Its present drops the أَ and opens on yu-: يُنْزِلُ. يَنْزِلُ is Form I, \"he comes down\".",
+          "_objectId": "gr:form-iv",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme appartient أَنْزَلَ, et quel est son présent ?",
+            "explanation": "أَنْزَلَ est à la forme IV (أَ devant). Son présent perd le أَ et commence par yu- : يُنْزِلُ. يَنْزِلُ est la forme I, « il descend »."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "Halfway there",
-      "message": "Form V — تَ + Form II's pattern, often reflexive. Four forms down, four to go.",
-      "finishLabel": "Continue"
+      "title": "Four forms down",
+      "message": "Form V — تَ on Form II's doubled pattern, turning the action back on the subject: عَلَّمَ \"to teach\" → تَعَلَّمَ \"to learn\". Next, a checkpoint on Forms II to V.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Quatre formes acquises",
+        "message": "Forme V — تَ sur le schème redoublé de la forme II, qui retourne l'action vers le sujet : عَلَّمَ « enseigner » → تَعَلَّمَ « apprendre ». Ensuite, un point d'étape sur les formes II à V.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

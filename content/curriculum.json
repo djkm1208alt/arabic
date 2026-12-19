@@ -2173,7 +2173,7 @@
       "unitId": "b1-u1",
       "order": 3,
       "title": "Derived Verb Forms — Form IV (أَفْعَلَ)",
-      "blurb": "The أَ-prefix pattern, already sitting in أَرَادَ (\"to want\") and أَغْلَقَ (\"to close\") — Form IV's causative meaning tendency.",
+      "blurb": "أَ in front, already in أَرَادَ (\"to want\") and أَغْلَقَ (\"to close\") — usually causative, and gone again in the present: يُرْسِلُ.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2181,20 +2181,31 @@
         "reading"
       ],
       "objectives": [
+        "gr:form-iv",
+        "gr:derived-verb-forms",
         "lex:ver-16",
         "lex:ver-20",
-        "gr:derived-verb-forms",
-        "txt:gram-form4-aghlaqa"
+        "lex:ver-50",
+        "lex:ver-52",
+        "lex:ver-51",
+        "txt:gram-form4-aghlaqa",
+        "txt:gram-form4-akhbara",
+        "txt:gram-form4-arsala",
+        "txt:gram-form4-anzala"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-iv"
+      "source": "steps:b1-derived-forms-iv",
+      "fr": {
+        "title": "Formes verbales dérivées — forme IV (أَفْعَلَ)",
+        "blurb": "أَ devant, déjà dans أَرَادَ (« vouloir ») et أَغْلَقَ (« fermer ») — le plus souvent causative, et disparu à nouveau au présent : يُرْسِلُ."
+      }
     },
     {
       "id": "b1-derived-forms-v",
       "unitId": "b1-u1",
       "order": 4,
       "title": "Derived Verb Forms — Form V (تَفَعَّلَ)",
-      "blurb": "تَ added to Form II's own pattern, already sitting in تَكَلَّمَ (\"to speak\") — Form V's reflexive meaning tendency.",
+      "blurb": "تَ on Form II's doubled pattern, already in تَكَلَّمَ (\"to speak\") — turning the action back on the subject: عَلَّمَ \"to teach\" → تَعَلَّمَ \"to learn\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2202,12 +2213,23 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-06",
+        "gr:form-v",
         "gr:derived-verb-forms",
-        "txt:gram-form5-takallama"
+        "lex:ver-06",
+        "lex:ver-53",
+        "lex:ver-55",
+        "lex:ver-54",
+        "txt:gram-form5-takallama",
+        "txt:gram-form5-taallama",
+        "txt:gram-form5-tadhakkara",
+        "txt:gram-form5-tawakkala"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-v"
+      "source": "steps:b1-derived-forms-v",
+      "fr": {
+        "title": "Formes verbales dérivées — forme V (تَفَعَّلَ)",
+        "blurb": "تَ sur le schème redoublé de la forme II, déjà dans تَكَلَّمَ (« parler ») — qui retourne l'action vers le sujet : عَلَّمَ « enseigner » → تَعَلَّمَ « apprendre »."
+      }
     },
     {
       "id": "b1-derived-forms-vi",
