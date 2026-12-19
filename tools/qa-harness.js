@@ -106,32 +106,58 @@ async function freshPage(browser, { blockStorage } = {}) {
     return { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls };
 }
 
-async function gotoApp(page) {
-    // M28 — a fresh profile triggers the first-run onboarding overlay, which
-    // would intercept every click in the rest of a check. Seed a returning
-    // "both" profile (the default, pre-M28-equivalent state) before load so
-    // the general run is unblocked. The onboarding flow itself is covered by
-    // its own dedicated check.
-    await page.addInitScript(() => {
-        try { localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })); } catch (e) { /* storage blocked */ }
-    });
-    await page.goto(APP_URL, { waitUntil: "load" });
-    await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
-}
-
-// Seed localStorage once, then load the app. Checks that reload or open a
-// second tab use this, not an init script: Chromium sometimes binds a
-// document that touches storage while it is being created (as an init script
-// does) to a private storage area. A reload then starts from empty
-// sessionStorage, and other tabs never see that document's localStorage
-// writes (fix_m22_qa_flakes_scope.md). The seed is written from an
-// already-loaded file:// document instead. Every file:// page shares the
+// Seed localStorage once, then load the app. Every seeding helper uses this,
+// never an init script: Chromium sometimes binds a document that touches
+// storage while it is being created (as an init script does) to a private
+// storage area. Its writes then never reach other tabs or the next document
+// in the same tab, it gets no `storage` events, and a reload can start from
+// empty sessionStorage (fix_m22_qa_flakes_scope.md). The seed is written from
+// an already-loaded file:// document instead. Every file:// page shares the
 // app's storage origin, and manifest.json loads as a page with no scripts.
+// In a freshPage({ blockStorage }) context there is nothing to seed.
 const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
 async function seedThenGoto(page, entries) {
     await page.goto(SEED_URL, { waitUntil: "load" });
-    await page.evaluate((entries) => { for (const [k, v] of entries) localStorage.setItem(k, v); }, entries);
+    await page.evaluate((entries) => {
+        let storage;
+        try { storage = localStorage; } catch (e) { return; }   // blocked for the resilience checks
+        for (const [k, v] of entries) storage.setItem(k, v);
+    }, entries);
     await page.goto(APP_URL, { waitUntil: "load" });
+}
+
+// Assert that the browser's own copy of localStorage holds `expected`
+// ({ key: value, or null for no such key }), read from a new blank tab in the
+// context. A check that writes storage and then reloads confirms its write
+// this way first: the writing document reads its own writes back even when
+// they never reach the browser, and then the reload starts without them.
+// Tabs share localStorage asynchronously, so this waits up to 5 s, as the
+// other cross-tab waits do.
+async function assertStored(context, expected, label) {
+    const tab = await context.newPage();
+    try {
+        await tab.goto(SEED_URL, { waitUntil: "load" });
+        const holds = (expected) => Object.entries(expected).every(([k, v]) => localStorage.getItem(k) === v);
+        const ok = await tab.waitForFunction(holds, expected, { timeout: 5000 }).then(() => true, () => false);
+        if (!ok) {
+            const got = await tab.evaluate((keys) => Object.fromEntries(keys.map((k) => [k, localStorage.getItem(k)])), Object.keys(expected));
+            throw new Error(`${label}: the browser's storage holds ${JSON.stringify(got)}, not ${JSON.stringify(expected)}`);
+        }
+    } finally {
+        await tab.close();
+    }
+}
+
+async function gotoApp(page) {
+    // M28 — a fresh profile triggers the first-run onboarding overlay, which
+    // would intercept every click in the rest of a check. Seed a returning
+    // "both" profile (the default, pre-M28-equivalent state) once, before
+    // the first load, so the general run is unblocked. A later reload or
+    // same-tab goto loads storage as the app left it, and the app keeps
+    // `onboarded: true`, so onboarding stays away. The onboarding flow
+    // itself is covered by its own dedicated check.
+    await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
+    await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
 }
 
 // Every console error is a real error. (Until the fonts were self-hosted,
@@ -518,8 +544,15 @@ async function main() {
         const catalogId = await page.evaluate(() => Object.keys(lessons)[0]);
         await page.evaluate((id) => startLesson(id), catalogId);
         await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        // The reload is a returning learner's: it starts from the profile the
+        // app saved, so that save has to be in the browser's storage.
+        const saved = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v1"));
+        assert(saved && JSON.parse(saved).onboarded === true, `the app saved no onboarded profile before the reload: ${saved}`);
+        await assertStored(context, { learnArabic_progress_v1: saved }, "the profile the app saved before the reload");
         await page.reload({ waitUntil: "load" });
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        const st = await page.evaluate(() => ({ onboarded: progress.onboarded, onboarding: !!document.getElementById("emphasisModal") }));
+        assert(st.onboarded === true && !st.onboarding, `the reload did not start from the saved profile: ${JSON.stringify(st)}`);
         assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) across mid-lesson reload — ${pageErrors.join(" | ")}`);
         await context.close();
     });
@@ -1187,10 +1220,7 @@ async function main() {
 
     await check("M22.2 — HLC: fixed format, monotonic, counter rollover, receive, 24 h skew guard, shared by two tabs", async () => {
         const { context, page } = await freshPage(browser);
-        // Not gotoApp(): its init script could leave this tab on storage the
-        // second tab below never sees (see seedThenGoto).
-        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
-        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        await gotoApp(page);   // no init script, so the second tab below shares this tab's storage
         const r = await page.evaluate(() => {
             const KEY = "learnArabic_hlc_v1", W = 1765500000000, H = 3600000;
             const reset = (v) => { _hlcLast = null; if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); };
@@ -1694,12 +1724,16 @@ async function main() {
         assert(st.hash === "#learn" && st.view === "learn", `#sync-preview should give back the current view's hash: ${JSON.stringify(st)}`);
         await page.keyboard.press("Escape");
         // A browser that still has M22.3–M22.5's flag, loading an old link fresh.
+        // The flag must really be in the browser's storage first, or the next
+        // load never has it and "deleted" holds without the app deleting it.
         await page.evaluate((k) => localStorage.setItem(k, "1"), PREVIEW_KEY);
+        await assertStored(context, { [PREVIEW_KEY]: "1" }, "the preview flag, before the fresh load");
         await page.goto("about:blank");
         await page.goto(APP_URL + "#sync-preview-off");
         await page.waitForSelector("#emphasisModal .account-group", { timeout: 5000 });
         st = await page.evaluate((k) => ({ flag: localStorage.getItem(k), hash: location.hash, view: currentView }), PREVIEW_KEY);
         assert(st.flag === null, `the retired preview flag was not deleted: ${st.flag}`);
+        await assertStored(context, { [PREVIEW_KEY]: null }, "the preview flag, after the app's load");
         assert(st.hash === "" && st.view === "home", `an initial #sync-preview-off should land on home without the hash: ${JSON.stringify(st)}`);
         const keys = await page.evaluate(() => Object.keys(localStorage).sort());
         assert(!keys.includes(SESSION_KEY) && !keys.includes(DEVICE_KEY), `showing the Account group created account keys: ${keys}`);
