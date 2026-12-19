@@ -40,6 +40,9 @@ const { walkActiveLessonToCompletion, NAV_VIEWS } = require("./qa-harness.js");
 const ROOT = path.resolve(__dirname, "..");
 const REF = process.argv[2] || "origin/main";
 const FIXED_TIME = new Date("2026-12-12T10:00:00Z");
+// The page the seed is written from: every file:// page shares the app's
+// storage origin, and manifest.json loads with no scripts.
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
 
 const SEED_PROFILE = {
     onboarded: true,
@@ -57,7 +60,7 @@ const SEED_PROFILE = {
 
 async function runSession(browser, file) {
     const context = await browser.newContext({ timezoneId: "Asia/Riyadh" });
-    await context.addInitScript((seed) => {
+    await context.addInitScript(() => {
         let a = 22;
         Math.random = function () {   // mulberry32
             a = (a + 0x6D2B79F5) | 0;
@@ -68,15 +71,16 @@ async function runSession(browser, file) {
         // A constant: how often the page calls it depends on timing, so a
         // stepped counter would not repeat; every latency comes out as 0.
         performance.now = function () { return 1000; };
-        try {
-            if (!sessionStorage.getItem("__seeded")) {
-                localStorage.setItem("learnArabic_progress_v1", JSON.stringify(seed));
-                sessionStorage.setItem("__seeded", "1");
-            }
-        } catch (e) { /* storage blocked */ }
-    }, SEED_PROFILE);
+    });
     const page = await context.newPage();
     await page.clock.setFixedTime(FIXED_TIME);
+    // Seed once, from a loaded page, not from the init script above. Chromium
+    // sometimes gives a document that touches storage while it's being
+    // created a private storage area. The reload at the end could then start
+    // with empty sessionStorage and write the seed over the session's data
+    // (fix_m22_qa_flakes_scope.md; tools/qa-harness.js seeds the same way).
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    await page.evaluate((seed) => localStorage.setItem("learnArabic_progress_v1", JSON.stringify(seed)), SEED_PROFILE);
     const url = "file://" + file;
     await page.goto(url, { waitUntil: "load" });
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 10000 });
