@@ -4,54 +4,451 @@
   "curriculumLessonId": "b1-derived-forms-vi",
   "title": "Derived Verb Forms — Form VI (تَفَاعَلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-33", "gr:derived-verb-forms", "txt:gram-form6-takataba"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-vi",
+    "gr:derived-verb-forms",
+    "lex:ver-33",
+    "lex:ver-56",
+    "lex:ver-58",
+    "lex:ver-57",
+    "txt:gram-form6-takataba",
+    "txt:gram-form6-tabadala",
+    "txt:gram-form6-taawana",
+    "txt:gram-form6-taarafa"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme VI (تَفَاعَلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "تَ, this time on Form III",
+      "title": "تَ on Form III: Form VI",
       "body": [
-        "Form VI's signature is تَ prefixed to Form III's own pattern, giving the shape تَفَاعَلَ — the long alif after the first letter is still there, just with تَ added in front, the same way Form V added تَ to Form II.",
-        "تَكَاتَبَ (\"to correspond, to write to each other\") is a new word built on ك-ت-ب, the same root as كَتَبَ, كِتَاب, and مَكْتَبَة: تَكَاتَبَ الطَّالِبَانِ, \"the two students wrote to each other,\" present tense يَتَكَاتَبُ.",
-        "Form VI is most often the reciprocal of Form III — doing the action to or with each other. تَكَاتَبَ is literally the reciprocal of a hypothetical Form III \"كَاتَبَ\" (\"to write to someone\"); the shared, back-and-forth action is exactly what the تَ prefix adds."
+        "Form VI (تَفَاعَلَ) → reciprocal. Its mark is تَ added in front of Form III's pattern, so the long ā after the first root letter is still there: تَكَاتَبَ \"to write to each other\", from ك-ت-ب, the root of كَتَبَ and كِتَاب.",
+        "Form VI usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\". So its subject is usually plural or dual: تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. One person can still do it with someone else, using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\".",
+        "Form VI is to Form III what Form V is to Form II: both add تَ. So look at what follows the تَ. A long ā means Form VI (تَكَاتَبَ); a doubled letter means Form V (تَكَلَّمَ). The present tense works like Form V's: ya- and fatḥas throughout — يَتَعَاوَنُ, يَتَبَادَلُ."
       ],
-      "previewSymbols": ["تَكَاتَبَ", "تَفَاعَلَ", "يَتَكَاتَبُ"]
+      "fr": {
+        "title": "تَ sur la forme III : la forme VI",
+        "body": [
+          "Forme VI (تَفَاعَلَ) → réciproque. Sa marque : تَ ajouté devant le schème de la forme III, si bien que le ā long après la première lettre radicale est toujours là : تَكَاتَبَ « s'écrire », de ك-ت-ب, la racine de كَتَبَ et كِتَاب.",
+          "La forme VI rend généralement une action partagée, faite l'un à l'autre ou ensemble : تَعَاوَنَ « coopérer » (s'aider les uns les autres), تَبَادَلَ « échanger », تَعَارَفَ « faire connaissance ». Son sujet est donc généralement pluriel ou duel : تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. Une seule personne peut aussi le faire avec quelqu'un, avec مَعَ : تَعَاوَنْتُ مَعَ زَمِيلِي, « j'ai coopéré avec mon collègue ».",
+          "La forme VI est à la forme III ce que la forme V est à la forme II : les deux ajoutent تَ. Regardez donc ce qui suit le تَ. Un ā long indique la forme VI (تَكَاتَبَ) ; une lettre redoublée, la forme V (تَكَلَّمَ). Le présent fonctionne comme celui de la forme V : ya- et des fatḥas d'un bout à l'autre — يَتَعَاوَنُ, يَتَبَادَلُ."
+        ]
+      },
+      "previewSymbols": [
+        "تَفَاعَلَ",
+        "تَعَاوَنَ",
+        "تَبَادَلَ",
+        "يَتَعَاوَنُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form VI in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form VI. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form VI in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here has تَ in front and a long ā after the first root letter.",
+      "fr": {
+        "title": "La forme VI en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici a تَ devant et un ā long après la première lettre radicale."
+      },
+      "items": [
+        {
+          "arabic": "تَكَاتَبَ الطَّالِبَانِ",
+          "translit": "takātaba ṭ-ṭālibāni",
+          "english": "The two students wrote to each other.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "تَبَادَلْنَا الْكُتُبَ",
+          "translit": "tabādalnā l-kutuba",
+          "english": "We exchanged books.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "تَعَاوَنْتُ مَعَ زَمِيلِي فِي الْعَمَلِ",
+          "translit": "taʿāwantu maʿa zamīlī fī l-ʿamali",
+          "english": "I cooperated with my colleague at work.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ",
+          "translit": "taʿāwana ṭ-ṭullābu ʿalā l-wājibi",
+          "english": "The students cooperated on the homework.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "تَعَارَفْنَا فِي الْمَسْجِدِ",
+          "translit": "taʿārafnā fī l-masjidi",
+          "english": "We got to know each other at the mosque.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "تَعَاوَنَ الْمُؤْمِنُونَ فِي رَمَضَانَ",
+          "translit": "taʿāwana l-muʾminūna fī ramaḍāna",
+          "english": "The believers helped one another in Ramadan.",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-vi"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "تَبَادَلَ",
+            "options": [
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "تَبَادَلَ has تَ in front and a long ā after the first root letter (ب) — Form VI. Form III would have the ā without the تَ; Form V would have a doubled letter instead of the ā.",
+            "fr": {
+              "explanation": "تَبَادَلَ a تَ devant et un ā long après la première lettre radicale (ب) — forme VI. La forme III aurait le ā sans le تَ ; la forme V aurait une lettre redoublée au lieu du ā."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "تَعَارَفَ",
+            "options": [
+              {
+                "label": "Form III — فَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "تَعَارَفَ has تَ in front and a long ā after the first root letter (ع) — Form VI, from ع-ر-ف, \"to know\": to get to know one another.",
+            "fr": {
+              "explanation": "تَعَارَفَ a تَ devant et un ā long après la première lettre radicale (ع) — forme VI, de ع-ر-ف, « connaître » : faire connaissance les uns avec les autres."
+            }
+          },
+          "both": {
+            "arabicPrompt": "تَعَاوَنَ",
+            "options": [
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form II — فَعَّلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "تَعَاوَنَ has تَ in front and a long ā after the first root letter — Form VI: to help one another, to cooperate.",
+            "fr": {
+              "explanation": "تَعَاوَنَ a تَ devant et un ā long après la première lettre radicale — forme VI : s'aider les uns les autres, coopérer."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-vi"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "تَبَادَلَ",
+                "b": "to exchange",
+                "objectId": "lex:ver-56"
+              },
+              {
+                "a": "تَكَاتَبَ",
+                "b": "to write to each other",
+                "objectId": "lex:ver-33"
+              },
+              {
+                "a": "تَعَلَّمَ",
+                "b": "to learn",
+                "objectId": "lex:ver-53"
+              },
+              {
+                "a": "سَاعَدَ",
+                "b": "to help",
+                "objectId": "lex:ver-47"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "تَعَارَفَ",
+                "b": "to get to know one another",
+                "objectId": "lex:ver-57"
+              },
+              {
+                "a": "تَعَاوَنَ",
+                "b": "to cooperate",
+                "objectId": "lex:ver-58"
+              },
+              {
+                "a": "تَوَكَّلَ",
+                "b": "to put one's trust (in)",
+                "objectId": "lex:ver-54"
+              },
+              {
+                "a": "هَاجَرَ",
+                "b": "to emigrate",
+                "objectId": "lex:ver-49"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "تَعَاوَنَ",
+                "b": "to cooperate",
+                "objectId": "lex:ver-58"
+              },
+              {
+                "a": "تَكَاتَبَ",
+                "b": "to write to each other",
+                "objectId": "lex:ver-33"
+              },
+              {
+                "a": "تَذَكَّرَ",
+                "b": "to remember",
+                "objectId": "lex:ver-55"
+              },
+              {
+                "a": "أَرْسَلَ",
+                "b": "to send",
+                "objectId": "lex:ver-52"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "To someone, or to each other?",
+      "fr": {
+        "title": "À quelqu'un, ou l'un à l'autre ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-vi",
+        "objectIds": [
+          "gr:form-vi"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "We swapped books with each other. Choose the verb.",
+            "before": "",
+            "after": " الْكُتُبَ",
+            "options": [
+              "تَبَادَلْنَا",
+              "بَدَّلْنَا"
+            ],
+            "answer": "تَبَادَلْنَا",
+            "fr": {
+              "prompt": "Nous avons échangé des livres entre nous. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "We met and got to know one another. Choose the verb.",
+            "before": "",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "عَرَفْنَا",
+              "تَعَارَفْنَا"
+            ],
+            "answer": "تَعَارَفْنَا",
+            "fr": {
+              "prompt": "Nous nous sommes rencontrés et avons fait connaissance. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The students helped one another. Choose the verb.",
+            "before": "",
+            "after": " الطُّلَّابُ عَلَى الْوَاجِبِ",
+            "options": [
+              "سَاعَدَ",
+              "تَعَاوَنَ"
+            ],
+            "answer": "تَعَاوَنَ",
+            "fr": {
+              "prompt": "Les étudiants se sont aidés les uns les autres. Choisissez le verbe."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
-      "title": "Reciprocal action",
-      "arabicPrompt": "تَكَاتَبَ (Form VI)",
-      "prompt": "تَكَاتَبَ is Form VI — تَ added to Form III's own pattern. What does Form VI often mean?",
+      "title": "Meaning tendency",
+      "arabicPrompt": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ",
+      "prompt": "Who helped whom in this sentence?",
       "options": [
-        { "label": "Doing the action to/with each other", "correct": true },
-        { "label": "Something undergoing an action, with no one performing it", "correct": false },
-        { "label": "Seeking or considering something to be true", "correct": false }
+        {
+          "label": "The students helped one another",
+          "correct": true
+        },
+        {
+          "label": "The students helped the teacher",
+          "correct": false
+        },
+        {
+          "label": "No one is named — it just happened",
+          "correct": false
+        }
       ],
-      "explanation": "Form VI's تَ is the reciprocal counterpart of Form III, the same way Form V's تَ is the reflexive counterpart of Form II — تَكَاتَبَ literally means the two sides wrote to each other."
+      "explanation": "Form VI usually makes the action shared: the students helped one another. Helping someone else would be Form III, with that person as the object: سَاعَدَ الطُّلَّابُ الْمُعَلِّمَ. No named doer at all is Form VII.",
+      "_objectId": "gr:form-vi",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "Qui a aidé qui dans cette phrase ?",
+        "explanation": "La forme VI rend généralement l'action partagée : les étudiants se sont aidés les uns les autres. Aider quelqu'un d'autre serait la forme III, avec cette personne comme complément : سَاعَدَ الطُّلَّابُ الْمُعَلِّمَ. Aucun auteur nommé du tout, c'est la forme VII."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "تَكَاتَبَ",
-      "prompt": "Which two pieces combine to build تَكَاتَبَ's pattern?",
-      "options": [
-        { "label": "تَ prefixed to Form III's long-alif pattern (تَفَاعَلَ)", "correct": true },
-        { "label": "تَ prefixed to Form II's doubled-consonant pattern (تَفَعَّلَ)", "correct": false },
-        { "label": "اِنْ prefixed, with no تَ at all", "correct": false }
-      ],
-      "explanation": "تَكَاتَبَ keeps the long ا of كَاتَبَ (Form III's own shape) and adds تَ in front — Form V instead adds تَ to Form II's doubled consonant."
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "تَعَاوَنَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يُعَاوِنُ",
+              "correct": false
+            },
+            {
+              "label": "يَتَعَاوَنُ",
+              "correct": true
+            },
+            {
+              "label": "يُتَعَاوِنُ",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VI's present opens on ya- and keeps its fatḥas, like Form V: يَتَعَاوَنُ. يُعَاوِنُ is the present of the Form III verb عَاوَنَ, \"to help\".",
+          "_objectId": "gr:form-vi",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Le présent de la forme VI commence par ya- et garde ses fatḥas, comme la forme V : يَتَعَاوَنُ. يُعَاوِنُ est le présent du verbe de forme III عَاوَنَ, « aider »."
+          }
+        },
+        {
+          "arabicPrompt": "تَعَلَّمَ · تَعَاوَنَ",
+          "prompt": "Both start with تَ. Which is Form VI?",
+          "options": [
+            {
+              "label": "Both are Form VI",
+              "correct": false
+            },
+            {
+              "label": "تَعَلَّمَ — it has a doubled middle letter",
+              "correct": false
+            },
+            {
+              "label": "تَعَاوَنَ — it has a long ā",
+              "correct": true
+            }
+          ],
+          "explanation": "Form VI adds تَ to Form III's long ā (تَعَاوَنَ). تَعَلَّمَ adds تَ to Form II's doubled letter — that is Form V.",
+          "_objectId": "gr:form-vi",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Les deux commencent par تَ. Lequel est à la forme VI ?",
+            "explanation": "La forme VI ajoute تَ au ā long de la forme III (تَعَاوَنَ). تَعَلَّمَ ajoute تَ à la lettre redoublée de la forme II — c'est la forme V."
+          }
+        },
+        {
+          "arabicPrompt": "سَاعَدَ · تَعَاوَنَ",
+          "prompt": "Which pair of forms is this?",
+          "options": [
+            {
+              "label": "III and VI — Form VI is Form III with تَ",
+              "correct": true
+            },
+            {
+              "label": "II and V — Form V is Form II with تَ",
+              "correct": false
+            },
+            {
+              "label": "III and V",
+              "correct": false
+            }
+          ],
+          "explanation": "سَاعَدَ has the long ā of Form III. تَعَاوَنَ keeps a long ā and adds تَ in front — Form VI, the reciprocal partner of Form III.",
+          "_objectId": "gr:form-iii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle paire de formes est-ce ?",
+            "explanation": "سَاعَدَ a le ā long de la forme III. تَعَاوَنَ garde un ā long et ajoute تَ devant — la forme VI, la partenaire réciproque de la forme III."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "Five forms down",
-      "message": "Form VI — تَ + Form III's pattern, often reciprocal, the same way Form V is to Form II. Three forms left.",
-      "finishLabel": "Continue"
+      "message": "Form VI — تَ on Form III's long ā, for actions done to or with each other: تَعَاوَنَ الطُّلَّابُ. Next comes Form VII, where the subject undergoes the action and no doer is named.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Cinq formes acquises",
+        "message": "Forme VI — تَ sur le ā long de la forme III, pour les actions faites l'un à l'autre ou ensemble : تَعَاوَنَ الطُّلَّابُ. Ensuite vient la forme VII, où le sujet subit l'action et aucun auteur n'est nommé.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

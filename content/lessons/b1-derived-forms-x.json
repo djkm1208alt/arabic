@@ -4,66 +4,453 @@
   "curriculumLessonId": "b1-derived-forms-x",
   "title": "Derived Verb Forms — Form X (اِسْتَفْعَلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-13", "gr:derived-verb-forms", "txt:gram-form10-istayqaza"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-x",
+    "gr:derived-verb-forms",
+    "lex:ver-13",
+    "lex:ver-64",
+    "lex:ver-66",
+    "lex:ver-65",
+    "txt:gram-form10-istayqaza",
+    "txt:gram-form10-istamala",
+    "txt:gram-form10-istaqbala",
+    "txt:gram-form10-istaghfara"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme X (اِسْتَفْعَلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "The longest pattern, and the last new one",
+      "title": "اِسْتَ in front: Form X",
       "body": [
-        "Form X's signature is اِسْتَ prefixed to the root, giving the shape اِسْتَفْعَلَ — the longest of the ten patterns.",
-        "اِسْتَيْقَظَ (\"to wake up\"), already in your vocabulary since A1, is a Form X verb — root ي-ق-ظ (\"wakefulness\"): اِسْتَيْقَظَ الْوَلَدُ فِي الصَّبَاحِ, \"the boy woke up in the morning,\" present tense يَسْتَيْقِظُ.",
-        "Form X often means \"to seek or consider X,\" or carries a reflexive-causative sense — \"to render yourself X.\" That's eight of the ten forms now, each recognisable by its own distinct shape. Only Form IX — a doubled final letter, used almost only for colours and physical defects — stays ahead, past B1."
+        "Form X (اِسْتَفْعَلَ) → seeking, or making use of. Its mark is اِسْتَ in front of all three root letters: ع-م-ل → اِسْتَعْمَلَ \"to use\". You already know one: اِسْتَيْقَظَ (\"to wake up\").",
+        "It often means asking for or seeking the plain meaning: غَفَرَ \"to forgive\" → اِسْتَغْفَرَ \"to ask forgiveness\", as in أَسْتَغْفِرُ اللهَ. Or making use of it: عَمِلَ \"to work, to do\" → اِسْتَعْمَلَ \"to use\". Some have simply settled on a meaning: اِسْتَقْبَلَ \"to receive, to welcome\", اِسْتَيْقَظَ \"to wake up\".",
+        "Check the root before calling a verb Form X: in اِسْتَمَعَ the س is a root letter (س-م-ع), so it is Form VIII. In the present the اِ drops and the verb opens on ya-: يَسْتَعْمِلُ, يَسْتَقْبِلُ. \"I\" is أَ: أَسْتَغْفِرُ اللهَ, \"I ask God's forgiveness\".",
+        "That makes eight of the ten forms. Form IX — a doubled last letter, used almost only for colours and physical defects — stays for later levels."
       ],
-      "previewSymbols": ["اِسْتَيْقَظَ", "اِسْتَفْعَلَ", "يَسْتَيْقِظُ"]
+      "fr": {
+        "title": "اِسْتَ devant : la forme X",
+        "body": [
+          "Forme X (اِسْتَفْعَلَ) → chercher, ou faire usage de. Sa marque : اِسْتَ devant les trois lettres radicales : ع-م-ل → اِسْتَعْمَلَ « utiliser ». Vous en connaissez déjà un : اِسْتَيْقَظَ (« se réveiller »).",
+          "Elle signifie souvent demander ou rechercher le sens simple : غَفَرَ « pardonner » → اِسْتَغْفَرَ « demander pardon », comme dans أَسْتَغْفِرُ اللهَ. Ou en faire usage : عَمِلَ « travailler, faire » → اِسْتَعْمَلَ « utiliser ». Certains ont simplement pris un sens fixe : اِسْتَقْبَلَ « accueillir », اِسْتَيْقَظَ « se réveiller ».",
+          "Vérifiez la racine avant de dire qu'un verbe est à la forme X : dans اِسْتَمَعَ, le س est une lettre radicale (س-م-ع), donc c'est la forme VIII. Au présent, le اِ disparaît et le verbe commence par ya- : يَسْتَعْمِلُ, يَسْتَقْبِلُ. « Je » se dit avec أَ : أَسْتَغْفِرُ اللهَ, « je demande pardon à Dieu ».",
+          "Cela fait huit des dix formes. La forme IX — une dernière lettre redoublée, employée presque seulement pour les couleurs et les défauts physiques — attend les niveaux suivants."
+        ]
+      },
+      "previewSymbols": [
+        "اِسْتَفْعَلَ",
+        "اِسْتَعْمَلَ",
+        "اِسْتَغْفَرَ",
+        "يَسْتَعْمِلُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form X in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form X. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form X in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here has اِسْتَ in front, or يَسْتَ / أَسْتَ / تَسْتَ in the present.",
+      "fr": {
+        "title": "La forme X en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici a اِسْتَ devant, ou يَسْتَ / أَسْتَ / تَسْتَ au présent."
+      },
+      "items": [
+        {
+          "arabic": "اِسْتَيْقَظَ الْوَلَدُ فِي الصَّبَاحِ",
+          "translit": "istayqaẓa l-waladu fī ṣ-ṣabāḥi",
+          "english": "The boy woke up in the morning.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أَسْتَعْمِلُ الْحَاسُوبَ كُلَّ يَوْمٍ",
+          "translit": "astaʿmilu l-ḥāsūba kulla yawmin",
+          "english": "I use the computer every day.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هَلْ تَسْتَعْمِلُ الْهَاتِفَ فِي الْعَمَلِ؟",
+          "translit": "hal tastaʿmilu l-hātifa fī l-ʿamali?",
+          "english": "Do you use the phone at work?",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "اِسْتَقْبَلْتُ أَخِي فِي الْمَطَارِ",
+          "translit": "istaqbaltu akhī fī l-maṭāri",
+          "english": "I welcomed my brother at the airport.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أَسْتَغْفِرُ اللهَ",
+          "translit": "astaghfiru llāha",
+          "english": "I ask God's forgiveness.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "اِسْتَقْبَلَ الْمُؤْمِنُونَ الْقِبْلَةَ",
+          "translit": "istaqbala l-muʾminūna l-qiblata",
+          "english": "The believers faced the qiblah.",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "اِسْتَيْقَظَ",
-      "prompt": "اِسْتَيْقَظَ (to wake up) starts with اِسْتَ. Which form is that?",
-      "options": [
-        { "label": "Form X — اِسْتَفْعَلَ", "correct": true },
-        { "label": "Form VIII — اِفْتَعَلَ", "correct": false },
-        { "label": "Form III — فَاعَلَ", "correct": false }
-      ],
-      "explanation": "اِسْتَفْعَلَ prefixes اِسْتَ to the root — the same prefix you can see on اِسْتَيْقَظَ."
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-x"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "اِسْتَعْمَلَ",
+            "options": [
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "اِسْتَعْمَلَ puts اِسْتَ in front of all three root letters ع-م-ل — Form X, from عَمِلَ, \"to work, to do\": to make use of.",
+            "fr": {
+              "explanation": "اِسْتَعْمَلَ place اِسْتَ devant les trois lettres radicales ع-م-ل — forme X, de عَمِلَ, « travailler, faire » : faire usage de."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "اِسْتَغْفَرَ",
+            "options": [
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "اِسْتَغْفَرَ puts اِسْتَ in front of the root غ-ف-ر — Form X: to seek forgiveness. The same root gives مَغْفِرَة, \"forgiveness\".",
+            "fr": {
+              "explanation": "اِسْتَغْفَرَ place اِسْتَ devant la racine غ-ف-ر — forme X : chercher le pardon. La même racine donne مَغْفِرَة, « pardon »."
+            }
+          },
+          "both": {
+            "arabicPrompt": "اِسْتَقْبَلَ",
+            "options": [
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "اِسْتَقْبَلَ puts اِسْتَ in front of the root ق-ب-ل — Form X, \"to receive, to welcome\".",
+            "fr": {
+              "explanation": "اِسْتَقْبَلَ place اِسْتَ devant la racine ق-ب-ل — forme X, « accueillir »."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-x"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "اِسْتَعْمَلَ",
+                "b": "to use",
+                "objectId": "lex:ver-64"
+              },
+              {
+                "a": "اِسْتَيْقَظَ",
+                "b": "to wake up",
+                "objectId": "lex:ver-13"
+              },
+              {
+                "a": "اِنْتَظَرَ",
+                "b": "to wait (for)",
+                "objectId": "lex:ver-61"
+              },
+              {
+                "a": "اِنْكَسَرَ",
+                "b": "to break, to get broken",
+                "objectId": "lex:ver-59"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "اِسْتَغْفَرَ",
+                "b": "to ask forgiveness",
+                "objectId": "lex:ver-65"
+              },
+              {
+                "a": "اِسْتَقْبَلَ",
+                "b": "to receive, to welcome",
+                "objectId": "lex:ver-66"
+              },
+              {
+                "a": "اِهْتَدَى",
+                "b": "to be guided",
+                "objectId": "lex:ver-62"
+              },
+              {
+                "a": "تَعَارَفَ",
+                "b": "to get to know one another",
+                "objectId": "lex:ver-57"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "اِسْتَقْبَلَ",
+                "b": "to receive, to welcome",
+                "objectId": "lex:ver-66"
+              },
+              {
+                "a": "اِسْتَيْقَظَ",
+                "b": "to wake up",
+                "objectId": "lex:ver-13"
+              },
+              {
+                "a": "اِسْتَمَعَ",
+                "b": "to listen (to)",
+                "objectId": "lex:ver-63"
+              },
+              {
+                "a": "اِنْصَرَفَ",
+                "b": "to leave, to go away",
+                "objectId": "lex:ver-60"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Form I or Form X?",
+      "fr": {
+        "title": "Forme I ou forme X ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-x",
+        "objectIds": [
+          "gr:form-x"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "\"I use the computer every day.\" Choose the verb.",
+            "before": "",
+            "after": " الْحَاسُوبَ كُلَّ يَوْمٍ",
+            "options": [
+              "أَعْمَلُ",
+              "أَسْتَعْمِلُ"
+            ],
+            "answer": "أَسْتَعْمِلُ",
+            "fr": {
+              "prompt": "« J'utilise l'ordinateur tous les jours. » Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "Asking God for forgiveness. Choose the verb.",
+            "before": "",
+            "after": " اللهَ",
+            "options": [
+              "أَسْتَغْفِرُ",
+              "أَغْفِرُ"
+            ],
+            "answer": "أَسْتَغْفِرُ",
+            "fr": {
+              "prompt": "Demander pardon à Dieu. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "I'll be there to welcome him. Choose the verb.",
+            "before": "غَدًا ",
+            "after": " أَخِي فِي الْمَطَارِ",
+            "options": [
+              "أَقْبَلُ",
+              "أَسْتَقْبِلُ"
+            ],
+            "answer": "أَسْتَقْبِلُ",
+            "fr": {
+              "prompt": "Je serai là pour l'accueillir. Choisissez le verbe."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "Meaning tendency",
-      "arabicPrompt": "اِسْتَفْعَلَ (Form X)",
-      "prompt": "What tendency does Form X often carry?",
+      "arabicPrompt": "غَفَرَ · اِسْتَغْفَرَ",
+      "prompt": "غَفَرَ is \"to forgive\"; اِسْتَغْفَرَ is \"to ask forgiveness\". What does Form X often add?",
       "options": [
-        { "label": "\"To seek or consider X,\" or a reflexive-causative sense — \"to render yourself X\"", "correct": true },
-        { "label": "A passive-like sense, with no object and no named doer", "correct": false },
-        { "label": "A denominative sense, always built from a noun and never from a verb", "correct": false }
+        {
+          "label": "No object and no named doer",
+          "correct": false
+        },
+        {
+          "label": "Seeking — asking for the plain meaning",
+          "correct": true
+        },
+        {
+          "label": "A shared action, done to each other",
+          "correct": false
+        }
       ],
-      "explanation": "Form X's اِسْتَ prefix often adds \"seeking\" or a reflexive-causative sense. The \"no object, no named doer\" sense belongs to Form VII, and \"always from a noun\" overstates every form's flexibility — several forms, including II and IV, can go either way."
+      "explanation": "Form X often adds seeking: to forgive → to ask forgiveness. No named doer is Form VII's tendency; a shared action is Form VI's.",
+      "_objectId": "gr:form-x",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "غَفَرَ signifie « pardonner » ; اِسْتَغْفَرَ signifie « demander pardon ». Qu'ajoute souvent la forme X ?",
+        "explanation": "La forme X ajoute souvent l'idée de chercher : pardonner → demander pardon. Aucun auteur nommé, c'est la tendance de la forme VII ; une action partagée, celle de la forme VI."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Eight forms, eight shapes",
-      "arabicPrompt": "جَرَّبَ · تَكَلَّمَ · اِنْفَتَحَ",
-      "prompt": "Doubled middle consonant, تَ added to that same doubling, and اِنْ prefixed with no named doer — which three forms, in order?",
-      "options": [
-        { "label": "II, V, VII", "correct": true },
-        { "label": "II, VI, VIII", "correct": false },
-        { "label": "III, V, X", "correct": false }
-      ],
-      "explanation": "جَرَّبَ doubles its middle consonant (Form II); تَكَلَّمَ adds تَ to that same doubled pattern (Form V); اِنْفَتَحَ prefixes اِنْ and never names a doer (Form VII) — three of the eight shapes you've now met."
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "اِسْتَقْبَلَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يَقْبَلُ",
+              "correct": false
+            },
+            {
+              "label": "يَسْتَقْبِلُ",
+              "correct": true
+            },
+            {
+              "label": "يُسْتَقْبِلُ",
+              "correct": false
+            }
+          ],
+          "explanation": "The اِ drops and the present opens on ya-, with a kasra before the last letter: يَسْتَقْبِلُ. يَقْبَلُ is Form I, \"he accepts\".",
+          "_objectId": "gr:form-x",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Le اِ disparaît et le présent commence par ya-, avec une kasra avant la dernière lettre : يَسْتَقْبِلُ. يَقْبَلُ est la forme I, « il accepte »."
+          }
+        },
+        {
+          "arabicPrompt": "اِسْتَعْمَلَ · اِسْتَمَعَ",
+          "prompt": "Both start with اِسْتَ. Which is Form X?",
+          "options": [
+            {
+              "label": "Both are Form X",
+              "correct": false
+            },
+            {
+              "label": "اِسْتَمَعَ — root س-م-ع",
+              "correct": false
+            },
+            {
+              "label": "اِسْتَعْمَلَ — root ع-م-ل",
+              "correct": true
+            }
+          ],
+          "explanation": "اِسْتَعْمَلَ adds اِسْتَ to all three root letters ع-م-ل — Form X. In اِسْتَمَعَ the س belongs to the root س-م-ع, and only the ت is added — Form VIII.",
+          "_objectId": "gr:form-x",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Les deux commencent par اِسْتَ. Lequel est à la forme X ?",
+            "explanation": "اِسْتَعْمَلَ ajoute اِسْتَ aux trois lettres radicales ع-م-ل — forme X. Dans اِسْتَمَعَ, le س appartient à la racine س-م-ع, et seul le ت est ajouté — forme VIII."
+          }
+        },
+        {
+          "arabicPrompt": "اِشْتَرَى",
+          "prompt": "Which form is اِشْتَرَى?",
+          "options": [
+            {
+              "label": "Form X",
+              "correct": false
+            },
+            {
+              "label": "Form VII",
+              "correct": false
+            },
+            {
+              "label": "Form VIII",
+              "correct": true
+            }
+          ],
+          "explanation": "اِشْتَرَى has a ت right after the first root letter ش (root ش-ر-ي) — Form VIII.",
+          "_objectId": "gr:form-viii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme appartient اِشْتَرَى ?",
+            "explanation": "اِشْتَرَى a un ت juste après la première lettre radicale ش (racine ش-ر-ي) — forme VIII."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "b1-u1 is complete",
-      "message": "Eight of the ten derived forms, each in its own lesson, built from a mix of words you already knew and a few new ones chosen to sit naturally beside them. Only Form IX — colours and physical defects, a genuinely rare pattern — is still ahead, and it's staying there until much later.",
-      "finishLabel": "Finish"
+      "title": "All eight forms",
+      "message": "Form X — اِسْتَ in front, often seeking: غَفَرَ → اِسْتَغْفَرَ. That's every form in this unit. Next: one root in many forms, the present tense across the forms, and the unit test.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Les huit formes",
+        "message": "Forme X — اِسْتَ devant, souvent pour chercher : غَفَرَ → اِسْتَغْفَرَ. Voilà toutes les formes de cette unité. Ensuite : une racine dans plusieurs formes, le présent à travers les formes, et le test de l'unité.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

@@ -4,54 +4,453 @@
   "curriculumLessonId": "b1-derived-forms-viii",
   "title": "Derived Verb Forms — Form VIII (اِفْتَعَلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-23", "gr:derived-verb-forms", "txt:gram-form8-ishtara"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-viii",
+    "gr:derived-verb-forms",
+    "lex:ver-23",
+    "lex:ver-61",
+    "lex:ver-63",
+    "lex:ver-62",
+    "txt:gram-form8-ishtara",
+    "txt:gram-form8-intazara",
+    "txt:gram-form8-istamaa",
+    "txt:gram-form8-ihtada"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme VIII (اِفْتَعَلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "A ت, tucked inside the root",
+      "title": "A ت inside the root: Form VIII",
       "body": [
-        "Form VIII's signature is a ت infixed right after the first root letter, giving the shape اِفْتَعَلَ.",
-        "اِشْتَرَى (\"to buy\"), already in your vocabulary since A1, is a Form VIII verb — root ش-ر-ي: اِشْتَرَتِ الطَّالِبَةُ كِتَابًا, \"the student bought a book,\" present tense تَشْتَرِي.",
-        "Form VIII often carries a reflexive or middle-voice sense — doing something for yourself. Patterns aren't fixed rules, though: اِشْتَرَى doesn't transparently mean \"to seek to sell\" from ش-ر-ي's buy/sell sense — it's simply lexicalized as \"to buy.\""
+        "Form VIII (اِفْتَعَلَ) → often doing something deliberately or for yourself. Its mark is a ت placed right after the first root letter, with اِ in front: س-م-ع → اِسْتَمَعَ \"to listen\". You already know one: اِشْتَرَى (\"to buy\"), root ش-ر-ي.",
+        "It often turns a plain verb into one done with attention: سَمِعَ \"to hear\" → اِسْتَمَعَ \"to listen (to)\"; نَظَرَ \"to look\" → اِنْتَظَرَ \"to wait (for)\". Like every form's meaning, this is a tendency, not a rule: اِشْتَرَى simply means \"to buy\".",
+        "Two traps, both about root letters. اِنْتَظَرَ starts with اِنْ but is not Form VII: its root is ن-ظ-ر, so the ن is the first root letter and the ت after it is the Form VIII mark. اِسْتَمَعَ starts with اِسْتَ but is not Form X: its root is س-م-ع, so the س is a root letter and only the ت was added. Find the three root letters first.",
+        "In the present the اِ drops and the verb opens on ya-, with a kasra before the last letter: يَسْتَمِعُ, يَنْتَظِرُ. اِهْتَدَى (\"to be guided\") and اِشْتَرَى end in a weak letter, so their presents end in -ī: يَهْتَدِي, يَشْتَرِي."
       ],
-      "previewSymbols": ["اِشْتَرَى", "اِفْتَعَلَ", "تَشْتَرِي"]
+      "fr": {
+        "title": "Un ت dans la racine : la forme VIII",
+        "body": [
+          "Forme VIII (اِفْتَعَلَ) → souvent faire quelque chose délibérément ou pour soi. Sa marque : un ت placé juste après la première lettre radicale, avec اِ devant : س-م-ع → اِسْتَمَعَ « écouter ». Vous en connaissez déjà un : اِشْتَرَى (« acheter »), racine ش-ر-ي.",
+          "Elle transforme souvent un verbe simple en une action faite avec attention : سَمِعَ « entendre » → اِسْتَمَعَ « écouter » ; نَظَرَ « regarder » → اِنْتَظَرَ « attendre ». Comme pour toutes les formes, c'est une tendance, pas une règle : اِشْتَرَى signifie simplement « acheter ».",
+          "Deux pièges, tous deux liés aux lettres radicales. اِنْتَظَرَ commence par اِنْ mais n'est pas à la forme VII : sa racine est ن-ظ-ر, donc le ن est la première lettre radicale et le ت qui le suit est la marque de la forme VIII. اِسْتَمَعَ commence par اِسْتَ mais n'est pas à la forme X : sa racine est س-م-ع, donc le س est une lettre radicale et seul le ت a été ajouté. Trouvez d'abord les trois lettres radicales.",
+          "Au présent, le اِ disparaît et le verbe commence par ya-, avec une kasra avant la dernière lettre : يَسْتَمِعُ, يَنْتَظِرُ. اِهْتَدَى (« être guidé ») et اِشْتَرَى finissent par une lettre faible, donc leur présent finit en -ī : يَهْتَدِي, يَشْتَرِي."
+        ]
+      },
+      "previewSymbols": [
+        "اِفْتَعَلَ",
+        "اِسْتَمَعَ",
+        "اِنْتَظَرَ",
+        "يَسْتَمِعُ"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Form VIII in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form VIII. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form VIII in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. In every verb here, a ت follows the first root letter.",
+      "fr": {
+        "title": "La forme VIII en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Dans chaque verbe ici, un ت suit la première lettre radicale."
+      },
+      "items": [
+        {
+          "arabic": "اِشْتَرَتِ الطَّالِبَةُ كِتَابًا",
+          "translit": "ishtarati ṭ-ṭālibatu kitāban",
+          "english": "The student (f.) bought a book.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَدْرَسَةِ",
+          "translit": "intaẓartu ṣadīqī amāma l-madrasati",
+          "english": "I waited for my friend in front of the school.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "نَنْتَظِرُ الْحَافِلَةَ فِي الْمَحَطَّةِ",
+          "translit": "nantaẓiru l-ḥāfilata fī l-maḥaṭṭati",
+          "english": "We are waiting for the bus at the station.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "اِسْتَمَعْتُ إِلَى الْمُعَلِّمِ",
+          "translit": "istamaʿtu ilā l-muʿallimi",
+          "english": "I listened to the teacher.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "اِهْتَدَى بِالْقُرْآنِ",
+          "translit": "ihtadā bi-l-qurʾāni",
+          "english": "He found guidance in the Qur'an.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "نَسْتَمِعُ إِلَى الْأَذَانِ",
+          "translit": "nastamiʿu ilā l-adhāni",
+          "english": "We listen to the call to prayer.",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "اِشْتَرَتِ",
-      "prompt": "اِشْتَرَى has a ت right after the first root letter (ش). Which form is that?",
-      "options": [
-        { "label": "Form VIII — اِفْتَعَلَ", "correct": true },
-        { "label": "Form VII — اِنْفَعَلَ", "correct": false },
-        { "label": "Form X — اِسْتَفْعَلَ", "correct": false }
-      ],
-      "explanation": "اِفْتَعَلَ infixes ت after the first root letter — Form VII instead prefixes اِنْ with no ت, and Form X prefixes the longer اِسْتَ."
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-viii"
+        ],
+        "prompt": "Which form is this verb? Find the root first.",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ? Trouvez d'abord la racine."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "اِنْتَظَرَ",
+            "options": [
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form IV — أَفْعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "اِنْتَظَرَ looks like Form VII, but its root is ن-ظ-ر: the ن is a root letter, and the ت after it is the Form VIII mark.",
+            "fr": {
+              "explanation": "اِنْتَظَرَ ressemble à la forme VII, mais sa racine est ن-ظ-ر : le ن est une lettre radicale, et le ت qui le suit est la marque de la forme VIII."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "اِهْتَدَى",
+            "options": [
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form V — تَفَعَّلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "اِهْتَدَى has a ت right after the first root letter ه (root ه-د-ي) — Form VIII: to let yourself be guided, from هَدَى, \"to guide\".",
+            "fr": {
+              "explanation": "اِهْتَدَى a un ت juste après la première lettre radicale ه (racine ه-د-ي) — forme VIII : se laisser guider, de هَدَى, « guider »."
+            }
+          },
+          "both": {
+            "arabicPrompt": "اِسْتَمَعَ",
+            "options": [
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "اِسْتَمَعَ looks like Form X, but its root is س-م-ع: the س is a root letter, and only the ت was added after it — Form VIII.",
+            "fr": {
+              "explanation": "اِسْتَمَعَ ressemble à la forme X, mais sa racine est س-م-ع : le س est une lettre radicale, et seul le ت a été ajouté après lui — forme VIII."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-viii"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "اِنْتَظَرَ",
+                "b": "to wait (for)",
+                "objectId": "lex:ver-61"
+              },
+              {
+                "a": "اِشْتَرَى",
+                "b": "to buy",
+                "objectId": "lex:ver-23"
+              },
+              {
+                "a": "اِنْكَسَرَ",
+                "b": "to break, to get broken",
+                "objectId": "lex:ver-59"
+              },
+              {
+                "a": "تَعَلَّمَ",
+                "b": "to learn",
+                "objectId": "lex:ver-53"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "اِهْتَدَى",
+                "b": "to be guided",
+                "objectId": "lex:ver-62"
+              },
+              {
+                "a": "اِسْتَمَعَ",
+                "b": "to listen (to)",
+                "objectId": "lex:ver-63"
+              },
+              {
+                "a": "اِنْصَرَفَ",
+                "b": "to leave, to go away",
+                "objectId": "lex:ver-60"
+              },
+              {
+                "a": "تَوَكَّلَ",
+                "b": "to put one's trust (in)",
+                "objectId": "lex:ver-54"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "اِسْتَمَعَ",
+                "b": "to listen (to)",
+                "objectId": "lex:ver-63"
+              },
+              {
+                "a": "اِشْتَرَى",
+                "b": "to buy",
+                "objectId": "lex:ver-23"
+              },
+              {
+                "a": "تَعَاوَنَ",
+                "b": "to cooperate",
+                "objectId": "lex:ver-58"
+              },
+              {
+                "a": "هَاجَرَ",
+                "b": "to emigrate",
+                "objectId": "lex:ver-49"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Form I or Form VIII?",
+      "fr": {
+        "title": "Forme I ou forme VIII ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-viii",
+        "objectIds": [
+          "gr:form-viii"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "I stood there until my friend came. Choose the verb.",
+            "before": "",
+            "after": " صَدِيقِي أَمَامَ الْمَدْرَسَةِ",
+            "options": [
+              "نَظَرْتُ",
+              "اِنْتَظَرْتُ"
+            ],
+            "answer": "اِنْتَظَرْتُ",
+            "fr": {
+              "prompt": "Je suis resté là jusqu'à l'arrivée de mon ami. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "He found guidance himself. Choose the verb.",
+            "before": "",
+            "after": " بِالْقُرْآنِ",
+            "options": [
+              "اِهْتَدَى",
+              "هَدَى"
+            ],
+            "answer": "اِهْتَدَى",
+            "fr": {
+              "prompt": "Il a lui-même trouvé la guidance. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "Paying attention, not just hearing. Choose the verb.",
+            "before": "",
+            "after": " إِلَى الْمُعَلِّمِ",
+            "options": [
+              "سَمِعْتُ",
+              "اِسْتَمَعْتُ"
+            ],
+            "answer": "اِسْتَمَعْتُ",
+            "fr": {
+              "prompt": "Avec attention, pas seulement entendre. Choisissez le verbe."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "Meaning tendency",
-      "arabicPrompt": "اِفْتَعَلَ (Form VIII)",
-      "prompt": "What tendency does Form VIII often carry?",
+      "arabicPrompt": "سَمِعَ · اِسْتَمَعَ",
+      "prompt": "سَمِعَ is \"to hear\"; اِسْتَمَعَ is \"to listen\". What does Form VIII often add?",
       "options": [
-        { "label": "A reflexive or middle-voice sense — doing something for yourself", "correct": true },
-        { "label": "No fixed meaning ever applies — every Form VIII verb is pure coincidence", "correct": false },
-        { "label": "A reciprocal sense, the same as Form III", "correct": false }
+        {
+          "label": "A shared action, done to each other",
+          "correct": false
+        },
+        {
+          "label": "A request — asking for the action",
+          "correct": false
+        },
+        {
+          "label": "Attention or effort — doing the action deliberately, for yourself",
+          "correct": true
+        }
       ],
-      "explanation": "Form VIII's infixed ت often adds a middle-voice sense. That's a tendency, not an iron rule — اِشْتَرَى itself has drifted to simply mean \"to buy\" — but it's the pattern's usual direction."
+      "explanation": "Form VIII often adds a sense of doing the action deliberately or for yourself: you hear without trying, but you listen on purpose. A shared action is Form VI's tendency; asking for something is Form X's.",
+      "_objectId": "gr:form-viii",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "سَمِعَ signifie « entendre » ; اِسْتَمَعَ signifie « écouter ». Qu'ajoute souvent la forme VIII ?",
+        "explanation": "La forme VIII ajoute souvent l'idée de faire l'action délibérément ou pour soi : on entend sans effort, mais on écoute exprès. Une action partagée, c'est la tendance de la forme VI ; demander quelque chose, celle de la forme X."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "اِنْتَظَرَ",
+          "prompt": "What is its root?",
+          "options": [
+            {
+              "label": "ت-ظ-ر",
+              "correct": false
+            },
+            {
+              "label": "ن-ظ-ر",
+              "correct": true
+            },
+            {
+              "label": "ن-ت-ظ",
+              "correct": false
+            }
+          ],
+          "explanation": "ن-ظ-ر, as in نَظَرَ, \"to look\". The ت after the ن is the Form VIII mark, so اِنْتَظَرَ is Form VIII, not Form VII.",
+          "_objectId": "gr:form-viii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle est sa racine ?",
+            "explanation": "ن-ظ-ر, comme dans نَظَرَ, « regarder ». Le ت après le ن est la marque de la forme VIII, donc اِنْتَظَرَ est à la forme VIII, pas à la forme VII."
+          }
+        },
+        {
+          "arabicPrompt": "اِسْتَمَعَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يَسْمَعُ",
+              "correct": false
+            },
+            {
+              "label": "يُسْتَمِعُ",
+              "correct": false
+            },
+            {
+              "label": "يَسْتَمِعُ",
+              "correct": true
+            }
+          ],
+          "explanation": "The اِ drops and the present opens on ya-: يَسْتَمِعُ. يَسْمَعُ is Form I, \"he hears\".",
+          "_objectId": "gr:form-viii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Le اِ disparaît et le présent commence par ya- : يَسْتَمِعُ. يَسْمَعُ est la forme I, « il entend »."
+          }
+        },
+        {
+          "arabicPrompt": "اِنْصَرَفَ · اِنْتَظَرَ",
+          "prompt": "Both start with اِنْ. Which is Form VII?",
+          "options": [
+            {
+              "label": "اِنْصَرَفَ — اِنْ is added to the root ص-ر-ف",
+              "correct": true
+            },
+            {
+              "label": "اِنْتَظَرَ — اِنْ is added to the root ت-ظ-ر",
+              "correct": false
+            },
+            {
+              "label": "Both are Form VII",
+              "correct": false
+            }
+          ],
+          "explanation": "In اِنْصَرَفَ, اِنْ is added to ص-ر-ف — Form VII. In اِنْتَظَرَ the ن belongs to the root ن-ظ-ر, and the ت is the Form VIII mark.",
+          "_objectId": "gr:form-vii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Les deux commencent par اِنْ. Lequel est à la forme VII ?",
+            "explanation": "Dans اِنْصَرَفَ, اِنْ s'ajoute à ص-ر-ف — forme VII. Dans اِنْتَظَرَ, le ن appartient à la racine ن-ظ-ر, et le ت est la marque de la forme VIII."
+          }
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "Seven forms down",
-      "message": "Form VIII — ت infixed, often reflexive/middle-voice. One form left: Form X.",
-      "finishLabel": "Continue"
+      "message": "Form VIII — a ت right after the first root letter: اِسْتَمَعَ, اِنْتَظَرَ. Find the root first and its traps disappear. One form left: Form X.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Sept formes acquises",
+        "message": "Forme VIII — un ت juste après la première lettre radicale : اِسْتَمَعَ, اِنْتَظَرَ. Trouvez d'abord la racine et ses pièges disparaissent. Il reste une forme : la forme X.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

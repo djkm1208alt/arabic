@@ -245,7 +245,9 @@ async function resolveExerciseHost(page) {
 // lessonCanProceed does so through one of these conventions (see renderMCQ /
 // renderQuizStep / renderAudioExerciseStep / exerciseTypes.* in index.html).
 async function resolveGatedStep(page) {
-    for (let i = 0; i < 25; i++) {
+    // 40, not 25: a quiz step costs two clicks a question (answer, then
+    // "Next question"), so M28-B9's 12-question unit test alone needs 23.
+    for (let i = 0; i < 40; i++) {
         const disabled = await page.locator("#lessonNextBtn").isDisabled().catch(() => true);
         if (!disabled) return;
         if (await resolveExerciseHost(page)) continue;
@@ -257,7 +259,7 @@ async function resolveGatedStep(page) {
         if (await midNext.count()) { await midNext.click(); continue; }
         return; // nothing left to click — either already proceedable or a step type this harness doesn't yet know
     }
-    throw new Error("resolveGatedStep: gave up after 25 clicks without enabling Next");
+    throw new Error("resolveGatedStep: gave up after 40 clicks without enabling Next");
 }
 
 async function walkActiveLessonToCompletion(page, label) {
@@ -631,7 +633,7 @@ async function main() {
                 return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3) };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            assert(info.ids.length >= 9, `b1-u1 has ${info.ids.length} available lessons, expected at least 9`);
+            assert(info.ids.length >= 12, `b1-u1 has ${info.ids.length} available lessons, expected at least 12`);
             assert(info.taggedSteps >= 4, `expected at least 4 track-tagged reading steps in b1-u1, found ${info.taggedSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             for (const id of info.ids) {
