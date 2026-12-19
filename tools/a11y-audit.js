@@ -49,6 +49,8 @@
 
 const path = require("path");
 const { chromium } = require("playwright");
+// Pins the Vocabulary view to one flashcard with a note, so runs are repeatable.
+const { pinFlashcard } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_URL = "file://" + path.join(ROOT, "index.html");
@@ -102,16 +104,6 @@ const searchState = (q, expand) => async (page) => {
         if (expand) { searchExpanded[expand] = true; renderSearchResults({ keepExpanded: true }); }
     }, { q, expand });
 };
-// The Vocabulary view opens on a shuffled flashcard deck (Math.random), so
-// each load measured a random card. Only a few cards have the optional note,
-// so most loads never showed it, and the counts drifted from run to run.
-// Show the first card in deck order that has a note instead, so every run
-// measures the same card, note included.
-function pinFlashcard() {
-    cards = [...flashcards];
-    currentCard = Math.max(0, cards.findIndex((w) => w.note));
-    updateCard();
-}
 const SEARCH_SURFACES = [
     { name: "header controls (🔍 ⚙️ 🌙)", root: "header .header-controls", open: async () => {} },
     { name: "search: empty state", root: "#view-search", open: searchState("") },

@@ -160,6 +160,17 @@ async function gotoApp(page) {
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
 }
 
+// Runs in the page. The Vocabulary view opens on a shuffled flashcard deck
+// (Math.random), so a check that measures it got a random card. Only a few
+// cards have the optional note, so most loads never laid it out. Show the
+// first card in deck order that has a note instead, so every run measures the
+// same card, note included. Used by the overflow check and tools/a11y-audit.js.
+function pinFlashcard() {
+    cards = [...flashcards];
+    currentCard = Math.max(0, cards.findIndex((w) => w.note));
+    updateCard();
+}
+
 // Every console error is a real error. (Until the fonts were self-hosted,
 // this reconciled the Google Fonts requests this sandbox can't reach; that
 // workaround went with them.) A missing same-origin file, such as a font
@@ -473,6 +484,7 @@ async function main() {
             for (const view of NAV_VIEWS) {
                 await page.click(`.nav-btn[data-view="${view}"]`);
                 await page.waitForSelector(`#view-${view}:not([hidden])`, { timeout: 5000 });
+                if (view === "vocabulary") await page.evaluate(pinFlashcard);
                 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
                 assert(overflow <= 1, `${view} @ ${width}px: horizontal overflow of ${overflow}px`);
             }
@@ -3379,4 +3391,4 @@ async function main() {
 // lesson walker without running it.
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { walkActiveLessonToCompletion, NAV_VIEWS };
+module.exports = { walkActiveLessonToCompletion, NAV_VIEWS, pinFlashcard };
