@@ -17,7 +17,7 @@ It gets its own milestone because it touches every level's content, decides whic
 
 **In:** the audio fields on lesson steps; one new opt-in engine option; the generator; the QA check, which now covers all units.
 **Out:**
-- The Flashcards deck, which is M14's frozen 46-word deck. It already speaks its cards (see M28-B9 §12).
+- The Flashcards deck. M14.3 (#88) grows it with the learner, and every card already speaks with 🔊.
 - Placement and review. Placement must stay silent (§4). Review cards were made audible app-wide in PR B.
 - Recorded audio. Every control here uses the same synthesized voice and shows its 🔈 tag.
 - The `order` exercise. Only the generator can make one, no current lesson does, and its sentence would give the order away. When one appears, it needs the same after-answer treatment as §3.2.
