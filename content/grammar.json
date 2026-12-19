@@ -553,6 +553,101 @@
     ]
   },
   {
+    "id": "gr:form-vi",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Form VI (تَفَاعَلَ)",
+    "rule": "Form VI (تَفَاعَلَ) → reciprocal: تَ added to Form III's long-ā pattern. Past تَفَاعَلَ, present يَتَفَاعَلُ — like Form V, the present opens on ya- and keeps its fatḥas. It usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\", تَكَاتَبَ \"to write to each other\". So its subject is usually plural or dual (تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ), or one person acts with another using مَعَ (تَعَاوَنْتُ مَعَ زَمِيلِي).",
+    "examples": [
+      "txt:gram-form6-takataba",
+      "txt:gram-form6-tabadala",
+      "txt:gram-form6-taawana",
+      "txt:gram-form6-taarafa"
+    ],
+    "commonErrors": [
+      "Confusing Form VI (تَكَاتَبَ — تَ + a long ā) with Form V (تَكَلَّمَ — تَ + a doubled letter): both start with تَ, so look at what follows it.",
+      "Giving a Form VI verb an object for the other person: not تَعَاوَنْتُ زَمِيلِي but تَعَاوَنْتُ مَعَ زَمِيلِي. The other side is part of the subject, or comes after مَعَ.",
+      "Giving the present yu-: Form VI's present is يَتَعَاوَنُ, with ya- and fatḥas, like Form V."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
+    "id": "gr:form-vii",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Form VII (اِنْفَعَلَ)",
+    "rule": "Form VII (اِنْفَعَلَ) → intransitive, often passive-like: اِنْ added in front of the root. Past اِنْفَعَلَ, present يَنْفَعِلُ — the initial اِ drops in the present, which opens on ya- with a kasra before the last letter. It never takes an object and never names a doer: the subject undergoes the action. It is often the \"it happened\" partner of a Form I verb: كَسَرَ \"to break (something)\" → اِنْكَسَرَ \"to break, to get broken\"; فَتَحَ → اِنْفَتَحَ. The subject is often a thing, but a person is possible: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
+    "examples": [
+      "txt:gram-form7-infataha",
+      "txt:gram-form7-inkasara",
+      "txt:gram-form7-insarafa"
+    ],
+    "commonErrors": [
+      "Giving Form VII an object or a named doer: say اِنْكَسَرَ الْقَلَمُ (\"the pen broke\"); to name who broke it, use Form I: كَسَرَ الْوَلَدُ الْقَلَمَ.",
+      "Reading every verb that starts with اِنْ as Form VII: in اِنْتَظَرَ the ن is a root letter (ن-ظ-ر), and the ت after it marks Form VIII.",
+      "Assuming the subject must be a thing: اِنْصَرَفَ الطُّلَّابُ (\"the students left\") is Form VII with people as its subject."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
+    "id": "gr:form-viii",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Form VIII (اِفْتَعَلَ)",
+    "rule": "Form VIII (اِفْتَعَلَ) → often doing something deliberately or for yourself: a ت placed right after the first root letter, with اِ in front. Past اِفْتَعَلَ, present يَفْتَعِلُ — the اِ drops in the present, which opens on ya- with a kasra before the last letter. سَمِعَ \"to hear\" → اِسْتَمَعَ \"to listen (to)\"; نَظَرَ \"to look\" → اِنْتَظَرَ \"to wait (for)\"; هَدَى \"to guide\" → اِهْتَدَى \"to be guided\". Like every form's meaning, this is a tendency: اِشْتَرَى simply means \"to buy\". After some first letters the ت changes shape (as in اِزْدَادَ, \"to increase\"); B1 keeps to verbs where it stays ت.",
+    "examples": [
+      "txt:gram-form8-ishtara",
+      "txt:gram-form8-intazara",
+      "txt:gram-form8-istamaa",
+      "txt:gram-form8-ihtada"
+    ],
+    "commonErrors": [
+      "Taking اِنْتَظَرَ for Form VII because it starts with اِنْ: its root is ن-ظ-ر, so the ن is a root letter and the ت after it is the Form VIII mark.",
+      "Taking اِسْتَمَعَ for Form X because it starts with اِسْتَ: its root is س-م-ع, so the س is a root letter and only the ت was added. Form X adds اِسْتَ to all three root letters, as in اِسْتَعْمَلَ from ع-م-ل.",
+      "Keeping the اِ in the present: اِسْتَمَعَ → يَسْتَمِعُ, اِنْتَظَرَ → يَنْتَظِرُ."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
+    "id": "gr:form-x",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Form X (اِسْتَفْعَلَ)",
+    "rule": "Form X (اِسْتَفْعَلَ) → seeking or making use of: اِسْتَ added in front of the root. Past اِسْتَفْعَلَ, present يَسْتَفْعِلُ — the اِ drops in the present, which opens on ya- with a kasra before the last letter. It often means asking for the plain meaning — غَفَرَ \"to forgive\" → اِسْتَغْفَرَ \"to ask forgiveness\" — or making use of it — عَمِلَ \"to work, to do\" → اِسْتَعْمَلَ \"to use\". Some have simply settled on a meaning: اِسْتَيْقَظَ \"to wake up\", اِسْتَقْبَلَ \"to receive, to welcome\".",
+    "examples": [
+      "txt:gram-form10-istayqaza",
+      "txt:gram-form10-istamala",
+      "txt:gram-form10-istaqbala",
+      "txt:gram-form10-istaghfara"
+    ],
+    "commonErrors": [
+      "Counting the اِسْتَ as root letters: the root of اِسْتَعْمَلَ is ع-م-ل.",
+      "Calling every verb that starts with اِسْتَ Form X: in اِسْتَمَعَ the س belongs to the root س-م-ع, so it is Form VIII.",
+      "Keeping the اِ in the present: اِسْتَعْمَلَ → يَسْتَعْمِلُ, and \"I use\" is أَسْتَعْمِلُ."
+    ],
+    "skills": [
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
     "id": "gr:relative-clauses",
     "kind": "grammar",
     "name": "Relative clauses (الَّذِي / الَّتِي)",

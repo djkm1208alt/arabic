@@ -2424,7 +2424,7 @@
     "kind": "lexeme",
     "ar": "سَمِعَ",
     "translit": "samiʿa",
-    "en": "to hear / to listen",
+    "en": "to hear",
     "pos": "verb",
     "topic": "verbs",
     "level": "A1",
@@ -2433,7 +2433,8 @@
       "vocabulary"
     ],
     "prereqs": [],
-    "emphasisTag": "both"
+    "emphasisTag": "both",
+    "notes": "Its Form VIII partner اِسْتَمَعَ (lex:ver-63) is \"to listen (to)\": to hear on purpose."
   },
   {
     "id": "lex:ver-08",
@@ -8153,5 +8154,258 @@
     ],
     "prereqs": [],
     "notes": "Present tense: يَتَذَكَّرُ (yatadhakkaru). Form V verb (root ذ-ك-ر, as in ذَكَرَ, lex:ver-37) — the reflexive of Form II ذَكَّرَ (\"to remind\"): to remind yourself, i.e. to remember."
+  },
+  {
+    "id": "lex:ver-56",
+    "kind": "lexeme",
+    "ar": "تَبَادَلَ",
+    "translit": "tabādala",
+    "en": "to exchange",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَبَادَلْنَا الْكُتُبَ.",
+      "translit": "tabādalnā l-kutuba",
+      "en": "We exchanged books."
+    },
+    "fr": "échanger",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَتَبَادَلُ (yatabādalu). Form VI verb (root ب-د-ل, \"to change\") — reciprocal: to give each other in turn. Its subject is usually plural or dual."
+  },
+  {
+    "id": "lex:ver-57",
+    "kind": "lexeme",
+    "ar": "تَعَارَفَ",
+    "translit": "taʿārafa",
+    "en": "to get to know one another",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "تَعَارَفْنَا فِي الْمَسْجِدِ.",
+      "translit": "taʿārafnā fī l-masjidi",
+      "en": "We got to know each other at the mosque."
+    },
+    "fr": "faire connaissance",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَتَعَارَفُ (yataʿārafu). Form VI verb (root ع-ر-ف, \"to know\", as in لَا أَعْرِف) — reciprocal: to come to know each other."
+  },
+  {
+    "id": "lex:ver-58",
+    "kind": "lexeme",
+    "ar": "تَعَاوَنَ",
+    "translit": "taʿāwana",
+    "en": "to cooperate",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ.",
+      "translit": "taʿāwana ṭ-ṭullābu ʿalā l-wājibi",
+      "en": "The students cooperated on the homework."
+    },
+    "fr": "coopérer",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَتَعَاوَنُ (yataʿāwanu). Form VI verb (root ع-و-ن, \"help\") — reciprocal: to help one another. The subject is plural or dual, or one person acts with another using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\"."
+  },
+  {
+    "id": "lex:ver-59",
+    "kind": "lexeme",
+    "ar": "اِنْكَسَرَ",
+    "translit": "inkasara",
+    "en": "to break, to get broken",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِنْكَسَرَ الْقَلَمُ.",
+      "translit": "inkasara l-qalamu",
+      "en": "The pen broke."
+    },
+    "fr": "se casser",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَنْكَسِرُ (yankasiru). Form VII verb (root ك-س-ر) — the \"it happened\" partner of Form I كَسَرَ (\"to break something\"): no object and no named doer. كَسَرَ الْوَلَدُ الْقَلَمَ, \"the boy broke the pen\", but اِنْكَسَرَ الْقَلَمُ, \"the pen broke\"."
+  },
+  {
+    "id": "lex:ver-60",
+    "kind": "lexeme",
+    "ar": "اِنْصَرَفَ",
+    "translit": "inṣarafa",
+    "en": "to leave, to go away",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "اِنْصَرَفَ الطُّلَّابُ بَعْدَ الدَّرْسِ.",
+      "translit": "inṣarafa ṭ-ṭullābu baʿda d-darsi",
+      "en": "The students left after the lesson."
+    },
+    "fr": "partir, s'en aller",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَنْصَرِفُ (yanṣarifu). Form VII verb (root ص-ر-ف, \"to turn away\") — no object and no named doer, but its subject is usually a person: Form VII's subject need not be a thing."
+  },
+  {
+    "id": "lex:ver-61",
+    "kind": "lexeme",
+    "ar": "اِنْتَظَرَ",
+    "translit": "intaẓara",
+    "en": "to wait (for)",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَدْرَسَةِ.",
+      "translit": "intaẓartu ṣadīqī amāma l-madrasati",
+      "en": "I waited for my friend in front of the school."
+    },
+    "fr": "attendre",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَنْتَظِرُ (yantaẓiru). Form VIII verb (root ن-ظ-ر, \"to look\"), not Form VII: the ن is the first root letter, and the ت after it is the Form VIII mark. It takes a direct object, with no word for \"for\": اِنْتَظَرْتُ صَدِيقِي."
+  },
+  {
+    "id": "lex:ver-62",
+    "kind": "lexeme",
+    "ar": "اِهْتَدَى",
+    "translit": "ihtadā",
+    "en": "to be guided, to find the right way",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "اِهْتَدَى بِالْقُرْآنِ.",
+      "translit": "ihtadā bi-l-qurʾāni",
+      "en": "He found guidance in the Qur'an."
+    },
+    "fr": "être guidé, trouver le droit chemin",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَهْتَدِي (yahtadī). Form VIII verb (root ه-د-ي) — the reflexive of هَدَى (lex:ver-42, \"to guide\"): to let yourself be guided. Its root ends in a weak letter, like اِشْتَرَى, so its present ends in -ī."
+  },
+  {
+    "id": "lex:ver-63",
+    "kind": "lexeme",
+    "ar": "اِسْتَمَعَ",
+    "translit": "istamaʿa",
+    "en": "to listen (to)",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "اِسْتَمَعْتُ إِلَى الْمُعَلِّمِ.",
+      "translit": "istamaʿtu ilā l-muʿallimi",
+      "en": "I listened to the teacher."
+    },
+    "fr": "écouter",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَسْتَمِعُ (yastamiʿu). Form VIII verb (root س-م-ع), not Form X: the س is the first root letter, and only the ت is added. From سَمِعَ (lex:ver-07, \"to hear\"): to hear on purpose, to listen. Used with إِلَى."
+  },
+  {
+    "id": "lex:ver-64",
+    "kind": "lexeme",
+    "ar": "اِسْتَعْمَلَ",
+    "translit": "istaʿmala",
+    "en": "to use",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَسْتَعْمِلُ الْحَاسُوبَ كُلَّ يَوْمٍ.",
+      "translit": "astaʿmilu l-ḥāsūba kulla yawmin",
+      "en": "I use the computer every day."
+    },
+    "fr": "utiliser",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَسْتَعْمِلُ (yastaʿmilu). Form X verb (root ع-م-ل, as in عَمِلَ, lex:ver-10, \"to work, to do\") — to make use of something."
+  },
+  {
+    "id": "lex:ver-65",
+    "kind": "lexeme",
+    "ar": "اِسْتَغْفَرَ",
+    "translit": "istaghfara",
+    "en": "to ask forgiveness",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "أَسْتَغْفِرُ اللهَ.",
+      "translit": "astaghfiru llāha",
+      "en": "I ask God's forgiveness."
+    },
+    "fr": "demander pardon",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَسْتَغْفِرُ (yastaghfiru). Form X verb (root غ-ف-ر, as in مَغْفِرَة, lex:wor-2, \"forgiveness\") — seeking: to ask for forgiveness."
+  },
+  {
+    "id": "lex:ver-66",
+    "kind": "lexeme",
+    "ar": "اِسْتَقْبَلَ",
+    "translit": "istaqbala",
+    "en": "to receive, to welcome",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "اِسْتَقْبَلْتُ أَخِي فِي الْمَطَارِ.",
+      "translit": "istaqbaltu akhī fī l-maṭāri",
+      "en": "I welcomed my brother at the airport."
+    },
+    "fr": "accueillir",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَسْتَقْبِلُ (yastaqbilu). Form X verb (root ق-ب-ل, \"to face\"). With الْقِبْلَة it means \"to face\": اِسْتَقْبَلَ الْقِبْلَةَ, \"to face the qiblah\" in prayer."
   }
 ]
