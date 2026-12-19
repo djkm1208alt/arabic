@@ -19,7 +19,8 @@
     "gr:form-vi",
     "gr:form-vii",
     "gr:form-viii",
-    "gr:form-x"
+    "gr:form-x",
+    "txt:quran-fatiha-5-form10"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -55,10 +56,10 @@
     {
       "type": "reading-practice",
       "title": "Past and present",
-      "intro": "Each line is a past tense and its present. Read them aloud and tap 🔊: listen for yu- or ya- at the start.",
+      "intro": "Read each line aloud and tap 🔊. Most are a past tense and its present: listen for yu- or ya- at the start.",
       "fr": {
         "title": "Passé et présent",
-        "intro": "Chaque ligne donne un passé et son présent. Lisez-les à voix haute et appuyez sur 🔊 : écoutez yu- ou ya- au début."
+        "intro": "Lisez chaque ligne à voix haute et appuyez sur 🔊. La plupart donnent un passé et son présent : écoutez yu- ou ya- au début."
       },
       "items": [
         {
@@ -102,6 +103,12 @@
           "translit": "istamaʿa · yastamiʿu",
           "english": "he listened · he listens (Form VIII)",
           "emphasisTag": "both"
+        },
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "translit": "iyyāka naʿbudu wa-iyyāka nastaʿīnu",
+          "english": "You alone we worship, and You alone we ask for help. (Qur'an 1:5)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -284,6 +291,98 @@
             "explanation": "Form VII: the اِ drops and ya- takes its place — يَنْصَرِفُ. يَصْرِفُ is Form I, \"he turns away, he spends\".",
             "fr": {
               "explanation": "Forme VII : le اِ disparaît et ya- prend sa place — يَنْصَرِفُ. يَصْرِفُ est la forme I, « il détourne, il dépense »."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Which form is this present?",
+      "fr": {
+        "title": "À quelle forme est ce présent ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:derived-verb-forms"
+        ],
+        "prompt": "Which form is this present-tense verb?",
+        "fr": {
+          "prompt": "À quelle forme appartient ce verbe au présent ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "يَتَبَادَلُ الْأَصْدِقَاءُ الْكُتُبَ",
+            "objectIds": [
+              "gr:form-vi"
+            ],
+            "prompt": "Which form is يَتَبَادَلُ in this sentence?",
+            "options": [
+              {
+                "label": "Form V — تَفَعَّلَ"
+              },
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form III — فَاعَلَ"
+              }
+            ],
+            "explanation": "يَتَ… and then a long ā: the present of Form VI تَبَادَلَ, \"to exchange\". A Form V present has a doubled letter instead, as in يَتَعَلَّمُ.",
+            "fr": {
+              "prompt": "À quelle forme appartient يَتَبَادَلُ dans cette phrase ?",
+              "explanation": "يَتَ… puis un ā long : le présent de la forme VI تَبَادَلَ, « échanger ». Un présent de forme V a plutôt une lettre redoublée, comme dans يَتَعَلَّمُ."
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            "objectIds": [
+              "gr:form-x"
+            ],
+            "prompt": "Which form is نَسْتَعِينُ (\"we ask for help\") in this verse?",
+            "options": [
+              {
+                "label": "Form VIII — اِفْتَعَلَ"
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ"
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "نَسْتَعِينُ is the present of اِسْتَعَانَ, \"to ask for help\". Its root is ع-و-ن, the root of تَعَاوَنَ, so both the س and the ت are added: Form X, opening on نَ for \"we\". (In نَسْتَمِعُ the س belongs to the root, so that one is Form VIII.) The middle root letter is weak, so it shows as a long ī.",
+            "fr": {
+              "prompt": "À quelle forme appartient نَسْتَعِينُ (« nous demandons de l'aide ») dans ce verset ?",
+              "explanation": "نَسْتَعِينُ est le présent de اِسْتَعَانَ, « demander de l'aide ». Sa racine est ع-و-ن, celle de تَعَاوَنَ : le س et le ت sont donc ajoutés tous les deux. C'est la forme X, qui commence par نَ pour « nous ». (Dans نَسْتَمِعُ, le س appartient à la racine : celui-là est à la forme VIII.) La lettre radicale du milieu est faible, d'où le ī long."
+            }
+          },
+          "both": {
+            "arabicPrompt": "يَنْصَرِفُ الطُّلَّابُ بَعْدَ الدَّرْسِ",
+            "objectIds": [
+              "gr:form-vii"
+            ],
+            "prompt": "Which form is يَنْصَرِفُ in this sentence?",
+            "options": [
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ"
+              },
+              {
+                "label": "Form IV — أَفْعَلَ"
+              }
+            ],
+            "explanation": "يَنْ… in front of the root ص-ر-ف: the present of Form VII اِنْصَرَفَ, with the اِ dropped. A Form IV present opens on yu- instead (يُرْسِلُ).",
+            "fr": {
+              "prompt": "À quelle forme appartient يَنْصَرِفُ dans cette phrase ?",
+              "explanation": "يَنْ… devant la racine ص-ر-ف : le présent de la forme VII اِنْصَرَفَ, sans le اِ. Un présent de forme IV commence plutôt par yu- (يُرْسِلُ)."
             }
           }
         }

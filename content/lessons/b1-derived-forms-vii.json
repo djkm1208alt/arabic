@@ -18,7 +18,9 @@
     "lex:ver-60",
     "txt:gram-form7-infataha",
     "txt:gram-form7-inkasara",
-    "txt:gram-form7-insarafa"
+    "txt:gram-form7-insarafa",
+    "txt:quran-infitar-1-form7",
+    "lex:ver-67"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -92,6 +94,12 @@
           "translit": "infataḥa bābu l-masjidi",
           "english": "The door of the mosque opened.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِذَا السَّمَاءُ انْفَطَرَتْ",
+          "translit": "idhā s-samāʾu nfaṭarat",
+          "english": "When the sky splits apart… (Qur'an 82:1)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -134,26 +142,24 @@
             }
           },
           "quranic": {
-            "arabicPrompt": "اِنْفَتَحَ بَابُ الْمَسْجِدِ",
-            "prompt": "Which form is اِنْفَتَحَ in this sentence?",
+            "arabicPrompt": "إِذَا السَّمَاءُ انْفَطَرَتْ",
+            "prompt": "Which form is انْفَطَرَتْ (\"split apart\") in this verse?",
             "options": [
               {
-                "label": "Form IV — أَفْعَلَ",
-                "correct": false
+                "label": "Form IV — أَفْعَلَ"
               },
               {
                 "label": "Form VII — اِنْفَعَلَ",
                 "correct": true
               },
               {
-                "label": "Form VIII — اِفْتَعَلَ",
-                "correct": false
+                "label": "Form VIII — اِفْتَعَلَ"
               }
             ],
-            "explanation": "اِنْفَتَحَ puts اِنْ in front of the root ف-ت-ح — Form VII. The door opened; the sentence names no one who opened it.",
+            "explanation": "انْفَطَرَتْ is اِنْفَطَرَ with -at for the feminine السَّمَاءُ, \"the sky\". It puts اِنْ in front of the root ف-ط-ر, so it is Form VII: the sky splits apart, and no one is named as splitting it. In the verse its اِ is silent, joined to the word before.",
             "fr": {
-              "prompt": "À quelle forme appartient اِنْفَتَحَ dans cette phrase ?",
-              "explanation": "اِنْفَتَحَ place اِنْ devant la racine ف-ت-ح — forme VII. La porte s'est ouverte ; la phrase ne nomme personne qui l'aurait ouverte."
+              "prompt": "À quelle forme appartient انْفَطَرَتْ (« s'est fendu ») dans ce verset ?",
+              "explanation": "انْفَطَرَتْ, c'est اِنْفَطَرَ avec -at pour le féminin السَّمَاءُ, « le ciel ». Il place اِنْ devant la racine ف-ط-ر : c'est la forme VII. Le ciel se fend, et personne n'est nommé comme le fendant. Dans le verset, son اِ est muet, lié au mot précédent."
             }
           },
           "both": {
@@ -239,9 +245,9 @@
                 "objectId": "lex:ver-57"
               },
               {
-                "a": "بَارَكَ",
-                "b": "to bless",
-                "objectId": "lex:ver-48"
+                "a": "اِنْفَطَرَ",
+                "b": "to split apart",
+                "objectId": "lex:ver-67"
               }
             ]
           },

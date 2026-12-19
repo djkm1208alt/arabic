@@ -19,7 +19,9 @@
     "txt:gram-form6-takataba",
     "txt:gram-form6-tabadala",
     "txt:gram-form6-taawana",
-    "txt:gram-form6-taarafa"
+    "txt:gram-form6-taarafa",
+    "txt:quran-hujurat-13-form6",
+    "txt:quran-mulk-1-form6"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -31,14 +33,14 @@
       "title": "تَ on Form III: Form VI",
       "body": [
         "Form VI (تَفَاعَلَ) → reciprocal. Its mark is تَ added in front of Form III's pattern, so the long ā after the first root letter is still there: تَكَاتَبَ \"to write to each other\", from ك-ت-ب, the root of كَتَبَ and كِتَاب.",
-        "Form VI usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\". So its subject is usually plural or dual: تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. One person can still do it with someone else, using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\".",
+        "Form VI usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\". So its subject is usually plural or dual: تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. One person can still do it with someone else, using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\". Usually, not always: تَبَارَكَ, \"blessed is\", is Form VI with no one else involved.",
         "Form VI is to Form III what Form V is to Form II: both add تَ. So look at what follows the تَ. A long ā means Form VI (تَكَاتَبَ); a doubled letter means Form V (تَكَلَّمَ). The present tense works like Form V's: ya- and fatḥas throughout — يَتَعَاوَنُ, يَتَبَادَلُ."
       ],
       "fr": {
         "title": "تَ sur la forme III : la forme VI",
         "body": [
           "Forme VI (تَفَاعَلَ) → réciproque. Sa marque : تَ ajouté devant le schème de la forme III, si bien que le ā long après la première lettre radicale est toujours là : تَكَاتَبَ « s'écrire », de ك-ت-ب, la racine de كَتَبَ et كِتَاب.",
-          "La forme VI rend généralement une action partagée, faite l'un à l'autre ou ensemble : تَعَاوَنَ « coopérer » (s'aider les uns les autres), تَبَادَلَ « échanger », تَعَارَفَ « faire connaissance ». Son sujet est donc généralement pluriel ou duel : تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. Une seule personne peut aussi le faire avec quelqu'un, avec مَعَ : تَعَاوَنْتُ مَعَ زَمِيلِي, « j'ai coopéré avec mon collègue ».",
+          "La forme VI rend généralement une action partagée, faite l'un à l'autre ou ensemble : تَعَاوَنَ « coopérer » (s'aider les uns les autres), تَبَادَلَ « échanger », تَعَارَفَ « faire connaissance ». Son sujet est donc généralement pluriel ou duel : تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. Une seule personne peut aussi le faire avec quelqu'un, avec مَعَ : تَعَاوَنْتُ مَعَ زَمِيلِي, « j'ai coopéré avec mon collègue ». Généralement, pas toujours : تَبَارَكَ, « béni soit », est à la forme VI sans personne d'autre en jeu.",
           "La forme VI est à la forme III ce que la forme V est à la forme II : les deux ajoutent تَ. Regardez donc ce qui suit le تَ. Un ā long indique la forme VI (تَكَاتَبَ) ; une lettre redoublée, la forme V (تَكَلَّمَ). Le présent fonctionne comme celui de la forme V : ya- et des fatḥas d'un bout à l'autre — يَتَعَاوَنُ, يَتَبَادَلُ."
         ]
       },
@@ -93,6 +95,18 @@
           "translit": "taʿāwana l-muʾminūna fī ramaḍāna",
           "english": "The believers helped one another in Ramadan.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا",
+          "translit": "wa-jaʿalnākum shuʿūban wa-qabāʾila li-taʿārafū",
+          "english": "and We made you peoples and tribes so that you might come to know one another (Qur'an 49:13)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translit": "tabāraka lladhī bi-yadihi l-mulku wa-huwa ʿalā kulli shayʾin qadīrun",
+          "english": "Blessed is the One in whose hand is the dominion, and He has power over all things. (Qur'an 67:1)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -135,24 +149,24 @@
             }
           },
           "quranic": {
-            "arabicPrompt": "تَعَارَفَ",
+            "arabicPrompt": "وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا",
+            "prompt": "Which form is تَعَارَفُوا (\"you know one another\") in this verse?",
             "options": [
               {
-                "label": "Form III — فَاعَلَ",
-                "correct": false
+                "label": "Form III — فَاعَلَ"
               },
               {
                 "label": "Form VI — تَفَاعَلَ",
                 "correct": true
               },
               {
-                "label": "Form VIII — اِفْتَعَلَ",
-                "correct": false
+                "label": "Form VIII — اِفْتَعَلَ"
               }
             ],
-            "explanation": "تَعَارَفَ has تَ in front and a long ā after the first root letter (ع) — Form VI, from ع-ر-ف, \"to know\": to get to know one another.",
+            "explanation": "تَعَارَفُوا has تَ in front and a long ā after the first root letter (ع), so it is Form VI, from تَعَارَفَ. Here it is a present tense, \"(that) you know one another\", short for تَتَعَارَفُوا: Arabic often drops one of two opening تَs.",
             "fr": {
-              "explanation": "تَعَارَفَ a تَ devant et un ā long après la première lettre radicale (ع) — forme VI, de ع-ر-ف, « connaître » : faire connaissance les uns avec les autres."
+              "prompt": "À quelle forme appartient تَعَارَفُوا (« vous vous connaissez ») dans ce verset ?",
+              "explanation": "تَعَارَفُوا a تَ devant et un ā long après la première lettre radicale (ع) : c'est la forme VI, de تَعَارَفَ. Ici c'est un présent, « (pour que) vous vous connaissiez », abrégé de تَتَعَارَفُوا : l'arabe supprime souvent l'un de deux تَ initiaux."
             }
           },
           "both": {
