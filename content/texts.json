@@ -8919,6 +8919,322 @@
     ]
   },
   {
+    "id": "txt:gram-masdar-study-arabic",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "both",
+    "vowelled": "دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ",
+    "translit": "dirāsatu l-ʿarabiyyati jamīlatun",
+    "en": "Studying Arabic is beautiful.",
+    "notes": "دِرَاسَة, the maṣdar of دَرَسَ, comes first in an iḍāfa; الْعَرَبِيَّة is what is studied. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-go-village",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "general",
+    "vowelled": "أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ",
+    "translit": "urīdu dh-dhahāba ilā l-qaryati",
+    "en": "I want to go to the village.",
+    "notes": "The maṣdar الذَّهَاب is the object of أُرِيدُ: literally \"I want the going\". Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-sleep-exam",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "general",
+    "vowelled": "النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ",
+    "translit": "an-nawmu qabla l-imtiḥāni muhimmun",
+    "en": "Sleep before the exam is important.",
+    "notes": "النَّوْم, the maṣdar of نَامَ, is the subject. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-reading-quran",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "quranic",
+    "vowelled": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ",
+    "translit": "qirāʾatu l-qurʾāni ʿibādatun",
+    "en": "Reading the Qur'an is worship.",
+    "notes": "Two maṣdars: قِرَاءَة (of قَرَأَ) in an iḍāfa with الْقُرْآن, and عِبَادَة (of عَبَدَ). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-praise-gratitude",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "both",
+    "vowelled": "الْحَمْدُ وَالشُّكْرُ لِلَّهِ",
+    "translit": "al-ḥamdu wa-sh-shukru li-llāhi",
+    "en": "Praise and gratitude belong to God.",
+    "notes": "Two maṣdars: حَمْد (of حَمِدَ) and شُكْر (of شَكَرَ). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-seeking-knowledge",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "both",
+    "vowelled": "طَلَبُ الْعِلْمِ مُهِمٌّ",
+    "translit": "ṭalabu l-ʿilmi muhimmun",
+    "en": "Seeking knowledge is important.",
+    "notes": "طَلَب, the maṣdar of طَلَبَ (to seek), in an iḍāfa with الْعِلْم. The one who seeks is a طَالِب. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-masdar-dhikr-worship",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "quranic",
+    "vowelled": "ذِكْرُ اللَّهِ عِبَادَةٌ",
+    "translit": "dhikru llāhi ʿibādatun",
+    "en": "The remembrance of God is worship.",
+    "notes": "ذِكْر, the maṣdar of ذَكَرَ, in an iḍāfa with اللَّه. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-library-open",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "both",
+    "vowelled": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ",
+    "translit": "al-maktabatu maftūḥatun l-yawma",
+    "en": "The library is open today.",
+    "notes": "مَفْتُوحَة, the passive participle of فَتَحَ, with ـة for الْمَكْتَبَة. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:passive-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-writer-known",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "general",
+    "vowelled": "هَذَا الْكَاتِبُ مَعْرُوفٌ",
+    "translit": "hādhā l-kātibu maʿrūfun",
+    "en": "This writer is well known.",
+    "notes": "Both participles: الْكَاتِب (the doer, of كَتَبَ) and مَعْرُوف (the done-to, of عَرَفَ). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle",
+      "gr:passive-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-students-going",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "general",
+    "vowelled": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ",
+    "translit": "aṭ-ṭullābu dhāhibūna ilā l-madrasati",
+    "en": "The students are going to school.",
+    "notes": "ذَاهِبُونَ, the active participle of ذَهَبَ, in the plural. ذَهَبَ takes no object, so it has no passive participle. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-letter-written",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "both",
+    "vowelled": "الرِّسَالَةُ مَكْتُوبَةٌ بِالْعَرَبِيَّةِ",
+    "translit": "ar-risālatu maktūbatun bi-l-ʿarabiyyati",
+    "en": "The letter is written in Arabic.",
+    "notes": "مَكْتُوبَة, the passive participle of كَتَبَ, with ـة for الرِّسَالَة. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:passive-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-reciter-sitting",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "الْقَارِئُ جَالِسٌ فِي الْمَسْجِدِ",
+    "translit": "al-qāriʾu jālisun fī l-masjidi",
+    "en": "The reciter is sitting in the mosque.",
+    "notes": "Two active participles: الْقَارِئ (of قَرَأَ) and جَالِس (of جَلَسَ). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-brother-hafiz",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "أَخِي حَافِظٌ لِلْقُرْآنِ",
+    "translit": "akhī ḥāfiẓun li-l-qurʾāni",
+    "en": "My brother knows the Qur'an by heart.",
+    "notes": "حَافِظ, the active participle of حَفِظَ (to learn by heart). Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-resident-doctor",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "general",
+    "vowelled": "السَّاكِنُ فِي هَذَا الْبَيْتِ طَبِيبٌ",
+    "translit": "as-sākinu fī hādhā l-bayti ṭabībun",
+    "en": "The one living in this house is a doctor.",
+    "notes": "السَّاكِن, the active participle of سَكَنَ, used as a noun: \"the one who lives\". Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:gram-participle-mother-patient",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "both",
+    "vowelled": "أُمِّي صَابِرَةٌ",
+    "translit": "ummī ṣābiratun",
+    "en": "My mother is patient.",
+    "notes": "صَابِرَة, the active participle of صَبَرَ, with ـة for a woman. Original example sentence.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
     "id": "txt:quran-imran-160-form5",
     "kind": "text",
     "textType": "sentence",
@@ -8937,6 +9253,196 @@
     ],
     "prereqs": [
       "gr:form-v"
+    ]
+  },
+  {
+    "id": "txt:quran-raad-28-masdar",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "quranic",
+    "vowelled": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    "translit": "a-lā bi-dhikri llāhi taṭmaʾinnu l-qulūbu",
+    "en": "Truly, it is by the remembrance of God that hearts find rest.",
+    "notes": "Qur'an 13:28 (Sūrat ar-Raʿd), the verse's closing sentence. ذِكْر, \"remembrance\", is the maṣdar of ذَكَرَ; with اللَّهِ after it, it is an iḍāfa: \"the remembrance of God\". أَلَا opens it: \"truly, take note\". Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:quran-taha-114-masdar",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "quranic",
+    "vowelled": "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+    "translit": "wa-qul rabbi zidnī ʿilman",
+    "en": "and say: \"My Lord, increase me in knowledge.\"",
+    "notes": "Qur'an 20:114 (Sūrat Ṭā Hā), the verse's closing words, a well-known supplication. عِلْمًا, \"knowledge\", is the maṣdar of عَلِمَ (to know). قُلْ (\"say\") is a command, so this is read, never drilled. Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:quran-qiyamah-17-masdar",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "masdar",
+    "emphasisTag": "quranic",
+    "vowelled": "إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ",
+    "translit": "inna ʿalaynā jamʿahu wa-qurʾānahu",
+    "en": "Upon Us is its gathering and its recitation.",
+    "notes": "Qur'an 75:17 (Sūrat al-Qiyāma). جَمْع, \"gathering\", is the maṣdar of جَمَعَ; next to it, قُرْآن is used as a maṣdar too, \"recitation\". ـهُ is the revelation itself. This note is about how the word works in this verse; it doesn't settle where the name al-Qurʾān comes from. جَمْعَهُ is إِنَّ's noun, placed after عَلَيْنَا, so it takes a fatḥa. Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:quran-hashr-24-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+    "translit": "huwa llāhu l-khāliqu l-bāriʾu l-muṣawwiru",
+    "en": "He is God, the Creator, the Maker, the Fashioner.",
+    "notes": "Qur'an 59:24 (Sūrat al-Ḥashr), the verse's opening. Three names of God, all active participles: الْخَالِق (of خَلَقَ, to create) and الْبَارِئ (of بَرَأَ, to bring into being) have the Form I pattern فَاعِل; الْمُصَوِّر (of صَوَّرَ, to give form) is Form II, with مُـ and a kasra. Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:quran-fatir-1-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ",
+    "translit": "al-ḥamdu li-llāhi fāṭiri s-samāwāti wa-l-arḍi",
+    "en": "Praise belongs to God, Originator of the heavens and the earth.",
+    "notes": "Qur'an 35:1 (Sūrat Fāṭir), the verse's opening. الْحَمْد is a maṣdar (\"praise\"); فَاطِر, \"Originator\", is the active participle of فَطَرَ (to bring into being, as in Qur'an 30:30), in an iḍāfa with السَّمَاوَاتِ. Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle",
+      "gr:masdar"
+    ]
+  },
+  {
+    "id": "txt:quran-araf-157-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "الَّذِي يَجِدُونَهُ مَكْتُوبًا عِنْدَهُمْ فِي التَّوْرَاةِ وَالْإِنْجِيلِ",
+    "translit": "alladhī yajidūnahu maktūban ʿindahum fī t-tawrāti wa-l-injīli",
+    "en": "[the Prophet,] whom they find written [of] with them, in the Torah and the Gospel",
+    "notes": "Qur'an 7:157 (Sūrat al-Aʿrāf), a phrase from the verse's opening. مَكْتُوبًا, \"written\", is the passive participle of كَتَبَ. الَّذِي describes \"the Messenger, the unlettered Prophet\" named just before it, and ـهُ on يَجِدُونَهُ points back to him: \"whom they find\". Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:passive-participle"
+    ]
+  },
+  {
+    "id": "txt:quran-tur-1-2-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "وَالطُّورِ ۝ وَكِتَابٍ مَسْطُورٍ",
+    "translit": "wa-ṭ-ṭūri · wa-kitābin masṭūrin",
+    "en": "By the Mount! And by a Book inscribed",
+    "notes": "Qur'an 52:1–2 (Sūrat aṭ-Ṭūr); ۝ marks the end of each verse. وَ here is the oath \"by\". مَسْطُور, \"written in lines, inscribed\", is the passive participle of سَطَرَ (to write in lines), describing كِتَابٍ. Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:passive-participle"
+    ]
+  },
+  {
+    "id": "txt:quran-kafirun-3-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+    "translit": "wa-lā antum ʿābidūna mā aʿbudu",
+    "en": "Nor are you worshippers of what I worship.",
+    "notes": "Qur'an 109:3 (Sūrat al-Kāfirūn). عَابِدُونَ, \"worshippers\", is the plural of the active participle عَابِد; أَعْبُدُ is the verb it comes from (\"I worship\"). مَا is \"what\". Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:quran-waqiah-77-78-participle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "participles",
+    "emphasisTag": "quranic",
+    "vowelled": "إِنَّهُ لَقُرْآنٌ كَرِيمٌ ۝ فِي كِتَابٍ مَكْنُونٍ",
+    "translit": "innahu la-qurʾānun karīmun · fī kitābin maknūnin",
+    "en": "Truly, it is a noble Qur'an, in a Book well guarded.",
+    "notes": "Qur'an 56:77–78 (Sūrat al-Wāqiʿa); ۝ marks the end of each verse. مَكْنُون, \"kept safe, well guarded\", is a passive participle (root ك-ن-ن), describing كِتَابٍ. The لَ on لَقُرْآنٌ adds emphasis after إِنَّ, as in لَفِي (Qur'an 103:2). Checked by the user on 2026-12-20 (M28-B12 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:passive-participle"
     ]
   }
 ]

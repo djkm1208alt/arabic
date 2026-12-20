@@ -1,6 +1,6 @@
 # M28-B12 — B1 Unit 3 expansion: Verbal Nouns & Participles, deeper, with Forms II–X and exams
 
-**Status:** ○ Scope drafted 2026-12-20, awaiting approval. Nothing is built. Verses are held until the user has checked them (§5.3).
+**Status:** ◐ Approved 2026-12-20: all ten §10 recommendations, and all 20 verses in §5.3 checked by the user, so all 20 are included. PR A (corrections, Form I and the checkpoint) is built on branch `claude/m28b12-b1-u3-expansion-a`, not yet pushed (§9). PR B is next.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u3`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`) and [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`/`cloze`/`build`, the `quiz` step, the `role-pattern` step, and M28-B9/B10's audio options.
 
@@ -102,9 +102,9 @@ About **28 new lexemes**, all B1. The unit is about word-building, so the words 
 | Word | Gloss | Kind | Track |
 |---|---|---|---|
 | حَمْد | praise | maṣdar, Form I | both |
-| شُكْر | thanks, gratitude | maṣdar, Form I | both |
+| شُكْر | gratitude | maṣdar, Form I | both |
 | نَوْم | sleep | maṣdar, Form I | general |
-| سَفَر | travel, journey | maṣdar, Form I | general |
+| ذَهَاب | going | maṣdar, Form I (ذَهَبَ) | both |
 | جَالِس | sitting | active participle, Form I | both |
 | مَفْتُوح | open | passive participle, Form I | both |
 | مَعْرُوف | well known; what is right | passive participle, Form I | both |
@@ -141,7 +141,7 @@ A Quranic word whose only example is a verse lands with that verse, as اِنْ�
 | Lesson | Draft | English | Track |
 |---|---|---|---|
 | Maṣdar | دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ. | Studying Arabic is beautiful. | both |
-| | أُرِيدُ السَّفَرَ إِلَى الْقَرْيَةِ. | I want to travel to the village. (the maṣdar as an object) | general |
+| | أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ. | I want to go to the village. (the maṣdar as an object) | general |
 | | النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ. | Sleep before the exam is important. | general |
 | | قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ. | Reading the Qur'an is worship. | quranic |
 | | الْحَمْدُ وَالشُّكْرُ لِلَّهِ. | Praise and thanks belong to God. | both |
@@ -310,6 +310,20 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 3. Deepened lesson 2, with its verses (#3–#6, and #17–#18 if chosen).
 4. The checkpoint, and the QA check for lessons 1–3.
 
+**PR A as built (2026-12-20).** On branch `claude/m28b12-b1-u3-expansion-a`, cut from the scope branch:
+- **Corrections (§3):** both errors and all the loose wording are fixed in the lessons, the lesson and unit blurbs, and the examples of `lex:wor-5` and `lex:wor-9`. The old "الْعِلْمُ عَمَلٌ" item is replaced by طَلَبُ الْعِلْمِ مُهِمٌّ ("Seeking knowledge is important"), whose طَلَب links to طَالِب.
+- **Grammar:** `gr:masdar`, `gr:active-participle` and `gr:passive-participle`. `gr:derived-masdar` moves to PR B, with the lesson that teaches it, so it never ships without examples.
+- **Words:** the 12 Form I words, with two changes from the draft:
+  - ذَهَاب ("going") replaces سَفَر. Dictionaries treat سَفَر as a noun linked to سَافَرَ (Form III), not clearly as a Form I maṣdar, while ذَهَاب is the exact word the lesson's warning is about.
+  - شُكْر is glossed "gratitude", so it can't collide with شُكْرًا ("thank you", A0) in a vocabulary quiz.
+- **Notes:** طَالِب, مَشْغُول and عَامِل get their Form I notes. The derived-form notes come in PR B.
+- **Texts:** 15 everyday sentences and the 9 PR A verses (#1–#6 and the extras #16–#18), with the verse text taken exactly from the table above.
+- **Lessons:**
+  - Lesson 1 is deepened: explain, 13 track-tagged reading items, `choice`, `match`, `cloze`, `build`, `practice-choice`, a lesson check of 3, and complete.
+  - Lesson 2 is deepened: explain, role-pattern, two reading steps (the doer, then the done-to; 12 and 10 items), `choice`, `match`, `cloze`, `build`, `practice-choice`, a lesson check of 3 with one review question, and complete. The reading steps reuse 15:9 (لَحَافِظُونَ) and 85:21–22 (مَحْفُوظٍ), both checked earlier.
+  - The new `b1-verbal-nouns-checkpoint` has an explain, a quiz of 8, a `match` and 2 `cloze` items.
+- **QA:** an `M28-B12` emphasis walk checks the three lessons in order, the checkpoint's 8 questions, at least 3 reading items per track and no raw ids.
+
 **PR B: Forms II–X, look-alikes, reading and the unit test**
 1. The derived words, and lessons 4 and 5 with their verses (#7–#12, and #15, #20 if chosen).
 2. The look-alikes lesson (#13).
@@ -317,6 +331,8 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 4. The unit test (and #19 if chosen), the QA check for all 8 lessons, and the ROADMAP status.
 
 ## 10. Decisions to confirm
+
+**Decided 2026-12-20:** the user said "verses checked, go with recommendations". All ten recommendations below are approved, and all 20 verses in §5.3 are checked and included.
 
 1. **Two PRs as in §9, or one?** *Recommendation: two.* About 30 sentences, 28 words and up to 20 verses are a lot to verify at once.
 2. **Grow the unit to 8 lessons** (§5.4)? *Recommendation: yes.* A smaller version drops the reading lesson and the look-alikes lesson (6 lessons).

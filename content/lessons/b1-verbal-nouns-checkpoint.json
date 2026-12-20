@@ -1,0 +1,546 @@
+{
+  "id": "b1-verbal-nouns-checkpoint",
+  "unitId": "b1-u3",
+  "curriculumLessonId": "b1-verbal-nouns-checkpoint",
+  "title": "Checkpoint — One Root, Three Shapes",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "vocabulary"
+  ],
+  "objectives": [
+    "gr:masdar",
+    "gr:active-participle",
+    "gr:passive-participle"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Point d'étape — une racine, trois formes"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "One root, three shapes",
+      "body": [
+        "Before the derived forms, check that you can tell the three shapes of one root apart, and choose the right one for a sentence.",
+        "The maṣdar is the action: كِتَابَة, \"writing\". For Form I it is learned with its verb: ذَهَبَ → ذَهَاب, عَلِمَ → عِلْم.",
+        "The active participle, فَاعِل, is the doer: كَاتِب, \"writer\"; ذَاهِب, \"going\".",
+        "The passive participle, مَفْعُول, is the done-to: مَكْتُوب, \"written\". A verb that takes no object has none.",
+        "The checkpoint is 8 questions, then a matching round and two sentences. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "fr": {
+        "title": "Une racine, trois formes",
+        "body": [
+          "Avant les formes dérivées, vérifiez que vous savez distinguer les trois formes d'une même racine et choisir la bonne pour une phrase.",
+          "Le maṣdar est l'action : كِتَابَة, « l'écriture ». À la forme I, il s'apprend avec son verbe : ذَهَبَ → ذَهَاب, عَلِمَ → عِلْم.",
+          "Le participe actif, فَاعِل, est celui qui fait l'action : كَاتِب, « écrivain » ; ذَاهِب, « qui s'en va ».",
+          "Le participe passif, مَفْعُول, est ce qui subit l'action : مَكْتُوب, « écrit ». Un verbe sans complément n'en a pas.",
+          "Le point d'étape compte 8 questions, puis une série d'associations et deux phrases. Rien n'est verrouillé : vos réponses vont dans votre file de révision, donc tout ce que vous manquez reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "كِتَابَة",
+        "كَاتِب",
+        "مَكْتُوب"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "fr": {
+        "title": "Point d'étape : 8 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which word is the action itself, \"writing\"?",
+          "options": [
+            {
+              "label": "كَاتِب",
+              "correct": false
+            },
+            {
+              "label": "كِتَابَة",
+              "correct": true
+            },
+            {
+              "label": "مَكْتُوب",
+              "correct": false
+            }
+          ],
+          "explanation": "كِتَابَة is the maṣdar, the action. كَاتِب is the writer, and مَكْتُوب is what is written.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot est l'action elle-même, « l'écriture » ?",
+            "explanation": "كِتَابَة est le maṣdar, l'action. كَاتِب est l'écrivain, et مَكْتُوب ce qui est écrit."
+          },
+          "audioText": "كَاتِب، كِتَابَة، مَكْتُوب"
+        },
+        {
+          "prompt": "Which word is the doer, \"worshipper\"?",
+          "options": [
+            {
+              "label": "عَابِد",
+              "correct": true
+            },
+            {
+              "label": "عِبَادَة",
+              "correct": false
+            },
+            {
+              "label": "مَعْبُود",
+              "correct": false
+            }
+          ],
+          "explanation": "عَابِد has the shape فَاعِل: the one who worships. عِبَادَة is worship itself, and مَعْبُود is the One worshipped.",
+          "_objectId": "gr:active-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot est celui qui fait l'action, « adorateur » ?",
+            "explanation": "عَابِد a la forme فَاعِل : celui qui adore. عِبَادَة est l'adoration elle-même, et مَعْبُود Celui qui est adoré."
+          },
+          "audioText": "عَابِد، عِبَادَة، مَعْبُود"
+        },
+        {
+          "arabicPrompt": "هَذَا مَعْلُومٌ",
+          "prompt": "What does مَعْلُومٌ mean here?",
+          "options": [
+            {
+              "label": "a scholar",
+              "correct": false
+            },
+            {
+              "label": "knowledge",
+              "correct": false
+            },
+            {
+              "label": "known",
+              "correct": true
+            }
+          ],
+          "explanation": "مَعْلُوم has the shape مَفْعُول: what is known. A scholar is عَالِم, and knowledge is عِلْم.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Que signifie مَعْلُومٌ ici ?",
+            "options": [
+              {
+                "label": "un savant",
+                "correct": false
+              },
+              {
+                "label": "le savoir",
+                "correct": false
+              },
+              {
+                "label": "connu",
+                "correct": true
+              }
+            ],
+            "explanation": "مَعْلُوم a la forme مَفْعُول : ce qui est connu. Un savant, c'est عَالِم, et le savoir, عِلْم."
+          },
+          "audioText": "هَذَا مَعْلُومٌ"
+        },
+        {
+          "prompt": "Which is the maṣdar of جَلَسَ (to sit)?",
+          "options": [
+            {
+              "label": "جَالِس",
+              "correct": false
+            },
+            {
+              "label": "جُلُوس",
+              "correct": true
+            },
+            {
+              "label": "جَلَسَ",
+              "correct": false
+            }
+          ],
+          "explanation": "جُلُوس, \"sitting\" as an action. Form I maṣdars are learned with their verb. جَالِس is the one sitting.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le maṣdar de جَلَسَ (s'asseoir) ?",
+            "explanation": "جُلُوس, « le fait de s'asseoir ». Les maṣdars de forme I s'apprennent avec leur verbe. جَالِس est celui qui est assis."
+          },
+          "audioText": "جَالِس، جُلُوس، جَلَسَ"
+        },
+        {
+          "prompt": "Which verb has no passive participle?",
+          "options": [
+            {
+              "label": "قَرَأَ (to read)",
+              "correct": false
+            },
+            {
+              "label": "فَتَحَ (to open)",
+              "correct": false
+            },
+            {
+              "label": "ذَهَبَ (to go)",
+              "correct": true
+            }
+          ],
+          "explanation": "Going isn't done to anything, so ذَهَبَ has only the doer, ذَاهِب. قَرَأَ gives مَقْرُوء (read), and فَتَحَ gives مَفْتُوح (open).",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel verbe n'a pas de participe passif ?",
+            "options": [
+              {
+                "label": "قَرَأَ (lire)",
+                "correct": false
+              },
+              {
+                "label": "فَتَحَ (ouvrir)",
+                "correct": false
+              },
+              {
+                "label": "ذَهَبَ (aller)",
+                "correct": true
+              }
+            ],
+            "explanation": "Aller ne s'exerce sur rien : ذَهَبَ n'a que ذَاهِب. قَرَأَ donne مَقْرُوء (lu), et فَتَحَ donne مَفْتُوح (ouvert)."
+          },
+          "audioText": "قَرَأَ، فَتَحَ، ذَهَبَ"
+        },
+        {
+          "arabicPrompt": "أُرِيدُ الذَّهَابَ إِلَى الْمَسْجِدِ",
+          "prompt": "What is الذَّهَابَ in this sentence?",
+          "options": [
+            {
+              "label": "The doer: \"the one going\"",
+              "correct": false
+            },
+            {
+              "label": "A verb in the past",
+              "correct": false
+            },
+            {
+              "label": "The maṣdar, as the object: \"I want the going\"",
+              "correct": true
+            }
+          ],
+          "explanation": "الذَّهَاب is the maṣdar of ذَهَبَ, the object of أُرِيدُ: \"I want to go to the mosque\".",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Qu'est-ce que الذَّهَابَ dans cette phrase ?",
+            "options": [
+              {
+                "label": "Celui qui fait l'action : « celui qui va »",
+                "correct": false
+              },
+              {
+                "label": "Un verbe au passé",
+                "correct": false
+              },
+              {
+                "label": "Le maṣdar, complément : « je veux l'aller »",
+                "correct": true
+              }
+            ],
+            "explanation": "الذَّهَاب est le maṣdar de ذَهَبَ, complément de أُرِيدُ : « je veux aller à la mosquée »."
+          },
+          "audioText": "أُرِيدُ الذَّهَابَ إِلَى الْمَسْجِدِ"
+        },
+        {
+          "prompt": "Which word completes الرِّسَالَةُ … بِالْعَرَبِيَّةِ (\"the letter is written in Arabic\")?",
+          "options": [
+            {
+              "label": "مَكْتُوبَةٌ",
+              "correct": true
+            },
+            {
+              "label": "كَاتِبَةٌ",
+              "correct": false
+            },
+            {
+              "label": "كِتَابَةٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "The letter is what has been written: مَكْتُوبَة, with ـة for الرِّسَالَة. كَاتِبَة would be a woman who writes, and كِتَابَة is the act of writing.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot complète الرِّسَالَةُ … بِالْعَرَبِيَّةِ (« la lettre est écrite en arabe ») ?",
+            "explanation": "La lettre est ce qui a été écrit : مَكْتُوبَة, avec ـة pour الرِّسَالَة. كَاتِبَة serait une femme qui écrit, et كِتَابَة l'acte d'écrire."
+          },
+          "audioText": "مَكْتُوبَةٌ، كَاتِبَةٌ، كِتَابَةٌ"
+        },
+        {
+          "arabicPrompt": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ",
+          "prompt": "What is ذَاهِبُونَ?",
+          "options": [
+            {
+              "label": "The maṣdar of ذَهَبَ",
+              "correct": false
+            },
+            {
+              "label": "The active participle, plural: \"going\"",
+              "correct": true
+            },
+            {
+              "label": "The passive participle of ذَهَبَ",
+              "correct": false
+            }
+          ],
+          "explanation": "ذَاهِب has the shape فَاعِل, here with ـُونَ for the students: \"the students are going\". ذَهَبَ has no passive participle.",
+          "_objectId": "gr:active-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Qu'est-ce que ذَاهِبُونَ ?",
+            "options": [
+              {
+                "label": "Le maṣdar de ذَهَبَ",
+                "correct": false
+              },
+              {
+                "label": "Le participe actif, au pluriel : « qui vont »",
+                "correct": true
+              },
+              {
+                "label": "Le participe passif de ذَهَبَ",
+                "correct": false
+              }
+            ],
+            "explanation": "ذَاهِب a la forme فَاعِل, ici avec ـُونَ pour les étudiants : « les étudiants s'en vont ». ذَهَبَ n'a pas de participe passif."
+          },
+          "audioText": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "One root, three shapes",
+      "fr": {
+        "title": "Une racine, trois formes"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:masdar",
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each word to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque mot à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "كِتَابَة",
+                "b": "writing (the act)",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "كَاتِب",
+                "b": "writer",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "مَكْتُوب",
+                "b": "written",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "دِرَاسَة",
+                "b": "studying",
+                "objectId": "gr:masdar"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "عِبَادَة",
+                "b": "worship",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "عَابِد",
+                "b": "worshipper",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "مَعْبُود",
+                "b": "the One worshipped",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "ذِكْر",
+                "b": "remembrance",
+                "objectId": "gr:masdar"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "عِلْم",
+                "b": "knowledge",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "عَالِم",
+                "b": "scholar",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "مَعْلُوم",
+                "b": "known",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "حَمْد",
+                "b": "praise",
+                "objectId": "gr:masdar"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The maṣdar in a sentence",
+      "fr": {
+        "title": "Le maṣdar dans une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:masdar",
+        "objectIds": [
+          "gr:masdar"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "I want to go to the airport. Choose the word.",
+            "before": "أُرِيدُ ",
+            "after": " إِلَى الْمَطَارِ",
+            "options": [
+              "الذَّهَابَ",
+              "الذَّاهِبَ"
+            ],
+            "answer": "الذَّهَابَ",
+            "fr": {
+              "prompt": "Je veux aller à l'aéroport. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "The remembrance of God is worship. Choose the word.",
+            "before": "",
+            "after": " اللَّهِ عِبَادَةٌ",
+            "options": [
+              "ذَاكِرُ",
+              "ذِكْرُ"
+            ],
+            "answer": "ذِكْرُ",
+            "fr": {
+              "prompt": "Le rappel de Dieu est une adoration. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "Studying Arabic is beautiful. Choose the word.",
+            "before": "",
+            "after": " الْعَرَبِيَّةِ جَمِيلَةٌ",
+            "options": [
+              "دِرَاسَةُ",
+              "دَارِسُ"
+            ],
+            "answer": "دِرَاسَةُ",
+            "fr": {
+              "prompt": "L'étude de l'arabe est belle. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The participle in a sentence",
+      "fr": {
+        "title": "Le participe dans une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:active-participle",
+        "objectIds": [
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The door is open. Choose the word.",
+            "before": "الْبَابُ ",
+            "after": "",
+            "options": [
+              "مَفْتُوحٌ",
+              "فَتْحٌ"
+            ],
+            "answer": "مَفْتُوحٌ",
+            "fr": {
+              "prompt": "La porte est ouverte. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "The reciter is sitting in the mosque. Choose the word.",
+            "before": "الْقَارِئُ ",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "جُلُوسٌ",
+              "جَالِسٌ"
+            ],
+            "answer": "جَالِسٌ",
+            "fr": {
+              "prompt": "Le récitant est assis dans la mosquée. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "My mother is patient. Choose the word.",
+            "before": "أُمِّي ",
+            "after": "",
+            "options": [
+              "صَابِرَةٌ",
+              "صَبْرٌ"
+            ],
+            "answer": "صَابِرَةٌ",
+            "fr": {
+              "prompt": "Ma mère est patiente. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "The action, the doer and the done-to, in Form I. Next come the derived forms, where all three are regular.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Point d'étape terminé",
+        "message": "L'action, celui qui la fait et ce qui la subit, à la forme I. Ensuite viennent les formes dérivées, où les trois sont réguliers.",
+        "finishLabel": "Continuer"
+      }
+    }
+  ]
+}
