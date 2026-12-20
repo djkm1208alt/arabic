@@ -1,6 +1,6 @@
 # M28-B11 — B1 Unit 2 expansion: Relative Clauses & Longer Sentences, deeper, with exams and the dual-track layer
 
-**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A merged via #91 on 2026-12-20. PR B is built on `claude/m28b11-b1-u2-expansion-b` with the 14 remaining verses (the core 10 and the 4 extras), all checked by the user on 2026-12-20; §9 lists what changed while building each PR.
+**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A merged via #91 on 2026-12-20. PR B (#92) is in review with the 14 remaining verses (the core 10 and the 4 extras), all checked by the user on 2026-12-20; §9 lists what changed while building each PR.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u2`, which shipped in M21 batches 13–19 ([m21b13](m21b13_b1_relative_clauses_scope.md), [m21b14](m21b14_b1_inna_wa_akhawatuha_scope.md), [m21b15](m21b15_b1_inna_sisters_complete_scope.md), [m21b16](m21b16_b1_inna_attached_pronouns_scope.md), [m21b17](m21b17_b1_relative_clauses_complete_scope.md), [m21b18](m21b18_b1_paragraphs_scope.md), [m21b19](m21b19_b1_attached_possessive_plural_scope.md)). It follows the pattern of [m28b9_b1_u1_derived_forms_expansion_scope.md](m28b9_b1_u1_derived_forms_expansion_scope.md), which did the same for `b1-u1`. It reuses all the m28 machinery: the payload selector, per-track `variants`, track-tagged reading items, the dual-label convention, `cloze`/`match`/`build`, the `quiz` step, and M28-B9/B10's audio options.
 
