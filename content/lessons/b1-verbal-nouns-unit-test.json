@@ -1,0 +1,915 @@
+{
+  "id": "b1-verbal-nouns-unit-test",
+  "unitId": "b1-u3",
+  "curriculumLessonId": "b1-verbal-nouns-unit-test",
+  "title": "Unit Test — Verbal Nouns & Participles",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:masdar",
+    "gr:derived-masdar",
+    "gr:active-participle",
+    "gr:passive-participle",
+    "txt:gram-dpart-travellers-waiting",
+    "txt:quran-baqarah-184-alike"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test d'unité — noms verbaux et participes"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The unit test",
+      "body": [
+        "This test covers the whole unit: the maṣdar, the doer and the done-to, in Form I and in Forms II–X, and the words that look alike.",
+        "It has 12 questions, two of them on words you haven't seen, built from verbs you know. Then come two sentences to read closely, a matching round, two gaps to fill and a sentence to build.",
+        "Nothing is locked and there is no pass mark. Every answer goes to your review queue, so whatever you miss comes back until it sticks."
+      ],
+      "fr": {
+        "title": "Le test d'unité",
+        "body": [
+          "Ce test couvre toute l'unité : le maṣdar, celui qui fait et ce qui subit, à la forme I et aux formes II à X, et les mots qui se ressemblent.",
+          "Il compte 12 questions, dont deux sur des mots que vous n'avez jamais vus, formés sur des verbes que vous connaissez. Viennent ensuite deux phrases à lire de près, une série d'associations, deux trous à remplir et une phrase à construire.",
+          "Rien n'est verrouillé et il n'y a pas de note minimale. Chaque réponse va dans votre file de révision : ce que vous manquez reviendra jusqu'à ce que ce soit acquis."
+        ]
+      },
+      "previewSymbols": [
+        "كِتَابَة",
+        "كَاتِب",
+        "مَكْتُوب"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test d'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "prompt": "From the root ع-ل-م, which word is the done-to, \"known\"?",
+          "options": [
+            {
+              "label": "عِلْم",
+              "correct": false
+            },
+            {
+              "label": "عَالِم",
+              "correct": false
+            },
+            {
+              "label": "مَعْلُوم",
+              "correct": true
+            }
+          ],
+          "explanation": "مَعْلُوم has the shape مَفْعُول: what is known. عِلْم is knowledge (the maṣdar), and عَالِم the one who knows.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "De la racine ع-ل-م, quel mot est ce qui subit, « connu » ?",
+            "explanation": "مَعْلُوم a la forme مَفْعُول : ce qui est connu. عِلْم est le savoir (le maṣdar), et عَالِم celui qui sait."
+          },
+          "audioText": "عِلْم، عَالِم، مَعْلُوم"
+        },
+        {
+          "prompt": "Which is the maṣdar of ذَهَبَ (to go)?",
+          "options": [
+            {
+              "label": "ذِهَابَة",
+              "correct": false
+            },
+            {
+              "label": "ذَهَاب",
+              "correct": true
+            },
+            {
+              "label": "ذَاهِب",
+              "correct": false
+            }
+          ],
+          "explanation": "ذَهَاب. A Form I maṣdar is learned with its verb, so copying كِتَابَة's shape (\"ذِهَابَة\") doesn't work. ذَاهِب is the one going.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le maṣdar de ذَهَبَ (aller) ?",
+            "explanation": "ذَهَاب. Un maṣdar de forme I s'apprend avec son verbe : copier la forme de كِتَابَة (« ذِهَابَة ») ne marche pas. ذَاهِب est celui qui s'en va."
+          },
+          "audioText": "ذِهَابَة، ذَهَاب، ذَاهِب"
+        },
+        {
+          "prompt": "Which of these is not a real word?",
+          "options": [
+            {
+              "label": "ذَاهِب",
+              "correct": false
+            },
+            {
+              "label": "مَذْهُوب",
+              "correct": true
+            },
+            {
+              "label": "ذَهَاب",
+              "correct": false
+            }
+          ],
+          "explanation": "Going isn't done to anything, so ذَهَبَ has no passive participle: there is no \"مَذْهُوب\" meaning \"gone\". ذَاهِب (going) and ذَهَاب (the going) are real.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel de ces mots n'existe pas ?",
+            "explanation": "Aller ne s'exerce sur rien : ذَهَبَ n'a pas de participe passif, et « مَذْهُوب » au sens d'« allé » n'existe pas. ذَاهِب (qui va) et ذَهَاب (le fait d'aller) existent."
+          },
+          "audioText": "ذَاهِب، مَذْهُوب، ذَهَاب"
+        },
+        {
+          "arabicPrompt": "الْمَغْضُوبِ عَلَيْهِمْ",
+          "prompt": "Why does الْمَغْضُوبِ keep عَلَيْهِمْ?",
+          "options": [
+            {
+              "label": "The verb is غَضِبَ عَلَى (to be angry with): its passive participle keeps the preposition",
+              "correct": true
+            },
+            {
+              "label": "عَلَيْهِمْ makes it plural",
+              "correct": false
+            },
+            {
+              "label": "It is a short way of writing الْمَغْضُوبِينَ",
+              "correct": false
+            }
+          ],
+          "explanation": "غَضِبَ takes its object through عَلَى, so the passive participle keeps it: \"those who are the object of anger\" (Qur'an 1:7).",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi الْمَغْضُوبِ garde-t-il عَلَيْهِمْ ?",
+            "options": [
+              {
+                "label": "Le verbe est غَضِبَ عَلَى (être en colère contre) : son participe passif garde la préposition",
+                "correct": true
+              },
+              {
+                "label": "عَلَيْهِمْ le met au pluriel",
+                "correct": false
+              },
+              {
+                "label": "C'est une façon courte d'écrire الْمَغْضُوبِينَ",
+                "correct": false
+              }
+            ],
+            "explanation": "غَضِبَ prend son complément avec عَلَى : le participe passif le garde, « ceux qui ont encouru la colère » (Coran 1:7)."
+          },
+          "audioText": "الْمَغْضُوبِ عَلَيْهِمْ"
+        },
+        {
+          "prompt": "Which one is the teacher, the one who teaches?",
+          "options": [
+            {
+              "label": "مُعَلَّم",
+              "correct": false
+            },
+            {
+              "label": "مُعَلِّم",
+              "correct": true
+            },
+            {
+              "label": "تَعْلِيم",
+              "correct": false
+            }
+          ],
+          "explanation": "مُعَلِّم, with a kasra before the last root letter: the doer. مُعَلَّم, with a fatḥa, is the one taught; تَعْلِيم is teaching.",
+          "_objectId": "gr:active-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel est le professeur, celui qui enseigne ?",
+            "explanation": "مُعَلِّم, avec une kasra avant la dernière lettre de la racine : celui qui fait. مُعَلَّم, avec une fatḥa, est celui à qui l'on enseigne ; تَعْلِيم, c'est l'enseignement."
+          },
+          "audioText": "مُعَلَّم، مُعَلِّم، تَعْلِيم"
+        },
+        {
+          "prompt": "Which says \"the door is closed\"?",
+          "options": [
+            {
+              "label": "الْبَابُ مُغْلِقٌ",
+              "correct": false
+            },
+            {
+              "label": "الْبَابُ إِغْلَاقٌ",
+              "correct": false
+            },
+            {
+              "label": "الْبَابُ مُغْلَقٌ",
+              "correct": true
+            }
+          ],
+          "explanation": "The door is what has been closed: مُغْلَق, with a fatḥa. مُغْلِق would be a door that closes something, and إِغْلَاق is the closing itself.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « la porte est fermée » ?",
+            "explanation": "La porte est ce qui a été fermé : مُغْلَق, avec une fatḥa. مُغْلِق serait une porte qui ferme quelque chose, et إِغْلَاق la fermeture elle-même."
+          },
+          "audioText": "الْبَابُ مُغْلِقٌ، الْبَابُ إِغْلَاقٌ، الْبَابُ مُغْلَقٌ"
+        },
+        {
+          "prompt": "اِسْتَغْفَرَ is Form X. Which is its maṣdar?",
+          "options": [
+            {
+              "label": "إِغْفَار",
+              "correct": false
+            },
+            {
+              "label": "اِسْتِغْفَار",
+              "correct": true
+            },
+            {
+              "label": "تَغْفِير",
+              "correct": false
+            }
+          ],
+          "explanation": "Form X gives اِسْتِفْعَال: اِسْتِغْفَار, \"asking forgiveness\". إِغْفَار has Form IV's pattern, and تَغْفِير Form II's.",
+          "_objectId": "gr:derived-masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "اِسْتَغْفَرَ est de forme X. Quel est son maṣdar ?",
+            "explanation": "La forme X donne اِسْتِفْعَال : اِسْتِغْفَار, « la demande de pardon ». إِغْفَار suit le schème de la forme IV, et تَغْفِير celui de la forme II."
+          },
+          "audioText": "إِغْفَار، اِسْتِغْفَار، تَغْفِير"
+        },
+        {
+          "prompt": "أَسْلَمَ is Form IV. Which is its maṣdar?",
+          "options": [
+            {
+              "label": "إِسْلَام",
+              "correct": true
+            },
+            {
+              "label": "تَسْلِيم",
+              "correct": false
+            },
+            {
+              "label": "اِسْتِسْلَام",
+              "correct": false
+            }
+          ],
+          "explanation": "Form IV gives إِفْعَال: إِسْلَام. تَسْلِيم and اِسْتِسْلَام are real words too, but they are the maṣdars of Form II and Form X verbs of the same root.",
+          "_objectId": "gr:derived-masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "أَسْلَمَ est de forme IV. Quel est son maṣdar ?",
+            "explanation": "La forme IV donne إِفْعَال : إِسْلَام. تَسْلِيم et اِسْتِسْلَام existent aussi, mais ce sont les maṣdars de verbes de forme II et de forme X de la même racine."
+          },
+          "audioText": "إِسْلَام، تَسْلِيم، اِسْتِسْلَام"
+        },
+        {
+          "prompt": "Which word means \"scholar\"?",
+          "options": [
+            {
+              "label": "عَالَم",
+              "correct": false
+            },
+            {
+              "label": "عِلْم",
+              "correct": false
+            },
+            {
+              "label": "عَالِم",
+              "correct": true
+            }
+          ],
+          "explanation": "عَالِم, with a kasra on the لـ: the one who knows. عَالَم, with a fatḥa, is \"world\", and عِلْم is \"knowledge\".",
+          "_objectId": "gr:active-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot signifie « savant » ?",
+            "explanation": "عَالِم, avec une kasra sur le لـ : celui qui sait. عَالَم, avec une fatḥa, c'est « monde », et عِلْم, « savoir »."
+          },
+          "audioText": "عَالَم، عِلْم، عَالِم"
+        },
+        {
+          "prompt": "Which of these is a participle, not a place?",
+          "options": [
+            {
+              "label": "مَكْتَب",
+              "correct": false
+            },
+            {
+              "label": "مَكْتُوب",
+              "correct": true
+            },
+            {
+              "label": "مَكْتَبَة",
+              "correct": false
+            }
+          ],
+          "explanation": "مَكْتُوب, \"written\", has the و of مَفْعُول. مَكْتَب (desk) and مَكْتَبَة (library) are nouns of place.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel est un participe, et non un lieu ?",
+            "explanation": "مَكْتُوب, « écrit », a le و de مَفْعُول. مَكْتَب (bureau) et مَكْتَبَة (bibliothèque) sont des noms de lieu."
+          },
+          "audioText": "مَكْتَب، مَكْتُوب، مَكْتَبَة"
+        },
+        {
+          "prompt": "A new word. تَذَكَّرَ (to remember) is Form V. Which is its maṣdar?",
+          "options": [
+            {
+              "label": "تَذْكِير",
+              "correct": false
+            },
+            {
+              "label": "تَذَكُّر",
+              "correct": true
+            },
+            {
+              "label": "اِسْتِذْكَار",
+              "correct": false
+            }
+          ],
+          "explanation": "Form V's maṣdar keeps the verb's letters and puts a ḍamma before the last root letter: تَذَكَّرَ → تَذَكُّر, \"remembering\". تَذْكِير has Form II's pattern, and اِسْتِذْكَار Form X's.",
+          "_objectId": "gr:derived-masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Un mot nouveau. تَذَكَّرَ (se souvenir) est de forme V. Quel est son maṣdar ?",
+            "explanation": "Le maṣdar de forme V garde les lettres du verbe et met une ḍamma avant la dernière lettre de la racine : تَذَكَّرَ → تَذَكُّر, « le souvenir ». تَذْكِير suit le schème de la forme II, et اِسْتِذْكَار celui de la forme X."
+          },
+          "audioText": "تَذْكِير، تَذَكُّر، اِسْتِذْكَار"
+        },
+        {
+          "prompt": "A new word. اِنْتَظَرَ (to wait) is Form VIII. Which means \"one who is waiting\"?",
+          "options": [
+            {
+              "label": "مُنْتَظَر",
+              "correct": false
+            },
+            {
+              "label": "اِنْتِظَار",
+              "correct": false
+            },
+            {
+              "label": "مُنْتَظِر",
+              "correct": true
+            }
+          ],
+          "explanation": "The doer: مُـ, with a kasra before the last root letter, مُنْتَظِر. With a fatḥa, مُنْتَظَر is what is awaited; اِنْتِظَار is the wait.",
+          "_objectId": "gr:active-participle",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Un mot nouveau. اِنْتَظَرَ (attendre) est de forme VIII. Lequel signifie « celui qui attend » ?",
+            "explanation": "Celui qui fait : مُـ, avec une kasra avant la dernière lettre de la racine, مُنْتَظِر. Avec une fatḥa, مُنْتَظَر est ce qui est attendu ; اِنْتِظَار, c'est l'attente."
+          },
+          "audioText": "مُنْتَظَر، اِنْتِظَار، مُنْتَظِر"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Spot it in context",
+      "fr": {
+        "title": "Repérez-le dans son contexte"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:masdar",
+          "gr:derived-masdar",
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "prompt": "Read closely, then answer.",
+        "fr": {
+          "prompt": "Lisez attentivement, puis répondez."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "الْمُسَافِرُونَ الَّذِينَ يَنْتَظِرُونَ فِي الْمَطَارِ مُتْعَبُونَ، لِأَنَّ الِانْتِظَارَ طَوِيلٌ",
+            "prompt": "A new sentence. Which word is a maṣdar?",
+            "options": [
+              {
+                "label": "الْمُسَافِرُونَ",
+                "correct": false
+              },
+              {
+                "label": "مُتْعَبُونَ",
+                "correct": false
+              },
+              {
+                "label": "الِانْتِظَارَ",
+                "correct": true
+              }
+            ],
+            "explanation": "الِانْتِظَار, \"the wait\", is the Form VIII maṣdar of اِنْتَظَرَ; it takes a fatḥa after لِأَنَّ. الْمُسَافِرُونَ is a doer (travellers), and مُتْعَبُونَ a done-to (tired).",
+            "fr": {
+              "prompt": "Une phrase nouvelle. Quel mot est un maṣdar ?",
+              "explanation": "الِانْتِظَار, « l'attente », est le maṣdar de forme VIII de اِنْتَظَرَ ; il prend une fatḥa après لِأَنَّ. الْمُسَافِرُونَ est celui qui fait (voyageurs), et مُتْعَبُونَ ce qui subit (fatigués)."
+            },
+            "audioText": "الْمُسَافِرُونَ الَّذِينَ يَنْتَظِرُونَ فِي الْمَطَارِ مُتْعَبُونَ، لِأَنَّ الِانْتِظَارَ طَوِيلٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+            "prompt": "Which is the Form II active participle?",
+            "options": [
+              {
+                "label": "الْخَالِقُ",
+                "correct": false
+              },
+              {
+                "label": "الْبَارِئُ",
+                "correct": false
+              },
+              {
+                "label": "الْمُصَوِّرُ",
+                "correct": true
+              }
+            ],
+            "explanation": "الْمُصَوِّر, \"the Fashioner\", is Form II (صَوَّرَ): مُـ, with a kasra before the last root letter. الْخَالِق and الْبَارِئ have Form I's pattern, فَاعِل (Qur'an 59:24).",
+            "fr": {
+              "prompt": "Lequel est le participe actif de forme II ?",
+              "explanation": "الْمُصَوِّر, « Celui qui donne forme », est de forme II (صَوَّرَ) : مُـ, avec une kasra avant la dernière lettre de la racine. الْخَالِق et الْبَارِئ ont le schème de la forme I, فَاعِل (Coran 59:24)."
+            },
+            "audioText": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ"
+          },
+          "both": {
+            "arabicPrompt": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+            "prompt": "Which word is the passive participle?",
+            "options": [
+              {
+                "label": "أَنْعَمْتَ",
+                "correct": false
+              },
+              {
+                "label": "الْمَغْضُوبِ",
+                "correct": true
+              },
+              {
+                "label": "الضَّالِّينَ",
+                "correct": false
+              }
+            ],
+            "explanation": "الْمَغْضُوب has the shape مَفْعُول and keeps the عَلَى of غَضِبَ عَلَى (Qur'an 1:7). أَنْعَمْتَ is a verb, \"You have shown favour\", and الضَّالِّين is an active participle, \"those who have gone astray\".",
+            "fr": {
+              "prompt": "Quel mot est le participe passif ?",
+              "explanation": "الْمَغْضُوب a la forme مَفْعُول et garde le عَلَى de غَضِبَ عَلَى (Coran 1:7). أَنْعَمْتَ est un verbe, « Tu as comblé de faveurs », et الضَّالِّين un participe actif, « ceux qui se sont égarés »."
+            },
+            "audioText": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Who did what?",
+      "fr": {
+        "title": "Qui a fait quoi ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:derived-masdar",
+          "gr:passive-participle"
+        ],
+        "prompt": "Read closely, then answer.",
+        "fr": {
+          "prompt": "Lisez attentivement, puis répondez."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "هَذِهِ سَيَّارَةٌ مُسْتَعْمَلَةٌ",
+            "prompt": "مُسْتَعْمَلَةٌ: who did what?",
+            "options": [
+              {
+                "label": "The car uses something: it is the doer",
+                "correct": false
+              },
+              {
+                "label": "It is the using itself",
+                "correct": false
+              },
+              {
+                "label": "Someone used the car: it is the done-to",
+                "correct": true
+              }
+            ],
+            "explanation": "A fatḥa before the last root letter: the passive participle of اِسْتَعْمَلَ. The car is what has been used.",
+            "fr": {
+              "prompt": "مُسْتَعْمَلَةٌ : qui a fait quoi ?",
+              "options": [
+                {
+                  "label": "La voiture utilise quelque chose : elle fait l'action",
+                  "correct": false
+                },
+                {
+                  "label": "C'est l'usage lui-même",
+                  "correct": false
+                },
+                {
+                  "label": "Quelqu'un a utilisé la voiture : elle subit l'action",
+                  "correct": true
+                }
+              ],
+              "explanation": "Une fatḥa avant la dernière lettre de la racine : le participe passif de اِسْتَعْمَلَ. La voiture est ce qui a été utilisé."
+            },
+            "audioText": "هَذِهِ سَيَّارَةٌ مُسْتَعْمَلَةٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "أَيَّامًا مَعْدُودَاتٍ",
+            "prompt": "What is مَعْدُودَاتٍ?",
+            "options": [
+              {
+                "label": "The maṣdar of عَدَّ: counting",
+                "correct": false
+              },
+              {
+                "label": "A passive participle: counted",
+                "correct": true
+              },
+              {
+                "label": "An active participle: counting",
+                "correct": false
+              }
+            ],
+            "explanation": "مَعْدُودَات has the shape مَفْعُول: the plural of مَعْدُودَة, \"counted\", describing أَيَّامًا — a fixed number of days (Qur'an 2:184).",
+            "fr": {
+              "prompt": "Qu'est-ce que مَعْدُودَاتٍ ?",
+              "options": [
+                {
+                  "label": "Le maṣdar de عَدَّ : le fait de compter",
+                  "correct": false
+                },
+                {
+                  "label": "Un participe passif : comptés",
+                  "correct": true
+                },
+                {
+                  "label": "Un participe actif : qui compte",
+                  "correct": false
+                }
+              ],
+              "explanation": "مَعْدُودَات a la forme مَفْعُول : le pluriel de مَعْدُودَة, « compté », qui décrit أَيَّامًا — un nombre de jours fixé (Coran 2:184)."
+            },
+            "audioText": "أَيَّامًا مَعْدُودَاتٍ"
+          },
+          "both": {
+            "arabicPrompt": "التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ",
+            "prompt": "What is التَّعَاوُنُ?",
+            "options": [
+              {
+                "label": "A Form VI maṣdar: cooperation",
+                "correct": true
+              },
+              {
+                "label": "A Form VI active participle: one who cooperates",
+                "correct": false
+              },
+              {
+                "label": "A Form VI verb: he cooperated",
+                "correct": false
+              }
+            ],
+            "explanation": "تَعَاوُن is تَعَاوَنَ with a ḍamma before the last root letter: Form VI's maṣdar. One who cooperates is مُتَعَاوِن, and the verb is تَعَاوَنَ.",
+            "fr": {
+              "prompt": "Qu'est-ce que التَّعَاوُنُ ?",
+              "options": [
+                {
+                  "label": "Un maṣdar de forme VI : la coopération",
+                  "correct": true
+                },
+                {
+                  "label": "Un participe actif de forme VI : celui qui coopère",
+                  "correct": false
+                },
+                {
+                  "label": "Un verbe de forme VI : il a coopéré",
+                  "correct": false
+                }
+              ],
+              "explanation": "تَعَاوُن, c'est تَعَاوَنَ avec une ḍamma avant la dernière lettre de la racine : le maṣdar de forme VI. Celui qui coopère, c'est مُتَعَاوِن, et le verbe, تَعَاوَنَ."
+            },
+            "audioText": "التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each word to its meaning",
+      "fr": {
+        "title": "Chaque mot à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:derived-masdar",
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each word to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque mot à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "اِنْتِظَار",
+                "b": "waiting",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مُسَافِر",
+                "b": "traveller",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "مُغْلَق",
+                "b": "closed",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "تَعَلُّم",
+                "b": "learning",
+                "objectId": "gr:derived-masdar"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "تَنْزِيل",
+                "b": "sending down",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مُحْسِن",
+                "b": "one who does good",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "مُرْسَل",
+                "b": "one sent",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "اِسْتِغْفَار",
+                "b": "asking forgiveness",
+                "objectId": "gr:derived-masdar"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "تَعْلِيم",
+                "b": "teaching",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مُعَلِّم",
+                "b": "teacher",
+                "objectId": "gr:active-participle"
+              },
+              {
+                "a": "عَالَم",
+                "b": "world",
+                "objectId": "lex:pla-23"
+              },
+              {
+                "a": "عَالِم",
+                "b": "scholar",
+                "objectId": "gr:active-participle"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right maṣdar",
+      "fr": {
+        "title": "Le bon maṣdar"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:derived-masdar",
+        "objectIds": [
+          "gr:derived-masdar"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Thank you for the help. Choose the word.",
+            "before": "شُكْرًا عَلَى ",
+            "after": "",
+            "options": [
+              "سَاعَدَ",
+              "الْمُسَاعَدَةِ"
+            ],
+            "answer": "الْمُسَاعَدَةِ",
+            "fr": {
+              "prompt": "Merci pour l'aide. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "Asking forgiveness is worship. Choose the word.",
+            "before": "",
+            "after": " عِبَادَةٌ",
+            "options": [
+              "الِاسْتِغْفَارُ",
+              "الْمُسْتَغْفِرُ"
+            ],
+            "answer": "الِاسْتِغْفَارُ",
+            "fr": {
+              "prompt": "Demander pardon est une adoration. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "Learning Arabic is important. Choose the word.",
+            "before": "",
+            "after": " الْعَرَبِيَّةِ مُهِمٌّ",
+            "options": [
+              "تَعَلَّمَ",
+              "تَعَلُّمُ"
+            ],
+            "answer": "تَعَلُّمُ",
+            "fr": {
+              "prompt": "Apprendre l'arabe est important. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right participle",
+      "fr": {
+        "title": "Le bon participe"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:passive-participle",
+        "objectIds": [
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "This is a used car. Choose the word.",
+            "before": "هَذِهِ سَيَّارَةٌ ",
+            "after": "",
+            "options": [
+              "مُسْتَعْمِلَةٌ",
+              "مُسْتَعْمَلَةٌ",
+              "اِسْتِعْمَالٌ"
+            ],
+            "answer": "مُسْتَعْمَلَةٌ",
+            "fr": {
+              "prompt": "C'est une voiture d'occasion. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "The believer is truthful. Choose the word.",
+            "before": "",
+            "after": " صَادِقٌ",
+            "options": [
+              "الْإِيمَانُ",
+              "الْمُؤْمِنُ"
+            ],
+            "answer": "الْمُؤْمِنُ",
+            "fr": {
+              "prompt": "Le croyant est sincère. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "The student is tired after the exam. Choose the word.",
+            "before": "الطَّالِبُ ",
+            "after": " بَعْدَ الِامْتِحَانِ",
+            "options": [
+              "مُتْعَبٌ",
+              "إِتْعَابٌ"
+            ],
+            "answer": "مُتْعَبٌ",
+            "fr": {
+              "prompt": "L'étudiant est fatigué après l'examen. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:passive-participle",
+        "objectIds": [
+          "gr:derived-masdar",
+          "gr:active-participle",
+          "gr:passive-participle"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "A maṣdar or a participle goes wherever any noun or adjective would.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "Un maṣdar ou un participe se place là où irait n'importe quel nom ou adjectif."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “The door is closed, but the window is open.”",
+            "target": [
+              "الْبَابُ",
+              "مُغْلَقٌ",
+              "لٰكِنَّ",
+              "النَّافِذَةَ",
+              "مَفْتُوحَةٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « La porte est fermée, mais la fenêtre est ouverte. »",
+              "hint": "Un maṣdar ou un participe se place là où irait n'importe quel nom ou adjectif."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The messenger is sent by God.”",
+            "target": [
+              "الرَّسُولُ",
+              "مُرْسَلٌ",
+              "مِنَ",
+              "اللَّهِ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le messager est envoyé par Dieu. »",
+              "hint": "Un maṣdar ou un participe se place là où irait n'importe quel nom ou adjectif."
+            }
+          },
+          "both": {
+            "prompt": "Build: “Cooperation between the students is beautiful.”",
+            "target": [
+              "التَّعَاوُنُ",
+              "بَيْنَ",
+              "الطُّلَّابِ",
+              "جَمِيلٌ"
+            ],
+            "acceptedOrders": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2
+              ]
+            ],
+            "fr": {
+              "prompt": "Construisez : « La coopération entre les étudiants est belle. »",
+              "hint": "Un maṣdar ou un participe se place là où irait n'importe quel nom ou adjectif."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit complete",
+      "message": "You can build and read the maṣdar and both participles, in Form I and in Forms II–X, and tell the look-alikes apart. Anything you missed is in your review queue.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Unité terminée",
+        "message": "Vous savez construire et lire le maṣdar et les deux participes, à la forme I et aux formes II à X, et distinguer les faux jumeaux. Tout ce que vous avez manqué est dans votre file de révision.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

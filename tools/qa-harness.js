@@ -701,8 +701,8 @@ async function main() {
     }
 
     // M28-B12 — b1-u3 stays completable under every emphasis, in its new
-    // order: the maṣdar, the participles, then the checkpoint (PR A; PR B
-    // adds the derived forms, look-alikes, reading and the unit test).
+    // order: the maṣdar, the participles, the checkpoint, the derived
+    // maṣdar and participles, look-alikes, reading, then the unit test.
     // Every track-tagged reading step shows each learner at least three
     // items, and no learner-facing text names a raw object id (m28b12 §7–8).
     for (const pref of ["general", "quranic", "both"]) {
@@ -727,13 +727,15 @@ async function main() {
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
                 return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3), rawIds,
-                    cpQuiz: quizLen("b1-verbal-nouns-checkpoint") };
+                    cpQuiz: quizLen("b1-verbal-nouns-checkpoint"), utQuiz: quizLen("b1-verbal-nouns-unit-test") };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            assert(info.ids.length === 3, `b1-u3 has ${info.ids.length} available lessons, expected 3`);
-            assert(info.ids[0] === "b1-dual-verbal-nouns" && info.ids[1] === "b1-dual-participles" && info.ids[2] === "b1-verbal-nouns-checkpoint",
-                `b1-u3 order is ${info.ids.join(", ")} — maṣdar 1st, participles 2nd, checkpoint 3rd`);
+            const order = ["b1-dual-verbal-nouns", "b1-dual-participles", "b1-verbal-nouns-checkpoint", "b1-derived-masdar",
+                "b1-derived-participles", "b1-verbal-nouns-look-alikes", "b1-verbal-nouns-reading", "b1-verbal-nouns-unit-test"];
+            assert(info.ids.length === 8, `b1-u3 has ${info.ids.length} available lessons, expected 8`);
+            assert(order.every((id, i) => info.ids[i] === id), `b1-u3 order is ${info.ids.join(", ")}, expected ${order.join(", ")}`);
             assert(info.cpQuiz === 8, `the b1-u3 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.utQuiz === 12, `the b1-u3 unit test quiz has ${info.utQuiz} questions, expected 12`);
             assert(info.taggedSteps >= 3, `expected at least 3 track-tagged reading steps in b1-u3, found ${info.taggedSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);

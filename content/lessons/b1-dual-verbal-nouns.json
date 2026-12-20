@@ -571,6 +571,20 @@
           "_skill": "grammar",
           "fr": {
             "prompt": "Que signifie قِرَاءَةُ الْقُرْآنِ ?",
+            "options": [
+              {
+                "label": "le récitant du Coran",
+                "correct": false
+              },
+              {
+                "label": "la lecture du Coran",
+                "correct": true
+              },
+              {
+                "label": "le Coran est lu",
+                "correct": false
+              }
+            ],
             "explanation": "قِرَاءَة est le maṣdar de قَرَأَ, en premier dans une iḍāfa avec الْقُرْآن : « la lecture du Coran ». Le récitant serait قَارِئُ الْقُرْآنِ."
           },
           "audioText": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ"
