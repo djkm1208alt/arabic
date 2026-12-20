@@ -245,7 +245,9 @@ async function resolveExerciseHost(page) {
 // lessonCanProceed does so through one of these conventions (see renderMCQ /
 // renderQuizStep / renderAudioExerciseStep / exerciseTypes.* in index.html).
 async function resolveGatedStep(page) {
-    for (let i = 0; i < 25; i++) {
+    // 40, not 25: a quiz step costs two clicks a question (answer, then
+    // "Next question"), so M28-B9's 12-question unit test alone needs 23.
+    for (let i = 0; i < 40; i++) {
         const disabled = await page.locator("#lessonNextBtn").isDisabled().catch(() => true);
         if (!disabled) return;
         if (await resolveExerciseHost(page)) continue;
@@ -257,7 +259,7 @@ async function resolveGatedStep(page) {
         if (await midNext.count()) { await midNext.click(); continue; }
         return; // nothing left to click — either already proceedable or a step type this harness doesn't yet know
     }
-    throw new Error("resolveGatedStep: gave up after 25 clicks without enabling Next");
+    throw new Error("resolveGatedStep: gave up after 40 clicks without enabling Next");
 }
 
 async function walkActiveLessonToCompletion(page, label) {
@@ -631,7 +633,7 @@ async function main() {
                 return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3) };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            assert(info.ids.length >= 9, `b1-u1 has ${info.ids.length} available lessons, expected at least 9`);
+            assert(info.ids.length >= 12, `b1-u1 has ${info.ids.length} available lessons, expected at least 12`);
             assert(info.taggedSteps >= 4, `expected at least 4 track-tagged reading steps in b1-u1, found ${info.taggedSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             for (const id of info.ids) {
@@ -674,6 +676,103 @@ async function main() {
             `answer ${k} logged as ${JSON.stringify(e)}, expected ${qs[k].objectId}, correct`));
         assert(out.nextEnabled, "Next stays disabled after the last quiz question");
         assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the lesson-check test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
+    // M28-B9 — b1-u1 is for learners still finding their ears: every Arabic
+    // prompt in it can be heard. Checked two ways: every step's data, under
+    // every emphasis, carries its audio field; and one lesson rendered end to
+    // end plays what it should, with playArabicAudio() stubbed to record calls.
+    await check("M28-B9 — every Arabic prompt in b1-u1 can be heard", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const gaps = await page.evaluate(() => {
+            const ar = s => /[\u0600-\u06FF]/.test(s || "");
+            const out = [];
+            const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u1" && l.status === "available").map(l => l.id);
+            if (ids.length < 12) out.push(`only ${ids.length} b1-u1 lessons`);
+            ids.forEach(id => {
+                if (!lessons[id]) { out.push(`${id}: no step data`); return; }
+                lessons[id].steps.forEach((s, i) => {
+                    const at = `${id} step ${i}`;
+                    const mcq = (q, w) => { if ((ar(q.arabicPrompt) || (q.options || []).some(o => ar(o.label))) && !q.audioText) out.push(`${w}: no audioText`); };
+                    if (s.type === "explain" && s.previewSymbols && !s.previewAudio) out.push(`${at}: symbols without previewAudio`);
+                    if (s.type === "practice-choice") mcq(s, at);
+                    if (s.type === "quiz") s.questions.forEach((q, k) => mcq(q, `${at} q${k + 1}`));
+                    if (s.type !== "exercise") return;
+                    const ex = s.exercise;
+                    const forms = ex.variants ? Object.keys(ex.variants).map(k => [k, Object.assign({}, ex, ex.variants[k])]) : [["-", ex]];
+                    forms.forEach(([k, e]) => {
+                        const w = `${at} (${k})`;
+                        if (e.kind === "choice") mcq(e, w);
+                        if (e.kind === "build" && !e.audio) out.push(`${w}: build without audio`);
+                        if (e.kind === "match" && !e.speakTiles) out.push(`${w}: match without speakTiles`);
+                        if (e.kind === "cloze" && !e.listenAfter) out.push(`${w}: cloze without listenAfter`);
+                    });
+                });
+            });
+            return out;
+        });
+        assert(gaps.length === 0, `silent b1-u1 prompts: ${gaps.slice(0, 8).join(" | ")}${gaps.length > 8 ? ` (+${gaps.length - 8})` : ""}`);
+
+        // Render the present-tense lesson as a general learner and listen in.
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        await page.evaluate(() => startCurriculumLesson("b1-derived-forms-present"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const sym = await page.evaluate(() => ({ n: document.querySelectorAll("#lessonStepBody .lesson-symbol-btn").length, want: activeLesson.steps[0].previewSymbols.length }));
+        assert(sym.n === sym.want && sym.n > 0, `explain shows ${sym.n} tappable symbols, expected ${sym.want}`);
+        await page.locator("#lessonStepBody .lesson-symbol-btn").first().click();
+        const first = await page.evaluate(() => window.__said.slice(-1)[0]);
+        assert(first === await page.evaluate(() => activeLesson.steps[0].previewSymbols[0]), `tapping the first symbol spoke "${first}"`);
+        const kinds = await page.evaluate(() => activeLesson.steps.map(s => s.type === "exercise" ? s.exercise.kind : s.type));
+        for (let i = 0; i < kinds.length - 1; i++) {
+            await page.locator("#lessonNextBtn").click();
+            const k = kinds[i + 1];
+            if (k === "choice" || k === "build") {
+                assert(await page.locator("#lessonStepBody .audio-control").count() === 1, `step ${i + 2} (${k}) has no Listen control`);
+            }
+            if (k === "cloze") {
+                assert(await page.locator("#lessonStepBody .audio-control").count() === 0, "the cloze offers its sentence before it is answered");
+                const ans = await page.evaluate(n => { const s = activeLesson.steps[n]; return (s.exercise.variants[getEmphasis()] || s.exercise.variants.both).answer; }, i + 1);
+                await page.locator("#lessonStepBody .tile-bank .tile").filter({ hasText: new RegExp("^" + ans + "$") }).first().click();
+                assert(await page.locator("#lessonStepBody .audio-control").count() === 1, "the cloze offers no sentence once answered");
+            }
+            if (i + 1 < kinds.length - 1) await resolveGatedStep(page);
+        }
+        // A match tile speaks as it is tapped.
+        await page.evaluate(() => startCurriculumLesson("b1-derived-forms-vi"));
+        const mi = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "match"));
+        for (let i = 0; i < mi; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const tile = page.locator("#lessonStepBody .match-tile.ar").first();
+        const tileText = await tile.textContent();
+        await tile.click();
+        assert(await page.evaluate(() => window.__said.slice(-1)[0]) === tileText, `tapping the match tile ${tileText} spoke nothing`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
+    // M28-B9 — review is where these words come back, so word and sentence
+    // cards carry their audio; letter cards ("How is this read?") stay silent.
+    await check("M28-B9 — review cards for words and sentences can be heard; letter cards stay silent", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const bad = [];
+            for (let k = 0; k < 40; k++) {
+                const w = reviewItemFor("lex:ver-60");
+                if (w.kind === "choice" && w.audioText !== "اِنْصَرَفَ") bad.push("word choice: " + w.audioText);
+                if (w.kind === "build" && w.audio !== "اِنْصَرَفَ") bad.push("word build: " + w.audio);
+            }
+            const t = reviewItemFor("txt:quran-fatiha-5-form10");
+            if (t.kind === "cloze" ? !t.listenAfter : t.audioText !== "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ") bad.push("text: " + JSON.stringify(t).slice(0, 120));
+            const g = reviewItemFor("gr:form-vii");
+            if (g.kind === "cloze" && !g.listenAfter) bad.push("grammar cloze without listenAfter");
+            const l = reviewItemFor(LETTERS[1].id);
+            if (l && (l.audioText || l.audio)) bad.push("letter card carries audio");
+            return bad;
+        });
+        assert(r.length === 0, r.join(" | "));
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
         await context.close();
     });
 

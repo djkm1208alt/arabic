@@ -1,10 +1,17 @@
 # M28-B9 — B1 Unit 1 expansion: Derived Verb Forms II–X, deeper, with exams and the dual-track layer
 
-**Status:** ✅ Approved 2026-12-19: the user took every §10 recommendation ("Use recommendations"). That means two PRs; per-form grammar objects; the §5.2 verb list as drafted (اِهْتَدَى, اِنْفَطَرَ, بَارَكَ); exams as in §5.5; provisional French; no Smart Nudges. **Verses (§10.4) are held:** none is built until the user has checked it against a muṣḥaf. The user checked the II–V verses (15:9, 17:1, 97:1, 3:160) and the PR A Arabic on 2026-12-19; those verses are in PR A, and VI–X wait for PR B. **PR A** (corrections, Forms II–V, checkpoint) is built on branch `claude/m28b9-b1-u1-expansion-a`, awaiting review: QA and the a11y audit clean, with 4 new QA checks (every `b1-u1` lesson walked under each emphasis; a lesson check's scoring and logging). **PR B** (Forms VI–X, root families, the present tense, the unit test) comes next. Four adjustments made while building:
+**Status:** ✅ Approved 2026-12-19: the user took every §10 recommendation ("Use recommendations"). That means two PRs; per-form grammar objects; the §5.2 verb list as drafted (اِهْتَدَى, اِنْفَطَرَ, بَارَكَ); exams as in §5.5; provisional French; no Smart Nudges. **Verses (§10.4) are held:** none is built until the user has checked it against a muṣḥaf. The user checked the II–V verses (15:9, 17:1, 97:1, 3:160) and the PR A Arabic on 2026-12-19; those verses are in PR A. The same day the user sent quran.com links for the VI–X verses and both extras (49:13, 82:1, 7:204, 71:10, 1:5, 67:1), asking for all of them; each was checked word for word against quran.com and built in PR B. **PR A** (corrections, Forms II–V, checkpoint) is built on branch `claude/m28b9-b1-u1-expansion-a`, awaiting review: QA and the a11y audit clean, with 4 new QA checks (every `b1-u1` lesson walked under each emphasis; a lesson check's scoring and logging). **PR B** (Forms VI–X, root families, the present tense, the unit test) is built on branch `claude/m28b9-b1-u1-expansion-b`, stacked on PR A, awaiting review: QA and the a11y audit clean, and all 7 of its lessons walked under each emphasis. `b1-u1` now has its 12 lessons. Four adjustments made while building PR A:
 - **PR A adds only the II–V verbs** (13 of the 25); the VI–X verbs land with their lessons in PR B, so no verb appears in flashcards before its lesson exists.
 - **نَزَّلَ is glossed "to send down (Form II)", not "to send down (in stages)".** The "in stages" reading of Form II is common in learner materials but unreliable: the Qur'an itself uses نُزِّلَ for sending down "all at once" (25:32). Its lexeme note says instead that نَزَّلَ and أَنْزَلَ mean much the same. Because their English is the same, each gloss names its form (أَنْزَلَ is "to send down, to reveal (Form IV)"); otherwise a vocabulary quiz could offer both as answers to one word, and only the form tells them apart.
 - **The Form V verse (3:160) is for reading only.** Its verb فَلْيَتَوَكَّلْ is a command form, which §2 keeps out of drills. The II–IV verses also become the Quranic version of each lesson's "which form is this?" question.
 - **A deepened lesson has 8 steps, not "about 9":** the 8 listed in §5.4. Form IV's cloze drills its present tense rather than Form I against Form IV, because the Form I partners (خَبَرَ, رَسَلَ) are not everyday verbs.
+
+And five in PR B:
+- **اِنْفَطَرَ landed last.** Its only example is 82:1, so it waited until the verse was checked; it is in PR B with the verses, making 12 VI–X verbs.
+- **Two example sentences differ from the §5.2 draft**, to stay within the course's vocabulary: اِهْتَدَى بِالْقُرْآنِ "He found guidance in the Qur'an" (الْحَقّ is not a course word yet) and اِسْتَقْبَلْتُ أَخِي فِي الْمَطَارِ "I welcomed my brother at the airport" (nor is ضُيُوف).
+- **سَمِعَ is now glossed "to hear"**, not "to hear / to listen", so a vocabulary quiz cannot offer it and اِسْتَمَعَ ("to listen (to)") as two right answers. Its note points to اِسْتَمَعَ.
+- **All six VI–X verses are in, extras included**, checked against quran.com from the user's links. Each is a Quranic reading item. 49:13 and 82:1 are also the Quranic "which form is this?" question for VI and VII, as II–IV did; 7:204 and 71:10 are commands, so like 3:160 they are for reading only. 1:5 is the Quranic version of a new present-tense step ("which form is this present?", نَسْتَعِينُ → Form X), and 67:1 is the Quranic version of a new unit-test step ("spot the form in context"), the unit's "tendencies, not rules" example; the Form VI explanation says so in one sentence. The text follows quran.com's simple script, in the app's learner spelling: a sukūn on every unvowelled ن (quran.com leaves it off before ف and ص, as in انفَطَرَتْ) and عَلَى for عَلَىٰ, as PR A's أَنْزَلْنَاهُ did.
+- **QA's gated-step limit rises from 25 clicks to 40.** A `quiz` costs two clicks a question, so the unit test's 12 questions alone need 23. The emphasis walk now expects at least 12 `b1-u1` lessons.
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u1`, which shipped in M21 batches 11–12 ([m21b11-12_b1_derived_verb_forms_recovery_scope.md](m21b11-12_b1_derived_verb_forms_recovery_scope.md)). The number is m28b9 because m28b8 stays reserved for the three B2 skill units. It reuses all the m28 machinery: the payload selector, per-track `variants`, track-tagged reading items, the dual-label convention and `cloze`/`match`/`build`.
 
 ---
@@ -117,7 +124,7 @@ Choices worth noting:
   | اِسْتَغْفَرَ | أَسْتَغْفِرُ اللهَ. | I ask God's forgiveness. |
 
   اِنْفَطَرَ's only example would be its verse (below).
-- **Qurʾānic verse candidates, one per form.** The II–V verses were **checked against a muṣḥaf by the user on 2026-12-19** and are built in PR A; VI–X are **pending that check**. They were chosen because each verse's verb *is* the form being taught. Fragments are marked; every one is shown whole as cited:
+- **Qurʾānic verse candidates, one per form.** The II–V verses were **checked against a muṣḥaf by the user on 2026-12-19** and are built in PR A; VI–X and both extras were **checked against quran.com from the user's links on 2026-12-19** and are built in PR B. They were chosen because each verse's verb *is* the form being taught. Fragments are marked; every one is shown whole as cited:
 
   | Form | Ref | Text | The form |
   |---|---|---|---|
@@ -184,7 +191,7 @@ None by default, matching the user's choice in m28b7 (§10.7). The natural one, 
 
 ## 6. Schema & engine
 
-**No runtime change.** `variants`, `match`, `cloze`, `build`, `practice-choice`, track-tagged reading items and the `quiz` step all exist in `index.html` and are routed by `stepRenderers`/`exerciseTypes`.
+**No runtime change** in the scope as approved; §12 adds three small opt-in audio options and review audio, at the user's request. `variants`, `match`, `cloze`, `build`, `practice-choice`, track-tagged reading items and the `quiz` step all exist in `index.html` and are routed by `stepRenderers`/`exerciseTypes`.
 
 **One tooling-only addition:** this is the **first authored use of the `quiz` step** (it is in `STEP_TYPES`, but no `content/lessons/*.json` uses it). `tools/build-content.js` gets a shape check for it: a non-empty `questions[]`, each with `prompt` and `options`, exactly one `correct`, and an optional `_objectId` that must resolve to a learning object, so exam answers are logged against the right object. The check is additive and touches no existing lesson.
 
@@ -244,3 +251,33 @@ There are two PRs, so the Arabic to verify comes in two manageable halves. Each 
 - **Audio.** The 25 new verbs and the new sentences use the existing synthesized-audio fallback (the same tier-1 recording gap as every B1 batch). The audio system itself is untouched.
 - **First authored `quiz` use.** A renderer that no lesson has used before may show layout or a11y issues in both themes; the a11y audit and a QA walk cover it.
 - **Scope creep.** Verbal nouns and participles of derived forms are the obvious next ask; they belong to `b1-u3`, as a follow-up batch.
+
+## 12. Audio on every Arabic prompt (added 2026-12-19, PR B)
+
+**Why.** The user asked on 2026-12-19: "in this stage the students are beginners so lessons and exercises and quiz and flashcards be with Audios not read only". Before this, only the reading cards in `b1-u1` could be heard. Every question, match, gap and spelling step was silent.
+
+**In content: every `b1-u1` lesson, no engine change.**
+- **Multiple-choice questions** (`choice` and every variant, `practice-choice`, `quiz`): every Arabic prompt carries `audioText`, which `renderMCQ` already renders as a Listen / Slower control. A prompt that pairs two words with "·" or "←" is spoken with a pause in between.
+- **Questions with Arabic choices but no Arabic prompt** (8 of them): `audioText` reads the choices in the order shown. Tapping a choice answers it, so a choice can't double as a play button.
+- **Spelling (`build`):** every item carries `audio`, which the build renderer already supports (M20-B5's dictation control). Learners hear the word, then spell it.
+
+**In the engine: three opt-in options, additive.** A lesson without the flag renders exactly as before.
+- `match` with `speakTiles: true`: tapping an Arabic tile also speaks it.
+- `cloze` with `listenAfter: true`: once the gap is answered, a Listen control plays the whole sentence with the correct word. It never appears before the answer, because the audio would give the gap away.
+- `explain` with `previewAudio: true`: each preview symbol becomes a button that speaks it, with the hint "🔊 Tap a word to hear it". Each button is at least 44 × 44 px, with contrast of 6.3:1 (light) and 5.6:1 (dark).
+
+**Review cards.** This change applies app-wide. Review is where a word or sentence comes back, so:
+- word cards and sentence cards carry `audioText`;
+- a word's spelling card carries `audio`;
+- a gap card carries `listenAfter`.
+
+Letter, mark and syllable cards stay silent: their question is "How is this read?", which the audio would answer. Lessons that `fromObjectives` generates are unchanged.
+
+**Flashcards.** The Flashcards view is M14's frozen 46-word starter deck (M14 invariants I6/I7, and the Vocabulary Quiz reads the same deck). No `b1-u1` verb is in it. That deck already speaks its cards (🔊). Growing it to the later units' words is a product decision with its own scope, not part of this PR. Until then, review is where this unit's words come back, and it now speaks them. *(Since then, M14.3 (#88) grows the deck with the learner: finishing a `b1-u1` lesson adds its verbs, and each card speaks with 🔊. See [m14.3_flashcards_deck_growth_scope.md](m14.3_flashcards_deck_growth_scope.md).)*
+
+**Invariants.** `buildAudioControl()` and `playArabicAudio()` are only called, never changed. Audio stays honest: every control shows its 🔈 Synthesized / 🎙️ Recorded tag. Nothing new is fetched. Verse audio is the same synthesized voice the reading cards already used, labelled as such; it is not a recitation.
+
+**QA.** Two new checks.
+- Every Arabic prompt in `b1-u1` has its audio field, under every emphasis. The present-tense lesson and Form VI are rendered with `playArabicAudio` stubbed, to confirm what each control plays.
+- Review word and sentence cards carry audio, and letter cards stay silent.
+

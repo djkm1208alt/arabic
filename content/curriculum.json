@@ -264,7 +264,7 @@
       "level": "B1",
       "order": 1,
       "title": "Derived Verb Forms II–X",
-      "blurb": "Forms II through VIII and X, one at a time, and their meaning tendencies — a mix of verbs you already knew and a few chosen to fit naturally beside them. Form IX (colours and physical defects) is rare enough to stay ahead, past B1.",
+      "blurb": "Forms II through VIII and X, one at a time: their shapes, meaning tendencies and present tense, in everyday and Quranic Arabic. With a checkpoint after Form V, one root in many forms, and a unit test. Form IX (colours and physical defects) is rare enough to stay ahead, past B1.",
       "skills": [
         "grammar",
         "vocabulary"
@@ -2240,7 +2240,7 @@
       "unitId": "b1-u1",
       "order": 6,
       "title": "Derived Verb Forms — Form VI (تَفَاعَلَ)",
-      "blurb": "تَ added to Form III's own pattern, in the new word تَكَاتَبَ (\"to correspond\") — Form VI's reciprocal meaning tendency.",
+      "blurb": "تَ on Form III's long ā, already in تَكَاتَبَ (\"to write to each other\") — actions done to or with each other: تَعَاوَنَ الطُّلَّابُ, \"the students cooperated\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2248,19 +2248,32 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-33",
+        "gr:form-vi",
         "gr:derived-verb-forms",
-        "txt:gram-form6-takataba"
+        "lex:ver-33",
+        "lex:ver-56",
+        "lex:ver-58",
+        "lex:ver-57",
+        "txt:gram-form6-takataba",
+        "txt:gram-form6-tabadala",
+        "txt:gram-form6-taawana",
+        "txt:gram-form6-taarafa",
+        "txt:quran-hujurat-13-form6",
+        "txt:quran-mulk-1-form6"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-vi"
+      "source": "steps:b1-derived-forms-vi",
+      "fr": {
+        "title": "Formes verbales dérivées — forme VI (تَفَاعَلَ)",
+        "blurb": "تَ sur le ā long de la forme III, déjà dans تَكَاتَبَ (« s'écrire ») — des actions faites l'un à l'autre : تَعَاوَنَ الطُّلَّابُ, « les étudiants ont coopéré »."
+      }
     },
     {
       "id": "b1-derived-forms-vii",
       "unitId": "b1-u1",
       "order": 7,
       "title": "Derived Verb Forms — Form VII (اِنْفَعَلَ)",
-      "blurb": "The اِنْ-prefix pattern, in the new pair اِنْفَتَحَ/اِنْغَلَقَ (\"to open/close by itself\") — Form VII never takes an object or names a doer.",
+      "blurb": "اِنْ in front, already in اِنْفَتَحَ (\"to open, by itself\") — the subject undergoes the action, with no object and no named doer: اِنْكَسَرَ الْقَلَمُ, \"the pen broke\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2268,20 +2281,31 @@
         "reading"
       ],
       "objectives": [
+        "gr:form-vii",
+        "gr:derived-verb-forms",
         "lex:ver-31",
         "lex:ver-32",
-        "gr:derived-verb-forms",
-        "txt:gram-form7-infataha"
+        "lex:ver-59",
+        "lex:ver-60",
+        "txt:gram-form7-infataha",
+        "txt:gram-form7-inkasara",
+        "txt:gram-form7-insarafa",
+        "txt:quran-infitar-1-form7",
+        "lex:ver-67"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-vii"
+      "source": "steps:b1-derived-forms-vii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme VII (اِنْفَعَلَ)",
+        "blurb": "اِنْ devant, déjà dans اِنْفَتَحَ (« s'ouvrir ») — le sujet subit l'action, sans objet ni auteur nommé : اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé »."
+      }
     },
     {
       "id": "b1-derived-forms-viii",
       "unitId": "b1-u1",
       "order": 8,
       "title": "Derived Verb Forms — Form VIII (اِفْتَعَلَ)",
-      "blurb": "A ت infixed after the first root letter, already sitting in اِشْتَرَى (\"to buy\") — Form VIII's middle-voice/reflexive meaning tendency.",
+      "blurb": "A ت right after the first root letter, already in اِشْتَرَى (\"to buy\") — often doing something on purpose: سَمِعَ \"to hear\" → اِسْتَمَعَ \"to listen\". Plus its two traps, اِنْتَظَرَ and اِسْتَمَعَ.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2289,19 +2313,31 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-23",
+        "gr:form-viii",
         "gr:derived-verb-forms",
-        "txt:gram-form8-ishtara"
+        "lex:ver-23",
+        "lex:ver-61",
+        "lex:ver-63",
+        "lex:ver-62",
+        "txt:gram-form8-ishtara",
+        "txt:gram-form8-intazara",
+        "txt:gram-form8-istamaa",
+        "txt:gram-form8-ihtada",
+        "txt:quran-araf-204-form8"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-viii"
+      "source": "steps:b1-derived-forms-viii",
+      "fr": {
+        "title": "Formes verbales dérivées — forme VIII (اِفْتَعَلَ)",
+        "blurb": "Un ت juste après la première lettre radicale, déjà dans اِشْتَرَى (« acheter ») — souvent faire quelque chose exprès : سَمِعَ « entendre » → اِسْتَمَعَ « écouter ». Avec ses deux pièges, اِنْتَظَرَ et اِسْتَمَعَ."
+      }
     },
     {
       "id": "b1-derived-forms-x",
       "unitId": "b1-u1",
       "order": 9,
       "title": "Derived Verb Forms — Form X (اِسْتَفْعَلَ)",
-      "blurb": "The اِسْتَ-prefix pattern, already sitting in اِسْتَيْقَظَ (\"to wake up\") — Form X's \"seek/consider X\" meaning tendency, and a closing review across all eight forms taught so far.",
+      "blurb": "اِسْتَ in front, already in اِسْتَيْقَظَ (\"to wake up\") — often seeking or making use of: اِسْتَغْفَرَ \"to ask forgiveness\", اِسْتَعْمَلَ \"to use\".",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2309,12 +2345,24 @@
         "reading"
       ],
       "objectives": [
-        "lex:ver-13",
+        "gr:form-x",
         "gr:derived-verb-forms",
-        "txt:gram-form10-istayqaza"
+        "lex:ver-13",
+        "lex:ver-64",
+        "lex:ver-66",
+        "lex:ver-65",
+        "txt:gram-form10-istayqaza",
+        "txt:gram-form10-istamala",
+        "txt:gram-form10-istaqbala",
+        "txt:gram-form10-istaghfara",
+        "txt:quran-nuh-10-form10"
       ],
       "status": "available",
-      "source": "steps:b1-derived-forms-x"
+      "source": "steps:b1-derived-forms-x",
+      "fr": {
+        "title": "Formes verbales dérivées — forme X (اِسْتَفْعَلَ)",
+        "blurb": "اِسْتَ devant, déjà dans اِسْتَيْقَظَ (« se réveiller ») — souvent chercher ou faire usage de : اِسْتَغْفَرَ « demander pardon », اِسْتَعْمَلَ « utiliser »."
+      }
     },
     {
       "id": "b1-derived-forms-checkpoint",
@@ -2340,6 +2388,102 @@
       "fr": {
         "title": "Point d'étape — formes verbales dérivées II à V",
         "blurb": "Distinguer les formes II à V au premier coup d'œil et choisir la bonne dans une phrase : 8 questions, une série d'associations et deux phrases."
+      }
+    },
+    {
+      "id": "b1-derived-forms-root-families",
+      "unitId": "b1-u1",
+      "order": 10,
+      "title": "Derived Verb Forms — One Root, Many Forms",
+      "blurb": "One root poured into several forms — عِلْم, عَلَّمَ, تَعَلَّمَ — so a new verb on a root you know is half-read already.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:derived-verb-forms",
+        "gr:root-pattern",
+        "lex:sch-26",
+        "lex:ver-45",
+        "lex:ver-53",
+        "lex:sch-02",
+        "lex:ver-10",
+        "lex:wrk-11",
+        "lex:ver-64",
+        "lex:ver-44",
+        "lex:ver-51"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-forms-root-families",
+      "fr": {
+        "title": "Formes verbales dérivées — une racine, plusieurs formes",
+        "blurb": "Une racine coulée dans plusieurs formes — عِلْم, عَلَّمَ, تَعَلَّمَ — si bien qu'un nouveau verbe sur une racine connue est déjà à moitié lu."
+      }
+    },
+    {
+      "id": "b1-derived-forms-present",
+      "unitId": "b1-u1",
+      "order": 11,
+      "title": "Derived Verb Forms — The Present Tense",
+      "blurb": "Three present-tense shapes for eight forms: yu- for II–IV, ya- then تَ for V–VI, and ya- with the اِ dropped for VII, VIII and X.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "writing",
+        "reading"
+      ],
+      "objectives": [
+        "gr:present-tense",
+        "gr:derived-verb-forms",
+        "gr:form-ii",
+        "gr:form-iii",
+        "gr:form-iv",
+        "gr:form-v",
+        "gr:form-vi",
+        "gr:form-vii",
+        "gr:form-viii",
+        "gr:form-x",
+        "txt:quran-fatiha-5-form10"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-forms-present",
+      "fr": {
+        "title": "Formes verbales dérivées — le présent",
+        "blurb": "Trois formes de présent pour huit formes : yu- pour II à IV, ya- puis تَ pour V et VI, et ya- sans le اِ pour VII, VIII et X."
+      }
+    },
+    {
+      "id": "b1-derived-forms-unit-test",
+      "unitId": "b1-u1",
+      "order": 12,
+      "title": "Unit Test — Derived Verb Forms II to X",
+      "blurb": "All eight forms: 12 questions, a form to spot in context, past and present pairs, two sentences and a word to spell. No pass mark; every answer feeds your review.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading",
+        "writing"
+      ],
+      "objectives": [
+        "gr:form-ii",
+        "gr:form-iii",
+        "gr:form-iv",
+        "gr:form-v",
+        "gr:form-vi",
+        "gr:form-vii",
+        "gr:form-viii",
+        "gr:form-x",
+        "gr:derived-verb-forms",
+        "gr:present-tense"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-forms-unit-test",
+      "fr": {
+        "title": "Test de l'unité — formes verbales dérivées II à X",
+        "blurb": "Les huit formes : 12 questions, une forme à repérer en contexte, des paires passé-présent, deux phrases et un mot à écrire. Pas de note minimale ; chaque réponse alimente vos révisions."
       }
     },
     {

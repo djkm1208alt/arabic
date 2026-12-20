@@ -4,54 +4,467 @@
   "curriculumLessonId": "b1-derived-forms-vii",
   "title": "Derived Verb Forms — Form VII (اِنْفَعَلَ)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["lex:ver-31", "lex:ver-32", "gr:derived-verb-forms", "txt:gram-form7-infataha"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:form-vii",
+    "gr:derived-verb-forms",
+    "lex:ver-31",
+    "lex:ver-32",
+    "lex:ver-59",
+    "lex:ver-60",
+    "txt:gram-form7-infataha",
+    "txt:gram-form7-inkasara",
+    "txt:gram-form7-insarafa",
+    "txt:quran-infitar-1-form7",
+    "lex:ver-67"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Formes verbales dérivées — forme VII (اِنْفَعَلَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "No one did it",
+      "title": "It happened: Form VII",
       "body": [
-        "Form VII's signature is اِنْ prefixed to the root, giving the shape اِنْفَعَلَ.",
-        "Two new words share this pattern: اِنْفَتَحَ (\"to open, by itself\") and اِنْغَلَقَ (\"to close, by itself\") — the passive/reflexive counterparts of the already-known فَتَحَ and أَغْلَقَ (\"to open/close [something]\"): اِنْفَتَحَ الْبَابُ فَجْأَةً, \"the door opened suddenly,\" present tense يَنْفَتِحُ.",
-        "Form VII is the odd one out: it is intransitive — it never takes an object, and it never names a doer. Its subject undergoes the action: a door اِنْفَتَحَ, with no one named as opening it. (The subject is often a thing, but a person is possible too: اِنْصَرَفَ الطُّلَّابُ, \"the students left.\") That's exactly why اِنْفَتَحَ/اِنْغَلَقَ pair so naturally with the sentences you already know — فَتَحَ الرَّجُلُ الْبَابَ (\"the man opened the door\") describes someone doing it, while اِنْفَتَحَ الْبَابُ (\"the door opened\") describes it just happening, with no one named as the doer."
+        "Form VII (اِنْفَعَلَ) → it happened, with no doer named. Its mark is اِنْ in front of the root: ك-س-ر → اِنْكَسَرَ \"to break, to get broken\". اِنْفَتَحَ and اِنْغَلَقَ (\"to open\" and \"to close\", by themselves) have the same shape.",
+        "Form VII is intransitive: it never takes an object and never names a doer. Its subject undergoes the action. Compare كَسَرَ الْوَلَدُ الْقَلَمَ, \"the boy broke the pen\" (Form I: a doer and an object), with اِنْكَسَرَ الْقَلَمُ, \"the pen broke\" (Form VII: no doer). The subject is often a thing, but it can be a person: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
+        "In the present the اِ drops and the verb opens on ya-, with a kasra before the last letter: اِنْكَسَرَ → يَنْكَسِرُ, اِنْصَرَفَ → يَنْصَرِفُ. One trap: not every verb that starts with اِنْ is Form VII. In اِنْتَظَرَ (\"to wait\") the ن is a root letter (ن-ظ-ر), and the ت after it marks Form VIII — the next lesson."
       ],
-      "previewSymbols": ["اِنْفَتَحَ", "اِنْغَلَقَ", "اِنْفَعَلَ"]
+      "fr": {
+        "title": "C'est arrivé : la forme VII",
+        "body": [
+          "Forme VII (اِنْفَعَلَ) → c'est arrivé, sans auteur nommé. Sa marque : اِنْ devant la racine : ك-س-ر → اِنْكَسَرَ « se casser ». اِنْفَتَحَ et اِنْغَلَقَ (« s'ouvrir » et « se fermer », tout seuls) ont la même forme.",
+          "La forme VII est intransitive : elle ne prend jamais de complément d'objet et ne nomme jamais d'auteur. Son sujet subit l'action. Comparez كَسَرَ الْوَلَدُ الْقَلَمَ, « le garçon a cassé le stylo » (forme I : un auteur et un objet), avec اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé » (forme VII : pas d'auteur). Le sujet est souvent une chose, mais ce peut être une personne : اِنْصَرَفَ الطُّلَّابُ, « les étudiants sont partis ».",
+          "Au présent, le اِ disparaît et le verbe commence par ya-, avec une kasra avant la dernière lettre : اِنْكَسَرَ → يَنْكَسِرُ, اِنْصَرَفَ → يَنْصَرِفُ. Un piège : tout verbe qui commence par اِنْ n'est pas à la forme VII. Dans اِنْتَظَرَ (« attendre »), le ن est une lettre radicale (ن-ظ-ر), et le ت qui le suit marque la forme VIII — la leçon suivante."
+        ]
+      },
+      "previewSymbols": [
+        "اِنْفَعَلَ",
+        "اِنْكَسَرَ",
+        "اِنْصَرَفَ",
+        "يَنْكَسِرُ"
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Form VII in one sentence",
-      "intro": "Read the sentence, then check what marks it as Form VII. Tap 🔊 to hear it.",
-      "fromObjectives": true
+      "title": "Form VII in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here starts with اِنْ, and no sentence names who did it.",
+      "fr": {
+        "title": "La forme VII en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici commence par اِنْ, et aucune phrase ne nomme qui l'a fait."
+      },
+      "items": [
+        {
+          "arabic": "اِنْفَتَحَ الْبَابُ فَجْأَةً",
+          "translit": "infataḥa l-bābu fajʾatan",
+          "english": "The door opened suddenly.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "اِنْكَسَرَ الْقَلَمُ",
+          "translit": "inkasara l-qalamu",
+          "english": "The pen broke.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "اِنْكَسَرَتِ النَّافِذَةُ",
+          "translit": "inkasarati n-nāfidhatu",
+          "english": "The window broke.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "اِنْصَرَفَ الطُّلَّابُ بَعْدَ الدَّرْسِ",
+          "translit": "inṣarafa ṭ-ṭullābu baʿda d-darsi",
+          "english": "The students left after the lesson.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "اِنْصَرَفَ الْمُؤْمِنُونَ بَعْدَ الصَّلَاةِ",
+          "translit": "inṣarafa l-muʾminūna baʿda ṣ-ṣalāti",
+          "english": "The believers left after the prayer.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "اِنْفَتَحَ بَابُ الْمَسْجِدِ",
+          "translit": "infataḥa bābu l-masjidi",
+          "english": "The door of the mosque opened.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِذَا السَّمَاءُ انْفَطَرَتْ",
+          "translit": "idhā s-samāʾu nfaṭarat",
+          "english": "When the sky splits apart… (Qur'an 82:1)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Which form is this?",
+      "fr": {
+        "title": "Quelle forme est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:form-vii"
+        ],
+        "prompt": "Which form is this verb?",
+        "fr": {
+          "prompt": "À quelle forme ce verbe appartient-il ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "اِنْكَسَرَ",
+            "options": [
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": false
+              }
+            ],
+            "explanation": "اِنْكَسَرَ puts اِنْ in front of the root ك-س-ر — Form VII: the thing broke, and no one is named as breaking it.",
+            "fr": {
+              "explanation": "اِنْكَسَرَ place اِنْ devant la racine ك-س-ر — forme VII : la chose s'est cassée, et personne n'est nommé comme l'ayant cassée."
+            },
+            "audioText": "اِنْكَسَرَ"
+          },
+          "quranic": {
+            "arabicPrompt": "إِذَا السَّمَاءُ انْفَطَرَتْ",
+            "prompt": "Which form is انْفَطَرَتْ (\"split apart\") in this verse?",
+            "options": [
+              {
+                "label": "Form IV — أَفْعَلَ"
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": true
+              },
+              {
+                "label": "Form VIII — اِفْتَعَلَ"
+              }
+            ],
+            "explanation": "انْفَطَرَتْ is اِنْفَطَرَ with -at for the feminine السَّمَاءُ, \"the sky\". It puts اِنْ in front of the root ف-ط-ر, so it is Form VII: the sky splits apart, and no one is named as splitting it. In the verse its اِ is silent, joined to the word before.",
+            "fr": {
+              "prompt": "À quelle forme appartient انْفَطَرَتْ (« s'est fendu ») dans ce verset ?",
+              "explanation": "انْفَطَرَتْ, c'est اِنْفَطَرَ avec -at pour le féminin السَّمَاءُ, « le ciel ». Il place اِنْ devant la racine ف-ط-ر : c'est la forme VII. Le ciel se fend, et personne n'est nommé comme le fendant. Dans le verset, son اِ est muet, lié au mot précédent."
+            },
+            "audioText": "إِذَا السَّمَاءُ انْفَطَرَتْ"
+          },
+          "both": {
+            "arabicPrompt": "اِنْصَرَفَ",
+            "options": [
+              {
+                "label": "Form X — اِسْتَفْعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VI — تَفَاعَلَ",
+                "correct": false
+              },
+              {
+                "label": "Form VII — اِنْفَعَلَ",
+                "correct": true
+              }
+            ],
+            "explanation": "اِنْصَرَفَ puts اِنْ in front of the root ص-ر-ف — Form VII. Its subject can be a person: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
+            "fr": {
+              "explanation": "اِنْصَرَفَ place اِنْ devant la racine ص-ر-ف — forme VII. Son sujet peut être une personne : اِنْصَرَفَ الطُّلَّابُ, « les étudiants sont partis »."
+            },
+            "audioText": "اِنْصَرَفَ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs and meanings",
+      "fr": {
+        "title": "Verbes et sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:form-vii"
+        ],
+        "prompt": "Match each verb to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "اِنْكَسَرَ",
+                "b": "to break, to get broken",
+                "objectId": "lex:ver-59"
+              },
+              {
+                "a": "اِنْغَلَقَ",
+                "b": "to close (by itself)",
+                "objectId": "lex:ver-32"
+              },
+              {
+                "a": "تَبَادَلَ",
+                "b": "to exchange",
+                "objectId": "lex:ver-56"
+              },
+              {
+                "a": "أَخْبَرَ",
+                "b": "to inform, to tell",
+                "objectId": "lex:ver-50"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "اِنْصَرَفَ",
+                "b": "to leave, to go away",
+                "objectId": "lex:ver-60"
+              },
+              {
+                "a": "اِنْفَتَحَ",
+                "b": "to open (by itself)",
+                "objectId": "lex:ver-31"
+              },
+              {
+                "a": "تَعَارَفَ",
+                "b": "to get to know one another",
+                "objectId": "lex:ver-57"
+              },
+              {
+                "a": "اِنْفَطَرَ",
+                "b": "to split apart",
+                "objectId": "lex:ver-67"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "اِنْصَرَفَ",
+                "b": "to leave, to go away",
+                "objectId": "lex:ver-60"
+              },
+              {
+                "a": "اِنْفَتَحَ",
+                "b": "to open (by itself)",
+                "objectId": "lex:ver-31"
+              },
+              {
+                "a": "تَعَاوَنَ",
+                "b": "to cooperate",
+                "objectId": "lex:ver-58"
+              },
+              {
+                "a": "عَلَّمَ",
+                "b": "to teach (someone)",
+                "objectId": "lex:ver-45"
+              }
+            ]
+          }
+        },
+        "speakTiles": true
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A doer, or no doer?",
+      "fr": {
+        "title": "Un auteur, ou pas d'auteur ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:form-vii",
+        "objectIds": [
+          "gr:form-vii"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "No one is named as breaking it. Choose the verb.",
+            "before": "",
+            "after": " الْقَلَمُ",
+            "options": [
+              "كَسَرَ",
+              "اِنْكَسَرَ"
+            ],
+            "answer": "اِنْكَسَرَ",
+            "fr": {
+              "prompt": "Personne n'est nommé comme l'ayant cassé. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "The door opened by itself. Choose the verb.",
+            "before": "",
+            "after": " بَابُ الْمَسْجِدِ",
+            "options": [
+              "اِنْفَتَحَ",
+              "فَتَحَ"
+            ],
+            "answer": "اِنْفَتَحَ",
+            "fr": {
+              "prompt": "La porte s'est ouverte toute seule. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The man did it to the door. Choose the verb.",
+            "before": "",
+            "after": " الرَّجُلُ الْبَابَ",
+            "options": [
+              "اِنْفَتَحَ",
+              "فَتَحَ"
+            ],
+            "answer": "فَتَحَ",
+            "fr": {
+              "prompt": "L'homme l'a fait à la porte. Choisissez le verbe."
+            }
+          }
+        },
+        "listenAfter": true
+      }
     },
     {
       "type": "practice-choice",
-      "title": "No one did it",
-      "arabicPrompt": "اِنْفَتَحَ الْبَابُ فَجْأَةً",
-      "prompt": "اِنْفَتَحَ الْبَابُ فَجْأَةً — who opened the door?",
+      "title": "Meaning tendency",
+      "arabicPrompt": "فَتَحَ الرَّجُلُ الْبَابَ ← اِنْفَتَحَ الْبَابُ",
+      "prompt": "What does Form VII do to the sentence?",
       "options": [
-        { "label": "No one is named — it just happened", "correct": true },
-        { "label": "الرَّجُلُ (the man)", "correct": false },
-        { "label": "The sentence doesn't say, but someone must have", "correct": false }
+        {
+          "label": "It makes the action shared between two people",
+          "correct": false
+        },
+        {
+          "label": "It removes the doer and the object: the door simply opened",
+          "correct": true
+        },
+        {
+          "label": "It adds a second object",
+          "correct": false
+        }
       ],
-      "explanation": "Form VII (اِنْفَعَلَ) describes something undergoing an action, not someone performing one — that's the whole point of the pattern, not a gap in the sentence."
+      "explanation": "Form VII takes away the doer and the object: the subject, الْبَابُ, undergoes the action. A shared action is Form VI's tendency.",
+      "_objectId": "gr:form-vii",
+      "_skill": "grammar",
+      "fr": {
+        "title": "Tendance de sens",
+        "prompt": "Que fait la forme VII à la phrase ?",
+        "explanation": "La forme VII supprime l'auteur et l'objet : le sujet, الْبَابُ, subit l'action. Une action partagée, c'est la tendance de la forme VI."
+      },
+      "audioText": "فَتَحَ الرَّجُلُ الْبَابَ، اِنْفَتَحَ الْبَابُ"
     },
     {
-      "type": "practice-choice",
-      "title": "Spot the pattern",
-      "arabicPrompt": "اِنْفَتَحَ / اِنْغَلَقَ",
-      "prompt": "Both verbs start with اِنْ. Which form is that?",
-      "options": [
-        { "label": "Form VII — اِنْفَعَلَ", "correct": true },
-        { "label": "Form VIII — اِفْتَعَلَ", "correct": false },
-        { "label": "Form IV — أَفْعَلَ", "correct": false }
-      ],
-      "explanation": "اِنْفَعَلَ prefixes اِنْ to the root — Form VIII instead infixes a ت after the first root letter, and Form IV prefixes a bare أَ with no ن."
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Bilan de la leçon"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "اِنْكَسَرَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يَكْسِرُ",
+              "correct": false
+            },
+            {
+              "label": "يُنْكَسِرُ",
+              "correct": false
+            },
+            {
+              "label": "يَنْكَسِرُ",
+              "correct": true
+            }
+          ],
+          "explanation": "The اِ drops and the present opens on ya-, with a kasra before the last letter: يَنْكَسِرُ. يَكْسِرُ is Form I, \"he breaks (something)\".",
+          "_objectId": "gr:form-vii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Le اِ disparaît et le présent commence par ya-, avec une kasra avant la dernière lettre : يَنْكَسِرُ. يَكْسِرُ est la forme I, « il casse (quelque chose) »."
+          },
+          "audioText": "اِنْكَسَرَ"
+        },
+        {
+          "prompt": "Which sentence is correct Arabic?",
+          "options": [
+            {
+              "label": "اِنْكَسَرَ الْوَلَدُ الْقَلَمَ",
+              "correct": false
+            },
+            {
+              "label": "اِنْكَسَرَ الْقَلَمُ",
+              "correct": true
+            },
+            {
+              "label": "اِنْكَسَرَ الْقَلَمَ الْوَلَدُ",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VII never takes an object or names a doer: اِنْكَسَرَ الْقَلَمُ, \"the pen broke\". To name the boy, use Form I: كَسَرَ الْوَلَدُ الْقَلَمَ.",
+          "_objectId": "gr:form-vii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle phrase est correcte en arabe ?",
+            "explanation": "La forme VII ne prend jamais d'objet et ne nomme jamais d'auteur : اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé ». Pour nommer le garçon, on emploie la forme I : كَسَرَ الْوَلَدُ الْقَلَمَ."
+          },
+          "audioText": "اِنْكَسَرَ الْوَلَدُ الْقَلَمَ، اِنْكَسَرَ الْقَلَمُ، اِنْكَسَرَ الْقَلَمَ الْوَلَدُ"
+        },
+        {
+          "arabicPrompt": "تَبَادَلْنَا الْكُتُبَ",
+          "prompt": "Which form is the verb, and what does it add?",
+          "options": [
+            {
+              "label": "Form VI — the action goes both ways",
+              "correct": true
+            },
+            {
+              "label": "Form V — the action turns back on us",
+              "correct": false
+            },
+            {
+              "label": "Form VII — no one is named",
+              "correct": false
+            }
+          ],
+          "explanation": "تَبَادَلْنَا is Form VI (تَ + a long ā): we gave each other books, the action going both ways.",
+          "_objectId": "gr:form-vi",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme est le verbe, et qu'ajoute-t-elle ?",
+            "explanation": "تَبَادَلْنَا est à la forme VI (تَ + un ā long) : nous nous sommes donné des livres, l'action allant dans les deux sens."
+          },
+          "audioText": "تَبَادَلْنَا الْكُتُبَ"
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "Six forms down",
-      "message": "Form VII — اِنْ prefixed, no object and no named doer. Two more forms to go.",
-      "finishLabel": "Continue"
+      "message": "Form VII — اِنْ in front: the subject undergoes the action, with no object and no named doer: اِنْكَسَرَ الْقَلَمُ. Next is Form VIII, whose ت sits inside the root.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Six formes acquises",
+        "message": "Forme VII — اِنْ devant : le sujet subit l'action, sans objet ni auteur nommé : اِنْكَسَرَ الْقَلَمُ. Ensuite vient la forme VIII, dont le ت se place à l'intérieur de la racine.",
+        "finishLabel": "Continuer"
+      }
     }
   ]
 }

@@ -1,0 +1,760 @@
+{
+  "id": "b1-derived-forms-unit-test",
+  "unitId": "b1-u1",
+  "curriculumLessonId": "b1-derived-forms-unit-test",
+  "title": "Unit Test — Derived Verb Forms II to X",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading",
+    "writing"
+  ],
+  "objectives": [
+    "gr:form-ii",
+    "gr:form-iii",
+    "gr:form-iv",
+    "gr:form-v",
+    "gr:form-vi",
+    "gr:form-vii",
+    "gr:form-viii",
+    "gr:form-x",
+    "gr:derived-verb-forms",
+    "gr:present-tense"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test de l'unité — formes verbales dérivées II à X"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The unit test",
+      "body": [
+        "All eight forms in one test: 12 questions, one form to spot in context, then past and present pairs, two sentences and one word to spell.",
+        "Two questions use verbs you haven't met. Read their shape: the form tells you what you need.",
+        "There is no pass mark and nothing locks. Every answer goes to your review queue, so any form you miss comes back."
+      ],
+      "fr": {
+        "title": "Le test de l'unité",
+        "body": [
+          "Les huit formes en un seul test : 12 questions, une forme à repérer en contexte, puis des paires passé-présent, deux phrases et un mot à écrire.",
+          "Deux questions emploient des verbes que vous n'avez pas encore vus. Lisez leur forme : elle vous dit ce qu'il faut savoir.",
+          "Il n'y a pas de note minimale et rien n'est verrouillé. Chaque réponse va dans votre file de révision, donc toute forme manquée reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "فَعَّلَ",
+        "تَفَاعَلَ",
+        "اِفْتَعَلَ",
+        "اِسْتَفْعَلَ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test de l'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "اِنْتَظَرَ",
+          "prompt": "Which form is this verb? Find the root first.",
+          "options": [
+            {
+              "label": "Form VII",
+              "correct": false
+            },
+            {
+              "label": "Form VIII",
+              "correct": true
+            },
+            {
+              "label": "Form X",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VIII. The root is ن-ظ-ر, so the ن is a root letter, and the ت after it is the Form VIII mark. It only looks like Form VII.",
+          "_objectId": "gr:form-viii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ? Trouvez d'abord la racine.",
+            "explanation": "Forme VIII. La racine est ن-ظ-ر, donc le ن est une lettre radicale, et le ت qui le suit est la marque de la forme VIII. Il ressemble seulement à la forme VII."
+          },
+          "audioText": "اِنْتَظَرَ"
+        },
+        {
+          "arabicPrompt": "تَكَلَّمَ · تَكَاتَبَ",
+          "prompt": "Both start with تَ. Which is Form VI?",
+          "options": [
+            {
+              "label": "Both",
+              "correct": false
+            },
+            {
+              "label": "تَكَلَّمَ",
+              "correct": false
+            },
+            {
+              "label": "تَكَاتَبَ",
+              "correct": true
+            }
+          ],
+          "explanation": "تَكَاتَبَ adds تَ to Form III's long ā — Form VI. تَكَلَّمَ adds تَ to Form II's doubled letter — Form V.",
+          "_objectId": "gr:form-vi",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Les deux commencent par تَ. Lequel est à la forme VI ?",
+            "explanation": "تَكَاتَبَ ajoute تَ au ā long de la forme III — forme VI. تَكَلَّمَ ajoute تَ à la lettre redoublée de la forme II — forme V."
+          },
+          "audioText": "تَكَلَّمَ، تَكَاتَبَ"
+        },
+        {
+          "arabicPrompt": "سَاعَدَ · دَرَّسَ",
+          "prompt": "Which of these is Form III?",
+          "options": [
+            {
+              "label": "سَاعَدَ — a long ā after the first letter",
+              "correct": true
+            },
+            {
+              "label": "دَرَّسَ — a doubled middle letter",
+              "correct": false
+            },
+            {
+              "label": "Both",
+              "correct": false
+            }
+          ],
+          "explanation": "سَاعَدَ has a long ā after its first letter — Form III. دَرَّسَ doubles its middle letter — Form II.",
+          "_objectId": "gr:form-iii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel est à la forme III ?",
+            "explanation": "سَاعَدَ a un ā long après sa première lettre — forme III. دَرَّسَ redouble sa lettre du milieu — forme II."
+          },
+          "audioText": "سَاعَدَ، دَرَّسَ"
+        },
+        {
+          "arabicPrompt": "أَرْسَلَ · اِسْتَقْبَلَ",
+          "prompt": "Which forms are these?",
+          "options": [
+            {
+              "label": "أَرْسَلَ is Form X; اِسْتَقْبَلَ is Form IV",
+              "correct": false
+            },
+            {
+              "label": "أَرْسَلَ is Form IV; اِسْتَقْبَلَ is Form VIII",
+              "correct": false
+            },
+            {
+              "label": "أَرْسَلَ is Form IV; اِسْتَقْبَلَ is Form X",
+              "correct": true
+            }
+          ],
+          "explanation": "أَرْسَلَ puts أَ in front of ر-س-ل — Form IV. اِسْتَقْبَلَ puts اِسْتَ in front of ق-ب-ل — Form X.",
+          "_objectId": "gr:form-x",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelles formes appartiennent-ils ?",
+            "explanation": "أَرْسَلَ place أَ devant ر-س-ل — forme IV. اِسْتَقْبَلَ place اِسْتَ devant ق-ب-ل — forme X."
+          },
+          "audioText": "أَرْسَلَ، اِسْتَقْبَلَ"
+        },
+        {
+          "arabicPrompt": "اِسْتَمَعَ",
+          "prompt": "Which form is this verb? Find the root first.",
+          "options": [
+            {
+              "label": "Form VIII",
+              "correct": true
+            },
+            {
+              "label": "Form X",
+              "correct": false
+            },
+            {
+              "label": "Form VII",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VIII. The root is س-م-ع, so the س is a root letter and only the ت was added. It only looks like Form X.",
+          "_objectId": "gr:form-viii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "À quelle forme ce verbe appartient-il ? Trouvez d'abord la racine.",
+            "explanation": "Forme VIII. La racine est س-م-ع, donc le س est une lettre radicale et seul le ت a été ajouté. Il ressemble seulement à la forme X."
+          },
+          "audioText": "اِسْتَمَعَ"
+        },
+        {
+          "arabicPrompt": "اِسْتَخْدَمَ",
+          "prompt": "You haven't met this verb. From its shape, which form is it?",
+          "options": [
+            {
+              "label": "Form VIII",
+              "correct": false
+            },
+            {
+              "label": "Form IV",
+              "correct": false
+            },
+            {
+              "label": "Form X",
+              "correct": true
+            }
+          ],
+          "explanation": "اِسْتَ in front of the root خ-د-م — Form X. (اِسْتَخْدَمَ means \"to use, to employ\".)",
+          "_objectId": "gr:form-x",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Vous n'avez pas encore vu ce verbe. D'après sa forme, à quelle forme appartient-il ?",
+            "explanation": "اِسْتَ devant la racine خ-د-م — forme X. (اِسْتَخْدَمَ signifie « employer, utiliser ».)"
+          },
+          "audioText": "اِسْتَخْدَمَ"
+        },
+        {
+          "arabicPrompt": "تَقَدَّمَ",
+          "prompt": "You haven't met this verb. From its shape, which form is it?",
+          "options": [
+            {
+              "label": "Form VI",
+              "correct": false
+            },
+            {
+              "label": "Form V",
+              "correct": true
+            },
+            {
+              "label": "Form II",
+              "correct": false
+            }
+          ],
+          "explanation": "تَ in front of a doubled middle letter (root ق-د-م) — Form V. (تَقَدَّمَ means \"to move forward, to advance\".)",
+          "_objectId": "gr:form-v",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Vous n'avez pas encore vu ce verbe. D'après sa forme, à quelle forme appartient-il ?",
+            "explanation": "تَ devant une lettre du milieu redoublée (racine ق-د-م) — forme V. (تَقَدَّمَ signifie « avancer, progresser ».)"
+          },
+          "audioText": "تَقَدَّمَ"
+        },
+        {
+          "arabicPrompt": "اِنْغَلَقَ",
+          "prompt": "What is its present tense?",
+          "options": [
+            {
+              "label": "يُغْلِقُ",
+              "correct": false
+            },
+            {
+              "label": "يَنْغَلِقُ",
+              "correct": true
+            },
+            {
+              "label": "يُنْغَلِقُ",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VII: the اِ drops and ya- takes its place — يَنْغَلِقُ. يُغْلِقُ is the present of Form IV أَغْلَقَ, \"he closes (something)\".",
+          "_objectId": "gr:form-vii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est son présent ?",
+            "explanation": "Forme VII : le اِ disparaît et ya- prend sa place — يَنْغَلِقُ. يُغْلِقُ est le présent de la forme IV أَغْلَقَ, « il ferme (quelque chose) »."
+          },
+          "audioText": "اِنْغَلَقَ"
+        },
+        {
+          "prompt": "Which form usually makes an action shared, done to each other?",
+          "options": [
+            {
+              "label": "Form V",
+              "correct": false
+            },
+            {
+              "label": "Form X",
+              "correct": false
+            },
+            {
+              "label": "Form VI",
+              "correct": true
+            }
+          ],
+          "explanation": "Form VI: تَعَاوَنَ, \"to help one another\"; تَبَادَلَ, \"to exchange\". Form V turns the action back on the subject; Form X often means seeking.",
+          "_objectId": "gr:form-vi",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle forme rend généralement une action partagée, faite l'un à l'autre ?",
+            "explanation": "La forme VI : تَعَاوَنَ, « s'aider les uns les autres » ; تَبَادَلَ, « échanger ». La forme V retourne l'action vers le sujet ; la forme X signifie souvent chercher."
+          }
+        },
+        {
+          "prompt": "Which form never takes an object and never names a doer?",
+          "options": [
+            {
+              "label": "Form VII",
+              "correct": true
+            },
+            {
+              "label": "Form IV",
+              "correct": false
+            },
+            {
+              "label": "Form II",
+              "correct": false
+            }
+          ],
+          "explanation": "Form VII: اِنْكَسَرَ الْقَلَمُ, \"the pen broke\". Forms II and IV usually do the opposite: they make someone do something, so they take objects.",
+          "_objectId": "gr:form-vii",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle forme ne prend jamais d'objet et ne nomme jamais d'auteur ?",
+            "explanation": "La forme VII : اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé ». Les formes II et IV font généralement l'inverse : elles font faire quelque chose à quelqu'un, donc elles prennent des objets."
+          }
+        },
+        {
+          "arabicPrompt": "اِسْتَعْمَلَ",
+          "prompt": "What is its root?",
+          "options": [
+            {
+              "label": "س-ت-ع",
+              "correct": false
+            },
+            {
+              "label": "س-ع-م",
+              "correct": false
+            },
+            {
+              "label": "ع-م-ل",
+              "correct": true
+            }
+          ],
+          "explanation": "ع-م-ل, as in عَمِلَ, \"to work, to do\". The اِسْتَ in front is the Form X mark, not part of the root.",
+          "_objectId": "gr:form-x",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle est sa racine ?",
+            "explanation": "ع-م-ل, comme dans عَمِلَ, « travailler, faire ». Le اِسْتَ devant est la marque de la forme X, pas une partie de la racine."
+          },
+          "audioText": "اِسْتَعْمَلَ"
+        },
+        {
+          "prompt": "Which of these is the present of a Form II, III or IV verb?",
+          "options": [
+            {
+              "label": "يَسْتَمِعُ",
+              "correct": false
+            },
+            {
+              "label": "يُرْسِلُ",
+              "correct": true
+            },
+            {
+              "label": "يَتَعَلَّمُ",
+              "correct": false
+            }
+          ],
+          "explanation": "يُرْسِلُ opens on yu- with a kasra before the last letter: the present of Form IV أَرْسَلَ. The presents of Forms V–X open on ya-.",
+          "_objectId": "gr:form-iv",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel est le présent d'un verbe de forme II, III ou IV ?",
+            "explanation": "يُرْسِلُ commence par yu- avec une kasra avant la dernière lettre : c'est le présent de la forme IV أَرْسَلَ. Les présents des formes V à X commencent par ya-."
+          },
+          "audioText": "يَسْتَمِعُ، يُرْسِلُ، يَتَعَلَّمُ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Spot the form in context",
+      "fr": {
+        "title": "Repérer la forme en contexte"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:derived-verb-forms"
+        ],
+        "prompt": "Which form is the verb?",
+        "fr": {
+          "prompt": "À quelle forme appartient le verbe ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "اِنْتَظَرْنَا الْحَافِلَةَ فِي الْمَحَطَّةِ",
+            "objectIds": [
+              "gr:form-viii"
+            ],
+            "prompt": "Which form is اِنْتَظَرْنَا in this sentence?",
+            "options": [
+              {
+                "label": "Form VII"
+              },
+              {
+                "label": "Form X"
+              },
+              {
+                "label": "Form VIII",
+                "correct": true
+              }
+            ],
+            "explanation": "اِنْتَظَرْنَا is اِنْتَظَرَ with نَا, \"we\". Its root is ن-ظ-ر, so the ت after the ن marks Form VIII.",
+            "fr": {
+              "prompt": "À quelle forme appartient اِنْتَظَرْنَا dans cette phrase ?",
+              "explanation": "اِنْتَظَرْنَا, c'est اِنْتَظَرَ avec نَا, « nous ». Sa racine est ن-ظ-ر : le ت après le ن marque la forme VIII."
+            },
+            "audioText": "اِنْتَظَرْنَا الْحَافِلَةَ فِي الْمَحَطَّةِ"
+          },
+          "quranic": {
+            "arabicPrompt": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+            "objectIds": [
+              "gr:form-vi"
+            ],
+            "prompt": "Which form is تَبَارَكَ in this verse?",
+            "options": [
+              {
+                "label": "Form III"
+              },
+              {
+                "label": "Form VI",
+                "correct": true
+              },
+              {
+                "label": "Form V"
+              }
+            ],
+            "explanation": "تَ in front and a long ā after the first root letter: Form VI, from ب-ر-ك, the root of بَارَكَ. Yet nothing here is done \"to each other\": تَبَارَكَ means \"blessed, exalted is\". The shape decides the form; the meaning is only a tendency.",
+            "fr": {
+              "prompt": "À quelle forme appartient تَبَارَكَ dans ce verset ?",
+              "explanation": "تَ devant et un ā long après la première lettre radicale : forme VI, de ب-ر-ك, la racine de بَارَكَ. Pourtant rien ici ne se fait « l'un à l'autre » : تَبَارَكَ signifie « béni, exalté soit ». La forme se reconnaît à sa structure ; le sens n'est qu'une tendance."
+            },
+            "audioText": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+          },
+          "both": {
+            "arabicPrompt": "اِسْتَمَعَ الطُّلَّابُ إِلَى الْمُعَلِّمِ",
+            "objectIds": [
+              "gr:form-viii"
+            ],
+            "prompt": "Which form is اِسْتَمَعَ in this sentence?",
+            "options": [
+              {
+                "label": "Form X"
+              },
+              {
+                "label": "Form VIII",
+                "correct": true
+              },
+              {
+                "label": "Form VII"
+              }
+            ],
+            "explanation": "Its root is س-م-ع, so the س belongs to the root and only the ت is added: Form VIII, not Form X.",
+            "fr": {
+              "prompt": "À quelle forme appartient اِسْتَمَعَ dans cette phrase ?",
+              "explanation": "Sa racine est س-م-ع : le س appartient à la racine et seul le ت est ajouté. C'est la forme VIII, pas la forme X."
+            },
+            "audioText": "اِسْتَمَعَ الطُّلَّابُ إِلَى الْمُعَلِّمِ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Past and present",
+      "fr": {
+        "title": "Passé et présent"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "prompt": "Match each past tense to its present.",
+        "fr": {
+          "prompt": "Associez chaque passé à son présent."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "دَرَّسَ",
+                "b": "يُدَرِّسُ",
+                "objectId": "gr:form-ii"
+              },
+              {
+                "a": "تَبَادَلَ",
+                "b": "يَتَبَادَلُ",
+                "objectId": "gr:form-vi"
+              },
+              {
+                "a": "اِنْتَظَرَ",
+                "b": "يَنْتَظِرُ",
+                "objectId": "gr:form-viii"
+              },
+              {
+                "a": "اِسْتَعْمَلَ",
+                "b": "يَسْتَعْمِلُ",
+                "objectId": "gr:form-x"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "أَنْزَلَ",
+                "b": "يُنْزِلُ",
+                "objectId": "gr:form-iv"
+              },
+              {
+                "a": "تَوَكَّلَ",
+                "b": "يَتَوَكَّلُ",
+                "objectId": "gr:form-v"
+              },
+              {
+                "a": "اِهْتَدَى",
+                "b": "يَهْتَدِي",
+                "objectId": "gr:form-viii"
+              },
+              {
+                "a": "اِسْتَغْفَرَ",
+                "b": "يَسْتَغْفِرُ",
+                "objectId": "gr:form-x"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "سَاعَدَ",
+                "b": "يُسَاعِدُ",
+                "objectId": "gr:form-iii"
+              },
+              {
+                "a": "تَعَلَّمَ",
+                "b": "يَتَعَلَّمُ",
+                "objectId": "gr:form-v"
+              },
+              {
+                "a": "اِنْصَرَفَ",
+                "b": "يَنْصَرِفُ",
+                "objectId": "gr:form-vii"
+              },
+              {
+                "a": "اِسْتَقْبَلَ",
+                "b": "يَسْتَقْبِلُ",
+                "objectId": "gr:form-x"
+              }
+            ]
+          }
+        },
+        "speakTiles": true
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The present in a sentence",
+      "fr": {
+        "title": "Le présent dans une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:present-tense",
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "\"I am waiting for my friend.\" Choose the verb.",
+            "before": "أَنَا ",
+            "after": " صَدِيقِي",
+            "options": [
+              "أَنْظُرُ",
+              "أَنْتَظِرُ"
+            ],
+            "answer": "أَنْتَظِرُ",
+            "objectId": "gr:form-viii",
+            "fr": {
+              "prompt": "« J'attends mon ami. » Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "Asking God's forgiveness every day. Choose the verb.",
+            "before": "الْمُؤْمِنُ ",
+            "after": " اللهَ كُلَّ يَوْمٍ",
+            "options": [
+              "يَسْتَغْفِرُ",
+              "يَغْفِرُ"
+            ],
+            "answer": "يَسْتَغْفِرُ",
+            "objectId": "gr:form-x",
+            "fr": {
+              "prompt": "Demander pardon à Dieu chaque jour. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The students help one another. Choose the verb.",
+            "before": "",
+            "after": " الطُّلَّابُ عَلَى الْوَاجِبِ",
+            "options": [
+              "يُعَاوِنُ",
+              "يَتَعَاوَنُ"
+            ],
+            "answer": "يَتَعَاوَنُ",
+            "objectId": "gr:form-vi",
+            "fr": {
+              "prompt": "Les étudiants s'aident les uns les autres. Choisissez le verbe."
+            }
+          }
+        },
+        "listenAfter": true
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One more sentence",
+      "fr": {
+        "title": "Encore une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:present-tense",
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "variants": {
+          "general": {
+            "prompt": "\"Do you use the phone at work?\" Choose the verb.",
+            "before": "هَلْ ",
+            "after": " الْهَاتِفَ فِي الْعَمَلِ؟",
+            "options": [
+              "تَسْتَعْمِلُ",
+              "تَعْمَلُ"
+            ],
+            "answer": "تَسْتَعْمِلُ",
+            "objectId": "gr:form-x",
+            "fr": {
+              "prompt": "« Utilises-tu le téléphone au travail ? » Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "The believers face the qiblah in prayer. Choose the verb.",
+            "before": "",
+            "after": " الْمُؤْمِنُونَ الْقِبْلَةَ فِي الصَّلَاةِ",
+            "options": [
+              "يَقْبَلُ",
+              "يَسْتَقْبِلُ"
+            ],
+            "answer": "يَسْتَقْبِلُ",
+            "objectId": "gr:form-x",
+            "fr": {
+              "prompt": "Les croyants font face à la qibla dans la prière. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The door opens by itself. Choose the verb.",
+            "before": "",
+            "after": " الْبَابُ",
+            "options": [
+              "يَنْفَتِحُ",
+              "يَفْتَحُ"
+            ],
+            "answer": "يَنْفَتِحُ",
+            "objectId": "gr:form-vii",
+            "fr": {
+              "prompt": "La porte s'ouvre toute seule. Choisissez le verbe."
+            }
+          }
+        },
+        "listenAfter": true
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Spell one present",
+      "fr": {
+        "title": "Écrivez un présent"
+      },
+      "exercise": {
+        "kind": "build",
+        "unit": "grapheme",
+        "skill": "writing",
+        "objectId": "gr:present-tense",
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "hint": "Tap the letters in order, right to left.",
+        "fr": {
+          "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Spell \"he waits\": the present of اِنْتَظَرَ.",
+            "target": [
+              "يَ",
+              "نْ",
+              "تَ",
+              "ظِ",
+              "رُ"
+            ],
+            "objectId": "gr:form-viii",
+            "fr": {
+              "prompt": "Écrivez « il attend » : le présent de اِنْتَظَرَ.",
+              "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
+            },
+            "audio": "يَنْتَظِرُ"
+          },
+          "quranic": {
+            "prompt": "Spell \"he puts his trust\": the present of تَوَكَّلَ.",
+            "target": [
+              "يَ",
+              "تَ",
+              "وَ",
+              "كَّ",
+              "لُ"
+            ],
+            "objectId": "gr:form-v",
+            "fr": {
+              "prompt": "Écrivez « il s'en remet » : le présent de تَوَكَّلَ.",
+              "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
+            },
+            "audio": "يَتَوَكَّلُ"
+          },
+          "both": {
+            "prompt": "Spell \"he helps\": the present of سَاعَدَ.",
+            "target": [
+              "يُ",
+              "سَ",
+              "ا",
+              "عِ",
+              "دُ"
+            ],
+            "objectId": "gr:form-iii",
+            "fr": {
+              "prompt": "Écrivez « il aide » : le présent de سَاعَدَ.",
+              "hint": "Touchez les lettres dans l'ordre, de droite à gauche."
+            },
+            "audio": "يُسَاعِدُ"
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Derived verb forms: done",
+      "message": "Eight forms, in shape, meaning and the present tense. Your answers here go to review, so any form you missed comes back. Form IX, for colours and physical defects, waits for later levels.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Formes verbales dérivées : terminé",
+        "message": "Huit formes, dans leur forme, leur sens et leur présent. Vos réponses ici vont en révision, donc toute forme manquée reviendra. La forme IX, pour les couleurs et les défauts physiques, attend les niveaux suivants.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

@@ -52,7 +52,8 @@
         "دَرَّسَ",
         "عَلَّمَ",
         "يُدَرِّسُ"
-      ]
+      ],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -143,7 +144,8 @@
             "explanation": "دَرَّسَ doubles its middle letter (the shaddah on the ر) — Form II. Without the shaddah it is Form I دَرَسَ, \"to study\".",
             "fr": {
               "explanation": "دَرَّسَ redouble sa lettre du milieu (la shadda sur le ر) — forme II. Sans la shadda, c'est la forme I دَرَسَ, « étudier »."
-            }
+            },
+            "audioText": "دَرَّسَ"
           },
           "quranic": {
             "arabicPrompt": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
@@ -166,7 +168,8 @@
             "fr": {
               "prompt": "À quelle forme appartient نَزَّلْنَا (« Nous avons fait descendre ») dans ce verset ?",
               "explanation": "نَزَّلْنَا, c'est نَزَّلَ avec نَا, « nous ». Sa lettre du milieu est redoublée (la shadda sur le ز) : c'est la forme II. La forme I نَزَلَ signifie « descendre » ; la forme II fait descendre quelque chose."
-            }
+            },
+            "audioText": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ"
           },
           "both": {
             "arabicPrompt": "عَلَّمَ",
@@ -187,7 +190,8 @@
             "explanation": "عَلَّمَ doubles its middle letter (the shaddah on the ل) — Form II, \"to teach\", from the root of عِلْم, \"knowledge\".",
             "fr": {
               "explanation": "عَلَّمَ redouble sa lettre du milieu (la shadda sur le ل) — forme II, « enseigner », de la racine de عِلْم, « savoir »."
-            }
+            },
+            "audioText": "عَلَّمَ"
           }
         }
       }
@@ -281,7 +285,8 @@
               }
             ]
           }
-        }
+        },
+        "speakTiles": true
       }
     },
     {
@@ -337,7 +342,8 @@
               "prompt": "La mère apprend à lire à son fils. Choisissez le verbe."
             }
           }
-        }
+        },
+        "listenAfter": true
       }
     },
     {
@@ -366,7 +372,8 @@
         "title": "Tendance de sens",
         "prompt": "دَرَسَ signifie « étudier » ; دَرَّسَ signifie « enseigner ». Qu'ajoute le plus souvent la forme II ?",
         "explanation": "La forme II rend le plus souvent le sens simple causatif : enseigner, c'est faire étudier. Faire quelque chose l'un avec l'autre relève de la forme VI, et arriver tout seul, sans auteur, de la forme VII — toutes deux encore à venir."
-      }
+      },
+      "audioText": "فَعَّلَ (Form II)"
     },
     {
       "type": "quiz",
@@ -398,7 +405,8 @@
           "fr": {
             "prompt": "Quelle lettre radicale la forme II redouble-t-elle ?",
             "explanation": "La forme II redouble la lettre radicale du milieu : ك-ل-م → كَلَّمَ, avec la shadda sur le ل."
-          }
+          },
+          "audioText": "كَلَّمَ"
         },
         {
           "arabicPrompt": "دَرَّسَ",
@@ -423,7 +431,8 @@
           "fr": {
             "prompt": "Quel est le présent de دَرَّسَ ?",
             "explanation": "Le présent de la forme II commence par yu- et porte une kasra avant la dernière lettre : يُدَرِّسُ. يَدْرُسُ est la forme I, « il étudie »."
-          }
+          },
+          "audioText": "دَرَّسَ"
         },
         {
           "prompt": "Which of these is NOT a Form II verb?",
@@ -447,7 +456,8 @@
           "fr": {
             "prompt": "Lequel de ces verbes n'est PAS à la forme II ?",
             "explanation": "سَافَرَ a un ā long après sa première lettre, pas une lettre du milieu redoublée — c'est la forme III, la leçon suivante. عَلَّمَ et جَرَّبَ redoublent tous deux la lettre du milieu."
-          }
+          },
+          "audioText": "عَلَّمَ، جَرَّبَ، سَافَرَ"
         }
       ]
     },
