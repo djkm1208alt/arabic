@@ -1169,8 +1169,13 @@
     .lesson-step-title { font-family: var(--font-ui); font-size: 20px; margin: 0 0 10px; }
     .lesson-step-text { font-size: 14.5px; color: var(--ink); line-height: 1.6; margin: 0 0 10px; }
 
-    .lesson-symbol-row { display: flex; gap: 18px; justify-content: center; margin: 18px 0 4px; }
-    .lesson-symbol { font-family: var(--font-arabic); font-size: 48px; direction: rtl; color: var(--accent); }
+    /* The row wraps, and no symbol shrinks below its own text: a non-wrapping
+       row squeezed 4–6 words into a phone's width until neighbouring glyphs
+       overlapped. A symbol wider than the whole row wraps inside itself
+       (max-width) rather than overflowing the page. The 8px row-gap clears
+       the harakāt of one line from the next. */
+    .lesson-symbol-row { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin: 18px 0 4px; }
+    .lesson-symbol { font-family: var(--font-arabic); font-size: 48px; direction: rtl; color: var(--accent); flex: 0 0 auto; max-width: 100%; }
     /* M28-B9 — a preview symbol you can tap to hear (step.previewAudio). */
     .lesson-symbol-btn {
         background: none; border: 1px solid transparent; border-radius: var(--radius-md);
