@@ -722,6 +722,12 @@
     /* A level card with units below is a button that jumps to them
        (jumpToLearnLevel). Reset the button chrome so it looks like the card. */
     button.level-card-jump {
+        /* a button centres its content vertically; stack from the top like
+           the plain cards so codes line up across a row */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
         width: 100%;
         min-height: 44px;
         font: inherit;
@@ -1863,7 +1869,7 @@
     <section id="view-learn" class="view" hidden>
         <h2 class="view-title">Learn</h2>
         <p class="view-sub">A structured path from your first letter to fluent conversation.</p>
-        <div class="level-grid" id="levelGrid"></div>
+        <div id="levelGrid"></div><!-- placement banner, then its own .level-grid of cards (renderLearn) -->
         <div id="unitList"></div>
     </section>
 
@@ -3308,9 +3314,9 @@ const CONTENT = {
   "levels": [
     {"id":"A0","status":"available"},
     {"id":"A1","status":"available"},
-    {"id":"A2","status":"planned"},
-    {"id":"B1","status":"planned"},
-    {"id":"B2","status":"planned"},
+    {"id":"A2","status":"available"},
+    {"id":"B1","status":"available"},
+    {"id":"B2","status":"available"},
     {"id":"C1","status":"planned"},
     {"id":"C2","status":"planned"},
   ],

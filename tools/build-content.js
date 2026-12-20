@@ -378,6 +378,17 @@ function load() {
         const unitCyc = findCycle(unitGraph);
         if (unitCyc) errors.push(`curriculum unit prereq cycle: ${unitCyc.join(" → ")}`);
 
+        /* level status follows its units: a level is "available" exactly when
+           at least one of its units is, so the Learn level cards never show a
+           level as "In development" while its units are open to learners (or
+           the reverse). */
+        for (const l of cur.levels) {
+            const liveUnits = cur.units.filter(u => u.level === l.id && u.status === "available").length;
+            const want = liveUnits ? "available" : "planned";
+            if (l.status !== want)
+                errors.push(`curriculum level ${l.id}: status "${l.status}" but ${liveUnits} available unit(s) — should be "${want}"`);
+        }
+
         /* lessons: unique id, real unit, valid level+status, objectives resolve,
            lesson.level ≥ every objective's level, source well-formed */
         const lessonIds = new Set();
