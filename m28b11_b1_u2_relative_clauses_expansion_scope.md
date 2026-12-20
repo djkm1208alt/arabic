@@ -1,6 +1,6 @@
 # M28-B11 — B1 Unit 2 expansion: Relative Clauses & Longer Sentences, deeper, with exams and the dual-track layer
 
-**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A is built on `claude/m28b11-b1-u2-expansion-a` (§9 lists what changed while building it), with its six verses checked by the user; PR B follows. **The remaining verses (§5.3) are held:** none is built until the user has checked it, against a muṣḥaf or against quran.com from the links in §5.3.
+**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A merged via #91 on 2026-12-20. PR B is built on `claude/m28b11-b1-u2-expansion-b` with the 14 remaining verses (the core 10 and the 4 extras), all checked by the user on 2026-12-20; §9 lists what changed while building each PR.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u2`, which shipped in M21 batches 13–19 ([m21b13](m21b13_b1_relative_clauses_scope.md), [m21b14](m21b14_b1_inna_wa_akhawatuha_scope.md), [m21b15](m21b15_b1_inna_sisters_complete_scope.md), [m21b16](m21b16_b1_inna_attached_pronouns_scope.md), [m21b17](m21b17_b1_relative_clauses_complete_scope.md), [m21b18](m21b18_b1_paragraphs_scope.md), [m21b19](m21b19_b1_attached_possessive_plural_scope.md)). It follows the pattern of [m28b9_b1_u1_derived_forms_expansion_scope.md](m28b9_b1_u1_derived_forms_expansion_scope.md), which did the same for `b1-u1`. It reuses all the m28 machinery: the payload selector, per-track `variants`, track-tagged reading items, the dual-label convention, `cloze`/`match`/`build`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -327,6 +327,24 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 3. Deepened lesson 7 and the look-alikes lesson.
 4. Deepened paragraphs, with al-ʿAṣr.
 5. The unit test and the ROADMAP status.
+
+**PR B as built (2026-12-20).** Differences from the plan above:
+- **All 14 remaining verses are in**, checked by the user on 2026-12-20 in learner script as listed in §5.3: the core 10 and the 4 extras. Each is a Quranic-track text and a reading item:
+  - lesson 5: 2:153, 2:173 and 2:106;
+  - lesson 6: 30:6;
+  - lesson 7: 12:2, 20:14, 2:37, 78:40 and 61:4;
+  - the look-alikes lesson: 2:30, 2:156 and 2:106;
+  - paragraphs: 103:1–3, whole, as one text with ۝ between the verses (the same form as 85:21–22);
+  - the unit test: 41:30 and 94:6.
+
+  Seven of them also carry choice questions: 2:173, 30:6 (twice), 12:2, 2:30, al-ʿAṣr (twice), 41:30 and 94:6. 2:156 opens lesson 5's explanation as the hook. No verse is cut into build tiles or a gap: a check found no two consecutive verse words in any build or cloze.
+- **The 7 lexemes of §5.2** are `lex:wor-11` رَبّ, `lex:adj-23` رَحِيم, `lex:adj-24` غَفُور, `lex:adj-25` قَدِير (Quranic), and `lex:peo-33` نَاس, `lex:adj-26` أَكْثَر, `lex:exp-24` صَبْر (both). Each Quranic word's example is one of the checked verses. They are objectives in lessons 5 (رَحِيم, غَفُور, قَدِير), 6 (نَاس, أَكْثَر), 8 (رَبّ) and 9 (صَبْر). صَبْر is filed under `expressions`, as مُسَاعَدَة is, since `worship` holds only Quranic words.
+- **49 new texts:** 33 everyday sentences (17 general, 8 Quranic devotional, 8 both), 2 paragraphs and the 14 verses, all with source `m20`. The weather sentences keep their ids and stay as reading items.
+- **`gr:inna-sisters` is shortened**: its attached-pronoun paragraph and its قَالَ sentence now point to `gr:inna-pronouns` and `gr:inna-or-anna`. Both new objects have their own `commonErrors` and examples.
+- **Paragraphs (lesson 9):** a second story for the General track (a village trip), and a Friday-at-the-mosque story tagged both, so every track reads three texts: General the two stories and the teacher's trip; Quranic the teacher's trip, the Friday story and al-ʿAṣr.
+- **The unit test** is a quiz of 12 (two on unseen sentences), a "spot it in context" choice (General a long new sentence, Quranic 41:30, both 94:6), a match, two clozes and a build.
+- **One correct order per build**, as in PR A, so no `acceptedOrders`.
+- **QA:** the M28-B11 walk now expects 10 lessons in order (look-alikes eighth, unit test tenth), a 4-question look-alikes check and a 12-question unit test.
 
 ## 10. Decisions to confirm
 

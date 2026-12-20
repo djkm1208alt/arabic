@@ -1,0 +1,761 @@
+{
+  "id": "b1-longer-sentences-unit-test",
+  "unitId": "b1-u2",
+  "curriculumLessonId": "b1-longer-sentences-unit-test",
+  "title": "Unit Test — Relative Clauses & Longer Sentences",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:relative-clauses",
+    "gr:relative-resumptive",
+    "gr:relative-plural",
+    "gr:attached-possessive",
+    "gr:inna-sisters",
+    "gr:inna-pronouns",
+    "gr:inna-or-anna",
+    "gr:kana"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test d'unité — propositions relatives et phrases longues"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The unit test",
+      "body": [
+        "This test covers the whole unit: the plural endings, the relative words and the pointing-back pronoun, and the six sisters of إنّ with a noun or a pronoun after them.",
+        "It has 12 questions, two of them on sentences you haven't seen before. Then come a sentence to read closely, a matching round, two gaps to fill and a sentence to build.",
+        "Nothing is locked and there is no pass mark. Every answer goes to your review queue, so whatever you miss comes back until it sticks."
+      ],
+      "fr": {
+        "title": "Le test d'unité",
+        "body": [
+          "Ce test couvre toute l'unité : les terminaisons du pluriel, les relatifs et le pronom de rappel, et les six sœurs de إنّ suivies d'un nom ou d'un pronom.",
+          "Il compte 12 questions, dont deux sur des phrases que vous n'avez jamais vues. Viennent ensuite une phrase à lire de près, une série d'associations, deux trous à remplir et une phrase à construire.",
+          "Rien n'est verrouillé et il n'y a pas de note minimale. Chaque réponse va dans votre file de révision : ce que vous manquez reviendra jusqu'à ce que ce soit acquis."
+        ]
+      },
+      "previewSymbols": [
+        "الَّذِينَ",
+        "إِنَّ",
+        "أَنَّ",
+        "لَعَلَّكُمْ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test d'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "عِنْدِي أُخْتٌ تَسْكُنُ فِي الْقَرْيَةِ",
+          "prompt": "Why is there no relative word after أُخْتٌ (a sister)?",
+          "options": [
+            {
+              "label": "أُخْتٌ is indefinite",
+              "correct": true
+            },
+            {
+              "label": "تَسْكُنُ is in the present",
+              "correct": false
+            },
+            {
+              "label": "أُخْتٌ is feminine",
+              "correct": false
+            }
+          ],
+          "explanation": "أُخْتٌ has no الـ, so the description follows it directly, with no relative word.",
+          "_objectId": "gr:relative-clauses",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi n'y a-t-il pas de relatif après أُخْتٌ (une sœur) ?",
+            "explanation": "أُخْتٌ n'a pas de الـ, donc la description le suit directement, sans relatif."
+          },
+          "audioText": "عِنْدِي أُخْتٌ تَسْكُنُ فِي الْقَرْيَةِ"
+        },
+        {
+          "prompt": "Which relative word goes with السَّيَّارَاتُ (the cars)?",
+          "options": [
+            {
+              "label": "الَّذِينَ",
+              "correct": false
+            },
+            {
+              "label": "الَّتِي",
+              "correct": true
+            },
+            {
+              "label": "اللَّاتِي",
+              "correct": false
+            }
+          ],
+          "explanation": "Cars are things, and a plural of things takes الَّتِي. الَّذِينَ and اللَّاتِي are for people.",
+          "_objectId": "gr:relative-plural",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel relatif va avec السَّيَّارَاتُ (les voitures) ?",
+            "explanation": "Les voitures sont des choses, et un pluriel de choses prend الَّتِي. الَّذِينَ et اللَّاتِي sont pour les personnes."
+          },
+          "audioText": "الَّذِينَ، الَّتِي، اللَّاتِي"
+        },
+        {
+          "prompt": "Which says \"the book my brother read is new\"?",
+          "options": [
+            {
+              "label": "الْكِتَابُ الَّذِي قَرَأَهَا أَخِي جَدِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "الْكِتَابُ الَّتِي قَرَأَهُ أَخِي جَدِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "الْكِتَابُ الَّذِي قَرَأَهُ أَخِي جَدِيدٌ",
+              "correct": true
+            }
+          ],
+          "explanation": "الْكِتَابُ is masculine: الَّذِي, and ـهُ on قَرَأَهُ pointing back to it.",
+          "_objectId": "gr:relative-resumptive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « le livre que mon frère a lu est neuf » ?",
+            "explanation": "الْكِتَابُ est masculin : الَّذِي, et ـهُ sur قَرَأَهُ qui y renvoie."
+          },
+          "audioText": "الْكِتَابُ الَّذِي قَرَأَهَا أَخِي جَدِيدٌ، الْكِتَابُ الَّتِي قَرَأَهُ أَخِي جَدِيدٌ، الْكِتَابُ الَّذِي قَرَأَهُ أَخِي جَدِيدٌ"
+        },
+        {
+          "prompt": "After قَالُوا (they said), which word starts the words said?",
+          "options": [
+            {
+              "label": "إِنَّ",
+              "correct": true
+            },
+            {
+              "label": "أَنَّ",
+              "correct": false
+            },
+            {
+              "label": "لَكِنْ",
+              "correct": false
+            }
+          ],
+          "explanation": "After قَالَ and its forms, the words said open with إِنَّ, as in قَالُوا إِنَّا لِلَّهِ.",
+          "_objectId": "gr:inna-or-anna",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Après قَالُوا (ils ont dit), quel mot ouvre les paroles rapportées ?",
+            "explanation": "Après قَالَ et ses formes, les paroles rapportées s'ouvrent par إِنَّ, comme dans قَالُوا إِنَّا لِلَّهِ."
+          },
+          "audioText": "إِنَّ، أَنَّ، لَكِنْ"
+        },
+        {
+          "arabicPrompt": "سَمِعْتُ أَنَّ الْمَكْتَبَةَ قَرِيبَةٌ",
+          "prompt": "Why is it أَنَّ here, and not إِنَّ?",
+          "options": [
+            {
+              "label": "It starts the sentence",
+              "correct": false
+            },
+            {
+              "label": "الْمَكْتَبَةَ is feminine",
+              "correct": false
+            },
+            {
+              "label": "It comes after سَمِعْتُ, \"I heard\"",
+              "correct": true
+            }
+          ],
+          "explanation": "After a verb of hearing or knowing, \"that\" is أَنَّ.",
+          "_objectId": "gr:inna-or-anna",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi أَنَّ ici, et non إِنَّ ?",
+            "explanation": "Après un verbe d'entendre ou de savoir, « que » se dit أَنَّ."
+          },
+          "audioText": "سَمِعْتُ أَنَّ الْمَكْتَبَةَ قَرِيبَةٌ"
+        },
+        {
+          "prompt": "Which is correct?",
+          "options": [
+            {
+              "label": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ",
+              "correct": true
+            }
+          ],
+          "explanation": "Heavy لٰكِنَّ gives the next noun a fatḥa: مَطْبَخَهُ. Light لَكِنْ would leave it as مَطْبَخُهُ.",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle est correcte ?",
+            "explanation": "Le لٰكِنَّ lourd donne une fatḥa au nom suivant : مَطْبَخَهُ. Le لَكِنْ léger le laisserait en مَطْبَخُهُ."
+          },
+          "audioText": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ، الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ، الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ"
+        },
+        {
+          "arabicPrompt": "إِنَّ الْقِطَارَ بَعِيدٌ",
+          "prompt": "Which word did إِنَّ change?",
+          "options": [
+            {
+              "label": "بَعِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "الْقِطَارَ",
+              "correct": true
+            },
+            {
+              "label": "Neither",
+              "correct": false
+            }
+          ],
+          "explanation": "إِنَّ changes the first word: الْقِطَارَ takes a fatḥa, and بَعِيدٌ keeps its ḍamma.",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot إِنَّ a-t-il changé ?",
+            "explanation": "إِنَّ change le premier mot : الْقِطَارَ prend une fatḥa, et بَعِيدٌ garde sa ḍamma."
+          },
+          "audioText": "إِنَّ الْقِطَارَ بَعِيدٌ"
+        },
+        {
+          "arabicPrompt": "كَانَتِ الْمَدِينَةُ جَمِيلَةً",
+          "prompt": "Which word did كَانَتْ change?",
+          "options": [
+            {
+              "label": "الْمَدِينَةُ",
+              "correct": false
+            },
+            {
+              "label": "Neither",
+              "correct": false
+            },
+            {
+              "label": "جَمِيلَةً",
+              "correct": true
+            }
+          ],
+          "explanation": "كَانَ changes the second word: جَمِيلَةً takes a fatḥa, and الْمَدِينَةُ keeps its ḍamma, the opposite of إِنَّ.",
+          "_objectId": "gr:kana",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot كَانَتْ a-t-il changé ?",
+            "explanation": "كَانَ change le deuxième mot : جَمِيلَةً prend une fatḥa, et الْمَدِينَةُ garde sa ḍamma, à l'inverse de إِنَّ."
+          },
+          "audioText": "كَانَتِ الْمَدِينَةُ جَمِيلَةً"
+        },
+        {
+          "arabicPrompt": "إِنَّنِي مُتْعَبٌ",
+          "prompt": "Someone writes إِنِّي مُتْعَبٌ instead. Is that also correct?",
+          "options": [
+            {
+              "label": "No: only إِنَّنِي is correct",
+              "correct": false
+            },
+            {
+              "label": "Yes: إِنِّي and إِنَّنِي are both correct",
+              "correct": true
+            },
+            {
+              "label": "No: it must be أَنِّي",
+              "correct": false
+            }
+          ],
+          "explanation": "إِنِّي and إِنَّنِي are both \"truly I\"; the Qur'an has both (2:30 and 20:14).",
+          "_objectId": "gr:inna-pronouns",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelqu'un écrit plutôt إِنِّي مُتْعَبٌ. Est-ce aussi correct ?",
+            "explanation": "إِنِّي et إِنَّنِي signifient tous deux « certes je » ; le Coran a les deux (2:30 et 20:14)."
+          },
+          "audioText": "إِنَّنِي مُتْعَبٌ"
+        },
+        {
+          "prompt": "Which says \"their teacher\"?",
+          "options": [
+            {
+              "label": "مُعَلِّمُهُمْ",
+              "correct": true
+            },
+            {
+              "label": "مُعَلِّمُنَا",
+              "correct": false
+            },
+            {
+              "label": "مُعَلِّمُكُمْ",
+              "correct": false
+            }
+          ],
+          "explanation": "ـهُمْ is \"their\". ـنَا is \"our\", and ـكُمْ is \"your\" for several people.",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel dit « leur professeur » ?",
+            "explanation": "ـهُمْ, c'est « leur ». ـنَا, c'est « notre », et ـكُمْ, « votre » pour plusieurs personnes."
+          },
+          "audioText": "مُعَلِّمُهُمْ، مُعَلِّمُنَا، مُعَلِّمُكُمْ"
+        },
+        {
+          "arabicPrompt": "سَمِعْتُ أَنَّ الْمُعَلِّمَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ",
+          "prompt": "A new sentence. Who is ill?",
+          "options": [
+            {
+              "label": "Our village",
+              "correct": false
+            },
+            {
+              "label": "The teacher who lives in our village",
+              "correct": true
+            },
+            {
+              "label": "The speaker",
+              "correct": false
+            }
+          ],
+          "explanation": "أَنَّ الْمُعَلِّمَ … مَرِيضٌ: \"that the teacher … is ill\". الَّذِي يَسْكُنُ فِي قَرْيَتِنَا tells you which teacher.",
+          "_objectId": "gr:relative-clauses",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Une phrase nouvelle. Qui est malade ?",
+            "explanation": "أَنَّ الْمُعَلِّمَ … مَرِيضٌ : « que le professeur … est malade ». الَّذِي يَسْكُنُ فِي قَرْيَتِنَا dit de quel professeur il s'agit."
+          },
+          "audioText": "سَمِعْتُ أَنَّ الْمُعَلِّمَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ"
+        },
+        {
+          "arabicPrompt": "لَعَلَّ الطُّلَّابَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ",
+          "prompt": "A new sentence. Which word took a fatḥa because of لَعَلَّ?",
+          "options": [
+            {
+              "label": "الطُّلَّابَ",
+              "correct": true
+            },
+            {
+              "label": "الَّذِينَ",
+              "correct": false
+            },
+            {
+              "label": "مُتْعَبُونَ",
+              "correct": false
+            }
+          ],
+          "explanation": "الطُّلَّابَ comes right after لَعَلَّ. الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ describes it, and مُتْعَبُونَ is the predicate: \"perhaps the students who came back from the airport are tired\".",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Une phrase nouvelle. Quel mot a pris une fatḥa à cause de لَعَلَّ ?",
+            "explanation": "الطُّلَّابَ vient juste après لَعَلَّ. الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ le décrit, et مُتْعَبُونَ est le prédicat : « peut-être que les étudiants revenus de l'aéroport sont fatigués »."
+          },
+          "audioText": "لَعَلَّ الطُّلَّابَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Spot it in context",
+      "fr": {
+        "title": "Repérez-le dans son contexte"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "Find the noun of إِنَّ.",
+        "fr": {
+          "prompt": "Trouvez le nom de إِنَّ."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "قَالَ الْمُعَلِّمُ إِنَّ الطُّلَّابَ الَّذِينَ دَرَسُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الِامْتِحَانَ سَهْلٌ",
+            "prompt": "Which word took a fatḥa because of إِنَّ?",
+            "options": [
+              {
+                "label": "الِامْتِحَانَ",
+                "correct": false
+              },
+              {
+                "label": "الْمُعَلِّمُ",
+                "correct": false
+              },
+              {
+                "label": "الطُّلَّابَ",
+                "correct": true
+              }
+            ],
+            "explanation": "الطُّلَّابَ comes right after إِنَّ. الِامْتِحَانَ has a fatḥa too, but from لِأَنَّ: \"the teacher said that the students who studied a lot are happy, because the exam is easy\".",
+            "fr": {
+              "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?",
+              "explanation": "الطُّلَّابَ vient juste après إِنَّ. الِامْتِحَانَ a aussi une fatḥa, mais à cause de لِأَنَّ : « le professeur a dit que les étudiants qui ont beaucoup étudié sont heureux, parce que l'examen est facile »."
+            },
+            "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الطُّلَّابَ الَّذِينَ دَرَسُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الِامْتِحَانَ سَهْلٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا",
+            "prompt": "In this verse, what is the noun of إِنَّ?",
+            "options": [
+              {
+                "label": "رَبُّنَا",
+                "correct": false
+              },
+              {
+                "label": "الَّذِينَ",
+                "correct": true
+              },
+              {
+                "label": "اللَّهُ",
+                "correct": false
+              }
+            ],
+            "explanation": "الَّذِينَ, \"those who\", is the noun of إِنَّ (Qur'an 41:30). A relative word never changes its ending, so it shows no fatḥa. رَبُّنَا is \"our Lord\", inside what they said.",
+            "fr": {
+              "prompt": "Dans ce verset, quel est le nom de إِنَّ ?",
+              "explanation": "الَّذِينَ, « ceux qui », est le nom de إِنَّ (Coran 41:30). Un relatif ne change jamais de terminaison, donc il ne montre pas de fatḥa. رَبُّنَا, c'est « notre Seigneur », dans ce qu'ils ont dit."
+            },
+            "audioText": "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا"
+          },
+          "both": {
+            "arabicPrompt": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+            "prompt": "Which word is the noun of إِنَّ here?",
+            "options": [
+              {
+                "label": "مَعَ",
+                "correct": false
+              },
+              {
+                "label": "الْعُسْرِ",
+                "correct": false
+              },
+              {
+                "label": "يُسْرًا",
+                "correct": true
+              }
+            ],
+            "explanation": "مَعَ الْعُسْرِ (\"with hardship\") comes first, so the noun of إِنَّ comes after it: يُسْرًا, with a fatḥa and tanwīn (Qur'an 94:6).",
+            "fr": {
+              "prompt": "Quel mot est le nom de إِنَّ ici ?",
+              "explanation": "مَعَ الْعُسْرِ (« avec la difficulté ») vient en premier, donc le nom de إِنَّ vient après : يُسْرًا, avec une fatḥa et le tanwīn (Coran 94:6)."
+            },
+            "audioText": "إِنَّ مَعَ الْعُسْرِ يُسْرًا"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each to its partner",
+      "fr": {
+        "title": "Chacun avec son partenaire"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:relative-plural",
+          "gr:inna-pronouns"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each item to its partner.",
+        "fr": {
+          "prompt": "Associez chaque élément à son partenaire."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "الطُّلَّابُ",
+                "b": "الَّذِينَ",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الطَّالِبَاتُ",
+                "b": "اللَّاتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "السَّيَّارَاتُ",
+                "b": "الَّتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْقِطَارُ",
+                "b": "الَّذِي",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "الْمُؤْمِنُونَ",
+                "b": "الَّذِينَ",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْمُؤْمِنَاتُ",
+                "b": "اللَّاتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْآيَاتُ",
+                "b": "الَّتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْإِمَامُ",
+                "b": "الَّذِي",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "إِنِّي",
+                "b": "truly I",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَيْتَنِي",
+                "b": "if only I",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَعَلَّكُمْ",
+                "b": "perhaps you (pl.)",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "أَنَّهُمْ",
+                "b": "that they",
+                "objectId": "gr:inna-pronouns"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right word",
+      "fr": {
+        "title": "Le bon mot"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:relative-plural",
+        "objectIds": [
+          "gr:relative-plural",
+          "gr:inna-sisters"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The cars my father bought are new. Choose the relative word.",
+            "before": "السَّيَّارَاتُ ",
+            "after": " اشْتَرَاهَا أَبِي جَدِيدَةٌ",
+            "options": [
+              "الَّذِينَ",
+              "الَّتِي"
+            ],
+            "answer": "الَّتِي",
+            "fr": {
+              "prompt": "Les voitures que mon père a achetées sont neuves. Choisissez le relatif."
+            }
+          },
+          "quranic": {
+            "prompt": "The verses I read are beautiful. Choose the relative word.",
+            "before": "الْآيَاتُ ",
+            "after": " قَرَأْتُهَا جَمِيلَةٌ",
+            "options": [
+              "الَّتِي",
+              "الَّذِينَ"
+            ],
+            "answer": "الَّتِي",
+            "fr": {
+              "prompt": "Les versets que j'ai lus sont beaux. Choisissez le relatif."
+            }
+          },
+          "both": {
+            "prompt": "The mosque is truly near. Choose the form.",
+            "before": "إِنَّ ",
+            "after": " قَرِيبٌ",
+            "options": [
+              "الْمَسْجِدُ",
+              "الْمَسْجِدَ"
+            ],
+            "answer": "الْمَسْجِدَ",
+            "fr": {
+              "prompt": "La mosquée est vraiment proche. Choisissez la forme."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Said, or heard?",
+      "fr": {
+        "title": "Dit, ou entendu ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:inna-or-anna",
+        "objectIds": [
+          "gr:inna-or-anna",
+          "gr:inna-pronouns"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The teacher said that the library is near. Choose the word.",
+            "before": "قَالَ الْمُعَلِّمُ ",
+            "after": " الْمَكْتَبَةَ قَرِيبَةٌ",
+            "options": [
+              "أَنَّ",
+              "إِنَّ"
+            ],
+            "answer": "إِنَّ",
+            "fr": {
+              "prompt": "Le professeur a dit que la bibliothèque est proche. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "I heard that the imam is with us. Choose the word.",
+            "before": "سَمِعْتُ ",
+            "after": " الْإِمَامَ مَعَنَا",
+            "options": [
+              "إِنَّ",
+              "أَنَّ"
+            ],
+            "answer": "أَنَّ",
+            "fr": {
+              "prompt": "J'ai entendu que l'imam est avec nous. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "I told my father that I am in the mosque. Choose the word.",
+            "before": "قُلْتُ لِأَبِي ",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "إِنِّي",
+              "أَنِّي"
+            ],
+            "answer": "إِنِّي",
+            "fr": {
+              "prompt": "J'ai dit à mon père que je suis à la mosquée. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:inna-sisters",
+        "objectIds": [
+          "gr:inna-sisters",
+          "gr:relative-clauses"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "The sister comes first; the relative word comes right after the noun it describes.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "La sœur vient en premier ; le relatif vient juste après le nom qu'il décrit."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “The train that goes to the village is truly old.”",
+            "target": [
+              "إِنَّ",
+              "الْقِطَارَ",
+              "الَّذِي",
+              "يَذْهَبُ",
+              "إِلَى",
+              "الْقَرْيَةِ",
+              "قَدِيمٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le train qui va au village est vraiment vieux. »",
+              "hint": "La sœur vient en premier ; le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “Perhaps the imam who is in the mosque is tired.”",
+            "target": [
+              "لَعَلَّ",
+              "الْإِمَامَ",
+              "الَّذِي",
+              "فِي",
+              "الْمَسْجِدِ",
+              "مُتْعَبٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Peut-être que l'imam qui est à la mosquée est fatigué. »",
+              "hint": "La sœur vient en premier ; le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "both": {
+            "prompt": "Build: “The mosque in our village is truly old.”",
+            "target": [
+              "إِنَّ",
+              "الْمَسْجِدَ",
+              "الَّذِي",
+              "فِي",
+              "قَرْيَتِنَا",
+              "قَدِيمٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « La mosquée de notre village est vraiment ancienne. »",
+              "hint": "La sœur vient en premier ; le relatif vient juste après le nom qu'il décrit."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit test done",
+      "message": "Relative words for one person, a group or things; the pointing-back pronoun; the plural endings; and the six sisters of إنّ with a noun or a pronoun. Anything you missed is in your review queue. That completes this unit.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Test d'unité terminé",
+        "message": "Les relatifs pour une personne, un groupe ou des choses ; le pronom de rappel ; les terminaisons du pluriel ; et les six sœurs de إنّ avec un nom ou un pronom. Ce que vous avez manqué est dans votre file de révision. L'unité est terminée.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

@@ -4,64 +4,444 @@
   "curriculumLessonId": "b1-paragraphs",
   "title": "Joining Ideas into Paragraphs",
   "level": "B1",
-  "skills": ["reading", "comprehension"],
-  "objectives": ["gr:relative-clauses", "gr:kana", "gr:inna-sisters", "txt:read-para-teacher-trip"],
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:relative-clauses",
+    "gr:kana",
+    "gr:inna-sisters",
+    "gr:relative-plural",
+    "gr:attached-possessive",
+    "lex:exp-24",
+    "txt:read-para-teacher-trip",
+    "txt:read-para-village-trip",
+    "txt:read-para-friday-mosque",
+    "txt:quran-asr-1-3"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Relier les idées en paragraphes"
+  },
   "steps": [
     {
       "type": "explain",
       "title": "Putting the whole unit to work",
       "body": [
-        "This unit gave you a lot of separate pieces: relative clauses, all six sisters of إنّ, resumptive and attached pronouns. Real Arabic writing doesn't use them one at a time — it strings several together into a connected story, the same way ثُمَّ and أَخِيرًا already let you connect sentences back in A2.",
-        "The paragraph ahead uses a relative clause with a nominal predicate, كَانَ, and three different sisters of إنّ (لٰكِنَّ, أَنَّ, لَعَلَّ) — all in four sentences, all built from words you already know.",
-        "Read it as a story first, not as a grammar hunt. The comprehension questions after will check what you understood, not which particle did what."
+        "This unit gave you separate pieces: the endings ـنَا, ـكُمْ and ـهُمْ; الَّذِي, الَّتِي and الَّذِينَ; and the six sisters of إنّ. Real Arabic strings them together, the way ثُمَّ and أَخِيرًا already join sentences.",
+        "Read each text as a story first. Then the questions check what it says, and ask you to find a relative word or a sister of إنّ in it.",
+        "On the Quranic track, the connected text is Sūrat al-ʿAṣr, all three verses. It has إِنَّ, and الَّذِينَ standing alone as \"those who\". The لَ on لَفِي adds extra emphasis after إِنَّ; you only need to read it."
       ],
-      "previewSymbols": ["ذَاتَ يَوْمٍ", "لٰكِنَّهُ", "أَخِيرًا"],
+      "fr": {
+        "title": "Mettre toute l'unité au travail",
+        "body": [
+          "Cette unité vous a donné des pièces séparées : les terminaisons ـنَا, ـكُمْ et ـهُمْ ; الَّذِي, الَّتِي et الَّذِينَ ; et les six sœurs de إنّ. L'arabe réel les enchaîne, comme ثُمَّ et أَخِيرًا relient déjà des phrases.",
+          "Lisez d'abord chaque texte comme une histoire. Ensuite, les questions vérifient ce qu'il dit, et vous demandent d'y trouver un relatif ou une sœur de إنّ.",
+          "Sur le parcours coranique, le texte suivi est la sourate al-ʿAṣr, ses trois versets. On y trouve إِنَّ, et الَّذِينَ seul au sens de « ceux qui ». Le لَ de لَفِي ajoute une insistance après إِنَّ ; il suffit de le lire."
+        ]
+      },
+      "previewSymbols": [
+        "الَّذِينَ",
+        "إِنَّ",
+        "لِأَنَّ",
+        "لٰكِنَّ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "A teacher's trip",
-      "intro": "Read the whole story once for the gist, then again for detail. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "Connected texts",
+      "intro": "Read each text and tap 🔊. Reveal the meaning to check yourself. Read for the story first.",
+      "fr": {
+        "title": "Textes suivis",
+        "intro": "Lisez chaque texte et appuyez sur 🔊. Affichez le sens pour vérifier. Lisez d'abord pour l'histoire."
+      },
+      "items": [
+        {
+          "arabic": "ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ. سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
+          "translit": "dhāta yawmin sāfara ar-rajulu alladhī huwa muʿallimun ilā madīnatin baʿīdatin. kāna aṭ-ṭaqsu bāridan fī aṣ-ṣabāḥi, lākinnahu dāfiʾun fī al-masāʾi. samiʿa ar-rajulu anna al-ḥadīqata jamīlatun, thumma dhahaba ilā al-ḥadīqati. akhīran, laʿallahu saʿīdun al-āna.",
+          "english": "One day, the man who is a teacher traveled to a distant city. The weather was cold in the morning, but it's warm in the evening. The man heard that the garden was beautiful, then he went to the garden. Finally, perhaps he is happy now.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
+          "translit": "sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. baytunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan.",
+          "english": "We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our house in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "نَحْنُ فِي مَسْجِدِنَا يَوْمَ الْجُمُعَةِ. النَّاسُ الَّذِينَ مَعَنَا كَثِيرُونَ، لِأَنَّ الْيَوْمَ يَوْمُ الْجُمُعَةِ. مَسْجِدُنَا قَدِيمٌ، لٰكِنَّ الْمِحْرَابَ جَدِيدٌ. قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ.",
+          "translit": "naḥnu fī masjidinā yawma l-jumuʿati. an-nāsu lladhīna maʿanā kathīrūna, li-anna l-yawma yawmu l-jumuʿati. masjidunā qadīmun, lākinna l-miḥrāba jadīdun. qāla l-imāmu inna d-darsa baʿda ṣ-ṣalāti.",
+          "english": "We are in our mosque on Friday. The people who are with us are many, because today is Friday. Our mosque is old, but the prayer niche is new. The imam said that the lesson is after the prayer.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+          "translit": "wa-l-ʿaṣri · inna l-insāna la-fī khusrin · illā lladhīna āmanū wa-ʿamilū ṣ-ṣāliḥāti wa-tawāṣaw bi-l-ḥaqqi wa-tawāṣaw bi-ṣ-ṣabri",
+          "english": "By the declining day! Truly, the human being is in loss — except those who have believed and done good works, and urged each other to the truth, and urged each other to patience. (Qur'an 103:1–3, the whole of Sūrat al-ʿAṣr; ۝ marks the end of a verse)",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
       "type": "practice-choice",
       "title": "The main idea",
-      "prompt": "What is this paragraph mainly about?",
+      "_objectId": "txt:read-para-teacher-trip",
+      "_skill": "comprehension",
+      "prompt": "What is the teacher's story mainly about?",
       "options": [
-        { "label": "A teacher who traveled to a distant city and visited a garden", "correct": true },
-        { "label": "A book about a famous garden", "correct": false },
-        { "label": "A teacher who stayed home because of bad weather", "correct": false }
+        {
+          "label": "A teacher who travelled to a distant city and visited a garden",
+          "correct": true
+        },
+        {
+          "label": "A book about a famous garden",
+          "correct": false
+        },
+        {
+          "label": "A teacher who stayed at home because of the weather",
+          "correct": false
+        }
       ],
-      "explanation": "The paragraph follows one trip start to finish: traveling to the city, the weather, hearing about the garden, and going there."
+      "explanation": "The story follows one trip from start to finish: travelling to the city, the weather, hearing about the garden, and going there.",
+      "fr": {
+        "title": "L'idée principale",
+        "prompt": "De quoi parle surtout l'histoire du professeur ?",
+        "explanation": "L'histoire suit un seul voyage du début à la fin : le trajet vers la ville, le temps, ce qu'il entend sur le jardin, et sa visite."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "A detail",
-      "prompt": "According to the paragraph, how was the weather in the evening?",
-      "options": [
-        { "label": "Warm", "correct": true },
-        { "label": "Cold", "correct": false },
-        { "label": "Rainy", "correct": false }
-      ],
-      "explanation": "لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ — \"but it's warm in the evening,\" contrasting the cold morning."
+      "type": "exercise",
+      "title": "What does the text say?",
+      "fr": {
+        "title": "Que dit le texte ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "comprehension",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "Answer from the text.",
+        "fr": {
+          "prompt": "Répondez d'après le texte."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ",
+            "prompt": "Why are the friends happy?",
+            "options": [
+              {
+                "label": "Because the train is fast",
+                "correct": false
+              },
+              {
+                "label": "Because the village is beautiful",
+                "correct": true
+              },
+              {
+                "label": "Because the kitchen is new",
+                "correct": false
+              }
+            ],
+            "explanation": "لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ: \"because the village is beautiful\".",
+            "fr": {
+              "prompt": "Pourquoi les amis sont-ils heureux ?",
+              "explanation": "لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ : « parce que le village est beau »."
+            },
+            "audioText": "الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+            "prompt": "In Sūrat al-ʿAṣr, who is not in loss?",
+            "options": [
+              {
+                "label": "Every human being",
+                "correct": false
+              },
+              {
+                "label": "Those who believe, do good works, and urge each other to the truth and to patience",
+                "correct": true
+              },
+              {
+                "label": "Nobody at all",
+                "correct": false
+              }
+            ],
+            "explanation": "Verse 2 says the human being is in loss; verse 3 begins إِلَّا الَّذِينَ, \"except those who\", and names them.",
+            "fr": {
+              "prompt": "Dans la sourate al-ʿAṣr, qui n'est pas en perte ?",
+              "explanation": "Le verset 2 dit que l'être humain est en perte ; le verset 3 commence par إِلَّا الَّذِينَ, « sauf ceux qui », et les nomme."
+            },
+            "audioText": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"
+          },
+          "both": {
+            "arabicPrompt": "قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ",
+            "prompt": "When is the lesson?",
+            "options": [
+              {
+                "label": "Before the prayer",
+                "correct": false
+              },
+              {
+                "label": "On Saturday",
+                "correct": false
+              },
+              {
+                "label": "After the prayer",
+                "correct": true
+              }
+            ],
+            "explanation": "بَعْدَ الصَّلَاةِ: \"after the prayer\".",
+            "fr": {
+              "prompt": "Quand a lieu la leçon ?",
+              "explanation": "بَعْدَ الصَّلَاةِ : « après la prière »."
+            },
+            "audioText": "قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ"
+          }
+        }
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Sequence",
-      "prompt": "What did the man do right after hearing that the garden was beautiful?",
-      "options": [
-        { "label": "He went to the garden", "correct": true },
-        { "label": "He went back to the city", "correct": false },
-        { "label": "He wrote a book about it", "correct": false }
-      ],
-      "explanation": "ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ — \"then he went to the garden,\" right after the sentence about hearing it was beautiful."
+      "type": "exercise",
+      "title": "Find it in the text",
+      "fr": {
+        "title": "Trouvez-le dans le texte"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters",
+          "gr:relative-plural"
+        ],
+        "prompt": "Find the word in the text.",
+        "fr": {
+          "prompt": "Trouvez le mot dans le texte."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+            "prompt": "Which word took a fatḥa because of لٰكِنَّ?",
+            "options": [
+              {
+                "label": "بَيْتُنَا",
+                "correct": false
+              },
+              {
+                "label": "الْمَطْبَخَ",
+                "correct": true
+              },
+              {
+                "label": "جَدِيدٌ",
+                "correct": false
+              }
+            ],
+            "explanation": "الْمَطْبَخَ comes right after heavy لٰكِنَّ, so it takes a fatḥa. جَدِيدٌ, the predicate, keeps its ḍamma.",
+            "fr": {
+              "prompt": "Quel mot a pris une fatḥa à cause de لٰكِنَّ ?",
+              "explanation": "الْمَطْبَخَ vient juste après le لٰكِنَّ lourd, donc il prend une fatḥa. جَدِيدٌ, le prédicat, garde sa ḍamma."
+            },
+            "audioText": "بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+            "prompt": "In verse 2, which word took a fatḥa because of إِنَّ?",
+            "options": [
+              {
+                "label": "الْإِنْسَانَ",
+                "correct": true
+              },
+              {
+                "label": "خُسْرٍ",
+                "correct": false
+              },
+              {
+                "label": "الْعَصْرِ",
+                "correct": false
+              }
+            ],
+            "explanation": "إِنَّ الْإِنْسَانَ: the human being is the noun of إِنَّ, so it takes a fatḥa. لَفِي خُسْرٍ is the predicate.",
+            "fr": {
+              "prompt": "Au verset 2, quel mot a pris une fatḥa à cause de إِنَّ ?",
+              "explanation": "إِنَّ الْإِنْسَانَ : l'être humain est le nom de إِنَّ, donc il prend une fatḥa. لَفِي خُسْرٍ est le prédicat."
+            },
+            "audioText": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"
+          },
+          "both": {
+            "arabicPrompt": "النَّاسُ الَّذِينَ مَعَنَا كَثِيرُونَ، لِأَنَّ الْيَوْمَ يَوْمُ الْجُمُعَةِ",
+            "prompt": "Which is the relative word here?",
+            "options": [
+              {
+                "label": "مَعَنَا",
+                "correct": false
+              },
+              {
+                "label": "لِأَنَّ",
+                "correct": false
+              },
+              {
+                "label": "الَّذِينَ",
+                "correct": true
+              }
+            ],
+            "explanation": "الَّذِينَ, \"who\", describes النَّاسُ, a group of people. لِأَنَّ is \"because\", and مَعَنَا is \"with us\".",
+            "fr": {
+              "prompt": "Quel est le relatif ici ?",
+              "explanation": "الَّذِينَ, « qui », décrit النَّاسُ, un groupe de personnes. لِأَنَّ, c'est « parce que », et مَعَنَا, « avec nous »."
+            },
+            "audioText": "النَّاسُ الَّذِينَ مَعَنَا كَثِيرُونَ، لِأَنَّ الْيَوْمَ يَوْمُ الْجُمُعَةِ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Back into the text",
+      "fr": {
+        "title": "Retour dans le texte"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:relative-plural",
+        "objectIds": [
+          "gr:relative-plural",
+          "gr:inna-sisters"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "before": "الْأَصْدِقَاءُ ",
+            "after": " سَافَرُوا مَعَنَا سُعَدَاءُ",
+            "options": [
+              "الَّذِي",
+              "الَّذِينَ"
+            ],
+            "answer": "الَّذِينَ"
+          },
+          "quranic": {
+            "before": "مَسْجِدُنَا قَدِيمٌ، لٰكِنَّ ",
+            "after": " جَدِيدٌ",
+            "options": [
+              "الْمِحْرَابَ",
+              "الْمِحْرَابُ"
+            ],
+            "answer": "الْمِحْرَابَ"
+          },
+          "both": {
+            "before": "النَّاسُ ",
+            "after": " مَعَنَا كَثِيرُونَ",
+            "options": [
+              "الَّذِينَ",
+              "الَّتِي"
+            ],
+            "answer": "الَّذِينَ"
+          }
+        }
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ",
+          "prompt": "Why الَّذِينَ, and not الَّذِي?",
+          "options": [
+            {
+              "label": "الْأَصْدِقَاءُ is a group of people",
+              "correct": true
+            },
+            {
+              "label": "سَافَرُوا is in the past",
+              "correct": false
+            },
+            {
+              "label": "مَعَنَا ends in ـنَا",
+              "correct": false
+            }
+          ],
+          "explanation": "الْأَصْدِقَاءُ (the friends) is a group of people, so it takes الَّذِينَ.",
+          "_objectId": "gr:relative-plural",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi الَّذِينَ, et non الَّذِي ?",
+            "explanation": "الْأَصْدِقَاءُ (les amis) est un groupe de personnes, donc il prend الَّذِينَ."
+          },
+          "audioText": "الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ"
+        },
+        {
+          "prompt": "Which of these words gives the next noun a fatḥa?",
+          "options": [
+            {
+              "label": "ثُمَّ",
+              "correct": false
+            },
+            {
+              "label": "لَعَلَّ",
+              "correct": true
+            },
+            {
+              "label": "أَخِيرًا",
+              "correct": false
+            }
+          ],
+          "explanation": "لَعَلَّ (perhaps) is a sister of إنّ. ثُمَّ (then) and أَخِيرًا (finally) join sentences and change no ending.",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel de ces mots donne une fatḥa au nom suivant ?",
+            "explanation": "لَعَلَّ (peut-être) est une sœur de إنّ. ثُمَّ (puis) et أَخِيرًا (enfin) relient des phrases et ne changent aucune terminaison."
+          },
+          "audioText": "ثُمَّ، لَعَلَّ، أَخِيرًا"
+        },
+        {
+          "arabicPrompt": "مَسْجِدُنَا قَدِيمٌ",
+          "prompt": "Whose mosque is it?",
+          "options": [
+            {
+              "label": "Their mosque",
+              "correct": false
+            },
+            {
+              "label": "Your mosque (to several people)",
+              "correct": false
+            },
+            {
+              "label": "Our mosque",
+              "correct": true
+            }
+          ],
+          "explanation": "ـنَا is \"our\": مَسْجِدُنَا, \"our mosque\".",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "La mosquée de qui est-ce ?",
+            "explanation": "ـنَا, c'est « notre » : مَسْجِدُنَا, « notre mosquée »."
+          },
+          "audioText": "مَسْجِدُنَا قَدِيمٌ"
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "The unit's pieces, joined up",
-      "message": "Relative clauses, singular and plural, subject and object; all six sisters of إنّ; and now joining them into a connected story. Dual relative pronouns stay deferred past B1, the same way Form IX did for verb forms.",
-      "finishLabel": "Finish"
+      "message": "Relative words, plural endings and the sisters of إنّ, read together as connected texts. Next: the unit test.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Les pièces de l'unité, assemblées",
+        "message": "Les relatifs, les terminaisons du pluriel et les sœurs de إنّ, lus ensemble dans des textes suivis. Ensuite : le test d'unité.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

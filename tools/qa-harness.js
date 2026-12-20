@@ -648,7 +648,8 @@ async function main() {
     }
 
     // M28-B11 — b1-u2 stays completable under every emphasis, in its new
-    // order: the plural endings first, the relative-clause checkpoint fourth.
+    // order: the plural endings first, the relative-clause checkpoint fourth,
+    // the look-alikes eighth and the unit test last (10 lessons).
     // Every track-tagged reading step shows each learner at least three items,
     // and no learner-facing text names a raw object id (m28b11 scope §7–8).
     for (const pref of ["general", "quranic", "both"]) {
@@ -672,15 +673,18 @@ async function main() {
                     else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
                 };
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
-                const cp = lessons["b1-relative-clauses-checkpoint"];
+                const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
                 return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3), rawIds,
-                    cpQuiz: cp ? (cp.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0 };
+                    cpQuiz: quizLen("b1-relative-clauses-checkpoint"), laQuiz: quizLen("b1-inna-look-alikes"), utQuiz: quizLen("b1-longer-sentences-unit-test") };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            assert(info.ids.length >= 8, `b1-u2 has ${info.ids.length} available lessons, expected at least 8`);
-            assert(info.ids[0] === "b1-attached-possessive-plural" && info.ids[3] === "b1-relative-clauses-checkpoint",
-                `b1-u2 order is ${info.ids.join(", ")} — the plural endings come first and the checkpoint fourth`);
+            assert(info.ids.length === 10, `b1-u2 has ${info.ids.length} available lessons, expected 10`);
+            assert(info.ids[0] === "b1-attached-possessive-plural" && info.ids[3] === "b1-relative-clauses-checkpoint"
+                && info.ids[7] === "b1-inna-look-alikes" && info.ids[9] === "b1-longer-sentences-unit-test",
+                `b1-u2 order is ${info.ids.join(", ")} — plural endings 1st, checkpoint 4th, look-alikes 8th, unit test 10th`);
             assert(info.cpQuiz === 8, `the relative-clause checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.laQuiz === 4, `the look-alikes lesson check has ${info.laQuiz} questions, expected 4`);
+            assert(info.utQuiz === 12, `the b1-u2 unit test has ${info.utQuiz} questions, expected 12`);
             assert(info.taggedSteps >= 3, `expected at least 3 track-tagged reading steps in b1-u2, found ${info.taggedSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
