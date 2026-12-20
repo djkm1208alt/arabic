@@ -943,6 +943,62 @@ async function main() {
         await context.close();
     });
 
+    // An explain step's preview row (previewSymbols, tappable or plain) wraps
+    // on a phone instead of squeezing: no two symbols' glyphs overlap, no
+    // symbol is narrower than its own text, and none leaves the row or widens
+    // the page. Every such step is rendered: content/lessons, the inline
+    // catalog and the lessons generateLessonSteps() builds. Glyphs are
+    // measured with a Range over each symbol's text, since a squeezed button's
+    // box can sit clear of its neighbour while its text runs into it.
+    for (const width of [320, 375, 390]) {
+        await check(`lesson preview rows wrap without overlap at ${width}px (every previewSymbols step)`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await page.setViewportSize({ width, height: 900 });
+            await gotoApp(page);
+            await page.evaluate(() => document.fonts.ready);
+            const r = await page.evaluate(() => {
+                const targets = [];
+                Object.keys(lessons).forEach(id => lessons[id].steps.forEach((s, i) => { if (s.previewSymbols) targets.push({ id, i, gen: false }); }));
+                for (const [id, node] of CURRICULUM_LESSON_BY_ID) {
+                    if (node.source !== "generate") continue;
+                    generateLessonSteps(node).forEach((s, i) => { if ((s.previewSymbols || []).length) targets.push({ id, i, gen: true }); });
+                }
+                const bad = [];
+                for (const t of targets) {
+                    if (t.gen) startCurriculumLesson(t.id); else startLesson(t.id);
+                    lessonStepIndex = t.i;
+                    renderLessonStep();
+                    const at = `${t.id} step ${t.i}`;
+                    const row = document.querySelector("#lessonStepBody .lesson-symbol-row");
+                    if (!row) { bad.push(`${at}: no preview row rendered`); continue; }
+                    const rowBox = row.getBoundingClientRect();
+                    const syms = [...row.children].map(el => {
+                        const range = document.createRange();
+                        range.selectNodeContents(el);
+                        return { text: el.textContent, g: range.getBoundingClientRect(), b: el.getBoundingClientRect() };
+                    });
+                    syms.forEach((a, x) => {
+                        if (a.g.left < a.b.left - 1 || a.g.right > a.b.right + 1) bad.push(`${at}: ${a.text} is narrower than its text`);
+                        if (a.b.left < rowBox.left - 1 || a.b.right > rowBox.right + 1) bad.push(`${at}: ${a.text} leaves the row`);
+                        syms.slice(x + 1).forEach(c => {
+                            const h = Math.min(a.g.right, c.g.right) - Math.max(a.g.left, c.g.left);
+                            const v = Math.min(a.g.bottom, c.g.bottom) - Math.max(a.g.top, c.g.top);
+                            if (h > 2 && v > 2) bad.push(`${at}: ${a.text} and ${c.text} overlap by ${h.toFixed(1)}px`);
+                        });
+                    });
+                    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+                    if (overflow > 1) bad.push(`${at}: the page overflows by ${overflow}px`);
+                }
+                exitLesson();
+                return { n: targets.length, bad };
+            });
+            assert(r.n > 0, "no previewSymbols steps found to measure");
+            assert(r.bad.length === 0, `${r.bad.length} problem(s) in ${r.n} preview rows:\n${r.bad.slice(0, 20).join("\n")}`);
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
     // M28-B9 — review is where these words come back, so word and sentence
     // cards carry their audio; letter cards ("How is this read?") stay silent.
     await check("M28-B9 — review cards for words and sentences can be heard; letter cards stay silent", async () => {
