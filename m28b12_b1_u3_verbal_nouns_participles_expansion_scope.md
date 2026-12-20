@@ -1,6 +1,6 @@
 # M28-B12 — B1 Unit 3 expansion: Verbal Nouns & Participles, deeper, with Forms II–X and exams
 
-**Status:** ◐ Approved 2026-12-20: all ten §10 recommendations, and all 20 verses in §5.3 checked by the user, so all 20 are included. PR A (corrections, Form I and the checkpoint) is in review as PR #94, from branch `claude/m28b12-b1-u3-expansion-a` (§9). PR B is next.
+**Status:** ◐ Approved 2026-12-20: all ten §10 recommendations, and all 20 verses in §5.3 checked by the user, so all 20 are included. PR A (corrections, Form I and the checkpoint) merged via PR #94 (2026-12-20). PR B (Forms II–X, look-alikes, reading with al-Fātiḥa, the unit test) is in review as PR #95 (§9).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u3`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`) and [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`/`cloze`/`build`, the `quiz` step, the `role-pattern` step, and M28-B9/B10's audio options.
 
@@ -329,6 +329,34 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 2. The look-alikes lesson (#13).
 3. The reading lesson, with al-Fātiḥa (#14).
 4. The unit test (and #19 if chosen), the QA check for all 8 lessons, and the ROADMAP status.
+
+**PR B as built (2026-12-20).** On branch `claude/m28b12-b1-u3-expansion-b`, cut from `main` after PR #94:
+- **Grammar:** `gr:derived-masdar` (B1), placed after `gr:masdar`. It gives the one pattern per form (II تَفْعِيل to X اِسْتِفْعَال), the two shortcuts (V and VI put a ḍamma before the last root letter; VII, VIII and X put a kasra on the second letter and a long ā before the last), and the الِـ spelling. It has 11 examples and 4 common errors. `gr:active-participle` and `gr:passive-participle` gain the derived examples.
+- **Words:** the 16 derived words of §5.2, plus عَالَم ("world"), which the look-alikes lesson needs next to عِلْم and عَالِم. That makes 29 words for the unit, not 28. Two words changed from the draft:
+  - The note on مُسَافِر does not say that سَافَرَ "has no passive participle". It can form one with a preposition (مُسَافَرٌ إِلَيْهِ), so the note only says that the doer is the participle a learner will meet.
+  - عِيد, رَمَضَان and إِمَام are not in the lexicon, so the draft sentences that used them are replaced: يَوْمُ الْجُمُعَةِ يَوْمٌ مُبَارَكٌ, الْقُرْآنُ كِتَابٌ مُبَارَكٌ and تَعْلِيمُ الْقُرْآنِ عِبَادَةٌ.
+- **Notes:** مُعَلِّم, مُؤْمِن, مُتْعَب (passive participle of أَتْعَبَ), مُبَارَك (passive participle of بَارَكَ, Form III), اِمْتِحَان (Form VIII maṣdar) and مُسَاعَدَة (Form III, مُفَاعَلَة) get their derived-form notes.
+- **Texts:** 39 in all:
+  - 25 sentences: 8 for the derived maṣdar, 12 for the derived participles, 5 for the look-alikes.
+  - 3 connected paragraphs (`textType: "paragraph"`): the library (general), the lesson in the mosque (both), and a new student (both). The third is not in the draft; it gives every track at least 3 texts in the reading lesson.
+  - The 11 PR B verses (#7–#15, #19, #20), with the text exactly as in the table above. Al-Fātiḥa (#14) is whole, with " ۝ " between verses; its gloss matches the existing glosses of 1:2, 1:5, 1:6 and 1:7.
+- **Lessons** (orders 4–8):
+  - `b1-derived-masdar`: explain, 12 track-tagged reading items, `choice`, `match`, `cloze`, `practice-choice`, a lesson check of 3, and complete.
+  - `b1-derived-participles`: explain, role-pattern (مُعَلِّم / مُعَلَّم), two reading steps (the doer, then the done-to; 12 and 7 items), `choice`, `match`, `cloze`, `practice-choice`, a lesson check of 3, and complete.
+  - `b1-verbal-nouns-look-alikes`: explain, 10 reading items side by side, 2 `choice`, 2 `cloze`, `match`, a lesson check of 4, and complete.
+  - `b1-verbal-nouns-reading`: explain, the 3 paragraphs and al-Fātiḥa, a main-idea question, a comprehension question and a find-it question (on al-Fātiḥa for the Quranic track), `cloze`, a lesson check of 3, and complete.
+  - `b1-verbal-nouns-unit-test`: explain, a quiz of 12 (2 of them transfer items on words not taught: تَذَكُّر and مُنْتَظِر), "spot it in context" and "who did what?" choices, `match`, 2 `cloze`, `build`, and complete.
+  - Verses appear only in reading items and in per-track `choice` variants, never in quiz prompts, `build` tiles or `cloze` gaps.
+  - The first explain step of each lesson shows 3 words to tap and hear. At 375 px, four long words overlap each other, so each preview row has 3.
+- **A fix to PR A:** question 3 of lesson 1's check had English options with no French options. They are added.
+- **QA:** the `M28-B12` walk now checks all 8 lessons in order, the checkpoint's 8 questions, the unit test's 12, at least 3 reading items per track and no raw ids.
+- **Checks before commit:**
+  - `node tools/build-content.js` passes. `--lint` gives no warning on a b1-u3 id.
+  - `npm run content:check` is in sync (999 objects).
+  - A self-check finds exactly one correct option everywhere, unique labels, audio on every Arabic prompt, every `cloze` answer among its options, and no two-word run of a verse in a `cloze` or `build`.
+  - Headless walks of the 8 lessons under all three tracks, on a blank profile, finish with no page errors, no wrong answers and no unresolved ids.
+  - `npm run qa`: 220 checks. The full run passed 217. The other 3 (the M22.3/M22.4 offline checks, which read `navigator.onLine`) failed during a brief network drop and pass when re-run alone.
+  - `node tools/a11y-audit.js`: clean.
 
 ## 10. Decisions to confirm
 
