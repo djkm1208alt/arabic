@@ -8420,11 +8420,11 @@
     "textType": "paragraph",
     "source": "m20",
     "emphasisTag": "general",
-    "vowelled": "الْقِرَاءَةُ عِلْمٌ وَالْكِتَابَةُ عَمَلٌ. الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا. هُوَ دَارِسٌ جَدِيدٌ.",
-    "unvowelled": "القراءة علم والكتابة عمل. الطالب يدخل المكتبة ويقرأ كتابا جديدا. هو دارس جديد.",
-    "translit": "al-qirāʾatu ʿilmun wa-l-kitābatu ʿamalun. aṭ-ṭālibu yadkhulu al-maktabata wa-yaqraʾu kitāban jadīdan. huwa dārisun jadīdun.",
-    "en": "Reading is knowledge and writing is work. The student enters the library and reads a new book. He is a new student.",
-    "notes": "B1 unvowelled-reading passage (general track). Original sentences built from A1–B1 vocabulary, incl. the m28b4 maṣdar/participle set.",
+    "vowelled": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا. الْمَكْتَبَةُ كَبِيرَةٌ وَالْكُتُبُ كَثِيرَةٌ. هُوَ طَالِبٌ جَدِيدٌ فِي الْمَدِينَةِ.",
+    "unvowelled": "الطالب يدخل المكتبة ويقرأ كتابا جديدا. المكتبة كبيرة والكتب كثيرة. هو طالب جديد في المدينة.",
+    "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan. al-maktabatu kabīratun wa-l-kutubu kathīratun. huwa ṭālibun jadīdun fī l-madīnati.",
+    "en": "The student enters the library and reads a new book. The library is big, and there are many books. He is a new student in the city.",
+    "notes": "B1 unvowelled-reading passage (general track). Original sentences built from A1–B1 vocabulary. Rewritten in M28-B13: the slogan-like opening القراءة علم والكتابة عمل and دارس (\"one who studies\", glossed \"student\") are gone, and the transliteration drops the article's a after a vowel (yadkhulu l-maktabata).",
     "level": "B1",
     "skills": [
       "reading"
@@ -8439,9 +8439,9 @@
     "emphasisTag": "quranic",
     "vowelled": "الذِّكْرُ عِبَادَةٌ وَالدُّعَاءُ عِبَادَةٌ. الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ. هُوَ عَابِدٌ ذَاكِرٌ.",
     "unvowelled": "الذكر عبادة والدعاء عبادة. المؤمن يدخل المسجد ويقرأ القرآن. هو عابد ذاكر.",
-    "translit": "adh-dhikru ʿibādatun wa-d-duʿāʾu ʿibādatun. al-muʾminu yadkhulu al-masjida wa-yaqraʾu al-qurʾāna. huwa ʿābidun dhākirun.",
-    "en": "Remembrance is worship and supplication is worship. The believer enters the mosque and reads the Quran. He is a worshipper who remembers God.",
-    "notes": "B1 unvowelled-reading passage (Quranic/devotional track). ORIGINAL devotional sentences — not a Qur'anic quotation, so no muṣḥaf check needed.",
+    "translit": "adh-dhikru ʿibādatun wa-d-duʿāʾu ʿibādatun. al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna. huwa ʿābidun dhākirun.",
+    "en": "Remembrance is worship, and supplication is worship. The believer enters the mosque and reads the Qur'an. He is a worshipper who remembers God.",
+    "notes": "B1 unvowelled-reading passage (Quranic/devotional track). ORIGINAL devotional sentences — not a Qur'anic quotation, so no muṣḥaf check needed. M28-B13: the transliteration drops the article's a after a vowel (yadkhulu l-masjida, yaqraʾu l-qurʾāna).",
     "level": "B1",
     "skills": [
       "reading"
@@ -10347,6 +10347,258 @@
     ],
     "prereqs": [
       "gr:active-participle"
+    ]
+  },
+  {
+    "id": "txt:bare-student-reads",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا",
+    "unvowelled": "الطالب يقرأ كتابا جديدا",
+    "translit": "aṭ-ṭālibu yaqraʾu kitāban jadīdan",
+    "en": "The student is reading a new book.",
+    "notes": "Bare: الطالب يقرأ كتابا جديدا. Print keeps every letter, including the ا of the -an ending in كتابا, and drops every mark. Replaces the old example القراءة علم. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "txt:bare-father-hospital",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "general",
+    "vowelled": "أَبِي يَعْمَلُ فِي الْمُسْتَشْفَى",
+    "unvowelled": "أبي يعمل في المستشفى",
+    "translit": "abī yaʿmalu fī l-mustashfā",
+    "en": "My father works at the hospital.",
+    "notes": "Bare: أبي يعمل في المستشفى. يعمل: the يـ marks the present. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "txt:bare-teacher-office",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "الْمُعَلِّمُ فِي الْمَكْتَبِ",
+    "unvowelled": "المعلم في المكتب",
+    "translit": "al-muʿallimu fī l-maktabi",
+    "en": "The teacher is in the office.",
+    "notes": "مكتب has no و, so it is مَكْتَب (a place), not مَكْتُوب. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "txt:bare-hospital-school",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "general",
+    "vowelled": "الْمُسْتَشْفَى قَرِيبٌ مِنَ الْمَدْرَسَةِ",
+    "unvowelled": "المستشفى قريب من المدرسة",
+    "translit": "al-mustashfā qarībun mina l-madrasati",
+    "en": "The hospital is near the school.",
+    "notes": "مستشفى: مـ then ست, a Form X shape; the final ى is a long ā. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "txt:bare-student-busy-exam",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "الطَّالِبُ مَشْغُولٌ بِالِامْتِحَانِ",
+    "unvowelled": "الطالب مشغول بالامتحان",
+    "translit": "aṭ-ṭālibu mashghūlun bi-l-imtiḥāni",
+    "en": "The student is busy with the exam.",
+    "notes": "Three patterns read bare: طالب (فَاعِل), مشغول (مَفْعُول, with its و), امتحان (اِفْتِعَال). Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "txt:bare-lesson-long",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "الدَّرْسُ طَوِيلٌ الْيَوْمَ",
+    "unvowelled": "الدرس طويل اليوم",
+    "translit": "ad-darsu ṭawīlun l-yawma",
+    "en": "The lesson is long today.",
+    "notes": "Bare, درس can be دَرْس, دَرَسَ or دَرَّسَ. With الـ it can only be the noun, ad-dars. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-taught-arabic",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "دَرَّسَ الْمُعَلِّمُ الْعَرَبِيَّةَ",
+    "unvowelled": "درس المعلم العربية",
+    "translit": "darrasa l-muʿallimu l-ʿarabiyyata",
+    "en": "The teacher taught Arabic.",
+    "notes": "Printed as درّس المعلم العربية: print adds the one shadda that settles Form II. Without it, \"studied\" (دَرَسَ) would fit too. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-scholar-arabic",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "هُوَ عَالِمٌ كَبِيرٌ فِي اللُّغَةِ الْعَرَبِيَّةِ",
+    "unvowelled": "هو عالم كبير في اللغة العربية",
+    "translit": "huwa ʿālimun kabīrun fī l-lughati l-ʿarabiyyati",
+    "en": "He is a great scholar of the Arabic language.",
+    "notes": "The ا after the ع fits both عَالِم (scholar) and عَالَم (world); the sentence settles it. Replaces هو عالم كبير, which can also mean \"It is a big world\". Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-studied-student",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "general",
+    "vowelled": "دَرَسْتُ الْعَرَبِيَّةَ فِي الْجَامِعَةِ وَأَنَا طَالِبٌ",
+    "unvowelled": "درست العربية في الجامعة وأنا طالب",
+    "translit": "darastu l-ʿarabiyyata fī l-jāmiʿati wa-anā ṭālibun",
+    "en": "I studied Arabic at university when I was a student.",
+    "notes": "درست: the ending makes it a verb; وأنا طالب settles \"studied\" (دَرَسْتُ) over \"taught\" (دَرَّسْتُ). Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-much-work",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "general",
+    "vowelled": "الْعَمَلُ كَثِيرٌ الْيَوْمَ",
+    "unvowelled": "العمل كثير اليوم",
+    "translit": "al-ʿamalu kathīrun l-yawma",
+    "en": "There is a lot of work today.",
+    "notes": "Bare, عمل can be عَمَل or عَمِلَ. With الـ it can only be the noun. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-teacher-teaches-quran",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "quranic",
+    "vowelled": "الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ الْقُرْآنَ",
+    "unvowelled": "المعلم يعلم الطلاب القرآن",
+    "translit": "al-muʿallimu yuʿallimu ṭ-ṭullāba l-qurʾāna",
+    "en": "The teacher teaches the students the Qur'an.",
+    "notes": "Bare, يعلم can be يَعْلَمُ (he knows) or يُعَلِّمُ (he teaches); the shadda of Form II isn't printed. Here the teacher gives the students the Qur'an: teaching. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
+    ]
+  },
+  {
+    "id": "txt:bare-mentioned-name",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "unvowelled-reading",
+    "emphasisTag": "both",
+    "vowelled": "ذَكَرَ الْمُعَلِّمُ اسْمَكَ",
+    "unvowelled": "ذكر المعلم اسمك",
+    "translit": "dhakara l-muʿallimu smaka",
+    "en": "The teacher mentioned your name.",
+    "notes": "Bare, ذكر can be ذِكْر or ذَكَرَ. Here it starts a sentence with its doer and its object: the verb. Original example sentence (M28-B13). Its bare form is the vowelled one with the marks removed.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:one-spelling"
     ]
   }
 ]

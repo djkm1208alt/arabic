@@ -1045,6 +1045,68 @@
     ]
   },
   {
+    "id": "gr:unvowelled-reading",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Reading without marks (الْقِرَاءَةُ بِلَا تَشْكِيلٍ)",
+    "rule": "Print → bare text. Outside textbooks and the muṣḥaf, Arabic is printed without its marks. Print keeps every letter — the long vowels ا و ي, ة, ى, the hamza on its seat, and the ا of an -an ending (كتابا, kitāban) — and leaves out the short vowels, the sukūn, the shadda and the tanwīn marks: الطالب يقرأ كتابا جديدا for الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. The reader supplies the vowels from three cues: the word's pattern (a long-vowel letter or a telltale start: تعليم can only be تَعْلِيم, مكتوب only مَكْتُوب, and يقرأ, with its يـ, is a present verb), its place in the sentence (after الـ, a noun), and the meaning of the whole. Read first, then check.",
+    "examples": [
+      "txt:b1-read-general",
+      "txt:b1-read-quranic",
+      "txt:bare-student-reads",
+      "txt:bare-father-hospital",
+      "txt:bare-teacher-office",
+      "txt:bare-hospital-school",
+      "txt:bare-student-busy-exam"
+    ],
+    "commonErrors": [
+      "Reading a bare word as consonants alone: every letter still carries its vowel, and you supply it. كتابا is kitāban.",
+      "Taking the final ا of كتابا for part of the word: it carries the -an ending, kitāban.",
+      "Ignoring a long-vowel letter: مكتوب, with its و, can only be مَكْتُوب (written), never مَكْتَب (office).",
+      "Reading a word on its own when the sentence would settle it: after الـ it is a noun, so الدرس is ad-dars."
+    ],
+    "skills": [
+      "reading"
+    ],
+    "prereqs": [
+      "gr:root-pattern"
+    ]
+  },
+  {
+    "id": "gr:one-spelling",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "One spelling, several words (رَسْمٌ وَاحِدٌ وَكَلِمَاتٌ عِدَّةٌ)",
+    "rule": "Bare → one spelling can be several words, because the marks that tell them apart aren't printed. درس is دَرْس (a lesson), دَرَسَ (he studied) or دَرَّسَ (he taught: Form II, whose shadda isn't printed); علم is عِلْم or عَلَّمَ; عمل is عَمَل or عَمِلَ; معلم is مُعَلِّم (the doer) or مُعَلَّم (the done-to); عالم is عَالِم (a scholar) or عَالَم (a world), since the ا fits both. Four cues settle it: الـ (only a noun takes it: الدرس is ad-dars); a verb's prefix or ending (درست, يعلم); a printed mark (print adds a shadda only where a word would be misread: درّس); and the meaning (a car is مُسْتَعْمَلَة, used, not using). When a sentence still allows two readings, the text around it decides.",
+    "examples": [
+      "txt:bare-lesson-long",
+      "txt:bare-taught-arabic",
+      "txt:bare-scholar-arabic",
+      "txt:bare-studied-student",
+      "txt:bare-much-work",
+      "txt:bare-teacher-teaches-quran",
+      "txt:bare-mentioned-name",
+      "txt:gram-dpart-used-car",
+      "txt:quran-taha-114-masdar"
+    ],
+    "commonErrors": [
+      "Reading every bare درس as دَرْس, the first word that comes to mind, without checking the sentence.",
+      "Expecting the ا to tell عَالِم from عَالَم: it fits both, so only the sentence can.",
+      "Missing the unprinted shadda of Form II: يعلم can be يُعَلِّمُ (he teaches) as well as يَعْلَمُ (he knows).",
+      "Reading a derived participle as the doer by default: مستعملة can be مُسْتَعْمَلَة, used, and a car is used, not using."
+    ],
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading",
+      "gr:derived-verb-forms",
+      "gr:active-participle",
+      "gr:passive-participle"
+    ]
+  },
+  {
     "id": "gr:case-system",
     "kind": "grammar",
     "name": "The full case system (الإِعْرَاب) — رَفْع / نَصْب / جَرّ",

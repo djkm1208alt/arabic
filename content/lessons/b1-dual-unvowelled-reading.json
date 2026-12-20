@@ -4,100 +4,313 @@
   "curriculumLessonId": "b1-dual-unvowelled-reading",
   "title": "Reading Without Ḥarakāt",
   "level": "B1",
-  "skills": ["reading", "comprehension"],
-  "objectives": ["txt:b1-read-general", "txt:b1-read-quranic"],
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:unvowelled-reading",
+    "txt:b1-read-general",
+    "txt:b1-read-quranic",
+    "txt:bare-student-reads",
+    "txt:bare-father-hospital",
+    "txt:gram-participle-library-open",
+    "txt:quran-fatiha-2"
+  ],
   "emphasisTag": "both",
-  "fr": { "title": "Lire sans ḥarakāt" },
+  "fr": {
+    "title": "Lire sans ḥarakāt"
+  },
   "steps": [
     {
       "type": "explain",
       "title": "Real Arabic drops the vowels",
       "body": [
-        "Outside textbooks and the muṣḥaf, Arabic is written without ḥarakāt: القراءة علم, not الْقِرَاءَةُ عِلْمٌ.",
-        "You supply the vowels yourself, from the word's shape and its place in the sentence — which is exactly what the roots and patterns you have learned are for.",
-        "Read the passage below as it is written. Then reveal the transliteration to check the vowels you guessed, and the meaning."
+        "Outside textbooks and the muṣḥaf, Arabic is printed without its marks: الطالب يقرأ كتابا جديدا, not الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Signs, books, news and messages are all written this way.",
+        "Print keeps every letter: the long vowels ا, و and ي, the ة, the ى, the hamza on its seat, and the ا of an -an ending (كتابا, kitāban). It leaves out the short vowels, the sukūn, the shadda and the tanwīn marks.",
+        "So you supply the vowels yourself, from three cues: the word's pattern (تعليم can only be taʿlīm), its place in the sentence (after الـ, it is a noun), and the meaning of the whole.",
+        "Read each text below before you reveal it. Then check your vowels against the vowelled form, the transliteration and the meaning, and listen."
       ],
       "fr": {
         "title": "L'arabe réel se passe des voyelles",
         "body": [
-          "Hors des manuels et du muṣḥaf, l'arabe s'écrit sans ḥarakāt : القراءة علم, et non الْقِرَاءَةُ عِلْمٌ.",
-          "C'est vous qui fournissez les voyelles, d'après la forme du mot et sa place dans la phrase — précisément ce à quoi servent les racines et les schèmes appris.",
-          "Lisez le passage tel qu'il est écrit. Affichez ensuite la translittération pour vérifier les voyelles devinées, et le sens."
+          "Hors des manuels et du muṣḥaf, l'arabe s'imprime sans ses signes : الطالب يقرأ كتابا جديدا, et non الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Panneaux, livres, journaux et messages s'écrivent ainsi.",
+          "L'imprimé garde toutes les lettres : les voyelles longues ا, و et ي, le ة, le ى, la hamza sur son support, et le ا d'une finale en -an (كتابا, kitāban). Il omet les voyelles brèves, le sukūn, la shadda et les signes du tanwīn.",
+          "C'est donc vous qui fournissez les voyelles, grâce à trois indices : le schème du mot (تعليم ne peut être que taʿlīm), sa place dans la phrase (après الـ, c'est un nom) et le sens de l'ensemble.",
+          "Lisez chaque texte avant de l'afficher. Vérifiez ensuite vos voyelles avec la forme vocalisée, la translittération et le sens, puis écoutez."
         ]
       },
-      "previewSymbols": ["القراءة", "الذكر", "يقرأ"]
+      "previewSymbols": [
+        "الطالب",
+        "يقرأ",
+        "كتابا"
+      ]
     },
     {
       "type": "reading-practice",
-      "title": "Read it unvowelled",
-      "intro": "No ḥarakāt. Read it aloud first, then reveal to check your vowels and the meaning.",
-      "fr": { "title": "Lisez sans voyelles", "intro": "Aucune ḥaraka. Lisez à voix haute d'abord, puis affichez pour vérifier vos voyelles et le sens." },
+      "title": "Read it bare",
+      "intro": "No marks. Read each text aloud first, then tap Show vowels & meaning to check yourself. Only then can you hear it.",
+      "fr": {
+        "title": "Lisez sans signes",
+        "intro": "Aucun signe. Lisez d'abord chaque texte à voix haute, puis appuyez sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter."
+      },
       "items": [
         {
-          "arabic": "القراءة علم والكتابة عمل. الطالب يدخل المكتبة ويقرأ كتابا جديدا. هو دارس جديد.",
-          "english": "al-qirāʾatu ʿilmun wa-l-kitābatu ʿamalun. aṭ-ṭālibu yadkhulu al-maktabata wa-yaqraʾu kitāban jadīdan. huwa dārisun jadīdun. — “Reading is knowledge and writing is work. The student enters the library and reads a new book. He is a new student.”",
+          "arabic": "الطالب يقرأ كتابا جديدا",
+          "vowelled": "الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا",
+          "translit": "aṭ-ṭālibu yaqraʾu kitāban jadīdan",
+          "english": "The student is reading a new book.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "المكتبة مفتوحة اليوم",
+          "vowelled": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ",
+          "translit": "al-maktabatu maftūḥatun l-yawma",
+          "english": "The library is open today.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أبي يعمل في المستشفى",
+          "vowelled": "أَبِي يَعْمَلُ فِي الْمُسْتَشْفَى",
+          "translit": "abī yaʿmalu fī l-mustashfā",
+          "english": "My father works at the hospital.",
           "emphasisTag": "general"
         },
         {
+          "arabic": "الطالب يدخل المكتبة ويقرأ كتابا جديدا. المكتبة كبيرة والكتب كثيرة. هو طالب جديد في المدينة.",
+          "vowelled": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا. الْمَكْتَبَةُ كَبِيرَةٌ وَالْكُتُبُ كَثِيرَةٌ. هُوَ طَالِبٌ جَدِيدٌ فِي الْمَدِينَةِ.",
+          "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan. al-maktabatu kabīratun wa-l-kutubu kathīratun. huwa ṭālibun jadīdun fī l-madīnati.",
+          "english": "The student enters the library and reads a new book. The library is big, and there are many books. He is a new student in the city.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الحمد لله رب العالمين",
+          "vowelled": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "translit": "al-ḥamdu lillāhi rabbi l-ʿālamīna",
+          "english": "All praise is due to God, Lord of the worlds. (Qur'an 1:2: a verse you know, printed without its marks)",
+          "emphasisTag": "quranic"
+        },
+        {
           "arabic": "الذكر عبادة والدعاء عبادة. المؤمن يدخل المسجد ويقرأ القرآن. هو عابد ذاكر.",
-          "english": "adh-dhikru ʿibādatun wa-d-duʿāʾu ʿibādatun. al-muʾminu yadkhulu al-masjida wa-yaqraʾu al-qurʾāna. huwa ʿābidun dhākirun. — “Remembrance is worship and supplication is worship. The believer enters the mosque and reads the Quran. He is a worshipper who remembers God.”",
+          "vowelled": "الذِّكْرُ عِبَادَةٌ وَالدُّعَاءُ عِبَادَةٌ. الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ. هُوَ عَابِدٌ ذَاكِرٌ.",
+          "translit": "adh-dhikru ʿibādatun wa-d-duʿāʾu ʿibādatun. al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna. huwa ʿābidun dhākirun.",
+          "english": "Remembrance is worship, and supplication is worship. The believer enters the mosque and reads the Qur'an. He is a worshipper who remembers God.",
           "emphasisTag": "quranic"
         }
       ]
     },
     {
       "type": "exercise",
-      "title": "Which word is it?",
-      "fr": { "title": "Quel mot est-ce ?" },
+      "title": "Which reading fits?",
+      "fr": {
+        "title": "Quelle lecture convient ?"
+      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
         "skill": "reading",
-        "objectIds": ["txt:b1-read-general"],
-        "prompt": "Unvowelled, this word could be read more than one way. In this sentence, which reading is right?",
-        "fr": { "prompt": "Sans voyelles, ce mot peut se lire de plusieurs façons. Dans cette phrase, quelle lecture est correcte ?" },
+        "objectIds": [
+          "gr:unvowelled-reading"
+        ],
+        "prompt": "Bare, a word can sometimes be read more than one way. The sentence tells you which.",
+        "fr": {
+          "prompt": "Sans signes, un mot peut parfois se lire de plusieurs façons. La phrase vous dit laquelle."
+        },
         "variants": {
           "general": {
-            "arabicPrompt": "الطالب يدخل المكتبة ويقرأ كتابا جديدا",
-            "prompt": "How should يقرأ be read in this sentence?",
+            "arabicPrompt": "الدرس طويل اليوم",
+            "prompt": "How is الدرس read here?",
             "options": [
-              { "label": "yaqraʾu — he reads (present)", "correct": true },
-              { "label": "qaraʾa — he read (past)", "correct": false },
-              { "label": "qirāʾah — reading (the act)", "correct": false }
+              {
+                "label": "ad-darsu — the lesson",
+                "correct": true
+              },
+              {
+                "label": "darasa — he studied",
+                "correct": false
+              },
+              {
+                "label": "darrasa — he taught",
+                "correct": false
+              }
             ],
-            "explanation": "The يـ prefix and the sentence's flow give يَقْرَأُ — “he reads”. The past would be قَرَأَ, with no prefix.",
+            "explanation": "Bare, درس can be all three. With الـ in front it can only be the noun: الدَّرْسُ, ad-darsu, \"the lesson\". A verb never takes الـ.",
             "fr": {
-              "prompt": "Comment faut-il lire يقرأ dans cette phrase ?",
-              "explanation": "Le préfixe يـ et le fil de la phrase donnent يَقْرَأُ — « il lit ». Le passé serait قَرَأَ, sans préfixe."
+              "prompt": "Comment lit-on الدرس ici ?",
+              "explanation": "Sans signes, درس peut être les trois. Avec الـ devant, ce ne peut être que le nom : الدَّرْسُ, ad-darsu, « la leçon ». Un verbe ne prend jamais الـ.",
+              "options": [
+                {
+                  "label": "ad-darsu — la leçon",
+                  "correct": true
+                },
+                {
+                  "label": "darasa — il a étudié",
+                  "correct": false
+                },
+                {
+                  "label": "darrasa — il a enseigné",
+                  "correct": false
+                }
+              ]
             }
           },
           "quranic": {
-            "arabicPrompt": "المؤمن يدخل المسجد ويقرأ القرآن",
-            "prompt": "How should يقرأ be read in this sentence?",
+            "arabicPrompt": "الذكر عبادة والدعاء عبادة",
+            "prompt": "How is الذكر read here?",
             "options": [
-              { "label": "yaqraʾu — he reads (present)", "correct": true },
-              { "label": "qaraʾa — he read (past)", "correct": false },
-              { "label": "qirāʾah — reading (the act)", "correct": false }
+              {
+                "label": "adh-dhikru — remembrance",
+                "correct": true
+              },
+              {
+                "label": "dhakara — he mentioned",
+                "correct": false
+              },
+              {
+                "label": "adh-dhākiru — the one who remembers",
+                "correct": false
+              }
             ],
-            "explanation": "The يـ prefix and the sentence's flow give يَقْرَأُ — “he reads”. The past would be قَرَأَ, with no prefix.",
+            "explanation": "Bare, ذكر can be ذِكْر (remembrance) or ذَكَرَ (he mentioned). With الـ in front it is the noun: الذِّكْرُ, adh-dhikru. The one who remembers is ذَاكِر, with an ا.",
             "fr": {
-              "prompt": "Comment faut-il lire يقرأ dans cette phrase ?",
-              "explanation": "Le préfixe يـ et le fil de la phrase donnent يَقْرَأُ — « il lit ». Le passé serait قَرَأَ, sans préfixe."
+              "prompt": "Comment lit-on الذكر ici ?",
+              "explanation": "Sans signes, ذكر peut être ذِكْر (le rappel) ou ذَكَرَ (il a mentionné). Avec الـ devant, c'est le nom : الذِّكْرُ, adh-dhikru. Celui qui se rappelle, c'est ذَاكِر, avec un ا.",
+              "options": [
+                {
+                  "label": "adh-dhikru — le rappel",
+                  "correct": true
+                },
+                {
+                  "label": "dhakara — il a mentionné",
+                  "correct": false
+                },
+                {
+                  "label": "adh-dhākiru — celui qui se rappelle",
+                  "correct": false
+                }
+              ]
             }
           },
           "both": {
-            "arabicPrompt": "هو عالم كبير",
-            "prompt": "How should عالم be read in this sentence?",
+            "arabicPrompt": "هو عالم كبير في اللغة العربية",
+            "prompt": "How is عالم read here?",
             "options": [
-              { "label": "ʿālim — a scholar (the doer)", "correct": true },
-              { "label": "ʿilm — knowledge (the act)", "correct": false },
-              { "label": "maʿlūm — known (the done-to)", "correct": false }
+              {
+                "label": "ʿālim — a scholar",
+                "correct": true
+              },
+              {
+                "label": "ʿālam — a world",
+                "correct": false
+              }
             ],
-            "explanation": "The long ا after the first letter marks the active participle عَالِم — “a scholar”. عِلْم has no such alif.",
+            "explanation": "The ا after the ع fits both عَالِم (scholar) and عَالَم (world), so the letters can't decide. The sentence does: someone great in the Arabic language is a scholar, عَالِمٌ. Compare الْعَالَمُ كَبِيرٌ, \"the world is big\".",
             "fr": {
-              "prompt": "Comment faut-il lire عالم dans cette phrase ?",
-              "explanation": "Le ا long après la première lettre marque le participe actif عَالِم — « un savant ». عِلْم n'a pas cet alif."
+              "prompt": "Comment lit-on عالم ici ?",
+              "explanation": "Le ا après le ع convient à عَالِم (savant) comme à عَالَم (monde) : les lettres ne peuvent pas trancher. La phrase, si : quelqu'un de grand dans la langue arabe est un savant, عَالِمٌ. Comparez الْعَالَمُ كَبِيرٌ, « le monde est grand ».",
+              "options": [
+                {
+                  "label": "ʿālim — un savant",
+                  "correct": true
+                },
+                {
+                  "label": "ʿālam — un monde",
+                  "correct": false
+                }
+              ]
             }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bare word, full reading",
+      "fr": {
+        "title": "Mot nu, lecture complète"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "reading",
+        "objectIds": [
+          "gr:unvowelled-reading"
+        ],
+        "prompt": "Match each bare word to how it is read.",
+        "fr": {
+          "prompt": "Associez chaque mot nu à sa lecture."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "الطالب",
+                "b": "aṭ-ṭālib — the student",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "يقرأ",
+                "b": "yaqraʾu — he reads",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "كتابا",
+                "b": "kitāban — a book",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "المكتبة",
+                "b": "al-maktaba — the library",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "المؤمن",
+                "b": "al-muʾmin — the believer",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "يدخل",
+                "b": "yadkhulu — he enters",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "المسجد",
+                "b": "al-masjid — the mosque",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "القرآن",
+                "b": "al-qurʾān — the Qur'an",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "الطالب",
+                "b": "aṭ-ṭālib — the student",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "يقرأ",
+                "b": "yaqraʾu — he reads",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "المسجد",
+                "b": "al-masjid — the mosque",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "كتابا",
+                "b": "kitāban — a book",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
           }
         }
       }
@@ -107,23 +320,175 @@
       "title": "Did you follow it?",
       "prompt": "In your passage, what does the person do?",
       "options": [
-        { "label": "Enters a building and reads", "correct": true },
-        { "label": "Travels to another city", "correct": false },
-        { "label": "Writes a letter to a friend", "correct": false }
+        {
+          "label": "Enters a building and reads",
+          "correct": true
+        },
+        {
+          "label": "Travels to another city",
+          "correct": false
+        },
+        {
+          "label": "Writes a letter to a friend",
+          "correct": false
+        }
       ],
-      "explanation": "Both passages run the same way: يدخل (he enters) then يقرأ (he reads).",
+      "explanation": "Both passages run the same way: يدخل (yadkhulu, he enters), then يقرأ (yaqraʾu, he reads).",
+      "_objectId": "gr:unvowelled-reading",
       "fr": {
         "title": "Avez-vous suivi ?",
         "prompt": "Dans votre passage, que fait la personne ?",
-        "explanation": "Les deux passages suivent le même fil : يدخل (il entre) puis يقرأ (il lit)."
+        "options": [
+          {
+            "label": "Elle entre dans un bâtiment et lit",
+            "correct": true
+          },
+          {
+            "label": "Elle part dans une autre ville",
+            "correct": false
+          },
+          {
+            "label": "Elle écrit une lettre à un ami",
+            "correct": false
+          }
+        ],
+        "explanation": "Les deux passages suivent le même fil : يدخل (yadkhulu, il entre), puis يقرأ (yaqraʾu, il lit)."
       }
     },
     {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which of these does print keep?",
+          "options": [
+            {
+              "label": "the long vowels ا, و and ي",
+              "correct": true
+            },
+            {
+              "label": "the short vowels",
+              "correct": false
+            },
+            {
+              "label": "the shadda",
+              "correct": false
+            }
+          ],
+          "explanation": "Long vowels are letters, so print keeps them. The short vowels, the sukūn and the shadda are marks, and print leaves them out.",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Lequel de ces éléments l'imprimé garde-t-il ?",
+            "explanation": "Les voyelles longues sont des lettres : l'imprimé les garde. Les voyelles brèves, le sukūn et la shadda sont des signes, et l'imprimé les omet.",
+            "options": [
+              {
+                "label": "les voyelles longues ا, و et ي",
+                "correct": true
+              },
+              {
+                "label": "les voyelles brèves",
+                "correct": false
+              },
+              {
+                "label": "la shadda",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "الطالب يقرأ كتابا جديدا",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "label": "The student is reading a new book.",
+              "correct": true
+            },
+            {
+              "label": "The student wrote a new book.",
+              "correct": false
+            },
+            {
+              "label": "The teacher is reading an old book.",
+              "correct": false
+            }
+          ],
+          "explanation": "يقرأ is yaqraʾu, \"he reads\", and كتابا جديدا is kitāban jadīdan, \"a new book\". \"Wrote\" would be كتب, with no يـ.",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Que signifie cette phrase ?",
+            "explanation": "يقرأ, c'est yaqraʾu, « il lit », et كتابا جديدا, kitāban jadīdan, « un nouveau livre ». « A écrit » serait كتب, sans يـ.",
+            "options": [
+              {
+                "label": "L'étudiant lit un nouveau livre.",
+                "correct": true
+              },
+              {
+                "label": "L'étudiant a écrit un nouveau livre.",
+                "correct": false
+              },
+              {
+                "label": "Le professeur lit un vieux livre.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "In كتابا, what does the final ا show?",
+          "options": [
+            {
+              "label": "the -an ending: kitāban",
+              "correct": true
+            },
+            {
+              "label": "a long ā inside the word",
+              "correct": false
+            },
+            {
+              "label": "that the word is a verb",
+              "correct": false
+            }
+          ],
+          "explanation": "كِتَابًا: the ا carries the -an ending of the word. Print keeps the ا and drops the marks above it.",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Dans كتابا, que montre le ا final ?",
+            "explanation": "كِتَابًا : le ا porte la finale en -an du mot. L'imprimé garde le ا et omet les signes au-dessus.",
+            "options": [
+              {
+                "label": "la finale en -an : kitāban",
+                "correct": true
+              },
+              {
+                "label": "un ā long à l'intérieur du mot",
+                "correct": false
+              },
+              {
+                "label": "que le mot est un verbe",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "type": "complete",
-      "title": "You read unvowelled Arabic",
-      "message": "You read a passage with no ḥarakāt, supplied the vowels yourself from root and pattern, and checked them against the transliteration — the way Arabic is actually written.",
+      "title": "You read Arabic as it is printed",
+      "message": "You read bare text, supplied the vowels from the word's pattern, its place in the sentence and the meaning, then checked yourself. Next: how the pattern gives the vowels.",
       "finishLabel": "Finish",
-      "fr": { "title": "Vous lisez l'arabe sans voyelles", "message": "Vous avez lu un passage sans ḥarakāt, fourni vous-même les voyelles d'après la racine et le schème, et vérifié avec la translittération — la façon dont l'arabe s'écrit réellement.", "finishLabel": "Terminer" }
+      "fr": {
+        "title": "Vous lisez l'arabe tel qu'il s'imprime",
+        "message": "Vous avez lu un texte sans signes, fourni les voyelles d'après le schème du mot, sa place dans la phrase et le sens, puis vous avez vérifié. Ensuite : comment le schème donne les voyelles.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

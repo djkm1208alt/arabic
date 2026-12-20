@@ -226,6 +226,18 @@ function load() {
 
     /* -------- M28: emphasis tag (any taggable object) + minimal pairs -------- */
     const AR_HARAKAT = /[ً-ْٰ]/;   // ḥarakāt / tanwīn / sukūn / shaddah / dagger-alif
+    // M28-B13 — the bare form of a vowelled text: every mark AR_HARAKAT names
+    // removed, and alif waṣla (ٱ) written as a plain ا. Letters, hamza seats,
+    // ة, ى and ۝ stay. foldPrintHabits() is the extra step for a print-habit
+    // item: the hamza left off an alif, and a final ي printed as ى.
+    const stripMarks = s => String(s).normalize("NFC").replace(/[\u064B-\u0652\u0670]/g, "").replace(/\u0671/g, "\u0627");
+    const foldPrintHabits = s => s.replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u064A(?=$|[\s.،؟!])/g, "\u0649");
+    // M28-B13 — a text carrying both forms must agree: the bare form is the
+    // vowelled one with its marks removed.
+    for (const t of data.texts) {
+        if (t.source === "m20" && t.vowelled && t.unvowelled && stripMarks(t.vowelled) !== t.unvowelled)
+            errors.push(`text ${t.id}: unvowelled "${t.unvowelled}" is not its vowelled form with the marks removed ("${stripMarks(t.vowelled)}")`);
+    }
     for (const key of Object.keys(FILES)) for (const o of data[key]) {
         if ("emphasisTag" in o && !EMPHASIS_TAGS.has(o.emphasisTag))
             errors.push(`${o.id}: emphasisTag "${o.emphasisTag}" must be general | quranic | both`);
@@ -508,6 +520,25 @@ function load() {
                             errors.push(`lesson ${L.id}: step[${j}] role-pattern token role "${tk.role}" is not topic|doer|receiver|description`);
                     }
                 }
+                // M28-B13 — a reading item may carry `vowelled`, the fully
+                // vowelled form of its bare `arabic`. Both must have the same
+                // letters once the marks are removed, which catches a typo in
+                // either; `arabic` may keep the one mark print adds (درّس). A
+                // print-habit item (`printHabit: true`, never a verse) shows a
+                // spelling print uses, so the check first folds أ إ آ → ا and a
+                // final ي → ى in the vowelled form.
+                if (s && s.type === "reading-practice" && Array.isArray(s.items)) s.items.forEach((it, k) => {
+                    if (!it || it.vowelled == null) {
+                        if (it && it.printHabit != null) errors.push(`lesson ${L.id}: step[${j}] item[${k}] printHabit without vowelled`);
+                        return;
+                    }
+                    const at = `lesson ${L.id}: step[${j}] item[${k}]`;
+                    if (typeof it.vowelled !== "string" || !AR_HARAKAT.test(it.vowelled)) { errors.push(`${at} vowelled must be vowelled Arabic`); return; }
+                    if (it.printHabit != null && it.printHabit !== true) errors.push(`${at} printHabit must be true when present`);
+                    let bare = stripMarks(it.vowelled);
+                    if (it.printHabit === true) bare = foldPrintHabits(bare);
+                    if (bare !== stripMarks(it.arabic)) errors.push(`${at} vowelled "${it.vowelled}" strips to "${bare}", not the letters of its arabic "${it.arabic}"`);
+                });
                 // M28-B9 — an authored quiz step (its first data-lesson use): a
                 // non-empty questions[], each with a prompt and at least two
                 // options, unique labels (renderMCQ finds the right answer by its
