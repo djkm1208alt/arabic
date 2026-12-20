@@ -1,6 +1,6 @@
 # M28-B13 — B1 Unit 4 expansion: Reading Unvowelled MSA, deeper, with real texts and exams
 
-**Status:** ○ Scope drafted 2026-12-20. Waiting on the decisions in §10 and the user's check of the verses in §5.3. Nothing is built.
+**Status:** ◐ Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). So the core 7 verses are proposed and no extras; each is built only once the user has checked it. PR A is being built (§9).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u4`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`), [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`) and [m28b12](m28b12_b1_u3_verbal_nouns_participles_expansion_scope.md) (`b1-u3`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -314,6 +314,8 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 4. The unit test, the QA check for all 8 lessons, and the ROADMAP status.
 
 ## 10. Decisions to confirm
+
+**Decided 2026-12-20:** the user said "Use recommendations". All ten recommendations below are approved. Verses: the core 7, no extras, each built once checked.
 
 1. **Two PRs as in §9, or one?** *Recommendation: two.* About 30 sentences, 20 words and up to 10 verses (plus 8 bare forms) are a lot to verify at once.
 2. **Grow the unit to 8 lessons** (§5.4)? *Recommendation: yes.* A smaller version folds print habits into lesson 1 and drops the reading-aloud lesson (6 lessons).
