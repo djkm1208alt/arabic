@@ -4,83 +4,586 @@
   "curriculumLessonId": "b1-relative-clauses-2",
   "title": "Relative Clauses — Completing the Set (الَّذِينَ)",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": ["lex:prt-38", "lex:prt-39", "gr:relative-clauses", "gr:attached-possessive", "gr:noun-number", "txt:gram-relclause-obj-book", "txt:gram-relclause-obj-woman", "txt:gram-relclause-pl-teachers-m", "txt:gram-relclause-pl-teachers-f"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "lex:prt-38",
+    "lex:prt-39",
+    "gr:relative-clauses",
+    "gr:relative-resumptive",
+    "gr:relative-plural",
+    "gr:attached-possessive",
+    "gr:noun-number",
+    "txt:gram-relclause-obj-book",
+    "txt:gram-relclause-obj-woman",
+    "txt:gram-relclause-pl-teachers-m",
+    "txt:gram-relclause-pl-teachers-f",
+    "txt:gram-relclause-obj-car",
+    "txt:gram-relclause-obj-books",
+    "txt:gram-relclause-obj-verse",
+    "txt:gram-relclause-pl-students",
+    "txt:gram-relclause-pl-mothers",
+    "txt:gram-relclause-pl-believers",
+    "txt:quran-isra-1-form3",
+    "txt:quran-fatihah-7-relative",
+    "txt:quran-rum-30-relative"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Propositions relatives — compléter l'ensemble (الَّذِينَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "When the antecedent is the object",
+      "title": "When the noun is the object",
       "body": [
-        "Every relative clause you've built so far had the antecedent doing the action: الرَّجُلُ الَّذِي سَافَرَ, \"the man who traveled.\" But what about الْكِتَابُ الَّذِي قَرَأْتُهُ, \"the book that I read\"? Here الْكِتَابُ isn't doing the reading — it's what gets read. Arabic can't just say قَرَأْتُ (\"I read\") and leave it at that; the verb needs a resumptive pronoun pointing back at the antecedent: قَرَأْتُهُ, \"I read it.\" It's the exact same attached-pronoun suffix you already know from gr:attached-possessive and from إنّ's family — just landing on a verb this time instead of a noun or a particle.",
-        "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ (\"the woman that I saw is happy\") does the same thing with ـهَا. Drop the resumptive pronoun and the sentence is simply incomplete — رَأَيْتُ alone doesn't say who or what was seen.",
-        "Separately: الَّذِي and الَّتِي are strictly singular. A group of people needs its own relative pronoun — الَّذِينَ for masculine plural, اللَّاتِي for feminine plural: الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ (\"the teachers who are at school are busy\"). A non-human plural still takes singular الَّتِي, unchanged from what you already know about plural agreement — الَّذِينَ/اللَّاتِي are specifically for people."
+        "Every relative clause so far had the noun doing the action: الرَّجُلُ الَّذِي سَافَرَ. In الْكِتَابُ الَّذِي قَرَأْتُهُ, \"the book that I read\", the book is what gets read. Then the verb carries a pronoun pointing back at the noun: قَرَأْتُهُ, literally \"I read it\".",
+        "The pointing-back pronoun (الضَّمِير الْعَائِد) → ties the clause to its noun. It's an ending you already know, and it agrees with the noun described: ـهُ for الْكِتَاب, ـهَا for الْمَرْأَة (الْمَرْأَةُ الَّتِي رَأَيْتُهَا), and ـهَا too for a plural of things (الْكُتُبُ الَّتِي قَرَأْتُهَا). It can sit on a preposition as well (صَلَّيْنَا فِيهِ, \"we prayed in it\"), or on a place word like حَوْلَ, \"around\": الَّذِي بَارَكْنَا حَوْلَهُ, \"whose surroundings We have blessed\" (Qur'an 17:1), where ـهُ points back to the mosque.",
+        "In MSA, and whenever you write, keep the pronoun. Classical and Qurʾānic Arabic often leaves an object pronoun out, so a verse without one isn't incomplete — that's for reading, not for copying into your own sentences.",
+        "Plural relative pronouns (الَّذِينَ / اللَّاتِي) → \"who\" for a group of people. الَّذِي and الَّتِي are singular. Men or a mixed group take الَّذِينَ: الطُّلَّابُ الَّذِينَ رَجَعُوا, \"the students who came back\". Women take اللَّاتِي: الْأُمَّهَاتُ اللَّاتِي فِي الْحَدِيقَةِ. A plural of things keeps الَّتِي: الْكُتُبُ الَّتِي قَرَأْتُهَا."
       ],
-      "previewSymbols": ["الَّذِينَ", "اللَّاتِي", "قَرَأْتُهُ"],
+      "fr": {
+        "title": "Quand le nom est le complément",
+        "body": [
+          "Jusqu'ici, dans chaque relative, le nom faisait l'action : الرَّجُلُ الَّذِي سَافَرَ. Dans الْكِتَابُ الَّذِي قَرَأْتُهُ, « le livre que j'ai lu », le livre est ce qui est lu. Le verbe porte alors un pronom qui renvoie au nom : قَرَأْتُهُ, littéralement « je l'ai lu ».",
+          "Le pronom de rappel (الضَّمِير الْعَائِد) → relie la relative à son nom. C'est une terminaison que vous connaissez déjà, et elle s'accorde avec le nom décrit : ـهُ pour الْكِتَاب, ـهَا pour الْمَرْأَة (الْمَرْأَةُ الَّتِي رَأَيْتُهَا), et ـهَا aussi pour un pluriel de choses (الْكُتُبُ الَّتِي قَرَأْتُهَا). Il peut aussi se placer sur une préposition (صَلَّيْنَا فِيهِ, « nous y avons prié »), ou sur un mot de lieu comme حَوْلَ, « autour » : الَّذِي بَارَكْنَا حَوْلَهُ, « dont Nous avons béni les alentours » (Coran 17:1), où ـهُ renvoie à la mosquée.",
+          "En arabe standard, et chaque fois que vous écrivez, gardez le pronom. L'arabe classique et coranique omet souvent un pronom complément ; un verset sans pronom n'est donc pas incomplet — c'est pour la lecture, pas à recopier dans vos propres phrases.",
+          "Pronoms relatifs pluriels (الَّذِينَ / اللَّاتِي) → « qui » pour un groupe de personnes. الَّذِي et الَّتِي sont singuliers. Des hommes ou un groupe mixte prennent الَّذِينَ : الطُّلَّابُ الَّذِينَ رَجَعُوا, « les élèves qui sont revenus ». Des femmes prennent اللَّاتِي : الْأُمَّهَاتُ اللَّاتِي فِي الْحَدِيقَةِ. Un pluriel de choses garde الَّتِي : الْكُتُبُ الَّتِي قَرَأْتُهَا."
+        ]
+      },
+      "previewSymbols": [
+        "قَرَأْتُهُ",
+        "الَّذِينَ",
+        "اللَّاتِي"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Four sentences, two new ideas",
-      "intro": "Read each sentence and find either the resumptive pronoun on the verb, or the plural relative pronoun. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "Pointing back, and groups",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Find the ending that points back — and the relative word for a group.",
+      "fr": {
+        "title": "Le rappel, et les groupes",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Trouvez la terminaison de rappel — et le relatif d'un groupe."
+      },
+      "items": [
+        {
+          "arabic": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
+          "translit": "al-kitābu lladhī qaraʾtuhu jamīlun",
+          "english": "The book that I read is beautiful.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
+          "translit": "al-marʾatu llatī raʾaytuhā saʿīdatun",
+          "english": "The woman I saw is happy.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ",
+          "translit": "al-muʿallimūna lladhīna fī l-madrasati mashghūlūna",
+          "english": "The teachers who are at school are busy.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ",
+          "translit": "al-muʿallimātu llātī fī l-madrasati mashghūlātun",
+          "english": "The (women) teachers who are at school are busy.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي كَبِيرَةٌ",
+          "translit": "as-sayyāratu llatī shtarāhā abī kabīratun",
+          "english": "The car my father bought is big.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْكُتُبُ الَّتِي قَرَأْتُهَا جَمِيلَةٌ",
+          "translit": "al-kutubu llatī qaraʾtuhā jamīlatun",
+          "english": "The books I read are beautiful. (a plural of things: الَّتِي)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الطُّلَّابُ الَّذِينَ رَجَعُوا مِنَ الْمَدْرَسَةِ مُتْعَبُونَ",
+          "translit": "aṭ-ṭullābu lladhīna rajaʿū mina l-madrasati mutʿabūna",
+          "english": "The students who came back from school are tired.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْآيَةُ الَّتِي قَرَأْتُهَا جَمِيلَةٌ",
+          "translit": "al-āyatu llatī qaraʾtuhā jamīlatun",
+          "english": "The verse I read is beautiful.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الْمُؤْمِنُونَ الَّذِينَ فِي الْمَسْجِدِ يُصَلُّونَ",
+          "translit": "al-muʾminūna lladhīna fī l-masjidi yuṣallūna",
+          "english": "The believers who are in the mosque are praying.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الَّذِي بَارَكْنَا حَوْلَهُ",
+          "translit": "alladhī bāraknā ḥawlahu",
+          "english": "[the Farthest Mosque,] whose surroundings We have blessed (Qur'an 17:1)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "translit": "ṣirāṭa lladhīna anʿamta ʿalayhim",
+          "english": "the path of those You have shown favour to (Qur'an 1:7)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا",
+          "translit": "fiṭrata llāhi llatī faṭara n-nāsa ʿalayhā",
+          "english": "God's natural pattern, the one He made people upon (Qur'an 30:30; the muṣḥaf spells فِطْرَة with an open ت here)",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "The missing piece",
-      "arabicPrompt": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
-      "audioText": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
-      "prompt": "What job does the ـهُ on قَرَأْتُهُ do?",
-      "options": [
-        { "label": "It points back at الْكِتَابُ — \"I read it\"", "correct": true },
-        { "label": "It marks the verb as past tense", "correct": false },
-        { "label": "It's decorative and could be dropped", "correct": false }
-      ],
-      "explanation": "الْكِتَابُ is the OBJECT of قَرَأْتُ, not its subject, so the verb needs a resumptive pronoun (ـهُ) to stand in for it — without it, the sentence would be incomplete."
+      "type": "exercise",
+      "title": "What does it point back to?",
+      "fr": {
+        "title": "À quoi renvoie-t-il ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:relative-resumptive"
+        ],
+        "prompt": "Look at the pointing-back pronoun.",
+        "fr": {
+          "prompt": "Regardez le pronom de rappel."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي كَبِيرَةٌ",
+            "prompt": "What does ـهَا on اشْتَرَاهَا point back to?",
+            "options": [
+              {
+                "label": "أَبِي (my father)",
+                "correct": false
+              },
+              {
+                "label": "السَّيَّارَةُ (the car)",
+                "correct": true
+              },
+              {
+                "label": "Nothing — it means \"her\"",
+                "correct": false
+              }
+            ],
+            "explanation": "The car is what was bought, so اِشْتَرَى carries ـهَا, pointing back to السَّيَّارَةُ: \"which my father bought (it)\".",
+            "fr": {
+              "prompt": "À quoi renvoie ـهَا dans اشْتَرَاهَا ?",
+              "explanation": "La voiture est ce qui a été acheté, donc اِشْتَرَى porte ـهَا, qui renvoie à السَّيَّارَةُ : « que mon père a achetée »."
+            },
+            "audioText": "السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي كَبِيرَةٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+            "prompt": "What does ـهِمْ on عَلَيْهِمْ point back to?",
+            "options": [
+              {
+                "label": "الَّذِينَ — those You favoured",
+                "correct": true
+              },
+              {
+                "label": "صِرَاطَ — the path",
+                "correct": false
+              },
+              {
+                "label": "Nothing — it is a past-tense ending",
+                "correct": false
+              }
+            ],
+            "explanation": "ـهِمْ points back to الَّذِينَ: \"those You favoured\" is literally \"those You favoured — on them\" (Qur'an 1:7). It is ـهُمْ, which becomes ـهِمْ after the ي of عَلَيْ-.",
+            "fr": {
+              "prompt": "À quoi renvoie ـهِمْ dans عَلَيْهِمْ ?",
+              "explanation": "ـهِمْ renvoie à الَّذِينَ : « ceux que Tu as comblés » se dit littéralement « ceux que Tu as comblés — sur eux » (Coran 1:7). C'est ـهُمْ, qui devient ـهِمْ après le ي de عَلَيْ-."
+            },
+            "audioText": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ"
+          },
+          "both": {
+            "arabicPrompt": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
+            "prompt": "Why ـهَا on رَأَيْتُهَا, and not ـهُ?",
+            "options": [
+              {
+                "label": "رَأَيْتُ is a feminine verb",
+                "correct": false
+              },
+              {
+                "label": "ـهَا and ـهُ mean the same",
+                "correct": false
+              },
+              {
+                "label": "الْمَرْأَةُ is feminine, and the pronoun agrees with the noun it points back to",
+                "correct": true
+              }
+            ],
+            "explanation": "The pronoun agrees with the noun described, الْمَرْأَةُ, which is feminine — whoever did the seeing.",
+            "fr": {
+              "prompt": "Pourquoi ـهَا dans رَأَيْتُهَا, et non ـهُ ?",
+              "explanation": "Le pronom s'accorde avec le nom décrit, الْمَرْأَةُ, qui est féminin — quel que soit celui qui a vu."
+            },
+            "audioText": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ"
+          }
+        }
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "A familiar suffix, a new host",
-      "arabicPrompt": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
-      "audioText": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
-      "prompt": "Where else have you seen a suffix like ـهَا do a similar resuming job?",
-      "options": [
-        { "label": "On إنّ's family — أَنَّهَا, \"that she/it\"", "correct": true },
-        { "label": "Nowhere — this is a brand new kind of suffix", "correct": false },
-        { "label": "Only on adjectives", "correct": false }
-      ],
-      "explanation": "The same attached-pronoun suffixes you met on nouns (gr:attached-possessive) and on إنّ's family (أَنَّهَا) now resume an object-relative clause's antecedent on a verb — one mechanic, three different hosts."
+      "type": "exercise",
+      "title": "Each noun to its relative word",
+      "fr": {
+        "title": "Chaque nom à son relatif"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:relative-plural"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each noun to the relative word it takes.",
+        "fr": {
+          "prompt": "Associez chaque nom au relatif qu'il prend."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "الطُّلَّابُ",
+                "b": "الَّذِينَ",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْأُمَّهَاتُ",
+                "b": "اللَّاتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْكُتُبُ",
+                "b": "الَّتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْقِطَارُ",
+                "b": "الَّذِي",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "الْمُؤْمِنُونَ",
+                "b": "الَّذِينَ",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْمُؤْمِنَاتُ",
+                "b": "اللَّاتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْآيَاتُ",
+                "b": "الَّتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْمَسْجِدُ",
+                "b": "الَّذِي",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "الْمُعَلِّمُونَ",
+                "b": "الَّذِينَ",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْمُعَلِّمَاتُ",
+                "b": "اللَّاتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْكُتُبُ",
+                "b": "الَّتِي",
+                "objectId": "gr:relative-plural"
+              },
+              {
+                "a": "الْمُعَلِّمُ",
+                "b": "الَّذِي",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          }
+        }
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "More than one person",
-      "arabicPrompt": "الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ",
-      "audioText": "الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ",
-      "prompt": "Why الَّذِينَ here instead of الَّذِي?",
-      "options": [
-        { "label": "الْمُعَلِّمُونَ is a plural, human antecedent — الَّذِينَ is required for that, not the singular الَّذِي", "correct": true },
-        { "label": "الَّذِينَ and الَّذِي are interchangeable in every context", "correct": false },
-        { "label": "الَّذِينَ is only used for non-human antecedents", "correct": false }
-      ],
-      "explanation": "الَّذِي/الَّتِي are strictly singular. A plural group of people takes الَّذِينَ (masculine) or اللَّاتِي (feminine) instead — never الَّذِي repeated."
+      "type": "exercise",
+      "title": "The right pointing-back pronoun",
+      "fr": {
+        "title": "Le bon pronom de rappel"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:relative-resumptive",
+        "objectIds": [
+          "gr:relative-resumptive"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the verb that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le verbe qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The books I read are beautiful. Choose the verb.",
+            "before": "الْكُتُبُ الَّتِي ",
+            "after": " جَمِيلَةٌ",
+            "options": [
+              "قَرَأْتُهُمْ",
+              "قَرَأْتُهَا"
+            ],
+            "answer": "قَرَأْتُهَا",
+            "fr": {
+              "prompt": "Les livres que j'ai lus sont beaux. Choisissez le verbe."
+            }
+          },
+          "quranic": {
+            "prompt": "The verse I read is beautiful. Choose the verb.",
+            "before": "الْآيَةُ الَّتِي ",
+            "after": " جَمِيلَةٌ",
+            "options": [
+              "قَرَأْتُهَا",
+              "قَرَأْتُهُ"
+            ],
+            "answer": "قَرَأْتُهَا",
+            "fr": {
+              "prompt": "Le verset que j'ai lu est beau. Choisissez le verbe."
+            }
+          },
+          "both": {
+            "prompt": "The book I read is beautiful. Choose the verb.",
+            "before": "الْكِتَابُ الَّذِي ",
+            "after": " جَمِيلٌ",
+            "options": [
+              "قَرَأْتُهَا",
+              "قَرَأْتُهُ"
+            ],
+            "answer": "قَرَأْتُهُ",
+            "fr": {
+              "prompt": "Le livre que j'ai lu est beau. Choisissez le verbe."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:relative-plural",
+        "objectIds": [
+          "gr:relative-plural",
+          "gr:relative-resumptive"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "The relative word comes right after the noun it describes.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "Le relatif vient juste après le nom qu'il décrit."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “The students who came back from school are tired.”",
+            "target": [
+              "الطُّلَّابُ",
+              "الَّذِينَ",
+              "رَجَعُوا",
+              "مِنَ",
+              "الْمَدْرَسَةِ",
+              "مُتْعَبُونَ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Les élèves qui sont revenus de l'école sont fatigués. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The believers who are in the mosque are praying.”",
+            "target": [
+              "الْمُؤْمِنُونَ",
+              "الَّذِينَ",
+              "فِي",
+              "الْمَسْجِدِ",
+              "يُصَلُّونَ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Les croyants qui sont à la mosquée prient. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "both": {
+            "prompt": "Build: “The book that I read is beautiful.”",
+            "target": [
+              "الْكِتَابُ",
+              "الَّذِي",
+              "قَرَأْتُهُ",
+              "جَمِيلٌ"
+            ],
+            "objectId": "gr:relative-resumptive",
+            "fr": {
+              "prompt": "Construisez : « Le livre que j'ai lu est beau. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "The feminine plural counterpart",
+      "_objectId": "gr:relative-plural",
+      "_skill": "grammar",
       "arabicPrompt": "الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ",
       "audioText": "الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ",
-      "prompt": "الْمُعَلِّمَاتُ is the sound feminine plural of مُعَلِّمَة. Which relative pronoun must match it?",
+      "prompt": "الْمُعَلِّمَاتُ is the sound feminine plural of مُعَلِّمَة. Which relative word must match it?",
       "options": [
-        { "label": "اللَّاتِي — the feminine plural relative pronoun", "correct": true },
-        { "label": "الَّتِي — the feminine singular relative pronoun", "correct": false },
-        { "label": "الَّذِينَ — the masculine plural relative pronoun", "correct": false }
+        {
+          "label": "الَّتِي — the feminine singular relative word",
+          "correct": false
+        },
+        {
+          "label": "اللَّاتِي — the feminine plural relative word",
+          "correct": true
+        },
+        {
+          "label": "الَّذِينَ — the masculine plural relative word",
+          "correct": false
+        }
       ],
-      "explanation": "اللَّاتِي is الَّتِي's plural counterpart, exactly the way الَّذِينَ is to الَّذِي — both agree with a plural, human antecedent's gender and number together."
+      "explanation": "A group of women takes اللَّاتِي. الَّتِي is for one woman — or for a plural of things — and الَّذِينَ is for men or a mixed group.",
+      "fr": {
+        "title": "Le pendant féminin pluriel",
+        "prompt": "الْمُعَلِّمَاتُ est le pluriel féminin régulier de مُعَلِّمَة. Quel relatif doit s'accorder avec lui ?",
+        "explanation": "Un groupe de femmes prend اللَّاتِي. الَّتِي est pour une femme — ou pour un pluriel de choses — et الَّذِينَ pour des hommes ou un groupe mixte."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
+          "prompt": "What job does the ـهُ on قَرَأْتُهُ do?",
+          "options": [
+            {
+              "label": "It marks the past tense",
+              "correct": false
+            },
+            {
+              "label": "It points back at الْكِتَابُ: \"I read it\"",
+              "correct": true
+            },
+            {
+              "label": "It means \"his\"",
+              "correct": false
+            }
+          ],
+          "explanation": "ـهُ is the pointing-back pronoun: the book is what was read, so the verb says \"I read it\".",
+          "_objectId": "gr:relative-resumptive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel rôle joue le ـهُ de قَرَأْتُهُ ?",
+            "explanation": "ـهُ est le pronom de rappel : le livre est ce qui a été lu, donc le verbe dit « je l'ai lu »."
+          },
+          "audioText": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ"
+        },
+        {
+          "prompt": "Which relative word goes with الْكُتُبُ (the books)?",
+          "options": [
+            {
+              "label": "الَّذِينَ",
+              "correct": false
+            },
+            {
+              "label": "اللَّاتِي",
+              "correct": false
+            },
+            {
+              "label": "الَّتِي",
+              "correct": true
+            }
+          ],
+          "explanation": "Books are things, and a plural of things takes الَّتِي. الَّذِينَ and اللَّاتِي are for people only.",
+          "_objectId": "gr:relative-plural",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel relatif va avec الْكُتُبُ (les livres) ?",
+            "explanation": "Les livres sont des choses, et un pluriel de choses prend الَّتِي. الَّذِينَ et اللَّاتِي sont réservés aux personnes."
+          },
+          "audioText": "الَّذِينَ، اللَّاتِي، الَّتِي"
+        },
+        {
+          "arabicPrompt": "سَيَّارَتُنَا جَدِيدَةٌ",
+          "prompt": "Whose car is new?",
+          "options": [
+            {
+              "label": "Ours",
+              "correct": true
+            },
+            {
+              "label": "Theirs",
+              "correct": false
+            },
+            {
+              "label": "Yours (to several people)",
+              "correct": false
+            }
+          ],
+          "explanation": "ـنَا is \"our\": سَيَّارَتُنَا, \"our car\".",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "La voiture de qui est neuve ?",
+            "explanation": "ـنَا, c'est « notre » : سَيَّارَتُنَا, « notre voiture »."
+          },
+          "audioText": "سَيَّارَتُنَا جَدِيدَةٌ"
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "Relative clauses, completed",
-      "message": "Subject- and object-relative, singular and plural — the full working set for describing people and things with a clause. Dual relative pronouns and joining ideas into paragraphs are still ahead for this unit.",
-      "finishLabel": "Finish"
+      "message": "Subject or object, one person or a group: الَّذِي / الَّتِي, الَّذِينَ / اللَّاتِي, and a pronoun pointing back when the noun is the object. Next, a checkpoint on everything so far.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Les relatives, au complet",
+        "message": "Sujet ou complément, une personne ou un groupe : الَّذِي / الَّتِي, الَّذِينَ / اللَّاتِي, et un pronom de rappel quand le nom est le complément. Ensuite, un point d'étape sur tout ce qui précède.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

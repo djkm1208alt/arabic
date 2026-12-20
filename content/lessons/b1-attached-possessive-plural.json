@@ -4,70 +4,503 @@
   "curriculumLessonId": "b1-attached-possessive-plural",
   "title": "Attached Possessive Pronouns — Plural Forms (نَا / كُمْ / هُمْ)",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": ["gr:attached-possessive", "gr:noun-number", "txt:gram-poss-our-house", "txt:gram-poss-your-book-pl", "txt:gram-poss-their-school"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:attached-possessive",
+    "gr:noun-number",
+    "txt:gram-poss-our-house",
+    "txt:gram-poss-your-book-pl",
+    "txt:gram-poss-their-school",
+    "txt:gram-poss-our-car",
+    "txt:gram-poss-their-teacher",
+    "txt:gram-poss-our-mosque",
+    "txt:gram-poss-our-religion",
+    "txt:gram-poss-your-mushaf",
+    "txt:gram-poss-their-imam",
+    "txt:quran-kafirun-6-possessive",
+    "txt:quran-quraysh-4-possessive"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Pronoms possessifs attachés — formes du pluriel (نَا / كُمْ / هُمْ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "The same suffixes, for a group",
+      "title": "The same endings, for a group",
       "body": [
-        "You already know ـِي (my), ـكَ (your, m.), ـكِ (your, f.), ـهُ (his), and ـهَا (her) attach directly to a noun to show possession. Three more suffixes do the exact same job for a group: ـنَا (our), ـكُمْ (your, plural), and ـهُمْ (their).",
-        "بَيْتُنَا (\"our house\") attaches ـنَا — no gender split, the same for any group that includes \"me.\" أَيْنَ كِتَابُكُمْ؟ (\"where is your book?\") attaches ـكُمْ when speaking to more than one person. مَدْرَسَتُهُمْ (\"their school\") attaches ـهُمْ.",
-        "ـكُمْ and ـهُمْ are the masculine/mixed-group forms — the same default you already saw on the independent pronoun هُمْ (\"they, masculine/mixed group\"). Arabic also has separate forms for an all-female group (ـكُنَّ, ـهُنَّ) and for exactly two people (ـكُمَا, ـهُمَا) — rare enough at this level to name and leave for later, the same way dual relative pronouns did."
+        "You already know ـِي (my), ـكَ / ـكِ (your), ـهُ (his) and ـهَا (her). Three more endings do the same job for a group: ـنَا (our), ـكُمْ (your, to several people) and ـهُمْ (their).",
+        "Attached pronouns (الضَّمَائِر الْمُتَّصِلَة) → whose it is. بَيْتُنَا is \"our house\", كِتَابُكُمْ \"your book\" (said to several people), مَدْرَسَتُهُمْ \"their school\". ـنَا is the same for men and women; ـكُمْ and ـهُمْ are the forms for men or a mixed group. A word ending in ـة opens it into ت first: سَيَّارَة → سَيَّارَتُنَا.",
+        "After an i-sound, ـهُ and ـهُمْ turn into ـهِ and ـهِمْ: فِي بَيْتِهِمْ, \"in their house\". You'll hear the same in prayer and in the Qur'an, where رَبَّنَا, \"our Lord\", opens many supplications.",
+        "These endings come first in this unit because every lesson after this puts them on verbs, prepositions and the sisters of إنّ: عَلَيْهِمْ \"on them\", إِنَّا \"indeed we\". Arabic also has endings for women only (ـكُنَّ, ـهُنَّ) and for two people (ـكُمَا, ـهُمَا); those come after B1."
       ],
-      "previewSymbols": ["ـنَا", "ـكُمْ", "ـهُمْ"],
+      "fr": {
+        "title": "Les mêmes terminaisons, pour un groupe",
+        "body": [
+          "Vous connaissez déjà ـِي (mon), ـكَ / ـكِ (ton), ـهُ (son, à lui) et ـهَا (son, à elle). Trois autres terminaisons font le même travail pour un groupe : ـنَا (notre), ـكُمْ (votre, à plusieurs personnes) et ـهُمْ (leur).",
+          "Pronoms attachés (الضَّمَائِر الْمُتَّصِلَة) → à qui c'est. بَيْتُنَا, c'est « notre maison », كِتَابُكُمْ « votre livre » (dit à plusieurs personnes), مَدْرَسَتُهُمْ « leur école ». ـنَا est le même pour les hommes et les femmes ; ـكُمْ et ـهُمْ sont les formes pour des hommes ou un groupe mixte. Un mot terminé par ـة l'ouvre d'abord en ت : سَيَّارَة → سَيَّارَتُنَا.",
+          "Après un son i, ـهُ et ـهُمْ deviennent ـهِ et ـهِمْ : فِي بَيْتِهِمْ, « dans leur maison ». Vous l'entendrez aussi dans la prière et dans le Coran, où رَبَّنَا, « notre Seigneur », ouvre beaucoup d'invocations.",
+          "Ces terminaisons viennent en premier dans cette unité parce que chaque leçon suivante les met sur des verbes, des prépositions et les sœurs de إنّ : عَلَيْهِمْ « sur eux », إِنَّا « certes nous ». L'arabe a aussi des terminaisons pour les femmes seules (ـكُنَّ, ـهُنَّ) et pour deux personnes (ـكُمَا, ـهُمَا) ; elles viennent après le B1."
+        ]
+      },
+      "previewSymbols": [
+        "بَيْتُنَا",
+        "كِتَابُكُمْ",
+        "مَدْرَسَتُهُمْ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Three plural suffixes",
-      "intro": "Read each sentence and find the possessive suffix, then check whose it is. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "Our, your, their",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every one has ـنَا, ـكُمْ or ـهُمْ on a noun.",
+      "fr": {
+        "title": "Notre, votre, leur",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chacune a ـنَا, ـكُمْ ou ـهُمْ sur un nom."
+      },
+      "items": [
+        {
+          "arabic": "بَيْتُنَا كَبِيرٌ",
+          "translit": "baytunā kabīrun",
+          "english": "Our house is big.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أَيْنَ كِتَابُكُمْ؟",
+          "translit": "ayna kitābukum?",
+          "english": "Where is your book? (to several people)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
+          "translit": "madrasatuhum qarībatun",
+          "english": "Their school is near.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "مَسْجِدُنَا قَرِيبٌ",
+          "translit": "masjidunā qarībun",
+          "english": "Our mosque is near.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "سَيَّارَتُنَا جَدِيدَةٌ",
+          "translit": "sayyāratunā jadīdatun",
+          "english": "Our car is new.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
+          "translit": "muʿallimuhum fī l-maktabati",
+          "english": "Their teacher is in the library.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "دِينُنَا الْإِسْلَامُ",
+          "translit": "dīnunā l-islāmu",
+          "english": "Our religion is Islam.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَيْنَ مُصْحَفُكُمْ؟",
+          "translit": "ayna muṣḥafukum?",
+          "english": "Where is your copy of the Qur'an? (to several people)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِمَامُهُمْ فِي الْمِحْرَابِ",
+          "translit": "imāmuhum fī l-miḥrābi",
+          "english": "Their imam is in the prayer niche.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+          "translit": "lakum dīnukum wa-liya dīni",
+          "english": "Yours is your religion, and mine is my religion. (Qur'an 109:6; دِينِ is دِينِي with its ي dropped at the verse's end)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
+          "translit": "alladhī aṭʿamahum min jūʿin wa-āmanahum min khawfin",
+          "english": "[the Lord of this House,] who fed them when they were hungry and kept them safe from fear (Qur'an 106:4)",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "Whose house?",
-      "arabicPrompt": "بَيْتُنَا كَبِيرٌ",
-      "audioText": "بَيْتُنَا كَبِيرٌ",
-      "prompt": "Whose house is big?",
-      "options": [
-        { "label": "Ours", "correct": true },
-        { "label": "His", "correct": false },
-        { "label": "Theirs", "correct": false }
-      ],
-      "explanation": "ـنَا is \"our\" — no gender split, attaching the same way for any group that includes the speaker."
+      "type": "exercise",
+      "title": "Whose is it?",
+      "fr": {
+        "title": "À qui est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:attached-possessive"
+        ],
+        "prompt": "Whose is it?",
+        "fr": {
+          "prompt": "À qui est-ce ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
+            "prompt": "Whose teacher is in the library?",
+            "options": [
+              {
+                "label": "Their teacher",
+                "correct": true
+              },
+              {
+                "label": "His teacher",
+                "correct": false
+              },
+              {
+                "label": "Our teacher",
+                "correct": false
+              }
+            ],
+            "explanation": "ـهُمْ is \"their\": مُعَلِّمُهُمْ, \"their teacher\". \"His teacher\" would be مُعَلِّمُهُ, and \"our teacher\" مُعَلِّمُنَا.",
+            "fr": {
+              "prompt": "Le professeur de qui est à la bibliothèque ?",
+              "explanation": "ـهُمْ, c'est « leur » : مُعَلِّمُهُمْ, « leur professeur ». « Son professeur » serait مُعَلِّمُهُ, et « notre professeur » مُعَلِّمُنَا."
+            },
+            "audioText": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ"
+          },
+          "quranic": {
+            "arabicPrompt": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "prompt": "In this verse, whose religion is دِينُكُمْ?",
+            "options": [
+              {
+                "label": "Ours",
+                "correct": false
+              },
+              {
+                "label": "Yours, said to several people",
+                "correct": true
+              },
+              {
+                "label": "Theirs",
+                "correct": false
+              }
+            ],
+            "explanation": "ـكُمْ is \"your\", said to several people: دِينُكُمْ, \"your religion\" (Qur'an 109:6). \"Our religion\" would be دِينُنَا, and \"their religion\" دِينُهُمْ. At the verse's end, دِينِ is دِينِي, \"my religion\", with its ي dropped.",
+            "fr": {
+              "prompt": "Dans ce verset, la religion de qui est دِينُكُمْ ?",
+              "explanation": "ـكُمْ, c'est « votre », dit à plusieurs personnes : دِينُكُمْ, « votre religion » (Coran 109:6). « Notre religion » serait دِينُنَا, et « leur religion » دِينُهُمْ. À la fin du verset, دِينِ est دِينِي, « ma religion », dont le ي tombe."
+            },
+            "audioText": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ"
+          },
+          "both": {
+            "arabicPrompt": "مَسْجِدُنَا قَرِيبٌ",
+            "prompt": "Whose mosque is near?",
+            "options": [
+              {
+                "label": "Your mosque (to several people)",
+                "correct": false
+              },
+              {
+                "label": "Their mosque",
+                "correct": false
+              },
+              {
+                "label": "Our mosque",
+                "correct": true
+              }
+            ],
+            "explanation": "ـنَا is \"our\": مَسْجِدُنَا, \"our mosque\". \"Your mosque\" would be مَسْجِدُكُمْ, and \"their mosque\" مَسْجِدُهُمْ.",
+            "fr": {
+              "prompt": "La mosquée de qui est proche ?",
+              "explanation": "ـنَا, c'est « notre » : مَسْجِدُنَا, « notre mosquée ». « Votre mosquée » serait مَسْجِدُكُمْ, et « leur mosquée » مَسْجِدُهُمْ."
+            },
+            "audioText": "مَسْجِدُنَا قَرِيبٌ"
+          }
+        }
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Speaking to more than one person",
-      "arabicPrompt": "أَيْنَ كِتَابُكُمْ؟",
-      "audioText": "أَيْنَ كِتَابُكُمْ؟",
-      "prompt": "How many people is this question addressed to?",
-      "options": [
-        { "label": "More than one — ـكُمْ is the plural \"your\"", "correct": true },
-        { "label": "Exactly one person, masculine", "correct": false },
-        { "label": "Exactly one person, feminine", "correct": false }
-      ],
-      "explanation": "ـكَ (singular, masculine) and ـكُمْ (plural) are different suffixes — كِتَابُكَ would ask one man, كِتَابُكُمْ asks a group."
+      "type": "exercise",
+      "title": "Each word to its meaning",
+      "fr": {
+        "title": "Chaque mot à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:attached-possessive"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each word to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque mot à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "سَيَّارَتُنَا",
+                "b": "our car",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "سَيَّارَتُكُمْ",
+                "b": "your car (plural)",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "سَيَّارَتُهُمْ",
+                "b": "their car",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "سَيَّارَتُهُ",
+                "b": "his car",
+                "objectId": "gr:attached-possessive"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "دِينُنَا",
+                "b": "our religion",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "دِينُكُمْ",
+                "b": "your religion (plural)",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "دِينُهُمْ",
+                "b": "their religion",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "دِينُهُ",
+                "b": "his religion",
+                "objectId": "gr:attached-possessive"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "مَسْجِدُنَا",
+                "b": "our mosque",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "مَسْجِدُكُمْ",
+                "b": "your mosque (plural)",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "مَسْجِدُهُمْ",
+                "b": "their mosque",
+                "objectId": "gr:attached-possessive"
+              },
+              {
+                "a": "مَسْجِدُهَا",
+                "b": "her mosque",
+                "objectId": "gr:attached-possessive"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right ending",
+      "fr": {
+        "title": "La bonne terminaison"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:attached-possessive",
+        "objectIds": [
+          "gr:attached-possessive"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The students are in their school. Choose the word.",
+            "before": "الطُّلَّابُ فِي ",
+            "after": "",
+            "options": [
+              "مَدْرَسَتِهِ",
+              "مَدْرَسَتِهِمْ"
+            ],
+            "answer": "مَدْرَسَتِهِمْ",
+            "fr": {
+              "prompt": "Les élèves sont dans leur école. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "We pray in our mosque. Choose the word.",
+            "before": "نُصَلِّي فِي ",
+            "after": "",
+            "options": [
+              "مَسْجِدِنَا",
+              "مَسْجِدِهِمْ"
+            ],
+            "answer": "مَسْجِدِنَا",
+            "fr": {
+              "prompt": "Nous prions dans notre mosquée. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "Where is your house? (asking several people) Choose the word.",
+            "before": "أَيْنَ ",
+            "after": "؟",
+            "options": [
+              "بَيْتُكَ",
+              "بَيْتُكُمْ"
+            ],
+            "answer": "بَيْتُكُمْ",
+            "fr": {
+              "prompt": "Où est votre maison ? (à plusieurs personnes) Choisissez le mot."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "A group's school",
+      "_objectId": "gr:attached-possessive",
+      "_skill": "grammar",
       "arabicPrompt": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
       "audioText": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
       "prompt": "Why does this word end in ـهُمْ here, instead of ـهُ?",
       "options": [
-        { "label": "The school belongs to a group of people, not one person", "correct": true },
-        { "label": "ـهُمْ and ـهُ mean exactly the same thing", "correct": false },
-        { "label": "مَدْرَسَة requires a special suffix no other noun uses", "correct": false }
+        {
+          "label": "The school belongs to a group of people, not one person",
+          "correct": true
+        },
+        {
+          "label": "ـهُمْ and ـهُ mean exactly the same thing",
+          "correct": false
+        },
+        {
+          "label": "مَدْرَسَة requires a special ending no other noun uses",
+          "correct": false
+        }
       ],
-      "explanation": "ـهُ is \"his\" (one person); ـهُمْ is \"their\" (a group) — the same suffix mechanic, just scaled up from one antecedent to many."
+      "explanation": "ـهُ is \"his\" (one person); ـهُمْ is \"their\" (a group). The noun itself doesn't change — only the ending does.",
+      "fr": {
+        "title": "L'école d'un groupe",
+        "prompt": "Pourquoi ce mot se termine-t-il ici par ـهُمْ, et non par ـهُ ?",
+        "explanation": "ـهُ, c'est « son » (une personne) ; ـهُمْ, c'est « leur » (un groupe). Le nom lui-même ne change pas — seule la terminaison change."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "بَيْتُنَا كَبِيرٌ",
+          "prompt": "Whose house is big?",
+          "options": [
+            {
+              "label": "His",
+              "correct": false
+            },
+            {
+              "label": "Ours",
+              "correct": true
+            },
+            {
+              "label": "Theirs",
+              "correct": false
+            }
+          ],
+          "explanation": "ـنَا is \"our\": بَيْتُنَا, \"our house\".",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "La maison de qui est grande ?",
+            "explanation": "ـنَا, c'est « notre » : بَيْتُنَا, « notre maison »."
+          },
+          "audioText": "بَيْتُنَا كَبِيرٌ"
+        },
+        {
+          "prompt": "Which word means \"your book\", said to several people?",
+          "options": [
+            {
+              "label": "كِتَابُكَ",
+              "correct": false
+            },
+            {
+              "label": "كِتَابُكُمْ",
+              "correct": true
+            },
+            {
+              "label": "كِتَابُهُمْ",
+              "correct": false
+            }
+          ],
+          "explanation": "ـكُمْ is \"your\" for several people: كِتَابُكُمْ. كِتَابُكَ is \"your book\" to one man, and كِتَابُهُمْ is \"their book\".",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot signifie « votre livre », dit à plusieurs personnes ?",
+            "explanation": "ـكُمْ, c'est « votre » pour plusieurs personnes : كِتَابُكُمْ. كِتَابُكَ est « ton livre » (à un homme), et كِتَابُهُمْ « leur livre »."
+          },
+          "audioText": "كِتَابُكَ، كِتَابُكُمْ، كِتَابُهُمْ"
+        },
+        {
+          "arabicPrompt": "فِي بَيْتِهِمْ",
+          "prompt": "Why ـهِمْ here, and not ـهُمْ?",
+          "options": [
+            {
+              "label": "After the i-sound of بَيْتِ, ـهُمْ turns into ـهِمْ",
+              "correct": true
+            },
+            {
+              "label": "ـهِمْ means \"her\"",
+              "correct": false
+            },
+            {
+              "label": "ـهِمْ is only used in questions",
+              "correct": false
+            }
+          ],
+          "explanation": "After فِي the noun ends in an i-sound (بَيْتِ), and ـهُمْ follows it as ـهِمْ. The meaning is still \"their\": \"in their house\".",
+          "_objectId": "gr:attached-possessive",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi ـهِمْ ici, et non ـهُمْ ?",
+            "explanation": "Après فِي, le nom se termine par un son i (بَيْتِ), et ـهُمْ le suit sous la forme ـهِمْ. Le sens reste « leur » : « dans leur maison »."
+          },
+          "audioText": "فِي بَيْتِهِمْ"
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "The possessive paradigm, completed",
-      "message": "ـِي، ـكَ، ـكِ، ـهُ، ـهَا for one person; ـنَا، ـكُمْ، ـهُمْ for a group — eight suffixes covering the everyday cases. The all-female-group and dual forms are still ahead.",
-      "finishLabel": "Finish"
+      "title": "Eight endings, one mechanic",
+      "message": "ـِي، ـكَ، ـكِ، ـهُ، ـهَا for one person; ـنَا، ـكُمْ، ـهُمْ for a group — with ـهِ and ـهِمْ after an i-sound. Next, these endings start turning up in relative clauses.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Huit terminaisons, un seul mécanisme",
+        "message": "ـِي، ـكَ، ـكِ، ـهُ، ـهَا pour une personne ; ـنَا، ـكُمْ، ـهُمْ pour un groupe — avec ـهِ et ـهِمْ après un son i. Ensuite, ces terminaisons apparaissent dans les propositions relatives.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

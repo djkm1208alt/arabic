@@ -280,7 +280,7 @@
       "level": "B1",
       "order": 2,
       "title": "Relative Clauses & Longer Sentences",
-      "blurb": "الَّذِي/الَّتِي (singular) and الَّذِينَ/اللَّاتِي (plural) for subject- and object-relative clauses; all ten sisters of إنّ, with a following noun or an attached pronoun subject; joining these into a connected paragraph; the plural possessive suffixes ـنَا/ـكُمْ/ـهُمْ. Dual relative pronouns and the feminine-plural/dual possessive suffixes stay deferred past B1, the same as Form IX.",
+      "blurb": "The plural endings ـنَا/ـكُمْ/ـهُمْ; الَّذِي/الَّتِي and الَّذِينَ/اللَّاتِي, after a noun or standing alone, with a pronoun pointing back, and a checkpoint; the six sisters of إنّ, with a following noun or an attached pronoun; joining these into a connected paragraph. Dual relative pronouns and the feminine-plural/dual endings stay past B1, the same as Form IX.",
       "skills": [
         "grammar",
         "reading"
@@ -2489,9 +2489,9 @@
     {
       "id": "b1-relative-clauses",
       "unitId": "b1-u2",
-      "order": 1,
+      "order": 2,
       "title": "Relative Clauses — الَّذِي / الَّتِي",
-      "blurb": "The relative pronouns الَّذِي and الَّتِي — required after a definite noun, dropped entirely after an indefinite one — in four worked sentences.",
+      "blurb": "الَّذِي and الَّتِي after a definite noun, nothing after an indefinite one, and الَّذِي/الَّتِي standing alone as \"the one who\" — in everyday sentences and the Qur'an.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2504,15 +2504,29 @@
         "txt:gram-relclause-safara",
         "txt:gram-relclause-takallamat",
         "txt:gram-relclause-istayqaza",
-        "txt:gram-relclause-indefinite"
+        "txt:gram-relclause-indefinite",
+        "txt:gram-relclause-train",
+        "txt:gram-relclause-restaurant",
+        "txt:gram-relclause-neighbour",
+        "txt:gram-relclause-indef-friend",
+        "txt:gram-relclause-mosque",
+        "txt:gram-relclause-believer",
+        "txt:gram-relclause-alone-sister",
+        "txt:quran-mulk-1-form6",
+        "txt:quran-kahf-1-relative",
+        "txt:quran-alaq-1-relative"
       ],
       "status": "available",
-      "source": "steps:b1-relative-clauses"
+      "source": "steps:b1-relative-clauses",
+      "fr": {
+        "title": "Propositions relatives — الَّذِي / الَّتِي",
+        "blurb": "الَّذِي et الَّتِي après un nom défini, rien après un nom indéfini, et الَّذِي/الَّتِي seuls au sens de « celui qui » — dans des phrases du quotidien et dans le Coran."
+      }
     },
     {
       "id": "b1-inna-sisters",
       "unitId": "b1-u2",
-      "order": 2,
+      "order": 5,
       "title": "Inna and Its Sisters — First Look (إِنَّ / أَنَّ)",
       "blurb": "كَانَ's mirror image: إِنَّ, أَنَّ, and the already-known لِأَنَّ all push a nominal sentence's subject to accusative, leaving the predicate nominative.",
       "level": "B1",
@@ -2535,9 +2549,9 @@
     {
       "id": "b1-inna-sisters-2",
       "unitId": "b1-u2",
-      "order": 3,
+      "order": 6,
       "title": "Inna and Its Sisters — Completing the Set (لَيْتَ)",
-      "blurb": "The last four sisters of إنّ: كَأَنَّ (\"as if\"), the heavy لٰكِنَّ (\"but,\" contrast the light لَكِنْ), لَعَلَّ (\"perhaps\"), and لَيْتَ (an irrealis wish) — all ten sisters now named.",
+      "blurb": "The last four sisters of إنّ: كَأَنَّ (\"as if\"), the heavy لٰكِنَّ (\"but,\" contrast the light لَكِنْ), لَعَلَّ (\"perhaps\"), and لَيْتَ (an irrealis wish) — all six sisters now named.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2560,7 +2574,7 @@
     {
       "id": "b1-inna-attached-pronouns",
       "unitId": "b1-u2",
-      "order": 4,
+      "order": 7,
       "title": "Inna and Its Sisters — Attached Pronouns (إِنَّهُ)",
       "blurb": "Any sister of إنّ can take an attached pronoun instead of a following noun — the same possessive suffixes you already know, now attaching to the particle itself.",
       "level": "B1",
@@ -2581,9 +2595,9 @@
     {
       "id": "b1-relative-clauses-2",
       "unitId": "b1-u2",
-      "order": 5,
+      "order": 3,
       "title": "Relative Clauses — Completing the Set (الَّذِينَ)",
-      "blurb": "Object-relative clauses need a resumptive pronoun on the verb; plural human antecedents need الَّذِينَ or اللَّاتِي instead of الَّذِي/الَّتِي.",
+      "blurb": "When the noun is the object, a pronoun points back to it (الْكِتَابُ الَّذِي قَرَأْتُهُ); groups of people take الَّذِينَ or اللَّاتِي, and a plural of things keeps الَّتِي.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2593,20 +2607,59 @@
         "lex:prt-38",
         "lex:prt-39",
         "gr:relative-clauses",
+        "gr:relative-resumptive",
+        "gr:relative-plural",
         "gr:attached-possessive",
         "gr:noun-number",
         "txt:gram-relclause-obj-book",
         "txt:gram-relclause-obj-woman",
         "txt:gram-relclause-pl-teachers-m",
-        "txt:gram-relclause-pl-teachers-f"
+        "txt:gram-relclause-pl-teachers-f",
+        "txt:gram-relclause-obj-car",
+        "txt:gram-relclause-obj-books",
+        "txt:gram-relclause-obj-verse",
+        "txt:gram-relclause-pl-students",
+        "txt:gram-relclause-pl-mothers",
+        "txt:gram-relclause-pl-believers",
+        "txt:quran-isra-1-form3",
+        "txt:quran-fatihah-7-relative",
+        "txt:quran-rum-30-relative"
       ],
       "status": "available",
-      "source": "steps:b1-relative-clauses-2"
+      "source": "steps:b1-relative-clauses-2",
+      "fr": {
+        "title": "Propositions relatives — compléter l'ensemble (الَّذِينَ)",
+        "blurb": "Quand le nom est le complément, un pronom y renvoie (الْكِتَابُ الَّذِي قَرَأْتُهُ) ; les groupes de personnes prennent الَّذِينَ ou اللَّاتِي, et un pluriel de choses garde الَّتِي."
+      }
+    },
+    {
+      "id": "b1-relative-clauses-checkpoint",
+      "unitId": "b1-u2",
+      "order": 4,
+      "title": "Checkpoint — Relative Clauses and Plural Endings",
+      "blurb": "Choose the right relative word every time and add the pointing-back pronoun: 8 questions, a matching round and two sentences.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:relative-clauses",
+        "gr:relative-resumptive",
+        "gr:relative-plural",
+        "gr:attached-possessive"
+      ],
+      "status": "available",
+      "source": "steps:b1-relative-clauses-checkpoint",
+      "fr": {
+        "title": "Point d'étape — propositions relatives et terminaisons du pluriel",
+        "blurb": "Choisir le bon relatif à chaque fois et ajouter le pronom de rappel : 8 questions, une série d'associations et deux phrases."
+      }
     },
     {
       "id": "b1-paragraphs",
       "unitId": "b1-u2",
-      "order": 6,
+      "order": 8,
       "title": "Joining Ideas into Paragraphs",
       "blurb": "One connected story putting the whole unit to work: a relative clause, كَانَ, three sisters of إنّ, and the connectors you already know from A2.",
       "level": "B1",
@@ -2626,9 +2679,9 @@
     {
       "id": "b1-attached-possessive-plural",
       "unitId": "b1-u2",
-      "order": 7,
+      "order": 1,
       "title": "Attached Possessive Pronouns — Plural Forms (نَا / كُمْ / هُمْ)",
-      "blurb": "Completing the possessive-suffix paradigm: ـنَا (our), ـكُمْ (your, plural), and ـهُمْ (their) — the same mechanic as ـِي/ـكَ/ـهُ, just for a group.",
+      "blurb": "The endings ـنَا (our), ـكُمْ (your, to several people) and ـهُمْ (their) — ـهِمْ after an i-sound — which every later lesson in this unit puts on verbs, prepositions and the sisters of إنّ.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2639,10 +2692,22 @@
         "gr:noun-number",
         "txt:gram-poss-our-house",
         "txt:gram-poss-your-book-pl",
-        "txt:gram-poss-their-school"
+        "txt:gram-poss-their-school",
+        "txt:gram-poss-our-car",
+        "txt:gram-poss-their-teacher",
+        "txt:gram-poss-our-mosque",
+        "txt:gram-poss-our-religion",
+        "txt:gram-poss-your-mushaf",
+        "txt:gram-poss-their-imam",
+        "txt:quran-kafirun-6-possessive",
+        "txt:quran-quraysh-4-possessive"
       ],
       "status": "available",
-      "source": "steps:b1-attached-possessive-plural"
+      "source": "steps:b1-attached-possessive-plural",
+      "fr": {
+        "title": "Pronoms possessifs attachés — formes du pluriel (نَا / كُمْ / هُمْ)",
+        "blurb": "Les terminaisons ـنَا (notre), ـكُمْ (votre, à plusieurs) et ـهُمْ (leur) — ـهِمْ après un son i — que chaque leçon suivante de l'unité met sur des verbes, des prépositions et les sœurs de إنّ."
+      }
     },
     {
       "id": "b1-role-recognition",
