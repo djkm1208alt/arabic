@@ -700,6 +700,55 @@ async function main() {
         });
     }
 
+    // M28-B12 — b1-u3 stays completable under every emphasis, in its new
+    // order: the maṣdar, the participles, then the checkpoint (PR A; PR B
+    // adds the derived forms, look-alikes, reading and the unit test).
+    // Every track-tagged reading step shows each learner at least three
+    // items, and no learner-facing text names a raw object id (m28b12 §7–8).
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B12 — every b1-u3 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u3" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const tagged = Ls.flatMap(L => L.steps
+                    .filter(s => s.type === "reading-practice" && Array.isArray(s.items) && s.items.some(it => it.emphasisTag))
+                    .map(s => ({ id: L.id, n: filterByEmphasis(s.items).length })));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
+                return { emphasis: getEmphasis(), ids, taggedSteps: tagged.length, thin: tagged.filter(x => x.n < 3), rawIds,
+                    cpQuiz: quizLen("b1-verbal-nouns-checkpoint") };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            assert(info.ids.length === 3, `b1-u3 has ${info.ids.length} available lessons, expected 3`);
+            assert(info.ids[0] === "b1-dual-verbal-nouns" && info.ids[1] === "b1-dual-participles" && info.ids[2] === "b1-verbal-nouns-checkpoint",
+                `b1-u3 order is ${info.ids.join(", ")} — maṣdar 1st, participles 2nd, checkpoint 3rd`);
+            assert(info.cpQuiz === 8, `the b1-u3 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.taggedSteps >= 3, `expected at least 3 track-tagged reading steps in b1-u3, found ${info.taggedSteps}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u3 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
     // M28-B9 — the first authored quiz step: a b1-u1 lesson check shows its
     // score, frees Next only after the last question, and logs every answer
     // against the grammar object its question names.

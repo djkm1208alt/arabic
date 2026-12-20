@@ -1597,7 +1597,8 @@
     "skills": [
       "vocabulary"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of طَلَبَ (to seek): a student is \"one who seeks\" knowledge."
   },
   {
     "id": "lex:sch-05",
@@ -4874,7 +4875,8 @@
     "skills": [
       "vocabulary"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Passive participle (ism mafʿūl) of شَغَلَ (to keep busy): literally \"kept busy\"."
   },
   {
     "id": "lex:wrk-10",
@@ -5364,6 +5366,29 @@
       "vocabulary"
     ],
     "prereqs": []
+  },
+  {
+    "id": "lex:trv-07",
+    "kind": "lexeme",
+    "ar": "ذَهَاب",
+    "translit": "dhahāb",
+    "en": "going",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ.",
+      "translit": "urīdu dh-dhahāba ilā l-qaryati",
+      "en": "I want to go to the village. (literally \"I want the going\")"
+    },
+    "fr": "le fait d'aller",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Maṣdar of ذَهَبَ (to go). Its pattern is not كِتَابَة's, which is why a Form I maṣdar is learned with its verb."
   },
   {
     "id": "lex:dir-01",
@@ -6839,6 +6864,29 @@
     "prereqs": []
   },
   {
+    "id": "lex:bod-11",
+    "kind": "lexeme",
+    "ar": "نَوْم",
+    "translit": "nawm",
+    "en": "sleep",
+    "pos": "noun",
+    "topic": "body",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ.",
+      "translit": "an-nawmu qabla l-imtiḥāni muhimmun",
+      "en": "Sleep before the exam is important."
+    },
+    "fr": "sommeil",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Maṣdar of نَامَ (to sleep)."
+  },
+  {
     "id": "lex:pla-21",
     "kind": "lexeme",
     "ar": "جَنَّة",
@@ -7479,8 +7527,8 @@
     "level": "B1",
     "emphasisTag": "quranic",
     "example": {
-      "ar": "ذِكْرُ اللهِ عِبَادَةٌ.",
-      "en": "Remembrance of God is worship."
+      "ar": "ذِكْرُ اللَّهِ عِبَادَةٌ.",
+      "en": "The remembrance of God is worship."
     },
     "tags": [],
     "skills": [
@@ -7563,8 +7611,8 @@
     "level": "B1",
     "emphasisTag": "quranic",
     "example": {
-      "ar": "اللهُ مَعْبُودٌ.",
-      "en": "God is worshipped."
+      "ar": "اللَّهُ مَعْبُودٌ.",
+      "en": "God is the One worshipped."
     },
     "tags": [],
     "skills": [
@@ -7637,7 +7685,7 @@
       "vocabulary"
     ],
     "prereqs": [],
-    "notes": "Active participle (ism fāʿil) of ع-م-ل."
+    "notes": "Active participle (ism fāʿil) of ع-م-ل. Its maṣdar is عَمَل (work)."
   },
   {
     "id": "lex:adj-20",
@@ -8455,6 +8503,75 @@
     "notes": "With endings: رَبُّنَا (our Lord), رَبُّكُمْ (your Lord, to several people), رَبُّهُمْ (their Lord). Root ر-ب-ب. Its example is Qur'an 96:1, checked by the user on 2026-12-20."
   },
   {
+    "id": "lex:wor-12",
+    "kind": "lexeme",
+    "ar": "حَمْد",
+    "translit": "ḥamd",
+    "en": "praise",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْحَمْدُ وَالشُّكْرُ لِلَّهِ.",
+      "translit": "al-ḥamdu wa-sh-shukru li-llāhi",
+      "en": "Praise and gratitude belong to God."
+    },
+    "fr": "louange",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Maṣdar of حَمِدَ (to praise). Al-Fātiḥa's second verse opens with it: الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (Qur'an 1:2)."
+  },
+  {
+    "id": "lex:wor-13",
+    "kind": "lexeme",
+    "ar": "حَافِظ",
+    "translit": "ḥāfiẓ",
+    "en": "keeper, guardian; one who knows the Qur'an by heart",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "أَخِي حَافِظٌ لِلْقُرْآنِ.",
+      "translit": "akhī ḥāfiẓun li-l-qurʾāni",
+      "en": "My brother knows the Qur'an by heart."
+    },
+    "fr": "gardien ; qui connaît le Coran par cœur",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of حَفِظَ (to keep; to learn by heart). In إِنَّا لَهُ لَحَافِظُونَ (Qur'an 15:9), \"We are its guardians\". The passive participle is مَحْفُوظ, \"kept safe\" (Qur'an 85:22)."
+  },
+  {
+    "id": "lex:wor-14",
+    "kind": "lexeme",
+    "ar": "خَالِق",
+    "translit": "khāliq",
+    "en": "Creator",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+      "translit": "huwa llāhu l-khāliqu l-bāriʾu l-muṣawwiru",
+      "en": "He is God, the Creator, the Maker, the Fashioner. (Qur'an 59:24)"
+    },
+    "fr": "Créateur",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of خَلَقَ (to create). Its example is Qur'an 59:24, checked by the user on 2026-12-20."
+  },
+  {
     "id": "lex:adj-23",
     "kind": "lexeme",
     "ar": "رَحِيم",
@@ -8547,6 +8664,52 @@
     "notes": "A group word that takes plural agreement: النَّاسُ كَثِيرُونَ, and الَّذِينَ after it. Common in أَكْثَرُ النَّاسِ, \"most people\"."
   },
   {
+    "id": "lex:peo-34",
+    "kind": "lexeme",
+    "ar": "قَارِئ",
+    "translit": "qāriʾ",
+    "en": "reader; reciter (of the Qur'an)",
+    "pos": "noun",
+    "topic": "people",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْقَارِئُ جَالِسٌ فِي الْمَسْجِدِ.",
+      "translit": "al-qāriʾu jālisun fī l-masjidi",
+      "en": "The reciter is sitting in the mosque."
+    },
+    "fr": "lecteur ; récitant",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of قَرَأَ (to read, to recite). The maṣdar of the same verb is قِرَاءَة."
+  },
+  {
+    "id": "lex:peo-35",
+    "kind": "lexeme",
+    "ar": "سَاكِن",
+    "translit": "sākin",
+    "en": "resident, inhabitant",
+    "pos": "noun",
+    "topic": "people",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "السَّاكِنُ فِي هَذَا الْبَيْتِ طَبِيبٌ.",
+      "translit": "as-sākinu fī hādhā l-bayti ṭabībun",
+      "en": "The one living in this house is a doctor."
+    },
+    "fr": "habitant",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of سَكَنَ (to live, to reside)."
+  },
+  {
     "id": "lex:adj-26",
     "kind": "lexeme",
     "ar": "أَكْثَر",
@@ -8570,6 +8733,98 @@
     "notes": "The \"more / most\" form of كَثِير (many, a lot). Before a definite plural it means \"most of\": أَكْثَرُ النَّاسِ, \"most people\". It takes no tanwīn: أَكْثَرُ, أَكْثَرَ."
   },
   {
+    "id": "lex:adj-27",
+    "kind": "lexeme",
+    "ar": "جَالِس",
+    "translit": "jālis",
+    "en": "sitting",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "أَبِي جَالِسٌ فِي الْحَدِيقَةِ.",
+      "translit": "abī jālisun fī l-ḥadīqati",
+      "en": "My father is sitting in the garden."
+    },
+    "fr": "assis",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of جَلَسَ (to sit). جَلَسَ takes no object, so it has no passive participle."
+  },
+  {
+    "id": "lex:adj-28",
+    "kind": "lexeme",
+    "ar": "مَفْتُوح",
+    "translit": "maftūḥ",
+    "en": "open (opened)",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ.",
+      "translit": "al-maktabatu maftūḥatun l-yawma",
+      "en": "The library is open today."
+    },
+    "fr": "ouvert",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Passive participle (ism mafʿūl) of فَتَحَ (to open): what has been opened."
+  },
+  {
+    "id": "lex:adj-29",
+    "kind": "lexeme",
+    "ar": "مَعْرُوف",
+    "translit": "maʿrūf",
+    "en": "well known",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "هَذَا الْكَاتِبُ مَعْرُوفٌ.",
+      "translit": "hādhā l-kātibu maʿrūfun",
+      "en": "This writer is well known."
+    },
+    "fr": "bien connu",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Passive participle (ism mafʿūl) of عَرَفَ (to know, to recognise). As a noun, الْمَعْرُوف also means \"what is right, kindness\"."
+  },
+  {
+    "id": "lex:adj-30",
+    "kind": "lexeme",
+    "ar": "صَابِر",
+    "translit": "ṣābir",
+    "en": "patient",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "أُمِّي صَابِرَةٌ.",
+      "translit": "ummī ṣābiratun",
+      "en": "My mother is patient."
+    },
+    "fr": "patient",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle (ism fāʿil) of صَبَرَ (to be patient); the maṣdar is صَبْر. Its plural is in إِنَّ اللَّهَ مَعَ الصَّابِرِينَ (Qur'an 2:153)."
+  },
+  {
     "id": "lex:exp-24",
     "kind": "lexeme",
     "ar": "صَبْر",
@@ -8591,5 +8846,28 @@
     ],
     "prereqs": [],
     "notes": "Root ص-ب-ر. صَابِر is \"patient\" (someone who is patient); its plural is in إِنَّ اللَّهَ مَعَ الصَّابِرِينَ (Qur'an 2:153)."
+  },
+  {
+    "id": "lex:exp-25",
+    "kind": "lexeme",
+    "ar": "شُكْر",
+    "translit": "shukr",
+    "en": "gratitude",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْحَمْدُ وَالشُّكْرُ لِلَّهِ.",
+      "translit": "al-ḥamdu wa-sh-shukru li-llāhi",
+      "en": "Praise and gratitude belong to God."
+    },
+    "fr": "gratitude",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Maṣdar of شَكَرَ (to thank). شُكْرًا, \"thank you\", is this maṣdar with a fatḥa ending."
   }
 ]

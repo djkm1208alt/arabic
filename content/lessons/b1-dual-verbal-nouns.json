@@ -4,98 +4,589 @@
   "curriculumLessonId": "b1-dual-verbal-nouns",
   "title": "Verbal Nouns (Maṣdar)",
   "level": "B1",
-  "skills": ["grammar", "vocabulary", "reading"],
-  "objectives": ["gr:root-pattern", "lex:sch-23", "lex:sch-24", "lex:sch-26", "lex:wor-3", "lex:wor-4", "lex:wor-5"],
+  "skills": [
+    "grammar",
+    "vocabulary",
+    "reading"
+  ],
+  "objectives": [
+    "gr:masdar",
+    "gr:root-pattern",
+    "lex:sch-23",
+    "lex:sch-24",
+    "lex:sch-26",
+    "lex:wor-3",
+    "lex:wor-4",
+    "lex:wor-5",
+    "lex:wor-12",
+    "lex:exp-25",
+    "lex:bod-11",
+    "lex:trv-07",
+    "lex:sch-25",
+    "txt:gram-masdar-study-arabic",
+    "txt:gram-masdar-go-village",
+    "txt:gram-masdar-sleep-exam",
+    "txt:gram-masdar-reading-quran",
+    "txt:gram-masdar-praise-gratitude",
+    "txt:gram-masdar-seeking-knowledge",
+    "txt:gram-masdar-dhikr-worship",
+    "txt:quran-raad-28-masdar",
+    "txt:quran-taha-114-masdar",
+    "txt:quran-qiyamah-17-masdar"
+  ],
   "emphasisTag": "both",
-  "fr": { "title": "Les noms verbaux (maṣdar)" },
+  "fr": {
+    "title": "Les noms verbaux (maṣdar)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "Maṣdar (المَصْدَر) — the action as a noun",
+      "title": "Maṣdar (الْمَصْدَر) — the action as a noun",
       "body": [
-        "A Maṣdar (المَصْدَر) is the “verbal noun” — the action turned into a concept. Where the verb كَتَبَ means “he wrote”, the maṣdar كِتَابَة means “writing” (the act itself).",
-        "So قَرَأَ → قِرَاءَة (reading), دَرَسَ → دِرَاسَة (studying), عَبَدَ → عِبَادَة (worship), ذَكَرَ → ذِكْر (remembrance).",
-        "Read the examples for your focus, then match each verb to its maṣdar."
+        "The maṣdar (الْمَصْدَر) → the action as a noun. كَتَبَ is \"he wrote\"; كِتَابَة is \"writing\", the act itself. You've said one since your first lessons: شُكْرًا, \"thank you\", is the maṣdar of شَكَرَ (to thank).",
+        "For a Form I verb, the basic three-letter verb, you can't work the maṣdar out: you learn it with the verb, the way you learn a broken plural with its noun. كَتَبَ → كِتَابَة, قَرَأَ → قِرَاءَة, دَرَسَ → دِرَاسَة and عَبَدَ → عِبَادَة share a shape, but ذَهَبَ → ذَهَاب, جَلَسَ → جُلُوس, عَلِمَ → عِلْم, ذَكَرَ → ذِكْر and حَمِدَ → حَمْد don't. So don't copy one maṣdar's shape onto another verb. (Later in this unit, the derived forms II–X turn out to be regular.)",
+        "A maṣdar works like any noun. It can start a sentence: الْكِتَابَةُ جَمِيلَةٌ, \"writing is beautiful\". It can be the object: أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ, \"I want to go to the village\", literally \"I want the going\". And it often comes first in an iḍāfa, with what the action is about second: قِرَاءَةُ الْقُرْآنِ, \"reading the Qur'an\"; ذِكْرُ اللَّهِ, \"the remembrance of God\".",
+        "Al-Fātiḥa's second verse opens with a maṣdar: الْحَمْدُ لِلَّهِ, \"praise belongs to God\". Read the examples for your focus, then put the maṣdar to work."
       ],
       "fr": {
-        "title": "Le maṣdar (المَصْدَر) — l'action en tant que nom",
+        "title": "Le maṣdar (الْمَصْدَر) — l'action en tant que nom",
         "body": [
-          "Le maṣdar (المَصْدَر) est le « nom verbal » — l'action devenue concept. Là où le verbe كَتَبَ signifie « il a écrit », le maṣdar كِتَابَة signifie « l'écriture » (l'acte lui-même).",
-          "Ainsi قَرَأَ → قِرَاءَة (lecture), دَرَسَ → دِرَاسَة (étude), عَبَدَ → عِبَادَة (adoration), ذَكَرَ → ذِكْر (rappel).",
-          "Lisez les exemples adaptés à votre parcours, puis reliez chaque verbe à son maṣdar."
+          "Le maṣdar (الْمَصْدَر) → l'action en tant que nom. كَتَبَ, c'est « il a écrit » ; كِتَابَة, c'est « l'écriture », l'acte lui-même. Vous en dites un depuis vos premières leçons : شُكْرًا, « merci », est le maṣdar de شَكَرَ (remercier).",
+          "Pour un verbe de forme I, le verbe de base à trois lettres, on ne peut pas deviner le maṣdar : on l'apprend avec le verbe, comme un pluriel brisé avec son nom. كَتَبَ → كِتَابَة, قَرَأَ → قِرَاءَة, دَرَسَ → دِرَاسَة et عَبَدَ → عِبَادَة ont la même forme, mais pas ذَهَبَ → ذَهَاب, جَلَسَ → جُلُوس, عَلِمَ → عِلْم, ذَكَرَ → ذِكْر et حَمِدَ → حَمْد. Ne copiez donc pas la forme d'un maṣdar sur un autre verbe. (Plus loin dans cette unité, les formes dérivées II à X se révèlent régulières.)",
+          "Un maṣdar fonctionne comme n'importe quel nom. Il peut ouvrir une phrase : الْكِتَابَةُ جَمِيلَةٌ, « l'écriture est belle ». Il peut être le complément : أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ, « je veux aller au village », littéralement « je veux l'aller ». Et il vient souvent en premier dans une iḍāfa, avec ce sur quoi porte l'action en second : قِرَاءَةُ الْقُرْآنِ, « la lecture du Coran » ; ذِكْرُ اللَّهِ, « le rappel de Dieu ».",
+          "Le deuxième verset d'al-Fātiḥa s'ouvre sur un maṣdar : الْحَمْدُ لِلَّهِ, « la louange est à Dieu ». Lisez les exemples de votre parcours, puis mettez le maṣdar au travail."
         ]
       },
-      "previewSymbols": ["كِتَابَة", "قِرَاءَة", "عِبَادَة", "ذِكْر"],
+      "previewSymbols": [
+        "كِتَابَة",
+        "ذَهَاب",
+        "ذِكْر",
+        "الْحَمْدُ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Actions as concepts",
-      "intro": "Read each maṣdar in a sentence and tap 🔊. Reveal the meaning to check yourself.",
-      "fr": { "title": "Les actions comme concepts", "intro": "Lisez chaque maṣdar dans une phrase et appuyez sur 🔊. Affichez le sens pour vérifier." },
+      "title": "Actions as nouns",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Find the maṣdar in each one.",
+      "fr": {
+        "title": "Des actions devenues noms",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Repérez le maṣdar dans chacune."
+      },
       "items": [
-        { "arabic": "الْكِتَابَةُ جَمِيلَةٌ", "translit": "al-kitābatu jamīlatun", "english": "Writing is beautiful.", "emphasisTag": "general" },
-        { "arabic": "الْقِرَاءَةُ عِلْمٌ", "translit": "al-qirāʾatu ʿilmun", "english": "Reading is knowledge.", "emphasisTag": "general" },
-        { "arabic": "الدُّعَاءُ عِبَادَةٌ", "translit": "ad-duʿāʾu ʿibādatun", "english": "Supplication is worship.", "emphasisTag": "quranic" },
-        { "arabic": "ذِكْرُ اللهِ عِبَادَةٌ", "translit": "dhikru llāhi ʿibādatun", "english": "Remembrance of God is worship.", "emphasisTag": "quranic" },
-        { "arabic": "الْعِلْمُ عَمَلٌ", "translit": "al-ʿilmu ʿamalun", "english": "Knowledge is action.", "emphasisTag": "both" }
+        {
+          "arabic": "الْكِتَابَةُ جَمِيلَةٌ",
+          "translit": "al-kitābatu jamīlatun",
+          "english": "Writing is beautiful.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْقِرَاءَةُ عِلْمٌ",
+          "translit": "al-qirāʾatu ʿilmun",
+          "english": "Reading is knowledge.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ",
+          "translit": "urīdu dh-dhahāba ilā l-qaryati",
+          "english": "I want to go to the village. (literally \"I want the going\")",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ",
+          "translit": "an-nawmu qabla l-imtiḥāni muhimmun",
+          "english": "Sleep before the exam is important.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ",
+          "translit": "dirāsatu l-ʿarabiyyati jamīlatun",
+          "english": "Studying Arabic is beautiful.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "طَلَبُ الْعِلْمِ مُهِمٌّ",
+          "translit": "ṭalabu l-ʿilmi muhimmun",
+          "english": "Seeking knowledge is important.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْحَمْدُ وَالشُّكْرُ لِلَّهِ",
+          "translit": "al-ḥamdu wa-sh-shukru li-llāhi",
+          "english": "Praise and gratitude belong to God.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الدُّعَاءُ عِبَادَةٌ",
+          "translit": "ad-duʿāʾu ʿibādatun",
+          "english": "Supplication is worship.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "ذِكْرُ اللَّهِ عِبَادَةٌ",
+          "translit": "dhikru llāhi ʿibādatun",
+          "english": "The remembrance of God is worship.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ",
+          "translit": "qirāʾatu l-qurʾāni ʿibādatun",
+          "english": "Reading the Qur'an is worship.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+          "translit": "a-lā bi-dhikri llāhi taṭmaʾinnu l-qulūbu",
+          "english": "Truly, it is by the remembrance of God that hearts find rest. (Qur'an 13:28; ذِكْر is the maṣdar of ذَكَرَ)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+          "translit": "wa-qul rabbi zidnī ʿilman",
+          "english": "and say: \"My Lord, increase me in knowledge.\" (Qur'an 20:114; عِلْمًا is the maṣdar of عَلِمَ)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ",
+          "translit": "inna ʿalaynā jamʿahu wa-qurʾānahu",
+          "english": "Upon Us is its gathering and its recitation. (Qur'an 75:17; جَمْع and قُرْآن used as maṣdars: gathering and recitation)",
+          "emphasisTag": "quranic"
+        }
       ]
     },
     {
       "type": "exercise",
-      "title": "Verb → Maṣdar",
-      "fr": { "title": "Verbe → maṣdar" },
+      "title": "Find the maṣdar",
+      "fr": {
+        "title": "Trouvez le maṣdar"
+      },
       "exercise": {
         "kind": "choice",
-        "drillType": "root-pattern",
         "skill": "grammar",
-        "objectIds": ["gr:root-pattern"],
-        "arabicOptions": true,
-        "prompt": "Choose the maṣdar (verbal noun) of this verb.",
-        "fr": { "prompt": "Choisissez le maṣdar (nom verbal) de ce verbe." },
+        "objectIds": [
+          "gr:masdar"
+        ],
+        "prompt": "Which word is the maṣdar?",
+        "fr": {
+          "prompt": "Quel mot est le maṣdar ?"
+        },
         "variants": {
           "general": {
-            "arabicPrompt": "كَتَبَ ← ؟",
-            "audioText": "كَتَبَ",
+            "arabicPrompt": "أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ",
+            "prompt": "Which word is the maṣdar, the action as a noun?",
             "options": [
-              { "label": "كِتَابَة", "correct": true },
-              { "label": "كَاتِب", "correct": false },
-              { "label": "مَكْتُوب", "correct": false }
+              {
+                "label": "أُرِيدُ",
+                "correct": false
+              },
+              {
+                "label": "الذَّهَابَ",
+                "correct": true
+              },
+              {
+                "label": "الْقَرْيَةِ",
+                "correct": false
+              }
             ],
-            "explanation": "كِتَابَة is the maṣdar (“writing”). كَاتِب is the doer (writer); مَكْتُوب is the done-to (written).",
-            "fr": { "explanation": "كِتَابَة est le maṣdar (« l'écriture »). كَاتِب est l'auteur ; مَكْتُوب est ce qui est écrit." }
+            "explanation": "الذَّهَاب, \"going\", is the maṣdar of ذَهَبَ, here the object of أُرِيدُ: \"I want to go\", literally \"I want the going\". أُرِيدُ is a verb, and الْقَرْيَة is the village.",
+            "fr": {
+              "prompt": "Quel mot est le maṣdar, l'action en tant que nom ?",
+              "explanation": "الذَّهَاب, « le fait d'aller », est le maṣdar de ذَهَبَ, ici complément de أُرِيدُ : « je veux aller », littéralement « je veux l'aller ». أُرِيدُ est un verbe, et الْقَرْيَة est le village."
+            },
+            "audioText": "أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ"
           },
           "quranic": {
-            "arabicPrompt": "عَبَدَ ← ؟",
-            "audioText": "عَبَدَ",
+            "arabicPrompt": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+            "prompt": "In this verse, which word is a maṣdar?",
             "options": [
-              { "label": "عِبَادَة", "correct": true },
-              { "label": "عَابِد", "correct": false },
-              { "label": "مَعْبُود", "correct": false }
+              {
+                "label": "تَطْمَئِنُّ",
+                "correct": false
+              },
+              {
+                "label": "الْقُلُوبُ",
+                "correct": false
+              },
+              {
+                "label": "بِذِكْرِ",
+                "correct": true
+              }
             ],
-            "explanation": "عِبَادَة is the maṣdar (“worship”). عَابِد is the worshipper; مَعْبُود is the One worshipped.",
-            "fr": { "explanation": "عِبَادَة est le maṣdar (« l'adoration »). عَابِد est l'adorateur ; مَعْبُود est Celui qui est adoré." }
+            "explanation": "ذِكْر, \"remembrance\", is the maṣdar of ذَكَرَ, with بِ (\"by\") in front; ذِكْرِ اللَّهِ is an iḍāfa, \"the remembrance of God\" (Qur'an 13:28). تَطْمَئِنُّ is a verb (\"find rest\"), and الْقُلُوب is \"the hearts\".",
+            "fr": {
+              "prompt": "Dans ce verset, quel mot est un maṣdar ?",
+              "explanation": "ذِكْر, « le rappel », est le maṣdar de ذَكَرَ, précédé de بِ (« par ») ; ذِكْرِ اللَّهِ est une iḍāfa, « le rappel de Dieu » (Coran 13:28). تَطْمَئِنُّ est un verbe (« trouvent la paix »), et الْقُلُوب, ce sont « les cœurs »."
+            },
+            "audioText": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
           },
           "both": {
-            "arabicPrompt": "عَلِمَ ← ؟",
-            "audioText": "عَلِمَ",
+            "arabicPrompt": "دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ",
+            "prompt": "Which word is the maṣdar?",
             "options": [
-              { "label": "عِلْم", "correct": true },
-              { "label": "عَالِم", "correct": false },
-              { "label": "مَعْلُوم", "correct": false }
+              {
+                "label": "دِرَاسَةُ",
+                "correct": true
+              },
+              {
+                "label": "الْعَرَبِيَّةِ",
+                "correct": false
+              },
+              {
+                "label": "جَمِيلَةٌ",
+                "correct": false
+              }
             ],
-            "explanation": "عِلْم is the maṣdar (“knowledge”). عَالِم is the knower (scholar); مَعْلُوم is what is known.",
-            "fr": { "explanation": "عِلْم est le maṣdar (« le savoir »). عَالِم est le savant ; مَعْلُوم est ce qui est connu." }
+            "explanation": "دِرَاسَة, \"studying\", is the maṣdar of دَرَسَ. It comes first in an iḍāfa, with what is studied second: دِرَاسَةُ الْعَرَبِيَّةِ, \"studying Arabic\".",
+            "fr": {
+              "prompt": "Quel mot est le maṣdar ?",
+              "explanation": "دِرَاسَة, « l'étude », est le maṣdar de دَرَسَ. Il vient en premier dans une iḍāfa, avec ce qu'on étudie en second : دِرَاسَةُ الْعَرَبِيَّةِ, « l'étude de l'arabe »."
+            },
+            "audioText": "دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ"
           }
         }
       }
     },
     {
+      "type": "exercise",
+      "title": "Each verb to its maṣdar",
+      "fr": {
+        "title": "Chaque verbe à son maṣdar"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:masdar"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each verb to its maṣdar. Each one is learned with its verb.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son maṣdar. Chacun s'apprend avec son verbe."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "كَتَبَ",
+                "b": "كِتَابَة",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "ذَهَبَ",
+                "b": "ذَهَاب",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "جَلَسَ",
+                "b": "جُلُوس",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "دَرَسَ",
+                "b": "دِرَاسَة",
+                "objectId": "gr:masdar"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "عَبَدَ",
+                "b": "عِبَادَة",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "ذَكَرَ",
+                "b": "ذِكْر",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "حَمِدَ",
+                "b": "حَمْد",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "قَرَأَ",
+                "b": "قِرَاءَة",
+                "objectId": "gr:masdar"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "عَلِمَ",
+                "b": "عِلْم",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "شَكَرَ",
+                "b": "شُكْر",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "ذَهَبَ",
+                "b": "ذَهَاب",
+                "objectId": "gr:masdar"
+              },
+              {
+                "a": "دَرَسَ",
+                "b": "دِرَاسَة",
+                "objectId": "gr:masdar"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The action, in a sentence",
+      "fr": {
+        "title": "L'action, dans une phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:masdar",
+        "objectIds": [
+          "gr:masdar"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Studying Arabic is beautiful. Choose the word.",
+            "before": "",
+            "after": " الْعَرَبِيَّةِ جَمِيلَةٌ",
+            "options": [
+              "دَرَسَ",
+              "دِرَاسَةُ",
+              "دَارِسُ"
+            ],
+            "answer": "دِرَاسَةُ",
+            "fr": {
+              "prompt": "L'étude de l'arabe est belle. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "Reading the Qur'an is worship. Choose the word.",
+            "before": "",
+            "after": " الْقُرْآنِ عِبَادَةٌ",
+            "options": [
+              "قِرَاءَةُ",
+              "قَارِئُ"
+            ],
+            "answer": "قِرَاءَةُ",
+            "fr": {
+              "prompt": "La lecture du Coran est une adoration. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "I want to go to the village. Choose the word.",
+            "before": "أُرِيدُ ",
+            "after": " إِلَى الْقَرْيَةِ",
+            "options": [
+              "ذَهَبَ",
+              "الذَّهَابَ"
+            ],
+            "answer": "الذَّهَابَ",
+            "fr": {
+              "prompt": "Je veux aller au village. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:masdar",
+        "objectIds": [
+          "gr:masdar"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "The maṣdar comes first; what the action is about follows it, as in an iḍāfa.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "Le maṣdar vient en premier ; ce sur quoi porte l'action le suit, comme dans une iḍāfa."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “Seeking knowledge is important.”",
+            "target": [
+              "طَلَبُ",
+              "الْعِلْمِ",
+              "مُهِمٌّ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Rechercher le savoir est important. »",
+              "hint": "Le maṣdar vient en premier ; ce sur quoi porte l'action le suit, comme dans une iḍāfa."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The remembrance of God is worship.”",
+            "target": [
+              "ذِكْرُ",
+              "اللَّهِ",
+              "عِبَادَةٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le rappel de Dieu est une adoration. »",
+              "hint": "Le maṣdar vient en premier ; ce sur quoi porte l'action le suit, comme dans une iḍāfa."
+            }
+          },
+          "both": {
+            "prompt": "Build: “Studying Arabic is beautiful.”",
+            "target": [
+              "دِرَاسَةُ",
+              "الْعَرَبِيَّةِ",
+              "جَمِيلَةٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « L'étude de l'arabe est belle. »",
+              "hint": "Le maṣdar vient en premier ; ce sur quoi porte l'action le suit, comme dans une iḍāfa."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "Learned with the verb",
+      "_objectId": "gr:masdar",
+      "_skill": "grammar",
+      "arabicPrompt": "كَتَبَ ← كِتَابَة ، ذَهَبَ ← ذَهَاب",
+      "audioText": "كَتَبَ، كِتَابَة، ذَهَبَ، ذَهَاب",
+      "prompt": "كَتَبَ gives كِتَابَة, but ذَهَبَ gives ذَهَاب. What does this show?",
+      "options": [
+        {
+          "label": "A Form I maṣdar has to be learned with its verb",
+          "correct": true
+        },
+        {
+          "label": "ذَهَاب is spelled wrongly",
+          "correct": false
+        },
+        {
+          "label": "Only some verbs have a maṣdar",
+          "correct": false
+        }
+      ],
+      "explanation": "Form I maṣdars come in many shapes (كِتَابَة, ذَهَاب, عِلْم, ذِكْر, جُلُوس), so each one is learned with its verb. Every verb has a maṣdar; the derived forms (II–X), later in this unit, are regular.",
+      "fr": {
+        "title": "Appris avec le verbe",
+        "prompt": "كَتَبَ donne كِتَابَة, mais ذَهَبَ donne ذَهَاب. Qu'est-ce que cela montre ?",
+        "explanation": "Les maṣdars de forme I ont des formes très variées (كِتَابَة, ذَهَاب, عِلْم, ذِكْر, جُلُوس) : chacun s'apprend donc avec son verbe. Tout verbe a un maṣdar ; les formes dérivées (II à X), plus loin dans l'unité, sont régulières."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which is the maṣdar of ذَهَبَ (to go)?",
+          "options": [
+            {
+              "label": "ذَاهِب",
+              "correct": false
+            },
+            {
+              "label": "ذَهَاب",
+              "correct": true
+            },
+            {
+              "label": "ذَهَبَ",
+              "correct": false
+            }
+          ],
+          "explanation": "ذَهَاب, \"going\". It is learned with the verb: its shape isn't كِتَابَة's. ذَاهِب is the one who is going, and ذَهَبَ is the verb itself.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le maṣdar de ذَهَبَ (aller) ?",
+            "explanation": "ذَهَاب, « le fait d'aller ». Il s'apprend avec le verbe : sa forme n'est pas celle de كِتَابَة. ذَاهِب est celui qui va, et ذَهَبَ est le verbe lui-même."
+          },
+          "audioText": "ذَاهِب، ذَهَاب، ذَهَبَ"
+        },
+        {
+          "prompt": "Which is the maṣdar of عَلِمَ (to know)?",
+          "options": [
+            {
+              "label": "عَالِم",
+              "correct": false
+            },
+            {
+              "label": "مَعْلُوم",
+              "correct": false
+            },
+            {
+              "label": "عِلْم",
+              "correct": true
+            }
+          ],
+          "explanation": "عِلْم, \"knowledge\", is the action itself. عَالِم is the one who knows, a scholar; مَعْلُوم is what is known.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le maṣdar de عَلِمَ (savoir) ?",
+            "explanation": "عِلْم, « le savoir », est l'action elle-même. عَالِم est celui qui sait, un savant ; مَعْلُوم est ce qui est connu."
+          },
+          "audioText": "عَالِم، مَعْلُوم، عِلْم"
+        },
+        {
+          "arabicPrompt": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ",
+          "prompt": "What does قِرَاءَةُ الْقُرْآنِ mean?",
+          "options": [
+            {
+              "label": "the reciter of the Qur'an",
+              "correct": false
+            },
+            {
+              "label": "reading the Qur'an",
+              "correct": true
+            },
+            {
+              "label": "the Qur'an is read",
+              "correct": false
+            }
+          ],
+          "explanation": "قِرَاءَة is the maṣdar of قَرَأَ, first in an iḍāfa with الْقُرْآن: \"reading the Qur'an\". The reciter would be قَارِئُ الْقُرْآنِ.",
+          "_objectId": "gr:masdar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Que signifie قِرَاءَةُ الْقُرْآنِ ?",
+            "explanation": "قِرَاءَة est le maṣdar de قَرَأَ, en premier dans une iḍāfa avec الْقُرْآن : « la lecture du Coran ». Le récitant serait قَارِئُ الْقُرْآنِ."
+          },
+          "audioText": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ"
+        }
+      ]
+    },
+    {
       "type": "complete",
       "title": "You know the maṣdar",
-      "message": "You turned verbs into their action-nouns — the maṣdar — and told it apart from the doer and the done-to, with everyday and Quranic words.",
+      "message": "The maṣdar is the action as a noun, learned with its verb for Form I, and it works like any noun: subject, object, or the first word of an iḍāfa. Next: the doer and the done-to.",
       "finishLabel": "Finish",
-      "fr": { "title": "Vous connaissez le maṣdar", "message": "Vous avez transformé des verbes en noms d'action — le maṣdar — et l'avez distingué de l'auteur et du complément, avec des mots du quotidien et du Coran.", "finishLabel": "Terminer" }
+      "fr": {
+        "title": "Vous connaissez le maṣdar",
+        "message": "Le maṣdar est l'action en tant que nom ; à la forme I, il s'apprend avec son verbe, et il fonctionne comme n'importe quel nom : sujet, complément ou premier mot d'une iḍāfa. Ensuite : celui qui fait l'action et ce qui la subit.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

@@ -295,7 +295,7 @@
       "level": "B1",
       "order": 3,
       "title": "Verbal Nouns & Participles",
-      "blurb": "The maṣdar, a verb turned into its action-noun (كَتَبَ → كِتَابَة, \"writing\"), and the two participles from the same root: ism fāʿil for the doer (كَاتِب, \"writer\") and ism mafʿūl for the done-to (مَكْتُوب, \"written\"). Telling the three apart is the core skill, practised on Form I verbs with everyday and Quranic examples.",
+      "blurb": "The maṣdar, a verb turned into its action-noun (كَتَبَ → كِتَابَة, \"writing\"), and the two participles from the same root: ism fāʿil for the doer (كَاتِب, \"writer\") and ism mafʿūl for the done-to (مَكْتُوب, \"written\"). A Form I maṣdar is learned with its verb (ذَهَبَ → ذَهَاب); a verb that takes no object has no passive participle. Telling the three apart is the core skill, with everyday and Quranic examples.",
       "skills": [
         "grammar",
         "vocabulary"
@@ -3390,7 +3390,7 @@
       "unitId": "b1-u3",
       "order": 1,
       "title": "Verbal Nouns (Maṣdar)",
-      "blurb": "Turn a verb into its action-noun — the maṣdar (كِتَابَة، عِبَادَة، عِلْم) — and tell it from the doer and the done-to.",
+      "blurb": "The maṣdar, the action as a noun (كِتَابَة، ذَهَاب، ذِكْر): learned with its verb for Form I, and used as a subject, an object or the first word of an iḍāfa.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -3398,19 +3398,35 @@
         "reading"
       ],
       "objectives": [
+        "gr:masdar",
         "gr:root-pattern",
         "lex:sch-23",
         "lex:sch-24",
         "lex:sch-26",
         "lex:wor-3",
         "lex:wor-4",
-        "lex:wor-5"
+        "lex:wor-5",
+        "lex:wor-12",
+        "lex:exp-25",
+        "lex:bod-11",
+        "lex:trv-07",
+        "lex:sch-25",
+        "txt:gram-masdar-study-arabic",
+        "txt:gram-masdar-go-village",
+        "txt:gram-masdar-sleep-exam",
+        "txt:gram-masdar-reading-quran",
+        "txt:gram-masdar-praise-gratitude",
+        "txt:gram-masdar-seeking-knowledge",
+        "txt:gram-masdar-dhikr-worship",
+        "txt:quran-raad-28-masdar",
+        "txt:quran-taha-114-masdar",
+        "txt:quran-qiyamah-17-masdar"
       ],
       "status": "available",
       "source": "steps:b1-dual-verbal-nouns",
       "fr": {
         "title": "Les noms verbaux (maṣdar)",
-        "blurb": "Transformez un verbe en nom d'action — le maṣdar (كِتَابَة، عِبَادَة، عِلْم) — et distinguez-le de l'auteur et du complément."
+        "blurb": "Le maṣdar, l'action en tant que nom (كِتَابَة، ذَهَاب، ذِكْر) : à la forme I, il s'apprend avec son verbe, et il sert de sujet, de complément ou de premier mot d'une iḍāfa."
       }
     },
     {
@@ -3418,7 +3434,7 @@
       "unitId": "b1-u3",
       "order": 2,
       "title": "Participles — The Doer & the Done-To",
-      "blurb": "Tell the active participle (ism fāʿil, the doer: كَاتِب، عَابِد) from the passive (ism mafʿūl, the done-to: مَكْتُوب، مَعْبُود).",
+      "blurb": "The active participle for the doer (فَاعِل: كَاتِب، عَابِد) and the passive participle for the done-to (مَفْعُول: مَكْتُوب، مَعْبُود) — and why a verb with no object has no passive participle.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -3426,19 +3442,69 @@
         "reading"
       ],
       "objectives": [
+        "gr:active-participle",
+        "gr:passive-participle",
         "gr:root-pattern",
         "lex:peo-29",
         "lex:adj-19",
         "lex:wor-6",
         "lex:wor-9",
         "lex:peo-31",
-        "lex:adj-20"
+        "lex:adj-20",
+        "lex:adj-27",
+        "lex:adj-28",
+        "lex:adj-29",
+        "lex:peo-34",
+        "lex:adj-30",
+        "lex:peo-35",
+        "lex:wor-13",
+        "lex:wor-14",
+        "txt:gram-participle-library-open",
+        "txt:gram-participle-writer-known",
+        "txt:gram-participle-students-going",
+        "txt:gram-participle-letter-written",
+        "txt:gram-participle-reciter-sitting",
+        "txt:gram-participle-brother-hafiz",
+        "txt:gram-participle-resident-doctor",
+        "txt:gram-participle-mother-patient",
+        "txt:quran-hashr-24-participle",
+        "txt:quran-fatir-1-participle",
+        "txt:quran-araf-157-participle",
+        "txt:quran-tur-1-2-participle",
+        "txt:quran-kafirun-3-participle",
+        "txt:quran-waqiah-77-78-participle",
+        "txt:quran-hijr-9-form2",
+        "txt:quran-buruj-21-22",
+        "txt:quran-baqarah-282-scribe"
       ],
       "status": "available",
       "source": "steps:b1-dual-participles",
       "fr": {
-        "title": "Les participes — l'auteur & le subi",
-        "blurb": "Distinguez le participe actif (ism fāʿil, l'auteur : كَاتِب، عَابِد) du passif (ism mafʿūl, le subi : مَكْتُوب، مَعْبُود)."
+        "title": "Les participes — celui qui fait & ce qui subit",
+        "blurb": "Le participe actif pour celui qui fait l'action (فَاعِل : كَاتِب، عَابِد) et le participe passif pour ce qui la subit (مَفْعُول : مَكْتُوب، مَعْبُود) — et pourquoi un verbe sans complément n'a pas de participe passif."
+      }
+    },
+    {
+      "id": "b1-verbal-nouns-checkpoint",
+      "unitId": "b1-u3",
+      "order": 3,
+      "title": "Checkpoint — One Root, Three Shapes",
+      "blurb": "Tell the maṣdar, the doer and the done-to apart and choose the right one for a sentence: 8 questions, a matching round and two sentences.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary"
+      ],
+      "objectives": [
+        "gr:masdar",
+        "gr:active-participle",
+        "gr:passive-participle"
+      ],
+      "status": "available",
+      "source": "steps:b1-verbal-nouns-checkpoint",
+      "fr": {
+        "title": "Point d'étape — une racine, trois formes",
+        "blurb": "Distinguer le maṣdar, celui qui fait l'action et ce qui la subit, et choisir le bon pour une phrase : 8 questions, une série d'associations et deux phrases."
       }
     },
     {

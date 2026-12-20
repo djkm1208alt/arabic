@@ -898,6 +898,99 @@
     ]
   },
   {
+    "id": "gr:masdar",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The verbal noun (الْمَصْدَر)",
+    "rule": "The verbal noun (الْمَصْدَر) → the action as a noun. كَتَبَ is \"he wrote\"; كِتَابَة is \"writing\", the act itself. A Form I maṣdar can't be worked out from its verb: Form I maṣdars come in many patterns, so each one is learned with its verb, like a broken plural with its noun — كَتَبَ → كِتَابَة, قَرَأَ → قِرَاءَة, but ذَهَبَ → ذَهَاب, جَلَسَ → جُلُوس, عَلِمَ → عِلْم, ذَكَرَ → ذِكْر, شَكَرَ → شُكْر. The derived forms (II–X) are regular, one pattern per form. A maṣdar works like any noun: it can be the subject (الْكِتَابَةُ جَمِيلَةٌ, \"writing is beautiful\"), the object (أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ, \"I want to go to the village\", literally \"I want the going\"), or the first word of an iḍāfa whose second word is what the action is about: قِرَاءَةُ الْقُرْآنِ (\"reading the Qur'an\"), ذِكْرُ اللَّهِ (\"the remembrance of God\"). شُكْرًا, \"thank you\", is the maṣdar of شَكَرَ with a fatḥa ending. A maṣdar that takes its own object like a verb, and a maṣdar repeated after its own verb for emphasis (gr:maful-mutlaq), come later.",
+    "examples": [
+      "txt:gram-masdar-study-arabic",
+      "txt:gram-masdar-go-village",
+      "txt:gram-masdar-reading-quran",
+      "txt:gram-masdar-praise-gratitude",
+      "txt:gram-masdar-seeking-knowledge",
+      "txt:gram-masdar-dhikr-worship",
+      "txt:quran-raad-28-masdar",
+      "txt:quran-taha-114-masdar",
+      "txt:quran-qiyamah-17-masdar"
+    ],
+    "commonErrors": [
+      "Guessing a Form I maṣdar from another one's pattern: ذَهَبَ gives ذَهَاب, not a كِتَابَة-shaped word. Learn each Form I maṣdar with its verb.",
+      "Using the doer where the action is meant: قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ (\"reading the Qur'an is worship\"), not قَارِئُ الْقُرْآنِ (\"the reciter of the Qur'an\").",
+      "Putting a past-tense verb where a noun is needed: أُرِيدُ الذَّهَابَ (\"I want to go\"), never أُرِيدُ ذَهَبَ."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:root-pattern",
+      "gr:idafa"
+    ]
+  },
+  {
+    "id": "gr:active-participle",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The active participle (اسْم الْفَاعِل)",
+    "rule": "The active participle (اسْم الْفَاعِل) → the doer, or someone in the middle of doing something. For a Form I verb its pattern is فَاعِل: كَتَبَ → كَاتِب (\"writer\"), عَبَدَ → عَابِد (\"worshipper\"), عَلِمَ → عَالِم (\"scholar, one who knows\"), ذَهَبَ → ذَاهِب (\"going\"). Unlike the maṣdar, it doesn't have to be learned word by word. The derived forms (II–X) build it with مُـ and a kasra before the last root letter: عَلَّمَ → مُعَلِّم (\"teacher\"), سَافَرَ → مُسَافِر (\"traveller\"). Verbs that take no object have one too: ذَاهِب, جَالِس (\"sitting\"), رَاجِع (\"returning\"). It works as a noun (هُوَ كَاتِبٌ, \"he is a writer\") or as an adjective for what someone is doing now (الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ, \"the students are going to school\"), and it takes ـة, ـُونَ and ـَات like other adjectives. Words you've used since your first lessons are active participles: طَالِب (\"student\", one who seeks) and مُعَلِّم (\"teacher\", one who teaches).",
+    "examples": [
+      "txt:gram-participle-students-going",
+      "txt:gram-participle-reciter-sitting",
+      "txt:gram-participle-brother-hafiz",
+      "txt:gram-participle-resident-doctor",
+      "txt:gram-participle-mother-patient",
+      "txt:gram-participle-writer-known",
+      "txt:quran-hashr-24-participle",
+      "txt:quran-fatir-1-participle",
+      "txt:quran-kafirun-3-participle",
+      "txt:quran-hijr-9-form2",
+      "txt:quran-baqarah-282-scribe"
+    ],
+    "commonErrors": [
+      "Using the doer where the done-to is meant: الرِّسَالَةُ مَكْتُوبَةٌ (\"the letter is written\"), not الرِّسَالَةُ كَاتِبَةٌ (\"the letter is writing\").",
+      "Using the doer where the action is meant: قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ, not قَارِئُ الْقُرْآنِ عِبَادَةٌ.",
+      "Forgetting that it agrees like an adjective: أُمِّي صَابِرَةٌ, with ـة for a woman, not أُمِّي صَابِرٌ."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:root-pattern",
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
+    "id": "gr:passive-participle",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The passive participle (اسْم الْمَفْعُول)",
+    "rule": "The passive participle (اسْم الْمَفْعُول) → the done-to: what the action happens to. For a Form I verb its pattern is مَفْعُول: كَتَبَ → مَكْتُوب (\"written\"), عَلِمَ → مَعْلُوم (\"known\"), فَتَحَ → مَفْتُوح (\"opened, open\"), عَرَفَ → مَعْرُوف (\"well known\"). The derived forms (II–X) build it with مُـ and a fatḥa before the last root letter: بَارَكَ → مُبَارَك (\"blessed\"), أَرْسَلَ → مُرْسَل (\"sent\"); only that one vowel tells مُعَلَّم (\"taught\") from مُعَلِّم (\"teacher\"). A passive participle needs a verb that acts on something. ذَهَبَ (to go), جَلَسَ (to sit) and رَجَعَ (to return) take no object, so they have only the active participle — ذَاهِب, جَالِس, رَاجِع — and no passive one. A verb that works through a preposition keeps it: غَضِبَ عَلَى (to be angry with) → الْمَغْضُوبِ عَلَيْهِمْ, \"those who are the object of anger\" (Qur'an 1:7). Like the active participle, it works as an adjective or a noun: الْبَابُ مَفْتُوحٌ, \"the door is open\".",
+    "examples": [
+      "txt:gram-participle-library-open",
+      "txt:gram-participle-letter-written",
+      "txt:gram-participle-writer-known",
+      "txt:quran-araf-157-participle",
+      "txt:quran-tur-1-2-participle",
+      "txt:quran-waqiah-77-78-participle",
+      "txt:quran-buruj-21-22"
+    ],
+    "commonErrors": [
+      "Making a passive participle from a verb that takes no object: going and sitting aren't done to anything, so ذَهَبَ and جَلَسَ have only ذَاهِب and جَالِس.",
+      "Swapping the roles: مَكْتُوب is what is written; the one who writes is كَاتِب.",
+      "Dropping the preposition: الْمَغْضُوبِ عَلَيْهِمْ keeps the عَلَى of غَضِبَ عَلَى."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:root-pattern",
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
     "id": "gr:case-system",
     "kind": "grammar",
     "name": "The full case system (الإِعْرَاب) — رَفْع / نَصْب / جَرّ",
