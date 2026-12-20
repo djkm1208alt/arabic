@@ -1,6 +1,6 @@
 # M28-B12 — B1 Unit 3 expansion: Verbal Nouns & Participles, deeper, with Forms II–X and exams
 
-**Status:** ◐ Approved 2026-12-20: all ten §10 recommendations, and all 20 verses in §5.3 checked by the user, so all 20 are included. PR A (corrections, Form I and the checkpoint) merged via PR #94 (2026-12-20). PR B (Forms II–X, look-alikes, reading with al-Fātiḥa, the unit test) is built on branch `claude/m28b12-b1-u3-expansion-b` and checked (§9); it is not yet in review.
+**Status:** ◐ Approved 2026-12-20: all ten §10 recommendations, and all 20 verses in §5.3 checked by the user, so all 20 are included. PR A (corrections, Form I and the checkpoint) merged via PR #94 (2026-12-20). PR B (Forms II–X, look-alikes, reading with al-Fātiḥa, the unit test) is in review as PR #95 (§9).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u3`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`) and [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`/`cloze`/`build`, the `quiz` step, the `role-pattern` step, and M28-B9/B10's audio options.
 
