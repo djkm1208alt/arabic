@@ -295,7 +295,7 @@
       "level": "B1",
       "order": 3,
       "title": "Verbal Nouns & Participles",
-      "blurb": "The maṣdar, a verb turned into its action-noun (كَتَبَ → كِتَابَة, \"writing\"), and the two participles from the same root: ism fāʿil for the doer (كَاتِب, \"writer\") and ism mafʿūl for the done-to (مَكْتُوب, \"written\"). A Form I maṣdar is learned with its verb (ذَهَبَ → ذَهَاب); a verb that takes no object has no passive participle. Telling the three apart is the core skill, with everyday and Quranic examples.",
+      "blurb": "The maṣdar, the action as a noun (كَتَبَ → كِتَابَة, \"writing\"), and the two participles from the same root: the doer (كَاتِب, \"writer\") and the done-to (مَكْتُوب, \"written\"). A Form I maṣdar is learned with its verb (ذَهَبَ → ذَهَاب); from Form II up, each form has one maṣdar pattern (اِسْتَقْبَلَ → اِسْتِقْبَال), and one vowel tells the doer from the done-to (مُعَلِّم / مُعَلَّم). Ends with look-alikes, al-Fātiḥa read whole on the Quranic track, and a unit test.",
       "skills": [
         "grammar",
         "vocabulary"
@@ -3505,6 +3505,205 @@
       "fr": {
         "title": "Point d'étape — une racine, trois formes",
         "blurb": "Distinguer le maṣdar, celui qui fait l'action et ce qui la subit, et choisir le bon pour une phrase : 8 questions, une série d'associations et deux phrases."
+      }
+    },
+    {
+      "id": "b1-derived-masdar",
+      "unitId": "b1-u3",
+      "order": 4,
+      "title": "Derived Maṣdars — Forms II–X",
+      "blurb": "The maṣdars of Forms II–X, one pattern per form: تَعْلِيم, إِسْلَام, تَعَاوُن, اِنْتِظَار, اِسْتِقْبَال.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:derived-masdar",
+        "gr:masdar",
+        "gr:derived-verb-forms",
+        "lex:sch-27",
+        "lex:wor-15",
+        "lex:wor-16",
+        "lex:wor-17",
+        "lex:exp-26",
+        "lex:trv-08",
+        "lex:trv-09",
+        "lex:wor-18",
+        "lex:sch-18",
+        "lex:exp-23",
+        "txt:gram-dmasdar-cooperation",
+        "txt:gram-dmasdar-learning-arabic",
+        "txt:gram-dmasdar-waiting-airport",
+        "txt:gram-dmasdar-reception-desk",
+        "txt:gram-dmasdar-thanks-help",
+        "txt:gram-dmasdar-teaching-quran",
+        "txt:gram-dmasdar-istighfar",
+        "txt:gram-dmasdar-patience-faith",
+        "txt:quran-waqiah-80-dmasdar",
+        "txt:quran-nisa-164-dmasdar",
+        "txt:quran-imran-19-dmasdar"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-masdar",
+      "fr": {
+        "title": "Les maṣdars dérivés — formes II à X",
+        "blurb": "Les maṣdars des formes II à X, un schème par forme : تَعْلِيم, إِسْلَام, تَعَاوُن, اِنْتِظَار, اِسْتِقْبَال."
+      }
+    },
+    {
+      "id": "b1-derived-participles",
+      "unitId": "b1-u3",
+      "order": 5,
+      "title": "Derived Participles — a Kasra or a Fatḥa",
+      "blurb": "From Form II up, both participles start with مُـ: a kasra for the doer (مُعَلِّم، مُسْلِم), a fatḥa for the done-to (مُعَلَّم، مُغْلَق).",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:active-participle",
+        "gr:passive-participle",
+        "gr:derived-verb-forms",
+        "lex:sch-28",
+        "lex:peo-36",
+        "lex:trv-10",
+        "lex:adj-31",
+        "lex:peo-37",
+        "lex:adj-32",
+        "lex:wor-19",
+        "lex:wor-20",
+        "lex:sch-02",
+        "lex:peo-26",
+        "lex:bod-07",
+        "lex:adj-18",
+        "txt:gram-dpart-travellers-airport",
+        "txt:gram-dpart-new-learner",
+        "txt:gram-dpart-listeners-many",
+        "txt:gram-dpart-door-closed",
+        "txt:gram-dpart-used-car",
+        "txt:gram-dpart-student-tired",
+        "txt:gram-dpart-friday-blessed",
+        "txt:gram-dpart-teacher-teaches",
+        "txt:gram-dpart-muslims-mosque",
+        "txt:gram-dpart-quran-blessed",
+        "txt:gram-dpart-messenger-sent",
+        "txt:quran-sad-29-dpart",
+        "txt:quran-baqarah-195-dpart",
+        "txt:quran-imran-159-dpart",
+        "txt:quran-ahzab-35-dpart",
+        "txt:quran-imran-17-dpart",
+        "txt:quran-hashr-24-participle",
+        "txt:quran-imran-160-form5"
+      ],
+      "status": "available",
+      "source": "steps:b1-derived-participles",
+      "fr": {
+        "title": "Les participes dérivés — une kasra ou une fatḥa",
+        "blurb": "À partir de la forme II, les deux participes commencent par مُـ : une kasra pour celui qui fait (مُعَلِّم، مُسْلِم), une fatḥa pour ce qui subit (مُعَلَّم، مُغْلَق)."
+      }
+    },
+    {
+      "id": "b1-verbal-nouns-look-alikes",
+      "unitId": "b1-u3",
+      "order": 6,
+      "title": "Look-Alikes — Same Letters, Different Words",
+      "blurb": "Words that look alike and are not: عَالِم and عَالَم, مَكْتُوب and مَكْتَب, مُرْسِل and مُرْسَل.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:active-participle",
+        "gr:passive-participle",
+        "gr:masdar",
+        "lex:pla-23",
+        "lex:peo-31",
+        "lex:sch-26",
+        "lex:adj-20",
+        "lex:adj-19",
+        "lex:wrk-01",
+        "lex:pla-10",
+        "lex:sch-02",
+        "lex:wor-20",
+        "lex:adj-23",
+        "lex:adj-24",
+        "txt:gram-alike-scholar-knowledge",
+        "txt:gram-alike-world-big",
+        "txt:gram-alike-letter-desk",
+        "txt:gram-alike-library-office",
+        "txt:gram-alike-sender-brother",
+        "txt:gram-dpart-teacher-teaches",
+        "txt:gram-dpart-messenger-sent",
+        "txt:quran-yasin-3-alike",
+        "txt:quran-fatiha-2",
+        "txt:quran-baqarah-173-inna"
+      ],
+      "status": "available",
+      "source": "steps:b1-verbal-nouns-look-alikes",
+      "fr": {
+        "title": "Les faux jumeaux — mêmes lettres, mots différents",
+        "blurb": "Des mots qui se ressemblent sans être les mêmes : عَالِم et عَالَم, مَكْتُوب et مَكْتَب, مُرْسِل et مُرْسَل."
+      }
+    },
+    {
+      "id": "b1-verbal-nouns-reading",
+      "unitId": "b1-u3",
+      "order": 7,
+      "title": "Reading — the Unit at Work",
+      "blurb": "Connected texts that put the whole unit to work, and on the Quranic track al-Fātiḥa, whole.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:masdar",
+        "gr:derived-masdar",
+        "gr:active-participle",
+        "gr:passive-participle",
+        "txt:read-para-library-learner",
+        "txt:read-para-mosque-lesson",
+        "txt:read-para-new-student",
+        "txt:quran-fatiha-1-7"
+      ],
+      "status": "available",
+      "source": "steps:b1-verbal-nouns-reading",
+      "fr": {
+        "title": "Lecture — l'unité au travail",
+        "blurb": "Des textes suivis qui mettent toute l'unité au travail et, sur le parcours coranique, al-Fātiḥa en entier."
+      }
+    },
+    {
+      "id": "b1-verbal-nouns-unit-test",
+      "unitId": "b1-u3",
+      "order": 8,
+      "title": "Unit Test — Verbal Nouns & Participles",
+      "blurb": "The whole unit: 12 questions, two of them on new words, then two sentences to read closely, a matching round, two gaps and a sentence to build.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "vocabulary",
+        "reading"
+      ],
+      "objectives": [
+        "gr:masdar",
+        "gr:derived-masdar",
+        "gr:active-participle",
+        "gr:passive-participle",
+        "txt:gram-dpart-travellers-waiting",
+        "txt:quran-baqarah-184-alike"
+      ],
+      "status": "available",
+      "source": "steps:b1-verbal-nouns-unit-test",
+      "fr": {
+        "title": "Test d'unité — noms verbaux et participes",
+        "blurb": "Toute l'unité : 12 questions, dont deux sur des mots nouveaux, puis deux phrases à lire de près, une série d'associations, deux trous et une phrase à construire."
       }
     },
     {

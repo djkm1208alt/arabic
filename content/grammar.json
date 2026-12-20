@@ -929,6 +929,40 @@
     ]
   },
   {
+    "id": "gr:derived-masdar",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The maṣdar of Forms II–X (مَصَادِرُ الْأَفْعَالِ الْمَزِيدَةِ)",
+    "rule": "The maṣdar of a derived verb (Forms II–X) → the action as a noun, built by rule. Unlike Form I, each derived form has one maṣdar pattern, so knowing the verb is enough: II فَعَّلَ → تَفْعِيل (عَلَّمَ → تَعْلِيم, نَزَّلَ → تَنْزِيل); III فَاعَلَ → مُفَاعَلَة (سَاعَدَ → مُسَاعَدَة; a few take فِعَال instead); IV أَفْعَلَ → إِفْعَال (أَسْلَمَ → إِسْلَام, آمَنَ → إِيمَان); V تَفَعَّلَ → تَفَعُّل (تَعَلَّمَ → تَعَلُّم); VI تَفَاعَلَ → تَفَاعُل (تَعَاوَنَ → تَعَاوُن); VII اِنْفَعَلَ → اِنْفِعَال (اِنْصَرَفَ → اِنْصِرَاف); VIII اِفْتَعَلَ → اِفْتِعَال (اِنْتَظَرَ → اِنْتِظَار, اِمْتَحَنَ → اِمْتِحَان); X اِسْتَفْعَلَ → اِسْتِفْعَال (اِسْتَقْبَلَ → اِسْتِقْبَال, اِسْتَغْفَرَ → اِسْتِغْفَار). Two shortcuts: V and VI keep the verb's letters and put a ḍamma before the last root letter (تَعَلَّمَ → تَعَلُّم); VII, VIII and X put a kasra on the second letter and a long ā before the last root letter (اِنْتَظَرَ → اِنْتِظَار). After الـ, the first vowel joins on: الِانْتِظَار, الِاسْتِقْبَال. The derived maṣdar works like any noun, and a verb followed by its own maṣdar is emphatic: وَكَلَّمَ اللَّهُ مُوسَى تَكْلِيمًا (Qur'an 4:164).",
+    "examples": [
+      "txt:gram-dmasdar-cooperation",
+      "txt:gram-dmasdar-learning-arabic",
+      "txt:gram-dmasdar-waiting-airport",
+      "txt:gram-dmasdar-reception-desk",
+      "txt:gram-dmasdar-thanks-help",
+      "txt:gram-dmasdar-teaching-quran",
+      "txt:gram-dmasdar-istighfar",
+      "txt:gram-dmasdar-patience-faith",
+      "txt:quran-waqiah-80-dmasdar",
+      "txt:quran-nisa-164-dmasdar",
+      "txt:quran-imran-19-dmasdar"
+    ],
+    "commonErrors": [
+      "Treating a derived maṣdar like a Form I one, as if it had to be memorised: the derived forms are regular, so اِسْتَعْمَلَ (Form X) always gives اِسْتِعْمَال.",
+      "Using another form's pattern: أَسْلَمَ is Form IV, so its maṣdar is إِسْلَام (إِفْعَال), not تَسْلِيم (Form II) or اِسْتِسْلَام (Form X).",
+      "Confusing the maṣdar with the participle: التَّعْلِيم is teaching, the action; the one who teaches is a مُعَلِّم.",
+      "In Forms V and VI, reading the maṣdar as the verb: تَعَلَّمَ (he learned) and تَعَلُّم (learning) differ only in the vowel before the last root letter."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:masdar",
+      "gr:derived-verb-forms"
+    ]
+  },
+  {
     "id": "gr:active-participle",
     "kind": "grammar",
     "level": "B1",
@@ -945,7 +979,17 @@
       "txt:quran-fatir-1-participle",
       "txt:quran-kafirun-3-participle",
       "txt:quran-hijr-9-form2",
-      "txt:quran-baqarah-282-scribe"
+      "txt:quran-baqarah-282-scribe",
+      "txt:gram-dpart-travellers-airport",
+      "txt:gram-dpart-new-learner",
+      "txt:gram-dpart-listeners-many",
+      "txt:gram-dpart-teacher-teaches",
+      "txt:gram-dpart-muslims-mosque",
+      "txt:gram-alike-sender-brother",
+      "txt:quran-baqarah-195-dpart",
+      "txt:quran-imran-159-dpart",
+      "txt:quran-ahzab-35-dpart",
+      "txt:quran-imran-17-dpart"
     ],
     "commonErrors": [
       "Using the doer where the done-to is meant: الرِّسَالَةُ مَكْتُوبَةٌ (\"the letter is written\"), not الرِّسَالَةُ كَاتِبَةٌ (\"the letter is writing\").",
@@ -974,7 +1018,17 @@
       "txt:quran-araf-157-participle",
       "txt:quran-tur-1-2-participle",
       "txt:quran-waqiah-77-78-participle",
-      "txt:quran-buruj-21-22"
+      "txt:quran-buruj-21-22",
+      "txt:gram-dpart-door-closed",
+      "txt:gram-dpart-used-car",
+      "txt:gram-dpart-student-tired",
+      "txt:gram-dpart-friday-blessed",
+      "txt:gram-dpart-quran-blessed",
+      "txt:gram-dpart-messenger-sent",
+      "txt:gram-alike-letter-desk",
+      "txt:quran-sad-29-dpart",
+      "txt:quran-yasin-3-alike",
+      "txt:quran-baqarah-184-alike"
     ],
     "commonErrors": [
       "Making a passive participle from a verb that takes no object: going and sitting aren't done to anything, so ذَهَبَ and جَلَسَ have only ذَاهِب and جَالِس.",
