@@ -4,70 +4,586 @@
   "curriculumLessonId": "b1-inna-sisters",
   "title": "Inna and Its Sisters — First Look (إِنَّ / أَنَّ)",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": ["lex:prt-32", "lex:prt-33", "lex:prt-17", "gr:inna-sisters", "txt:gram-inna-weather", "txt:gram-anna-heard-weather", "txt:gram-lianna-happy-warm"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "lex:prt-32",
+    "lex:prt-33",
+    "lex:prt-17",
+    "gr:inna-sisters",
+    "gr:inna-or-anna",
+    "lex:adj-24",
+    "lex:adj-23",
+    "lex:adj-25",
+    "txt:gram-inna-weather",
+    "txt:gram-anna-heard-weather",
+    "txt:gram-lianna-happy-warm",
+    "txt:gram-inna-arabic-language",
+    "txt:gram-inna-our-mosque",
+    "txt:gram-inna-said-exam",
+    "txt:gram-anna-heard-airport",
+    "txt:gram-lianna-family-home",
+    "txt:gram-anna-heard-imam",
+    "txt:gram-inna-said-imam-lesson",
+    "txt:gram-lianna-believer-mosque",
+    "txt:quran-baqarah-153-inna",
+    "txt:quran-baqarah-173-inna",
+    "txt:quran-baqarah-106-anna"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Inna et ses sœurs — premier aperçu (إِنَّ / أَنَّ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "كَانَ's mirror image",
+      "title": "Truly, that, because",
       "body": [
-        "You already know كَانَ shifts a nominal sentence's predicate to accusative, leaving the subject nominative. إنّ وأخواتها (\"inna and its sisters\") is a family of particles that does the reverse: it pushes the SUBJECT to accusative and leaves the predicate nominative. الْبَيْتُ كَبِيرٌ (\"the house is big\") becomes إِنَّ الْبَيْتَ كَبِيرٌ (\"indeed the house is big\") — الْبَيْتُ's ـُ becomes ـَ; كَبِيرٌ never changes.",
-        "إِنَّ opens a sentence for emphasis (\"indeed, truly\") — it's the family's namesake and most common member. أَنَّ does the same case-shifting job, but instead of standing alone it subordinates a whole nominal clause as \"that\" after a verb of hearing, knowing or thinking: سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ — \"I heard that the weather is beautiful.\" After قَالَ (\"to say\"), though, Arabic keeps إِنَّ: قَالَ إِنَّ…, never قَالَ أَنَّ…. Don't confuse أَنَّ with أَنْ, an unrelated word (the subjunctive \"to\") that introduces a verb instead — that one is a separate topic for later.",
-        "You've actually known a word built on one of them since your very first weeks: لِأَنَّ (\"because\") is just لِ + أَنَّ, and it obeys exactly the same rule — the noun right after it goes accusative too. Four more sisters exist (as if, a heavier \"but,\" perhaps, would that) and are saved for a later lesson."
+        "Many Muslims say إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ (\"truly we are God's, and truly to Him we are returning\") on hearing of a death. And you have said لِأَنَّ (\"because\") since your first weeks of Arabic. Both are built on the words in this lesson.",
+        "Inna and its sisters (إِنَّ وَأَخَوَاتُهَا) → the first noun takes a fatḥa. You know that كَانَ changes the second part of a sentence: كَانَ الْبَيْتُ كَبِيرًا. إِنَّ does the opposite. الْبَيْتُ كَبِيرٌ (\"the house is big\") becomes إِنَّ الْبَيْتَ كَبِيرٌ (\"the house is truly big\"): الْبَيْتُ becomes الْبَيْتَ, and كَبِيرٌ stays as it was. The noun that changes is called اِسْم إِنَّ, \"the noun of إِنَّ\".",
+        "إِنَّ starts a sentence, and it starts the words someone says after قَالَ (\"said\"): قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. أَنَّ means \"that\" after a verb of hearing or knowing: سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ. لِأَنَّ is لِ + أَنَّ, so it works the same way: أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ.",
+        "In the Qur'an you will hear إِنَّ اللَّهَ again and again, as in إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ (\"truly, God is forgiving, merciful\"). اللَّهَ has a fatḥa because of إِنَّ; غَفُورٌ رَحِيمٌ keeps its ḍamma."
       ],
-      "previewSymbols": ["إِنَّ", "أَنَّ", "لِأَنَّ"],
+      "fr": {
+        "title": "Certes, que, parce que",
+        "body": [
+          "Beaucoup de musulmans disent إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ (« certes nous sommes à Dieu, et c'est vers Lui que nous retournons ») en apprenant un décès. Et vous dites لِأَنَّ (« parce que ») depuis vos premières semaines d'arabe. Les deux reposent sur les mots de cette leçon.",
+          "Inna et ses sœurs (إِنَّ وَأَخَوَاتُهَا) → le premier nom prend une fatḥa. Vous savez que كَانَ change la deuxième partie de la phrase : كَانَ الْبَيْتُ كَبِيرًا. إِنَّ fait l'inverse. الْبَيْتُ كَبِيرٌ (« la maison est grande ») devient إِنَّ الْبَيْتَ كَبِيرٌ (« la maison est vraiment grande ») : الْبَيْتُ devient الْبَيْتَ, et كَبِيرٌ ne change pas. Le nom qui change s'appelle اِسْم إِنَّ, « le nom de إِنَّ ».",
+          "إِنَّ ouvre une phrase, et il ouvre les paroles rapportées après قَالَ (« a dit ») : قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. أَنَّ signifie « que » après un verbe d'entendre ou de savoir : سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ. لِأَنَّ, c'est لِ + أَنَّ, donc il fonctionne de la même façon : أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ.",
+          "Dans le Coran, vous entendrez sans cesse إِنَّ اللَّهَ, comme dans إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ (« certes, Dieu pardonne, Il est miséricordieux »). اللَّهَ a une fatḥa à cause de إِنَّ ; غَفُورٌ رَحِيمٌ garde sa ḍamma."
+        ]
+      },
+      "previewSymbols": [
+        "إِنَّ",
+        "أَنَّ",
+        "لِأَنَّ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Three sentences, one family",
-      "intro": "Read each sentence and watch what happens to the noun right after إِنَّ, أَنَّ, or لِأَنَّ. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "Truly, that, because",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Look for the noun that takes a fatḥa after إِنَّ, أَنَّ or لِأَنَّ.",
+      "fr": {
+        "title": "Certes, que, parce que",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Cherchez le nom qui prend une fatḥa après إِنَّ, أَنَّ ou لِأَنَّ."
+      },
+      "items": [
+        {
+          "arabic": "إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
+          "translit": "inna ṭ-ṭaqsa jamīlun al-yawma",
+          "english": "The weather is truly beautiful today.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "إِنَّ الْعَرَبِيَّةَ لُغَةٌ جَمِيلَةٌ",
+          "translit": "inna l-ʿarabiyyata lughatun jamīlatun",
+          "english": "Arabic is truly a beautiful language.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "إِنَّ مَسْجِدَنَا جَمِيلٌ",
+          "translit": "inna masjidanā jamīlun",
+          "english": "Our mosque is truly beautiful.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
+          "translit": "qāla l-muʿallimu inna l-imtiḥāna sahlun",
+          "english": "The teacher said that the exam is easy.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ",
+          "translit": "samiʿtu anna l-maṭāra baʿīdun",
+          "english": "I heard that the airport is far.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
+          "translit": "samiʿtu anna ṭ-ṭaqsa jamīlun al-yawma",
+          "english": "I heard that the weather is beautiful today.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ",
+          "translit": "abī saʿīdun li-anna l-ʿāʾilata fī l-bayti",
+          "english": "My father is happy because the family is at home.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ",
+          "translit": "hiya saʿīdatun li-anna ṭ-ṭaqsa dāfiʾun",
+          "english": "She is happy because the weather is warm.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ",
+          "translit": "qāla l-imāmu inna d-darsa baʿda ṣ-ṣalāti",
+          "english": "The imam said that the lesson is after the prayer.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّ الْإِمَامَ فِي الْمَسْجِدِ",
+          "translit": "samiʿtu anna l-imāma fī l-masjidi",
+          "english": "I heard that the imam is in the mosque.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الْمُؤْمِنُ سَعِيدٌ لِأَنَّ الْمَسْجِدَ قَرِيبٌ",
+          "translit": "al-muʾminu saʿīdun li-anna l-masjida qarībun",
+          "english": "The believer is happy because the mosque is near.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+          "translit": "inna llāha maʿa ṣ-ṣābirīna",
+          "english": "Truly, God is with those who are patient. (Qur'an 2:153)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
+          "translit": "inna llāha ghafūrun raḥīmun",
+          "english": "Truly, God is forgiving, merciful. (Qur'an 2:173)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translit": "a-lam taʿlam anna llāha ʿalā kulli shayʾin qadīrun",
+          "english": "Do you not know that God has power over every thing? (Qur'an 2:106; أَنَّ after تَعْلَمْ, \"you know\")",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Which noun changed?",
+      "fr": {
+        "title": "Quel nom a changé ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "Which word took a fatḥa because of إِنَّ?",
+        "fr": {
+          "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
+            "prompt": "Which word took a fatḥa because of إِنَّ?",
+            "options": [
+              {
+                "label": "الْمُعَلِّمُ",
+                "correct": false
+              },
+              {
+                "label": "الِامْتِحَانَ",
+                "correct": true
+              },
+              {
+                "label": "سَهْلٌ",
+                "correct": false
+              }
+            ],
+            "explanation": "الِامْتِحَانَ comes right after إِنَّ, so it takes a fatḥa: it is اِسْم إِنَّ. الْمُعَلِّمُ belongs to قَالَ, and سَهْلٌ, the predicate, keeps its ḍamma.",
+            "fr": {
+              "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?",
+              "explanation": "الِامْتِحَانَ vient juste après إِنَّ, donc il prend une fatḥa : c'est le اِسْم إِنَّ. الْمُعَلِّمُ dépend de قَالَ, et سَهْلٌ, le prédicat, garde sa ḍamma."
+            },
+            "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
+            "prompt": "In this verse, which word took a fatḥa because of إِنَّ?",
+            "options": [
+              {
+                "label": "رَحِيمٌ",
+                "correct": false
+              },
+              {
+                "label": "غَفُورٌ",
+                "correct": false
+              },
+              {
+                "label": "اللَّهَ",
+                "correct": true
+              }
+            ],
+            "explanation": "اللَّهَ comes right after إِنَّ, so it takes a fatḥa (Qur'an 2:173). The predicate, غَفُورٌ رَحِيمٌ, keeps its ḍamma.",
+            "fr": {
+              "prompt": "Dans ce verset, quel mot a pris une fatḥa à cause de إِنَّ ?",
+              "explanation": "اللَّهَ vient juste après إِنَّ, donc il prend une fatḥa (Coran 2:173). Le prédicat, غَفُورٌ رَحِيمٌ, garde sa ḍamma."
+            },
+            "audioText": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ"
+          },
+          "both": {
+            "arabicPrompt": "إِنَّ مَسْجِدَنَا جَمِيلٌ",
+            "prompt": "Which word took a fatḥa because of إِنَّ?",
+            "options": [
+              {
+                "label": "مَسْجِدَنَا",
+                "correct": true
+              },
+              {
+                "label": "جَمِيلٌ",
+                "correct": false
+              },
+              {
+                "label": "Neither: إِنَّ changes nothing",
+                "correct": false
+              }
+            ],
+            "explanation": "مَسْجِدَنَا comes right after إِنَّ, so it takes a fatḥa before the ending ـنَا. Without إِنَّ it is مَسْجِدُنَا جَمِيلٌ. جَمِيلٌ keeps its ḍamma.",
+            "fr": {
+              "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?",
+              "explanation": "مَسْجِدَنَا vient juste après إِنَّ, donc il prend une fatḥa avant la terminaison ـنَا. Sans إِنَّ, on dit مَسْجِدُنَا جَمِيلٌ. جَمِيلٌ garde sa ḍamma."
+            },
+            "audioText": "إِنَّ مَسْجِدَنَا جَمِيلٌ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "With and without",
+      "fr": {
+        "title": "Avec et sans"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters",
+          "gr:inna-or-anna"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each phrase to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque groupe de mots à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "إِنَّ الِامْتِحَانَ سَهْلٌ",
+                "b": "the exam is truly easy",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "أَنَّ الْمَطَارَ بَعِيدٌ",
+                "b": "that the airport is far",
+                "objectId": "gr:inna-or-anna"
+              },
+              {
+                "a": "لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ",
+                "b": "because the family is at home",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "الِامْتِحَانُ سَهْلٌ",
+                "b": "the exam is easy",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ",
+                "b": "the lesson is truly after the prayer",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "أَنَّ الْإِمَامَ فِي الْمَسْجِدِ",
+                "b": "that the imam is in the mosque",
+                "objectId": "gr:inna-or-anna"
+              },
+              {
+                "a": "لِأَنَّ الْمَسْجِدَ قَرِيبٌ",
+                "b": "because the mosque is near",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "الْإِمَامُ فِي الْمَسْجِدِ",
+                "b": "the imam is in the mosque",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "إِنَّ مَسْجِدَنَا جَمِيلٌ",
+                "b": "our mosque is truly beautiful",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "أَنَّ مَسْجِدَنَا جَمِيلٌ",
+                "b": "that our mosque is beautiful",
+                "objectId": "gr:inna-or-anna"
+              },
+              {
+                "a": "لِأَنَّ مَسْجِدَنَا جَمِيلٌ",
+                "b": "because our mosque is beautiful",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "مَسْجِدُنَا جَمِيلٌ",
+                "b": "our mosque is beautiful",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The ending after the sister",
+      "fr": {
+        "title": "La terminaison après la sœur"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:inna-sisters",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the form that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez la forme qui convient."
+        },
+        "variants": {
+          "general": {
+            "before": "قَالَ الْمُعَلِّمُ إِنَّ ",
+            "after": " سَهْلٌ",
+            "options": [
+              "الِامْتِحَانُ",
+              "الِامْتِحَانَ"
+            ],
+            "answer": "الِامْتِحَانَ"
+          },
+          "quranic": {
+            "before": "سَمِعْتُ أَنَّ ",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "الْإِمَامَ",
+              "الْإِمَامُ"
+            ],
+            "answer": "الْإِمَامَ"
+          },
+          "both": {
+            "before": "إِنَّ ",
+            "after": " جَمِيلٌ",
+            "options": [
+              "مَسْجِدُنَا",
+              "مَسْجِدَنَا"
+            ],
+            "answer": "مَسْجِدَنَا"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:inna-or-anna",
+        "objectIds": [
+          "gr:inna-or-anna",
+          "gr:inna-sisters"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "إِنَّ comes right before the noun it changes.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "إِنَّ vient juste avant le nom qu'il change."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “The teacher said that the exam is easy.”",
+            "target": [
+              "قَالَ",
+              "الْمُعَلِّمُ",
+              "إِنَّ",
+              "الِامْتِحَانَ",
+              "سَهْلٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le professeur a dit que l'examen est facile. »",
+              "hint": "إِنَّ vient juste avant le nom qu'il change."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The imam said that the lesson is after the prayer.”",
+            "target": [
+              "قَالَ",
+              "الْإِمَامُ",
+              "إِنَّ",
+              "الدَّرْسَ",
+              "بَعْدَ",
+              "الصَّلَاةِ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « L'imam a dit que la leçon est après la prière. »",
+              "hint": "إِنَّ vient juste avant le nom qu'il change."
+            }
+          },
+          "both": {
+            "prompt": "Build: “Arabic is truly a beautiful language.”",
+            "target": [
+              "إِنَّ",
+              "الْعَرَبِيَّةَ",
+              "لُغَةٌ",
+              "جَمِيلَةٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « L'arabe est vraiment une belle langue. »",
+              "hint": "إِنَّ vient juste avant le nom qu'il change."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "The case shift",
+      "_objectId": "gr:inna-sisters",
+      "_skill": "grammar",
       "arabicPrompt": "إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
       "audioText": "إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
-      "prompt": "الطَّقْسَ ends in a fatḥa here, not the ḍamma you'd expect on a plain topic. Why?",
+      "prompt": "الطَّقْسَ ends in a fatḥa here, not the ḍamma it has on its own. Why?",
       "options": [
-        { "label": "It is إِنَّ's subject, which إِنَّ pushes to accusative", "correct": true },
-        { "label": "It is the object of a hidden verb", "correct": false },
-        { "label": "It is an iḍāfa's first term, so it drops its own ending", "correct": false }
+        {
+          "label": "It comes right after إِنَّ, which gives it a fatḥa",
+          "correct": true
+        },
+        {
+          "label": "It is the object of a verb that isn't shown",
+          "correct": false
+        },
+        {
+          "label": "It is the first word of a possessive phrase",
+          "correct": false
+        }
       ],
-      "explanation": "إِنَّ (and every one of its sisters) pushes the noun right after it to accusative — the mirror image of what كَانَ does to the predicate instead of the subject."
+      "explanation": "The noun right after إِنَّ takes a fatḥa: الطَّقْسُ جَمِيلٌ becomes إِنَّ الطَّقْسَ جَمِيلٌ. The predicate, جَمِيلٌ, keeps its ḍamma.",
+      "fr": {
+        "title": "Le changement de cas",
+        "prompt": "Ici, الطَّقْسَ finit par une fatḥa, et non par la ḍamma qu'il a seul. Pourquoi ?",
+        "explanation": "Le nom juste après إِنَّ prend une fatḥa : الطَّقْسُ جَمِيلٌ devient إِنَّ الطَّقْسَ جَمِيلٌ. Le prédicat, جَمِيلٌ, garde sa ḍamma."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "That vs. to",
-      "arabicPrompt": "سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
-      "audioText": "سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
-      "prompt": "What does أَنَّ introduce here?",
-      "options": [
-        { "label": "A whole clause, subordinated as \"that ...\"", "correct": true },
-        { "label": "A single verb, subordinated as \"to ...\"", "correct": false },
-        { "label": "A question", "correct": false }
-      ],
-      "explanation": "This lesson's أَنَّ (double ن) subordinates a full nominal clause as \"that.\" A different, unrelated word — أَنْ, single ن, the subjunctive \"to\" — introduces a verb instead; the two are easy to mix up in translit but not in meaning."
-    },
-    {
-      "type": "practice-choice",
-      "title": "A word you already knew",
-      "arabicPrompt": "هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ",
-      "audioText": "هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ",
-      "prompt": "لِأَنَّ has been in your vocabulary since A1. What is it actually built from?",
-      "options": [
-        { "label": "لِ (\"for\") + أَنَّ — so it follows the same accusative-subject rule", "correct": true },
-        { "label": "A single, unanalyzable word with no internal structure", "correct": false },
-        { "label": "لَكِنْ (\"but\") with a spelling change", "correct": false }
-      ],
-      "explanation": "لِأَنَّ is transparently لِ + أَنَّ, so الطَّقْسَ right after it takes the same accusative ending you just saw after إِنَّ and أَنَّ. It is unrelated to لَكِنْ (\"but,\" no shadda, does not shift case)."
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which says \"I heard that the airport is far\"?",
+          "options": [
+            {
+              "label": "سَمِعْتُ إِنَّ الْمَطَارَ بَعِيدٌ",
+              "correct": false
+            },
+            {
+              "label": "سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ",
+              "correct": true
+            },
+            {
+              "label": "سَمِعْتُ أَنَّ الْمَطَارُ بَعِيدٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "After سَمِعْتُ (I heard), \"that\" is أَنَّ, and الْمَطَارَ after it takes a fatḥa.",
+          "_objectId": "gr:inna-or-anna",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « j'ai entendu que l'aéroport est loin » ?",
+            "explanation": "Après سَمِعْتُ (j'ai entendu), « que » se dit أَنَّ, et الْمَطَارَ prend une fatḥa après lui."
+          },
+          "audioText": "سَمِعْتُ إِنَّ الْمَطَارَ بَعِيدٌ، سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ، سَمِعْتُ أَنَّ الْمَطَارُ بَعِيدٌ"
+        },
+        {
+          "prompt": "After قَالَ (said), which word starts the words said?",
+          "options": [
+            {
+              "label": "أَنَّ",
+              "correct": false
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            },
+            {
+              "label": "إِنَّ",
+              "correct": true
+            }
+          ],
+          "explanation": "After قَالَ and its forms, the words said open with إِنَّ: قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. Never قَالَ أَنَّ.",
+          "_objectId": "gr:inna-or-anna",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Après قَالَ (a dit), quel mot ouvre les paroles rapportées ?",
+            "explanation": "Après قَالَ et ses formes, les paroles rapportées s'ouvrent par إِنَّ : قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. Jamais قَالَ أَنَّ."
+          },
+          "audioText": "أَنَّ، لِأَنَّ، إِنَّ"
+        },
+        {
+          "prompt": "Which relative word goes with الطُّلَّابُ (the students)?",
+          "options": [
+            {
+              "label": "الَّذِينَ",
+              "correct": true
+            },
+            {
+              "label": "الَّذِي",
+              "correct": false
+            },
+            {
+              "label": "اللَّاتِي",
+              "correct": false
+            }
+          ],
+          "explanation": "A group of people (men, or a mixed group) takes الَّذِينَ.",
+          "_objectId": "gr:relative-plural",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel relatif va avec الطُّلَّابُ (les étudiants) ?",
+            "explanation": "Un groupe de personnes (des hommes, ou un groupe mixte) prend الَّذِينَ."
+          },
+          "audioText": "الَّذِينَ، الَّذِي، اللَّاتِي"
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "Two sisters, and a word built on one",
-      "message": "إِنَّ and أَنَّ, two of the six sisters of إنّ, and the already-known لِأَنَّ, built on أَنَّ — all pushing the following noun to accusative, the mirror image of كَانَ. Four more sisters and the attached-pronoun forms are still ahead.",
-      "finishLabel": "Finish"
+      "title": "Truly, that, because",
+      "message": "إِنَّ starts a sentence or the words someone says; أَنَّ means \"that\" after a verb of hearing or knowing; لِأَنَّ is لِ + أَنَّ. Each one gives the next noun a fatḥa. Next: the other four sisters.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Certes, que, parce que",
+        "message": "إِنَّ ouvre une phrase ou des paroles rapportées ; أَنَّ signifie « que » après un verbe d'entendre ou de savoir ; لِأَنَّ, c'est لِ + أَنَّ. Chacun donne une fatḥa au nom suivant. Ensuite : les quatre autres sœurs.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

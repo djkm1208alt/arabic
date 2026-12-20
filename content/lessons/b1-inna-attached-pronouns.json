@@ -4,70 +4,605 @@
   "curriculumLessonId": "b1-inna-attached-pronouns",
   "title": "Inna and Its Sisters — Attached Pronouns (إِنَّهُ)",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": ["gr:inna-sisters", "gr:attached-possessive", "txt:gram-innahu-happy", "txt:gram-annaha-heard-happy", "txt:gram-liannahu-happy-home"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:inna-sisters",
+    "gr:inna-pronouns",
+    "gr:attached-possessive",
+    "txt:gram-innahu-happy",
+    "txt:gram-annaha-heard-happy",
+    "txt:gram-liannahu-happy-home",
+    "txt:gram-annahum-mosque",
+    "txt:gram-kaannaka-home",
+    "txt:gram-innana-airport",
+    "txt:gram-laallakum-tired",
+    "txt:gram-annahum-train",
+    "txt:gram-inni-told-doctor",
+    "txt:gram-laytani-home",
+    "txt:gram-laallahum-mosque",
+    "txt:quran-yusuf-2-inna",
+    "txt:quran-naba-40-layta",
+    "txt:quran-taha-14-inna",
+    "txt:quran-baqarah-37-inna",
+    "txt:quran-saff-4-kaanna"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Inna et ses sœurs — pronoms attachés (إِنَّهُ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "A pronoun instead of a noun",
+      "title": "A pronoun after the sister",
       "body": [
-        "Every sister of إنّ needs a subject right after it — so far you've only seen a full noun in that spot. But the subject can just as easily be a pronoun, attached directly to the particle. It's not a new set of endings: it's the exact same possessive endings you already know from nouns — ـهُ (his/him/it), ـهَا (her/it), ـكَ (your, m.), ـكِ (your, f.) — just landing on a particle instead of a noun.",
-        "إِنَّهُ سَعِيدٌ (\"indeed he is happy\") attaches ـهُ straight onto إِنَّ, doing the same job a following noun's accusative form would. سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\") attaches ـهَا to أَنَّ instead — same mechanic, different sister.",
-        "The mechanic works the same on every sister, not just إِنَّ and أَنَّ: هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") attaches ـهُ to لِأَنَّ. With \"I\" and \"we\", two forms are both correct: إِنِّي or إِنَّنِي (\"indeed I\"), and إِنَّا or إِنَّنَا (\"indeed we\")."
+        "After a sister of إنّ, the noun can be replaced by a pronoun. These are not new endings: they are the ones you know from nouns, ـهُ, ـهَا, ـنَا, ـكُمْ, ـهُمْ, now on the sister itself.",
+        "Attached pronouns (الضَّمَائِر الْمُتَّصِلَة) → the subject after a sister. إِنَّهُ سَعِيدٌ, \"truly he is happy\"; إِنَّنَا فِي الْمَطَارِ, \"we are at the airport\"; لَعَلَّكُمْ مُتْعَبُونَ, \"perhaps you are tired\"; سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ, \"I heard that they are on the train\". The pronoun is the subject, so the predicate keeps its ḍamma.",
+        "With \"I\" and \"we\", two forms are both correct: إِنِّي or إِنَّنِي (\"truly I\"), إِنَّا or إِنَّنَا (\"truly we\"). لَيْتَ almost always keeps the ن: لَيْتَنِي, \"if only I\".",
+        "Qur'an readers meet these forms everywhere: إِنَّا and لَعَلَّكُمْ in 12:2, يَا لَيْتَنِي in 78:40, إِنَّنِي in 20:14, كَأَنَّهُمْ in 61:4."
       ],
-      "previewSymbols": ["إِنَّهُ", "أَنَّهَا", "لِأَنَّهُ"],
+      "fr": {
+        "title": "Un pronom après la sœur",
+        "body": [
+          "Après une sœur de إنّ, le nom peut être remplacé par un pronom. Ce ne sont pas de nouvelles terminaisons : ce sont celles que vous connaissez sur les noms, ـهُ, ـهَا, ـنَا, ـكُمْ, ـهُمْ, maintenant sur la sœur elle-même.",
+          "Pronoms attachés (الضَّمَائِر الْمُتَّصِلَة) → le sujet après une sœur. إِنَّهُ سَعِيدٌ, « il est vraiment heureux » ; إِنَّنَا فِي الْمَطَارِ, « nous sommes à l'aéroport » ; لَعَلَّكُمْ مُتْعَبُونَ, « peut-être êtes-vous fatigués » ; سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ, « j'ai entendu qu'ils sont dans le train ». Le pronom est le sujet, donc le prédicat garde sa ḍamma.",
+          "Avec « je » et « nous », deux formes sont correctes : إِنِّي ou إِنَّنِي (« certes je »), إِنَّا ou إِنَّنَا (« certes nous »). لَيْتَ garde presque toujours le ن : لَيْتَنِي, « si seulement je ».",
+          "Les lecteurs du Coran rencontrent ces formes partout : إِنَّا et لَعَلَّكُمْ en 12:2, يَا لَيْتَنِي en 78:40, إِنَّنِي en 20:14, كَأَنَّهُمْ en 61:4."
+        ]
+      },
+      "previewSymbols": [
+        "إِنَّهُ",
+        "إِنَّنَا",
+        "لَعَلَّكُمْ",
+        "لَيْتَنِي"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Three sisters, one pronoun mechanic",
-      "intro": "Read each sentence and find the attached pronoun riding on the sister of إنّ. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "A pronoun on every sister",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. In each one, a pronoun ending sits on the sister.",
+      "fr": {
+        "title": "Un pronom sur chaque sœur",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Dans chacune, une terminaison pronominale se trouve sur la sœur."
+      },
+      "items": [
+        {
+          "arabic": "إِنَّهُ سَعِيدٌ",
+          "translit": "innahu saʿīdun",
+          "english": "Truly he is happy.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّهَا سَعِيدَةٌ",
+          "translit": "samiʿtu annahā saʿīdatun",
+          "english": "I heard that she is happy.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
+          "translit": "huwa saʿīdun li-annahu fī l-bayti",
+          "english": "He is happy because he is at home.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّهُمْ فِي الْمَسْجِدِ",
+          "translit": "samiʿtu annahum fī l-masjidi",
+          "english": "I heard that they are in the mosque.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "كَأَنَّكَ فِي بَيْتِكَ",
+          "translit": "ka-annaka fī baytika",
+          "english": "Make yourself at home. (literally: as if you were in your own house)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "إِنَّنَا فِي الْمَطَارِ",
+          "translit": "innanā fī l-maṭāri",
+          "english": "We are at the airport.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَعَلَّكُمْ مُتْعَبُونَ",
+          "translit": "laʿallakum mutʿabūna",
+          "english": "Perhaps you are tired. (to several people)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ",
+          "translit": "samiʿtu annahum fī l-qiṭāri",
+          "english": "I heard that they are on the train.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "قُلْتُ لِلطَّبِيبِ إِنِّي مُتْعَبٌ",
+          "translit": "qultu li-ṭ-ṭabībi innī mutʿabun",
+          "english": "I told the doctor that I'm tired.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَيْتَنِي فِي الْبَيْتِ الْآنَ",
+          "translit": "laytanī fī l-bayti l-āna",
+          "english": "If only I were at home now.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَعَلَّهُمْ فِي الْمَسْجِدِ",
+          "translit": "laʿallahum fī l-masjidi",
+          "english": "Perhaps they are in the mosque.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ",
+          "translit": "innā anzalnāhu qurʾānan ʿarabiyyan laʿallakum taʿqilūna",
+          "english": "Truly, We sent it down as an Arabic Qur'an, so that perhaps you will understand. (Qur'an 12:2)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّنِي أَنَا اللَّهُ لَا إِلَهَ إِلَّا أَنَا",
+          "translit": "innanī anā llāhu lā ilāha illā anā",
+          "english": "Truly I — I am God; there is no god but Me. (Qur'an 20:14)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ",
+          "translit": "innahu huwa t-tawwābu r-raḥīmu",
+          "english": "Truly He — He is the One who accepts repentance, the Merciful. (Qur'an 2:37)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَيَقُولُ الْكَافِرُ يَا لَيْتَنِي كُنْتُ تُرَابًا",
+          "translit": "wa-yaqūlu l-kāfiru yā laytanī kuntu turāban",
+          "english": "and the disbeliever will say: “Would that I had been dust!” (Qur'an 78:40)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "كَأَنَّهُمْ بُنْيَانٌ مَرْصُوصٌ",
+          "translit": "ka-annahum bunyānun marṣūṣun",
+          "english": "as if they were a building set firmly together. (Qur'an 61:4)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Who is it?",
+      "fr": {
+        "title": "Qui est-ce ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-pronouns"
+        ],
+        "prompt": "Who is it?",
+        "fr": {
+          "prompt": "Qui est-ce ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ",
+            "prompt": "Who is on the train?",
+            "options": [
+              {
+                "label": "I am",
+                "correct": false
+              },
+              {
+                "label": "They are",
+                "correct": true
+              },
+              {
+                "label": "We are",
+                "correct": false
+              }
+            ],
+            "explanation": "أَنَّهُمْ is أَنَّ + هُمْ, \"that they\". \"That we\" would be أَنَّنَا, and the speaker is the one who heard.",
+            "fr": {
+              "prompt": "Qui est dans le train ?",
+              "explanation": "أَنَّهُمْ, c'est أَنَّ + هُمْ, « qu'ils ». « Que nous » serait أَنَّنَا, et le locuteur est celui qui a entendu."
+            },
+            "audioText": "سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ"
+          },
+          "quranic": {
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ",
+            "prompt": "In this verse, what is إِنَّا?",
+            "options": [
+              {
+                "label": "إِنَّ + نَا: \"truly We\"",
+                "correct": true
+              },
+              {
+                "label": "إِنَّ + هُ: \"truly He\"",
+                "correct": false
+              },
+              {
+                "label": "A separate word for \"we\"",
+                "correct": false
+              }
+            ],
+            "explanation": "إِنَّا is إِنَّ + نَا, \"truly We\" (Qur'an 12:2); إِنَّنَا is the same in full. The verse's لَعَلَّكُمْ is لَعَلَّ + كُمْ, \"perhaps you\".",
+            "fr": {
+              "prompt": "Dans ce verset, qu'est-ce que إِنَّا ?",
+              "explanation": "إِنَّا, c'est إِنَّ + نَا, « certes Nous » (Coran 12:2) ; إِنَّنَا est la même chose en entier. Le لَعَلَّكُمْ du verset, c'est لَعَلَّ + كُمْ, « peut-être vous »."
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ"
+          },
+          "both": {
+            "arabicPrompt": "كَأَنَّكَ فِي بَيْتِكَ",
+            "prompt": "Who is spoken to in كَأَنَّكَ?",
+            "options": [
+              {
+                "label": "Several people",
+                "correct": false
+              },
+              {
+                "label": "A woman",
+                "correct": false
+              },
+              {
+                "label": "One man",
+                "correct": true
+              }
+            ],
+            "explanation": "ـكَ is \"you\" said to one man: كَأَنَّكَ, \"as if you were\". To a woman it would be كَأَنَّكِ, and to several people كَأَنَّكُمْ.",
+            "fr": {
+              "prompt": "À qui parle-t-on dans كَأَنَّكَ ?",
+              "explanation": "ـكَ, c'est « tu » dit à un homme : كَأَنَّكَ, « comme si tu étais ». À une femme, ce serait كَأَنَّكِ, et à plusieurs personnes كَأَنَّكُمْ."
+            },
+            "audioText": "كَأَنَّكَ فِي بَيْتِكَ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each form to its meaning",
+      "fr": {
+        "title": "Chaque forme à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-pronouns"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each form to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque forme à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "إِنَّنَا",
+                "b": "truly we",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَعَلَّكُمْ",
+                "b": "perhaps you (pl.)",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "أَنَّهُمْ",
+                "b": "that they",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَيْتَنِي",
+                "b": "if only I",
+                "objectId": "gr:inna-pronouns"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "إِنَّهُ",
+                "b": "truly He",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "إِنَّا",
+                "b": "truly We",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "كَأَنَّهُمْ",
+                "b": "as if they",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَعَلَّكُمْ",
+                "b": "perhaps you (pl.)",
+                "objectId": "gr:inna-pronouns"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "إِنِّي",
+                "b": "truly I",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "أَنَّهَا",
+                "b": "that she",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "لَعَلَّهُمْ",
+                "b": "perhaps they",
+                "objectId": "gr:inna-pronouns"
+              },
+              {
+                "a": "كَأَنَّكَ",
+                "b": "as if you",
+                "objectId": "gr:inna-pronouns"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right pronoun",
+      "fr": {
+        "title": "Le bon pronom"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:inna-pronouns",
+        "objectIds": [
+          "gr:inna-pronouns"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "I heard that they are on the train. Choose the word.",
+            "before": "سَمِعْتُ ",
+            "after": " فِي الْقِطَارِ",
+            "options": [
+              "أَنَّهُ",
+              "أَنَّهُمْ"
+            ],
+            "answer": "أَنَّهُمْ",
+            "fr": {
+              "prompt": "J'ai entendu qu'ils sont dans le train. Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "The believers are happy because they are in the mosque. Choose the word.",
+            "before": "الْمُؤْمِنُونَ سُعَدَاءُ ",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "لِأَنَّهُمْ",
+              "لِأَنَّهُ"
+            ],
+            "answer": "لِأَنَّهُمْ",
+            "fr": {
+              "prompt": "Les croyants sont heureux parce qu'ils sont à la mosquée. Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "I heard that she is in the mosque. Choose the word.",
+            "before": "سَمِعْتُ ",
+            "after": " فِي الْمَسْجِدِ",
+            "options": [
+              "أَنَّهُ",
+              "أَنَّهَا"
+            ],
+            "answer": "أَنَّهَا",
+            "fr": {
+              "prompt": "J'ai entendu qu'elle est à la mosquée. Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:inna-pronouns",
+        "objectIds": [
+          "gr:inna-pronouns",
+          "gr:inna-or-anna"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "The pronoun is joined to the sister: they make one tile.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "Le pronom est attaché à la sœur : ils forment une seule tuile."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “I told the doctor that I'm tired.”",
+            "target": [
+              "قُلْتُ",
+              "لِلطَّبِيبِ",
+              "إِنِّي",
+              "مُتْعَبٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « J'ai dit au médecin que je suis fatigué. »",
+              "hint": "Le pronom est attaché à la sœur : ils forment une seule tuile."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The imam said that he is tired.”",
+            "target": [
+              "قَالَ",
+              "الْإِمَامُ",
+              "إِنَّهُ",
+              "مُتْعَبٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « L'imam a dit qu'il est fatigué. »",
+              "hint": "Le pronom est attaché à la sœur : ils forment une seule tuile."
+            }
+          },
+          "both": {
+            "prompt": "Build: “I heard that they are in the mosque.”",
+            "target": [
+              "سَمِعْتُ",
+              "أَنَّهُمْ",
+              "فِي",
+              "الْمَسْجِدِ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « J'ai entendu qu'ils sont à la mosquée. »",
+              "hint": "Le pronom est attaché à la sœur : ils forment une seule tuile."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
-      "title": "Which noun is missing?",
+      "title": "Where is the noun?",
+      "_objectId": "gr:inna-pronouns",
+      "_skill": "grammar",
       "arabicPrompt": "إِنَّهُ سَعِيدٌ",
       "audioText": "إِنَّهُ سَعِيدٌ",
-      "prompt": "There's no separate noun in this sentence at all. What is playing the role of اِسْم إِنَّ?",
+      "prompt": "There's no separate noun in this sentence. What is the subject after إِنَّ?",
       "options": [
-        { "label": "The attached pronoun ـهُ, built directly onto إِنَّ", "correct": true },
-        { "label": "سَعِيدٌ itself", "correct": false },
-        { "label": "Nothing — the sentence is missing its subject", "correct": false }
+        {
+          "label": "The pronoun ـهُ, joined to إِنَّ",
+          "correct": true
+        },
+        {
+          "label": "سَعِيدٌ",
+          "correct": false
+        },
+        {
+          "label": "Nothing: the sentence has no subject",
+          "correct": false
+        }
       ],
-      "explanation": "ـهُ is not decoration — it IS إِنَّ's subject here, exactly the role a following noun would otherwise play."
+      "explanation": "ـهُ is the subject here: \"truly he is happy\". It does the job a noun with a fatḥa would do, and the predicate سَعِيدٌ keeps its ḍamma.",
+      "fr": {
+        "title": "Où est le nom ?",
+        "prompt": "Il n'y a pas de nom séparé dans cette phrase. Quel est le sujet après إِنَّ ?",
+        "explanation": "ـهُ est le sujet ici : « il est vraiment heureux ». Il fait le travail d'un nom à la fatḥa, et le prédicat سَعِيدٌ garde sa ḍamma."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "A familiar suffix, a new host",
-      "arabicPrompt": "سَمِعْتُ أَنَّهَا سَعِيدَةٌ",
-      "audioText": "سَمِعْتُ أَنَّهَا سَعِيدَةٌ",
-      "prompt": "Where have you seen the suffix ـهَا before, attached to something else?",
-      "options": [
-        { "label": "On a possessed noun — بَيْتُهَا, \"her house\"", "correct": true },
-        { "label": "Nowhere — this is the first time ـهَا has appeared", "correct": false },
-        { "label": "Only on verbs, never on nouns", "correct": false }
-      ],
-      "explanation": "ـهَا is the same \"her\" ending you know from nouns (بَيْتُهَا, \"her house\") — here it attaches to أَنَّ instead of a noun, but it's the identical suffix doing an analogous job."
-    },
-    {
-      "type": "practice-choice",
-      "title": "Every sister, not just two",
-      "arabicPrompt": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
-      "audioText": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
-      "prompt": "لِأَنَّهُ shows the attached-pronoun mechanic on a sister other than إِنَّ or أَنَّ. What does that tell you?",
-      "options": [
-        { "label": "The mechanic applies to every sister of إنّ, not just two of them", "correct": true },
-        { "label": "لِأَنَّ is a special exception that behaves differently from the rest", "correct": false },
-        { "label": "Only sisters that mean \"that\" can take a pronoun", "correct": false }
-      ],
-      "explanation": "Any sister of إنّ — إِنَّ, أَنَّ, لِأَنَّ, كَأَنَّ, لٰكِنَّ, لَعَلَّ, or لَيْتَ — can take an attached pronoun in exactly the same way."
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "إِنِّي مُتْعَبٌ",
+          "prompt": "Which other form of إِنِّي is also correct?",
+          "options": [
+            {
+              "label": "إِنَّنِي",
+              "correct": true
+            },
+            {
+              "label": "أَنَّنِي",
+              "correct": false
+            },
+            {
+              "label": "إِنَّهُ",
+              "correct": false
+            }
+          ],
+          "explanation": "إِنِّي and إِنَّنِي are both \"truly I\". أَنَّنِي is \"that I\", and إِنَّهُ is \"truly he\".",
+          "_objectId": "gr:inna-pronouns",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle autre forme de إِنِّي est aussi correcte ?",
+            "explanation": "إِنِّي et إِنَّنِي signifient tous deux « certes je ». أَنَّنِي, c'est « que je », et إِنَّهُ, « certes il »."
+          },
+          "audioText": "إِنِّي مُتْعَبٌ"
+        },
+        {
+          "prompt": "Which says \"perhaps you (pl.) are tired\"?",
+          "options": [
+            {
+              "label": "لَعَلَّهُمْ مُتْعَبُونَ",
+              "correct": false
+            },
+            {
+              "label": "لَعَلَّكُمْ مُتْعَبُونَ",
+              "correct": true
+            },
+            {
+              "label": "لَعَلَّكُمْ مُتْعَبِينَ",
+              "correct": false
+            }
+          ],
+          "explanation": "ـكُمْ is \"you\" for several people, and the predicate keeps its ending: لَعَلَّكُمْ مُتْعَبُونَ. لَعَلَّهُمْ is \"perhaps they\".",
+          "_objectId": "gr:inna-pronouns",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « peut-être êtes-vous fatigués » ?",
+            "explanation": "ـكُمْ, c'est « vous » pour plusieurs personnes, et le prédicat garde sa terminaison : لَعَلَّكُمْ مُتْعَبُونَ. لَعَلَّهُمْ, c'est « peut-être eux »."
+          },
+          "audioText": "لَعَلَّهُمْ مُتْعَبُونَ، لَعَلَّكُمْ مُتْعَبُونَ، لَعَلَّكُمْ مُتْعَبِينَ"
+        },
+        {
+          "prompt": "Which is the heavy \"but\" that gives the next noun a fatḥa?",
+          "options": [
+            {
+              "label": "لَكِنْ",
+              "correct": false
+            },
+            {
+              "label": "ثُمَّ",
+              "correct": false
+            },
+            {
+              "label": "لٰكِنَّ",
+              "correct": true
+            }
+          ],
+          "explanation": "Heavy لٰكِنَّ, with a shadda, is a sister of إنّ. Light لَكِنْ changes nothing, and ثُمَّ means \"then\".",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Lequel est le « mais » lourd qui donne une fatḥa au nom suivant ?",
+            "explanation": "Le لٰكِنَّ lourd, avec une shadda, est une sœur de إنّ. Le لَكِنْ léger ne change rien, et ثُمَّ signifie « puis »."
+          },
+          "audioText": "لَكِنْ، ثُمَّ، لٰكِنَّ"
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "إنّ's family, fully covered",
-      "message": "A following noun or an attached pronoun — either can be the subject of any sister of إنّ, and both take the same accusative role. Next, everything in this unit joined into one connected story.",
-      "finishLabel": "Finish"
+      "title": "Pronouns on the sisters",
+      "message": "Any sister can take a pronoun instead of a noun: إِنَّهُ, إِنَّا, لَعَلَّكُمْ, أَنَّهُمْ, لَيْتَنِي. With \"I\", إِنِّي and إِنَّنِي are both correct. Next: words that look alike but work differently.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Des pronoms sur les sœurs",
+        "message": "Toute sœur peut prendre un pronom au lieu d'un nom : إِنَّهُ, إِنَّا, لَعَلَّكُمْ, أَنَّهُمْ, لَيْتَنِي. Avec « je », إِنِّي et إِنَّنِي sont tous deux corrects. Ensuite : des mots qui se ressemblent mais agissent autrement.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

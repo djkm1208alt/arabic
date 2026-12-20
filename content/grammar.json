@@ -283,7 +283,8 @@
     "examples": [
       "txt:gram-kana-house",
       "txt:gram-kana-fem",
-      "txt:gram-kana-1sg"
+      "txt:gram-kana-1sg",
+      "txt:gram-lookalike-kana-lesson"
     ],
     "commonErrors": [
       "Leaving the comment nominative after كان: كَانَ الْبَيْتُ كَبِيرٌ should be كَانَ الْبَيْتُ كَبِيرًا.",
@@ -748,7 +749,10 @@
       "txt:gram-relclause-pl-mothers",
       "txt:gram-relclause-pl-believers",
       "txt:gram-relclause-obj-books",
-      "txt:quran-fatihah-7-relative"
+      "txt:quran-fatihah-7-relative",
+      "txt:quran-asr-1-3",
+      "txt:quran-fussilat-30-inna",
+      "txt:read-para-village-trip"
     ],
     "commonErrors": [
       "Using singular الَّذِي/الَّتِي for a group of people: الطُّلَّابُ الَّذِينَ رَجَعُوا, not الطُّلَّابُ الَّذِي رَجَعُوا.",
@@ -769,7 +773,7 @@
     "kind": "grammar",
     "name": "إنّ وأخواتها (Inna and Its Sisters)",
     "level": "B1",
-    "rule": "إنّ وأخواتها (\"inna and its sisters\") is a family of particles that enters a nominal sentence and shifts one side's case — the mirror image of كَانَ (gr:kana). Where كَانَ leaves the subject nominative and pushes the predicate to accusative, إنّ's family does the reverse: it pushes the subject (اِسْم إِنَّ) to accusative and leaves the predicate (خَبَر إِنَّ) nominative. الْبَيْتُ كَبِيرٌ (\"the house is big\") → إِنَّ الْبَيْتَ كَبِيرٌ (\"indeed the house is big\") — الْبَيْتُ's ـُ becomes ـَ; كَبِيرٌ stays exactly as it was. إِنَّ opens a sentence for emphasis (\"indeed / truly\") and is the family's namesake and most frequent member. أَنَّ subordinates a nominal clause as \"that\" after a verb of knowing, hearing, seeing or thinking: سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ (\"I heard that the weather is beautiful today\") — أَنَّ's own subject-clause still obeys the same accusative-subject rule. After قَالَ (\"to say\") and its forms, though, the sentence that is said keeps إِنَّ, never أَنَّ: قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ (\"the teacher said that the exam is easy\"). أَنَّ is not to be confused with أَنْ, the unrelated subjunctive \"to\" that subordinates a following verb instead of a nominal clause — a separate topic, taught at B2. لِأَنَّ (\"because\"), already known since A1, is transparently لِ + أَنَّ and governs the same accusative-subject rule: هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ (\"she is happy because the weather is warm\"). كَأَنَّ (\"as if\") makes a comparison: كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ (\"it's as if the weather is cold today\"). لٰكِنَّ is the HEAVY \"but\" — a real sister of إنّ, shifting the following noun to accusative: الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ (\"the house is big, but the garden is small\"); it is a distinct word from the already-known LIGHT لَكِنْ, which does not shift case at all. لَعَلَّ (\"perhaps\") expresses hope or expectation: لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا (\"perhaps the weather will be beautiful tomorrow\"). لَيْتَ (\"would that / I wish\") expresses an irrealis wish, usually for something unlikely or unattainable, not an ordinary polite request: لَيْتَ الطَّقْسَ دَافِئٌ (\"would that the weather were warm\"). That completes the six traditional sisters — إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَيْتَ and لَعَلَّ — each with a worked example here, plus لِأَنَّ, which is not a seventh sister but لِ + أَنَّ. Instead of a following noun, any sister of إنّ can take an attached pronoun suffix directly as its subject — the exact same possessive suffixes already taught in gr:attached-possessive (ـهُ his/him/it, ـهَا her/it, ـكَ your m., ـكِ your f.), just attaching to the particle itself instead of to a noun: إِنَّهُ سَعِيدٌ (\"indeed he is happy\") attaches ـهُ straight onto إِنَّ, playing the same role a following noun's accusative form would; سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\") attaches ـهَا to أَنَّ; هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") shows the same mechanic on لِأَنَّ. With \"I\" and \"we\", two forms are both correct: إِنِّي or إِنَّنِي (\"indeed I\"), إِنَّا or إِنَّنَا (\"indeed we\"); likewise لٰكِنِّي or لٰكِنَّنِي, and لَعَلِّي or لَعَلَّنِي. لَيْتَ almost always keeps the ن: لَيْتَنِي (\"if only I\").",
+    "rule": "إنّ وأخواتها (\"inna and its sisters\") is a family of particles that enters a nominal sentence and shifts one side's case — the mirror image of كَانَ (gr:kana). Where كَانَ leaves the subject nominative and pushes the predicate to accusative, إنّ's family does the reverse: it pushes the subject (اِسْم إِنَّ) to accusative and leaves the predicate (خَبَر إِنَّ) nominative. الْبَيْتُ كَبِيرٌ (\"the house is big\") → إِنَّ الْبَيْتَ كَبِيرٌ (\"indeed the house is big\") — الْبَيْتُ's ـُ becomes ـَ; كَبِيرٌ stays exactly as it was. إِنَّ opens a sentence for emphasis (\"indeed / truly\") and is the family's namesake and most frequent member. أَنَّ subordinates a nominal clause as \"that\" after a verb of knowing, hearing, seeing or thinking: سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ (\"I heard that the weather is beautiful today\") — أَنَّ's own subject-clause still obeys the same accusative-subject rule. After قَالَ (\"to say\") and its forms, though, the sentence that is said keeps إِنَّ, never أَنَّ: قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ (\"the teacher said that the exam is easy\"); choosing between the two is its own topic (gr:inna-or-anna). أَنَّ is not to be confused with أَنْ, the unrelated subjunctive \"to\" that subordinates a following verb instead of a nominal clause — a separate topic, taught at B2. لِأَنَّ (\"because\"), already known since A1, is transparently لِ + أَنَّ and governs the same accusative-subject rule: هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ (\"she is happy because the weather is warm\"). كَأَنَّ (\"as if\") makes a comparison: كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ (\"it's as if the weather is cold today\"). لٰكِنَّ is the HEAVY \"but\" — a real sister of إنّ, shifting the following noun to accusative: الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ (\"the house is big, but the garden is small\"); it is a distinct word from the already-known LIGHT لَكِنْ, which does not shift case at all. لَعَلَّ (\"perhaps\") expresses hope or expectation: لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا (\"perhaps the weather will be beautiful tomorrow\"). لَيْتَ (\"would that / I wish\") expresses an irrealis wish, usually for something unlikely or unattainable, not an ordinary polite request: لَيْتَ الطَّقْسَ دَافِئٌ (\"would that the weather were warm\"). That completes the six traditional sisters — إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَيْتَ and لَعَلَّ — each with a worked example here, plus لِأَنَّ, which is not a seventh sister but لِ + أَنَّ. Instead of a following noun, any sister can take an attached pronoun as its subject: إِنَّهُ سَعِيدٌ (\"truly he is happy\"), إِنَّا (\"truly we\"), لَعَلَّكُمْ (\"perhaps you\"), with both إِنِّي and إِنَّنِي correct (gr:inna-pronouns).",
     "examples": [
       "txt:gram-inna-weather",
       "txt:gram-anna-heard-weather",
@@ -780,7 +784,20 @@
       "txt:gram-layta-warm-weather",
       "txt:gram-innahu-happy",
       "txt:gram-annaha-heard-happy",
-      "txt:gram-liannahu-happy-home"
+      "txt:gram-liannahu-happy-home",
+      "txt:gram-inna-arabic-language",
+      "txt:gram-inna-our-mosque",
+      "txt:gram-lianna-family-home",
+      "txt:gram-lakinna-house-kitchen",
+      "txt:gram-kaanna-city-village",
+      "txt:gram-laalla-train-near",
+      "txt:gram-layta-exam-easy",
+      "txt:gram-laalla-most-students",
+      "txt:quran-baqarah-153-inna",
+      "txt:quran-baqarah-173-inna",
+      "txt:quran-rum-6-lakinna",
+      "txt:quran-sharh-6-inna",
+      "txt:quran-asr-1-3"
     ],
     "commonErrors": [
       "Leaving the subject after any sister of إنّ in the nominative — إِنَّ الْبَيْتُ كَبِيرٌ is wrong; the noun right after any of the six sisters (and after لِأَنَّ) must take the accusative ending, exactly the reverse of what a learner's كَانَ instinct expects.",
@@ -800,6 +817,84 @@
       "gr:attached-possessive",
       "gr:nominal-sentence",
       "gr:verbal-sentence"
+    ]
+  },
+  {
+    "id": "gr:inna-pronouns",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Pronouns on the sisters of إنّ (إِنَّهُ، إِنَّا، لَعَلَّكُمْ)",
+    "rule": "Pronouns on the sisters of إنّ → the noun after a sister can be an attached pronoun instead. Any sister takes the same endings you know from nouns (gr:attached-possessive), and the pronoun is then the sister's subject (اِسْم إِنَّ): إِنَّهُ سَعِيدٌ (\"truly he is happy\"), سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\"), هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\"). The plural endings work the same way: إِنَّا or إِنَّنَا (\"truly we\"), لَعَلَّكُمْ (\"perhaps you\", to several people), كَأَنَّهُمْ (\"as if they\"). With ي (\"I\") two forms are both correct: إِنِّي or إِنَّنِي, لٰكِنِّي or لٰكِنَّنِي, لَعَلِّي or لَعَلَّنِي; لَيْتَ almost always keeps the ن: لَيْتَنِي (\"if only I\"). The predicate keeps its ḍamma, just as after a noun: لَعَلَّكُمْ مُتْعَبُونَ (\"perhaps you are tired\"). In the Qur'an: إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ (12:2), يَا لَيْتَنِي كُنْتُ تُرَابًا (78:40), إِنَّنِي أَنَا اللَّهُ (20:14).",
+    "examples": [
+      "txt:gram-innahu-happy",
+      "txt:gram-annaha-heard-happy",
+      "txt:gram-liannahu-happy-home",
+      "txt:gram-innana-airport",
+      "txt:gram-laallakum-tired",
+      "txt:gram-annahum-train",
+      "txt:gram-inni-told-doctor",
+      "txt:gram-laytani-home",
+      "txt:gram-laallahum-mosque",
+      "txt:gram-annahum-mosque",
+      "txt:gram-kaannaka-home",
+      "txt:quran-yusuf-2-inna",
+      "txt:quran-naba-40-layta",
+      "txt:quran-taha-14-inna",
+      "txt:quran-baqarah-37-inna",
+      "txt:quran-saff-4-kaanna",
+      "txt:quran-nuh-10-form10",
+      "txt:quran-hijr-9-form2",
+      "txt:quran-qadr-1-form4",
+      "txt:quran-araf-204-form8"
+    ],
+    "commonErrors": [
+      "Writing a separate pronoun after a sister: إِنَّ هُوَ سَعِيدٌ — the pronoun attaches: إِنَّهُ سَعِيدٌ.",
+      "Thinking only one of إِنِّي and إِنَّنِي is correct — both are: إِنِّي (Qur'an 2:30) and إِنَّنِي (Qur'an 20:14). The same goes for إِنَّا and إِنَّنَا.",
+      "Dropping the ن of لَيْتَنِي: with \"I\", لَيْتَ almost always keeps it — لَيْتَنِي, \"if only I\".",
+      "Giving the predicate a fatḥa because a pronoun came first: لَعَلَّكُمْ مُتْعَبُونَ — after a sister the predicate keeps its ḍamma, whether a pronoun or a noun comes first."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:inna-sisters",
+      "gr:attached-possessive"
+    ]
+  },
+  {
+    "id": "gr:inna-or-anna",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "إِنَّ or أَنَّ?",
+    "rule": "إِنَّ or أَنَّ? → both say that something is so, and both give the next noun a fatḥa; where the word stands decides which one you use. إِنَّ starts a sentence (\"truly, indeed\"): إِنَّ الْعَرَبِيَّةَ لُغَةٌ جَمِيلَةٌ (\"Arabic is truly a beautiful language\"). It also starts the words someone says, after قَالَ and its forms (قَالَتْ, قَالُوا, قُلْتُ): قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ (\"the teacher said that the exam is easy\"); in the Qur'an, قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي … (2:30) and قَالُوا إِنَّا لِلَّهِ (2:156). أَنَّ means \"that\" inside a longer sentence, after a verb of hearing, knowing, understanding or seeing: سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ (\"I heard that the airport is far\"), فَهِمْتُ أَنَّ الدَّرْسَ سَهْلٌ (\"I understood that the lesson is easy\"), and أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (2:106). After the preposition لِ it is also أَنَّ: لِأَنَّ, \"because\". Don't confuse أَنَّ with أَنْ, which comes before a verb (أُرِيدُ أَنْ أُسَافِرَ, \"I want to travel\"); that one is taught at B2.",
+    "examples": [
+      "txt:gram-inna-arabic-language",
+      "txt:gram-inna-said-exam",
+      "txt:gram-anna-heard-airport",
+      "txt:gram-anna-heard-weather",
+      "txt:gram-anna-heard-imam",
+      "txt:gram-inna-said-imam-lesson",
+      "txt:gram-inni-told-doctor",
+      "txt:gram-lookalike-said-food",
+      "txt:gram-lookalike-understood-lesson",
+      "txt:gram-lookalike-heard-lesson-prayer",
+      "txt:quran-baqarah-30-inna",
+      "txt:quran-baqarah-156-inna",
+      "txt:quran-baqarah-106-anna"
+    ],
+    "commonErrors": [
+      "Writing قَالَ أَنَّ…: after قَالَ (\"to say\") the words said open with إِنَّ — قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ.",
+      "Starting a sentence with أَنَّ: a sentence opens with إِنَّ — إِنَّ الْعَرَبِيَّةَ لُغَةٌ جَمِيلَةٌ.",
+      "Writing سَمِعْتُ إِنَّ…: after a verb of hearing or knowing, use أَنَّ — سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ.",
+      "Mixing up أَنَّ and أَنْ: a noun or a pronoun comes after أَنَّ; a verb comes after أَنْ."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:inna-sisters"
     ]
   },
   {

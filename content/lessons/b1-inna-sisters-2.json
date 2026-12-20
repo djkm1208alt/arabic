@@ -4,70 +4,535 @@
   "curriculumLessonId": "b1-inna-sisters-2",
   "title": "Inna and Its Sisters — Completing the Set (لَيْتَ)",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": ["lex:prt-34", "lex:prt-35", "lex:prt-36", "lex:prt-37", "gr:inna-sisters", "txt:gram-kaanna-cold-weather", "txt:gram-lakinna-house-garden", "txt:gram-laalla-beautiful-tomorrow", "txt:gram-layta-warm-weather"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "lex:prt-34",
+    "lex:prt-35",
+    "lex:prt-36",
+    "lex:prt-37",
+    "gr:inna-sisters",
+    "lex:peo-33",
+    "lex:adj-26",
+    "txt:gram-kaanna-cold-weather",
+    "txt:gram-lakinna-house-garden",
+    "txt:gram-laalla-beautiful-tomorrow",
+    "txt:gram-layta-warm-weather",
+    "txt:gram-lakinna-house-kitchen",
+    "txt:gram-kaanna-city-village",
+    "txt:gram-laalla-train-near",
+    "txt:gram-layta-exam-easy",
+    "txt:gram-laalla-most-students",
+    "txt:gram-lakinna-mosque-niche",
+    "txt:gram-laalla-imam-mosque",
+    "txt:gram-layta-imam-with-us",
+    "txt:gram-kaanna-mosque-home",
+    "txt:gram-layta-mosque-near",
+    "txt:quran-rum-6-lakinna"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Inna et ses sœurs — compléter l'ensemble (لَيْتَ)"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "Four more sisters, one familiar rule",
+      "title": "Four more sisters",
       "body": [
-        "You already know إِنَّ, أَنَّ, and لِأَنَّ all push the noun right after them to accusative, leaving the predicate nominative. Four more sisters share that exact rule — new meanings, not a new pattern to learn. كَأَنَّ (\"as if\") makes a comparison: كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ — \"it's as if the weather is cold today.\"",
-        "لٰكِنَّ is the HEAVY \"but\" — a real sister of إنّ, unlike the light لَكِنْ you already know (no shadda, no case shift at all): الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ — \"the house is big, but the garden is small.\" لَعَلَّ (\"perhaps\") expresses hope or expectation: لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا — \"perhaps the weather will be beautiful tomorrow.\"",
-        "لَيْتَ (\"would that / I wish\") is different from an ordinary hope — it marks an irrealis wish, usually for something unlikely or impossible: لَيْتَ الطَّقْسَ دَافِئٌ — \"would that the weather were warm,\" said precisely because it probably isn't. That completes the six sisters: إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَعَلَّ and لَيْتَ (لِأَنَّ is لِ + أَنَّ, not a sister of its own). Only their attached-pronoun forms (إِنَّهُ, أَنَّهَا, …) are still ahead."
+        "إِنَّ, أَنَّ and لِأَنَّ give the next noun a fatḥa. Four more words do the same, each with its own meaning. With إِنَّ and أَنَّ they make the six sisters of إنّ.",
+        "كَأَنَّ (\"as if\") compares: كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ, \"it's as if the city were a small village\". لٰكِنَّ (\"but\") is the heavy \"but\", with a shadda: الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. The light لَكِنْ you already know has no shadda and changes nothing.",
+        "لَعَلَّ (\"perhaps\") hopes for something that may well happen: لَعَلَّ الْقِطَارَ قَرِيبٌ. لَيْتَ (\"if only\") wishes for something that probably isn't so: لَيْتَ الِامْتِحَانَ سَهْلٌ.",
+        "In the Qur'an you will often hear وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ, \"but most people do not know\" (30:6). After لٰكِنَّ, أَكْثَرَ takes a fatḥa."
       ],
-      "previewSymbols": ["كَأَنَّ", "لٰكِنَّ", "لَيْتَ"],
+      "fr": {
+        "title": "Quatre autres sœurs",
+        "body": [
+          "إِنَّ, أَنَّ et لِأَنَّ donnent une fatḥa au nom suivant. Quatre autres mots font de même, chacun avec son propre sens. Avec إِنَّ et أَنَّ, ils forment les six sœurs de إنّ.",
+          "كَأَنَّ (« comme si ») compare : كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ, « c'est comme si la ville était un petit village ». لٰكِنَّ (« mais ») est le « mais » lourd, avec une shadda : الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. Le لَكِنْ léger que vous connaissez déjà n'a pas de shadda et ne change rien.",
+          "لَعَلَّ (« peut-être ») espère une chose qui peut bien arriver : لَعَلَّ الْقِطَارَ قَرِيبٌ. لَيْتَ (« si seulement ») souhaite une chose qui n'est probablement pas : لَيْتَ الِامْتِحَانَ سَهْلٌ.",
+          "Dans le Coran, vous entendrez souvent وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ, « mais la plupart des gens ne savent pas » (30:6). Après لٰكِنَّ, أَكْثَرَ prend une fatḥa."
+        ]
+      },
+      "previewSymbols": [
+        "كَأَنَّ",
+        "لٰكِنَّ",
+        "لَعَلَّ",
+        "لَيْتَ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "The last four sisters",
-      "intro": "Read each sentence and check the noun's ending right after the sister of إنّ. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "As if, but, perhaps, if only",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Each sister gives the noun after it a fatḥa.",
+      "fr": {
+        "title": "Comme si, mais, peut-être, si seulement",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque sœur donne une fatḥa au nom qui la suit."
+      },
+      "items": [
+        {
+          "arabic": "كَأَنَّ الْمَسْجِدَ بَيْتُنَا",
+          "translit": "ka-anna l-masjida baytunā",
+          "english": "It's as if the mosque were our home.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "لَيْتَ الْمَسْجِدَ قَرِيبٌ",
+          "translit": "layta l-masjida qarībun",
+          "english": "If only the mosque were near.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ",
+          "translit": "ka-anna l-madīnata qaryatun ṣaghīratun",
+          "english": "It's as if the city were a small village.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+          "translit": "al-baytu qadīmun lākinna l-maṭbakha jadīdun",
+          "english": "The house is old, but the kitchen is new.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَعَلَّ الْقِطَارَ قَرِيبٌ",
+          "translit": "laʿalla l-qiṭāra qarībun",
+          "english": "Perhaps the train is near.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
+          "translit": "layta l-imtiḥāna sahlun",
+          "english": "If only the exam were easy.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَعَلَّ أَكْثَرَ الطُّلَّابِ فِي الْمَكْتَبَةِ",
+          "translit": "laʿalla akthara ṭ-ṭullābi fī l-maktabati",
+          "english": "Perhaps most of the students are in the library.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ",
+          "translit": "ka-anna ṭ-ṭaqsa bāridun al-yawma",
+          "english": "It's as if the weather is cold today.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
+          "translit": "al-baytu kabīrun lākinna l-ḥadīqata ṣaghīratun",
+          "english": "The house is big, but the garden is small.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا",
+          "translit": "laʿalla ṭ-ṭaqsa jamīlun ghadan",
+          "english": "Perhaps the weather will be beautiful tomorrow.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَيْتَ الطَّقْسَ دَافِئٌ",
+          "translit": "layta ṭ-ṭaqsa dāfiʾun",
+          "english": "If only the weather were warm.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْمَسْجِدُ قَدِيمٌ لٰكِنَّ الْمِحْرَابَ جَدِيدٌ",
+          "translit": "al-masjidu qadīmun lākinna l-miḥrāba jadīdun",
+          "english": "The mosque is old, but the prayer niche is new.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لَعَلَّ الْإِمَامَ فِي الْمَسْجِدِ",
+          "translit": "laʿalla l-imāma fī l-masjidi",
+          "english": "Perhaps the imam is in the mosque.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لَيْتَ الْإِمَامَ مَعَنَا",
+          "translit": "layta l-imāma maʿanā",
+          "english": "If only the imam were with us.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ",
+          "translit": "wa-lākinna akthara n-nāsi lā yaʿlamūna",
+          "english": "but most people do not know. (Qur'an 30:6)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "What does the sister add?",
+      "fr": {
+        "title": "Qu'apporte la sœur ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "What does the sister add?",
+        "fr": {
+          "prompt": "Qu'apporte la sœur ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
+            "prompt": "What does لَيْتَ add?",
+            "options": [
+              {
+                "label": "A hope that it will happen",
+                "correct": false
+              },
+              {
+                "label": "A wish for something that probably isn't so",
+                "correct": true
+              },
+              {
+                "label": "A comparison",
+                "correct": false
+              }
+            ],
+            "explanation": "لَيْتَ wishes for what probably isn't so: \"if only the exam were easy\", said because it probably isn't. A realistic hope is لَعَلَّ, and a comparison is كَأَنَّ.",
+            "fr": {
+              "prompt": "Qu'apporte لَيْتَ ?",
+              "explanation": "لَيْتَ souhaite ce qui n'est probablement pas : « si seulement l'examen était facile », parce qu'il ne l'est sans doute pas. Un espoir réaliste, c'est لَعَلَّ, et une comparaison, كَأَنَّ."
+            },
+            "audioText": "لَيْتَ الِامْتِحَانَ سَهْلٌ"
+          },
+          "quranic": {
+            "arabicPrompt": "وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ",
+            "prompt": "In this verse, which word took a fatḥa because of لٰكِنَّ?",
+            "options": [
+              {
+                "label": "النَّاسِ",
+                "correct": false
+              },
+              {
+                "label": "يَعْلَمُونَ",
+                "correct": false
+              },
+              {
+                "label": "أَكْثَرَ",
+                "correct": true
+              }
+            ],
+            "explanation": "أَكْثَرَ (most) comes right after لٰكِنَّ, so it takes a fatḥa (Qur'an 30:6). النَّاسِ belongs to أَكْثَرَ: \"most of the people\".",
+            "fr": {
+              "prompt": "Dans ce verset, quel mot a pris une fatḥa à cause de لٰكِنَّ ?",
+              "explanation": "أَكْثَرَ (la plupart) vient juste après لٰكِنَّ, donc il prend une fatḥa (Coran 30:6). النَّاسِ dépend de أَكْثَرَ : « la plupart des gens »."
+            },
+            "audioText": "وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ"
+          },
+          "both": {
+            "arabicPrompt": "كَأَنَّ الْمَسْجِدَ بَيْتُنَا",
+            "prompt": "What does كَأَنَّ add?",
+            "options": [
+              {
+                "label": "A comparison: \"as if\"",
+                "correct": true
+              },
+              {
+                "label": "A reason: \"because\"",
+                "correct": false
+              },
+              {
+                "label": "A wish: \"if only\"",
+                "correct": false
+              }
+            ],
+            "explanation": "كَأَنَّ compares: \"it's as if the mosque were our home\". A reason is لِأَنَّ, and a wish is لَيْتَ.",
+            "fr": {
+              "prompt": "Qu'apporte كَأَنَّ ?",
+              "explanation": "كَأَنَّ compare : « c'est comme si la mosquée était notre maison ». Une raison, c'est لِأَنَّ, et un souhait, لَيْتَ."
+            },
+            "audioText": "كَأَنَّ الْمَسْجِدَ بَيْتُنَا"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each sister to its meaning",
+      "fr": {
+        "title": "Chaque sœur à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each phrase to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque groupe de mots à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "لَعَلَّ الْقِطَارَ قَرِيبٌ",
+                "b": "perhaps the train is near",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
+                "b": "if only the exam were easy",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "كَأَنَّ الْمَدِينَةَ قَرْيَةٌ",
+                "b": "as if the city were a village",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+                "b": "but the kitchen is new",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "لَعَلَّ الْإِمَامَ فِي الْمَسْجِدِ",
+                "b": "perhaps the imam is in the mosque",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لَيْتَ الْإِمَامَ مَعَنَا",
+                "b": "if only the imam were with us",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "كَأَنَّ الْمَسْجِدَ بَيْتُنَا",
+                "b": "as if the mosque were our home",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لٰكِنَّ الْمِحْرَابَ جَدِيدٌ",
+                "b": "but the prayer niche is new",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "كَأَنَّ",
+                "b": "as if",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لٰكِنَّ",
+                "b": "but",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لَعَلَّ",
+                "b": "perhaps",
+                "objectId": "gr:inna-sisters"
+              },
+              {
+                "a": "لَيْتَ",
+                "b": "if only",
+                "objectId": "gr:inna-sisters"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Heavy or light?",
+      "fr": {
+        "title": "Lourd ou léger ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:inna-sisters",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "The house is old, but the kitchen is new. Look at the ending on الْمَطْبَخَ.",
+            "before": "الْبَيْتُ قَدِيمٌ ",
+            "after": " الْمَطْبَخَ جَدِيدٌ",
+            "options": [
+              "لَكِنْ",
+              "لٰكِنَّ"
+            ],
+            "answer": "لٰكِنَّ",
+            "fr": {
+              "prompt": "La maison est ancienne, mais la cuisine est neuve. Regardez la terminaison de الْمَطْبَخَ."
+            }
+          },
+          "quranic": {
+            "prompt": "The mosque is old, but the prayer niche is new. Look at the ending on الْمِحْرَابَ.",
+            "before": "الْمَسْجِدُ قَدِيمٌ ",
+            "after": " الْمِحْرَابَ جَدِيدٌ",
+            "options": [
+              "لٰكِنَّ",
+              "لَكِنْ"
+            ],
+            "answer": "لٰكِنَّ",
+            "fr": {
+              "prompt": "La mosquée est ancienne, mais le mihrab est neuf. Regardez la terminaison de الْمِحْرَابَ."
+            }
+          },
+          "both": {
+            "prompt": "The mosque is small, but the people are many. Look at the ending on النَّاسَ.",
+            "before": "الْمَسْجِدُ صَغِيرٌ ",
+            "after": " النَّاسَ كَثِيرُونَ",
+            "options": [
+              "لَكِنْ",
+              "لٰكِنَّ"
+            ],
+            "answer": "لٰكِنَّ",
+            "fr": {
+              "prompt": "La mosquée est petite, mais les gens sont nombreux. Regardez la terminaison de النَّاسَ."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
-      "title": "As if",
-      "arabicPrompt": "كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ",
-      "audioText": "كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ",
-      "prompt": "What does كَأَنَّ add to this sentence?",
-      "options": [
-        { "label": "A comparison — \"it's as if...\"", "correct": true },
-        { "label": "A question", "correct": false },
-        { "label": "A command", "correct": false }
-      ],
-      "explanation": "كَأَنَّ makes a comparison or simile, and — like every sister of إنّ — pushes الطَّقْسَ to accusative right after it."
-    },
-    {
-      "type": "practice-choice",
-      "title": "Heavy vs. light \"but\"",
+      "title": "Heavy and light \"but\"",
+      "_objectId": "gr:inna-sisters",
+      "_skill": "grammar",
       "arabicPrompt": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
       "audioText": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
-      "prompt": "Why is الْحَدِيقَةَ accusative here, when the same word after لَكِنْ (no shadda) would stay nominative?",
+      "prompt": "Why is it الْحَدِيقَةَ, with a fatḥa? After لَكِنْ it would be الْحَدِيقَةُ.",
       "options": [
-        { "label": "لٰكِنَّ (with shadda) is a sister of إِنَّ and shifts case; لَكِنْ is a completely different, lighter word that doesn't", "correct": true },
-        { "label": "لٰكِنَّ and لَكِنْ are the same word, just spelled two ways", "correct": false },
-        { "label": "Every noun after \"but\" is always accusative in Arabic", "correct": false }
+        {
+          "label": "لٰكِنَّ, with a shadda, is a sister of إنّ; the light لَكِنْ changes nothing",
+          "correct": true
+        },
+        {
+          "label": "The two are the same word, and the ending is a matter of taste",
+          "correct": false
+        },
+        {
+          "label": "الْحَدِيقَةَ is the object of كَبِيرٌ",
+          "correct": false
+        }
       ],
-      "explanation": "لٰكِنَّ (heavy, doubled ن) is one of the six sisters of إنّ; لَكِنْ (light, single ن) is an unrelated, more common word that never shifts case. Only the heavy form does this."
+      "explanation": "Heavy لٰكِنَّ gives the next noun a fatḥa, like every sister of إنّ. Light لَكِنْ, with no shadda, is a different word and leaves the noun as it was.",
+      "fr": {
+        "title": "« Mais » lourd et léger",
+        "prompt": "Pourquoi الْحَدِيقَةَ, avec une fatḥa ? Après لَكِنْ, ce serait الْحَدِيقَةُ.",
+        "explanation": "Le لٰكِنَّ lourd donne une fatḥa au nom suivant, comme toutes les sœurs de إنّ. Le لَكِنْ léger, sans shadda, est un autre mot et laisse le nom tel quel."
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "A real wish, not a request",
-      "arabicPrompt": "لَيْتَ الطَّقْسَ دَافِئٌ",
-      "audioText": "لَيْتَ الطَّقْسَ دَافِئٌ",
-      "prompt": "How is لَيْتَ different from لَعَلَّ (\"perhaps\")?",
-      "options": [
-        { "label": "لَيْتَ marks a wish for something unlikely or impossible; لَعَلَّ is a more realistic hope or expectation", "correct": true },
-        { "label": "They mean exactly the same thing and can always replace each other", "correct": false },
-        { "label": "لَيْتَ is used only in questions", "correct": false }
-      ],
-      "explanation": "لَيْتَ is an irrealis wish — you say it precisely because the thing probably isn't true. لَعَلَّ instead expresses something you genuinely think might happen."
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which word means \"perhaps\"?",
+          "options": [
+            {
+              "label": "لَيْتَ",
+              "correct": false
+            },
+            {
+              "label": "لَعَلَّ",
+              "correct": true
+            },
+            {
+              "label": "كَأَنَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "لَعَلَّ is \"perhaps\", a realistic hope. لَيْتَ is \"if only\", and كَأَنَّ is \"as if\".",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot signifie « peut-être » ?",
+            "explanation": "لَعَلَّ, c'est « peut-être », un espoir réaliste. لَيْتَ, c'est « si seulement », et كَأَنَّ, « comme si »."
+          },
+          "audioText": "لَيْتَ، لَعَلَّ، كَأَنَّ"
+        },
+        {
+          "prompt": "Which says \"perhaps the train is near\"?",
+          "options": [
+            {
+              "label": "لَعَلَّ الْقِطَارُ قَرِيبٌ",
+              "correct": false
+            },
+            {
+              "label": "لَعَلَّ الْقِطَارَ قَرِيبًا",
+              "correct": false
+            },
+            {
+              "label": "لَعَلَّ الْقِطَارَ قَرِيبٌ",
+              "correct": true
+            }
+          ],
+          "explanation": "After لَعَلَّ, the noun takes a fatḥa (الْقِطَارَ) and the predicate keeps its ḍamma (قَرِيبٌ).",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « peut-être que le train est proche » ?",
+            "explanation": "Après لَعَلَّ, le nom prend une fatḥa (الْقِطَارَ) et le prédicat garde sa ḍamma (قَرِيبٌ)."
+          },
+          "audioText": "لَعَلَّ الْقِطَارُ قَرِيبٌ، لَعَلَّ الْقِطَارَ قَرِيبًا، لَعَلَّ الْقِطَارَ قَرِيبٌ"
+        },
+        {
+          "prompt": "Which says \"the teacher said that the exam is easy\"?",
+          "options": [
+            {
+              "label": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
+              "correct": true
+            },
+            {
+              "label": "قَالَ الْمُعَلِّمُ أَنَّ الِامْتِحَانَ سَهْلٌ",
+              "correct": false
+            },
+            {
+              "label": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانُ سَهْلٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "After قَالَ, the words said open with إِنَّ, and the noun after it takes a fatḥa.",
+          "_objectId": "gr:inna-or-anna",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle dit « le professeur a dit que l'examen est facile » ?",
+            "explanation": "Après قَالَ, les paroles rapportées s'ouvrent par إِنَّ, et le nom qui suit prend une fatḥa."
+          },
+          "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ، قَالَ الْمُعَلِّمُ أَنَّ الِامْتِحَانَ سَهْلٌ، قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانُ سَهْلٌ"
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "All six sisters, named",
-      "message": "كَأَنَّ, لٰكِنَّ, لَعَلَّ, and لَيْتَ complete the six sisters of إنّ — every one of them pushing the following noun to accusative, the same rule you first met with إِنَّ. Their attached-pronoun forms are still ahead.",
-      "finishLabel": "Finish"
+      "title": "All six sisters",
+      "message": "إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَعَلَّ and لَيْتَ: six sisters, one rule, the next noun takes a fatḥa. Next: a pronoun in place of that noun, as in إِنَّا and لَعَلَّكُمْ.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Les six sœurs",
+        "message": "إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَعَلَّ et لَيْتَ : six sœurs, une règle, le nom suivant prend une fatḥa. Ensuite : un pronom à la place de ce nom, comme dans إِنَّا et لَعَلَّكُمْ.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

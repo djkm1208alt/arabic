@@ -280,7 +280,7 @@
       "level": "B1",
       "order": 2,
       "title": "Relative Clauses & Longer Sentences",
-      "blurb": "The plural endings ـنَا/ـكُمْ/ـهُمْ; الَّذِي/الَّتِي and الَّذِينَ/اللَّاتِي, after a noun or standing alone, with a pronoun pointing back, and a checkpoint; the six sisters of إنّ, with a following noun or an attached pronoun; joining these into a connected paragraph. Dual relative pronouns and the feminine-plural/dual endings stay past B1, the same as Form IX.",
+      "blurb": "The plural endings ـنَا/ـكُمْ/ـهُمْ; الَّذِي/الَّتِي and الَّذِينَ/اللَّاتِي, after a noun or standing alone, with a pronoun pointing back, and a checkpoint; the six sisters of إنّ, with a following noun or an attached pronoun, and the words that look like them; joining these into connected texts, with Sūrat al-ʿAṣr on the Quranic track; and a unit test. Dual relative pronouns and the feminine-plural/dual endings stay past B1, the same as Form IX.",
       "skills": [
         "grammar",
         "reading"
@@ -2528,7 +2528,7 @@
       "unitId": "b1-u2",
       "order": 5,
       "title": "Inna and Its Sisters — First Look (إِنَّ / أَنَّ)",
-      "blurb": "كَانَ's mirror image: إِنَّ, أَنَّ, and the already-known لِأَنَّ all push a nominal sentence's subject to accusative, leaving the predicate nominative.",
+      "blurb": "كَانَ's mirror image: after إِنَّ, أَنَّ and the already-known لِأَنَّ, the next noun takes a fatḥa. إِنَّ starts a sentence or the words said after قَالَ; أَنَّ follows a verb of hearing or knowing.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2539,19 +2539,38 @@
         "lex:prt-33",
         "lex:prt-17",
         "gr:inna-sisters",
+        "gr:inna-or-anna",
+        "lex:adj-24",
+        "lex:adj-23",
+        "lex:adj-25",
         "txt:gram-inna-weather",
         "txt:gram-anna-heard-weather",
-        "txt:gram-lianna-happy-warm"
+        "txt:gram-lianna-happy-warm",
+        "txt:gram-inna-arabic-language",
+        "txt:gram-inna-our-mosque",
+        "txt:gram-inna-said-exam",
+        "txt:gram-anna-heard-airport",
+        "txt:gram-lianna-family-home",
+        "txt:gram-anna-heard-imam",
+        "txt:gram-inna-said-imam-lesson",
+        "txt:gram-lianna-believer-mosque",
+        "txt:quran-baqarah-153-inna",
+        "txt:quran-baqarah-173-inna",
+        "txt:quran-baqarah-106-anna"
       ],
       "status": "available",
-      "source": "steps:b1-inna-sisters"
+      "source": "steps:b1-inna-sisters",
+      "fr": {
+        "title": "Inna et ses sœurs — premier aperçu (إِنَّ / أَنَّ)",
+        "blurb": "L'inverse de كَانَ : après إِنَّ, أَنَّ et le déjà connu لِأَنَّ, le nom suivant prend une fatḥa. إِنَّ ouvre une phrase ou les paroles rapportées après قَالَ ; أَنَّ suit un verbe d'entendre ou de savoir."
+      }
     },
     {
       "id": "b1-inna-sisters-2",
       "unitId": "b1-u2",
       "order": 6,
       "title": "Inna and Its Sisters — Completing the Set (لَيْتَ)",
-      "blurb": "The last four sisters of إنّ: كَأَنَّ (\"as if\"), the heavy لٰكِنَّ (\"but,\" contrast the light لَكِنْ), لَعَلَّ (\"perhaps\"), and لَيْتَ (an irrealis wish) — all six sisters now named.",
+      "blurb": "The last four sisters of إنّ: كَأَنَّ (\"as if\"), the heavy لٰكِنَّ (\"but\", unlike the light لَكِنْ), لَعَلَّ (\"perhaps\") and لَيْتَ (\"if only\"). All six sisters, named.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2563,20 +2582,37 @@
         "lex:prt-36",
         "lex:prt-37",
         "gr:inna-sisters",
+        "lex:peo-33",
+        "lex:adj-26",
         "txt:gram-kaanna-cold-weather",
         "txt:gram-lakinna-house-garden",
         "txt:gram-laalla-beautiful-tomorrow",
-        "txt:gram-layta-warm-weather"
+        "txt:gram-layta-warm-weather",
+        "txt:gram-lakinna-house-kitchen",
+        "txt:gram-kaanna-city-village",
+        "txt:gram-laalla-train-near",
+        "txt:gram-layta-exam-easy",
+        "txt:gram-laalla-most-students",
+        "txt:gram-lakinna-mosque-niche",
+        "txt:gram-laalla-imam-mosque",
+        "txt:gram-layta-imam-with-us",
+        "txt:gram-kaanna-mosque-home",
+        "txt:gram-layta-mosque-near",
+        "txt:quran-rum-6-lakinna"
       ],
       "status": "available",
-      "source": "steps:b1-inna-sisters-2"
+      "source": "steps:b1-inna-sisters-2",
+      "fr": {
+        "title": "Inna et ses sœurs — compléter l'ensemble (لَيْتَ)",
+        "blurb": "Les quatre dernières sœurs de إنّ : كَأَنَّ (« comme si »), le لٰكِنَّ lourd (« mais », à la différence du لَكِنْ léger), لَعَلَّ (« peut-être ») et لَيْتَ (« si seulement »). Les six sœurs, nommées."
+      }
     },
     {
       "id": "b1-inna-attached-pronouns",
       "unitId": "b1-u2",
       "order": 7,
       "title": "Inna and Its Sisters — Attached Pronouns (إِنَّهُ)",
-      "blurb": "Any sister of إنّ can take an attached pronoun instead of a following noun — the same possessive suffixes you already know, now attaching to the particle itself.",
+      "blurb": "A pronoun in place of the noun: إِنَّهُ, إِنَّا, لَعَلَّكُمْ, أَنَّهُمْ, لَيْتَنِي — the endings you know from nouns, now on the sister. إِنِّي and إِنَّنِي are both correct.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2584,13 +2620,68 @@
       ],
       "objectives": [
         "gr:inna-sisters",
+        "gr:inna-pronouns",
         "gr:attached-possessive",
         "txt:gram-innahu-happy",
         "txt:gram-annaha-heard-happy",
-        "txt:gram-liannahu-happy-home"
+        "txt:gram-liannahu-happy-home",
+        "txt:gram-annahum-mosque",
+        "txt:gram-kaannaka-home",
+        "txt:gram-innana-airport",
+        "txt:gram-laallakum-tired",
+        "txt:gram-annahum-train",
+        "txt:gram-inni-told-doctor",
+        "txt:gram-laytani-home",
+        "txt:gram-laallahum-mosque",
+        "txt:quran-yusuf-2-inna",
+        "txt:quran-naba-40-layta",
+        "txt:quran-taha-14-inna",
+        "txt:quran-baqarah-37-inna",
+        "txt:quran-saff-4-kaanna"
       ],
       "status": "available",
-      "source": "steps:b1-inna-attached-pronouns"
+      "source": "steps:b1-inna-attached-pronouns",
+      "fr": {
+        "title": "Inna et ses sœurs — pronoms attachés (إِنَّهُ)",
+        "blurb": "Un pronom à la place du nom : إِنَّهُ, إِنَّا, لَعَلَّكُمْ, أَنَّهُمْ, لَيْتَنِي — les terminaisons connues sur les noms, maintenant sur la sœur. إِنِّي et إِنَّنِي sont tous deux corrects."
+      }
+    },
+    {
+      "id": "b1-inna-look-alikes",
+      "unitId": "b1-u2",
+      "order": 8,
+      "title": "Look-Alikes — Words That Look the Same and Work Differently",
+      "blurb": "Four pairs learners mix up: إِنَّ or أَنَّ (قَالَ إِنَّ, سَمِعْتُ أَنَّ); أَنَّ or أَنْ; heavy لٰكِنَّ or light لَكِنْ; and إِنَّ or كَانَ, which change opposite sides of the sentence.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:inna-or-anna",
+        "gr:inna-sisters",
+        "gr:kana",
+        "lex:prt-33",
+        "lex:prt-16",
+        "lex:prt-35",
+        "lex:wor-11",
+        "txt:gram-lookalike-understood-lesson",
+        "txt:gram-lookalike-kana-lesson",
+        "txt:gram-lookalike-inna-lesson",
+        "txt:gram-lookalike-said-food",
+        "txt:gram-lookalike-lakin-light",
+        "txt:gram-lookalike-lakinna-heavy",
+        "txt:gram-lookalike-heard-lesson-prayer",
+        "txt:quran-baqarah-30-inna",
+        "txt:quran-baqarah-156-inna",
+        "txt:quran-baqarah-106-anna"
+      ],
+      "status": "available",
+      "source": "steps:b1-inna-look-alikes",
+      "fr": {
+        "title": "Faux jumeaux — des mots qui se ressemblent et agissent autrement",
+        "blurb": "Quatre paires que l'on confond : إِنَّ ou أَنَّ (قَالَ إِنَّ, سَمِعْتُ أَنَّ) ; أَنَّ ou أَنْ ; le لٰكِنَّ lourd ou le لَكِنْ léger ; et إِنَّ ou كَانَ, qui changent des côtés opposés de la phrase."
+      }
     },
     {
       "id": "b1-relative-clauses-2",
@@ -2659,9 +2750,9 @@
     {
       "id": "b1-paragraphs",
       "unitId": "b1-u2",
-      "order": 8,
+      "order": 9,
       "title": "Joining Ideas into Paragraphs",
-      "blurb": "One connected story putting the whole unit to work: a relative clause, كَانَ, three sisters of إنّ, and the connectors you already know from A2.",
+      "blurb": "Connected texts that put the whole unit to work: two short stories, and on the Quranic track Sūrat al-ʿAṣr, whole.",
       "level": "B1",
       "skills": [
         "reading",
@@ -2671,10 +2762,48 @@
         "gr:relative-clauses",
         "gr:kana",
         "gr:inna-sisters",
-        "txt:read-para-teacher-trip"
+        "gr:relative-plural",
+        "gr:attached-possessive",
+        "lex:exp-24",
+        "txt:read-para-teacher-trip",
+        "txt:read-para-village-trip",
+        "txt:read-para-friday-mosque",
+        "txt:quran-asr-1-3"
       ],
       "status": "available",
-      "source": "steps:b1-paragraphs"
+      "source": "steps:b1-paragraphs",
+      "fr": {
+        "title": "Relier les idées en paragraphes",
+        "blurb": "Des textes suivis qui mettent toute l'unité au travail : deux courtes histoires et, sur le parcours coranique, la sourate al-ʿAṣr en entier."
+      }
+    },
+    {
+      "id": "b1-longer-sentences-unit-test",
+      "unitId": "b1-u2",
+      "order": 10,
+      "title": "Unit Test — Relative Clauses & Longer Sentences",
+      "blurb": "The whole unit, tested: 12 questions built on the real traps, two of them on new sentences, then a close reading, a matching round, two gaps and a sentence to build.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:relative-clauses",
+        "gr:relative-resumptive",
+        "gr:relative-plural",
+        "gr:attached-possessive",
+        "gr:inna-sisters",
+        "gr:inna-pronouns",
+        "gr:inna-or-anna",
+        "gr:kana"
+      ],
+      "status": "available",
+      "source": "steps:b1-longer-sentences-unit-test",
+      "fr": {
+        "title": "Test d'unité — propositions relatives et phrases longues",
+        "blurb": "Toute l'unité, testée : 12 questions bâties sur les vrais pièges, dont deux sur des phrases nouvelles, puis une lecture attentive, une série d'associations, deux trous et une phrase à construire."
+      }
     },
     {
       "id": "b1-attached-possessive-plural",
