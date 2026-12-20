@@ -2983,6 +2983,28 @@ async function main() {
         await context.close();
     });
 
+    // M28-B13 — a long run of correct answers on one object (b1-u4 tags
+    // gr:unvowelled-reading on most of its answers) must not grow the interval
+    // past what a Date can hold: scheduler.next() stays pure and never throws,
+    // and an ordinary run is scheduled exactly as before.
+    await check("M28-B13 — 60 fast correct answers on one object fold without throwing; the interval stops at REVIEW_MAX_INTERVAL_D", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const t0 = Date.parse("2026-12-20T10:00:00.000Z");
+            const evs = Array.from({ length: 60 }, (_, i) => ({ objectId: "gr:unvowelled-reading", skill: "reading", correct: true, latencyMs: 1000, ts: new Date(t0 + i * 1000).toISOString() }));
+            let threw = null, st = null;
+            try { st = foldEvents({}, evs)["gr:unvowelled-reading"]; } catch (e) { threw = String(e); }
+            const four = foldEvents({}, evs.slice(0, 4))["gr:unvowelled-reading"];
+            return { threw, cap: REVIEW_MAX_INTERVAL_D, intervalD: st && st.intervalD, due: st && st.dueDate, valid: !!(st && !isNaN(Date.parse(st.dueDate))), four: four.intervalD };
+        });
+        assert(!r.threw, `foldEvents threw: ${r.threw}`);
+        assert(r.cap === 36500 && r.intervalD === r.cap && r.valid, `after 60 answers: intervalD ${r.intervalD}, dueDate ${r.due}`);
+        assert(r.four === 74, `4 fast correct answers should give intervalD 74 (1, 5, 19, 74) as before, got ${r.four}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
     await check("M22.5: the shared re-fold case — the mock's pull from seq 0, folded onto its snapshot by the page's own functions, gives the expected review state", async () => {
         const { cases } = JSON.parse(fs.readFileSync(path.join(ROOT, "supabase/testing/sync_cases.json"), "utf8"));
         const withState = cases.filter(c => c.expected && c.expected.review_state);

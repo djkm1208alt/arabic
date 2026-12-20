@@ -8607,6 +8607,13 @@ async function syncCloseIdb() {
    ============================================================ */
 const REVIEW_FAST_MS = 3000;      // answered within 3s → confident recall → "easy"
 const REVIEW_SLOW_MS = 20000;     // over 20s → got there, but slowly → "hard"
+/* M28-B13 — the longest interval the scheduler hands out: 100 years, as in
+   Anki. Every interval a learner can reach in practice stays as it was; the
+   cap only stops a long run of correct answers on one object (b1-u4 tags
+   gr:unvowelled-reading on most of its answers) from growing intervalD past
+   what a Date can hold, where toISOString() threw and the step never
+   unlocked. */
+const REVIEW_MAX_INTERVAL_D = 36500;
 const REVIEW_RETAINED_REPS = 4;   // reps to call an object "retained"
 const REVIEW_STALE_DAYS = 21;     // not-due but unseen this long → "haven't seen in a while"
 const MASTERED_SEED = { reps: 2, ease: 2.5, intervalD: 4 };  // one-time seed from progress.mastered
@@ -8647,6 +8654,7 @@ const scheduler = Object.freeze({
             }
             if (intervalD < prev) intervalD = prev;   // a correct answer never shortens the interval
         }
+        intervalD = Math.min(intervalD, REVIEW_MAX_INTERVAL_D);
         ease = Math.round(ease * 100) / 100;
         const t = new Date(nowISO);
         const base = isNaN(t.getTime()) ? 0 : t.getTime();   // pure: never read a clock, never throw
