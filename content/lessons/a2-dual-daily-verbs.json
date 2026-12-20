@@ -25,7 +25,8 @@
           "Le même verbe prend différents compléments — lisez les exemples adaptés à votre parcours."
         ]
       },
-      "previewSymbols": ["يَقْرَأُ", "يَسْمَعُ", "يَطْلُبُ"]
+      "previewSymbols": ["يَقْرَأُ", "يَسْمَعُ", "يَطْلُبُ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -57,6 +58,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "الطَّالِبُ ___ الرِّسَالَةَ",
+            "audioText": "الطَّالِبُ، الرِّسَالَةَ",
             "options": [
               { "label": "يَقْرَأُ", "correct": true },
               { "label": "قَرَأَ", "correct": false },
@@ -67,6 +69,7 @@
           },
           "quranic": {
             "arabicPrompt": "الْمُسْلِمُ ___ الْقُرْآنَ",
+            "audioText": "الْمُسْلِمُ، الْقُرْآنَ",
             "options": [
               { "label": "يَقْرَأُ", "correct": true },
               { "label": "قَرَأَ", "correct": false },
@@ -77,6 +80,7 @@
           },
           "both": {
             "arabicPrompt": "الْوَلَدُ ___ الْبَيْتَ",
+            "audioText": "الْوَلَدُ، الْبَيْتَ",
             "options": [
               { "label": "يَدْخُلُ", "correct": true },
               { "label": "دَخَلَ", "correct": false },

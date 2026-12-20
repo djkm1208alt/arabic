@@ -20,7 +20,8 @@
         "For \"one\" and \"two\" you barely need the number at all: a singular noun already means one, and the dual ending already means two. For three and up, the number is followed by the noun in its plural form.",
         "You'll read all eleven numbers first, then three short sentences that show counting in action."
       ],
-      "previewSymbols": ["١", "٢", "٣"]
+      "previewSymbols": ["١", "٢", "٣"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -32,6 +33,7 @@
       "type": "practice-choice",
       "title": "Which number?",
       "arabicPrompt": "سَبْعَة",
+      "audioText": "سَبْعَة",
       "prompt": "Which number is this?",
       "options": [
         { "label": "Seven", "correct": true },
@@ -44,6 +46,7 @@
       "type": "practice-choice",
       "title": "One, two, or three+?",
       "arabicPrompt": "عِنْدِي كِتَابَانِ",
+      "audioText": "عِنْدِي كِتَابَانِ",
       "prompt": "How many books, and how do you know?",
       "options": [
         { "label": "Two — the dual ending on كِتَابَانِ says so, no number word needed", "correct": true },
@@ -56,6 +59,7 @@
       "type": "practice-choice",
       "title": "Spot the plural",
       "arabicPrompt": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
+      "audioText": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
       "prompt": "What form is كُتُبٍ, and why?",
       "options": [
         { "label": "The plural of كِتَاب, because 3-10 are followed by a plural noun", "correct": true },

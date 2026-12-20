@@ -69,6 +69,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "ك-ت-ب",
+            "audioText": "ك، ت، ب",
             "options": [
               { "label": "كَاتِب", "correct": true },
               { "label": "مَكْتُوب", "correct": false },
@@ -79,6 +80,7 @@
           },
           "quranic": {
             "arabicPrompt": "ع-ب-د",
+            "audioText": "ع، ب، د",
             "options": [
               { "label": "عَابِد", "correct": true },
               { "label": "مَعْبُود", "correct": false },
@@ -89,6 +91,7 @@
           },
           "both": {
             "arabicPrompt": "ع-ل-م",
+            "audioText": "ع، ل، م",
             "options": [
               { "label": "عَالِم", "correct": true },
               { "label": "مَعْلُوم", "correct": false },

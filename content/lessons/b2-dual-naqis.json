@@ -25,7 +25,8 @@
           "On n'ajoute pas de sukūn : la chute de la lettre fait le travail que fait le sukūn sur un verbe sain. Le ā long de يَنْسَى (« il oublie ») tombe de la même façon — لَا تَنْسَ (« n'oublie pas »). Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
         ]
       },
-      "previewSymbols": ["يَمْشِي", "لَمْ يَمْشِ", "اِهْدِ"]
+      "previewSymbols": ["يَمْشِي", "لَمْ يَمْشِ", "اِهْدِ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -54,6 +55,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "لَمْ + يَمْشِي ← ؟",
+            "audioText": "لَمْ، يَمْشِي",
             "options": [
               { "label": "لَمْ يَمْشِي", "correct": false },
               { "label": "لَمْ يَمْشِ", "correct": true },
@@ -64,6 +66,7 @@
           },
           "quranic": {
             "arabicPrompt": "لَمْ + يَدْعُو ← ؟",
+            "audioText": "لَمْ، يَدْعُو",
             "options": [
               { "label": "لَمْ يَدْعْ", "correct": false },
               { "label": "لَمْ يَدْعُو", "correct": false },
@@ -74,6 +77,7 @@
           },
           "both": {
             "arabicPrompt": "لَمْ + يَهْدِي ← ؟",
+            "audioText": "لَمْ، يَهْدِي",
             "options": [
               { "label": "لَمْ يَهْدِ", "correct": true },
               { "label": "لَمْ يَهْدْ", "correct": false },
@@ -89,6 +93,7 @@
       "type": "practice-choice",
       "title": "Is لَمْ يَدْعُ really clipped?",
       "arabicPrompt": "لَمْ يَدْعُ",
+      "audioText": "لَمْ يَدْعُ",
       "prompt": "There is no sukūn here, and the ع still carries a ḍamma. Is the verb jussive?",
       "options": [
         { "label": "No — the ḍamma shows it is still the ordinary present tense.", "correct": false },

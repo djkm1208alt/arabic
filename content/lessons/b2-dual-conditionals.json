@@ -27,7 +27,8 @@
           "La nuance : إِنْ pour ce qui peut arriver ou non ; إِذَا pour ce qu'on s'attend à voir arriver."
         ]
       },
-      "previewSymbols": ["إِنْ", "إِذَا", "مَنْ"]
+      "previewSymbols": ["إِنْ", "إِذَا", "مَنْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -47,6 +48,7 @@
       "fr": { "title": "Quelle particule ?" },
       "exercise": {
         "kind": "cloze",
+        "listenAfter": true,
         "drillType": "conditional-particle",
         "skill": "grammar",
         "objectId": "gr:conditional",
@@ -81,6 +83,7 @@
       "fr": { "title": "Construisez la condition" },
       "exercise": {
         "kind": "build",
+        "listenAfter": true,
         "unit": "word",
         "drillType": "sentence-builder",
         "skill": "grammar",
@@ -97,6 +100,7 @@
       "type": "practice-choice",
       "title": "إِنْ or إِذَا?",
       "prompt": "Which one would you use for something you fully expect to happen — “when the sun rises…”?",
+      "audioText": "إِذَا، إِنْ",
       "options": [
         { "label": "إِذَا — it is for what is expected, and takes a past-form verb.", "correct": true },
         { "label": "إِنْ — it is for what is expected, and takes the jussive.", "correct": false },

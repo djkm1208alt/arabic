@@ -25,7 +25,8 @@
           "Donc : هَذَا بَيْتٌ كَبِيرٌ, mais هَذِهِ مَدِينَةٌ كَبِيرَةٌ."
         ]
       },
-      "previewSymbols": ["هَذَا", "هَذِهِ"]
+      "previewSymbols": ["هَذَا", "هَذِهِ"],
+      "previewAudio": true
     },
     {
       "type": "role-pattern",
@@ -70,6 +71,7 @@
         "variants": {
           "general": {
             "arabicPrompt": "هَذَا مَكْتَبٌ جَدِيدٌ ← مَدِينَة",
+            "audioText": "هَذَا مَكْتَبٌ جَدِيدٌ، مَدِينَة",
             "options": [
               { "label": "هَذِهِ مَدِينَةٌ جَدِيدَةٌ", "correct": true },
               { "label": "هَذَا مَدِينَةٌ جَدِيدٌ", "correct": false },
@@ -80,6 +82,7 @@
           },
           "quranic": {
             "arabicPrompt": "هَذَا مَسْجِدٌ كَبِيرٌ ← جَنَّة",
+            "audioText": "هَذَا مَسْجِدٌ كَبِيرٌ، جَنَّة",
             "options": [
               { "label": "هَذِهِ جَنَّةٌ كَبِيرَةٌ", "correct": true },
               { "label": "هَذَا جَنَّةٌ كَبِيرٌ", "correct": false },
@@ -90,6 +93,7 @@
           },
           "both": {
             "arabicPrompt": "هَذَا بَيْتٌ جَدِيدٌ ← سَيَّارَة",
+            "audioText": "هَذَا بَيْتٌ جَدِيدٌ، سَيَّارَة",
             "options": [
               { "label": "هَذِهِ سَيَّارَةٌ جَدِيدَةٌ", "correct": true },
               { "label": "هَذَا سَيَّارَةٌ جَدِيدٌ", "correct": false },
@@ -107,6 +111,7 @@
       "fr": { "title": "Construisez la phrase" },
       "exercise": {
         "kind": "build",
+        "listenAfter": true,
         "unit": "word",
         "drillType": "sentence-builder",
         "skill": "reading",
@@ -124,6 +129,7 @@
       "fr": { "title": "Complétez" },
       "exercise": {
         "kind": "cloze",
+        "listenAfter": true,
         "drillType": "fill-in-blank",
         "skill": "grammar",
         "objectId": "gr:gender-agreement",

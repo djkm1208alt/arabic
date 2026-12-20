@@ -17,7 +17,8 @@
         "A1 gave you the basics — greetings, asking where something is, saying please and thank you. A2 puts those together into fuller, more natural exchanges: paying for something, giving directions with more than one landmark, and the small polite phrases that smooth over any request.",
         "مُمْكِن؟ ... طَبْعًا! — a request and an easy \"of course\" is the shape of most everyday Arabic exchanges."
       ],
-      "previewSymbols": ["بِكَمْ هَذَا؟", "أَيْنَ الْبَنْكُ؟", "مُمْكِن؟"]
+      "previewSymbols": ["بِكَمْ هَذَا؟", "أَيْنَ الْبَنْكُ؟", "مُمْكِن؟"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -29,6 +30,7 @@
       "type": "practice-choice",
       "title": "At the shop",
       "arabicPrompt": "بِكَمْ هَذَا؟ — بِعِشْرِينَ دُولَارًا.",
+      "audioText": "بِكَمْ هَذَا؟ بِعِشْرِينَ دُولَارًا.",
       "prompt": "How much does the item cost?",
       "options": [
         { "label": "Twenty dollars", "correct": true },
@@ -41,6 +43,7 @@
       "type": "practice-choice",
       "title": "Paying",
       "arabicPrompt": "نَقْدٌ أَوْ بِطَاقَةُ اِئْتِمَانٍ؟ — بِطَاقَةُ اِئْتِمَانٍ، مِنْ فَضْلِك.",
+      "audioText": "نَقْدٌ أَوْ بِطَاقَةُ اِئْتِمَانٍ؟ بِطَاقَةُ اِئْتِمَانٍ، مِنْ فَضْلِك.",
       "prompt": "How does the customer choose to pay?",
       "options": [
         { "label": "By credit card", "correct": true },
@@ -53,6 +56,7 @@
       "type": "practice-choice",
       "title": "Asking the way",
       "arabicPrompt": "أَيْنَ الْبَنْكُ؟ — الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ.",
+      "audioText": "أَيْنَ الْبَنْكُ؟ الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ.",
       "prompt": "Where is the bank, according to the passerby?",
       "options": [
         { "label": "Next to the restaurant", "correct": true },

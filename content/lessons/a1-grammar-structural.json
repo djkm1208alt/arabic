@@ -41,7 +41,8 @@
         "Plurals are either regular — ـُونَ for groups of people, ـَاتٌ for many feminine things — or \"broken\", reshaped inside the word: كِتَابٌ → كُتُبٌ. You learn broken plurals one at a time.",
         "A plural of non-human things counts as feminine singular for its adjective: كُتُبٌ جَمِيلَةٌ."
       ],
-      "previewSymbols": ["كِتَابٌ", "كِتَابَانِ", "كُتُبٌ"]
+      "previewSymbols": ["كِتَابٌ", "كِتَابَانِ", "كُتُبٌ"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -51,7 +52,8 @@
         "A definite noun (\"the book\") takes الـ at the front and drops the tanwīn: الْكِتَابُ.",
         "A noun never carries الـ and tanwīn at the same time."
       ],
-      "previewSymbols": ["بَابٌ", "الْبَابُ"]
+      "previewSymbols": ["بَابٌ", "الْبَابُ"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -61,7 +63,8 @@
         "الْبَيْتُ كَبِيرٌ — literally \"the-house big\" — means \"The house is big.\"",
         "If you make the second word definite too (الْبَيْتُ الْكَبِيرُ) it is no longer a sentence — it just means \"the big house\"."
       ],
-      "previewSymbols": ["الْبَيْتُ", "كَبِيرٌ"]
+      "previewSymbols": ["الْبَيْتُ", "كَبِيرٌ"],
+      "previewAudio": true
     },
     {
       "type": "explain",
@@ -71,7 +74,8 @@
         "لَيْسَ الْبَيْتُ كَبِيرًا — \"The house is not big.\"",
         "لَا before a noun means \"no …\" / \"there is no …\": لَا مَاءَ (no water)."
       ],
-      "previewSymbols": ["لَيْسَ", "كَبِيرًا"]
+      "previewSymbols": ["لَيْسَ", "كَبِيرًا"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -83,6 +87,7 @@
       "type": "practice-choice",
       "title": "Quick check",
       "arabicPrompt": "الْكِتَابُ جَدِيدٌ",
+      "audioText": "الْكِتَابُ جَدِيدٌ",
       "prompt": "Why is there no word for \"is\" in this sentence?",
       "options": [
         { "label": "Arabic has no present-tense \"is / are\" — the two words sit side by side", "correct": true },
@@ -95,6 +100,7 @@
       "type": "practice-choice",
       "title": "Quick check",
       "arabicPrompt": "بَابٌ  /  الْبَابُ",
+      "audioText": "بَابٌ، الْبَابُ",
       "prompt": "Which one means \"the door\"?",
       "options": [
         { "label": "الْبَابُ — it has الـ and no tanwīn", "correct": true },

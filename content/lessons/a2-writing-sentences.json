@@ -20,7 +20,8 @@
         "Two nouns side by side, with no word for \"of\", also make a whole phrase on their own — بَابُ الْبَيْتِ (the door of the house). No linking word needed.",
         "The tiles below are whole words, matching sentences you've already read. Rebuild each one in the right order."
       ],
-      "previewSymbols": ["ذَهَبَ", "كَانَ", "بَابُ الْبَيْتِ"]
+      "previewSymbols": ["ذَهَبَ", "كَانَ", "بَابُ الْبَيْتِ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -32,12 +33,13 @@
       "type": "exercise",
       "title": "Build each sentence",
       "fromObjectives": true,
-      "exercise": { "kind": "build", "unit": "word" }
+      "exercise": { "kind": "build", "listenAfter": true, "unit": "word" }
     },
     {
       "type": "practice-choice",
       "title": "Verb or subject first?",
       "arabicPrompt": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+      "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
       "prompt": "Which word starts this sentence?",
       "options": [
         { "label": "ذَهَبَ — the verb", "correct": true },

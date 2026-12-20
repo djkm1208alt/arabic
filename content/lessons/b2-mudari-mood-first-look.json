@@ -16,7 +16,8 @@
         "أَنْ (\"to\") and لَنْ (\"will never\") both trigger مَنْصُوب — replace the ḍamma with fatḥa ـَ: هُوَ يُرِيدُ أَنْ يَذْهَبَ... (\"he wants to go...\"), هُوَ لَنْ يَذْهَبَ... (\"he will never go...\").",
         "لَمْ (\"did not\") triggers مَجْزُوم — drop the ending vowel entirely (sukūn, no vowel at all): هُوَ لَمْ يَذْهَبْ... (\"he did not go...\"). This is the first way you've seen to negate a PAST-tense verbal sentence — gr:negation-a1's لَيْسَ/لَا/مَا only negate a nominal sentence."
       ],
-      "previewSymbols": ["أَنْ / لَنْ", "لَمْ", "يَذْهَبُ / يَذْهَبَ / يَذْهَبْ"]
+      "previewSymbols": ["أَنْ / لَنْ", "لَمْ", "يَذْهَبُ / يَذْهَبَ / يَذْهَبْ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -28,6 +29,7 @@
       "type": "practice-choice",
       "title": "The default mood",
       "arabicPrompt": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
+      "audioText": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
       "prompt": "No mood-triggering particle appears here. What mood is يَذْهَبُ?",
       "options": [
         { "label": "مَرْفُوع — the default, since nothing before it triggers a different mood", "correct": true },
@@ -40,6 +42,7 @@
       "type": "practice-choice",
       "title": "أَنْ triggers مَنْصُوب",
       "arabicPrompt": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
+      "audioText": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
       "prompt": "يَذْهَبَ ends in fatḥa here, not the usual ḍamma. Why?",
       "options": [
         { "label": "أَنْ triggers مَنْصُوب on the verb right after it", "correct": true },
@@ -52,6 +55,7 @@
       "type": "practice-choice",
       "title": "لَنْ also triggers مَنْصُوب",
       "arabicPrompt": "هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
+      "audioText": "هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
       "prompt": "What mood is يَذْهَبَ in here, and why?",
       "options": [
         { "label": "مَنْصُوب — لَنْ triggers it, just like أَنْ", "correct": true },
@@ -64,6 +68,7 @@
       "type": "practice-choice",
       "title": "لَمْ triggers مَجْزُوم — and negates the past",
       "arabicPrompt": "هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ",
+      "audioText": "هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ",
       "prompt": "يَذْهَبْ has no ending vowel at all here. What mood is that, and what does the sentence mean?",
       "options": [
         { "label": "مَجْزُوم, triggered by لَمْ — \"he did NOT go to school\" (past, despite the present-tense verb shape)", "correct": true },

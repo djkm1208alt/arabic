@@ -679,24 +679,46 @@ async function main() {
         await context.close();
     });
 
-    // M28-B9 — b1-u1 is for learners still finding their ears: every Arabic
-    // prompt in it can be heard. Checked two ways: every step's data, under
-    // every emphasis, carries its audio field; and one lesson rendered end to
-    // end plays what it should, with playArabicAudio() stubbed to record calls.
-    await check("M28-B9 — every Arabic prompt in b1-u1 can be heard", async () => {
+    // M28-B9 / M28-B10 — learners at every level are still finding their ears:
+    // every Arabic prompt in every lesson (content/lessons, the inline catalog
+    // and the lessons generateLessonSteps() builds) can be heard. Checked two
+    // ways: every step's data, under every emphasis, carries its audio field;
+    // and b1-u1's present-tense lesson rendered end to end plays what it
+    // should, with playArabicAudio() stubbed to record calls. The exceptions
+    // are hand-audited and listed by name (m28b10_audio_every_unit_scope.md
+    // §4): a step whose audio would answer it ("How is this read?") stays
+    // silent. A stale entry, one that no longer silences anything, fails too.
+    await check("M28-B10 — every Arabic prompt in every unit can be heard, bar the listed exceptions", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
-        const gaps = await page.evaluate(() => {
+        const r = await page.evaluate(() => {
+            const SILENT_BY_DESIGN = {
+                // whole lessons: every question is "How is this read?"
+                "harakat-intro": "names a vowel mark's sound",
+                "syllables-1": "names a syllable's sound",
+                "syllables-intro": "names a syllable's sound or transliteration",
+                "unvowelled-reading": "reads a sentence with its marks stripped",
+                // single steps
+                "b1-dual-unvowelled-reading:0": "unvowelled words, the reading the lesson asks for",
+                "b1-dual-unvowelled-reading:2": "How should يقرأ be read?",
+                "grammar-intro:11": "ash-shams would answer what happens to ل",
+                "a2-dates:0": "a voice says ١ as the cardinal, not the date ordinal",
+                "a2-telling-time:0": "a voice reads clock digits, not the taught phrase",
+                "a2-prices:0": "currency signs read unpredictably",
+            };
             const ar = s => /[\u0600-\u06FF]/.test(s || "");
-            const out = [];
-            const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u1" && l.status === "available").map(l => l.id);
-            if (ids.length < 12) out.push(`only ${ids.length} b1-u1 lessons`);
-            ids.forEach(id => {
-                if (!lessons[id]) { out.push(`${id}: no step data`); return; }
-                lessons[id].steps.forEach((s, i) => {
+            const gaps = [], used = new Set();
+            const stepsOf = [];
+            Object.keys(lessons).forEach(id => stepsOf.push([id, lessons[id].steps || []]));
+            CURRICULUM.lessons.filter(n => n.source === "generate").forEach(n => stepsOf.push([n.id, generateLessonSteps(n)]));
+            const fromContent = new Set((CONTENT.lessons || []).map(l => l.id));
+            stepsOf.forEach(([id, steps]) => {
+                steps.forEach((s, i) => {
                     const at = `${id} step ${i}`;
-                    const mcq = (q, w) => { if ((ar(q.arabicPrompt) || (q.options || []).some(o => ar(o.label))) && !q.audioText) out.push(`${w}: no audioText`); };
-                    if (s.type === "explain" && s.previewSymbols && !s.previewAudio) out.push(`${at}: symbols without previewAudio`);
+                    const key = SILENT_BY_DESIGN[id] ? id : SILENT_BY_DESIGN[`${id}:${i}`] ? `${id}:${i}` : null;
+                    const miss = msg => { if (key) used.add(key); else gaps.push(msg); };
+                    const mcq = (q, w) => { if ((ar(q.arabicPrompt) || (q.options || []).some(o => ar(o.label))) && !q.audioText) miss(`${w}: no audioText`); };
+                    if (s.type === "explain" && (s.previewSymbols || []).some(ar) && !s.previewAudio) miss(`${at}: symbols without previewAudio`);
                     if (s.type === "practice-choice") mcq(s, at);
                     if (s.type === "quiz") s.questions.forEach((q, k) => mcq(q, `${at} q${k + 1}`));
                     if (s.type !== "exercise") return;
@@ -705,15 +727,22 @@ async function main() {
                     forms.forEach(([k, e]) => {
                         const w = `${at} (${k})`;
                         if (e.kind === "choice") mcq(e, w);
-                        if (e.kind === "build" && !e.audio) out.push(`${w}: build without audio`);
-                        if (e.kind === "match" && !e.speakTiles) out.push(`${w}: match without speakTiles`);
-                        if (e.kind === "cloze" && !e.listenAfter) out.push(`${w}: cloze without listenAfter`);
+                        // a spelling build is dictation (audio first); a word-order
+                        // build plays its sentence only once checked, or the audio
+                        // would give the order away
+                        if (e.kind === "build" && e.unit === "word" && (!e.listenAfter || e.audio)) miss(`${w}: word-order build needs listenAfter and no audio`);
+                        if (e.kind === "build" && e.unit !== "word" && !e.audio) miss(`${w}: spelling build without audio`);
+                        if (e.kind === "match" && !e.speakTiles) miss(`${w}: match without speakTiles`);
+                        if (e.kind === "cloze" && !e.listenAfter) miss(`${w}: cloze without listenAfter`);
                     });
                 });
             });
-            return out;
+            const stale = Object.keys(SILENT_BY_DESIGN).filter(k => !used.has(k));
+            return { gaps, stale, n: stepsOf.length, fromContent: stepsOf.filter(([id]) => fromContent.has(id)).length, generated: CURRICULUM.lessons.filter(n => n.source === "generate").length };
         });
-        assert(gaps.length === 0, `silent b1-u1 prompts: ${gaps.slice(0, 8).join(" | ")}${gaps.length > 8 ? ` (+${gaps.length - 8})` : ""}`);
+        assert(r.fromContent >= 73 && r.generated >= 18, `covered ${r.fromContent} content lessons and ${r.generated} generated ones — fewer than expected`);
+        assert(r.gaps.length === 0, `silent Arabic prompts: ${r.gaps.slice(0, 8).join(" | ")}${r.gaps.length > 8 ? ` (+${r.gaps.length - 8})` : ""}`);
+        assert(r.stale.length === 0, `allow-list entries that silence nothing (remove them): ${r.stale.join(", ")}`);
 
         // Render the present-tense lesson as a general learner and listen in.
         await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
@@ -747,6 +776,67 @@ async function main() {
         const tileText = await tile.textContent();
         await tile.click();
         assert(await page.evaluate(() => window.__said.slice(-1)[0]) === tileText, `tapping the match tile ${tileText} spoke nothing`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
+    // M28-B10 — the surfaces the all-units pass added, rendered with
+    // playArabicAudio() stubbed: a word-order build stays silent until it is
+    // checked, then plays the sentence; a preview symbol that pairs forms with
+    // "/" is spoken with a pause, never the slash; a generated vocabulary
+    // lesson's preview, quiz and spelling step can all be heard.
+    await check("M28-B10 — a word-order build speaks only once checked; previews and generated lessons can be heard", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        const said = () => page.evaluate(() => window.__said.slice(-1)[0]);
+
+        // a1-dual-demonstratives: tap a preview word, then the sentence builder.
+        await page.evaluate(() => startCurriculumLesson("a1-dual-demonstratives"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.locator("#lessonStepBody .lesson-symbol-btn").first().click();
+        assert(await said() === "هَذَا", `tapping the first preview word spoke "${await said()}"`);
+        const bi = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "build"));
+        for (let i = 0; i < bi; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        assert(await page.locator("#lessonStepBody .audio-control").count() === 0, "the sentence builder offers its sentence before it is checked");
+        const target = await page.evaluate(n => activeLesson.steps[n].exercise.target, bi);
+        for (const w of target) await page.locator("#lessonStepBody .tile-bank .tile").filter({ hasText: new RegExp("^" + w + "$") }).first().click();
+        await page.locator("#lessonStepBody .exercise-check").click();
+        assert(await page.locator("#lessonStepBody .build-answer.right").count() === 1, "the sentence built in target order was not accepted");
+        assert(await page.locator("#lessonStepBody .audio-control").count() === 1, "the sentence builder offers no sentence once checked");
+        await page.locator("#lessonStepBody .audio-control .audio-btn").first().click();
+        assert(await said() === target.join(" "), `the checked sentence spoke "${await said()}"`);
+
+        // b2-mudari-mood-first-look: "أَنْ / لَنْ" is spoken "أَنْ، لَنْ".
+        await page.evaluate(() => startCurriculumLesson("b2-mudari-mood-first-look"));
+        await page.locator("#lessonStepBody .lesson-symbol-btn").first().click();
+        assert(await said() === "أَنْ، لَنْ", `the paired preview spoke "${await said()}"`);
+
+        // a1-colours (generated): preview buttons, then every choice / quiz /
+        // build step on the way through shows a Listen control.
+        await page.evaluate(() => startCurriculumLesson("a1-colours"));
+        const sym = await page.evaluate(() => ({ n: document.querySelectorAll("#lessonStepBody .lesson-symbol-btn").length, want: activeLesson.steps[0].previewSymbols.length }));
+        assert(sym.n === sym.want && sym.n > 0, `generated preview shows ${sym.n} tappable words, expected ${sym.want}`);
+        const kinds = await page.evaluate(() => activeLesson.steps.map(s => s.type === "exercise" ? s.exercise.kind : s.type));
+        const heard = [];
+        for (let i = 1; i < kinds.length - 1; i++) {
+            await resolveGatedStep(page);
+            await page.locator("#lessonNextBtn").click();
+            const k = kinds[i];
+            if (k === "quiz" || k === "build") {
+                assert(await page.locator("#lessonStepBody .audio-control").count() >= 1, `generated step ${i} (${k}) has no Listen control`);
+                heard.push(k);
+            }
+            if (k === "match") {
+                const tile = page.locator("#lessonStepBody .match-tile.ar").first();
+                const t = await tile.textContent();
+                await tile.click();
+                assert(await said() === t, `generated match tile ${t} spoke "${await said()}"`);
+                await tile.click();   // deselect, so the solver starts clean
+                heard.push(k);
+            }
+        }
+        assert(["quiz", "match", "build"].every(k => heard.includes(k)), `generated lesson walk heard only: ${heard.join(", ")}`);
         assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
         await context.close();
     });

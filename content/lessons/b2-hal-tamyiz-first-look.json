@@ -16,7 +16,8 @@
         "التَّمْيِيز specifies an ambiguous quantity — also always accusative, always indefinite: عِنْدِي عِشْرُونَ كِتَابًا (\"I have twenty books\") — عِشْرُونَ alone doesn't say twenty of what; كِتَابًا specifies it. This is the exact ending gr:numbers-11-99 already taught, just named now.",
         "One look-alike, with an honest caveat: لَا النَّافِيَة لِلْجِنْس (\"لَا that negates a whole category\") also produces a word that LOOKS accusative — لَا مَاءَ فِي الْحَقِيبَةِ (\"there is absolutely no water in the bag\"). But a single-word اسم لا like مَاءَ is technically مَبْنِي (built), not truly مُعْرَب (declined) — it just happens to be written the same way. The full مُعْرَب/مَبْنِي distinction is its own future topic."
       ],
-      "previewSymbols": ["الْحَال", "التَّمْيِيز", "لَا النَّافِيَة لِلْجِنْس"]
+      "previewSymbols": ["الْحَال", "التَّمْيِيز", "لَا النَّافِيَة لِلْجِنْس"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -28,6 +29,7 @@
       "type": "practice-choice",
       "title": "الْحَال — a state, not a fact",
       "arabicPrompt": "رَجَعَ الرَّجُلُ سَعِيدًا",
+      "audioText": "رَجَعَ الرَّجُلُ سَعِيدًا",
       "prompt": "What role does سَعِيدًا play, and why is it accusative?",
       "options": [
         { "label": "الْحَال — describes the man's state while returning", "correct": true },
@@ -40,6 +42,7 @@
       "type": "practice-choice",
       "title": "The same word, two cases, two meanings",
       "arabicPrompt": "جَاءَ الطَّالِبُ حَزِينًا  /  الطَّالِبُ حَزِينٌ",
+      "audioText": "جَاءَ الطَّالِبُ حَزِينًا، الطَّالِبُ حَزِينٌ",
       "prompt": "Both describe the student as sad. What's the real difference?",
       "options": [
         { "label": "حَزِينًا (accusative) ties the sadness to the moment of coming; حَزِينٌ (nominative) just states a fact", "correct": true },
@@ -52,6 +55,7 @@
       "type": "practice-choice",
       "title": "التَّمْيِيز — specifying a quantity",
       "arabicPrompt": "عِنْدِي عِشْرُونَ كِتَابًا",
+      "audioText": "عِنْدِي عِشْرُونَ كِتَابًا",
       "prompt": "What role does كِتَابًا play here?",
       "options": [
         { "label": "التَّمْيِيز — specifies what's being counted", "correct": true },
@@ -64,6 +68,7 @@
       "type": "practice-choice",
       "title": "Looks accusative — but is it?",
       "arabicPrompt": "لَا مَاءَ فِي الْحَقِيبَةِ",
+      "audioText": "لَا مَاءَ فِي الْحَقِيبَةِ",
       "prompt": "مَاءَ ends in fatḥa here. Is it truly مَنْصُوب (case-marked accusative), like الْحَال or التَّمْيِيز?",
       "options": [
         { "label": "Not exactly — it's مَبْنِي (built) with لَا, just written the way a منصوب noun would be", "correct": true },

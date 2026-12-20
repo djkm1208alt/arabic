@@ -21,7 +21,8 @@
         "So to write one, put the topic first — usually the word with الـ — then the comment: a describing word, a place, or something pointed at.",
         "In the next step the tiles are whole words, not letters. Put the topic word on the right, then build left from there."
       ],
-      "previewSymbols": ["الطَّقْسُ", "حَارٌّ"]
+      "previewSymbols": ["الطَّقْسُ", "حَارٌّ"],
+      "previewAudio": true
     },
     {
       "type": "reading-practice",
@@ -33,12 +34,13 @@
       "type": "exercise",
       "title": "Build each sentence",
       "fromObjectives": true,
-      "exercise": { "kind": "build", "unit": "word" }
+      "exercise": { "kind": "build", "listenAfter": true, "unit": "word" }
     },
     {
       "type": "practice-choice",
       "title": "Find the topic",
       "arabicPrompt": "الطَّقْسُ حَارٌّ",
+      "audioText": "الطَّقْسُ حَارٌّ",
       "prompt": "Which word is the topic — what the sentence is about?",
       "options": [
         { "label": "الطَّقْسُ", "correct": true },

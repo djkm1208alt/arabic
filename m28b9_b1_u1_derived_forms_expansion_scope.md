@@ -271,7 +271,7 @@ There are two PRs, so the Arabic to verify comes in two manageable halves. Each 
 - a word's spelling card carries `audio`;
 - a gap card carries `listenAfter`.
 
-Letter, mark and syllable cards stay silent: their question is "How is this read?", which the audio would answer. Lessons that `fromObjectives` generates are unchanged.
+Letter, mark and syllable cards stay silent: their question is "How is this read?", which the audio would answer. Lessons that `fromObjectives` generates are unchanged. *(Later: M28-B10 carries this pass to every other unit, generated lessons included. See [m28b10_audio_every_unit_scope.md](m28b10_audio_every_unit_scope.md).)*
 
 **Flashcards.** The Flashcards view is M14's frozen 46-word starter deck (M14 invariants I6/I7, and the Vocabulary Quiz reads the same deck). No `b1-u1` verb is in it. That deck already speaks its cards (🔊). Growing it to the later units' words is a product decision with its own scope, not part of this PR. Until then, review is where this unit's words come back, and it now speaks them. *(Since then, M14.3 (#88) grows the deck with the learner: finishing a `b1-u1` lesson adds its verbs, and each card speaks with 🔊. See [m14.3_flashcards_deck_growth_scope.md](m14.3_flashcards_deck_growth_scope.md).)*
 
