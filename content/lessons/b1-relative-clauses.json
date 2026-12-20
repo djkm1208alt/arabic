@@ -4,75 +4,557 @@
   "curriculumLessonId": "b1-relative-clauses",
   "title": "Relative Clauses — الَّذِي / الَّتِي",
   "level": "B1",
-  "skills": ["grammar", "reading"],
-  "objectives": [
-    "lex:prt-30", "lex:prt-31",
-    "gr:relative-clauses",
-    "txt:gram-relclause-safara", "txt:gram-relclause-takallamat",
-    "txt:gram-relclause-istayqaza", "txt:gram-relclause-indefinite"
+  "skills": [
+    "grammar",
+    "reading"
   ],
+  "objectives": [
+    "lex:prt-30",
+    "lex:prt-31",
+    "gr:relative-clauses",
+    "txt:gram-relclause-safara",
+    "txt:gram-relclause-takallamat",
+    "txt:gram-relclause-istayqaza",
+    "txt:gram-relclause-indefinite",
+    "txt:gram-relclause-train",
+    "txt:gram-relclause-restaurant",
+    "txt:gram-relclause-neighbour",
+    "txt:gram-relclause-indef-friend",
+    "txt:gram-relclause-mosque",
+    "txt:gram-relclause-believer",
+    "txt:gram-relclause-alone-sister",
+    "txt:quran-mulk-1-form6"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Propositions relatives — الَّذِي / الَّتِي"
+  },
   "steps": [
     {
       "type": "explain",
-      "title": "\"Who,\" \"which,\" \"that\" — but only sometimes",
+      "title": "\"Who,\" \"which,\" \"that\"",
       "body": [
-        "الَّذِي (masculine) and الَّتِي (feminine) both mean \"who / which / that,\" and they join a description onto a noun: الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ — \"the man who traveled to the city.\" They agree with the noun they describe, not with anything in the description itself.",
-        "The one rule that matters most: الَّذِي/الَّتِي only appear after a DEFINITE noun — one with الـ. Take the الـ away, and the relative pronoun disappears completely, not just its own الـ: رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ — \"I saw a student who studies Arabic\" has no الَّذِي anywhere, because طَالِبًا is indefinite.",
-        "This lesson only covers the simplest shape: the noun being described is also the one doing the action in the description (الرَّجُلُ... سَافَرَ — the man is the one who traveled). Descriptions where the noun is instead the *object* (\"the book that I read\") need one more piece — a pronoun suffix pointing back to it — and that's its own lesson, later."
+        "Relative pronouns (الْأَسْمَاء الْمَوْصُولَة) → join a description onto a noun. الَّذِي (masculine) and الَّتِي (feminine) mean \"who / which / that\": الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ, \"the man who traveled to the city\". They agree with the noun they describe, not with anything inside the description.",
+        "When a noun comes before them, it must be DEFINITE — with الـ, or with an ending like ـنَا. Take the الـ away and the relative word disappears completely: رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ, \"I saw a student who studies Arabic\" — no الَّذِي anywhere, because طَالِبًا is indefinite.",
+        "They can also stand alone, with no noun at all, meaning \"the one who\": الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي, \"the one who is speaking now is my sister\". The Qur'an does this often: تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ, \"Blessed is the One in whose hand is the dominion\" (67:1).",
+        "The description doesn't have to start with a verb: الْمَطْعَمُ الَّذِي فِي شَارِعِنَا, \"the restaurant on our street\". This lesson keeps to descriptions where the noun does the action or is somewhere. When the noun is the object (\"the book that I read\"), a pointing-back pronoun is needed — that's the next lesson."
       ],
-      "previewSymbols": ["الَّذِي", "الَّتِي", "طَالِبًا يَدْرُسُ"],
+      "fr": {
+        "title": "« Qui », « que », « lequel »",
+        "body": [
+          "Pronoms relatifs (الْأَسْمَاء الْمَوْصُولَة) → rattachent une description à un nom. الَّذِي (masculin) et الَّتِي (féminin) signifient « qui / que » : الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ, « l'homme qui est allé en ville ». Ils s'accordent avec le nom qu'ils décrivent, pas avec ce qui se trouve dans la description.",
+          "Quand un nom les précède, il doit être DÉFINI — avec الـ, ou avec une terminaison comme ـنَا. Enlevez le الـ et le relatif disparaît complètement : رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ, « j'ai vu un étudiant qui étudie l'arabe » — aucun الَّذِي, car طَالِبًا est indéfini.",
+          "Ils peuvent aussi être seuls, sans aucun nom, au sens de « celui qui / celle qui » : الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي, « celle qui parle maintenant est ma sœur ». Le Coran le fait souvent : تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ, « Béni soit Celui dans la main de qui est la royauté » (67:1).",
+          "La description ne commence pas forcément par un verbe : الْمَطْعَمُ الَّذِي فِي شَارِعِنَا, « le restaurant de notre rue ». Cette leçon s'en tient aux descriptions où le nom fait l'action ou se trouve quelque part. Quand le nom est le complément (« le livre que j'ai lu »), il faut un pronom de rappel — c'est la leçon suivante."
+        ]
+      },
+      "previewSymbols": [
+        "الَّذِي",
+        "الَّتِي",
+        "طَالِبًا يَدْرُسُ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
-      "title": "Four relative clauses",
-      "intro": "Read each sentence, then check whether it uses الَّذِي, الَّتِي, or no relative pronoun at all. Tap 🔊 to hear any line.",
-      "fromObjectives": true
+      "title": "Relative clauses in sentences",
+      "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Look for الَّذِي, الَّتِي — or no relative word at all.",
+      "fr": {
+        "title": "Des relatives en phrases",
+        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Repérez الَّذِي, الَّتِي — ou l'absence de relatif."
+      },
+      "items": [
+        {
+          "arabic": "هَذَا هُوَ الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ",
+          "translit": "hādhā huwa r-rajulu lladhī sāfara ilā l-madīnati",
+          "english": "This is the man who traveled to the city.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "هَذِهِ هِيَ الْمَرْأَةُ الَّتِي تَتَكَلَّمُ الْعَرَبِيَّةَ",
+          "translit": "hādhihi hiya l-marʾatu llatī tatakallamu l-ʿarabiyyata",
+          "english": "This is the woman who speaks Arabic.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
+          "translit": "raʾaytu ṭāliban yadrusu l-ʿarabiyyata",
+          "english": "I saw a student who studies Arabic. (indefinite: no relative word)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "هَذَا هُوَ الْوَلَدُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
+          "translit": "hādhā huwa l-waladu lladhī stayqaẓa fī ṣ-ṣabāḥi",
+          "english": "This is the boy who woke up in the morning.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْمَسْجِدُ الَّذِي فِي قَرْيَتِنَا قَدِيمٌ",
+          "translit": "al-masjidu lladhī fī qaryatinā qadīmun",
+          "english": "The mosque in our village is old.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الْقِطَارُ الَّذِي يَذْهَبُ إِلَى الْقَرْيَةِ قَدِيمٌ",
+          "translit": "al-qiṭāru lladhī yadhhabu ilā l-qaryati qadīmun",
+          "english": "The train that goes to the village is old.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْمَطْعَمُ الَّذِي فِي شَارِعِنَا جَدِيدٌ",
+          "translit": "al-maṭʿamu lladhī fī shāriʿinā jadīdun",
+          "english": "The restaurant on our street is new.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي",
+          "translit": "allatī tatakallamu l-āna ukhtī",
+          "english": "The one who is speaking now is my sister. (no noun before الَّتِي)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْمُؤْمِنُ الَّذِي يُصَلِّي فِي الْمَسْجِدِ سَعِيدٌ",
+          "translit": "al-muʾminu lladhī yuṣallī fī l-masjidi saʿīdun",
+          "english": "The believer who prays in the mosque is happy.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translit": "tabāraka lladhī bi-yadihi l-mulku wa-huwa ʿalā kulli shayʾin qadīrun",
+          "english": "Blessed is the One in whose hand is the dominion, and He has power over all things. (Qur'an 67:1)",
+          "emphasisTag": "quranic"
+        }
+      ]
     },
     {
-      "type": "practice-choice",
-      "title": "Definite needs a pronoun",
-      "arabicPrompt": "الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ",
-      "audioText": "الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ",
-      "prompt": "الرَّجُلُ (the man) is definite. Which word must follow it to start the description?",
-      "options": [
-        { "label": "الَّذِي", "correct": true },
-        { "label": "الَّتِي", "correct": false },
-        { "label": "Nothing — descriptions never need a linking word", "correct": false }
-      ],
-      "explanation": "الرَّجُلُ is masculine and definite, so الَّذِي is required before the description that follows."
+      "type": "exercise",
+      "title": "Why this relative word?",
+      "fr": {
+        "title": "Pourquoi ce relatif ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:relative-clauses"
+        ],
+        "prompt": "Look at the relative word.",
+        "fr": {
+          "prompt": "Regardez le relatif."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "عِنْدِي صَدِيقٌ يَسْكُنُ فِي الْمَدِينَةِ",
+            "prompt": "Why is there no الَّذِي before يَسْكُنُ (lives)?",
+            "options": [
+              {
+                "label": "صَدِيقٌ (a friend) is indefinite, so no relative word is used",
+                "correct": true
+              },
+              {
+                "label": "الَّذِي is never used before a verb",
+                "correct": false
+              },
+              {
+                "label": "صَدِيقٌ is feminine",
+                "correct": false
+              }
+            ],
+            "explanation": "صَدِيقٌ has no الـ — it is \"a friend\", indefinite — so the description follows it directly, with no relative word. \"The friend who lives…\" would be الصَّدِيقُ الَّذِي يَسْكُنُ….",
+            "fr": {
+              "prompt": "Pourquoi n'y a-t-il pas de الَّذِي avant يَسْكُنُ (habite) ?",
+              "explanation": "صَدِيقٌ n'a pas de الـ — c'est « un ami », indéfini — donc la description le suit directement, sans relatif. « L'ami qui habite… » serait الصَّدِيقُ الَّذِي يَسْكُنُ…."
+            },
+            "audioText": "عِنْدِي صَدِيقٌ يَسْكُنُ فِي الْمَدِينَةِ"
+          },
+          "quranic": {
+            "arabicPrompt": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+            "prompt": "There is no noun before الَّذِي in this verse. What does الَّذِي mean here?",
+            "options": [
+              {
+                "label": "\"which\" — it describes تَبَارَكَ",
+                "correct": false
+              },
+              {
+                "label": "\"the One who\" — it stands alone, with no noun before it",
+                "correct": true
+              },
+              {
+                "label": "\"this\" — it points at something nearby",
+                "correct": false
+              }
+            ],
+            "explanation": "With no noun before it, الَّذِي stands alone: \"the One who\". تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ — \"Blessed is the One in whose hand is the dominion\" (67:1).",
+            "fr": {
+              "prompt": "Aucun nom ne précède الَّذِي dans ce verset. Que signifie الَّذِي ici ?",
+              "explanation": "Sans nom devant lui, الَّذِي est seul : « Celui qui ». تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ — « Béni soit Celui dans la main de qui est la royauté » (67:1)."
+            },
+            "audioText": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+          },
+          "both": {
+            "arabicPrompt": "الْمَسْجِدُ الَّذِي فِي قَرْيَتِنَا قَدِيمٌ",
+            "prompt": "Why الَّذِي here, and not الَّتِي?",
+            "options": [
+              {
+                "label": "قَرْيَتِنَا (our village) is feminine",
+                "correct": false
+              },
+              {
+                "label": "الَّذِي is used before every place phrase",
+                "correct": false
+              },
+              {
+                "label": "الْمَسْجِدُ (the mosque) is masculine, and the relative word agrees with it",
+                "correct": true
+              }
+            ],
+            "explanation": "الَّذِي agrees with the noun it describes, الْمَسْجِدُ, which is masculine. قَرْيَتِنَا is inside the description, so it doesn't decide anything.",
+            "fr": {
+              "prompt": "Pourquoi الَّذِي ici, et non الَّتِي ?",
+              "explanation": "الَّذِي s'accorde avec le nom qu'il décrit, الْمَسْجِدُ, qui est masculin. قَرْيَتِنَا est à l'intérieur de la description : il ne décide de rien."
+            },
+            "audioText": "الْمَسْجِدُ الَّذِي فِي قَرْيَتِنَا قَدِيمٌ"
+          }
+        }
+      }
     },
     {
-      "type": "practice-choice",
-      "title": "Indefinite needs nothing",
-      "arabicPrompt": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
-      "audioText": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
-      "prompt": "طَالِبًا (a student) is indefinite. What comes right before يَدْرُسُ (studies)?",
-      "options": [
-        { "label": "Nothing — the description just follows directly", "correct": true },
-        { "label": "الَّذِي", "correct": false },
-        { "label": "الَّتِي", "correct": false }
-      ],
-      "explanation": "Because طَالِبًا has no الـ, no relative pronoun appears at all — this is the single most common mistake to watch for in the other direction."
+      "type": "exercise",
+      "title": "Each phrase to its meaning",
+      "fr": {
+        "title": "Chaque groupe à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:relative-clauses"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each phrase to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque groupe de mots à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "الْقِطَارُ الَّذِي يَذْهَبُ",
+                "b": "the train that goes",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الْجَارَةُ الَّتِي تَسْكُنُ",
+                "b": "the neighbour who lives",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "قِطَارٌ يَذْهَبُ",
+                "b": "a train that goes",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الَّتِي تَتَكَلَّمُ",
+                "b": "the one who is speaking",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "الْمُؤْمِنُ الَّذِي يُصَلِّي",
+                "b": "the believer who prays",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الْمُؤْمِنَةُ الَّتِي تُصَلِّي",
+                "b": "the believer (f.) who prays",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "مُؤْمِنٌ يُصَلِّي",
+                "b": "a believer who prays",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الَّذِي يُصَلِّي",
+                "b": "the one who prays",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "الْمَسْجِدُ الَّذِي فِي قَرْيَتِنَا",
+                "b": "the mosque in our village",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الْمَدْرَسَةُ الَّتِي فِي قَرْيَتِنَا",
+                "b": "the school in our village",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "مَسْجِدٌ فِي قَرْيَتِنَا",
+                "b": "a mosque in our village",
+                "objectId": "gr:relative-clauses"
+              },
+              {
+                "a": "الَّذِي فِي الْمَسْجِدِ",
+                "b": "the one in the mosque",
+                "objectId": "gr:relative-clauses"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "الَّذِي or الَّتِي?",
+      "fr": {
+        "title": "الَّذِي ou الَّتِي ?"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "grammar",
+        "objectId": "gr:relative-clauses",
+        "objectIds": [
+          "gr:relative-clauses"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the relative word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le relatif qui convient."
+        },
+        "variants": {
+          "general": {
+            "before": "الْجَارَةُ ",
+            "after": " تَسْكُنُ فِي شَارِعِنَا طَبِيبَةٌ",
+            "options": [
+              "الَّذِي",
+              "الَّتِي"
+            ],
+            "answer": "الَّتِي"
+          },
+          "quranic": {
+            "before": "الْمُؤْمِنُ ",
+            "after": " يُصَلِّي فِي الْمَسْجِدِ سَعِيدٌ",
+            "options": [
+              "الَّتِي",
+              "الَّذِي"
+            ],
+            "answer": "الَّذِي"
+          },
+          "both": {
+            "before": "الْمَسْجِدُ ",
+            "after": " فِي قَرْيَتِنَا قَدِيمٌ",
+            "options": [
+              "الَّذِي",
+              "الَّتِي"
+            ],
+            "answer": "الَّذِي"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build the sentence",
+      "fr": {
+        "title": "Construisez la phrase"
+      },
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "grammar",
+        "objectId": "gr:relative-clauses",
+        "objectIds": [
+          "gr:relative-clauses"
+        ],
+        "prompt": "Put the words in order.",
+        "hint": "The relative word comes right after the noun it describes.",
+        "fr": {
+          "prompt": "Mettez les mots dans l'ordre.",
+          "hint": "Le relatif vient juste après le nom qu'il décrit."
+        },
+        "variants": {
+          "general": {
+            "prompt": "Build: “The train that goes to the village is old.”",
+            "target": [
+              "الْقِطَارُ",
+              "الَّذِي",
+              "يَذْهَبُ",
+              "إِلَى",
+              "الْقَرْيَةِ",
+              "قَدِيمٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le train qui va au village est vieux. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "quranic": {
+            "prompt": "Build: “The believer who prays in the mosque is happy.”",
+            "target": [
+              "الْمُؤْمِنُ",
+              "الَّذِي",
+              "يُصَلِّي",
+              "فِي",
+              "الْمَسْجِدِ",
+              "سَعِيدٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « Le croyant qui prie à la mosquée est heureux. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          },
+          "both": {
+            "prompt": "Build: “The mosque in our village is old.”",
+            "target": [
+              "الْمَسْجِدُ",
+              "الَّذِي",
+              "فِي",
+              "قَرْيَتِنَا",
+              "قَدِيمٌ"
+            ],
+            "fr": {
+              "prompt": "Construisez : « La mosquée de notre village est ancienne. »",
+              "hint": "Le relatif vient juste après le nom qu'il décrit."
+            }
+          }
+        }
+      }
     },
     {
       "type": "practice-choice",
       "title": "Agreement follows the noun",
+      "_objectId": "gr:relative-clauses",
+      "_skill": "grammar",
       "arabicPrompt": "الْمَرْأَةُ الَّتِي تَتَكَلَّمُ الْعَرَبِيَّةَ",
       "audioText": "الْمَرْأَةُ الَّتِي تَتَكَلَّمُ الْعَرَبِيَّةَ",
       "prompt": "Why is it الَّتِي here, and not الَّذِي?",
       "options": [
-        { "label": "الْمَرْأَةُ (the woman) is feminine, and الَّتِي agrees with the antecedent, not the verb", "correct": true },
-        { "label": "تَتَكَلَّمُ (she speaks) happens to be a feminine-sounding verb", "correct": false },
-        { "label": "الَّتِي and الَّذِي are interchangeable", "correct": false }
+        {
+          "label": "الْمَرْأَةُ (the woman) is feminine, and الَّتِي agrees with the noun, not the verb",
+          "correct": true
+        },
+        {
+          "label": "تَتَكَلَّمُ (she speaks) happens to be a feminine-sounding verb",
+          "correct": false
+        },
+        {
+          "label": "الَّتِي and الَّذِي are interchangeable",
+          "correct": false
+        }
       ],
-      "explanation": "الَّذِي/الَّتِي always match the gender of the noun being described — here that's الْمَرْأَةُ, feminine, so الَّتِي."
+      "explanation": "الَّذِي/الَّتِي always match the gender of the noun being described — here that's الْمَرْأَةُ, feminine, so الَّتِي.",
+      "fr": {
+        "title": "L'accord suit le nom",
+        "prompt": "Pourquoi الَّتِي ici, et non الَّذِي ?",
+        "explanation": "الَّذِي/الَّتِي s'accordent toujours en genre avec le nom décrit — ici الْمَرْأَةُ, féminin, donc الَّتِي."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
+          "prompt": "What comes right before يَدْرُسُ (studies)?",
+          "options": [
+            {
+              "label": "الَّذِي",
+              "correct": false
+            },
+            {
+              "label": "Nothing — طَالِبًا is indefinite",
+              "correct": true
+            },
+            {
+              "label": "الَّتِي",
+              "correct": false
+            }
+          ],
+          "explanation": "طَالِبًا has no الـ, so no relative word is used: the description follows it directly.",
+          "_objectId": "gr:relative-clauses",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Qu'est-ce qui vient juste avant يَدْرُسُ (étudie) ?",
+            "explanation": "طَالِبًا n'a pas de الـ, donc pas de relatif : la description le suit directement."
+          },
+          "audioText": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ"
+        },
+        {
+          "prompt": "Which phrase means \"the neighbour (f.) who lives on our street\"?",
+          "options": [
+            {
+              "label": "الْجَارَةُ الَّذِي تَسْكُنُ فِي شَارِعِنَا",
+              "correct": false
+            },
+            {
+              "label": "جَارَةٌ الَّتِي تَسْكُنُ فِي شَارِعِنَا",
+              "correct": false
+            },
+            {
+              "label": "الْجَارَةُ الَّتِي تَسْكُنُ فِي شَارِعِنَا",
+              "correct": true
+            }
+          ],
+          "explanation": "الْجَارَةُ is definite and feminine, so it takes الَّتِي. الَّذِي is masculine, and an indefinite جَارَةٌ would take no relative word at all.",
+          "_objectId": "gr:relative-clauses",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel groupe signifie « la voisine qui habite dans notre rue » ?",
+            "explanation": "الْجَارَةُ est défini et féminin, donc il prend الَّتِي. الَّذِي est masculin, et un جَارَةٌ indéfini ne prendrait aucun relatif."
+          },
+          "audioText": "الْجَارَةُ الَّذِي تَسْكُنُ فِي شَارِعِنَا، جَارَةٌ الَّتِي تَسْكُنُ فِي شَارِعِنَا، الْجَارَةُ الَّتِي تَسْكُنُ فِي شَارِعِنَا"
+        },
+        {
+          "arabicPrompt": "الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي",
+          "prompt": "There is no noun before الَّتِي. What does it mean here?",
+          "options": [
+            {
+              "label": "the one who",
+              "correct": true
+            },
+            {
+              "label": "which",
+              "correct": false
+            },
+            {
+              "label": "this",
+              "correct": false
+            }
+          ],
+          "explanation": "Standing alone, الَّتِي means \"the one (f.) who\": \"the one who is speaking now is my sister\".",
+          "_objectId": "gr:relative-clauses",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Aucun nom ne précède الَّتِي. Que signifie-t-il ici ?",
+            "explanation": "Seul, الَّتِي signifie « celle qui » : « celle qui parle maintenant est ma sœur »."
+          },
+          "audioText": "الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي"
+        }
+      ]
     },
     {
       "type": "complete",
-      "title": "You can build your first relative clauses",
-      "message": "Definite noun + الَّذِي/الَّتِي + a clause describing it, or indefinite noun + the clause with no pronoun at all — the two shapes that cover most everyday descriptions. Descriptions of an object (\"the book that I read\") are still ahead.",
-      "finishLabel": "Finish"
+      "title": "Your first relative clauses",
+      "message": "A definite noun + الَّذِي/الَّتِي + its description; an indefinite noun + the description with no relative word; and الَّذِي/الَّتِي standing alone as \"the one who\". Next: when the noun is the object, and groups of people.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Vos premières relatives",
+        "message": "Un nom défini + الَّذِي/الَّتِي + sa description ; un nom indéfini + la description sans relatif ; et الَّذِي/الَّتِي seuls, au sens de « celui qui ». Ensuite : quand le nom est le complément, et les groupes de personnes.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

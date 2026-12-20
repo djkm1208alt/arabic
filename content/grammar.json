@@ -157,7 +157,13 @@
       "txt:gram-poss-her-bag",
       "txt:gram-poss-our-house",
       "txt:gram-poss-your-book-pl",
-      "txt:gram-poss-their-school"
+      "txt:gram-poss-their-school",
+      "txt:gram-poss-our-car",
+      "txt:gram-poss-their-teacher",
+      "txt:gram-poss-our-mosque",
+      "txt:gram-poss-our-religion",
+      "txt:gram-poss-your-mushaf",
+      "txt:gram-poss-their-imam"
     ],
     "commonErrors": [
       "Adding الـ to a possessed noun: الْكِتَابِي.",
@@ -658,7 +664,7 @@
     "kind": "grammar",
     "name": "Relative clauses (الَّذِي / الَّتِي)",
     "level": "B1",
-    "rule": "الَّذِي (masculine) and الَّتِي (feminine) mean \"who / which / that\" and introduce a relative clause — but only after a DEFINITE antecedent. الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ (\"the man who traveled to the city\") is definite (الرَّجُلُ carries الـ), so الَّذِي is required. Drop the antecedent's الـ and الَّذِي disappears too: رَجُلٌ سَافَرَ إِلَى الْمَدِينَةِ (\"a man [who] traveled to the city\") — Arabic doesn't mark an indefinite relative clause with any pronoun at all; the clause just follows the noun directly. الَّذِي/الَّتِي agree with the antecedent's gender, never the clause's own internal grammar — الَّتِي is chosen because الْمَرْأَةُ (the woman) is feminine, whatever gender the verb after it happens to be. The clause that follows — جملة الصلة — has no case role of its own; that's a fuller idea only formally parsed much later (C1), mentioned here just so the term isn't left unexplained. SUBJECT-relative clauses need nothing extra: الرَّجُلُ الَّذِي سَافَرَ..., \"the man who [he] traveled...\" — the verb's built-in subject already is the antecedent. OBJECT-relative clauses, where the antecedent is the clause's OBJECT instead, need an extra resumptive pronoun suffix on the clause's verb, pointing back at the antecedent — the same attached-pronoun suffixes gr:attached-possessive and إنّ's family (gr:inna-sisters) already use: الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ (\"the book that I read is beautiful\") — قَرَأْتُ alone would mean \"I read [something unspecified]\"; the ـهُ on the end makes it \"I read it,\" resuming الْكِتَابُ. الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ (\"the woman that I saw is happy\") does the same with ـهَا. Both الَّذِي and الَّتِي are strictly singular — a PLURAL, human antecedent needs its own pronoun: الَّذِينَ (masculine plural) and اللَّاتِي (feminine plural). Both apply gr:noun-number's already-taught sound-plural patterns to already-known singulars: الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ (\"the teachers who are at school are busy,\" مُعَلِّم → مُعَلِّمُونَ) and الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ (\"the [female] teachers who are at school are busy,\" مُعَلِّمَة → مُعَلِّمَاتٌ). A non-human plural still takes singular-feminine الَّتِي, unchanged from gr:noun-number's own rule — الَّذِينَ/اللَّاتِي are for PEOPLE specifically. Arabic also has DUAL relative pronouns (اللَّذَانِ/اللَّذَيْنِ and feminine counterparts, themselves case-inflected) — rare enough at this level to name here and leave for later, the same way Form IX stayed past B1.",
+    "rule": "الَّذِي (masculine) and الَّتِي (feminine) mean \"who / which / that\" and introduce a relative clause. When a noun comes before them, that noun is DEFINITE: الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ (\"the man who traveled to the city\") — الرَّجُلُ carries الـ, so الَّذِي is required. Drop the noun's الـ and الَّذِي disappears too: رَجُلٌ سَافَرَ إِلَى الْمَدِينَةِ (\"a man [who] traveled to the city\") — Arabic marks an indefinite relative clause with no pronoun at all; the clause just follows the noun directly. They can also stand alone, with no noun before them, meaning \"the one who\": الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي (\"the one who is speaking now is my sister\"), and in the Qur'an تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ (\"Blessed is the One in whose hand is the dominion,\" 67:1). الَّذِي/الَّتِي agree with the noun they describe, never with the clause's own internal grammar — الَّتِي is chosen because الْمَرْأَةُ (the woman) is feminine, whatever gender the verb after it happens to be. The clause that follows — جملة الصلة — has no case role of its own; that is parsed formally much later (C1), mentioned here just so the term isn't left unexplained. SUBJECT-relative clauses need nothing extra: الرَّجُلُ الَّذِي سَافَرَ..., \"the man who [he] traveled...\" — the verb's built-in subject already is the noun described. When the noun is the clause's OBJECT, a pronoun on the verb points back to it (gr:relative-resumptive); a plural, human noun takes الَّذِينَ or اللَّاتِي (gr:relative-plural). Arabic also has DUAL relative pronouns (اللَّذَانِ/اللَّذَيْنِ and feminine counterparts, themselves case-inflected) — rare enough at this level to name here and leave for later, the same way Form IX stayed past B1.",
     "examples": [
       "txt:gram-relclause-safara",
       "txt:gram-relclause-takallamat",
@@ -667,13 +673,22 @@
       "txt:gram-relclause-obj-book",
       "txt:gram-relclause-obj-woman",
       "txt:gram-relclause-pl-teachers-m",
-      "txt:gram-relclause-pl-teachers-f"
+      "txt:gram-relclause-pl-teachers-f",
+      "txt:gram-relclause-train",
+      "txt:gram-relclause-restaurant",
+      "txt:gram-relclause-neighbour",
+      "txt:gram-relclause-indef-friend",
+      "txt:gram-relclause-mosque",
+      "txt:gram-relclause-believer",
+      "txt:gram-relclause-alone-sister",
+      "txt:quran-mulk-1-form6"
     ],
     "commonErrors": [
       "Using الَّذِي/الَّتِي after an indefinite antecedent — رَجُلٌ الَّذِي سَافَرَ is wrong; drop الَّذِي entirely once the antecedent loses its الـ.",
       "Matching الَّذِي/الَّتِي to the wrong gender — they agree with the antecedent noun (الرَّجُلُ → الَّذِي, الْمَرْأَةُ → الَّتِي), not with anything inside the clause that follows.",
-      "Forgetting the resumptive pronoun on an object-relative clause — الْكِتَابُ الَّذِي قَرَأْتُ جَمِيلٌ is incomplete; the verb needs قَرَأْتُهُ, with ـهُ pointing back at الْكِتَابُ.",
-      "Using singular الَّذِي/الَّتِي with a plural, human antecedent — a group of teachers needs الَّذِينَ/اللَّاتِي, not الَّذِي/الَّتِي repeated for each one."
+      "Leaving out the pointing-back pronoun when you write an object-relative clause — in MSA write الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ, with ـهُ pointing back at الْكِتَابُ. (Classical and Qurʾānic Arabic often drops it; that is for reading, not for your own sentences. See gr:relative-resumptive.)",
+      "Using singular الَّذِي/الَّتِي with a plural, human antecedent — a group of teachers needs الَّذِينَ/اللَّاتِي, not الَّذِي/الَّتِي repeated for each one.",
+      "Thinking الَّذِي/الَّتِي always need a noun before them — they can stand alone as \"the one who\": الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي, and in the Qur'an تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ (67:1)."
     ],
     "skills": [
       "grammar",
@@ -687,11 +702,67 @@
     ]
   },
   {
+    "id": "gr:relative-resumptive",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The pointing-back pronoun (الضَّمِير الْعَائِد)",
+    "rule": "The pointing-back pronoun (الضَّمِير الْعَائِد) → ties a relative clause to the noun it describes. When that noun is the clause's OBJECT, the clause's verb carries an attached pronoun pointing back to it — the same endings as on nouns (gr:attached-possessive): الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ (\"the book that I read is beautiful,\" literally \"…that I read it\"); الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ (\"the woman I saw is happy\"). The pronoun agrees with the noun described, not with whoever does the action: ـهُ for الْكِتَاب, ـهَا for الْمَرْأَة, and ـهَا too for a plural of things: الْكُتُبُ الَّتِي قَرَأْتُهَا (\"the books I read\"). It can also sit on a preposition (صَلَّيْنَا فِيهِ, \"we prayed in it\") or on a place word like حَوْلَ, \"around\": الَّذِي بَارَكْنَا حَوْلَهُ (\"[the Farthest Mosque,] whose surroundings We have blessed,\" Qur'an 17:1) — ـهُ on حَوْلَ points back to the mosque. In MSA, and in everything you write, keep the pronoun. Classical and Qurʾānic Arabic often leaves an object pronoun out, so a verse without one is not incomplete: that is for reading, not for your own sentences.",
+    "examples": [
+      "txt:gram-relclause-obj-book",
+      "txt:gram-relclause-obj-woman",
+      "txt:gram-relclause-obj-car",
+      "txt:gram-relclause-obj-books",
+      "txt:gram-relclause-obj-verse",
+      "txt:quran-isra-1-form3"
+    ],
+    "commonErrors": [
+      "Leaving the pronoun off when you write: الْكِتَابُ الَّذِي قَرَأْتُ جَمِيلٌ — in MSA write قَرَأْتُهُ, with ـهُ pointing back at الْكِتَابُ.",
+      "Choosing the pronoun by who did the action instead of by the noun described: الْمَرْأَةُ الَّتِي رَأَيْتُهَا — ـهَا because الْمَرْأَة is feminine, whoever did the seeing.",
+      "Using ـهُمْ for a plural of things: الْكُتُبُ الَّتِي قَرَأْتُهَا — a non-human plural takes ـهَا, like الَّتِي itself."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:relative-clauses",
+      "gr:attached-possessive"
+    ]
+  },
+  {
+    "id": "gr:relative-plural",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Plural relative pronouns (الَّذِينَ / اللَّاتِي)",
+    "rule": "Plural relative pronouns (الَّذِينَ / اللَّاتِي) → \"who\" for a group of people. الَّذِي and الَّتِي are singular; a plural, human noun takes الَّذِينَ (men, or a mixed group) or اللَّاتِي (women only): الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ (\"the teachers who are at school are busy\"); الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ (\"the women teachers who are at school are busy\"). A plural of things still takes singular feminine الَّتِي, following gr:noun-number's agreement rule: الْكُتُبُ الَّتِي قَرَأْتُهَا (\"the books I read\"). Like الَّذِي, الَّذِينَ can stand alone, meaning \"those who\": الَّذِينَ يَسْكُنُونَ فِي الْمَدِينَةِ مَشْغُولُونَ (\"those who live in the city are busy\"); this is very common in the Qur'an. The definite rule still holds: after an indefinite plural, no relative word at all.",
+    "examples": [
+      "txt:gram-relclause-pl-teachers-m",
+      "txt:gram-relclause-pl-teachers-f",
+      "txt:gram-relclause-pl-students",
+      "txt:gram-relclause-pl-mothers",
+      "txt:gram-relclause-pl-believers",
+      "txt:gram-relclause-obj-books"
+    ],
+    "commonErrors": [
+      "Using singular الَّذِي/الَّتِي for a group of people: الطُّلَّابُ الَّذِينَ رَجَعُوا, not الطُّلَّابُ الَّذِي رَجَعُوا.",
+      "Using الَّذِينَ for things: الْكُتُبُ الَّتِي قَرَأْتُهَا — الَّذِينَ and اللَّاتِي are for people only.",
+      "Using الَّذِينَ for a group of women: الْأُمَّهَاتُ اللَّاتِي فِي الْحَدِيقَةِ — a group of women takes اللَّاتِي."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:relative-clauses",
+      "gr:noun-number"
+    ]
+  },
+  {
     "id": "gr:inna-sisters",
     "kind": "grammar",
     "name": "إنّ وأخواتها (Inna and Its Sisters)",
     "level": "B1",
-    "rule": "إنّ وأخواتها (\"inna and its sisters\") is a family of particles that enters a nominal sentence and shifts one side's case — the mirror image of كَانَ (gr:kana). Where كَانَ leaves the subject nominative and pushes the predicate to accusative, إنّ's family does the reverse: it pushes the subject (اِسْم إِنَّ) to accusative and leaves the predicate (خَبَر إِنَّ) nominative. الْبَيْتُ كَبِيرٌ (\"the house is big\") → إِنَّ الْبَيْتَ كَبِيرٌ (\"indeed the house is big\") — الْبَيْتُ's ـُ becomes ـَ; كَبِيرٌ stays exactly as it was. إِنَّ opens a sentence for emphasis (\"indeed / truly\") and is the family's namesake and most frequent member. أَنَّ subordinates a nominal clause as \"that\" after a verb of saying, hearing, or knowing: سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ (\"I heard that the weather is beautiful today\") — أَنَّ's own subject-clause still obeys the same accusative-subject rule. أَنَّ is not to be confused with أَنْ, the unrelated subjunctive \"to\" that subordinates a following verb instead of a nominal clause — a separate B1 topic. لِأَنَّ (\"because\"), already known since A1, is transparently لِ + أَنَّ and governs the same accusative-subject rule: هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ (\"she is happy because the weather is warm\"). كَأَنَّ (\"as if\") makes a comparison: كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ (\"it's as if the weather is cold today\"). لٰكِنَّ is the HEAVY \"but\" — a real sister of إنّ, shifting the following noun to accusative: الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ (\"the house is big, but the garden is small\"); it is a distinct word from the already-known LIGHT لَكِنْ, which does not shift case at all. لَعَلَّ (\"perhaps\") expresses hope or expectation: لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا (\"perhaps the weather will be beautiful tomorrow\"). لَيْتَ (\"would that / I wish\") expresses an irrealis wish, usually for something unlikely or unattainable, not an ordinary polite request: لَيْتَ الطَّقْسَ دَافِئٌ (\"would that the weather were warm\"). That completes all ten traditionally-listed sisters by name, seven of them (إِنَّ, أَنَّ, لِأَنَّ, كَأَنَّ, لٰكِنَّ, لَعَلَّ, لَيْتَ) with a full worked example here. Instead of a following noun, any sister of إنّ can take an attached pronoun suffix directly as its subject — the exact same possessive suffixes already taught in gr:attached-possessive (ـهُ his/him/it, ـهَا her/it, ـكَ your m., ـكِ your f.), just attaching to the particle itself instead of to a noun: إِنَّهُ سَعِيدٌ (\"indeed he is happy\") attaches ـهُ straight onto إِنَّ, playing the same role a following noun's accusative form would; سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\") attaches ـهَا to أَنَّ; هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") shows the same mechanic on لِأَنَّ. The 1st-person suffix is irregular after إنّ's family — إِنَّ + ي surfaces as إِنِّي, not the \"expected\" إِنَّنِي — flagged here as a heads-up, not taught as its own rule yet.",
+    "rule": "إنّ وأخواتها (\"inna and its sisters\") is a family of particles that enters a nominal sentence and shifts one side's case — the mirror image of كَانَ (gr:kana). Where كَانَ leaves the subject nominative and pushes the predicate to accusative, إنّ's family does the reverse: it pushes the subject (اِسْم إِنَّ) to accusative and leaves the predicate (خَبَر إِنَّ) nominative. الْبَيْتُ كَبِيرٌ (\"the house is big\") → إِنَّ الْبَيْتَ كَبِيرٌ (\"indeed the house is big\") — الْبَيْتُ's ـُ becomes ـَ; كَبِيرٌ stays exactly as it was. إِنَّ opens a sentence for emphasis (\"indeed / truly\") and is the family's namesake and most frequent member. أَنَّ subordinates a nominal clause as \"that\" after a verb of knowing, hearing, seeing or thinking: سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ (\"I heard that the weather is beautiful today\") — أَنَّ's own subject-clause still obeys the same accusative-subject rule. After قَالَ (\"to say\") and its forms, though, the sentence that is said keeps إِنَّ, never أَنَّ: قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ (\"the teacher said that the exam is easy\"). أَنَّ is not to be confused with أَنْ, the unrelated subjunctive \"to\" that subordinates a following verb instead of a nominal clause — a separate topic, taught at B2. لِأَنَّ (\"because\"), already known since A1, is transparently لِ + أَنَّ and governs the same accusative-subject rule: هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ (\"she is happy because the weather is warm\"). كَأَنَّ (\"as if\") makes a comparison: كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ (\"it's as if the weather is cold today\"). لٰكِنَّ is the HEAVY \"but\" — a real sister of إنّ, shifting the following noun to accusative: الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ (\"the house is big, but the garden is small\"); it is a distinct word from the already-known LIGHT لَكِنْ, which does not shift case at all. لَعَلَّ (\"perhaps\") expresses hope or expectation: لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا (\"perhaps the weather will be beautiful tomorrow\"). لَيْتَ (\"would that / I wish\") expresses an irrealis wish, usually for something unlikely or unattainable, not an ordinary polite request: لَيْتَ الطَّقْسَ دَافِئٌ (\"would that the weather were warm\"). That completes the six traditional sisters — إِنَّ, أَنَّ, كَأَنَّ, لٰكِنَّ, لَيْتَ and لَعَلَّ — each with a worked example here, plus لِأَنَّ, which is not a seventh sister but لِ + أَنَّ. Instead of a following noun, any sister of إنّ can take an attached pronoun suffix directly as its subject — the exact same possessive suffixes already taught in gr:attached-possessive (ـهُ his/him/it, ـهَا her/it, ـكَ your m., ـكِ your f.), just attaching to the particle itself instead of to a noun: إِنَّهُ سَعِيدٌ (\"indeed he is happy\") attaches ـهُ straight onto إِنَّ, playing the same role a following noun's accusative form would; سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\") attaches ـهَا to أَنَّ; هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") shows the same mechanic on لِأَنَّ. With \"I\" and \"we\", two forms are both correct: إِنِّي or إِنَّنِي (\"indeed I\"), إِنَّا or إِنَّنَا (\"indeed we\"); likewise لٰكِنِّي or لٰكِنَّنِي, and لَعَلِّي or لَعَلَّنِي. لَيْتَ almost always keeps the ن: لَيْتَنِي (\"if only I\").",
     "examples": [
       "txt:gram-inna-weather",
       "txt:gram-anna-heard-weather",
@@ -705,12 +776,13 @@
       "txt:gram-liannahu-happy-home"
     ],
     "commonErrors": [
-      "Leaving the subject after any sister of إنّ in the nominative — إِنَّ الْبَيْتُ كَبِيرٌ is wrong; the noun right after any of the ten sisters must take the accusative ending, exactly the reverse of what a learner's كَانَ instinct expects.",
+      "Leaving the subject after any sister of إنّ in the nominative — إِنَّ الْبَيْتُ كَبِيرٌ is wrong; the noun right after any of the six sisters (and after لِأَنَّ) must take the accusative ending, exactly the reverse of what a learner's كَانَ instinct expects.",
       "Confusing أَنَّ (\"that,\" subordinates a nominal clause) with أَنْ (the subjunctive \"to,\" subordinates a following verb) — the two are unrelated words that transliterate almost identically.",
       "Confusing لِأَنَّ/لٰكِنَّ (heavy, case-marking \"because\"/\"but\") with لَكِنْ (light \"but,\" no shadda, does not shift case) — different words, different jobs, only superficially similar in shape.",
       "Treating إنّ's case-shift as optional or stylistic — like كَانَ, it is a grammatical requirement of the particle, not emphasis added on top of an unchanged sentence.",
       "Treating لَيْتَ's wish as an ordinary request or hope — لَيْتَ specifically marks something unlikely or impossible (an irrealis wish), which is why it reads differently from لَعَلَّ's more realistic \"perhaps.\"",
-      "Expecting a following noun after every sister of إنّ and treating the attached pronoun as optional — when no noun is stated, the pronoun suffix IS the subject, not something left out."
+      "Expecting a following noun after every sister of إنّ and treating the attached pronoun as optional — when no noun is stated, the pronoun suffix IS the subject, not something left out.",
+      "Writing قَالَ أَنَّ…: after قَالَ (\"to say\") the sentence said keeps إِنَّ — قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ, never قَالَ الْمُعَلِّمُ أَنَّ…."
     ],
     "skills": [
       "grammar",

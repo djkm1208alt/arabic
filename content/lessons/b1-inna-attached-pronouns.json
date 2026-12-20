@@ -11,9 +11,9 @@
       "type": "explain",
       "title": "A pronoun instead of a noun",
       "body": [
-        "Every sister of إنّ needs a subject right after it — so far you've only seen a full noun in that spot. But the subject can just as easily be a pronoun, attached directly to the particle. It's not a new set of endings: it's the exact same possessive suffixes you already know from gr:attached-possessive — ـهُ (his/him/it), ـهَا (her/it), ـكَ (your, m.), ـكِ (your, f.) — just landing on a particle instead of a noun.",
+        "Every sister of إنّ needs a subject right after it — so far you've only seen a full noun in that spot. But the subject can just as easily be a pronoun, attached directly to the particle. It's not a new set of endings: it's the exact same possessive endings you already know from nouns — ـهُ (his/him/it), ـهَا (her/it), ـكَ (your, m.), ـكِ (your, f.) — just landing on a particle instead of a noun.",
         "إِنَّهُ سَعِيدٌ (\"indeed he is happy\") attaches ـهُ straight onto إِنَّ, doing the same job a following noun's accusative form would. سَمِعْتُ أَنَّهَا سَعِيدَةٌ (\"I heard that she is happy\") attaches ـهَا to أَنَّ instead — same mechanic, different sister.",
-        "The mechanic works identically on every one of the ten sisters, not just إِنَّ and أَنَّ: هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") attaches ـهُ to لِأَنَّ. One irregularity worth flagging for later: the 1st-person suffix doesn't attach the expected way here — إِنَّ + ي actually surfaces as إِنِّي, not إِنَّنِي — but that's a detail for another day, not something this lesson asks you to produce."
+        "The mechanic works the same on every sister, not just إِنَّ and أَنَّ: هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ (\"he is happy because he is at home\") attaches ـهُ to لِأَنَّ. With \"I\" and \"we\", two forms are both correct: إِنِّي or إِنَّنِي (\"indeed I\"), and إِنَّا or إِنَّنَا (\"indeed we\")."
       ],
       "previewSymbols": ["إِنَّهُ", "أَنَّهَا", "لِأَنَّهُ"],
       "previewAudio": true
@@ -48,7 +48,7 @@
         { "label": "Nowhere — this is the first time ـهَا has appeared", "correct": false },
         { "label": "Only on verbs, never on nouns", "correct": false }
       ],
-      "explanation": "ـهَا is the same \"her\" suffix from gr:attached-possessive (بَيْتُهَا, \"her house\") — here it attaches to أَنَّ instead of a noun, but it's the identical suffix doing an analogous job."
+      "explanation": "ـهَا is the same \"her\" ending you know from nouns (بَيْتُهَا, \"her house\") — here it attaches to أَنَّ instead of a noun, but it's the identical suffix doing an analogous job."
     },
     {
       "type": "practice-choice",
@@ -57,7 +57,7 @@
       "audioText": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
       "prompt": "لِأَنَّهُ shows the attached-pronoun mechanic on a sister other than إِنَّ or أَنَّ. What does that tell you?",
       "options": [
-        { "label": "The mechanic applies to all ten sisters of إنّ, not just two of them", "correct": true },
+        { "label": "The mechanic applies to every sister of إنّ, not just two of them", "correct": true },
         { "label": "لِأَنَّ is a special exception that behaves differently from the rest", "correct": false },
         { "label": "Only sisters that mean \"that\" can take a pronoun", "correct": false }
       ],
@@ -66,7 +66,7 @@
     {
       "type": "complete",
       "title": "إنّ's family, fully covered",
-      "message": "A following noun or an attached pronoun — either can be the subject of any sister of إنّ, and both take the same accusative role. Object-relative clauses and joining ideas into paragraphs are still ahead for this unit.",
+      "message": "A following noun or an attached pronoun — either can be the subject of any sister of إنّ, and both take the same accusative role. Next, everything in this unit joined into one connected story.",
       "finishLabel": "Finish"
     }
   ]
