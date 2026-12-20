@@ -23,7 +23,9 @@
     "txt:gram-relclause-mosque",
     "txt:gram-relclause-believer",
     "txt:gram-relclause-alone-sister",
-    "txt:quran-mulk-1-form6"
+    "txt:quran-mulk-1-form6",
+    "txt:quran-kahf-1-relative",
+    "txt:quran-alaq-1-relative"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -122,6 +124,18 @@
           "arabic": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
           "translit": "tabāraka lladhī bi-yadihi l-mulku wa-huwa ʿalā kulli shayʾin qadīrun",
           "english": "Blessed is the One in whose hand is the dominion, and He has power over all things. (Qur'an 67:1)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ",
+          "translit": "al-ḥamdu li-llāhi lladhī anzala ʿalā ʿabdihi l-kitāba",
+          "english": "Praise is God's, the One who sent the Book down to His servant (Qur'an 18:1)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+          "translit": "iqraʾ bi-smi rabbika lladhī khalaqa",
+          "english": "Read in your Lord's name — the One who created. (Qur'an 96:1; الَّذِي describes رَبِّكَ)",
           "emphasisTag": "quranic"
         }
       ]

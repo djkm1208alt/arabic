@@ -1,6 +1,6 @@
 # M28-B11 — B1 Unit 2 expansion: Relative Clauses & Longer Sentences, deeper, with exams and the dual-track layer
 
-**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A is built on `claude/m28b11-b1-u2-expansion-a` (§9 lists what changed while building it); PR B follows. **Verses (§5.3) are held:** none is built until the user has checked it, against a muṣḥaf or against quran.com from the links in §5.3.
+**Status:** Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). PR A is built on `claude/m28b11-b1-u2-expansion-a` (§9 lists what changed while building it), with its six verses checked by the user; PR B follows. **The remaining verses (§5.3) are held:** none is built until the user has checked it, against a muṣḥaf or against quran.com from the links in §5.3.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u2`, which shipped in M21 batches 13–19 ([m21b13](m21b13_b1_relative_clauses_scope.md), [m21b14](m21b14_b1_inna_wa_akhawatuha_scope.md), [m21b15](m21b15_b1_inna_sisters_complete_scope.md), [m21b16](m21b16_b1_inna_attached_pronouns_scope.md), [m21b17](m21b17_b1_relative_clauses_complete_scope.md), [m21b18](m21b18_b1_paragraphs_scope.md), [m21b19](m21b19_b1_attached_possessive_plural_scope.md)). It follows the pattern of [m28b9_b1_u1_derived_forms_expansion_scope.md](m28b9_b1_u1_derived_forms_expansion_scope.md), which did the same for `b1-u1`. It reuses all the m28 machinery: the payload selector, per-track `variants`, track-tagged reading items, the dual-label convention, `cloze`/`match`/`build`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -315,8 +315,8 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 5. The checkpoint.
 
 **PR A as built (2026-12-20).** Differences from the plan above:
-- **The six PR A verses are held.** 1:7, 18:1, 106:4, 30:30, 109:6 and 96:1 are not in PR A, because the user has not checked them yet. Until they are, the Quranic variants use devotional sentences that are not verses, plus 67:1 and 17:1, which were already checked. Each verse joins once it is checked.
-- **No new lexemes.** The §5.2 words are needed only by the held verses, so they arrive with those verses.
+- **The six PR A verses are in, once checked.** The user checked 1:7, 18:1, 106:4, 30:30, 109:6 and 96:1 on 2026-12-20, in learner script as listed in §5.3. Each is a Quranic-track text and grammar example and a reading item: 109:6 and 106:4 in lesson 1, 18:1 and 96:1 in lesson 2, 1:7 and 30:30 in lesson 3. 109:6 and 1:7 also carry the Quranic choice questions in lessons 1 and 3. No verse is cut into build tiles or a gap.
+- **No new lexemes.** The verses' words (رَبّ, نَاس, …) are read in context. The §5.2 lexemes come with PR B, where the remaining verses use them as objectives.
 - **19 new texts:** 6 possessive and 13 relative-clause sentences, each tagged general, quranic or both. Their `source` is `m20`, since the validator accepts only m8, m11 and m20.
 - **One correct order per build.** A relative-clause sentence has a single natural order, so the builds carry no `acceptedOrders`.
 - **Lesson 7 named a raw id in learner text.** "from gr:attached-possessive" appeared twice; both are fixed. A QA check now walks every `b1-u2` lesson on each track and fails if learner-facing text names an id.

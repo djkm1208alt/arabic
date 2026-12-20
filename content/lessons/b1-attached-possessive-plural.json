@@ -19,7 +19,9 @@
     "txt:gram-poss-our-mosque",
     "txt:gram-poss-our-religion",
     "txt:gram-poss-your-mushaf",
-    "txt:gram-poss-their-imam"
+    "txt:gram-poss-their-imam",
+    "txt:quran-kafirun-6-possessive",
+    "txt:quran-quraysh-4-possessive"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -113,6 +115,18 @@
           "translit": "imāmuhum fī l-miḥrābi",
           "english": "Their imam is in the prayer niche.",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+          "translit": "lakum dīnukum wa-liya dīni",
+          "english": "Yours is your religion, and mine is my religion. (Qur'an 109:6; دِينِ is دِينِي with its ي dropped at the verse's end)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
+          "translit": "alladhī aṭʿamahum min jūʿin wa-āmanahum min khawfin",
+          "english": "[the Lord of this House,] who fed them when they were hungry and kept them safe from fear (Qur'an 106:4)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -158,28 +172,28 @@
             "audioText": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ"
           },
           "quranic": {
-            "arabicPrompt": "إِمَامُهُمْ فِي الْمِحْرَابِ",
-            "prompt": "Whose imam is in the prayer niche?",
+            "arabicPrompt": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "prompt": "In this verse, whose religion is دِينُكُمْ?",
             "options": [
               {
-                "label": "Our imam",
+                "label": "Ours",
                 "correct": false
               },
               {
-                "label": "Their imam",
+                "label": "Yours, said to several people",
                 "correct": true
               },
               {
-                "label": "Your imam",
+                "label": "Theirs",
                 "correct": false
               }
             ],
-            "explanation": "ـهُمْ is \"their\": إِمَامُهُمْ, \"their imam\". \"Our imam\" would be إِمَامُنَا, and \"your imam\" (to several people) إِمَامُكُمْ.",
+            "explanation": "ـكُمْ is \"your\", said to several people: دِينُكُمْ, \"your religion\" (Qur'an 109:6). \"Our religion\" would be دِينُنَا, and \"their religion\" دِينُهُمْ. At the verse's end, دِينِ is دِينِي, \"my religion\", with its ي dropped.",
             "fr": {
-              "prompt": "L'imam de qui est dans le mihrab ?",
-              "explanation": "ـهُمْ, c'est « leur » : إِمَامُهُمْ, « leur imam ». « Notre imam » serait إِمَامُنَا, et « votre imam » (à plusieurs) إِمَامُكُمْ."
+              "prompt": "Dans ce verset, la religion de qui est دِينُكُمْ ?",
+              "explanation": "ـكُمْ, c'est « votre », dit à plusieurs personnes : دِينُكُمْ, « votre religion » (Coran 109:6). « Notre religion » serait دِينُنَا, et « leur religion » دِينُهُمْ. À la fin du verset, دِينِ est دِينِي, « ma religion », dont le ي tombe."
             },
-            "audioText": "إِمَامُهُمْ فِي الْمِحْرَابِ"
+            "audioText": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ"
           },
           "both": {
             "arabicPrompt": "مَسْجِدُنَا قَرِيبٌ",

@@ -26,7 +26,9 @@
     "txt:gram-relclause-pl-students",
     "txt:gram-relclause-pl-mothers",
     "txt:gram-relclause-pl-believers",
-    "txt:quran-isra-1-form3"
+    "txt:quran-isra-1-form3",
+    "txt:quran-fatihah-7-relative",
+    "txt:quran-rum-30-relative"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -126,6 +128,18 @@
           "translit": "alladhī bāraknā ḥawlahu",
           "english": "[the Farthest Mosque,] whose surroundings We have blessed (Qur'an 17:1)",
           "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "translit": "ṣirāṭa lladhīna anʿamta ʿalayhim",
+          "english": "the path of those You have shown favour to (Qur'an 1:7)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا",
+          "translit": "fiṭrata llāhi llatī faṭara n-nāsa ʿalayhā",
+          "english": "God's natural pattern, the one He made people upon (Qur'an 30:30; the muṣḥaf spells فِطْرَة with an open ت here)",
+          "emphasisTag": "quranic"
         }
       ]
     },
@@ -171,28 +185,28 @@
             "audioText": "السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي كَبِيرَةٌ"
           },
           "quranic": {
-            "arabicPrompt": "الَّذِي بَارَكْنَا حَوْلَهُ",
-            "prompt": "What is the ـهُ on حَوْلَهُ (around it)?",
+            "arabicPrompt": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+            "prompt": "What does ـهِمْ on عَلَيْهِمْ point back to?",
             "options": [
               {
-                "label": "A pointing-back pronoun, standing for the place الَّذِي describes",
+                "label": "الَّذِينَ — those You favoured",
                 "correct": true
               },
               {
-                "label": "A past-tense ending",
+                "label": "صِرَاطَ — the path",
                 "correct": false
               },
               {
-                "label": "The word \"he\", as the subject",
+                "label": "Nothing — it is a past-tense ending",
                 "correct": false
               }
             ],
-            "explanation": "ـهُ points back to the noun الَّذِي describes — in 17:1, the Farthest Mosque, named just before. Here it sits on حَوْلَ, \"around\", a word of place: \"which We blessed around it\", that is, \"whose surroundings We have blessed\".",
+            "explanation": "ـهِمْ points back to الَّذِينَ: \"those You favoured\" is literally \"those You favoured — on them\" (Qur'an 1:7). It is ـهُمْ, which becomes ـهِمْ after the ي of عَلَيْ-.",
             "fr": {
-              "prompt": "Qu'est-ce que le ـهُ de حَوْلَهُ (autour de lui) ?",
-              "explanation": "ـهُ renvoie au nom que décrit الَّذِي — en 17:1, la Mosquée la plus éloignée, nommée juste avant. Il se place ici sur حَوْلَ, « autour », un mot de lieu : « que Nous avons béni autour de lui », c'est-à-dire « dont Nous avons béni les alentours »."
+              "prompt": "À quoi renvoie ـهِمْ dans عَلَيْهِمْ ?",
+              "explanation": "ـهِمْ renvoie à الَّذِينَ : « ceux que Tu as comblés » se dit littéralement « ceux que Tu as comblés — sur eux » (Coran 1:7). C'est ـهُمْ, qui devient ـهِمْ après le ي de عَلَيْ-."
             },
-            "audioText": "الَّذِي بَارَكْنَا حَوْلَهُ"
+            "audioText": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ"
           },
           "both": {
             "arabicPrompt": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
