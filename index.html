@@ -716,9 +716,30 @@
         opacity: 0.6;
     }
     .level-card.active { opacity: 1; border-color: var(--accent); }
-    .level-code { font-family: var(--font-ui); font-weight: 700; font-size: 15px; color: var(--accent); }
-    .level-title { font-weight: 700; margin: 4px 0; font-size: 14.5px; }
-    .level-desc { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 10px; line-height: 1.4; }
+    .level-code { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 15px; color: var(--accent); }
+    .level-title { display: block; font-weight: 700; margin: 4px 0; font-size: 14.5px; }
+    .level-desc { display: block; font-size: 12.5px; color: var(--ink-soft); margin: 0 0 10px; line-height: 1.4; }
+    /* A level card with units below is a button that jumps to them
+       (jumpToLearnLevel). Reset the button chrome so it looks like the card. */
+    button.level-card-jump {
+        width: 100%;
+        min-height: 44px;
+        font: inherit;
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    button.level-card-jump:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .level-jump-hint {
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+    }
+    .level-heading:focus { outline: none; }
+    .level-heading:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
     .badge {
         display: inline-block;
@@ -1419,6 +1440,44 @@
     .reading-card-audio { margin-top: 4px; }
     .reading-reveal-btn { padding: 8px 14px; font-size: 12.5px; }
 
+    /* Sentence- and paragraph-length reading items: one full-width line per
+       item, stacked, instead of the narrow grid cells sized for single
+       letters/words. The Arabic runs right-to-left across the whole card;
+       the transliteration sits below it, left-to-right, at a size and line
+       height meant for reading a whole passage. renderReadingPracticeStep
+       picks this layout per step (see READING_LINE_MIN_WORDS). */
+    .reading-grid.reading-lines { grid-template-columns: 1fr; gap: 14px; }
+    .reading-lines .reading-card {
+        align-items: stretch;
+        text-align: start;
+        gap: 10px;
+        padding: 18px 20px;
+    }
+    .reading-lines .reading-card-ar {
+        font-size: 27px;
+        line-height: 2;
+        text-align: right;
+    }
+    .reading-lines .reading-card-translit {
+        font-size: 15.5px;
+        line-height: 1.65;
+        text-align: left;
+        padding-top: 10px;
+        border-top: 1px dashed var(--panel-border);
+    }
+    [data-theme="light"] .reading-lines .reading-card-translit { color: #5c564b; }
+    .reading-lines .reading-card-audio { margin-top: 0; }
+    .reading-lines .reading-card-audio .audio-control { justify-content: flex-start; margin: 0; }
+    .reading-lines .reading-reveal-btn { align-self: flex-start; }
+    .reading-lines .reading-card-en {
+        margin-top: 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+        text-align: left;
+        border-radius: 10px;
+        padding: 8px 12px;
+    }
+
     /* ---------- Reusable audio control (Listen / Slower) ---------- */
     .audio-control {
         display: flex;
@@ -1519,6 +1578,9 @@
     @media (max-width: 560px) {
         .reading-card-ar { font-size: 24px; }
         .pronounce-card .reading-card-ar { font-size: 32px; }
+        .reading-lines .reading-card { padding: 16px 14px; }
+        .reading-lines .reading-card-ar { font-size: 23px; line-height: 1.95; }
+        .reading-lines .reading-card-translit { font-size: 15px; }
         .audio-btn { font-size: 12.5px; padding: 9px 13px; }
     }
 
@@ -11427,18 +11489,30 @@ function renderLearn() {
         (sug.cta ? `<button class="pill placement-cta" onclick="${sug.cta.onclick}">${sug.cta.label}</button>` : "");
     levelWrap.appendChild(banner);
 
-    // level ladder cards
+    // level ladder cards — each one with units below jumps to that level's
+    // section of the unit list (jumpToLearnLevel), so the learner doesn't
+    // scroll past every earlier level by hand.
+    const levelsWithUnits = new Set(CURRICULUM.units.map(u => u.level));
     const grid = document.createElement("div");
     grid.className = "level-grid";
     CURRICULUM.levels.forEach(lvl => {
-        const card = document.createElement("div");
-        card.className = "level-card" + (lvl.status === "available" ? " active" : "");
+        const jumpable = levelsWithUnits.has(lvl.id);
+        const statusText = lvl.status === "available" ? "Available" : "In development";
+        const card = document.createElement(jumpable ? "button" : "div");
+        card.className = "level-card" + (lvl.status === "available" ? " active" : "") + (jumpable ? " level-card-jump" : "");
         card.innerHTML = `
-            <div class="level-code">${lvl.id}</div>
-            <div class="level-title">${levelName(lvl.id)}</div>
-            <p class="level-desc">${(LEVELS.find(x => x.id === lvl.id) || {}).blurb || ""}</p>
-            <span class="badge ${lvl.status === "available" ? "badge-available" : "badge-upcoming"}">${lvl.status === "available" ? "Available" : "In development"}</span>
+            <span class="level-code">${lvl.id}</span>
+            <span class="level-title">${levelName(lvl.id)}</span>
+            <span class="level-desc">${(LEVELS.find(x => x.id === lvl.id) || {}).blurb || ""}</span>
+            <span class="badge ${lvl.status === "available" ? "badge-available" : "badge-upcoming"}">${statusText}</span>
+            ${jumpable ? `<span class="level-jump-hint" aria-hidden="true">Go to units ↓</span>` : ""}
         `;
+        if (jumpable) {
+            card.type = "button";
+            const name = levelName(lvl.id);   // "A1 · Beginner", but "Pre-A1 · …" for A0
+            card.setAttribute("aria-label", `${name.startsWith(lvl.id) ? name : `${lvl.id} ${name}`} (${statusText}): go to its units`);
+            card.addEventListener("click", () => jumpToLearnLevel(lvl.id));
+        }
         grid.appendChild(card);
     });
     levelWrap.appendChild(grid);
@@ -11451,6 +11525,8 @@ function renderLearn() {
         if (!units.length) return;
         const heading = document.createElement("div");
         heading.className = "level-heading";
+        heading.id = learnLevelHeadingId(levelId);
+        heading.tabIndex = -1;   // focus target for jumpToLearnLevel
         heading.textContent = levelName(levelId);
         unitWrap.appendChild(heading);
 
@@ -11510,6 +11586,24 @@ function renderLearn() {
             unitWrap.appendChild(unitEl);
         });
     });
+}
+
+function learnLevelHeadingId(levelId) {
+    return "learn-level-" + String(levelId).toLowerCase();
+}
+
+// Scroll the Learn unit list to a level's section and move focus there, so a
+// keyboard or screen-reader user lands where a sighted tap lands. Leaves room
+// for the sticky .main-nav (same offset setView uses for the lesson runner).
+function jumpToLearnLevel(levelId) {
+    const heading = document.getElementById(learnLevelHeadingId(levelId));
+    if (!heading) return;
+    const nav = document.getElementById("mainNav");
+    const navSpace = nav ? nav.getBoundingClientRect().height + 20 : 0;
+    const top = Math.max(0, heading.getBoundingClientRect().top + window.scrollY - navSpace);
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    heading.focus({ preventScroll: true });
 }
 
 function toggleLessonComplete(lessonId) {
@@ -13243,16 +13337,27 @@ function renderStrokeGuidePhase(step, body, letter, example) {
    English meaning hidden behind a "Show meaning" tap so the
    learner reads the Arabic first.
    ============================================================ */
+// A reading-practice step whose longest item has at least this many words is
+// sentence/paragraph text: it lays out as full-width lines (.reading-lines)
+// rather than the compact grid sized for letters, syllables and short words.
+const READING_LINE_MIN_WORDS = 4;
+function readingItemWordCount(item) {
+    const s = String((item && item.arabic) || "").trim();
+    return s ? s.split(/\s+/).length : 0;
+}
+
 function renderReadingPracticeStep(step, body) {
     body.innerHTML = `<h3 class="lesson-step-title">${step.title}</h3><p class="lesson-step-text">${step.intro || ""}</p>`;
+    const items = filterByEmphasis(step.items);
+    const asLines = items.some(item => readingItemWordCount(item) >= READING_LINE_MIN_WORDS);
     const grid = document.createElement("div");
-    grid.className = "reading-grid";
-    filterByEmphasis(step.items).forEach(item => {
+    grid.className = "reading-grid" + (asLines ? " reading-lines" : "");
+    items.forEach(item => {
         const card = document.createElement("div");
         card.className = "reading-card";
         card.innerHTML = `
             <div class="reading-card-ar" lang="ar" dir="rtl">${item.arabic}</div>
-            ${item.translit ? `<div class="reading-card-translit">${item.translit}</div>` : ""}
+            ${item.translit ? `<div class="reading-card-translit" dir="ltr">${item.translit}</div>` : ""}
             <div class="reading-card-audio"></div>
             ${item.english ? `<button type="button" class="reading-reveal-btn pill next-btn">Show meaning</button><div class="reading-card-en" style="display:none;">${item.english}</div>` : ""}
         `;
