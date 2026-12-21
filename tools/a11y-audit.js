@@ -111,7 +111,7 @@ const SEARCH_SURFACES = [
     { name: "search: house (words with audio, Learn it in / Find it in Vocabulary)", root: "#view-search", open: searchState("house") },
     { name: "search: listening (skill with Arabic name, every lesson shown)", root: "#view-search", open: searchState("listening", "lessons") },
     { name: "search: news (In development)", root: "#view-search", open: searchState("news") },
-    { name: "search: future tense (Not in the course yet)", root: "#view-search", open: searchState("future tense") },
+    { name: "search: comparative (Not in the course yet)", root: "#view-search", open: searchState("comparative") },   // M28-B14: the future is taught now
     { name: "search: no results", root: "#view-search", open: searchState("zzqxv") },
 ];
 const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;

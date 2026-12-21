@@ -2,71 +2,456 @@
   "id": "b1-dual-listening",
   "unitId": "b1-u5",
   "curriculumLessonId": "b1-dual-listening",
-  "title": "Listening to Standard Arabic",
+  "title": "Who and When, from the Verb",
   "level": "B1",
-  "skills": ["listening", "comprehension"],
-  "objectives": ["gr:present-tense", "lex:sch-24", "lex:wor-3"],
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:present-tense",
+    "gr:verbal-sentence",
+    "gr:active-participle",
+    "lex:sch-24",
+    "lex:wor-3",
+    "txt:hear-went-market-yesterday",
+    "txt:hear-sister-went-market",
+    "txt:hear-they-went-market",
+    "txt:hear-we-go-school",
+    "txt:hear-sister-studies",
+    "txt:hear-student-enters-library",
+    "txt:hear-believer-enters-mosque",
+    "txt:hear-we-pray-fajr",
+    "txt:quran-zumar-18-listen",
+    "txt:quran-kafirun-2",
+    "txt:gram-masdar-reading-quran"
+  ],
   "emphasisTag": "both",
-  "fr": { "title": "Écouter l'arabe standard" },
+  "fr": {
+    "title": "Qui et quand, d'après le verbe"
+  },
   "steps": [
     {
       "type": "explain",
       "title": "Understand it by ear",
       "body": [
-        "Now without the text in front of you. Press ▶, listen to the whole sentence, and choose what it means.",
-        "Listen for the shapes you know: the يـ prefix of the present tense, the long ا of a doer (عَالِم), the ـة ending of an action-noun (قِرَاءَة).",
-        "The voice here is synthesized by your device, not a native speaker — it is a practice aid, not a pronunciation model."
+        "Now without the text in front of you. Press ▶, listen to the whole sentence, and choose what it means. Once you've answered, you'll see what was said. Most Arabic you meet is heard, not read, and the Qur'an praises \"those who listen to what is said and follow the best of it\" (39:18).",
+        "The verb tells you who, and when. A present verb starts with a prefix: أَـ I (أَذْهَبُ), نَـ we (نَذْهَبُ), تَـ you or she (تَذْهَبُ), يَـ he (يَذْهَبُ), and يَـ…ونَ they (يَذْهَبُونَ). Not every word that starts with ي is a verb: يَوْم is a day.",
+        "A past verb ends in one: ـْتُ I (ذَهَبْتُ), ـَتْ she (ذَهَبَتْ), ـُوا they (ذَهَبُوا), ـْنَا we (ذَهَبْنَا), and no ending for he (ذَهَبَ). ذَهَبْتُ and ذَهَبَتْ differ only in where one vowel falls: dhahabtu, dhahabat.",
+        "The voice here is synthesized by your device, not a native speaker: a practice aid, not a pronunciation model. It reads the verses; it doesn't recite them. For recitation, listen to a reciter."
       ],
       "fr": {
         "title": "Comprendre à l'oreille",
         "body": [
-          "Cette fois sans le texte sous les yeux. Appuyez sur ▶, écoutez toute la phrase, puis choisissez ce qu'elle signifie.",
-          "Écoutez les formes que vous connaissez : le préfixe يـ du présent, le ا long de l'auteur (عَالِم), la terminaison ـة du nom d'action (قِرَاءَة).",
-          "La voix est synthétisée par votre appareil, ce n'est pas un locuteur natif — c'est une aide, pas un modèle de prononciation."
+          "Cette fois sans le texte sous les yeux. Appuyez sur ▶, écoutez toute la phrase, puis choisissez ce qu'elle signifie. Une fois que vous aurez répondu, vous verrez ce qui a été dit. L'arabe se rencontre surtout à l'oral, et le Coran loue « ceux qui écoutent la parole et suivent ce qu'elle a de meilleur » (39:18).",
+          "Le verbe dit qui, et quand. Un verbe au présent commence par un préfixe : أَـ je (أَذْهَبُ), نَـ nous (نَذْهَبُ), تَـ tu ou elle (تَذْهَبُ), يَـ il (يَذْهَبُ), et يَـ…ونَ ils (يَذْهَبُونَ). Tout mot qui commence par ي n'est pas un verbe : يَوْم, c'est un jour.",
+          "Un verbe au passé se termine par une désinence : ـْتُ je (ذَهَبْتُ), ـَتْ elle (ذَهَبَتْ), ـُوا ils (ذَهَبُوا), ـْنَا nous (ذَهَبْنَا), et aucune pour il (ذَهَبَ). ذَهَبْتُ et ذَهَبَتْ ne diffèrent que par la place d'une voyelle : dhahabtu, dhahabat.",
+          "La voix est synthétisée par votre appareil, ce n'est pas un locuteur natif : c'est une aide, pas un modèle de prononciation. Elle lit les versets, elle ne les récite pas. Pour la récitation, écoutez un récitant."
         ]
-      }
+      },
+      "previewSymbols": [
+        "ذَهَبْتُ",
+        "ذَهَبَتْ",
+        "نَذْهَبُ"
+      ],
+      "previewAudio": true
     },
     {
       "type": "exercise",
-      "title": "What did you hear?",
-      "fr": { "title": "Qu'avez-vous entendu ?" },
+      "title": "Who?",
+      "fr": {
+        "title": "Qui ?"
+      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
         "skill": "listening",
-        "objectIds": ["gr:present-tense"],
-        "prompt": "Listen, then choose what the sentence means.",
-        "fr": { "prompt": "Écoutez, puis choisissez le sens de la phrase." },
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
         "variants": {
           "general": {
-            "audioText": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا.",
-            "options": [
-              { "label": "The student enters the library and reads a new book.", "correct": true },
-              { "label": "The student left the library and wrote a book.", "correct": false },
-              { "label": "The teacher enters the school and asks a question.", "correct": false }
+            "audioText": "ذَهَبْتُ إِلَى السُّوقِ أَمْسِ",
+            "translit": "dhahabtu ilā s-sūqi amsi",
+            "transcript": true,
+            "objectIds": [
+              "gr:verbal-sentence"
             ],
-            "explanation": "يَدْخُلُ and يَقْرَأُ are both present tense — he enters and reads, not entered and wrote.",
-            "fr": { "explanation": "يَدْخُلُ et يَقْرَأُ sont au présent — il entre et il lit, non pas il est entré et il a écrit." }
+            "prompt": "Who went to the market?",
+            "options": [
+              {
+                "label": "I went to the market yesterday.",
+                "correct": true
+              },
+              {
+                "label": "She went to the market yesterday.",
+                "correct": false
+              },
+              {
+                "label": "They went to the market yesterday.",
+                "correct": false
+              }
+            ],
+            "explanation": "ذَهَبْتُ, dhahabtu: the ending ـْتُ is \"I\". \"She went\" would be ذَهَبَتْ (dhahabat), \"they went\" ذَهَبُوا (dhahabū).",
+            "fr": {
+              "explanation": "ذَهَبْتُ, dhahabtu : la désinence ـْتُ, c'est « je ». « Elle est allée » serait ذَهَبَتْ (dhahabat), « ils sont allés » ذَهَبُوا (dhahabū).",
+              "prompt": "Qui est allé au marché ?",
+              "options": [
+                {
+                  "label": "Je suis allé au marché hier.",
+                  "correct": true
+                },
+                {
+                  "label": "Elle est allée au marché hier.",
+                  "correct": false
+                },
+                {
+                  "label": "Ils sont allés au marché hier.",
+                  "correct": false
+                }
+              ]
+            }
           },
           "quranic": {
-            "audioText": "الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ.",
-            "options": [
-              { "label": "The believer enters the mosque and reads the Quran.", "correct": true },
-              { "label": "The believer left the mosque after the prayer.", "correct": false },
-              { "label": "The worshipper seeks forgiveness and supplicates.", "correct": false }
+            "audioText": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+            "translit": "lā aʿbudu mā taʿbudūna",
+            "transcript": true,
+            "objectIds": [
+              "gr:present-tense"
             ],
-            "explanation": "يَدْخُلُ and يَقْرَأُ are both present tense — he enters and reads.",
-            "fr": { "explanation": "يَدْخُلُ et يَقْرَأُ sont au présent — il entre et il lit." }
+            "prompt": "Who does not worship what? (Qur'an 109:2)",
+            "options": [
+              {
+                "label": "I do not worship what you worship.",
+                "correct": true
+              },
+              {
+                "label": "You do not worship what I worship.",
+                "correct": false
+              },
+              {
+                "label": "We do not worship what they worship.",
+                "correct": false
+              }
+            ],
+            "explanation": "أَعْبُدُ, aʿbudu: the prefix أَـ is \"I\". تَعْبُدُونَ, taʿbudūna: تَـ…ونَ is \"you all\". لَا before the verb says \"not\".",
+            "fr": {
+              "explanation": "أَعْبُدُ, aʿbudu : le préfixe أَـ, c'est « je ». تَعْبُدُونَ, taʿbudūna : تَـ…ونَ, c'est « vous ». لَا devant le verbe dit « ne… pas ».",
+              "prompt": "Qui n'adore pas quoi ? (Coran 109:2)",
+              "options": [
+                {
+                  "label": "Je n'adore pas ce que vous adorez.",
+                  "correct": true
+                },
+                {
+                  "label": "Vous n'adorez pas ce que j'adore.",
+                  "correct": false
+                },
+                {
+                  "label": "Nous n'adorons pas ce qu'ils adorent.",
+                  "correct": false
+                }
+              ]
+            }
           },
           "both": {
-            "audioText": "الْقِرَاءَةُ عِلْمٌ وَالْكِتَابَةُ عَمَلٌ.",
-            "options": [
-              { "label": "Reading is knowledge and writing is work.", "correct": true },
-              { "label": "The reader is a scholar and the writer is a worker.", "correct": false },
-              { "label": "He reads knowledge and writes work.", "correct": false }
+            "audioText": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
+            "translit": "nadhhabu ilā l-madrasati kulla yawmin",
+            "transcript": true,
+            "objectIds": [
+              "gr:present-tense"
             ],
-            "explanation": "قِرَاءَة and كِتَابَة are action-nouns (maṣdar) — “reading” and “writing”, not “reader” and “writer” (قَارِئ / كَاتِب).",
-            "fr": { "explanation": "قِرَاءَة et كِتَابَة sont des noms d'action (maṣdar) — « la lecture » et « l'écriture », non « le lecteur » et « l'écrivain » (قَارِئ / كَاتِب)." }
+            "prompt": "Who goes to school?",
+            "options": [
+              {
+                "label": "We go to school every day.",
+                "correct": true
+              },
+              {
+                "label": "I go to school every day.",
+                "correct": false
+              },
+              {
+                "label": "They go to school every day.",
+                "correct": false
+              }
+            ],
+            "explanation": "نَذْهَبُ, nadhhabu: the prefix نَـ is \"we\". \"I go\" would be أَذْهَبُ (adhhabu), \"they go\" يَذْهَبُونَ (yadhhabūna).",
+            "fr": {
+              "explanation": "نَذْهَبُ, nadhhabu : le préfixe نَـ, c'est « nous ». « Je vais » serait أَذْهَبُ (adhhabu), « ils vont » يَذْهَبُونَ (yadhhabūna).",
+              "prompt": "Qui va à l'école ?",
+              "options": [
+                {
+                  "label": "Nous allons à l'école tous les jours.",
+                  "correct": true
+                },
+                {
+                  "label": "Je vais à l'école tous les jours.",
+                  "correct": false
+                },
+                {
+                  "label": "Ils vont à l'école tous les jours.",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "When?",
+      "fr": {
+        "title": "Quand ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:present-tense"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا",
+            "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan",
+            "transcript": true,
+            "objectIds": [
+              "gr:present-tense"
+            ],
+            "prompt": "What did you hear?",
+            "options": [
+              {
+                "label": "The student enters the library and reads a new book.",
+                "correct": true
+              },
+              {
+                "label": "The student entered the library and read a new book.",
+                "correct": false
+              },
+              {
+                "label": "The student will enter the library and read a new book.",
+                "correct": false
+              }
+            ],
+            "explanation": "يَدْخُلُ and يَقْرَأُ start with the prefix يَـ: present, he enters and reads. \"Entered\" would be دَخَلَ, with no prefix; \"will enter\" سَيَدْخُلُ.",
+            "fr": {
+              "explanation": "يَدْخُلُ et يَقْرَأُ commencent par le préfixe يَـ : présent, il entre et il lit. « Est entré » serait دَخَلَ, sans préfixe ; « entrera » سَيَدْخُلُ.",
+              "prompt": "Qu'avez-vous entendu ?",
+              "options": [
+                {
+                  "label": "L'étudiant entre dans la bibliothèque et lit un nouveau livre.",
+                  "correct": true
+                },
+                {
+                  "label": "L'étudiant est entré dans la bibliothèque et a lu un nouveau livre.",
+                  "correct": false
+                },
+                {
+                  "label": "L'étudiant entrera dans la bibliothèque et lira un nouveau livre.",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ",
+            "translit": "al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna",
+            "transcript": true,
+            "objectIds": [
+              "gr:verbal-sentence"
+            ],
+            "prompt": "What did you hear?",
+            "options": [
+              {
+                "label": "The believer enters the mosque and reads the Qur'an.",
+                "correct": true
+              },
+              {
+                "label": "The believer entered the mosque and read the Qur'an.",
+                "correct": false
+              },
+              {
+                "label": "The believer will enter the mosque and read the Qur'an.",
+                "correct": false
+              }
+            ],
+            "explanation": "يَدْخُلُ and يَقْرَأُ start with يَـ: present. The past would end the verb instead (دَخَلَ, قَرَأَ), with no prefix.",
+            "fr": {
+              "explanation": "يَدْخُلُ et يَقْرَأُ commencent par يَـ : présent. Le passé marquerait plutôt la fin du verbe (دَخَلَ, قَرَأَ), sans préfixe.",
+              "prompt": "Qu'avez-vous entendu ?",
+              "options": [
+                {
+                  "label": "Le croyant entre dans la mosquée et lit le Coran.",
+                  "correct": true
+                },
+                {
+                  "label": "Le croyant est entré dans la mosquée et a lu le Coran.",
+                  "correct": false
+                },
+                {
+                  "label": "Le croyant entrera dans la mosquée et lira le Coran.",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ",
+            "translit": "alladhīna yastamiʿūna l-qawla fa-yattabiʿūna aḥsanahu",
+            "transcript": true,
+            "objectIds": [
+              "gr:present-tense"
+            ],
+            "prompt": "What did you hear? (Qur'an 39:18)",
+            "options": [
+              {
+                "label": "those who listen to what is said and follow the best of it",
+                "correct": true
+              },
+              {
+                "label": "those who listened to what was said and followed the best of it",
+                "correct": false
+              },
+              {
+                "label": "he who listens to what is said and follows the best of it",
+                "correct": false
+              }
+            ],
+            "explanation": "يَسْتَمِعُونَ and يَتَّبِعُونَ: يَـ…ونَ, \"they\", in the present. The past would be اِسْتَمَعُوا; \"he listens\" يَسْتَمِعُ, with no ـونَ.",
+            "fr": {
+              "explanation": "يَسْتَمِعُونَ et يَتَّبِعُونَ : يَـ…ونَ, « ils », au présent. Le passé serait اِسْتَمَعُوا ; « il écoute », يَسْتَمِعُ, sans ـونَ.",
+              "prompt": "Qu'avez-vous entendu ? (Coran 39:18)",
+              "options": [
+                {
+                  "label": "ceux qui écoutent la parole et suivent ce qu'elle a de meilleur",
+                  "correct": true
+                },
+                {
+                  "label": "ceux qui ont écouté la parole et ont suivi ce qu'elle avait de meilleur",
+                  "correct": false
+                },
+                {
+                  "label": "celui qui écoute la parole et suit ce qu'elle a de meilleur",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Which did you hear?",
+      "fr": {
+        "title": "Qu'avez-vous entendu ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:verbal-sentence"
+        ],
+        "prompt": "Listen, then choose the word that fills the gap.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez le mot qui complète la phrase."
+        },
+        "variants": {
+          "general": {
+            "audioText": "ذَهَبُوا إِلَى السُّوقِ صَبَاحًا",
+            "translit": "dhahabū ilā s-sūqi ṣabāḥan",
+            "transcript": true,
+            "objectIds": [
+              "gr:verbal-sentence"
+            ],
+            "arabicPrompt": "___ إِلَى السُّوقِ صَبَاحًا",
+            "options": [
+              {
+                "label": "ذَهَبْتُ",
+                "correct": false
+              },
+              {
+                "label": "ذَهَبَتْ",
+                "correct": false
+              },
+              {
+                "label": "ذَهَبُوا",
+                "correct": true
+              },
+              {
+                "label": "ذَهَبْنَا",
+                "correct": false
+              }
+            ],
+            "explanation": "ذَهَبُوا, dhahabū: the ending ـُوا, \"they went\". Every option fits the sentence; only the ending you heard decides.",
+            "fr": {
+              "explanation": "ذَهَبُوا, dhahabū : la désinence ـُوا, « ils sont allés ». Toutes les options conviennent à la phrase ; seule la désinence entendue tranche."
+            }
+          },
+          "quranic": {
+            "audioText": "نُصَلِّي الْفَجْرَ فِي الْمَسْجِدِ",
+            "translit": "nuṣallī l-fajra fī l-masjidi",
+            "transcript": true,
+            "objectIds": [
+              "gr:present-tense"
+            ],
+            "arabicPrompt": "___ الْفَجْرَ فِي الْمَسْجِدِ",
+            "options": [
+              {
+                "label": "أُصَلِّي",
+                "correct": false
+              },
+              {
+                "label": "يُصَلِّي",
+                "correct": false
+              },
+              {
+                "label": "تُصَلِّي",
+                "correct": false
+              },
+              {
+                "label": "نُصَلِّي",
+                "correct": true
+              }
+            ],
+            "explanation": "نُصَلِّي, nuṣallī: the prefix نُـ, \"we pray\". صَلَّى is Form II, so the prefix takes a ḍamma; the letter still tells who.",
+            "fr": {
+              "explanation": "نُصَلِّي, nuṣallī : le préfixe نُـ, « nous prions ». صَلَّى est de forme II : le préfixe prend une ḍamma, mais la lettre dit toujours qui."
+            }
+          },
+          "both": {
+            "audioText": "تَدْرُسُ أُخْتِي فِي الْجَامِعَةِ",
+            "translit": "tadrusu ukhtī fī l-jāmiʿati",
+            "transcript": true,
+            "objectIds": [
+              "gr:verbal-sentence"
+            ],
+            "arabicPrompt": "___ أُخْتِي فِي الْجَامِعَةِ",
+            "options": [
+              {
+                "label": "تَدْرُسُ",
+                "correct": true
+              },
+              {
+                "label": "دَرَسَتْ",
+                "correct": false
+              }
+            ],
+            "explanation": "تَدْرُسُ, tadrusu: a prefix, so the present, \"my sister studies\". دَرَسَتْ (darasat) would end in ـَتْ: \"my sister studied\".",
+            "fr": {
+              "explanation": "تَدْرُسُ, tadrusu : un préfixe, donc le présent, « ma sœur étudie ». دَرَسَتْ (darasat) se terminerait par ـَتْ : « ma sœur a étudié »."
+            }
           }
         }
       }
@@ -74,40 +459,415 @@
     {
       "type": "exercise",
       "title": "One more",
-      "fr": { "title": "Encore une" },
+      "fr": {
+        "title": "Encore une"
+      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
         "skill": "listening",
-        "objectIds": ["gr:root-pattern"],
-        "audioText": "هُوَ عَالِمٌ كَبِيرٌ.",
-        "prompt": "Listen, then choose what the sentence means.",
-        "options": [
-          { "label": "He is a great scholar.", "correct": true },
-          { "label": "He has great knowledge.", "correct": false },
-          { "label": "This is well known.", "correct": false }
+        "objectIds": [
+          "gr:active-participle"
         ],
-        "explanation": "عَالِم (with the long ا) is the doer — “a scholar”. “Knowledge” would be عِلْم; “known” would be مَعْلُوم.",
+        "audioText": "هُوَ عَالِمٌ كَبِيرٌ فِي اللُّغَةِ الْعَرَبِيَّةِ",
+        "translit": "huwa ʿālimun kabīrun fī l-lughati l-ʿarabiyyati",
+        "transcript": true,
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "options": [
+          {
+            "label": "He is a great scholar of Arabic.",
+            "correct": true
+          },
+          {
+            "label": "He has great knowledge of Arabic.",
+            "correct": false
+          },
+          {
+            "label": "He is a great teacher of Arabic.",
+            "correct": false
+          }
+        ],
+        "explanation": "عَالِمٌ, ʿālimun: the doer of عَلِمَ, \"one who knows\", a scholar. Knowledge would be عِلْم (ʿilm), a teacher مُعَلِّم (muʿallim). By ear, the i after the l also tells ʿālim from ʿālam (the world); here the sentence decides too.",
         "fr": {
-          "prompt": "Écoutez, puis choisissez le sens de la phrase.",
-          "explanation": "عَالِم (avec le ا long) est l'auteur — « un savant ». « Le savoir » serait عِلْم ; « connu » serait مَعْلُوم."
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu.",
+          "options": [
+            {
+              "label": "C'est un grand savant de l'arabe.",
+              "correct": true
+            },
+            {
+              "label": "Il a un grand savoir en arabe.",
+              "correct": false
+            },
+            {
+              "label": "C'est un grand professeur d'arabe.",
+              "correct": false
+            }
+          ],
+          "explanation": "عَالِمٌ, ʿālimun : celui qui fait l'action de عَلِمَ, « celui qui sait », un savant. Le savoir serait عِلْم (ʿilm), un professeur مُعَلِّم (muʿallim). À l'oreille, le i après le l distingue aussi ʿālim de ʿālam (le monde) ; ici, la phrase tranche aussi."
         }
       }
     },
     {
+      "type": "exercise",
+      "title": "Hear it, then match it",
+      "fr": {
+        "title": "Écoutez, puis associez"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:present-tense",
+          "gr:verbal-sentence"
+        ],
+        "prompt": "Tap a form to hear it, then match it to who and when.",
+        "fr": {
+          "prompt": "Touchez une forme pour l'entendre, puis associez-la à qui et quand."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "ذَهَبْتُ",
+                "b": "I went",
+                "objectId": "gr:verbal-sentence"
+              },
+              {
+                "a": "أَذْهَبُ",
+                "b": "I go",
+                "objectId": "gr:present-tense"
+              },
+              {
+                "a": "نَذْهَبُ",
+                "b": "we go",
+                "objectId": "lex:ver-01"
+              },
+              {
+                "a": "ذَهَبَتْ",
+                "b": "she went",
+                "objectId": "lex:ver-01"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "قَرَأْتُ",
+                "b": "I read (past)",
+                "objectId": "gr:verbal-sentence"
+              },
+              {
+                "a": "يَسْتَمِعُونَ",
+                "b": "they listen",
+                "objectId": "lex:ver-63"
+              },
+              {
+                "a": "صَلَّيْنَا",
+                "b": "we prayed",
+                "objectId": "lex:ver-36"
+              },
+              {
+                "a": "نَقْرَأُ",
+                "b": "we read (now)",
+                "objectId": "lex:ver-05"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "ذَهَبْتُ",
+                "b": "I went",
+                "objectId": "gr:verbal-sentence"
+              },
+              {
+                "a": "ذَهَبَتْ",
+                "b": "she went",
+                "objectId": "gr:verbal-sentence"
+              },
+              {
+                "a": "أَذْهَبُ",
+                "b": "I go",
+                "objectId": "lex:ver-01"
+              },
+              {
+                "a": "نَذْهَبُ",
+                "b": "we go",
+                "objectId": "lex:ver-01"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard. Tap 🔊 to hear each one again.",
+      "fr": {
+        "title": "Lisez en écoutant",
+        "intro": "Lisez maintenant ce que vous avez entendu. Touchez 🔊 pour réécouter chaque phrase."
+      },
+      "items": [
+        {
+          "arabic": "ذَهَبْتُ إِلَى السُّوقِ أَمْسِ",
+          "translit": "dhahabtu ilā s-sūqi amsi",
+          "english": "I went to the market yesterday. (ذَهَبْتُ: ـْتُ, I)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
+          "translit": "nadhhabu ilā l-madrasati kulla yawmin",
+          "english": "We go to school every day. (نَذْهَبُ: نَـ, we)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "ذَهَبَتْ أُخْتِي إِلَى السُّوقِ",
+          "translit": "dhahabat ukhtī ilā s-sūqi",
+          "english": "My sister went to the market. (ذَهَبَتْ: ـَتْ, she)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "ذَهَبُوا إِلَى السُّوقِ صَبَاحًا",
+          "translit": "dhahabū ilā s-sūqi ṣabāḥan",
+          "english": "They went to the market in the morning. (ذَهَبُوا: ـُوا, they)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "تَدْرُسُ أُخْتِي فِي الْجَامِعَةِ",
+          "translit": "tadrusu ukhtī fī l-jāmiʿati",
+          "english": "My sister studies at the university. (تَدْرُسُ: تَـ, she)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا",
+          "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan",
+          "english": "The student enters the library and reads a new book. (يَـ: he, now)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ",
+          "translit": "al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna",
+          "english": "The believer enters the mosque and reads the Qur'an. (يَـ: he, now)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "نُصَلِّي الْفَجْرَ فِي الْمَسْجِدِ",
+          "translit": "nuṣallī l-fajra fī l-masjidi",
+          "english": "We pray Fajr in the mosque. (نُصَلِّي: نُـ, we)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ",
+          "translit": "alladhīna yastamiʿūna l-qawla fa-yattabiʿūna aḥsanahu",
+          "english": "those who listen to what is said and follow the best of it (Qur'an 39:18, the opening: يَـ…ونَ, they)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+          "translit": "lā aʿbudu mā taʿbudūna",
+          "english": "I do not worship what you worship. (Qur'an 109:2: أَعْبُدُ I, تَعْبُدُونَ you all)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+          "translit": "wa-lā antum ʿābidūna mā aʿbudu",
+          "english": "Nor are you worshippers of what I worship. (Qur'an 109:3: أَعْبُدُ, I worship, again)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ",
+          "translit": "qirāʾatu l-qurʾāni ʿibādatun",
+          "english": "Reading the Qur'an is worship. (قِرَاءَة and عِبَادَة: the action, not the doer)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
       "type": "listen-repeat",
       "word": {
-        "arabic": "الْقِرَاءَةُ عِلْمٌ",
-        "translit": "al-qirāʾatu ʿilmun",
-        "english": "Reading is knowledge."
+        "arabic": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
+        "translit": "nadhhabu ilā l-madrasati kulla yawmin",
+        "english": "We go to school every day."
       }
+    },
+    {
+      "type": "practice-choice",
+      "title": "The rule",
+      "prompt": "You hear أَذْهَبُ, نَذْهَبُ, يَذْهَبُ. What tells you who is going?",
+      "options": [
+        {
+          "label": "The prefix at the front of the verb",
+          "correct": true
+        },
+        {
+          "label": "The ending at the back of the verb",
+          "correct": false
+        },
+        {
+          "label": "A pronoun that always comes first",
+          "correct": false
+        }
+      ],
+      "explanation": "A present verb starts with a prefix that tells who: أَـ I, نَـ we, تَـ you or she, يَـ he, يَـ…ونَ they. A past verb tells who with its ending instead (ذَهَبْتُ, ذَهَبُوا). A pronoun such as أَنَا is often left out.",
+      "_objectId": "gr:present-tense",
+      "_skill": "listening",
+      "fr": {
+        "title": "La règle",
+        "prompt": "Vous entendez أَذْهَبُ, نَذْهَبُ, يَذْهَبُ. Qu'est-ce qui dit qui va ?",
+        "options": [
+          {
+            "label": "Le préfixe au début du verbe",
+            "correct": true
+          },
+          {
+            "label": "La désinence à la fin du verbe",
+            "correct": false
+          },
+          {
+            "label": "Un pronom toujours placé en premier",
+            "correct": false
+          }
+        ],
+        "explanation": "Un verbe au présent commence par un préfixe qui dit qui : أَـ je, نَـ nous, تَـ tu ou elle, يَـ il, يَـ…ونَ ils. Au passé, c'est la désinence qui le dit (ذَهَبْتُ, ذَهَبُوا). Un pronom comme أَنَا est souvent omis."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "audioText": "ذَهَبْنَا إِلَى الْمَدْرَسَةِ صَبَاحًا",
+          "translit": "dhahabnā ilā l-madrasati ṣabāḥan",
+          "transcript": true,
+          "prompt": "Who went to school?",
+          "options": [
+            {
+              "label": "We went to school in the morning.",
+              "correct": true
+            },
+            {
+              "label": "I went to school in the morning.",
+              "correct": false
+            },
+            {
+              "label": "They went to school in the morning.",
+              "correct": false
+            }
+          ],
+          "explanation": "ذَهَبْنَا, dhahabnā: the ending ـْنَا is \"we\".",
+          "_objectId": "gr:verbal-sentence",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qui est allé à l'école ?",
+            "explanation": "ذَهَبْنَا, dhahabnā : la désinence ـْنَا, c'est « nous ».",
+            "options": [
+              {
+                "label": "Nous sommes allés à l'école le matin.",
+                "correct": true
+              },
+              {
+                "label": "Je suis allé à l'école le matin.",
+                "correct": false
+              },
+              {
+                "label": "Ils sont allés à l'école le matin.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "أَدْرُسُ فِي الْجَامِعَةِ",
+          "translit": "adrusu fī l-jāmiʿati",
+          "transcript": true,
+          "prompt": "Who studies at the university?",
+          "options": [
+            {
+              "label": "I study at the university.",
+              "correct": true
+            },
+            {
+              "label": "She studies at the university.",
+              "correct": false
+            },
+            {
+              "label": "We study at the university.",
+              "correct": false
+            }
+          ],
+          "explanation": "أَدْرُسُ, adrusu: the prefix أَـ is \"I\". \"She studies\" would be تَدْرُسُ, \"we study\" نَدْرُسُ.",
+          "_objectId": "gr:present-tense",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qui étudie à l'université ?",
+            "explanation": "أَدْرُسُ, adrusu : le préfixe أَـ, c'est « je ». « Elle étudie » serait تَدْرُسُ, « nous étudions » نَدْرُسُ.",
+            "options": [
+              {
+                "label": "J'étudie à l'université.",
+                "correct": true
+              },
+              {
+                "label": "Elle étudie à l'université.",
+                "correct": false
+              },
+              {
+                "label": "Nous étudions à l'université.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "الْقِرَاءَةُ قَبْلَ النَّوْمِ جَمِيلَةٌ",
+          "translit": "al-qirāʾatu qabla n-nawmi jamīlatun",
+          "transcript": true,
+          "prompt": "Is the first word the action, or the person who does it?",
+          "options": [
+            {
+              "label": "The action: reading (qirāʾa)",
+              "correct": true
+            },
+            {
+              "label": "The doer: a reader (qāriʾ)",
+              "correct": false
+            }
+          ],
+          "explanation": "الْقِرَاءَةُ, al-qirāʾatu: the maṣdar, the action of reading, \"Reading before sleep is nice\". The doer would be قَارِئ (qāriʾ), with its long ā straight after the q. The ـة ending doesn't mark an action: مَدْرَسَة, a school, has it too.",
+          "_objectId": "gr:masdar",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Le premier mot est-il l'action, ou celui qui la fait ?",
+            "explanation": "الْقِرَاءَةُ, al-qirāʾatu : le maṣdar, l'action de lire, « la lecture avant de dormir, c'est agréable ». Celui qui la fait serait قَارِئ (qāriʾ), avec son ā long juste après le q. La terminaison ـة ne marque pas l'action : مَدْرَسَة, une école, l'a aussi.",
+            "options": [
+              {
+                "label": "L'action : la lecture (qirāʾa)",
+                "correct": true
+              },
+              {
+                "label": "Celui qui la fait : un lecteur (qāriʾ)",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "type": "complete",
       "title": "You understood it by ear",
-      "message": "You took in whole B1 sentences by listening alone — catching the present-tense prefix and telling an action-noun from a doer — then said one aloud yourself.",
+      "message": "You caught who and when by ear: the present prefixes (أَـ, نَـ, تَـ, يَـ) and the past endings (ـْتُ, ـَتْ, ـُوا, ـْنَا). Next: the future, with سَـ and سَوْفَ.",
       "finishLabel": "Finish",
-      "fr": { "title": "Vous avez compris à l'oreille", "message": "Vous avez saisi des phrases B1 entières à l'écoute seule — en repérant le préfixe du présent et en distinguant un nom d'action d'un auteur — puis vous en avez prononcé une.", "finishLabel": "Terminer" }
+      "fr": {
+        "title": "Vous avez compris à l'oreille",
+        "message": "Vous avez saisi qui et quand à l'oreille : les préfixes du présent (أَـ, نَـ, تَـ, يَـ) et les désinences du passé (ـْتُ, ـَتْ, ـُوا, ـْنَا). Ensuite : le futur, avec سَـ et سَوْفَ.",
+        "finishLabel": "Terminer"
+      }
     }
   ]
 }

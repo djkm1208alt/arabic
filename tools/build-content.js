@@ -548,6 +548,28 @@ function load() {
                     if (it.printHabit === true) bare = foldPrintHabits(bare);
                     if (bare !== stripMarks(it.arabic)) errors.push(`${at} vowelled "${it.vowelled}" strips to "${bare}", not the letters of its arabic "${it.arabic}"`);
                 });
+                // M28-B14 — a listening question may carry `transcript: true`
+                // (choice exercise and its variants, practice-choice, quiz
+                // question): it needs the audioText it will show once
+                // answered, and must not show that sentence beforehand as its
+                // arabicPrompt. An optional `translit` is a non-empty string.
+                {
+                    const flat = x => String(x || "").normalize("NFC").replace(/[\u064B-\u0652\u0670\s.،؟!:]/g, "");
+                    const checkTranscript = (q, at) => {
+                        if (!q || q.transcript == null) return;
+                        if (q.transcript !== true) { errors.push(`${at} transcript must be true when present`); return; }
+                        if (typeof q.audioText !== "string" || !q.audioText.trim()) errors.push(`${at} transcript needs an audioText`);
+                        else if (q.arabicPrompt && flat(q.arabicPrompt) === flat(q.audioText)) errors.push(`${at} transcript: its arabicPrompt is the whole audioText, so the answer shows before it is heard`);
+                        if (q.translit != null && (typeof q.translit !== "string" || !q.translit.trim())) errors.push(`${at} translit must be a non-empty string when present`);
+                    };
+                    if (s && s.type === "practice-choice") checkTranscript(s, `lesson ${L.id}: step[${j}] practice-choice`);
+                    if (s && s.type === "quiz" && Array.isArray(s.questions)) s.questions.forEach((q, k) => checkTranscript(q, `lesson ${L.id}: step[${j}] quiz question[${k}]`));
+                    const exT = s && s.exercise;
+                    if (exT && exT.kind === "choice") {
+                        const forms = exT.variants ? Object.keys(exT.variants).map(k => [k, Object.assign({}, exT, exT.variants[k])]) : [[null, exT]];
+                        for (const [k, e] of forms) checkTranscript(e, `lesson ${L.id}: step[${j}] choice${k ? ` (${k})` : ""}`);
+                    }
+                }
                 // M28-B9 — an authored quiz step (its first data-lesson use): a
                 // non-empty questions[], each with a prompt and at least two
                 // options, unique labels (renderMCQ finds the right answer by its
@@ -708,6 +730,25 @@ function lint(data, legacyMap) {
         checkHarakat(`text ${t.id} (vowelled)`, t.vowelled);
         for (const [i, w] of (t.words || []).entries()) checkHarakat(`text ${t.id} (words[${i}].surface)`, w.surface);
     }
+
+    /* M28-B14 — a long audioText: some device voices stop after about 15
+       seconds, so anything heard is kept to about 25 words and a longer text
+       is heard in parts. Advisory, course-wide. */
+    const longAudio = (at, txt) => {
+        if (typeof txt !== "string") return;
+        const n = txt.trim().split(/\s+/).filter(w => /[\u0621-\u064A]/.test(w)).length;   // Arabic words; the verse-end ۝ is not one
+        if (n > 30) warnings.push(`long audio: ${at} audioText has ${n} words (over 30) — "${txt.slice(0, 40)}…"`);
+    };
+    for (const L of (data.lessons || [])) (L.steps || []).forEach((s, j) => {
+        const at = `lesson ${L.id} step[${j}]`;
+        longAudio(at, s && s.audioText);
+        if (s && s.type === "quiz") (s.questions || []).forEach((q, k) => longAudio(`${at} q${k + 1}`, q && q.audioText));
+        const ex = s && s.exercise;
+        if (ex) {
+            longAudio(at, ex.audioText); longAudio(at, ex.audio);
+            for (const [k, v] of Object.entries(ex.variants || {})) { longAudio(`${at} (${k})`, v && v.audioText); longAudio(`${at} (${k})`, v && v.audio); }
+        }
+    });
 
     /* orphaned objects — never referenced by a prereq edge, a syllable's
        exampleWord, a grammar example, a curriculum lesson objective, or the
