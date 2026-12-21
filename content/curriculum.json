@@ -324,7 +324,7 @@
       "level": "B1",
       "order": 5,
       "title": "Understanding Standard Speech",
-      "blurb": "Standard Arabic by ear, with no text on screen until you have answered: catch who and when from the verb (the four present-tense prefixes and the past endings), hear the future in سَـ and سَوْفَ, and catch the short لَا or مَا that says \"not\", with a checkpoint. Once you answer, you see what was said, then read it along.",
+      "blurb": "Standard Arabic by ear, with no text on screen until you have answered: catch who and when from the verb, hear the future in سَـ and سَوْفَ, and catch the short لَا or مَا that says \"not\", with a checkpoint. Then words that run together, a conversation and an interview, a story and a report, and a unit test. Once you answer, you see what was said, then read it along.",
       "skills": [
         "listening",
         "comprehension"
@@ -4092,6 +4092,157 @@
       "fr": {
         "title": "Point d'étape — qui, quand, la négation",
         "blurb": "Qui, quand et la négation, à l'oreille : 8 questions, une série d'associations et un dernier « qui le fera ? ». Pas de note minimale ; chaque réponse alimente vos révisions."
+      }
+    },
+    {
+      "id": "b1-listening-connected",
+      "unitId": "b1-u5",
+      "order": 5,
+      "title": "Words That Run Together",
+      "blurb": "Catch words that run together: the joined article (fī l-bayti or fī baytin?), sun letters, attached pronouns and the stop, with a dictation.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:definiteness",
+        "gr:sun-moon",
+        "gr:attached-possessive",
+        "gr:pause-form",
+        "gr:verbal-sentence",
+        "lex:wea-09",
+        "txt:hear-live-in-big-house",
+        "txt:hear-boy-went-school",
+        "txt:hear-sun-hot-summer",
+        "txt:hear-their-book-new",
+        "txt:hear-our-house-near-mosque",
+        "txt:hear-entered-mosque-after-adhan",
+        "txt:hear-prayer-begins-after-adhan",
+        "txt:quran-araf-204-form8",
+        "txt:quran-asr-1-3",
+        "txt:quran-fatiha-1-7",
+        "txt:quran-qadr-1-form4",
+        "txt:quran-naba-1-5"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-connected",
+      "fr": {
+        "title": "Les mots qui s'enchaînent",
+        "blurb": "Repérer les mots qui s'enchaînent : l'article attaché (fī l-bayti ou fī baytin ?), les lettres solaires, les pronoms attachés et la pause, avec une dictée."
+      }
+    },
+    {
+      "id": "b1-listening-conversation",
+      "unitId": "b1-u5",
+      "order": 6,
+      "title": "A Conversation and an Interview",
+      "blurb": "Follow a conversation and an interview: the question word (هَلْ, مَاذَا, أَيْنَ, مَتَى, كَمْ) tells you what the answer will give.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:listening-main-points",
+        "lex:prt-46",
+        "lex:prt-47",
+        "lex:ver-69",
+        "lex:sch-31",
+        "lex:wrk-12",
+        "lex:ver-71",
+        "txt:hear-interview-name",
+        "txt:hear-interview-subject",
+        "txt:hear-interview-where-live",
+        "txt:hear-interview-work-hard",
+        "txt:hear-interview-when-lesson",
+        "txt:hear-imam-when-circle",
+        "txt:hear-imam-study-circle",
+        "txt:hear-imam-what-read",
+        "txt:hear-imam-where-circle",
+        "txt:quran-kahf-19-labith",
+        "txt:quran-baqarah-30-inna"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-conversation",
+      "fr": {
+        "title": "Une conversation et un entretien",
+        "blurb": "Suivre une conversation et un entretien : le mot interrogatif (هَلْ, مَاذَا, أَيْنَ, مَتَى, كَمْ) dit ce que la réponse va donner."
+      }
+    },
+    {
+      "id": "b1-listening-story-report",
+      "unitId": "b1-u5",
+      "order": 7,
+      "title": "A Story and a Report",
+      "blurb": "A story and a report, heard in parts: the order (أَوَّلًا, ثُمَّ, أَخِيرًا), the reason (لِذَلِكَ), and who, what, where and when.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:listening-main-points",
+        "gr:joining-sequence",
+        "gr:cause-contrast",
+        "lex:wea-09",
+        "lex:wea-10",
+        "lex:wea-11",
+        "lex:wea-12",
+        "lex:dir-05",
+        "lex:dir-06",
+        "lex:exp-31",
+        "lex:ver-70",
+        "lex:wor-30",
+        "lex:lnk-02",
+        "txt:hear-village-trip-1",
+        "txt:hear-village-trip-2",
+        "txt:hear-village-trip-3",
+        "txt:hear-weather-report",
+        "txt:hear-school-announced-exam",
+        "txt:hear-brother-mosque-1",
+        "txt:hear-brother-mosque-2",
+        "txt:hear-tajwid-lesson-friday",
+        "txt:bare-notice-hifz-circle",
+        "txt:quran-quraysh-1-4",
+        "txt:quran-naba-1-5"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-story-report",
+      "fr": {
+        "title": "Un récit et un reportage",
+        "blurb": "Un récit et un reportage, entendus par parties : l'ordre (أَوَّلًا, ثُمَّ, أَخِيرًا), la raison (لِذَلِكَ), et qui, quoi, où et quand."
+      }
+    },
+    {
+      "id": "b1-listening-unit-test",
+      "unitId": "b1-u5",
+      "order": 8,
+      "title": "Unit Test — Understanding Standard Speech",
+      "blurb": "The whole unit by ear: 12 questions, two of them on new forms, then a passage to follow, a matching round, a dictation and a two-part report. No pass mark; every answer feeds your review.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:present-tense",
+        "gr:verbal-sentence",
+        "gr:future",
+        "gr:verb-negation",
+        "gr:definiteness",
+        "gr:listening-main-points",
+        "lex:exp-30",
+        "txt:quran-naba-1-5",
+        "txt:quran-kafirun-2",
+        "txt:quran-kafirun-3-participle",
+        "txt:hear-school-announced-exam"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-unit-test",
+      "fr": {
+        "title": "Test d'unité — comprendre l'arabe standard",
+        "blurb": "Toute l'unité à l'oreille : 12 questions, dont deux sur des formes nouvelles, puis un passage à suivre, des associations, une dictée et un reportage en deux parties. Pas de note minimale ; chaque réponse alimente vos révisions."
       }
     },
     {

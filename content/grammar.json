@@ -1156,7 +1156,8 @@
       "txt:quran-ikhlas-1-4",
       "txt:quran-qariah-1-3",
       "txt:quran-asr-1-3",
-      "txt:quran-qadr-1-form4"
+      "txt:quran-qadr-1-form4",
+      "txt:quran-araf-204-form8"
     ],
     "commonErrors": [
       "Keeping the ending at a stop: كبير at the end is kabīr, not kabīrun.",
@@ -1235,6 +1236,38 @@
       "gr:present-tense",
       "gr:verbal-sentence",
       "gr:negation-a1"
+    ]
+  },
+  {
+    "id": "gr:listening-main-points",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Following what you hear (فَهْمُ الْمَسْمُوعِ)",
+    "rule": "Listen once for the gist, then for the details, and don't wait for every word: the verb already tells you who and when. In a conversation, the question word says what the answer will give: أَيْنَ a place, مَتَى a time, مَاذَا a thing, كَمْ an amount, هَلْ a yes or a no. A report gives who, what, where and when early, often in its first sentence (أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ…). A story marks its order with أَوَّلًا (first), ثُمَّ (then), بَعْدَ ذَلِكَ (after that) and أَخِيرًا (finally); a reason with لِأَنَّ (because) and لِذَلِكَ (so, that's why); a contrast with لَكِنْ or لٰكِنَّ (but). A long text is easier in parts: one question per part, then the whole.",
+    "examples": [
+      "txt:hear-interview-where-live",
+      "txt:hear-interview-work-hard",
+      "txt:hear-imam-when-circle",
+      "txt:quran-kahf-19-labith",
+      "txt:hear-village-trip-1",
+      "txt:hear-village-trip-2",
+      "txt:hear-weather-report",
+      "txt:hear-school-announced-exam",
+      "txt:hear-brother-mosque-1",
+      "txt:quran-quraysh-1-4"
+    ],
+    "commonErrors": [
+      "Stopping at the first word you don't know: keep listening; the verb and the question word carry most of it.",
+      "Missing the question word: مَتَى asks for a time, أَيْنَ for a place, and the answer gives what was asked.",
+      "Mixing up order and reason: ثُمَّ is \"then\", لِذَلِكَ is \"so, that's why\".",
+      "Taking لٰكِنَّ (but) for لِأَنَّ (because): one turns the sentence, the other gives a reason."
+    ],
+    "skills": [
+      "grammar",
+      "listening"
+    ],
+    "prereqs": [
+      "gr:verbal-sentence"
     ]
   },
   {
