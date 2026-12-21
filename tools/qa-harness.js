@@ -751,6 +751,106 @@ async function main() {
         });
     }
 
+    // M28-B13 — b1-u4 stays completable under every emphasis, in its new
+    // order: what print writes, the pattern, one spelling with several
+    // readings, then the checkpoint. Every reading item is bare and carries
+    // its vowelled form; every track-tagged reading step shows each learner at
+    // least three items; no learner-facing text names a raw id (m28b13 §7–8).
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B13 — every b1-u4 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u4" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const notBare = reading.flatMap(({ id, s }) => s.items.filter(it => !it.vowelled).map(it => `${id}: ${it.arabic}`));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, cpQuiz: quizLen("b1-unvowelled-checkpoint") };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            const order = ["b1-dual-unvowelled-reading", "b1-unvowelled-patterns", "b1-unvowelled-one-spelling", "b1-unvowelled-checkpoint"];
+            assert(info.ids.length >= 4, `b1-u4 has ${info.ids.length} available lessons, expected at least 4`);
+            assert(order.every((id, i) => info.ids[i] === id), `b1-u4 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            assert(info.cpQuiz === 8, `the b1-u4 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u4, found ${info.readingSteps}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.notBare.length === 0, `b1-u4 reading items without a vowelled form: ${info.notBare.slice(0, 4).join(" | ")}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u4 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B13 — a bare reading item (`vowelled`) is silent until revealed:
+    // the card shows the bare text and no audio control; the reveal shows the
+    // vowelled form and a 🔊 that speaks the vowelled text, not the bare one.
+    // An item without `vowelled` (b1-u3's look-alikes) still has its 🔊 up front.
+    await check("M28-B13 — a bare reading item is heard only after the reveal, and speaks its vowelled form", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        await page.evaluate(() => startCurriculumLesson("b1-dual-unvowelled-reading"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const idx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "reading-practice"));
+        assert(idx > 0, "no reading step in b1-dual-unvowelled-reading");
+        for (let i = 0; i < idx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const before = await page.evaluate(() => {
+            const card = document.querySelector("#lessonStepBody .reading-card");
+            const item = filterByEmphasis(activeLesson.steps.find(s => s.type === "reading-practice").items)[0];
+            return { cards: document.querySelectorAll("#lessonStepBody .reading-card").length,
+                audio: document.querySelectorAll("#lessonStepBody .audio-control").length,
+                shown: card.querySelector(".reading-card-ar").textContent, item,
+                revealVisible: getComputedStyle(card.querySelector(".reading-card-reveal")).display !== "none" };
+        });
+        assert(before.cards >= 3, `expected at least 3 reading cards, found ${before.cards}`);
+        assert(before.audio === 0, `${before.audio} audio control(s) on bare cards before any reveal`);
+        assert(before.shown === before.item.arabic && !/[\u064B-\u0652]/.test(before.shown), `the card shows "${before.shown}", expected the bare "${before.item.arabic}"`);
+        assert(!before.revealVisible, "the vowelled form is visible before the reveal");
+        await page.locator("#lessonStepBody .reading-card .reading-reveal-btn").first().click();
+        const after = await page.evaluate(() => {
+            const card = document.querySelector("#lessonStepBody .reading-card");
+            return { vowelled: (card.querySelector(".reading-card-vowelled") || {}).textContent,
+                visible: getComputedStyle(card.querySelector(".reading-card-reveal")).display !== "none",
+                audio: card.querySelectorAll(".audio-control").length,
+                others: [...document.querySelectorAll("#lessonStepBody .reading-card")].slice(1).filter(c => c.querySelector(".audio-control")).length };
+        });
+        assert(after.visible && after.vowelled === before.item.vowelled, `after the reveal the card shows "${after.vowelled}", expected "${before.item.vowelled}"`);
+        assert(after.audio === 1 && after.others === 0, `after one reveal: ${after.audio} control(s) on that card, ${after.others} on the others`);
+        await page.locator("#lessonStepBody .reading-card .audio-btn").first().click();
+        const said = await page.evaluate(() => window.__said.slice(-1)[0]);
+        assert(said === before.item.vowelled, `the 🔊 spoke "${said}", expected the vowelled "${before.item.vowelled}"`);
+        // an item without `vowelled` keeps its 🔊 on the card, as before
+        await page.evaluate(() => startCurriculumLesson("b1-verbal-nouns-look-alikes"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const j = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "reading-practice"));
+        for (let i = 0; i < j; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const plain = await page.evaluate(() => ({ cards: document.querySelectorAll("#lessonStepBody .reading-card").length,
+            audio: document.querySelectorAll("#lessonStepBody .reading-card .audio-control").length,
+            reveal: document.querySelectorAll("#lessonStepBody .reading-card-reveal").length }));
+        assert(plain.cards > 0 && plain.audio === plain.cards && plain.reveal === 0, `a plain reading step: ${JSON.stringify(plain)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the reveal test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B9 — the first authored quiz step: a b1-u1 lesson check shows its
     // score, frees Next only after the last question, and logs every answer
     // against the grammar object its question names.
@@ -803,8 +903,13 @@ async function main() {
                 "syllables-intro": "names a syllable's sound or transliteration",
                 "unvowelled-reading": "reads a sentence with its marks stripped",
                 // single steps
-                "b1-dual-unvowelled-reading:0": "unvowelled words, the reading the lesson asks for",
-                "b1-dual-unvowelled-reading:2": "How should يقرأ be read?",
+                // M28-B13 — b1-u4: every prompt is bare text, and hearing it
+                // first would give the vowels away. Its reading items carry
+                // `vowelled` and are heard only after the reveal (checked below).
+                "b1-dual-unvowelled-reading": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-patterns": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-one-spelling": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-checkpoint": "bare text: hearing it would give the vowels away",
                 "grammar-intro:11": "ash-shams would answer what happens to ل",
                 "a2-dates:0": "a voice says ١ as the cardinal, not the date ordinal",
                 "a2-telling-time:0": "a voice reads clock digits, not the taught phrase",
@@ -2979,6 +3084,28 @@ async function main() {
         const six = ["objectId", "skill", "itemType", "correct", "latencyMs", "ts"];
         for (const k of got.log.concat(got.idb)) assert(canon(k) === canon(six), `a signed-out answer has keys ${JSON.stringify(k)}`);
         assert(canon(got.keys) === canon(keysBefore) && !got.sync, `signed out, answering added ${JSON.stringify(got.keys.filter(k => !keysBefore.includes(k)))}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    // M28-B13 — a long run of correct answers on one object (b1-u4 tags
+    // gr:unvowelled-reading on most of its answers) must not grow the interval
+    // past what a Date can hold: scheduler.next() stays pure and never throws,
+    // and an ordinary run is scheduled exactly as before.
+    await check("M28-B13 — 60 fast correct answers on one object fold without throwing; the interval stops at REVIEW_MAX_INTERVAL_D", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const t0 = Date.parse("2026-12-20T10:00:00.000Z");
+            const evs = Array.from({ length: 60 }, (_, i) => ({ objectId: "gr:unvowelled-reading", skill: "reading", correct: true, latencyMs: 1000, ts: new Date(t0 + i * 1000).toISOString() }));
+            let threw = null, st = null;
+            try { st = foldEvents({}, evs)["gr:unvowelled-reading"]; } catch (e) { threw = String(e); }
+            const four = foldEvents({}, evs.slice(0, 4))["gr:unvowelled-reading"];
+            return { threw, cap: REVIEW_MAX_INTERVAL_D, intervalD: st && st.intervalD, due: st && st.dueDate, valid: !!(st && !isNaN(Date.parse(st.dueDate))), four: four.intervalD };
+        });
+        assert(!r.threw, `foldEvents threw: ${r.threw}`);
+        assert(r.cap === 36500 && r.intervalD === r.cap && r.valid, `after 60 answers: intervalD ${r.intervalD}, dueDate ${r.due}`);
+        assert(r.four === 74, `4 fast correct answers should give intervalD 74 (1, 5, 19, 74) as before, got ${r.four}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });

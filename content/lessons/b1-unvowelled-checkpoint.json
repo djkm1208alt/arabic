@@ -1,0 +1,567 @@
+{
+  "id": "b1-unvowelled-checkpoint",
+  "unitId": "b1-u4",
+  "curriculumLessonId": "b1-unvowelled-checkpoint",
+  "title": "Checkpoint — Reading Bare Text",
+  "level": "B1",
+  "skills": [
+    "reading",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:unvowelled-reading",
+    "gr:one-spelling"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Point d'étape — lire un texte sans signes"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "One word, three cues",
+      "body": [
+        "Before print habits and reading aloud, check that you can read bare text with its cues.",
+        "The pattern: تعليم is taʿlīm, مكتوب is maktūb. الـ, a prefix or an ending: الدرس is a noun, درست a verb. A printed mark or the meaning: درّس is darrasa, and a car is مستعملة, used.",
+        "The checkpoint is 8 questions, then a matching round and one reading in context. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "fr": {
+        "title": "Un mot, trois indices",
+        "body": [
+          "Avant les habitudes de l'imprimé et la lecture à voix haute, vérifiez que vous savez lire un texte sans signes grâce à ses indices.",
+          "Le schème : تعليم, c'est taʿlīm ; مكتوب, maktūb. الـ, un préfixe ou une terminaison : الدرس est un nom, درست un verbe. Un signe imprimé ou le sens : درّس, c'est darrasa, et une voiture est مستعملة, utilisée.",
+          "Le point d'étape compte 8 questions, puis une série d'associations et une lecture en contexte. Rien n'est verrouillé : vos réponses vont dans votre file de révision, donc tout ce que vous manquez reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "الدرس",
+        "درست",
+        "درّس"
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "fr": {
+        "title": "Point d'étape : 8 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which of these does print keep?",
+          "options": [
+            {
+              "label": "the ة",
+              "correct": true
+            },
+            {
+              "label": "the shadda",
+              "correct": false
+            },
+            {
+              "label": "the sukūn",
+              "correct": false
+            }
+          ],
+          "explanation": "ة is a letter, so print keeps it. The shadda and the sukūn are marks, and print leaves them out.",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Lequel de ces éléments l'imprimé garde-t-il ?",
+            "explanation": "ة est une lettre : l'imprimé la garde. La shadda et le sukūn sont des signes, et l'imprimé les omet.",
+            "options": [
+              {
+                "label": "le ة",
+                "correct": true
+              },
+              {
+                "label": "la shadda",
+                "correct": false
+              },
+              {
+                "label": "le sukūn",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "أبي يعمل في المستشفى",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "label": "My father works at the hospital.",
+              "correct": true
+            },
+            {
+              "label": "My father went to the hospital.",
+              "correct": false
+            },
+            {
+              "label": "My father is a doctor at the school.",
+              "correct": false
+            }
+          ],
+          "explanation": "يعمل is yaʿmalu, \"he works\": the يـ marks the present. في المستشفى is fī l-mustashfā, \"at the hospital\".",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Que signifie cette phrase ?",
+            "explanation": "يعمل, c'est yaʿmalu, « il travaille » : le يـ marque le présent. في المستشفى, c'est fī l-mustashfā, « à l'hôpital ».",
+            "options": [
+              {
+                "label": "Mon père travaille à l'hôpital.",
+                "correct": true
+              },
+              {
+                "label": "Mon père est allé à l'hôpital.",
+                "correct": false
+              },
+              {
+                "label": "Mon père est médecin à l'école.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "How is مكتوب read?",
+          "options": [
+            {
+              "label": "maktūb — written",
+              "correct": true
+            },
+            {
+              "label": "maktab — a desk",
+              "correct": false
+            },
+            {
+              "label": "kātib — a writer",
+              "correct": false
+            }
+          ],
+          "explanation": "The و before the last root letter marks مَفْعُول: مَكْتُوب, maktūb. مَكْتَب has no و, and كَاتِب is spelled with an ا.",
+          "_objectId": "gr:passive-participle",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on مكتوب ?",
+            "explanation": "Le و avant la dernière lettre de la racine marque مَفْعُول : مَكْتُوب, maktūb. مَكْتَب n'a pas de و, et كَاتِب s'écrit avec un ا.",
+            "options": [
+              {
+                "label": "maktūb — écrit",
+                "correct": true
+              },
+              {
+                "label": "maktab — un bureau",
+                "correct": false
+              },
+              {
+                "label": "kātib — un écrivain",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "مكتب الاستقبال قريب من الباب",
+          "prompt": "How is الاستقبال read?",
+          "options": [
+            {
+              "label": "al-istiqbāl — the reception",
+              "correct": true
+            },
+            {
+              "label": "istaqbala — he received",
+              "correct": false
+            },
+            {
+              "label": "al-mustaqbil — the one who receives",
+              "correct": false
+            }
+          ],
+          "explanation": "The ا before the last root letter is the long ā of اِسْتِفْعَال: al-istiqbāl. The verb has no ا there, and the doer starts with مـ.",
+          "_objectId": "gr:derived-masdar",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on الاستقبال ?",
+            "explanation": "Le ا avant la dernière lettre de la racine est le ā long de اِسْتِفْعَال : al-istiqbāl. Le verbe n'a pas de ا à cet endroit, et celui qui accueille commence par مـ.",
+            "options": [
+              {
+                "label": "al-istiqbāl — l'accueil",
+                "correct": true
+              },
+              {
+                "label": "istaqbala — il a accueilli",
+                "correct": false
+              },
+              {
+                "label": "al-mustaqbil — celui qui accueille",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "المعلم في المكتب",
+          "prompt": "How is المكتب read?",
+          "options": [
+            {
+              "label": "al-maktab — the office",
+              "correct": true
+            },
+            {
+              "label": "al-maktūb — what is written",
+              "correct": false
+            },
+            {
+              "label": "al-kātib — the writer",
+              "correct": false
+            }
+          ],
+          "explanation": "No و and no ا: al-maktab, a place. al-maktūb would show its و, and al-kātib its ا.",
+          "_objectId": "gr:unvowelled-reading",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on المكتب ?",
+            "explanation": "Ni و ni ا : al-maktab, un lieu. al-maktūb montrerait son و, et al-kātib son ا.",
+            "options": [
+              {
+                "label": "al-maktab — le bureau",
+                "correct": true
+              },
+              {
+                "label": "al-maktūb — ce qui est écrit",
+                "correct": false
+              },
+              {
+                "label": "al-kātib — l'écrivain",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "الدرس طويل اليوم",
+          "prompt": "Why is درس a noun here?",
+          "options": [
+            {
+              "label": "It has الـ in front.",
+              "correct": true
+            },
+            {
+              "label": "It ends in س.",
+              "correct": false
+            },
+            {
+              "label": "It comes first in the sentence.",
+              "correct": false
+            }
+          ],
+          "explanation": "Only a noun takes الـ, so الدرس is الدَّرْسُ, ad-darsu, \"the lesson\". A verb can come first too, and many words end in س.",
+          "_objectId": "gr:one-spelling",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Pourquoi درس est-il un nom ici ?",
+            "explanation": "Seul un nom prend الـ : الدرس, c'est الدَّرْسُ, ad-darsu, « la leçon ». Un verbe peut aussi venir en premier, et beaucoup de mots finissent par س.",
+            "options": [
+              {
+                "label": "Il a الـ devant.",
+                "correct": true
+              },
+              {
+                "label": "Il finit par س.",
+                "correct": false
+              },
+              {
+                "label": "Il vient en premier dans la phrase.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "هو عالم كبير في اللغة العربية",
+          "prompt": "How is عالم read here?",
+          "options": [
+            {
+              "label": "ʿālim — a scholar",
+              "correct": true
+            },
+            {
+              "label": "ʿālam — a world",
+              "correct": false
+            }
+          ],
+          "explanation": "The ا fits both, so the sentence decides: someone great in the Arabic language is a scholar, عَالِمٌ.",
+          "_objectId": "gr:one-spelling",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on عالم ici ?",
+            "explanation": "Le ا convient aux deux : c'est la phrase qui décide. Quelqu'un de grand dans la langue arabe est un savant, عَالِمٌ.",
+            "options": [
+              {
+                "label": "ʿālim — un savant",
+                "correct": true
+              },
+              {
+                "label": "ʿālam — un monde",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "هذه سيارة مستعملة",
+          "prompt": "How is مستعملة read here?",
+          "options": [
+            {
+              "label": "mustaʿmala — used",
+              "correct": true
+            },
+            {
+              "label": "mustaʿmila — using",
+              "correct": false
+            }
+          ],
+          "explanation": "A car doesn't use anything; it is used: مُسْتَعْمَلَةٌ, with a fatḥa, the done-to.",
+          "_objectId": "gr:one-spelling",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on مستعملة ici ?",
+            "explanation": "Une voiture n'utilise rien : elle est utilisée, مُسْتَعْمَلَةٌ, avec une fatḥa, ce qui subit.",
+            "options": [
+              {
+                "label": "mustaʿmala — utilisée",
+                "correct": true
+              },
+              {
+                "label": "mustaʿmila — qui utilise",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Bare word, full reading",
+      "fr": {
+        "title": "Mot nu, lecture complète"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "reading",
+        "objectIds": [
+          "gr:unvowelled-reading",
+          "gr:derived-masdar",
+          "gr:passive-participle"
+        ],
+        "prompt": "Match each bare word to how it is read.",
+        "fr": {
+          "prompt": "Associez chaque mot nu à sa lecture."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "استقبال",
+                "b": "istiqbāl — reception",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مستشفى",
+                "b": "mustashfā — hospital",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "مكتوب",
+                "b": "maktūb — written",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "مدرسة",
+                "b": "madrasa — school",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "تعليم",
+                "b": "taʿlīm — teaching",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "تنزيل",
+                "b": "tanzīl — a sending down",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مسجد",
+                "b": "masjid — mosque",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "قراءة",
+                "b": "qirāʾa — reading",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "تعليم",
+                "b": "taʿlīm — teaching",
+                "objectId": "gr:derived-masdar"
+              },
+              {
+                "a": "مكتوب",
+                "b": "maktūb — written",
+                "objectId": "gr:passive-participle"
+              },
+              {
+                "a": "مسجد",
+                "b": "masjid — mosque",
+                "objectId": "gr:unvowelled-reading"
+              },
+              {
+                "a": "قراءة",
+                "b": "qirāʾa — reading",
+                "objectId": "gr:unvowelled-reading"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Read it in context",
+      "fr": {
+        "title": "Lisez-le en contexte"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:one-spelling"
+        ],
+        "prompt": "One word in this text can be read more than one way. Which reading is right here?",
+        "fr": {
+          "prompt": "Un mot de ce texte peut se lire de plusieurs façons. Quelle lecture est la bonne ici ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "ذكر المعلم اسمك",
+            "prompt": "How is ذكر read here?",
+            "options": [
+              {
+                "label": "dhakara — he mentioned",
+                "correct": true
+              },
+              {
+                "label": "dhikr — remembrance",
+                "correct": false
+              },
+              {
+                "label": "dhākir — one who remembers",
+                "correct": false
+              }
+            ],
+            "explanation": "ذكر starts a full sentence with its doer and its object: the verb ذَكَرَ, dhakara, \"the teacher mentioned your name\". ذَاكِر would have an ا.",
+            "fr": {
+              "prompt": "Comment lit-on ذكر ici ?",
+              "explanation": "ذكر ouvre une phrase complète avec celui qui agit et son complément : le verbe ذَكَرَ, dhakara, « le professeur a mentionné ton nom ». ذَاكِر aurait un ا.",
+              "options": [
+                {
+                  "label": "dhakara — il a mentionné",
+                  "correct": true
+                },
+                {
+                  "label": "dhikr — le rappel",
+                  "correct": false
+                },
+                {
+                  "label": "dhākir — celui qui se rappelle",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "الحمد لله رب العالمين",
+            "prompt": "How is العالمين read here? (Qur'an 1:2)",
+            "options": [
+              {
+                "label": "al-ʿālamīna — the worlds",
+                "correct": true
+              },
+              {
+                "label": "al-ʿālimīna — the scholars",
+                "correct": false
+              }
+            ],
+            "explanation": "Bare, العالمين fits both. In this verse it is الْعَالَمِينَ, \"the worlds\": God is Lord of the worlds. It is a verse you know: that is a cue too.",
+            "fr": {
+              "prompt": "Comment lit-on العالمين ici ? (Coran 1:2)",
+              "explanation": "Sans signes, العالمين convient aux deux. Dans ce verset, c'est الْعَالَمِينَ, « les mondes » : Dieu est le Seigneur des mondes. C'est un verset que vous connaissez : c'est aussi un indice.",
+              "options": [
+                {
+                  "label": "al-ʿālamīna — les mondes",
+                  "correct": true
+                },
+                {
+                  "label": "al-ʿālimīna — les savants",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "arabicPrompt": "الحمد لله رب العالمين",
+            "prompt": "How is العالمين read here? (Qur'an 1:2)",
+            "options": [
+              {
+                "label": "al-ʿālamīna — the worlds",
+                "correct": true
+              },
+              {
+                "label": "al-ʿālimīna — the scholars",
+                "correct": false
+              }
+            ],
+            "explanation": "Bare, العالمين fits both. In this verse it is الْعَالَمِينَ, \"the worlds\": God is Lord of the worlds. It is a verse you know: that is a cue too.",
+            "fr": {
+              "prompt": "Comment lit-on العالمين ici ? (Coran 1:2)",
+              "explanation": "Sans signes, العالمين convient aux deux. Dans ce verset, c'est الْعَالَمِينَ, « les mondes » : Dieu est le Seigneur des mondes. C'est un verset que vous connaissez : c'est aussi un indice.",
+              "options": [
+                {
+                  "label": "al-ʿālamīna — les mondes",
+                  "correct": true
+                },
+                {
+                  "label": "al-ʿālimīna — les savants",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "Pattern, sentence, printed mark and meaning: you can read bare text with all four. Next: the habits of print, from the long ā you never see to the hamza print leaves off.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Point d'étape terminé",
+        "message": "Schème, phrase, signe imprimé et sens : vous savez lire un texte sans signes avec les quatre. Ensuite : les habitudes de l'imprimé, du ā long qu'on ne voit jamais à la hamza que l'imprimé omet.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

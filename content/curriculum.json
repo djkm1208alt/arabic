@@ -310,7 +310,7 @@
       "level": "B1",
       "order": 4,
       "title": "Reading Unvowelled MSA",
-      "blurb": "Arabic as it is really written, with no ḥarakāt: القراءة علم, not الْقِرَاءَةُ عِلْمٌ. Read a short B1 passage on a familiar topic, supply the vowels yourself from root, pattern and each word's place in the sentence, pick the right reading of a word that could be read more than one way, then check yourself against the transliteration.",
+      "blurb": "Arabic as it is really printed, with no marks: الطالب يقرأ كتابا جديدا, not الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Supply the vowels yourself from the word's pattern (تعليم can only be taʿlīm), its place in the sentence and the meaning; tell apart words that share one spelling (درس: a lesson, he studied or he taught; عالم: a scholar or a world); then check yourself in a checkpoint. Each text is read bare first, then revealed with its vowels and heard.",
       "skills": [
         "reading"
       ],
@@ -3711,21 +3711,125 @@
       "unitId": "b1-u4",
       "order": 1,
       "title": "Reading Without Ḥarakāt",
-      "blurb": "Read a B1 passage as Arabic is really written — no vowel marks — supplying the vowels yourself from root and pattern.",
+      "blurb": "Read Arabic as it is printed, with no marks: what print keeps, what it leaves out, and the three cues that give you the vowels.",
       "level": "B1",
       "skills": [
         "reading",
         "comprehension"
       ],
       "objectives": [
+        "gr:unvowelled-reading",
         "txt:b1-read-general",
-        "txt:b1-read-quranic"
+        "txt:b1-read-quranic",
+        "txt:bare-student-reads",
+        "txt:bare-father-hospital",
+        "txt:gram-participle-library-open",
+        "txt:quran-fatiha-2"
       ],
       "status": "available",
       "source": "steps:b1-dual-unvowelled-reading",
       "fr": {
         "title": "Lire sans ḥarakāt",
-        "blurb": "Lisez un passage B1 tel que l'arabe s'écrit vraiment — sans voyelles — en fournissant vous-même les voyelles d'après la racine et le schème."
+        "blurb": "Lire l'arabe tel qu'il s'imprime, sans signes : ce que l'imprimé garde, ce qu'il omet, et les trois indices qui donnent les voyelles."
+      }
+    },
+    {
+      "id": "b1-unvowelled-patterns",
+      "unitId": "b1-u4",
+      "order": 2,
+      "title": "The Pattern Gives the Vowels",
+      "blurb": "Read a bare word from its pattern: a long-vowel letter (تعليم, مكتوب) or a telltale start (مـ, يـ) is often all you need.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:unvowelled-reading",
+        "gr:derived-masdar",
+        "gr:active-participle",
+        "gr:passive-participle",
+        "txt:bare-teacher-office",
+        "txt:bare-hospital-school",
+        "txt:bare-student-busy-exam",
+        "txt:gram-dmasdar-reception-desk",
+        "txt:gram-dmasdar-teaching-quran",
+        "txt:gram-dpart-muslims-mosque",
+        "txt:quran-waqiah-80-dmasdar"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-patterns",
+      "fr": {
+        "title": "Le schème donne les voyelles",
+        "blurb": "Lire un mot nu d'après son schème : une lettre de voyelle longue (تعليم, مكتوب) ou un début révélateur (مـ, يـ) suffit souvent."
+      }
+    },
+    {
+      "id": "b1-unvowelled-one-spelling",
+      "unitId": "b1-u4",
+      "order": 3,
+      "title": "One Spelling, Several Words",
+      "blurb": "One spelling, several words: درس is a lesson, he studied or he taught. Settle it with الـ, a prefix or ending, a printed mark, or the meaning.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:one-spelling",
+        "lex:sch-09",
+        "lex:ver-14",
+        "lex:ver-43",
+        "lex:sch-26",
+        "lex:ver-45",
+        "lex:pla-23",
+        "lex:peo-31",
+        "lex:wrk-11",
+        "lex:ver-10",
+        "lex:ver-37",
+        "txt:bare-lesson-long",
+        "txt:bare-taught-arabic",
+        "txt:bare-scholar-arabic",
+        "txt:bare-studied-student",
+        "txt:bare-much-work",
+        "txt:bare-teacher-teaches-quran",
+        "txt:bare-mentioned-name",
+        "txt:gram-dpart-used-car",
+        "txt:quran-taha-114-masdar",
+        "txt:quran-mulk-1-form6",
+        "lex:wor-21",
+        "lex:wor-22",
+        "txt:quran-rahman-1-4",
+        "txt:quran-baqarah-32",
+        "txt:quran-nas-1-3"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-one-spelling",
+      "fr": {
+        "title": "Une graphie, plusieurs mots",
+        "blurb": "Une graphie, plusieurs mots : درس est une leçon, il a étudié ou il a enseigné. Tranchez avec الـ, un préfixe ou une terminaison, un signe imprimé, ou le sens."
+      }
+    },
+    {
+      "id": "b1-unvowelled-checkpoint",
+      "unitId": "b1-u4",
+      "order": 4,
+      "title": "Checkpoint — Reading Bare Text",
+      "blurb": "Read bare text with its cues: 8 questions, a matching round and one reading in context.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:unvowelled-reading",
+        "gr:one-spelling"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-checkpoint",
+      "fr": {
+        "title": "Point d'étape — lire un texte sans signes",
+        "blurb": "Lire un texte sans signes avec ses indices : 8 questions, une série d'associations et une lecture en contexte."
       }
     },
     {
