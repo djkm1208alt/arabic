@@ -603,6 +603,21 @@ function load() {
                         });
                     }
                 }
+                // M28-B15 — an authored `order` exercise, and each of its
+                // variants, puts at least 3 items with unique, non-empty labels
+                // in one right order: the runtime grades a single sequence, so
+                // `acceptedOrders` has no meaning here.
+                if (ex28 && ex28.kind === "order") {
+                    const forms = ex28.variants ? Object.keys(ex28.variants).map(k => [k, Object.assign({}, ex28, ex28.variants[k])]) : [[null, ex28]];
+                    for (const [k, e] of forms) {
+                        const at = `lesson ${L.id}: step[${j}] order${k ? ` (${k})` : ""}`;
+                        const items = Array.isArray(e.items) ? e.items : [];
+                        if (items.length < 3) errors.push(`${at} needs at least 3 items`);
+                        if (items.some(it => !it || !String(it.label || "").trim())) errors.push(`${at} has an item with an empty label`);
+                        if (new Set(items.map(it => it && it.label)).size !== items.length) errors.push(`${at} has duplicate item labels`);
+                        if (e.acceptedOrders != null) errors.push(`${at} grades one order only: acceptedOrders is not allowed`);
+                    }
+                }
                 // M28-B1 — per-track exercise variants: keys ⊆ {general,quranic,both},
                 // and every preference must resolve to a variant (the pref's own or
                 // `both`) so no track loses the drill — reachability holds.
