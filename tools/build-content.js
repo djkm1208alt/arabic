@@ -569,6 +569,24 @@ function load() {
                         const forms = exT.variants ? Object.keys(exT.variants).map(k => [k, Object.assign({}, exT, exT.variants[k])]) : [[null, exT]];
                         for (const [k, e] of forms) checkTranscript(e, `lesson ${L.id}: step[${j}] choice${k ? ` (${k})` : ""}`);
                     }
+                    // M28-B14 — a sentence dictation (`dictation: true`) is a
+                    // word-order build heard first: its audio is exactly its
+                    // words, it isn't also played after Check, and it is never
+                    // verse text (verses are not cut into tiles).
+                    if (exT && exT.kind === "build") {
+                        const forms = exT.variants ? Object.keys(exT.variants).map(k => [k, Object.assign({}, exT, exT.variants[k])]) : [[null, exT]];
+                        for (const [k, e] of forms) {
+                            if (e.dictation == null) continue;
+                            const at = `lesson ${L.id}: step[${j}] build${k ? ` (${k})` : ""}`;
+                            if (e.dictation !== true) { errors.push(`${at} dictation must be true when present`); continue; }
+                            const words = Array.isArray(e.target) ? e.target.join(" ") : "";
+                            if (e.unit !== "word") errors.push(`${at} dictation needs unit "word"`);
+                            if (e.audio !== words) errors.push(`${at} dictation audio "${e.audio}" is not its target words "${words}"`);
+                            if (e.listenAfter) errors.push(`${at} dictation is heard first; it takes no listenAfter`);
+                            const flatW = words.replace(/[.،؟!]/g, "").trim();
+                            for (const v of QURAN_VOWELLED) if (flatW && v.replace(/[.،؟!]/g, "").includes(flatW)) { errors.push(`${at} dictation target is verse text — verses are not cut into tiles`); break; }
+                        }
+                    }
                 }
                 // M28-B9 — an authored quiz step (its first data-lesson use): a
                 // non-empty questions[], each with a prompt and at least two
