@@ -1,6 +1,6 @@
 # M28-B15 — B1 Unit 6 expansion: Writing Connected Texts, with linking words, model texts and exams
 
-**Status:** ○ Scope drafted 2026-12-20. Waiting on the user's §10 decisions and verse check (§5.3). Nothing is built.
+**Status:** ◐ Approved 2026-12-21 (all §10 recommendations; core verses only). The user said "Use recommendations": every §10 recommendation is approved, and the core 6 verse passages are proposed with no extras. The verses are still unchecked; each is built only once the user has checked it. Nothing is built yet. Building waits until M28-B13 and M28-B14 have merged, because all three edit the same `content/*.json`, `index.html` tables and `tools/qa-harness.js` (§9).
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u6`, which shipped in M28-B5 ([m28b5_b1_skills_dual_track_content_scope.md](m28b5_b1_skills_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`), [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`), [m28b12](m28b12_b1_u3_verbal_nouns_participles_expansion_scope.md) (`b1-u3`) and [m28b13](m28b13_b1_u4_unvowelled_reading_expansion_scope.md) (`b1-u4`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`/`cloze`/`build` with M28.3's `acceptedOrders`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -257,6 +257,10 @@ The rest (the remaining `cloze` and `build` sentences, the second `order` sets, 
 | 8 | [2:28](https://quran.com/2/28) | كَيْفَ تَكْفُرُونَ بِاللَّهِ وَكُنْتُمْ أَمْوَاتًا فَأَحْيَاكُمْ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ | How can you disbelieve in God, when you were dead and He gave you life; then He will make you die, then give you life, then to Him you will be returned? | فَـ and ثُمَّ in one verse: a whole life, in order. Weak verbs and a passive (تُرْجَعُونَ): read only | Unit test | extra |
 | 9 | [105:1–5](https://quran.com/105) (the whole sūra) | أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ | Have you not seen what your Lord did with the people of the elephant? ۝ Did He not make their plan go astray, ۝ and send against them birds in flocks, ۝ striking them with stones of baked clay, ۝ so He made them like straw eaten up? | a story told with وَ and فَـ; ـهُمْ points back to أَصْحَاب الْفِيل all through. أَلَمْ (B2) and weak verbs: read only | A message (the story) | extra |
 
+**Decided 2026-12-21:** the core 6 passages only (#1–#6, 11 verses). The extras (#7–#9) are not built, so every "if chosen" below falls away. None of the 6 is checked yet: the user checks each one before it is built, and an unchecked one is left out.
+
+**106:1–3 is also proposed by M28-B14** (`b1-u5`). The user checks it once. Whichever unit is built first adds it to `content/texts.json`, and the other reuses that entry.
+
 **Reused, already checked by the user** (no new check needed; each joins this unit's reading items under its existing id):
 - 1:5 (`txt:quran-fatiha-5-form10`): وَإِيَّاكَ joins two sentences;
 - 103:1–3 (`txt:quran-asr-1-3`): a chain of verbs joined by وَ;
@@ -445,6 +449,8 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 
 ## 10. Decisions to confirm
 
+**Decided 2026-12-21:** the user said "Use recommendations". All ten recommendations below are approved. Verses: the core 6 passages, no extras, each built once checked.
+
 1. **Two PRs as in §9, or one?** *Recommendation: two.* About 25 sentences, 4 model texts, 8 words and up to 18 verses are a lot to verify at once.
 2. **Grow the unit to 8 lessons** (§5.4)? *Recommendation: yes.* A smaller version (6 lessons) folds pointing back into lessons 1–3 and merges the description and the message into one lesson.
 3. **Four grammar objects** (§5.1)? *Recommendation: yes*, so that exam results and review target the exact link: sequence, cause and contrast, pointing back, or the shape of a text.
@@ -453,7 +459,7 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 6. **Vocabulary:** the 8 words in §5.2? *Recommendation: yes.* عِنْدَمَا adds a "when" clause (past verb only). Drop it and lesson 7 uses ثُمَّ instead. Any other word you'd rather not add can go too; its text uses a known word instead.
 7. **Verses:** which of §5.3's 9 passages to include. *Recommendation: the core 6, plus any extras you want.* You check each one, against a muṣḥaf or from the links. Any verse not checked is simply left out, and the lesson uses its General payload there.
 8. **Keep verses out of `order` items** (no "put the verses of the sūra in order")? *Recommendation: yes.* The Quranic track orders devotional sentences, and verses appear whole, in reading and choice prompts only. The alternative orders a short sūra's verses, each whole, as a memorisation aid. But a wrong attempt would show verses out of their order on screen.
-9. **Spell هَذَا and ذَلِكَ without the small alif in this unit** (لِذَلِكَ, بَعْدَ ذَلِكَ, and 106:3's هَذَا, where quran.com writes هَٰذَا)? *Recommendation: yes, the course spelling*, as `lex:pro-07` and the rest of the course outside `b1-u4`. When the course-wide change (M28-B13 §2's follow-up) happens, these change with everything else. The alternative is the small alif here too (لِذٰلِكَ), as in `b1-u4`.
+9. **Spell هَذَا and ذَلِكَ without the small alif in this unit** (لِذَلِكَ, بَعْدَ ذَلِكَ, and 106:3's هَذَا, where quran.com writes هَٰذَا)? *Recommendation: yes, the course spelling*, as `lex:pro-07` and the rest of the course outside `b1-u4`. When the course-wide change (M28-B13 §2's follow-up) happens, these change with everything else. The alternative is the small alif here too (لِذٰلِكَ), as in `b1-u4`. *Decided as recommended:* `b1-u6` writes هَذَا and ذَلِكَ without the small alif, 106:3 included. Note that `b1-u4` (M28-B13, already approved) writes هٰذَا and ذٰلِكَ, so the two units differ until the course-wide change settles it.
 10. **Exams as in §5.5** (three levels, no pass mark, nothing locks), **provisional French** for every new and rewritten string, and **nudges**: keep the existing one, reworded, and add none? *Recommendation: yes to all three*, as in M28-B9 to B13.
 
 ## 11. Risks
