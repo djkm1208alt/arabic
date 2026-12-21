@@ -13043,5 +13043,441 @@
     "prereqs": [
       "gr:connected-text"
     ]
+  },
+  {
+    "id": "txt:role-student-went-school",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "parts-of-speech",
+    "emphasisTag": "both",
+    "vowelled": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
+    "translit": "dhahaba ṭ-ṭālibu ilā l-madrasati",
+    "en": "The student went to school.",
+    "parse": [
+      {
+        "word": "الطَّالِبُ",
+        "role": "fail"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. ذَهَبَ is a verb, الطَّالِبُ and الْمَدْرَسَةِ are nouns, إِلَى is a particle.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "txt:role-he-at-home",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "parts-of-speech",
+    "emphasisTag": "both",
+    "vowelled": "هُوَ فِي الْبَيْتِ",
+    "translit": "huwa fī l-bayti",
+    "en": "He is at home.",
+    "parse": [
+      {
+        "word": "هُوَ",
+        "role": "mubtada"
+      },
+      {
+        "word": "فِي الْبَيْتِ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هُوَ is a noun (a pronoun), فِي a particle.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "txt:role-this-book-i-read",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "parts-of-speech",
+    "emphasisTag": "general",
+    "vowelled": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
+    "translit": "hādhā l-kitābu lladhī qaraʾtuhu",
+    "en": "This is the book I read.",
+    "parse": [
+      {
+        "word": "هَذَا",
+        "role": "mubtada"
+      },
+      {
+        "word": "الْكِتَابُ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هَذَا and الَّذِي are nouns; قَرَأْتُهُ is a verb.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "txt:role-boy-will-write",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "parts-of-speech",
+    "emphasisTag": "both",
+    "vowelled": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
+    "translit": "sa-yaktubu l-waladu d-darsa",
+    "en": "The boy will write the lesson.",
+    "parse": [
+      {
+        "word": "الْوَلَدُ",
+        "role": "fail"
+      },
+      {
+        "word": "الدَّرْسَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. سَـ, \"will\", is a sign of the verb.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "txt:role-we-read-quran-mosque",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "parts-of-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "نَقْرَأُ الْقُرْآنَ فِي الْمَسْجِدِ",
+    "translit": "naqraʾu l-qurʾāna fī l-masjidi",
+    "en": "We read the Qur'an in the mosque.",
+    "parse": [
+      {
+        "word": "الْقُرْآنَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Not a Qur'anic quotation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "txt:role-man-in-house",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mubtada-khabar",
+    "emphasisTag": "both",
+    "vowelled": "فِي الْبَيْتِ رَجُلٌ",
+    "translit": "fī l-bayti rajulun",
+    "en": "There is a man in the house.",
+    "parse": [
+      {
+        "word": "رَجُلٌ",
+        "role": "mubtada"
+      },
+      {
+        "word": "فِي الْبَيْتِ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The subject is indefinite, so the predicate, a phrase, comes first.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "txt:role-i-have-question",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mubtada-khabar",
+    "emphasisTag": "both",
+    "vowelled": "عِنْدِي سُؤَالٌ",
+    "translit": "ʿindī suʾālun",
+    "en": "I have a question.",
+    "parse": [
+      {
+        "word": "سُؤَالٌ",
+        "role": "mubtada"
+      },
+      {
+        "word": "عِنْدِي",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Literally \"with me (is) a question\": the indefinite subject comes second.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "txt:role-student-in-library",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mubtada-khabar",
+    "emphasisTag": "general",
+    "vowelled": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+    "translit": "aṭ-ṭālibu fī l-maktabati",
+    "en": "The student is in the library.",
+    "parse": [
+      {
+        "word": "الطَّالِبُ",
+        "role": "mubtada"
+      },
+      {
+        "word": "فِي الْمَكْتَبَةِ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a phrase.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "txt:role-teacher-writes-lesson",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mubtada-khabar",
+    "emphasisTag": "general",
+    "vowelled": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+    "translit": "al-muʿallimu yaktubu d-darsa",
+    "en": "The teacher is writing the lesson.",
+    "parse": [
+      {
+        "word": "الْمُعَلِّمُ",
+        "role": "mubtada"
+      },
+      {
+        "word": "الدَّرْسَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a whole sentence, يَكْتُبُ الدَّرْسَ, whose doer is hidden in the verb.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "txt:role-i-am-student",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mubtada-khabar",
+    "emphasisTag": "general",
+    "vowelled": "أَنَا طَالِبٌ",
+    "translit": "anā ṭālibun",
+    "en": "I am a student.",
+    "parse": [
+      {
+        "word": "أَنَا",
+        "role": "mubtada"
+      },
+      {
+        "word": "طَالِبٌ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A pronoun as the subject.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "txt:role-students-wrote-vso",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "fail-maful",
+    "emphasisTag": "both",
+    "vowelled": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+    "translit": "kataba ṭ-ṭullābu d-darsa",
+    "en": "The students wrote the lesson.",
+    "parse": [
+      {
+        "word": "الطُّلَّابُ",
+        "role": "fail"
+      },
+      {
+        "word": "الدَّرْسَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The verb stays singular before its plural doer.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fail-maful"
+    ]
+  },
+  {
+    "id": "txt:role-students-wrote-svo",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "fail-maful",
+    "emphasisTag": "both",
+    "vowelled": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+    "translit": "aṭ-ṭullābu katabū d-darsa",
+    "en": "The students wrote the lesson.",
+    "parse": [
+      {
+        "word": "الطُّلَّابُ",
+        "role": "mubtada"
+      },
+      {
+        "word": "الدَّرْسَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Before the verb, الطُّلَّابُ is the subject of a nominal sentence; the doer is the ending ـوا.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fail-maful"
+    ]
+  },
+  {
+    "id": "txt:role-boy-drinks-milk",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "fail-maful",
+    "emphasisTag": "general",
+    "vowelled": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+    "translit": "yashrabu l-waladu l-ḥalība",
+    "en": "The boy drinks the milk.",
+    "parse": [
+      {
+        "word": "الْوَلَدُ",
+        "role": "fail"
+      },
+      {
+        "word": "الْحَلِيبَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fail-maful"
+    ]
+  },
+  {
+    "id": "txt:role-read-it-yesterday",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "fail-maful",
+    "emphasisTag": "general",
+    "vowelled": "قَرَأْتُهُ أَمْسِ",
+    "translit": "qaraʾtuhu amsi",
+    "en": "I read it yesterday.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The doer is the ending ـتُ, \"I\", and the object is the pronoun ـهُ, \"it\".",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fail-maful"
+    ]
+  },
+  {
+    "id": "txt:role-teacher-teaches-arabic",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "fail-maful",
+    "emphasisTag": "general",
+    "vowelled": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+    "translit": "yuʿallimu l-muʿallimu ṭ-ṭullāba l-ʿarabiyyata",
+    "en": "The teacher teaches the students Arabic.",
+    "parse": [
+      {
+        "word": "الْمُعَلِّمُ",
+        "role": "fail"
+      },
+      {
+        "word": "الطُّلَّابَ",
+        "role": "mafulbih"
+      },
+      {
+        "word": "الْعَرَبِيَّةَ",
+        "role": "mafulbih"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. يُعَلِّمُ takes two objects: the person taught and what is taught.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fail-maful"
+    ]
   }
 ]

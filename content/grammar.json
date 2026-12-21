@@ -1788,5 +1788,100 @@
       "gr:cause-contrast",
       "gr:pointing-back"
     ]
+  },
+  {
+    "id": "gr:parts-of-speech",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The three kinds of word (اسْم، فِعْل، حَرْف)",
+    "rule": "The three kinds of word → every Arabic word is a noun, a verb or a particle, and every iʿrāb begins by saying which. A noun (اسْم) names a person, a thing, a place or an idea: it can take ال or tanwīn (الْكِتَابُ, كِتَابٌ), can come after a preposition (فِي الْبَيْتِ) and can be described. Pronouns (هُوَ, أَنَا, إِيَّاكَ), هَذَا, الَّذِي and names are nouns too. A verb (فِعْل) carries a time, past, present or command, and takes قَدْ or سَـ before it (سَيَكْتُبُ, \"he will write\") and endings such as ـتُ and ـوا (كَتَبْتُ, كَتَبُوا). A particle (حَرْف) has its meaning only together with other words: فِي, مِنْ, إِلَى, عَلَى, وَ, فَـ, ثُمَّ, إِنَّ. Some particles are written joined to the next word, like وَ, فَـ and the بِـ of بِاسْمِ.",
+    "examples": [
+      "txt:role-student-went-school",
+      "txt:role-he-at-home",
+      "txt:role-this-book-i-read",
+      "txt:role-boy-will-write",
+      "txt:role-we-read-quran-mosque",
+      "txt:quran-fatiha-5-form10",
+      "txt:quran-alaq-1-relative"
+    ],
+    "commonErrors": [
+      "Calling هُوَ, هَذَا or الَّذِي a particle because it is short: pronouns, pointing words and الَّذِي are nouns.",
+      "Calling a word a noun because it is long: يَكْتُبُونَ is a verb, with a time and the ending ـونَ.",
+      "Thinking a particle means nothing: فِي means \"in\", but only together with the noun after it.",
+      "Reading the بِـ of بِاسْمِ or the وَ of وَإِيَّاكَ as part of the noun: they are particles written joined to the next word."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:nominal-sentence",
+      "gr:verbal-sentence"
+    ]
+  },
+  {
+    "id": "gr:mubtada-khabar",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Subject and predicate, deeper (الْمُبْتَدَأُ وَالْخَبَرُ)",
+    "rule": "Subject and predicate → in a nominal sentence, the subject (مُبْتَدَأ) is what the sentence is about, and the predicate (خَبَر) is what is said about it. The subject is usually definite: a name, a word with ال, a pronoun (أَنَا طَالِبٌ) or an iḍāfa. The predicate can be one word (الطَّالِبُ سَعِيدٌ), a phrase (الطَّالِبُ فِي الْمَكْتَبَةِ) or a whole sentence (الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ). When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْبَيْتِ رَجُلٌ, \"there is a man in the house\"; عِنْدِي سُؤَالٌ, \"I have a question\". The predicate can also come first for emphasis: لَكُمْ دِينُكُمْ, \"yours is your religion\" (Qur'an 109:6).",
+    "examples": [
+      "txt:role-man-in-house",
+      "txt:role-i-have-question",
+      "txt:role-student-in-library",
+      "txt:role-teacher-writes-lesson",
+      "txt:role-i-am-student",
+      "txt:quran-kafirun-6-possessive",
+      "txt:quran-hashr-24-participle",
+      "txt:quran-buruj-21-22",
+      "txt:quran-ikhlas-1-4"
+    ],
+    "commonErrors": [
+      "Starting with an indefinite subject (رَجُلٌ فِي الْبَيْتِ): put the phrase first, فِي الْبَيْتِ رَجُلٌ.",
+      "Taking the first word to be the subject every time: in عِنْدِي سُؤَالٌ and فِي الْبَيْتِ رَجُلٌ, the subject comes second.",
+      "Marking one word of a phrase predicate: in الطَّالِبُ فِي الْمَكْتَبَةِ, the predicate is the whole phrase فِي الْمَكْتَبَةِ.",
+      "Calling the subject of a nominal sentence a doer (فَاعِل): a فَاعِل belongs to a verb, and comes after it."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:nominal-sentence",
+      "gr:parts-of-speech"
+    ]
+  },
+  {
+    "id": "gr:fail-maful",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Doer and object, deeper (الْفَاعِلُ وَالْمَفْعُولُ بِهِ)",
+    "rule": "Doer and object → in a verbal sentence, the doer (فَاعِل) is who does the verb, and it comes after it. It can be a noun (كَتَبَ الطُّلَّابُ الدَّرْسَ), the verb's own ending (كَتَبْتُ, كَتَبْنَا, كَتَبُوا) or hidden in the verb (كَتَبَ, \"he wrote\"; نَعْبُدُ, \"we worship\"). A noun before the verb is not its doer: in الطُّلَّابُ كَتَبُوا الدَّرْسَ, الطُّلَّابُ is the subject of a nominal sentence and the doer is the ending ـوا, which is why the verb then agrees in number. The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first (إِيَّاكَ نَعْبُدُ, \"You alone we worship\", Qur'an 1:5), and some verbs take two (يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ).",
+    "examples": [
+      "txt:role-students-wrote-vso",
+      "txt:role-students-wrote-svo",
+      "txt:role-boy-drinks-milk",
+      "txt:role-read-it-yesterday",
+      "txt:role-teacher-teaches-arabic",
+      "txt:quran-rahman-1-4",
+      "txt:quran-baqarah-282-scribe",
+      "txt:quran-fatiha-5-form10",
+      "txt:quran-raad-28-masdar",
+      "txt:quran-baqarah-286-opening"
+    ],
+    "commonErrors": [
+      "Calling الطُّلَّابُ the doer in الطُّلَّابُ كَتَبُوا الدَّرْسَ: before the verb it is the subject, and the doer is ـوا.",
+      "Thinking a verb with no noun after it has no doer: in كَتَبَ الدَّرْسَ, the doer is hidden, \"he\".",
+      "Taking the first word to be the doer: in إِيَّاكَ نَعْبُدُ the object comes first, and the doer, \"we\", is hidden in نَعْبُدُ.",
+      "Looking for one object only: يُعَلِّمُ and عَلَّمَ can take two, the person taught and what is taught."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:verbal-sentence",
+      "gr:parts-of-speech"
+    ]
   }
 ]

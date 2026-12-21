@@ -74,6 +74,12 @@ const FILES = {
 const EMPHASIS_TAGS = new Set(["general", "quranic", "both"]);
 
 function lf(s) { return s == null ? s : s.replace(/\r\n/g, "\n"); }
+/* M28-B16 — the keys an authored `label` tile may use: content-lint's role
+   and case lists (which a QA check keeps equal to LABEL_ROLES / LABEL_CASES
+   in index.html), plus the three word classes, which only authored items use. */
+const { LABEL_ROLE_IDS: LABEL_ROLE_KEYS, LABEL_CASE_IDS: LABEL_CASE_KEYS } = require("./content-lint.js");
+const LABEL_CLASS_KEYS = ["ism", "fil", "harf"];
+
 function readJSON(p) { return JSON.parse(fs.readFileSync(p, "utf8")); }
 
 /* M20-B5: grapheme tiles — one base character plus any trailing combining
@@ -656,6 +662,32 @@ function load() {
                         if (items.some(it => !it || !String(it.label || "").trim())) errors.push(`${at} has an item with an empty label`);
                         if (new Set(items.map(it => it && it.label)).size !== items.length) errors.push(`${at} has duplicate item labels`);
                         if (e.acceptedOrders != null) errors.push(`${at} grades one order only: acceptedOrders is not allowed`);
+                    }
+                }
+                // M28-B16 — an authored `label` exercise, and each of its
+                // variants, marks exactly one span of its sentence, offers at
+                // least 3 tiles with known keys (a role, a role+case as b2-u1
+                // uses them, or a word class), and answers with one of them.
+                // Its audio, if any, is the sentence without the mark.
+                if (ex28 && ex28.kind === "label") {
+                    const forms = ex28.variants ? Object.keys(ex28.variants).map(k => [k, Object.assign({}, ex28, ex28.variants[k])]) : [[null, ex28]];
+                    const knownKey = key => LABEL_ROLE_KEYS.includes(key) || LABEL_CLASS_KEYS.includes(key)
+                        || (/^[a-z]+\+[a-z]+$/.test(key) && LABEL_ROLE_KEYS.includes(key.split("+")[0]) && LABEL_CASE_KEYS.includes(key.split("+")[1]));
+                    for (const [k, e] of forms) {
+                        const at = `lesson ${L.id}: step[${j}] label${k ? ` (${k})` : ""}`;
+                        const opts = Array.isArray(e.options) ? e.options : [];
+                        if (opts.length < 3) errors.push(`${at} needs at least 3 options`);
+                        const keys = opts.map(o => o && o.key);
+                        if (keys.some(key => !key) || new Set(keys).size !== keys.length) errors.push(`${at} has an empty or duplicate option key`);
+                        if (opts.some(o => !o || !String(o.ar || "").trim() || !String(o.en || "").trim())) errors.push(`${at} has an option without ar or en`);
+                        keys.filter(key => key && !knownKey(key)).forEach(key => errors.push(`${at} has an unknown option key "${key}"`));
+                        if (!keys.includes(e.answer)) errors.push(`${at} answer "${e.answer}" is not one of its options`);
+                        const html = String(e.sentenceHtml || "");
+                        const marks = html.match(/<mark class="label-target">([^<]*)<\/mark>/g) || [];
+                        if (marks.length !== 1 || !/<mark class="label-target">[^<]*\S[^<]*<\/mark>/.test(html)) errors.push(`${at} must mark exactly one non-empty span`);
+                        else if (/</.test(html.replace(marks[0], ""))) errors.push(`${at} has markup other than its one mark`);
+                        const plain = html.replace(/<[^>]*>/g, "");
+                        if (e.audioText != null && e.audioText !== plain) errors.push(`${at} audioText is not its sentence without the mark`);
                     }
                 }
                 // M28-B1 — per-track exercise variants: keys ⊆ {general,quranic,both},

@@ -1,6 +1,6 @@
 # M28-B16 — B1 Unit 7 expansion: Grammatical Roles & Iʿrāb Readiness, with the word classes, the roles after كَانَ and إِنَّ, and exams
 
-**Status:** ◐ Approved 2026-12-21 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved: the eight lessons of §5.4; the three kinds of word at B1; مُعْرَب / مَبْنِيّ named at B1 with no case names (lesson 7, `gr:mabni-murab`); the tiles kept as they are, with the explanations aligned to them; `label` audio in every unit, `b2-u1` included; only كَانَ, إِنَّ and أَنَّ labelled; new labels graded against their role's grammar object; verses as in §5.3; whole verses in labels; and the two transfer items. The verse parses in §5.3 and the one new passage (4:17's closing, وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا) were **checked by the user on 2026-12-21** ("Parses checked"). Each marked word had been matched against quran.com's imlaei text the same day. Building waits for the user's go-ahead.
+**Status:** ◐ Approved 2026-12-21 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved: the eight lessons of §5.4; the three kinds of word at B1; مُعْرَب / مَبْنِيّ named at B1 with no case names (lesson 7, `gr:mabni-murab`); the tiles kept as they are, with the explanations aligned to them; `label` audio in every unit, `b2-u1` included; only كَانَ, إِنَّ and أَنَّ labelled; new labels graded against their role's grammar object; verses as in §5.3; whole verses in labels; and the two transfer items. The verse parses in §5.3 and the one new passage (4:17's closing, وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا) were **checked by the user on 2026-12-21** ("Parses checked"). Each marked word had been matched against quran.com's imlaei text the same day. **PR A built 2026-12-21** on branch `claude/m28b16-b1-u7-expansion-a`, not pushed: §3's four fixes; §6's `label` audio (in every unit, `b2-u1`'s 29 labels included), the four role tiles, the validator rule and the QA checks; lessons 1–4; `gr:parts-of-speech`, `gr:mubtada-khabar`, `gr:fail-maful`; 15 new sentences. PR B (lessons 5–8) is next.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u7`, which shipped in M21.7 ([m21.7_b1_role_recognition_scope.md](m21.7_b1_role_recognition_scope.md)) on the `label` engine from M21.6 ([m21.6_parse_label_exercise_type_scope.md](m21.6_parse_label_exercise_type_scope.md)), whose role set M21.8 extended for B2 ([m21.8_label_roles_b2_scope.md](m21.8_label_roles_b2_scope.md)). It follows the pattern of M28-B9 to M28-B15 (`b1-u1` to `b1-u6`), most recently [m28b15](m28b15_b1_u6_connected_writing_expansion_scope.md). With it, every B1 unit has been expanded.
 
@@ -293,7 +293,7 @@ All changes are additive and opt-in.
    - a `b1-u7` walk per track (all 8 lessons in order, the checkpoint's 8 questions and the unit test's 12, at least 3 reading steps, no thin reading step, no raw id in learner-facing text, every Arabic `label` with audio);
    - a `label` audio check: the control speaks the sentence without the mark, and one tile click resolves the step.
 
-No change to `exerciseTypes.label`'s answer logic, to `exGenLabel`'s output, to `buildAudioControl()` or `playArabicAudio()`, or to stored learner state.
+No change to `exerciseTypes.label`'s answer logic, to `buildAudioControl()` or `playArabicAudio()`, or to stored learner state. `exGenLabel` changes in two small ways, both found at build: its items now carry `audioText` (the text's own sentence), and its wrong tiles are drawn from the larger `LABEL_ROLES`, so a generated item may offer one of the four new tiles as a wrong answer. Its right answers are unchanged.
 
 ## 7. Invariants
 
@@ -328,13 +328,14 @@ Two PRs, as in M28-B9 to B15:
   - §6 (`label` audio, the four tiles, the validator rule, the audio QA rule), with `b2-u1`'s `audioText`;
   - lessons 1–4;
   - `gr:parts-of-speech`, `gr:mubtada-khabar`, `gr:fail-maful`;
-  - the per-track QA walk for lessons 1–4.
+  - the per-track QA walk for lessons 1–4;
+  - built: the search entries for its three objects (a new "parts of speech" entry, and the two objects added to "sentence parts"), moved up from PR B so the new objects are findable at once. "noun" and "verb" are not search terms: they pushed "Verbal Nouns" off the top result for "verbal noun".
 - **PR B:**
   - lessons 5–8;
   - `gr:kana-inna-roles`, and `gr:mabni-murab` if approved;
   - the new 4:17 passage;
   - the unit blurb;
-  - `search-terms.json`;
+  - `search-terms.json` for `gr:kana-inna-roles` and `gr:mabni-murab`;
   - the QA walk extended to all 8 lessons;
   - the ROADMAP status.
 
