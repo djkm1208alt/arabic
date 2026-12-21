@@ -1,6 +1,6 @@
 # M28-B14 — B1 Unit 5 expansion: Understanding Standard Speech, deeper, with dialogues, reports and exams
 
-**Status:** ◐ Approved 2026-12-21 (all §10 recommendations; core verses only). The user said "Use recommendations", so the core 7 verses are proposed and no extras. The user checked all 7 on 2026-12-21 ("verses checked"), so every core verse may be built; the extras (19:47, 72:1, 87:6) are not used. Nothing is built, and building waits until M28-B13 has merged (below).
+**Status:** ◐ Approved 2026-12-21 (all §10 recommendations; core verses only). The user said "Use recommendations", so the core 7 verses are proposed and no extras. The user checked all 7 on 2026-12-21 ("verses checked"), so every core verse may be built; the extras (19:47, 72:1, 87:6) are not used. M28-B13 merged on 2026-12-21 (#99, #101). PR A (the `transcript` option, the corrections, `gr:future` and `gr:verb-negation`, lessons 1–3 and the checkpoint, with verses 39:18, 109:2, 102:3–4, 78:4–5 and 2:286) is built (§9, "Built in PR A"); it is not merged yet. PR B (lessons 5–8) is next.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u5`, which shipped in M28-B5 ([m28b5_b1_skills_dual_track_content_scope.md](m28b5_b1_skills_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`), [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`), [m28b12](m28b12_b1_u3_verbal_nouns_participles_expansion_scope.md) (`b1-u3`) and [m28b13](m28b13_b1_u4_unvowelled_reading_expansion_scope.md) (`b1-u4`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`/`build`, the `quiz` step, the `listen-repeat` step, and M28-B9/B10's audio options.
 
@@ -377,6 +377,18 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 2. Lesson 5 (running together), with 78:1 and the reused verses; lesson 6 (conversation), with #6.
 3. Lesson 7 (story and report), with #4 whole and #7.
 4. The unit test, the QA check for all 8 lessons, and the ROADMAP status.
+
+**Built in PR A** (2026-12-21). Every PR A step above is done, with these choices made at build:
+- **`transcript`** works on a `choice` exercise (and each of its variants), a `practice-choice` step and a quiz question. Once the learner answers, right or wrong, `renderMCQ` adds a "What you heard" box under the feedback: the `audioText` (`lang="ar" dir="rtl"`) and its optional `translit`. The Listen control stays. A question without it renders as before. The validator rejects a `transcript` that isn't `true`, one with no `audioText`, an `arabicPrompt` that is the whole `audioText` and an empty `translit`. Under `--lint`, any `audioText` over 30 Arabic words is flagged (none is, course-wide).
+- **Every listening question in lessons 1–4 carries `transcript`** and a transliteration: 11 choice steps (10 with a variant per track, one shared by all) and 17 quiz questions. Only the gap `choice` steps show part of the sentence beforehand (the words around the gap); the validator and QA check that none shows all of it.
+- **3 words:** سَوْفَ (`lex:prt-45`), قَادِم (`lex:adj-34`) and بَدَأَ (`lex:ver-68`). The other 17 of §5.2 come with the lessons that use them, in PR B. لِذَلِكَ reuses the existing `lex:lnk-02` there rather than being added again.
+- **Two grammar objects,** `gr:future` and `gr:verb-negation`, placed after `gr:pause-form`. `gr:verb-negation` notes that مَا can mean "what" (مَا اسْمُكَ؟, 109:2's مَا تَعْبُدُونَ).
+- **Search:** the M24.1 crosswalk entry for "future", "future tense", "will" and "shall" (`st:future`) said the future isn't taught yet. It now points to `gr:future` and lesson 2, with a note that Arabic puts sa- or sawfa before a present verb. `gr:future` is named "The future tense" so that lesson 2, not the checkpoint, comes first in those results. QA's known-gap check now uses comparatives, the one gap left.
+- **22 sentences and the 5 checked verses** as text records, so each is in a lesson objective or a grammar example. 109:2 and 2:286 are read in lesson 3 and 39:18 in lesson 1; 102:3–4 and 78:4–5 in lesson 2. The verse texts are parsed from §5.3's table by the generator, never retyped.
+- **Lesson 1's "One more"** uses the existing text هُوَ عَالِمٌ كَبِيرٌ فِي اللُّغَةِ الْعَرَبِيَّةِ, graded against `gr:active-participle`. Its options are scholar / knowledge / teacher, so the sentence, not a vowel, decides.
+- **لَمْ and لَنْ** are heard once, in lesson 3's read-along (one item with no text record), and named in `gr:verb-negation`'s rule. Nothing grades them.
+- **No object is on more than 4 graded answers in one lesson,** for any track; the generator asserts it.
+- **Verse glosses** are the original literal working glosses of §5.3.
 
 ## 10. Decisions to confirm
 
