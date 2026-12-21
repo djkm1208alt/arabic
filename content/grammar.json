@@ -18,9 +18,9 @@
   {
     "id": "gr:present-tense",
     "kind": "grammar",
-    "name": "Present-tense verb prefixes (he / she / they)",
+    "name": "Present-tense verb prefixes (I / you / he / she / we / they)",
     "level": "A2",
-    "rule": "The present-tense verb prefix changes with the subject: يَـ (he), تَـ (she), يَـ…ونَ (they).",
+    "rule": "The present-tense verb prefix changes with the subject: أَـ (I: أَذْهَبُ), نَـ (we: نَذْهَبُ), تَـ (you, to a man: تَذْهَبُ; to a woman, with ـِينَ: تَذْهَبِينَ; and she: هِيَ تَذْهَبُ), يَـ (he: يَذْهَبُ) and يَـ…ونَ (they: يَذْهَبُونَ). Some verbs take a ḍamma on the prefix instead of a fatḥa (أُدَرِّسُ, نُصَلِّي); the letter still tells you who. Not every word that starts with ي is a verb: يَوْم is a day.",
     "examples": [
       "txt:gram-verb-he",
       "txt:gram-verb-she",
@@ -1171,6 +1171,70 @@
     "prereqs": [
       "gr:sun-moon",
       "gr:definiteness"
+    ]
+  },
+  {
+    "id": "gr:future",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The future tense (الْمُسْتَقْبَلُ)",
+    "rule": "سَـ / سَوْفَ + a present verb → will. Put سَـ on the front of a present verb, or سَوْفَ before it, and it points ahead: أَذْهَبُ (I go) → سَأَذْهَبُ (I will go); سَوْفَ تَعْلَمُونَ (you will come to know). The verb keeps its prefix, so you still hear who: سَأَـ I will, سَنَـ we will, سَتَـ you or she will, سَيَـ he will, سَيَـ…ونَ they will. سَـ is written joined to the verb; سَوْفَ stands alone. The time words that go with it are غَدًا (tomorrow) and الْأُسْبُوعَ الْقَادِمَ (next week). The present on its own can also point ahead when a time word says so (أُسَافِرُ غَدًا, I'm travelling tomorrow). \"Won't\" is لَنْ, with its own verb form (B2).",
+    "examples": [
+      "txt:hear-will-go-market-tomorrow",
+      "txt:hear-will-travel-village",
+      "txt:hear-sister-will-study",
+      "txt:hear-will-wait-library",
+      "txt:hear-father-will-go-market",
+      "txt:hear-lesson-will-begin-asr",
+      "txt:hear-will-read-quran",
+      "txt:quran-takathur-3-4",
+      "txt:quran-naba-4-5"
+    ],
+    "commonErrors": [
+      "Putting سَـ on a past verb: سَذَهَبْتُ is not Arabic. \"I will go\" is سَأَذْهَبُ.",
+      "Taking سَـ for part of the root: سَيَبْدَأُ is سَـ + يَبْدَأُ, from بَدَأَ.",
+      "Dropping the person prefix after سَـ: \"I will go\" is سَأَذْهَبُ, with its أَـ.",
+      "Hearing الْقَادِم (qādim, next) as قَدِيم (qadīm, old)."
+    ],
+    "skills": [
+      "grammar",
+      "listening"
+    ],
+    "prereqs": [
+      "gr:present-tense"
+    ]
+  },
+  {
+    "id": "gr:verb-negation",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Saying \"not\" with a verb (نَفْيُ الْفِعْلِ)",
+    "rule": "لَا / مَا + a verb → not. لَا before a present verb: أَفْهَمُ (I understand) → لَا أَفْهَمُ (I don't understand). مَا before a past verb: فَهِمْتُ (I understood) → مَا فَهِمْتُ (I didn't understand). لَيْسَ stays for a sentence with no verb (لَيْسَ الْبَيْتُ كَبِيرًا). By ear, the \"not\" is one short syllable just before the verb; miss it and you hear the opposite. You will also hear لَمْ + a verb, \"didn't\" (لَمْ يَذْهَبْ), and لَنْ + a verb, \"won't\" (لَنْ يَذْهَبَ); their verb forms come at B2, so for now you only catch them. مَا can also mean \"what\": مَا اسْمُكَ؟ (what is your name?), and لَا أَعْبُدُ مَا تَعْبُدُونَ (I do not worship what you worship). The sentence decides: a مَا that means \"not\" comes straight before a past verb, in a statement.",
+    "examples": [
+      "txt:hear-dont-understand-question",
+      "txt:hear-didnt-understand-lesson",
+      "txt:hear-father-no-work-friday",
+      "txt:hear-didnt-go-school-ill",
+      "txt:hear-didnt-go-market",
+      "txt:hear-worship-none-but-god",
+      "txt:quran-kafirun-2",
+      "txt:quran-baqarah-286-opening",
+      "txt:quran-rum-6-lakinna"
+    ],
+    "commonErrors": [
+      "لَا before a past verb: \"I didn't go\" is مَا ذَهَبْتُ, not لَا ذَهَبْتُ.",
+      "لَيْسَ before a verb: \"I don't understand\" is لَا أَفْهَمُ, not لَيْسَ أَفْهَمُ.",
+      "Missing the short لَا or مَا and hearing the opposite: لَا يَعْمَلُ is \"he doesn't work\".",
+      "Hearing مَا \"not\" as مَا \"what\": مَا فَهِمْتُ الدَّرْسَ is \"I didn't understand the lesson\", not a question."
+    ],
+    "skills": [
+      "grammar",
+      "listening"
+    ],
+    "prereqs": [
+      "gr:present-tense",
+      "gr:verbal-sentence",
+      "gr:negation-a1"
     ]
   },
   {

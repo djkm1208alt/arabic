@@ -324,7 +324,7 @@
       "level": "B1",
       "order": 5,
       "title": "Understanding Standard Speech",
-      "blurb": "Whole B1 sentences by ear alone, with no text on screen: listen for the يـ prefix of the present tense, the long ا of a doer and the ـة ending of an action-noun, choose what each sentence means, then say one aloud yourself. Longer narratives, interviews and reports are not covered yet.",
+      "blurb": "Standard Arabic by ear, with no text on screen until you have answered: catch who and when from the verb (the four present-tense prefixes and the past endings), hear the future in سَـ and سَوْفَ, and catch the short لَا or مَا that says \"not\", with a checkpoint. Once you answer, you see what was said, then read it along.",
       "skills": [
         "listening",
         "comprehension"
@@ -3973,8 +3973,8 @@
       "id": "b1-dual-listening",
       "unitId": "b1-u5",
       "order": 1,
-      "title": "Listening to Standard Arabic",
-      "blurb": "Take in whole B1 sentences by ear alone — catch the present-tense prefix and tell an action-noun from a doer.",
+      "title": "Who and When, from the Verb",
+      "blurb": "By ear alone: hear who did it from the verb's prefix or ending (أَذْهَبُ, نَذْهَبُ, ذَهَبْتُ, ذَهَبَتْ), and whether it is happening now or already happened.",
       "level": "B1",
       "skills": [
         "listening",
@@ -3982,14 +3982,116 @@
       ],
       "objectives": [
         "gr:present-tense",
+        "gr:verbal-sentence",
+        "gr:active-participle",
         "lex:sch-24",
-        "lex:wor-3"
+        "lex:wor-3",
+        "txt:hear-went-market-yesterday",
+        "txt:hear-sister-went-market",
+        "txt:hear-they-went-market",
+        "txt:hear-we-go-school",
+        "txt:hear-sister-studies",
+        "txt:hear-student-enters-library",
+        "txt:hear-believer-enters-mosque",
+        "txt:hear-we-pray-fajr",
+        "txt:quran-zumar-18-listen",
+        "txt:quran-kafirun-2",
+        "txt:gram-masdar-reading-quran"
       ],
       "status": "available",
       "source": "steps:b1-dual-listening",
       "fr": {
-        "title": "Écouter l'arabe standard",
-        "blurb": "Saisissez des phrases B1 entières à l'oreille — repérez le préfixe du présent et distinguez un nom d'action d'un auteur."
+        "title": "Qui et quand, d'après le verbe",
+        "blurb": "À l'oreille seule : entendez qui agit d'après le préfixe ou la désinence du verbe (أَذْهَبُ, نَذْهَبُ, ذَهَبْتُ, ذَهَبَتْ), et si cela se passe maintenant ou s'est déjà passé."
+      }
+    },
+    {
+      "id": "b1-listening-future",
+      "unitId": "b1-u5",
+      "order": 2,
+      "title": "Will: Hearing the Future",
+      "blurb": "Hear \"will\": سَـ joined to a present verb, or سَوْفَ before it (سَأَذْهَبُ, سَوْفَ تَدْرُسُ), and who will do it.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:future",
+        "lex:prt-45",
+        "lex:adj-34",
+        "lex:ver-68",
+        "txt:hear-go-market-now",
+        "txt:hear-will-go-market-tomorrow",
+        "txt:hear-will-travel-village",
+        "txt:hear-sister-will-study",
+        "txt:hear-will-wait-library",
+        "txt:hear-father-will-go-market",
+        "txt:hear-lesson-will-begin-asr",
+        "txt:hear-will-read-quran",
+        "txt:quran-takathur-3-4",
+        "txt:quran-naba-4-5"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-future",
+      "fr": {
+        "title": "Le futur à l'oreille",
+        "blurb": "Entendre le futur : سَـ attaché à un verbe au présent, ou سَوْفَ devant lui (سَأَذْهَبُ, سَوْفَ تَدْرُسُ), et qui le fera."
+      }
+    },
+    {
+      "id": "b1-listening-negation",
+      "unitId": "b1-u5",
+      "order": 3,
+      "title": "Not: Catching the Negative",
+      "blurb": "Catch the short لَا or مَا that says \"not\" (لَا أَفْهَمُ, مَا فَهِمْتُ), tell مَا \"not\" from مَا \"what\", and hear لَمْ and لَنْ.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:verb-negation",
+        "gr:negation-a1",
+        "txt:hear-dont-understand-question",
+        "txt:hear-didnt-understand-lesson",
+        "txt:hear-father-no-work-friday",
+        "txt:hear-didnt-go-school-ill",
+        "txt:hear-didnt-go-market",
+        "txt:hear-worship-none-but-god",
+        "txt:quran-baqarah-286-opening",
+        "txt:quran-kafirun-2",
+        "txt:quran-rum-6-lakinna"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-negation",
+      "fr": {
+        "title": "La négation à l'oreille",
+        "blurb": "Repérer le court لَا ou مَا de la négation (لَا أَفْهَمُ, مَا فَهِمْتُ), distinguer مَا « ne… pas » de مَا « quoi », et entendre لَمْ et لَنْ."
+      }
+    },
+    {
+      "id": "b1-listening-checkpoint",
+      "unitId": "b1-u5",
+      "order": 4,
+      "title": "Checkpoint — Who, When and Not",
+      "blurb": "Who, when and not, by ear: 8 questions, a matching round and one more \"who will?\". No pass mark; every answer feeds your review.",
+      "level": "B1",
+      "skills": [
+        "listening",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:present-tense",
+        "gr:verbal-sentence",
+        "gr:future",
+        "gr:verb-negation"
+      ],
+      "status": "available",
+      "source": "steps:b1-listening-checkpoint",
+      "fr": {
+        "title": "Point d'étape — qui, quand, la négation",
+        "blurb": "Qui, quand et la négation, à l'oreille : 8 questions, une série d'associations et un dernier « qui le fera ? ». Pas de note minimale ; chaque réponse alimente vos révisions."
       }
     },
     {

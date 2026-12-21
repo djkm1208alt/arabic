@@ -961,6 +961,135 @@ async function main() {
         await context.close();
     });
 
+    // M28-B14 — b1-u5 stays completable under every emphasis, in its new
+    // order: who and when, the future, not, then the checkpoint. Every
+    // listening question there (a choice with audioText, under the learner's
+    // track, and every quiz question with audioText) carries `transcript`, and
+    // none shows its own sentence as the prompt. Every reading step shows each
+    // learner at least three items, and no learner-facing text names a raw id
+    // (m28b14 §5.4–§7).
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B14 — every b1-u5 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u5" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const flat = x => String(x || "").replace(/[\u064B-\u0652\u0670\s.،؟!]/g, "");
+                const mcqs = [];
+                Ls.forEach(L => L.steps.forEach((s, j) => {
+                    if (s.type === "exercise" && s.exercise.kind === "choice") {
+                        const e = Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {});
+                        mcqs.push({ at: `${L.id} step ${j}`, q: e });
+                    }
+                    if (s.type === "quiz") s.questions.forEach((q, k) => mcqs.push({ at: `${L.id} step ${j} q${k + 1}`, q }));
+                }));
+                const heard = mcqs.filter(m => m.q.audioText);
+                const noTranscript = heard.filter(m => m.q.transcript !== true).map(m => m.at);
+                const shown = heard.filter(m => m.q.arabicPrompt && flat(m.q.arabicPrompt) === flat(m.q.audioText)).map(m => m.at);
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, heard: heard.length, noTranscript, shown,
+                    cpQuiz: quizLen("b1-listening-checkpoint") };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            const order = ["b1-dual-listening", "b1-listening-future", "b1-listening-negation", "b1-listening-checkpoint"];
+            assert(info.ids.length >= 4, `b1-u5 has ${info.ids.length} available lessons, expected at least 4`);
+            assert(order.every((id, i) => info.ids[i] === id), `b1-u5 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            assert(info.cpQuiz === 8, `the b1-u5 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u5, found ${info.readingSteps}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.heard >= 20, `expected at least 20 listening questions in b1-u5, found ${info.heard}`);
+            assert(info.noTranscript.length === 0, `b1-u5 listening questions without transcript: ${info.noTranscript.join(", ")}`);
+            assert(info.shown.length === 0, `b1-u5 listening questions that show their sentence before it is heard: ${info.shown.join(", ")}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u5 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B14 — a `transcript` question hides what it says until it is
+    // answered, right or wrong; then the heard sentence (lang="ar" dir="rtl")
+    // and its transliteration sit under the feedback, and the Listen control
+    // stays. Checked on a choice exercise and on a quiz question, where the
+    // next question starts with no transcript. An MCQ without `transcript`
+    // shows none.
+    await check("M28-B14 — a transcript question shows what was said only once it is answered", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => startCurriculumLesson("b1-listening-future"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const idx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "choice"));
+        assert(idx > 0, "no choice step in b1-listening-future");
+        for (let i = 0; i < idx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const state = () => page.evaluate(() => {
+            const body = document.getElementById("lessonStepBody");
+            const t = body.querySelector(".mcq-transcript");
+            const ar = t && t.querySelector(".reading-card-ar");
+            const tr = t && t.querySelector(".reading-card-translit");
+            const fb = body.querySelector(".quiz-feedback");
+            return { n: body.querySelectorAll(".mcq-transcript").length, text: body.textContent, ar: ar && ar.textContent, lang: ar && ar.lang, dir: ar && ar.dir,
+                tr: tr && tr.textContent, afterFeedback: !!(t && fb && fb.nextElementSibling === t), audio: body.querySelectorAll(".audio-control").length };
+        });
+        const ex = await page.evaluate((n) => { const s = activeLesson.steps[n].exercise; const e = Object.assign({}, s, (s.variants || {})[getEmphasis()] || s.variants.both);
+            return { audioText: e.audioText, translit: e.translit, transcript: e.transcript, wrong: e.options.find(o => !o.correct).label }; }, idx);
+        assert(ex.transcript === true && ex.audioText, `the first b1-listening-future choice has no transcript: ${JSON.stringify(ex)}`);
+        const before = await state();
+        assert(before.n === 0, "a transcript is on screen before the question is answered");
+        assert(!before.text.includes(ex.audioText), "the heard sentence is on screen before the question is answered");
+        assert(before.audio === 1, `expected one Listen control before answering, found ${before.audio}`);
+        await page.locator("#lessonStepBody .quiz-opt").filter({ hasText: ex.wrong }).first().click();
+        const after = await state();
+        assert(after.n === 1, `expected one transcript after a wrong answer, found ${after.n}`);
+        assert(after.ar === ex.audioText && after.lang === "ar" && after.dir === "rtl", `the transcript shows "${after.ar}" (lang ${after.lang}, dir ${after.dir}), expected "${ex.audioText}"`);
+        assert(after.tr === ex.translit, `the transcript's transliteration is "${after.tr}", expected "${ex.translit}"`);
+        assert(after.afterFeedback, "the transcript is not right under the feedback");
+        assert(after.audio === 1, `expected the Listen control to stay after answering, found ${after.audio}`);
+        // a quiz question: the same, and the next question starts without one
+        const qIdx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "quiz"));
+        for (let i = idx; i < qIdx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const qs = await page.evaluate((i) => activeLesson.steps[i].questions.map(q => ({ audioText: q.audioText, correct: q.options.find(o => o.correct).label })), qIdx);
+        const q0 = await state();
+        assert(q0.n === 0 && !q0.text.includes(qs[0].audioText), "a quiz question shows its sentence before it is answered");
+        await page.evaluate((label) => [...document.querySelectorAll("#lessonStepBody .quiz-opt")].find(b => b.textContent === label).click(), qs[0].correct);
+        const q1 = await state();
+        assert(q1.n === 1 && q1.ar === qs[0].audioText, `after a quiz answer the transcript shows "${q1.ar}", expected "${qs[0].audioText}"`);
+        await page.locator("#lessonStepBody button.next-btn").click();
+        const q2 = await state();
+        assert(q2.n === 0 && !q2.text.includes(qs[1].audioText), "the next quiz question starts with a transcript on screen");
+        // an MCQ without `transcript`: none, before or after
+        const plain = await page.evaluate(() => {
+            const host = document.createElement("div"); document.body.appendChild(host);
+            renderMCQ(host, { audioText: "أَذْهَبُ إِلَى السُّوقِ", prompt: "What did you hear?", options: [{ label: "I go to the market.", correct: true }, { label: "I went to the market.", correct: false }] }, () => {});
+            const n0 = host.querySelectorAll(".mcq-transcript").length;
+            host.querySelector(".quiz-opt").click();
+            const out = { n0, n1: host.querySelectorAll(".mcq-transcript").length };
+            host.remove();
+            return out;
+        });
+        assert(plain.n0 === 0 && plain.n1 === 0, `an MCQ without transcript showed one: ${JSON.stringify(plain)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the transcript test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B9 — the first authored quiz step: a b1-u1 lesson check shows its
     // score, frees Next only after the last question, and logs every answer
     // against the grammar object its question names.
@@ -4050,7 +4179,7 @@ async function main() {
         await context.close();
     });
 
-    await check("M24.1 §4.6: the crosswalk — present perfect's note and the past-tense lesson; adverbs lists all three roles; future tense says “Not in the course yet”", async () => {
+    await check("M24.1 §4.6: the crosswalk — present perfect's note and the past-tense lesson; adverbs lists all three roles; future tense leads to its lesson; comparatives say “Not in the course yet”", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
         await gotoApp(page);
         await searchFor(page, "present perfect");
@@ -4072,10 +4201,22 @@ async function main() {
         teach.forEach((ids, i) => assert(ids.some(id => adv.lessons.includes(id)), `adverbs: no lesson for role ${i + 1} (${ids.join(", ")})`));
         assert(/no single adverb class/.test(adv.notes.join(" ")), "adverbs: note missing");
 
+        // M28-B14 teaches the future (gr:future, b1-u5 lesson 2), so "future
+        // tense" now leads to its grammar point and, first, the lesson that
+        // teaches it; the known-gap behaviour is checked on comparatives.
         await searchFor(page, "future tense");
-        const fut = await page.$eval("#searchResults", el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
-        assert(/Not in the course yet/.test(fut.text), "future tense: no “Not in the course yet”");
-        assert(fut.buttons === 0, `future tense: ${fut.buttons} button(s) on a known gap`);
+        const fut = await page.evaluate(() => {
+            const res = searchRun("future tense");
+            const ids = (k) => ((res.groups.find(g => g.key === k) || { items: [] }).items).filter(r => r.xw).map(r => r.doc.id);
+            return { grammar: ids("grammar"), lessons: ids("lessons"), text: document.getElementById("searchResults").textContent };
+        });
+        assert(fut.grammar.includes("gr:future"), `future tense: grammar ${fut.grammar.join(", ")}`);
+        assert(fut.lessons[0] === "b1-listening-future", `future tense: lessons ${fut.lessons.join(", ")}, expected b1-listening-future first`);
+        assert(!/Not in the course yet/.test(fut.text), "future tense still says “Not in the course yet”");
+        await searchFor(page, "comparative");
+        const gap = await page.$eval("#searchResults", el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
+        assert(/Not in the course yet/.test(gap.text), "comparative: no “Not in the course yet”");
+        assert(gap.buttons === 0, `comparative: ${gap.buttons} button(s) on a known gap`);
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "crosswalk");
         await context.close();
     });
