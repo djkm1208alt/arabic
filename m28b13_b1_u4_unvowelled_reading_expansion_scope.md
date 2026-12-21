@@ -1,6 +1,6 @@
 # M28-B13 — B1 Unit 4 expansion: Reading Unvowelled MSA, deeper, with real texts and exams
 
-**Status:** ◐ Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). So the core 7 verses are proposed and no extras; each is built only once the user has checked it. PR A is being built (§9). On 2026-12-21 the user checked core verses 1–3 (55:1–4, 2:32, 114:1–3; their words: "verses checked"), and they are built in PR A's lesson 3 with مَلِك and مُلْك. Core verses 4–7 (2:2, 2:255, 112:1–4, 101:1–3) wait for the user's check before PR B.
+**Status:** ◐ Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). So the core 7 verses are proposed and no extras; each is built only once the user has checked it. PR A (the `vowelled` option, the corrections, lessons 1–4 and the review-interval cap) merged via #99 on 2026-12-21, with core verses 1–3 (55:1–4, 2:32, 114:1–3), which the user checked that day ("verses checked"). Core verses 4–7 (2:2, 2:255, 112:1–4, 101:1–3) were checked by the user on 2026-12-21 ("Verses checked"), so all 7 are checked; the extras (8–10) are not used. PR B (lessons 5–8: print habits, reading aloud, real texts and the unit test) is built (§9, "Built in PR B"); it is not merged yet.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u4`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`), [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`) and [m28b12](m28b12_b1_u3_verbal_nouns_participles_expansion_scope.md) (`b1-u3`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -75,7 +75,7 @@ The M28-B4 scope doc keeps its historical wording; it is a record, not content.
 There is no pack for B1:
 - Every string is authored from the app's leveled lexicon and **verified by the user** before merge.
 - Every Qurʾānic quotation is **checked by the user**, and none is built until checked.
-- English glosses of verses are taken from the **quran.com translation (Sahih International, translation 20)**, retrieved through quran.ai on 2026-12-21 and quoted only in short phrases. No original glosses are written for verses.
+- English glosses of verses: the built texts keep the app's **original literal working glosses**, as every earlier batch does (PR A and PR B alike). Each was checked for meaning against the **quran.com translation (Sahih International, translation 20)**, retrieved through quran.ai on 2026-12-21, which is quoted only in the verse table below, in short phrases.
 - Verses are shown **whole as cited**, in reading and in choice prompts only. They are never cut into `build` tiles or `cloze` gaps.
 - French stays provisional until M29.
 - The `reference/` PDFs are not a source for this unit.
@@ -183,7 +183,7 @@ The rest (a short General article with a headline, a second mosque notice, the r
 | 9 | [108:1](https://quran.com/108/1) | إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ | إنا أعطيناك الكوثر | a stop (al-kawthar); a bare Form IV verb with a pronoun | Aloud | extra |
 | 10 | [2:43](https://quran.com/2/43) | وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ | وأقيموا الصلاة وآتوا الزكاة واركعوا مع الراكعين | modern print writes الصلاة and الزكاة; the muṣḥaf writes them with a wāw (الصلوٰة): why a verse quoted in a book can look different from your muṣḥaf. Commands, so reading only | Print | extra |
 
-**Checked so far:** rows 1–3, by the user on 2026-12-21, built in PR A (`txt:quran-rahman-1-4`, `txt:quran-baqarah-32`, `txt:quran-nas-1-3`; lesson 3's reading step and its Quranic match). Rows 4–7 are still to check; the extras (8–10) are not used.
+**Checked:** all 7 core rows, by the user on 2026-12-21. Rows 1–3 are built in PR A (`txt:quran-rahman-1-4`, `txt:quran-baqarah-32`, `txt:quran-nas-1-3`; lesson 3's reading step and its Quranic match). Rows 4–7 ("Verses checked") are built in PR B: `txt:quran-baqarah-2-opening` and `txt:quran-baqarah-255-opening` in lesson 5, `txt:quran-ikhlas-1-4` and `txt:quran-qariah-1-3` in lesson 6 (al-Ikhlāṣ again, bare, in lesson 7), and their verses in the unit test. Each built text matches its row here letter for letter, and its bare form matches the Bare column. The extras (8–10) are not used.
 
 **Verse check, 2026-12-21.** All ten Arabic texts above were compared with quran.com's imlaei text through quran.ai (`fetch_quran`, `ar-imlaei`), and all ten match. The English for each is the quran.com translation (Sahih International, `fetch_translation`, `en-sahih-international`), not an original gloss:
 
@@ -333,6 +333,16 @@ Two PRs, so the Arabic to verify comes in two halves, each built in QA-gated com
 2. Lesson 5 (print), with #4 and #5 (and #10 if chosen); lesson 6 (aloud), with #6 and #7 (and #9 if chosen).
 3. Lesson 7 (real texts), with al-Ikhlāṣ and al-Fātiḥa bare.
 4. The unit test, the QA check for all 8 lessons, and the ROADMAP status.
+
+**Built in PR B** (2026-12-21). Every step above is done, with these choices made at build:
+- **Two grammar objects:** `gr:print-habits` and `gr:pause-form`. Both are placed after `gr:one-spelling`, and M28-B14 reuses `gr:pause-form`.
+- **18 words:** the notice and mosque words of §5.2. مَلِك and مُلْك were already added in PR A. The words are `lex:pla-24`–`26`, `lex:adj-33`, `lex:exp-27`–`29`, `lex:obj-12`, `lex:sch-29`–`30`, `lex:wor-23`–`29` and `lex:tim-66`. مُدَرِّس is glossed "teacher (of a subject)" so it never collides with مُعَلِّم, "teacher (male)".
+- **25 sentences and notices, and the 4 checked verses.** Every bare form is derived from its vowelled text by the generator.
+- **No smoking:** the sign reads التدخين ممنوع rather than §5.3's ممنوع التدخين. That way its vowelled form is a plain subject and predicate (التَّدْخِينُ مَمْنُوعٌ), and no fronted predicate needs explaining.
+- **Lesson 6 has a second `choice`,** on the joined article (wa-l-kitābu, bismi llāhi, wa-l-ʿaṣr), so both halves of `gr:pause-form` are graded in a choice and not only in the quiz.
+- **Lesson 6 and `gr:pause-form` do not teach that a long vowel shortens before the article** (fi l-bayt). Transliterations keep the app's fī l-, mā l-.
+- **Print-habit items** (الى, امام, فى) appear in lesson 5's reading step only. The validator now also rejects `printHabit` on any item whose vowelled form is a verse.
+- **Verse glosses** stay the app's original literal working glosses, as in PR A's built texts. The Sahih International table above was used to check their meaning, not copied (see §4).
 
 ## 10. Decisions to confirm
 
