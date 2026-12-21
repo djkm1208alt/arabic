@@ -4913,6 +4913,29 @@
     "emphasisTag": "both"
   },
   {
+    "id": "lex:wrk-12",
+    "kind": "lexeme",
+    "ar": "مُقَابَلَة",
+    "translit": "muqābala",
+    "en": "interview",
+    "pos": "noun",
+    "topic": "work",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "قَرَأْتُ مُقَابَلَةً مَعَ مُدَرِّسٍ جَدِيدٍ.",
+      "translit": "qaraʾtu muqābalatan maʿa mudarrisin jadīdin",
+      "en": "I read an interview with a new teacher."
+    },
+    "fr": "entretien, interview",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form III maṣdar (مُفَاعَلَة) of قَابَلَ, to meet face to face. A conversation is حِوَار."
+  },
+  {
     "id": "lex:pla-12",
     "kind": "lexeme",
     "ar": "بَلَد",
@@ -5526,6 +5549,52 @@
     "prereqs": []
   },
   {
+    "id": "lex:dir-05",
+    "kind": "lexeme",
+    "ar": "شَمَال",
+    "translit": "shamāl",
+    "en": "north",
+    "pos": "noun",
+    "topic": "directions",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الطَّقْسُ بَارِدٌ فِي الشَّمَالِ.",
+      "translit": "aṭ-ṭaqsu bāridun fī sh-shamāli",
+      "en": "The weather is cold in the north."
+    },
+    "fr": "nord",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "ش is a sun letter: fī sh-shamāli, with no l heard. South is جَنُوب."
+  },
+  {
+    "id": "lex:dir-06",
+    "kind": "lexeme",
+    "ar": "جَنُوب",
+    "translit": "janūb",
+    "en": "south",
+    "pos": "noun",
+    "topic": "directions",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الطَّقْسُ حَارٌّ فِي الْجَنُوبِ.",
+      "translit": "aṭ-ṭaqsu ḥārrun fī l-janūbi",
+      "en": "The weather is hot in the south."
+    },
+    "fr": "sud",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "ج is a moon letter: fī l-janūbi, with the l heard. North is شَمَال."
+  },
+  {
     "id": "lex:bod-01",
     "kind": "lexeme",
     "ar": "رَأْس",
@@ -5791,6 +5860,98 @@
       "vocabulary"
     ],
     "prereqs": []
+  },
+  {
+    "id": "lex:wea-09",
+    "kind": "lexeme",
+    "ar": "صَيْف",
+    "translit": "ṣayf",
+    "en": "summer",
+    "pos": "noun",
+    "topic": "weather",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الشَّمْسُ حَارَّةٌ فِي الصَّيْفِ.",
+      "translit": "ash-shamsu ḥārratun fī ṣ-ṣayfi",
+      "en": "The sun is hot in the summer."
+    },
+    "fr": "été",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A season (فَصْل). Sūrat Quraysh (106:2) names رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ, the journey of winter and summer."
+  },
+  {
+    "id": "lex:wea-10",
+    "kind": "lexeme",
+    "ar": "شِتَاء",
+    "translit": "shitāʾ",
+    "en": "winter",
+    "pos": "noun",
+    "topic": "weather",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الطَّقْسُ بَارِدٌ فِي الشِّتَاءِ.",
+      "translit": "aṭ-ṭaqsu bāridun fī sh-shitāʾi",
+      "en": "The weather is cold in the winter."
+    },
+    "fr": "hiver",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A season (فَصْل). Sūrat Quraysh (106:2) names رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ, the journey of winter and summer."
+  },
+  {
+    "id": "lex:wea-11",
+    "kind": "lexeme",
+    "ar": "حَرَارَة",
+    "translit": "ḥarāra",
+    "en": "heat",
+    "pos": "noun",
+    "topic": "weather",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "دَرَجَةُ الْحَرَارَةِ فِي الصَّيْفِ أَرْبَعُونَ.",
+      "translit": "darajatu l-ḥarārati fī ṣ-ṣayfi arbaʿūna",
+      "en": "The temperature in the summer is forty."
+    },
+    "fr": "chaleur",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "دَرَجَةُ الْحَرَارَةِ, the degree of heat, is the temperature. From the same root as حَارّ, hot."
+  },
+  {
+    "id": "lex:wea-12",
+    "kind": "lexeme",
+    "ar": "دَرَجَة",
+    "translit": "daraja",
+    "en": "degree",
+    "pos": "noun",
+    "topic": "weather",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الطَّقْسُ الْيَوْمَ عِشْرُونَ دَرَجَةً.",
+      "translit": "aṭ-ṭaqsu l-yawma ʿishrūna darajatan",
+      "en": "The weather today is twenty degrees."
+    },
+    "fr": "degré",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "دَرَجَةُ الْحَرَارَةِ is the temperature. Plural دَرَجَات."
   },
   {
     "id": "lex:exp-11",
@@ -7950,6 +8111,29 @@
     "notes": "Active participle of دَرَّسَ (Form II, to teach a subject): مُـ, with a kasra before the last root letter. مُعَلِّم is the everyday word for a teacher; مُدَرِّس is a teacher of a subject at a school."
   },
   {
+    "id": "lex:sch-31",
+    "kind": "lexeme",
+    "ar": "حِوَار",
+    "translit": "ḥiwār",
+    "en": "conversation, dialogue",
+    "pos": "noun",
+    "topic": "school",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "قَرَأْنَا حِوَارًا قَصِيرًا فِي الدَّرْسِ.",
+      "translit": "qaraʾnā ḥiwāran qaṣīran fī d-darsi",
+      "en": "We read a short conversation in the lesson."
+    },
+    "fr": "dialogue, conversation",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A conversation between two or more people. An interview is مُقَابَلَة."
+  },
+  {
     "id": "lex:peo-31",
     "kind": "lexeme",
     "ar": "عَالِم",
@@ -8101,6 +8285,52 @@
     ],
     "prereqs": [],
     "notes": "Stands alone before a present verb. سَـ, joined to the verb, means the same: سَأَذْهَبُ, I will go. Neither goes on a past verb."
+  },
+  {
+    "id": "lex:prt-46",
+    "kind": "lexeme",
+    "ar": "هَلْ",
+    "translit": "hal",
+    "en": "(asks a yes-or-no question)",
+    "pos": "particle",
+    "topic": "particles",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "هَلْ عَمَلُكَ صَعْبٌ؟",
+      "translit": "hal ʿamaluka ṣaʿbun?",
+      "en": "Is your work hard?"
+    },
+    "fr": "(introduit une question fermée : oui ou non)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Turns a statement into a yes-or-no question, without changing its words: عَمَلُكَ صَعْبٌ, your work is hard; هَلْ عَمَلُكَ صَعْبٌ؟, is your work hard? The answer starts with نَعَمْ (yes) or لَا (no)."
+  },
+  {
+    "id": "lex:prt-47",
+    "kind": "lexeme",
+    "ar": "مَاذَا",
+    "translit": "mādhā",
+    "en": "what? (before a verb)",
+    "pos": "particle",
+    "topic": "particles",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "مَاذَا تُدَرِّسُ؟",
+      "translit": "mādhā tudarrisu?",
+      "en": "What do you teach?"
+    },
+    "fr": "que ? quoi ? (devant un verbe)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Asks \"what?\" before a verb. Before a noun, \"what\" is مَا: مَا اسْمُكَ؟, what is your name?"
   },
   {
     "id": "lex:wor-10",
@@ -8832,6 +9062,75 @@
     "notes": "Present tense: يَبْدَأُ (yabdaʾu). With سَـ: سَيَبْدَأُ, it will begin."
   },
   {
+    "id": "lex:ver-69",
+    "kind": "lexeme",
+    "ar": "سَأَلَ",
+    "translit": "saʾala",
+    "en": "to ask",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "سَأَلَ الطَّالِبُ الْمُدَرِّسَ سُؤَالًا.",
+      "translit": "saʾala ṭ-ṭālibu l-mudarrisa suʾālan",
+      "en": "The student asked the teacher a question."
+    },
+    "fr": "demander, poser une question",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَسْأَلُ (yasʾalu). سُؤَال, a question, comes from the same root. The verb itself starts with s: in سَأَسْأَلُ (I will ask), the first سَـ is the future."
+  },
+  {
+    "id": "lex:ver-70",
+    "kind": "lexeme",
+    "ar": "أَعْلَنَ",
+    "translit": "aʿlana",
+    "en": "to announce",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَعْلَنَتِ الْمَدْرَسَةُ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+      "translit": "aʿlanati l-madrasatu anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
+      "en": "The school announced that the exam will begin next week."
+    },
+    "fr": "annoncer",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form IV (أَفْعَلَ): present يُعْلِنُ (yuʿlinu). What is announced follows أَنَّ. Its maṣdar, إِعْلَان, is a notice or announcement."
+  },
+  {
+    "id": "lex:ver-71",
+    "kind": "lexeme",
+    "ar": "لَبِثَ",
+    "translit": "labitha",
+    "en": "to stay, remain (for a time)",
+    "pos": "verb",
+    "topic": "verbs",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ",
+      "translit": "qālū labithnā yawman aw baʿḍa yawmin",
+      "en": "They said: We have stayed a day, or part of a day. (Qur'an 18:19)"
+    },
+    "fr": "rester, demeurer",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Present tense: يَلْبَثُ (yalbathu). In 18:19, كَمْ لَبِثْتُمْ؟: how long have you all stayed? The answer, لَبِثْنَا: we stayed."
+  },
+  {
     "id": "lex:wor-11",
     "kind": "lexeme",
     "ar": "رَبّ",
@@ -9267,6 +9566,33 @@
     ],
     "prereqs": [],
     "notes": "The one who leads the prayer. With its hamza left off, print writes امام, the same letters as أَمَامَ (in front of): the sentence decides."
+  },
+  {
+    "id": "lex:wor-30",
+    "kind": "lexeme",
+    "ar": "نَبَأ",
+    "translit": "nabaʾ",
+    "en": "news",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "plural": {
+      "ar": "أَنْبَاء",
+      "translit": "anbāʾ"
+    },
+    "example": {
+      "ar": "عَنِ النَّبَإِ الْعَظِيمِ",
+      "translit": "ʿani n-nabaʾi l-ʿaẓīmi",
+      "en": "About the great news (Qur'an 78:2)"
+    },
+    "fr": "nouvelle",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Tidings: news of weight. 78:2, النَّبَإِ الْعَظِيمِ, the great news; ن is a sun letter, so you hear an-nabaʾ. خَبَر is everyday news. Its English gloss is the same as نَبَأ's (and خَبَر's), so a vocabulary quiz never offers the two side by side."
   },
   {
     "id": "lex:adj-23",
@@ -9796,6 +10122,56 @@
     ],
     "prereqs": [],
     "notes": "Form IV maṣdar (إِفْعَال) of أَعْلَنَ, to announce: the ا before the last root letter marks it."
+  },
+  {
+    "id": "lex:exp-30",
+    "kind": "lexeme",
+    "ar": "خَبَر",
+    "translit": "khabar",
+    "en": "news",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "general",
+    "plural": {
+      "ar": "أَخْبَار",
+      "translit": "akhbār"
+    },
+    "example": {
+      "ar": "سَمِعْتُ خَبَرًا جَمِيلًا.",
+      "translit": "samiʿtu khabaran jamīlan",
+      "en": "I heard a nice piece of news."
+    },
+    "fr": "nouvelle",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A piece of news; the plural, أَخْبَار, is the news (نَشْرَةُ الْأَخْبَارِ, the news bulletin). Not the grammar term خَبَر, the predicate of a nominal sentence: the same word, a different use. نَبَأ (tidings) is a weightier word, as in 78:2. Its English gloss is the same as نَبَأ's (and خَبَر's), so a vocabulary quiz never offers the two side by side."
+  },
+  {
+    "id": "lex:exp-31",
+    "kind": "lexeme",
+    "ar": "نَشْرَة",
+    "translit": "nashra",
+    "en": "bulletin",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "سَمِعْتُ نَشْرَةَ الطَّقْسِ صَبَاحًا.",
+      "translit": "samiʿtu nashrata ṭ-ṭaqsi ṣabāḥan",
+      "en": "I heard the weather report in the morning."
+    },
+    "fr": "bulletin",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A bulletin on the radio or television: نَشْرَةُ الطَّقْسِ, the weather report; نَشْرَةُ الْأَخْبَارِ, the news bulletin."
   },
   {
     "id": "lex:lnk-01",

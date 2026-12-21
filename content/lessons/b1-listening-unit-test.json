@@ -1,0 +1,1119 @@
+{
+  "id": "b1-listening-unit-test",
+  "unitId": "b1-u5",
+  "curriculumLessonId": "b1-listening-unit-test",
+  "title": "Unit Test — Understanding Standard Speech",
+  "level": "B1",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:present-tense",
+    "gr:verbal-sentence",
+    "gr:future",
+    "gr:verb-negation",
+    "gr:definiteness",
+    "gr:listening-main-points",
+    "lex:exp-30",
+    "txt:quran-naba-1-5",
+    "txt:quran-kafirun-2",
+    "txt:quran-kafirun-3-participle",
+    "txt:hear-school-announced-exam"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test d'unité — comprendre l'arabe standard"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The unit test",
+      "body": [
+        "This test covers the whole unit: who and when from the verb, the future, \"not\", words that run together, and following a conversation, a story and a report.",
+        "It has 12 questions, two of them on forms you haven't heard, built from verbs you know. Then a passage to follow, a matching round, a dictation and a report in two parts.",
+        "Every question is heard first; once you answer, you see what was said. There is no pass mark and nothing locks: every answer goes to your review, so whatever you miss comes back."
+      ],
+      "fr": {
+        "title": "Le test d'unité",
+        "body": [
+          "Ce test couvre toute l'unité : qui et quand d'après le verbe, le futur, la négation, les mots qui s'enchaînent, et suivre une conversation, un récit et un reportage.",
+          "Il compte 12 questions, dont deux sur des formes que vous n'avez pas encore entendues, construites sur des verbes que vous connaissez. Puis un passage à suivre, une série d'associations, une dictée et un reportage en deux parties.",
+          "Tout s'entend d'abord ; une fois que vous avez répondu, vous voyez ce qui a été dit. Il n'y a pas de note minimale et rien ne se verrouille : chaque réponse va dans vos révisions, et ce que vous manquez reviendra."
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test d'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "audioText": "ذَهَبَتْ إِلَى السُّوقِ مَسَاءً",
+          "translit": "dhahabat ilā s-sūqi masāʾan",
+          "transcript": true,
+          "prompt": "Who went to the market?",
+          "options": [
+            {
+              "label": "She went to the market in the evening.",
+              "correct": true
+            },
+            {
+              "label": "I went to the market in the evening.",
+              "correct": false
+            },
+            {
+              "label": "They went to the market in the evening.",
+              "correct": false
+            }
+          ],
+          "explanation": "ذَهَبَتْ, dhahabat: the ending ـَتْ, \"she\". \"I went\" is ذَهَبْتُ (dhahabtu): the vowel falls in a different place.",
+          "_objectId": "gr:verbal-sentence",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qui est allé au marché ?",
+            "explanation": "ذَهَبَتْ, dhahabat : la désinence ـَتْ, « elle ». « Je suis allé », c'est ذَهَبْتُ (dhahabtu) : la voyelle tombe ailleurs.",
+            "options": [
+              {
+                "label": "Elle est allée au marché le soir.",
+                "correct": true
+              },
+              {
+                "label": "Je suis allé au marché le soir.",
+                "correct": false
+              },
+              {
+                "label": "Ils sont allés au marché le soir.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "يَدْرُسُ فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ",
+          "translit": "yadrusu fī l-maktabati kulla yawmin",
+          "transcript": true,
+          "prompt": "Who studies in the library?",
+          "options": [
+            {
+              "label": "He studies in the library every day.",
+              "correct": true
+            },
+            {
+              "label": "I study in the library every day.",
+              "correct": false
+            },
+            {
+              "label": "We study in the library every day.",
+              "correct": false
+            }
+          ],
+          "explanation": "يَدْرُسُ, yadrusu: the prefix يَـ, \"he\". \"I study\" would be أَدْرُسُ, \"we study\" نَدْرُسُ.",
+          "_objectId": "gr:present-tense",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qui étudie à la bibliothèque ?",
+            "explanation": "يَدْرُسُ, yadrusu : le préfixe يَـ, « il ». « J'étudie » serait أَدْرُسُ, « nous étudions » نَدْرُسُ.",
+            "options": [
+              {
+                "label": "Il étudie à la bibliothèque tous les jours.",
+                "correct": true
+              },
+              {
+                "label": "J'étudie à la bibliothèque tous les jours.",
+                "correct": false
+              },
+              {
+                "label": "Nous étudions à la bibliothèque tous les jours.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "سَتُسَافِرُ أُخْتِي إِلَى الْمَدِينَةِ",
+          "translit": "sa-tusāfiru ukhtī ilā l-madīnati",
+          "transcript": true,
+          "prompt": "What did you hear?",
+          "options": [
+            {
+              "label": "My sister will travel to the city.",
+              "correct": true
+            },
+            {
+              "label": "My sister travelled to the city.",
+              "correct": false
+            },
+            {
+              "label": "My sister travels to the city.",
+              "correct": false
+            }
+          ],
+          "explanation": "سَتُسَافِرُ, sa-tusāfiru: سَـ on the front of the present verb, \"will travel\".",
+          "_objectId": "gr:future",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avez-vous entendu ?",
+            "explanation": "سَتُسَافِرُ, sa-tusāfiru : سَـ au début du verbe au présent, « voyagera ».",
+            "options": [
+              {
+                "label": "Ma sœur voyagera en ville.",
+                "correct": true
+              },
+              {
+                "label": "Ma sœur a voyagé en ville.",
+                "correct": false
+              },
+              {
+                "label": "Ma sœur voyage en ville.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "سَنَنْتَظِرُ أَمَامَ الْمَسْجِدِ",
+          "translit": "sa-nantaẓiru amāma l-masjidi",
+          "transcript": true,
+          "prompt": "What did you hear?",
+          "options": [
+            {
+              "label": "We will wait in front of the mosque.",
+              "correct": true
+            },
+            {
+              "label": "I will wait in front of the mosque.",
+              "correct": false
+            },
+            {
+              "label": "We waited in front of the mosque.",
+              "correct": false
+            }
+          ],
+          "explanation": "سَنَنْتَظِرُ, sa-nantaẓiru: a form you haven't heard yet. سَـ, \"will\", then نَـ, \"we\", on اِنْتَظَرَ, to wait. \"I will wait\" is سَأَنْتَظِرُ; \"we waited\" اِنْتَظَرْنَا.",
+          "_objectId": "gr:future",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avez-vous entendu ?",
+            "explanation": "سَنَنْتَظِرُ, sa-nantaẓiru : une forme que vous n'aviez pas encore entendue. سَـ, le futur, puis نَـ, « nous », sur اِنْتَظَرَ, attendre. « J'attendrai », c'est سَأَنْتَظِرُ ; « nous avons attendu » اِنْتَظَرْنَا.",
+            "options": [
+              {
+                "label": "Nous attendrons devant la mosquée.",
+                "correct": true
+              },
+              {
+                "label": "J'attendrai devant la mosquée.",
+                "correct": false
+              },
+              {
+                "label": "Nous avons attendu devant la mosquée.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "سَنَذْهَبُ إِلَى الْقَرْيَةِ غَدًا",
+          "translit": "sa-nadhhabu ilā l-qaryati ghadan",
+          "transcript": true,
+          "prompt": "When will we go to the village?",
+          "options": [
+            {
+              "label": "Tomorrow",
+              "correct": true
+            },
+            {
+              "label": "Yesterday",
+              "correct": false
+            },
+            {
+              "label": "Every day",
+              "correct": false
+            }
+          ],
+          "explanation": "غَدًا, ghadan: \"tomorrow\", with سَنَذْهَبُ, \"we will go\". Yesterday would be أَمْسِ, with a past verb (ذَهَبْنَا).",
+          "_objectId": "lex:tim-02",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Quand irons-nous au village ?",
+            "explanation": "غَدًا, ghadan : « demain », avec سَنَذْهَبُ, « nous irons ». Hier serait أَمْسِ, avec un verbe au passé (ذَهَبْنَا).",
+            "options": [
+              {
+                "label": "Demain",
+                "correct": true
+              },
+              {
+                "label": "Hier",
+                "correct": false
+              },
+              {
+                "label": "Tous les jours",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "لَا أَفْهَمُ هَذِهِ الْكَلِمَةَ",
+          "translit": "lā afhamu hādhihi l-kalimata",
+          "transcript": true,
+          "prompt": "Does the speaker understand the word?",
+          "options": [
+            {
+              "label": "No: I don't understand this word.",
+              "correct": true
+            },
+            {
+              "label": "Yes: I understand this word.",
+              "correct": false
+            }
+          ],
+          "explanation": "لَا أَفْهَمُ, lā afhamu: the short لَا before the present verb, \"I don't understand\".",
+          "_objectId": "gr:verb-negation",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "La personne qui parle comprend-elle le mot ?",
+            "explanation": "لَا أَفْهَمُ, lā afhamu : le court لَا devant le verbe au présent, « je ne comprends pas ».",
+            "options": [
+              {
+                "label": "Non : je ne comprends pas ce mot.",
+                "correct": true
+              },
+              {
+                "label": "Oui : je comprends ce mot.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "لَا يَسْتَمِعُ إِلَى الْمُدَرِّسِ",
+          "translit": "lā yastamiʿu ilā l-mudarrisi",
+          "transcript": true,
+          "prompt": "Does he listen to the teacher?",
+          "options": [
+            {
+              "label": "No: he doesn't listen to the teacher.",
+              "correct": true
+            },
+            {
+              "label": "Yes: he listens to the teacher.",
+              "correct": false
+            }
+          ],
+          "explanation": "لَا يَسْتَمِعُ, lā yastamiʿu: a form you haven't heard yet. لَا before يَسْتَمِعُ, \"he listens\" (Form VIII اِسْتَمَعَ): \"he doesn't listen\".",
+          "_objectId": "lex:ver-63",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Écoute-t-il le professeur ?",
+            "explanation": "لَا يَسْتَمِعُ, lā yastamiʿu : une forme que vous n'aviez pas encore entendue. لَا devant يَسْتَمِعُ, « il écoute » (forme VIII اِسْتَمَعَ) : « il n'écoute pas ».",
+            "options": [
+              {
+                "label": "Non : il n'écoute pas le professeur.",
+                "correct": true
+              },
+              {
+                "label": "Oui : il écoute le professeur.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "مَا قَرَأْتُ الْكِتَابَ",
+          "translit": "mā qaraʾtu l-kitāba",
+          "transcript": true,
+          "prompt": "What did you hear?",
+          "options": [
+            {
+              "label": "I didn't read the book.",
+              "correct": true
+            },
+            {
+              "label": "What did I read in the book?",
+              "correct": false
+            },
+            {
+              "label": "I read the book.",
+              "correct": false
+            }
+          ],
+          "explanation": "مَا قَرَأْتُ, mā qaraʾtu: مَا straight before a past verb, in a statement: \"I didn't read\". \"What did I read?\" would usually be مَاذَا قَرَأْتُ؟",
+          "_objectId": "lex:prt-19",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avez-vous entendu ?",
+            "explanation": "مَا قَرَأْتُ, mā qaraʾtu : مَا juste avant un verbe au passé, dans une affirmation : « je n'ai pas lu ». « Qu'ai-je lu ? » se dirait plutôt مَاذَا قَرَأْتُ؟",
+            "options": [
+              {
+                "label": "Je n'ai pas lu le livre.",
+                "correct": true
+              },
+              {
+                "label": "Qu'ai-je lu dans le livre ?",
+                "correct": false
+              },
+              {
+                "label": "J'ai lu le livre.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "نَسْكُنُ فِي بَيْتٍ جَدِيدٍ",
+          "translit": "naskunu fī baytin jadīdin",
+          "transcript": true,
+          "prompt": "What did you hear?",
+          "options": [
+            {
+              "label": "We live in a new house.",
+              "correct": true
+            },
+            {
+              "label": "We live in the new house.",
+              "correct": false
+            }
+          ],
+          "explanation": "فِي بَيْتٍ جَدِيدٍ, fī baytin jadīdin: no l, and -in at the end, so \"a new house\". \"The new house\" would be فِي الْبَيْتِ الْجَدِيدِ, fī l-bayti l-jadīdi.",
+          "_objectId": "gr:definiteness",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avez-vous entendu ?",
+            "explanation": "فِي بَيْتٍ جَدِيدٍ, fī baytin jadīdin : pas de l, et un -in final, donc « une nouvelle maison ». « La nouvelle maison » serait فِي الْبَيْتِ الْجَدِيدِ, fī l-bayti l-jadīdi.",
+            "options": [
+              {
+                "label": "Nous habitons dans une nouvelle maison.",
+                "correct": true
+              },
+              {
+                "label": "Nous habitons dans la nouvelle maison.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "أَكَلْنَا، ثُمَّ ذَهَبْنَا إِلَى الْمَسْجِدِ",
+          "translit": "akalnā, thumma dhahabnā ilā l-masjidi",
+          "transcript": true,
+          "prompt": "What did we do first?",
+          "options": [
+            {
+              "label": "We ate.",
+              "correct": true
+            },
+            {
+              "label": "We went to the mosque.",
+              "correct": false
+            }
+          ],
+          "explanation": "أَكَلْنَا، ثُمَّ ذَهَبْنَا: \"we ate, then we went\". ثُمَّ marks what came next.",
+          "_objectId": "gr:joining-sequence",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avons-nous fait d'abord ?",
+            "explanation": "أَكَلْنَا، ثُمَّ ذَهَبْنَا : « nous avons mangé, puis nous sommes allés ». ثُمَّ marque ce qui vient ensuite.",
+            "options": [
+              {
+                "label": "Nous avons mangé.",
+                "correct": true
+              },
+              {
+                "label": "Nous sommes allés à la mosquée.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "كَانَ أَخِي مَرِيضًا، لِذَلِكَ مَا ذَهَبَ إِلَى الْمَدْرَسَةِ",
+          "translit": "kāna akhī marīḍan, li-dhālika mā dhahaba ilā l-madrasati",
+          "transcript": true,
+          "prompt": "Why didn't my brother go to school?",
+          "options": [
+            {
+              "label": "Because he was ill",
+              "correct": true
+            },
+            {
+              "label": "Because it was Friday",
+              "correct": false
+            },
+            {
+              "label": "Because it was cold",
+              "correct": false
+            }
+          ],
+          "explanation": "كَانَ أَخِي مَرِيضًا، لِذَلِكَ…: \"my brother was ill, so…\". لِذَلِكَ points back to the reason.",
+          "_objectId": "lex:lnk-02",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Pourquoi mon frère n'est-il pas allé à l'école ?",
+            "explanation": "كَانَ أَخِي مَرِيضًا، لِذَلِكَ… : « mon frère était malade, c'est pourquoi… ». لِذَلِكَ renvoie à la raison.",
+            "options": [
+              {
+                "label": "Parce qu'il était malade",
+                "correct": true
+              },
+              {
+                "label": "Parce que c'était vendredi",
+                "correct": false
+              },
+              {
+                "label": "Parce qu'il faisait froid",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "الدَّرْسُ صَعْبٌ، لٰكِنَّهُ جَمِيلٌ",
+          "translit": "ad-darsu ṣaʿbun, lākinnahu jamīlun",
+          "transcript": true,
+          "prompt": "What does the speaker say about the lesson?",
+          "options": [
+            {
+              "label": "It's hard, but it's nice.",
+              "correct": true
+            },
+            {
+              "label": "It's hard, so it isn't nice.",
+              "correct": false
+            },
+            {
+              "label": "It's easy, and it's nice.",
+              "correct": false
+            }
+          ],
+          "explanation": "صَعْبٌ, \"hard\", then لٰكِنَّهُ جَمِيلٌ, \"but it is nice\". لٰكِنَّ turns the sentence.",
+          "_objectId": "gr:cause-contrast",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Que dit la personne qui parle de la leçon ?",
+            "explanation": "صَعْبٌ, « difficile », puis لٰكِنَّهُ جَمِيلٌ, « mais elle est belle ». لٰكِنَّ fait tourner la phrase.",
+            "options": [
+              {
+                "label": "Elle est difficile, mais elle est belle.",
+                "correct": true
+              },
+              {
+                "label": "Elle est difficile, donc elle n'est pas belle.",
+                "correct": false
+              },
+              {
+                "label": "Elle est facile, et elle est belle.",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Spot it",
+      "fr": {
+        "title": "Repérez-le"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+            "translit": "aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
+            "transcript": true,
+            "objectIds": [
+              "lex:adj-34"
+            ],
+            "prompt": "A news item. When will the exam begin?",
+            "options": [
+              {
+                "label": "Next week",
+                "correct": true
+              },
+              {
+                "label": "Tomorrow",
+                "correct": false
+              },
+              {
+                "label": "Next month",
+                "correct": false
+              }
+            ],
+            "explanation": "أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ: \"that the exam will begin next week\". أَمْسِ is when the school announced it.",
+            "fr": {
+              "explanation": "أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ : « que l'examen commencera la semaine prochaine ». أَمْسِ, c'est le jour où l'école l'a annoncé.",
+              "prompt": "Une information. Quand l'examen commencera-t-il ?",
+              "options": [
+                {
+                  "label": "La semaine prochaine",
+                  "correct": true
+                },
+                {
+                  "label": "Demain",
+                  "correct": false
+                },
+                {
+                  "label": "Le mois prochain",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ ۝ الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ ۝ كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ",
+            "translit": "ʿamma yatasāʾalūna · ʿani n-nabaʾi l-ʿaẓīmi · alladhī hum fīhi mukhtalifūna · kallā sa-yaʿlamūna · thumma kallā sa-yaʿlamūna",
+            "transcript": true,
+            "objectIds": [
+              "lex:wor-30"
+            ],
+            "prompt": "Qur'an 78:1–5. What are they asking one another about?",
+            "options": [
+              {
+                "label": "The great news, the one they differ over",
+                "correct": true
+              },
+              {
+                "label": "The great journey, the one they agree on",
+                "correct": false
+              },
+              {
+                "label": "The great day, the one they wait for",
+                "correct": false
+              }
+            ],
+            "explanation": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ: \"about the great news\", the one they differ over. Then: كَلَّا سَيَعْلَمُونَ, \"no indeed! They will come to know\".",
+            "fr": {
+              "explanation": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ : « sur la grande nouvelle », celle sur laquelle ils divergent. Puis : كَلَّا سَيَعْلَمُونَ, « mais non ! Ils sauront bientôt ».",
+              "prompt": "Coran 78:1–5. Sur quoi s'interrogent-ils les uns les autres ?",
+              "options": [
+                {
+                  "label": "La grande nouvelle, celle sur laquelle ils divergent",
+                  "correct": true
+                },
+                {
+                  "label": "Le grand voyage, celui sur lequel ils s'accordent",
+                  "correct": false
+                },
+                {
+                  "label": "Le grand jour, celui qu'ils attendent",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+            "translit": "lā aʿbudu mā taʿbudūna · wa-lā antum ʿābidūna mā aʿbudu",
+            "transcript": true,
+            "objectIds": [
+              "gr:verb-negation"
+            ],
+            "prompt": "Qur'an 109:2–3. Who does not worship what?",
+            "options": [
+              {
+                "label": "Neither: I don't worship what you worship, nor you what I worship",
+                "correct": true
+              },
+              {
+                "label": "Only I: I don't worship what you worship",
+                "correct": false
+              },
+              {
+                "label": "Only you: you don't worship what I worship",
+                "correct": false
+              }
+            ],
+            "explanation": "لَا أَعْبُدُ مَا تَعْبُدُونَ, \"I do not worship what you worship\" (109:2), then وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ, \"nor are you worshippers of what I worship\" (109:3).",
+            "fr": {
+              "explanation": "لَا أَعْبُدُ مَا تَعْبُدُونَ, « je n'adore pas ce que vous adorez » (109:2), puis وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ, « et vous n'êtes pas adorateurs de ce que j'adore » (109:3).",
+              "prompt": "Coran 109:2–3. Qui n'adore pas quoi ?",
+              "options": [
+                {
+                  "label": "Ni l'un ni l'autre : je n'adore pas ce que vous adorez, ni vous ce que j'adore",
+                  "correct": true
+                },
+                {
+                  "label": "Moi seul : je n'adore pas ce que vous adorez",
+                  "correct": false
+                },
+                {
+                  "label": "Vous seuls : vous n'adorez pas ce que j'adore",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Hear it, then match it",
+      "fr": {
+        "title": "Écoutez, puis associez"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:future",
+          "gr:verb-negation"
+        ],
+        "prompt": "Tap a word to hear it, then match it to its meaning.",
+        "fr": {
+          "prompt": "Touchez un mot pour l'entendre, puis associez-le à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "سَأَذْهَبُ",
+                "b": "I will go",
+                "objectId": "gr:future"
+              },
+              {
+                "a": "مَا ذَهَبْتُ",
+                "b": "I didn't go",
+                "objectId": "gr:verb-negation"
+              },
+              {
+                "a": "فِي الْبَيْتِ",
+                "b": "in the house",
+                "objectId": "gr:definiteness"
+              },
+              {
+                "a": "خَبَر",
+                "b": "news",
+                "objectId": "lex:exp-30"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "سَيَعْلَمُونَ",
+                "b": "they will know",
+                "objectId": "gr:future"
+              },
+              {
+                "a": "لَا يَعْلَمُونَ",
+                "b": "they do not know",
+                "objectId": "gr:verb-negation"
+              },
+              {
+                "a": "نَبَأ",
+                "b": "news, tidings",
+                "objectId": "lex:wor-30"
+              },
+              {
+                "a": "لَبِثَ",
+                "b": "to stay",
+                "objectId": "lex:ver-71"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "أَيْنَ",
+                "b": "where?",
+                "objectId": "lex:prt-20"
+              },
+              {
+                "a": "مَتَى",
+                "b": "when?",
+                "objectId": "lex:prt-21"
+              },
+              {
+                "a": "سَوْفَ",
+                "b": "will",
+                "objectId": "lex:prt-45"
+              },
+              {
+                "a": "لٰكِنَّ",
+                "b": "but",
+                "objectId": "lex:prt-35"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Hear it, then build it",
+      "fr": {
+        "title": "Écoutez, puis construisez"
+      },
+      "exercise": {
+        "kind": "build",
+        "dictation": true,
+        "unit": "word",
+        "drillType": "dictation",
+        "skill": "listening",
+        "objectId": "lex:adj-34",
+        "objectIds": [
+          "lex:adj-34"
+        ],
+        "prompt": "Listen, then put the words in the order you heard them.",
+        "hint": "Listen for when, and for the short words.",
+        "fr": {
+          "prompt": "Écoutez, puis mettez les mots dans l'ordre où vous les avez entendus.",
+          "hint": "Écoutez quand, et les petits mots."
+        },
+        "variants": {
+          "general": {
+            "target": [
+              "سَيَبْدَأُ",
+              "الِامْتِحَانُ",
+              "الْأُسْبُوعَ",
+              "الْقَادِمَ"
+            ],
+            "audio": "سَيَبْدَأُ الِامْتِحَانُ الْأُسْبُوعَ الْقَادِمَ"
+          },
+          "quranic": {
+            "target": [
+              "سَيَبْدَأُ",
+              "الدَّرْسُ",
+              "بَعْدَ",
+              "صَلَاةِ",
+              "الْعَصْرِ"
+            ],
+            "audio": "سَيَبْدَأُ الدَّرْسُ بَعْدَ صَلَاةِ الْعَصْرِ",
+            "objectId": "gr:sun-moon"
+          },
+          "both": {
+            "target": [
+              "مَا",
+              "ذَهَبْنَا",
+              "إِلَى",
+              "السُّوقِ",
+              "أَمْسِ"
+            ],
+            "audio": "مَا ذَهَبْنَا إِلَى السُّوقِ أَمْسِ",
+            "objectId": "gr:verb-negation"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A report, part 1",
+      "fr": {
+        "title": "Un reportage, partie 1"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "مِنَ الْأَخْبَارِ: وَصَلَ الْقِطَارُ الْجَدِيدُ إِلَى مَدِينَتِنَا أَمْسِ.",
+            "translit": "mina l-akhbāri: waṣala l-qiṭāru l-jadīdu ilā madīnatinā amsi",
+            "transcript": true,
+            "objectIds": [
+              "lex:exp-30"
+            ],
+            "prompt": "From the news, part 1 of 2. What does it say?",
+            "options": [
+              {
+                "label": "The new train arrived in our city yesterday.",
+                "correct": true
+              },
+              {
+                "label": "The new train will arrive in our city tomorrow.",
+                "correct": false
+              },
+              {
+                "label": "The new bus arrived in our city yesterday.",
+                "correct": false
+              }
+            ],
+            "explanation": "وَصَلَ الْقِطَارُ الْجَدِيدُ … أَمْسِ: \"the new train arrived … yesterday\": the past verb and أَمْسِ, and الْقِطَار, the train.",
+            "fr": {
+              "explanation": "وَصَلَ الْقِطَارُ الْجَدِيدُ … أَمْسِ : « le nouveau train est arrivé … hier » : le verbe au passé et أَمْسِ, et الْقِطَار, le train.",
+              "prompt": "Les informations, partie 1 sur 2. Que disent-elles ?",
+              "options": [
+                {
+                  "label": "Le nouveau train est arrivé dans notre ville hier.",
+                  "correct": true
+                },
+                {
+                  "label": "Le nouveau train arrivera dans notre ville demain.",
+                  "correct": false
+                },
+                {
+                  "label": "Le nouveau bus est arrivé dans notre ville hier.",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "إِعْلَانٌ مِنَ الْمَسْجِدِ: سَتَبْدَأُ حَلْقَةُ تَحْفِيظِ الْقُرْآنِ فِي الصَّيْفِ.",
+            "translit": "iʿlānun mina l-masjidi: sa-tabdaʾu ḥalqatu taḥfīẓi l-qurʾāni fī ṣ-ṣayfi",
+            "transcript": true,
+            "objectIds": [
+              "lex:wea-09"
+            ],
+            "prompt": "A notice from the mosque, part 1 of 2. When will the memorisation circle begin?",
+            "options": [
+              {
+                "label": "In the summer",
+                "correct": true
+              },
+              {
+                "label": "In the winter",
+                "correct": false
+              },
+              {
+                "label": "On Friday",
+                "correct": false
+              }
+            ],
+            "explanation": "سَتَبْدَأُ … فِي الصَّيْفِ: \"will begin … in the summer\". صَيْف starts with a sun letter: fī ṣ-ṣayfi.",
+            "fr": {
+              "explanation": "سَتَبْدَأُ … فِي الصَّيْفِ : « commencera … en été ». صَيْف commence par une lettre solaire : fī ṣ-ṣayfi.",
+              "prompt": "Une annonce de la mosquée, partie 1 sur 2. Quand commencera le cercle de mémorisation ?",
+              "options": [
+                {
+                  "label": "En été",
+                  "correct": true
+                },
+                {
+                  "label": "En hiver",
+                  "correct": false
+                },
+                {
+                  "label": "Le vendredi",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "مِنَ الْأَخْبَارِ: وَصَلَ الْقِطَارُ الْجَدِيدُ إِلَى مَدِينَتِنَا أَمْسِ.",
+            "translit": "mina l-akhbāri: waṣala l-qiṭāru l-jadīdu ilā madīnatinā amsi",
+            "transcript": true,
+            "objectIds": [
+              "lex:exp-30"
+            ],
+            "prompt": "From the news, part 1 of 2. What does it say?",
+            "options": [
+              {
+                "label": "The new train arrived in our city yesterday.",
+                "correct": true
+              },
+              {
+                "label": "The new train will arrive in our city tomorrow.",
+                "correct": false
+              },
+              {
+                "label": "The new bus arrived in our city yesterday.",
+                "correct": false
+              }
+            ],
+            "explanation": "وَصَلَ الْقِطَارُ الْجَدِيدُ … أَمْسِ: \"the new train arrived … yesterday\": the past verb and أَمْسِ, and الْقِطَار, the train.",
+            "fr": {
+              "explanation": "وَصَلَ الْقِطَارُ الْجَدِيدُ … أَمْسِ : « le nouveau train est arrivé … hier » : le verbe au passé et أَمْسِ, et الْقِطَار, le train.",
+              "prompt": "Les informations, partie 1 sur 2. Que disent-elles ?",
+              "options": [
+                {
+                  "label": "Le nouveau train est arrivé dans notre ville hier.",
+                  "correct": true
+                },
+                {
+                  "label": "Le nouveau train arrivera dans notre ville demain.",
+                  "correct": false
+                },
+                {
+                  "label": "Le nouveau bus est arrivé dans notre ville hier.",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A report, part 2",
+      "fr": {
+        "title": "Un reportage, partie 2"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "وَسَيُسَافِرُ النَّاسُ بِهِ إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ.",
+            "translit": "wa-sa-yusāfiru n-nāsu bihi ilā l-janūbi yawma s-sabti",
+            "transcript": true,
+            "objectIds": [
+              "lex:dir-06"
+            ],
+            "prompt": "From the news, part 2 of 2. Where will people travel on it, and when?",
+            "options": [
+              {
+                "label": "To the south, on Saturday",
+                "correct": true
+              },
+              {
+                "label": "To the north, on Saturday",
+                "correct": false
+              },
+              {
+                "label": "To the south, on Friday",
+                "correct": false
+              }
+            ],
+            "explanation": "إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ: \"to the south, on Saturday\". سَيُسَافِرُ: سَـ, will.",
+            "fr": {
+              "explanation": "إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ : « vers le sud, samedi ». سَيُسَافِرُ : سَـ, le futur.",
+              "prompt": "Les informations, partie 2 sur 2. Où les gens voyageront-ils en train, et quand ?",
+              "options": [
+                {
+                  "label": "Vers le sud, samedi",
+                  "correct": true
+                },
+                {
+                  "label": "Vers le nord, samedi",
+                  "correct": false
+                },
+                {
+                  "label": "Vers le sud, vendredi",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "وَسَيَكُونُ دَرْسُ التَّجْوِيدِ بَعْدَ صَلَاةِ الْفَجْرِ.",
+            "translit": "wa-sa-yakūnu darsu t-tajwīdi baʿda ṣalāti l-fajri",
+            "transcript": true,
+            "objectIds": [
+              "lex:wor-26"
+            ],
+            "prompt": "The notice, part 2 of 2. When will the tajwīd lesson be?",
+            "options": [
+              {
+                "label": "After Fajr",
+                "correct": true
+              },
+              {
+                "label": "After ʿAṣr",
+                "correct": false
+              },
+              {
+                "label": "Before Fajr",
+                "correct": false
+              }
+            ],
+            "explanation": "بَعْدَ صَلَاةِ الْفَجْرِ: \"after the Fajr prayer\". The notice in the last unit said ʿAṣr: this one is new.",
+            "fr": {
+              "explanation": "بَعْدَ صَلَاةِ الْفَجْرِ : « après la prière du Fajr ». L'annonce de l'unité précédente disait le ʿAṣr : celle-ci est nouvelle.",
+              "prompt": "L'annonce, partie 2 sur 2. Quand aura lieu le cours de tajwīd ?",
+              "options": [
+                {
+                  "label": "Après le Fajr",
+                  "correct": true
+                },
+                {
+                  "label": "Après le ʿAṣr",
+                  "correct": false
+                },
+                {
+                  "label": "Avant le Fajr",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "وَسَيُسَافِرُ النَّاسُ بِهِ إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ.",
+            "translit": "wa-sa-yusāfiru n-nāsu bihi ilā l-janūbi yawma s-sabti",
+            "transcript": true,
+            "objectIds": [
+              "lex:dir-06"
+            ],
+            "prompt": "From the news, part 2 of 2. Where will people travel on it, and when?",
+            "options": [
+              {
+                "label": "To the south, on Saturday",
+                "correct": true
+              },
+              {
+                "label": "To the north, on Saturday",
+                "correct": false
+              },
+              {
+                "label": "To the south, on Friday",
+                "correct": false
+              }
+            ],
+            "explanation": "إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ: \"to the south, on Saturday\". سَيُسَافِرُ: سَـ, will.",
+            "fr": {
+              "explanation": "إِلَى الْجَنُوبِ يَوْمَ السَّبْتِ : « vers le sud, samedi ». سَيُسَافِرُ : سَـ, le futur.",
+              "prompt": "Les informations, partie 2 sur 2. Où les gens voyageront-ils en train, et quand ?",
+              "options": [
+                {
+                  "label": "Vers le sud, samedi",
+                  "correct": true
+                },
+                {
+                  "label": "Vers le nord, samedi",
+                  "correct": false
+                },
+                {
+                  "label": "Vers le sud, vendredi",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit complete: understanding standard speech",
+      "message": "Who and when, the future, \"not\", words that run together, a conversation, a story and a report, all by ear. Whatever you missed comes back in your review.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Unité terminée : comprendre l'arabe standard",
+        "message": "Qui et quand, le futur, la négation, les mots qui s'enchaînent, une conversation, un récit et un reportage, le tout à l'oreille. Ce que vous avez manqué reviendra dans vos révisions.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

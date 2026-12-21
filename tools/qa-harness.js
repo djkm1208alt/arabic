@@ -965,10 +965,12 @@ async function main() {
     });
 
     // M28-B14 — b1-u5 stays completable under every emphasis, in its new
-    // order: who and when, the future, not, then the checkpoint. Every
-    // listening question there (a choice with audioText, under the learner's
-    // track, and every quiz question with audioText) carries `transcript`, and
-    // none shows its own sentence as the prompt. Every reading step shows each
+    // order: who and when, the future, not, the checkpoint, words that run
+    // together, a conversation, a story and a report, then the unit test.
+    // Every listening question there (a choice with audioText, under the
+    // learner's track, and every quiz question with audioText) carries
+    // `transcript`, and none shows its own sentence as the prompt. Every
+    // dictation's audio is exactly its words. Every reading step shows each
     // learner at least three items, and no learner-facing text names a raw id
     // (m28b14 §5.4–§7).
     for (const pref of ["general", "quranic", "both"]) {
@@ -992,6 +994,12 @@ async function main() {
                     if (s.type === "quiz") s.questions.forEach((q, k) => mcqs.push({ at: `${L.id} step ${j} q${k + 1}`, q }));
                 }));
                 const heard = mcqs.filter(m => m.q.audioText);
+                const dict = [];
+                Ls.forEach(L => L.steps.forEach((s, j) => {
+                    if (s.type !== "exercise" || s.exercise.kind !== "build") return;
+                    const e = Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {});
+                    dict.push({ at: `${L.id} step ${j}`, ok: e.dictation === true && e.unit === "word" && e.audio === e.target.join(" ") && !e.listenAfter });
+                }));
                 const noTranscript = heard.filter(m => m.q.transcript !== true).map(m => m.at);
                 const shown = heard.filter(m => m.q.arabicPrompt && flat(m.q.arabicPrompt) === flat(m.q.audioText)).map(m => m.at);
                 const rawIds = [];
@@ -1004,16 +1012,20 @@ async function main() {
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
                 return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, heard: heard.length, noTranscript, shown,
-                    cpQuiz: quizLen("b1-listening-checkpoint") };
+                    cpQuiz: quizLen("b1-listening-checkpoint"), unitQuiz: quizLen("b1-listening-unit-test"),
+                    dictations: dict.length, badDictations: dict.filter(d => !d.ok).map(d => d.at) };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            const order = ["b1-dual-listening", "b1-listening-future", "b1-listening-negation", "b1-listening-checkpoint"];
-            assert(info.ids.length >= 4, `b1-u5 has ${info.ids.length} available lessons, expected at least 4`);
-            assert(order.every((id, i) => info.ids[i] === id), `b1-u5 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            const order = ["b1-dual-listening", "b1-listening-future", "b1-listening-negation", "b1-listening-checkpoint",
+                "b1-listening-connected", "b1-listening-conversation", "b1-listening-story-report", "b1-listening-unit-test"];
+            assert(info.ids.join(",") === order.join(","), `b1-u5 order is ${info.ids.join(", ")}, expected ${order.join(", ")}`);
             assert(info.cpQuiz === 8, `the b1-u5 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.unitQuiz === 12, `the b1-u5 unit test quiz has ${info.unitQuiz} questions, expected 12`);
+            assert(info.dictations === 3, `expected 3 dictations in b1-u5, found ${info.dictations}`);
+            assert(info.badDictations.length === 0, `b1-u5 dictations whose audio is not their words: ${info.badDictations.join(", ")}`);
             assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u5, found ${info.readingSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
-            assert(info.heard >= 20, `expected at least 20 listening questions in b1-u5, found ${info.heard}`);
+            assert(info.heard >= 60, `expected at least 60 listening questions in b1-u5, found ${info.heard}`);
             assert(info.noTranscript.length === 0, `b1-u5 listening questions without transcript: ${info.noTranscript.join(", ")}`);
             assert(info.shown.length === 0, `b1-u5 listening questions that show their sentence before it is heard: ${info.shown.join(", ")}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
@@ -1090,6 +1102,44 @@ async function main() {
         });
         assert(plain.n0 === 0 && plain.n1 === 0, `an MCQ without transcript showed one: ${JSON.stringify(plain)}`);
         assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the transcript test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
+    // M28-B14 — a sentence dictation (`dictation: true`) offers its sentence
+    // to hear before it is checked, labelled "Hear the sentence", above the
+    // tiles; its prompt and hint don't show the sentence; built in order it is
+    // accepted, and no second Listen control appears after Check.
+    await check("M28-B14 — a dictation is heard before it is checked, and its words are not shown", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        await page.evaluate(() => startCurriculumLesson("b1-listening-connected"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const bi = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "build"));
+        assert(bi > 0, "no build step in b1-listening-connected");
+        for (let i = 0; i < bi; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const ex = await page.evaluate((n) => { const s = activeLesson.steps[n].exercise; const e = Object.assign({}, s, (s.variants || {})[getEmphasis()] || s.variants.both);
+            return { dictation: e.dictation, audio: e.audio, target: e.target }; }, bi);
+        assert(ex.dictation === true && ex.audio === ex.target.join(" "), `the b1-listening-connected build is not a dictation: ${JSON.stringify(ex)}`);
+        const before = await page.evaluate(() => {
+            const body = document.getElementById("lessonStepBody");
+            const ctl = body.querySelector(".audio-control"), bank = body.querySelector(".tile-bank"), btn = ctl && ctl.querySelector(".audio-btn");
+            return { n: body.querySelectorAll(".audio-control").length, label: btn && btn.getAttribute("aria-label"),
+                aboveTiles: !!(ctl && bank && (ctl.compareDocumentPosition(bank) & Node.DOCUMENT_POSITION_FOLLOWING)),
+                text: [...body.querySelectorAll(".exercise-prompt, .exercise-hint")].map(x => x.textContent).join(" ") };
+        });
+        assert(before.n === 1, `expected one Listen control before Check, found ${before.n}`);
+        assert(before.label === "Hear the sentence", `the dictation's Listen control is labelled "${before.label}"`);
+        assert(before.aboveTiles, "the dictation's Listen control is not above its tiles");
+        assert(!before.text.includes(ex.audio), "the dictation's prompt or hint shows its sentence");
+        await page.locator("#lessonStepBody .audio-control .audio-btn").first().click();
+        const said = await page.evaluate(() => window.__said.slice(-1)[0]);
+        assert(said === ex.audio, `the dictation spoke "${said}", expected "${ex.audio}"`);
+        for (const w of ex.target) await page.locator("#lessonStepBody .tile-bank .tile").filter({ hasText: new RegExp("^" + w + "$") }).first().click();
+        await page.locator("#lessonStepBody .exercise-check").click();
+        assert(await page.locator("#lessonStepBody .build-answer.right").count() === 1, "the dictation built in target order was not accepted");
+        assert(await page.locator("#lessonStepBody .audio-control").count() === 1, "a dictation added a second Listen control after Check");
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the dictation test — ${pageErrors.join(" | ")}`);
         await context.close();
     });
 
@@ -1184,8 +1234,10 @@ async function main() {
                         if (e.kind === "choice") mcq(e, w);
                         // a spelling build is dictation (audio first); a word-order
                         // build plays its sentence only once checked, or the audio
-                        // would give the order away
-                        if (e.kind === "build" && e.unit === "word" && (!e.listenAfter || e.audio)) miss(`${w}: word-order build needs listenAfter and no audio`);
+                        // would give the order away — unless it is a sentence
+                        // dictation (M28-B14), where hearing it first is the task
+                        if (e.kind === "build" && e.unit === "word" && !e.dictation && (!e.listenAfter || e.audio)) miss(`${w}: word-order build needs listenAfter and no audio`);
+                        if (e.kind === "build" && e.unit === "word" && e.dictation && !e.audio) miss(`${w}: dictation without audio`);
                         if (e.kind === "build" && e.unit !== "word" && !e.audio) miss(`${w}: spelling build without audio`);
                         if (e.kind === "match" && !e.speakTiles) miss(`${w}: match without speakTiles`);
                         if (e.kind === "cloze" && !e.listenAfter) miss(`${w}: cloze without listenAfter`);

@@ -1,0 +1,811 @@
+{
+  "id": "b1-listening-conversation",
+  "unitId": "b1-u5",
+  "curriculumLessonId": "b1-listening-conversation",
+  "title": "A Conversation and an Interview",
+  "level": "B1",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:listening-main-points",
+    "lex:prt-46",
+    "lex:prt-47",
+    "lex:ver-69",
+    "lex:sch-31",
+    "lex:wrk-12",
+    "lex:ver-71",
+    "txt:hear-interview-name",
+    "txt:hear-interview-subject",
+    "txt:hear-interview-where-live",
+    "txt:hear-interview-work-hard",
+    "txt:hear-interview-when-lesson",
+    "txt:hear-imam-when-circle",
+    "txt:hear-imam-study-circle",
+    "txt:hear-imam-what-read",
+    "txt:hear-imam-where-circle",
+    "txt:quran-kahf-19-labith",
+    "txt:quran-baqarah-30-inna"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Une conversation et un entretien"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The question tells you what to listen for",
+      "body": [
+        "A conversation is a question and an answer. Here one voice reads both parts, so each question tells you who speaks first.",
+        "The question word says what the answer will give you: أَيْنَ (where?) a place, مَتَى (when?) a time, مَاذَا (what?) a thing, كَمْ (how much? how long?) an amount, and هَلْ a yes or a no. Catch it, and you know what to listen for next.",
+        "Listen once for the gist, then for the detail, and don't wait for every word. In an interview (مُقَابَلَة), a new teacher answers a parent's questions; at the mosque, a student and the imam talk about the memorisation circle. And in 18:19, one of the young men of the cave asks the others: كَمْ لَبِثْتُمْ؟, how long have you stayed?"
+      ],
+      "fr": {
+        "title": "La question dit quoi écouter",
+        "body": [
+          "Une conversation, c'est une question et une réponse. Ici, une seule voix lit les deux rôles : chaque question dit donc qui parle en premier.",
+          "Le mot interrogatif dit ce que la réponse va donner : أَيْنَ (où ?) un lieu, مَتَى (quand ?) un moment, مَاذَا (quoi ?) une chose, كَمْ (combien ? combien de temps ?) une quantité, et هَلْ un oui ou un non. Repérez-le, et vous savez quoi écouter ensuite.",
+          "Écoutez une première fois pour l'essentiel, puis pour le détail, sans attendre chaque mot. Dans un entretien (مُقَابَلَة), un nouveau professeur répond aux questions d'un parent ; à la mosquée, un élève et l'imam parlent du cercle de mémorisation. Et en 18:19, l'un des jeunes gens de la caverne demande aux autres : كَمْ لَبِثْتُمْ؟, combien de temps êtes-vous restés ?"
+        ]
+      },
+      "previewSymbols": [
+        "هَلْ",
+        "مَاذَا",
+        "أَيْنَ",
+        "مَتَى"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "What does the first speaker want to know?",
+      "fr": {
+        "title": "Que veut savoir la première personne ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ.",
+            "translit": "ayna taskunu? — askunu qarīban mina l-madrasati",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-20"
+            ],
+            "prompt": "A parent asks the new teacher. What does the parent want to know?",
+            "options": [
+              {
+                "label": "Where the teacher lives",
+                "correct": true
+              },
+              {
+                "label": "When the teacher's lesson begins",
+                "correct": false
+              },
+              {
+                "label": "What the teacher teaches",
+                "correct": false
+              }
+            ],
+            "explanation": "أَيْنَ تَسْكُنُ؟, ayna taskunu: أَيْنَ asks for a place, and the answer gives one: أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ, \"I live near the school\".",
+            "fr": {
+              "explanation": "أَيْنَ تَسْكُنُ؟, ayna taskunu : أَيْنَ demande un lieu, et la réponse en donne un : أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ, « j'habite près de l'école ».",
+              "prompt": "Un parent interroge le nouveau professeur. Que veut savoir le parent ?",
+              "options": [
+                {
+                  "label": "Où habite le professeur",
+                  "correct": true
+                },
+                {
+                  "label": "Quand commence le cours du professeur",
+                  "correct": false
+                },
+                {
+                  "label": "Ce qu'enseigne le professeur",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "مَتَى تَبْدَأُ الْحَلْقَةُ؟ — تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ.",
+            "translit": "matā tabdaʾu l-ḥalqatu? — tabdaʾu baʿda ṣalāti l-ʿaṣri",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-21"
+            ],
+            "prompt": "A student asks the imam. What does the student want to know?",
+            "options": [
+              {
+                "label": "When the circle begins",
+                "correct": true
+              },
+              {
+                "label": "Where the circle is",
+                "correct": false
+              },
+              {
+                "label": "What they read in the circle",
+                "correct": false
+              }
+            ],
+            "explanation": "مَتَى تَبْدَأُ الْحَلْقَةُ؟, matā tabdaʾu l-ḥalqatu: مَتَى asks for a time, and the imam gives one: بَعْدَ صَلَاةِ الْعَصْرِ, \"after the ʿAṣr prayer\".",
+            "fr": {
+              "explanation": "مَتَى تَبْدَأُ الْحَلْقَةُ؟, matā tabdaʾu l-ḥalqatu : مَتَى demande un moment, et l'imam en donne un : بَعْدَ صَلَاةِ الْعَصْرِ, « après la prière du ʿAṣr ».",
+              "prompt": "Un élève interroge l'imam. Que veut savoir l'élève ?",
+              "options": [
+                {
+                  "label": "Quand commence le cercle",
+                  "correct": true
+                },
+                {
+                  "label": "Où se tient le cercle",
+                  "correct": false
+                },
+                {
+                  "label": "Ce qu'on lit dans le cercle",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "مَاذَا تُدَرِّسُ؟ — أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ.",
+            "translit": "mādhā tudarrisu? — udarrisu l-lughata l-ʿarabiyyata",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-47"
+            ],
+            "prompt": "A parent asks the new teacher. What does the parent want to know?",
+            "options": [
+              {
+                "label": "What the teacher teaches",
+                "correct": true
+              },
+              {
+                "label": "Where the teacher lives",
+                "correct": false
+              },
+              {
+                "label": "When the teacher's lesson begins",
+                "correct": false
+              }
+            ],
+            "explanation": "مَاذَا تُدَرِّسُ؟, mādhā tudarrisu: مَاذَا asks \"what?\" before a verb, and the answer names a thing: أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ, \"I teach Arabic\".",
+            "fr": {
+              "explanation": "مَاذَا تُدَرِّسُ؟, mādhā tudarrisu : مَاذَا demande « quoi ? » devant un verbe, et la réponse nomme une chose : أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ, « j'enseigne l'arabe ».",
+              "prompt": "Un parent interroge le nouveau professeur. Que veut savoir le parent ?",
+              "options": [
+                {
+                  "label": "Ce qu'enseigne le professeur",
+                  "correct": true
+                },
+                {
+                  "label": "Où habite le professeur",
+                  "correct": false
+                },
+                {
+                  "label": "Quand commence le cours du professeur",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What is the answer?",
+      "fr": {
+        "title": "Quelle est la réponse ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
+        },
+        "variants": {
+          "general": {
+            "audioText": "هَلْ عَمَلُكَ صَعْبٌ؟ — لَا، عَمَلِي سَهْلٌ، لٰكِنَّهُ كَثِيرٌ.",
+            "translit": "hal ʿamaluka ṣaʿbun? — lā, ʿamalī sahlun, lākinnahu kathīrun",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-35"
+            ],
+            "prompt": "A parent asks the new teacher. What does the teacher say about his work?",
+            "options": [
+              {
+                "label": "It's easy, but there's a lot of it.",
+                "correct": true
+              },
+              {
+                "label": "It's hard, and there's a lot of it.",
+                "correct": false
+              },
+              {
+                "label": "It's easy, and there isn't much of it.",
+                "correct": false
+              }
+            ],
+            "explanation": "هَلْ asks yes or no, and the answer starts with لَا, \"no\": عَمَلِي سَهْلٌ, \"my work is easy\", then لٰكِنَّهُ كَثِيرٌ, \"but there is a lot of it\". لٰكِنَّ turns the sentence.",
+            "fr": {
+              "explanation": "هَلْ appelle un oui ou un non, et la réponse commence par لَا, « non » : عَمَلِي سَهْلٌ, « mon travail est facile », puis لٰكِنَّهُ كَثِيرٌ, « mais il y en a beaucoup ». لٰكِنَّ fait tourner la phrase.",
+              "prompt": "Un parent interroge le nouveau professeur. Que dit le professeur de son travail ?",
+              "options": [
+                {
+                  "label": "Il est facile, mais il y en a beaucoup.",
+                  "correct": true
+                },
+                {
+                  "label": "Il est difficile, et il y en a beaucoup.",
+                  "correct": false
+                },
+                {
+                  "label": "Il est facile, et il n'y en a pas beaucoup.",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "audioText": "قَالَ قَائِلٌ مِنْهُمْ كَمْ لَبِثْتُمْ قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ",
+            "translit": "qāla qāʾilun minhum kam labithtum qālū labithnā yawman aw baʿḍa yawmin",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-24"
+            ],
+            "prompt": "One of them asks the others. How long do they say they have stayed? (Qur'an 18:19)",
+            "options": [
+              {
+                "label": "A day, or part of a day",
+                "correct": true
+              },
+              {
+                "label": "A week, or part of a week",
+                "correct": false
+              },
+              {
+                "label": "A year, or part of a year",
+                "correct": false
+              }
+            ],
+            "explanation": "كَمْ لَبِثْتُمْ؟, kam labithtum: كَمْ asks for an amount, here how long. The answer: لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ, \"we have stayed a day, or part of a day\". لَبِثْتُمْ, \"you all stayed\", and لَبِثْنَا, \"we stayed\": the ending tells who.",
+            "fr": {
+              "explanation": "كَمْ لَبِثْتُمْ؟, kam labithtum : كَمْ demande une quantité, ici une durée. La réponse : لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ, « nous sommes restés un jour, ou une partie d'un jour ». لَبِثْتُمْ, « vous êtes restés », et لَبِثْنَا, « nous sommes restés » : la désinence dit qui.",
+              "prompt": "L'un d'eux interroge les autres. Combien de temps disent-ils être restés ? (Coran 18:19)",
+              "options": [
+                {
+                  "label": "Un jour, ou une partie d'un jour",
+                  "correct": true
+                },
+                {
+                  "label": "Une semaine, ou une partie d'une semaine",
+                  "correct": false
+                },
+                {
+                  "label": "Un an, ou une partie d'une année",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "audioText": "هَلْ تَدْرُسُ فِي الْحَلْقَةِ؟ — نَعَمْ، أَدْرُسُ فِيهَا كُلَّ يَوْمٍ.",
+            "translit": "hal tadrusu fī l-ḥalqati? — naʿam, adrusu fīhā kulla yawmin",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-46"
+            ],
+            "prompt": "The imam asks a boy. What does the boy answer?",
+            "options": [
+              {
+                "label": "Yes: he studies in it every day.",
+                "correct": true
+              },
+              {
+                "label": "No: he doesn't study in it.",
+                "correct": false
+              },
+              {
+                "label": "Yes, but only on Friday.",
+                "correct": false
+              }
+            ],
+            "explanation": "هَلْ asks yes or no. The answer: نَعَمْ، أَدْرُسُ فِيهَا كُلَّ يَوْمٍ, \"yes, I study in it every day\".",
+            "fr": {
+              "explanation": "هَلْ appelle un oui ou un non. La réponse : نَعَمْ، أَدْرُسُ فِيهَا كُلَّ يَوْمٍ, « oui, j'y étudie tous les jours ».",
+              "prompt": "L'imam interroge un garçon. Que répond le garçon ?",
+              "options": [
+                {
+                  "label": "Oui : il y étudie tous les jours.",
+                  "correct": true
+                },
+                {
+                  "label": "Non : il n'y étudie pas.",
+                  "correct": false
+                },
+                {
+                  "label": "Oui, mais seulement le vendredi.",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Which did you hear?",
+      "fr": {
+        "title": "Qu'avez-vous entendu ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose the question word that fills the gap.",
+        "fr": {
+          "prompt": "Écoutez, puis choisissez le mot interrogatif qui complète la question."
+        },
+        "variants": {
+          "general": {
+            "audioText": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+            "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-21"
+            ],
+            "arabicPrompt": "___ يَبْدَأُ دَرْسُكَ؟",
+            "options": [
+              {
+                "label": "مَتَى",
+                "correct": true
+              },
+              {
+                "label": "أَيْنَ",
+                "correct": false
+              },
+              {
+                "label": "هَلْ",
+                "correct": false
+              }
+            ],
+            "explanation": "مَتَى, matā, \"when?\": the answer gives a time, فِي السَّاعَةِ الثَّامِنَةِ, \"at eight o'clock\". All three fit the question; only what you heard decides.",
+            "fr": {
+              "explanation": "مَتَى, matā, « quand ? » : la réponse donne un moment, فِي السَّاعَةِ الثَّامِنَةِ, « à huit heures ». Les trois conviennent à la question ; seul ce que vous avez entendu tranche."
+            }
+          },
+          "quranic": {
+            "audioText": "مَاذَا تَقْرَأُ فِي الْحَلْقَةِ؟ — أَقْرَأُ الْقُرْآنَ، ثُمَّ أَدْرُسُ التَّجْوِيدَ.",
+            "translit": "mādhā taqraʾu fī l-ḥalqati? — aqraʾu l-qurʾāna, thumma adrusu t-tajwīda",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-47"
+            ],
+            "arabicPrompt": "___ تَقْرَأُ فِي الْحَلْقَةِ؟",
+            "options": [
+              {
+                "label": "مَاذَا",
+                "correct": true
+              },
+              {
+                "label": "هَلْ",
+                "correct": false
+              },
+              {
+                "label": "مَتَى",
+                "correct": false
+              }
+            ],
+            "explanation": "مَاذَا, mādhā, \"what?\": the answer names what is read, الْقُرْآنَ, then التَّجْوِيدَ. All three fit the question; only what you heard decides.",
+            "fr": {
+              "explanation": "مَاذَا, mādhā, « quoi ? » : la réponse nomme ce qu'on lit, الْقُرْآنَ, puis التَّجْوِيدَ. Les trois conviennent à la question ; seul ce que vous avez entendu tranche."
+            }
+          },
+          "both": {
+            "audioText": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+            "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
+            "transcript": true,
+            "objectIds": [
+              "lex:prt-21"
+            ],
+            "arabicPrompt": "___ يَبْدَأُ دَرْسُكَ؟",
+            "options": [
+              {
+                "label": "مَتَى",
+                "correct": true
+              },
+              {
+                "label": "أَيْنَ",
+                "correct": false
+              },
+              {
+                "label": "هَلْ",
+                "correct": false
+              }
+            ],
+            "explanation": "مَتَى, matā, \"when?\": the answer gives a time, فِي السَّاعَةِ الثَّامِنَةِ, \"at eight o'clock\". All three fit the question; only what you heard decides.",
+            "fr": {
+              "explanation": "مَتَى, matā, « quand ? » : la réponse donne un moment, فِي السَّاعَةِ الثَّامِنَةِ, « à huit heures ». Les trois conviennent à la question ; seul ce que vous avez entendu tranche."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Hear it, then match it",
+      "fr": {
+        "title": "Écoutez, puis associez"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Tap a word to hear it, then match it to its meaning.",
+        "fr": {
+          "prompt": "Touchez un mot pour l'entendre, puis associez-le à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "مُقَابَلَة",
+                "b": "interview",
+                "objectId": "lex:wrk-12"
+              },
+              {
+                "a": "سَأَلَ",
+                "b": "to ask",
+                "objectId": "lex:ver-69"
+              },
+              {
+                "a": "هَلْ",
+                "b": "yes or no?",
+                "objectId": "lex:prt-46"
+              },
+              {
+                "a": "مَاذَا",
+                "b": "what? (before a verb)",
+                "objectId": "lex:prt-47"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "لَبِثَ",
+                "b": "to stay",
+                "objectId": "lex:ver-71"
+              },
+              {
+                "a": "كَمْ",
+                "b": "how much? how long?",
+                "objectId": "lex:prt-24"
+              },
+              {
+                "a": "مَتَى",
+                "b": "when?",
+                "objectId": "lex:prt-21"
+              },
+              {
+                "a": "حِوَار",
+                "b": "conversation",
+                "objectId": "lex:sch-31"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "حِوَار",
+                "b": "conversation",
+                "objectId": "lex:sch-31"
+              },
+              {
+                "a": "سَأَلَ",
+                "b": "to ask",
+                "objectId": "lex:ver-69"
+              },
+              {
+                "a": "هَلْ",
+                "b": "yes or no?",
+                "objectId": "lex:prt-46"
+              },
+              {
+                "a": "أَيْنَ",
+                "b": "where?",
+                "objectId": "lex:prt-20"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard. Tap 🔊 to hear each one again.",
+      "fr": {
+        "title": "Lisez en écoutant",
+        "intro": "Lisez maintenant ce que vous avez entendu. Touchez 🔊 pour réécouter chaque phrase."
+      },
+      "items": [
+        {
+          "arabic": "مَا اسْمُكَ؟ — اسْمِي يُوسُفُ، وَأَنَا مُدَرِّسٌ جَدِيدٌ.",
+          "translit": "mā smuka? — ismī yūsufu, wa-anā mudarrisun jadīdun",
+          "english": "What is your name? — My name is Yusuf, and I'm a new teacher. (مَا before a noun: what?)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَاذَا تُدَرِّسُ؟ — أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ.",
+          "translit": "mādhā tudarrisu? — udarrisu l-lughata l-ʿarabiyyata",
+          "english": "What do you teach? — I teach Arabic. (مَاذَا: a thing)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ.",
+          "translit": "ayna taskunu? — askunu qarīban mina l-madrasati",
+          "english": "Where do you live? — I live near the school. (أَيْنَ: a place)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هَلْ عَمَلُكَ صَعْبٌ؟ — لَا، عَمَلِي سَهْلٌ، لٰكِنَّهُ كَثِيرٌ.",
+          "translit": "hal ʿamaluka ṣaʿbun? — lā, ʿamalī sahlun, lākinnahu kathīrun",
+          "english": "Is your work hard? — No, my work is easy, but there is a lot of it. (هَلْ: yes or no)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+          "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
+          "english": "When does your lesson begin? — It begins at eight o'clock. (مَتَى: a time)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَتَى تَبْدَأُ الْحَلْقَةُ؟ — تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ.",
+          "translit": "matā tabdaʾu l-ḥalqatu? — tabdaʾu baʿda ṣalāti l-ʿaṣri",
+          "english": "When does the circle begin? — It begins after the ʿAṣr prayer. (مَتَى: a time)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "هَلْ تَدْرُسُ فِي الْحَلْقَةِ؟ — نَعَمْ، أَدْرُسُ فِيهَا كُلَّ يَوْمٍ.",
+          "translit": "hal tadrusu fī l-ḥalqati? — naʿam, adrusu fīhā kulla yawmin",
+          "english": "Do you study in the circle? — Yes, I study in it every day. (هَلْ: yes or no)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "مَاذَا تَقْرَأُ فِي الْحَلْقَةِ؟ — أَقْرَأُ الْقُرْآنَ، ثُمَّ أَدْرُسُ التَّجْوِيدَ.",
+          "translit": "mādhā taqraʾu fī l-ḥalqati? — aqraʾu l-qurʾāna, thumma adrusu t-tajwīda",
+          "english": "What do you read in the circle? — I read the Qur'an, then I study tajwīd. (مَاذَا: a thing)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَيْنَ الْحَلْقَةُ؟ — فِي الْمَسْجِدِ الْكَبِيرِ.",
+          "translit": "ayna l-ḥalqatu? — fī l-masjidi l-kabīri",
+          "english": "Where is the circle? — In the big mosque. (أَيْنَ: a place)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قَالَ قَائِلٌ مِنْهُمْ كَمْ لَبِثْتُمْ قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ",
+          "translit": "qāla qāʾilun minhum kam labithtum qālū labithnā yawman aw baʿḍa yawmin",
+          "english": "One of them said: How long have you stayed? They said: We have stayed a day, or part of a day. (Qur'an 18:19: كَمْ, how long; لَبِثْتُمْ you all, لَبِثْنَا we)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً",
+          "translit": "wa-idh qāla rabbuka li-l-malāʾikati innī jāʿilun fī l-arḍi khalīfatan",
+          "english": "And when your Lord said to the angels: “Truly I am placing a deputy on the earth.” (Qur'an 2:30: قَالَ, then what was said)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "listen-repeat",
+      "word": {
+        "arabic": "أَيْنَ تَسْكُنُ؟",
+        "translit": "ayna taskunu?",
+        "english": "Where do you live?"
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "The question word",
+      "prompt": "A question starts with مَتَى. What will its answer give you?",
+      "options": [
+        {
+          "label": "A time",
+          "correct": true
+        },
+        {
+          "label": "A place",
+          "correct": false
+        },
+        {
+          "label": "A yes or a no",
+          "correct": false
+        }
+      ],
+      "explanation": "مَتَى asks when, so listen for a time: بَعْدَ الْعَصْرِ, فِي السَّاعَةِ الثَّامِنَةِ. أَيْنَ asks for a place, and هَلْ for a yes or a no.",
+      "_objectId": "gr:listening-main-points",
+      "_skill": "listening",
+      "fr": {
+        "title": "Le mot interrogatif",
+        "prompt": "Une question commence par مَتَى. Que va donner sa réponse ?",
+        "options": [
+          {
+            "label": "Un moment",
+            "correct": true
+          },
+          {
+            "label": "Un lieu",
+            "correct": false
+          },
+          {
+            "label": "Un oui ou un non",
+            "correct": false
+          }
+        ],
+        "explanation": "مَتَى demande quand : écoutez donc un moment, بَعْدَ الْعَصْرِ, فِي السَّاعَةِ الثَّامِنَةِ. أَيْنَ demande un lieu, et هَلْ un oui ou un non."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "audioText": "أَيْنَ الْمَكْتَبَةُ؟ — الْمَكْتَبَةُ أَمَامَ الْمَدْرَسَةِ.",
+          "translit": "ayna l-maktabatu? — al-maktabatu amāma l-madrasati",
+          "transcript": true,
+          "prompt": "A student asks a teacher. What does the student want to know?",
+          "options": [
+            {
+              "label": "Where the library is",
+              "correct": true
+            },
+            {
+              "label": "When the library opens",
+              "correct": false
+            },
+            {
+              "label": "Whether there is a library",
+              "correct": false
+            }
+          ],
+          "explanation": "أَيْنَ asks for a place, and the answer gives one: أَمَامَ الْمَدْرَسَةِ, \"in front of the school\".",
+          "_objectId": "lex:prt-20",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Un élève interroge un professeur. Que veut savoir l'élève ?",
+            "explanation": "أَيْنَ demande un lieu, et la réponse en donne un : أَمَامَ الْمَدْرَسَةِ, « devant l'école ».",
+            "options": [
+              {
+                "label": "Où se trouve la bibliothèque",
+                "correct": true
+              },
+              {
+                "label": "Quand ouvre la bibliothèque",
+                "correct": false
+              },
+              {
+                "label": "S'il y a une bibliothèque",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "هَلْ تَعْمَلُ يَوْمَ السَّبْتِ؟ — لَا، لَا أَعْمَلُ يَوْمَ السَّبْتِ.",
+          "translit": "hal taʿmalu yawma s-sabti? — lā, lā aʿmalu yawma s-sabti",
+          "transcript": true,
+          "prompt": "A man asks his friend. What does the friend answer?",
+          "options": [
+            {
+              "label": "No: he doesn't work on Saturday.",
+              "correct": true
+            },
+            {
+              "label": "Yes: he works on Saturday.",
+              "correct": false
+            }
+          ],
+          "explanation": "هَلْ asks yes or no. The friend says لَا, then لَا أَعْمَلُ, \"I don't work\".",
+          "_objectId": "lex:prt-46",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Un homme interroge son ami. Que répond l'ami ?",
+            "explanation": "هَلْ appelle un oui ou un non. L'ami dit لَا, puis لَا أَعْمَلُ, « je ne travaille pas ».",
+            "options": [
+              {
+                "label": "Non : il ne travaille pas le samedi.",
+                "correct": true
+              },
+              {
+                "label": "Oui : il travaille le samedi.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "audioText": "سَأَسْأَلُ الْمُدَرِّسَ",
+          "translit": "sa-asʾalu l-mudarrisa",
+          "transcript": true,
+          "prompt": "What did you hear?",
+          "options": [
+            {
+              "label": "I will ask the teacher.",
+              "correct": true
+            },
+            {
+              "label": "I asked the teacher.",
+              "correct": false
+            },
+            {
+              "label": "I'm asking the teacher.",
+              "correct": false
+            }
+          ],
+          "explanation": "سَأَسْأَلُ, sa-asʾalu: سَـ on the front of أَسْأَلُ, \"I will ask\". سَأَلَ itself starts with s, so listen for both: \"I asked\" would be سَأَلْتُ (saʾaltu).",
+          "_objectId": "gr:future",
+          "_skill": "listening",
+          "fr": {
+            "prompt": "Qu'avez-vous entendu ?",
+            "explanation": "سَأَسْأَلُ, sa-asʾalu : سَـ au début de أَسْأَلُ, « je demanderai ». سَأَلَ commence lui-même par s : écoutez les deux. « J'ai demandé » serait سَأَلْتُ (saʾaltu).",
+            "options": [
+              {
+                "label": "Je demanderai au professeur.",
+                "correct": true
+              },
+              {
+                "label": "J'ai demandé au professeur.",
+                "correct": false
+              },
+              {
+                "label": "Je demande au professeur.",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed the conversation",
+      "message": "The question word told you what to listen for: a place, a time, a thing, an amount, or a yes or a no. Next: a story and a report, heard in parts.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Vous avez suivi la conversation",
+        "message": "Le mot interrogatif vous a dit quoi écouter : un lieu, un moment, une chose, une quantité, ou un oui ou un non. Ensuite : un récit et un reportage, entendus par parties.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}
