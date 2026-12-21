@@ -165,19 +165,19 @@ Two words appear untaught on purpose, as transfer items in the unit test only (�
 | 7 | بَابُ بَيْتِ جَدِّي جَدِيدٌ | بَابُ مُبْتَدَأ · بَيْتِ and ـي, both مُضَاف إِلَيْهِ · جَدِيدٌ خَبَر |
 | 7 | الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ | reuses `txt:link-book-i-read` (b1-u6): الْكِتَابُ مُبْتَدَأ · جَمِيلٌ خَبَر |
 
-**Verse passages, all already in the app and checked by the user.** The parses are new and listed for the user's check:
+**Verse passages, all already in the app and checked by the user.** The parses are new and listed for the user's check. Each marked word was matched against quran.com's imlaei text on 2026-12-21:
 
 | Verse | Text id | Word → role | Lesson |
 |---|---|---|---|
 | 112:2 | `txt:quran-ikhlas-1-4` | اللَّهُ → مُبْتَدَأ · الصَّمَدُ → خَبَر | 1, 3 |
 | 85:21 | `txt:quran-buruj-21-22` | قُرْآنٌ → خَبَر (هُوَ is its مُبْتَدَأ) | 1, 3 |
-| 13:28 | `txt:quran-raad-28-masdar` | الْقُلُوبُ → فَاعِل · اللَّهِ → مُضَاف إِلَيْهِ | 1, 4 |
+| 13:28 (closing) | `txt:quran-raad-28-masdar` | الْقُلُوبُ → فَاعِل · اللَّهِ → مُضَاف إِلَيْهِ | 1, 4 |
 | 2:286 (opening) | `txt:quran-baqarah-286-opening` | اللَّهُ → فَاعِل · نَفْسًا → مَفْعُول بِهِ | 1, 4 |
 | 114:1–3 | `txt:quran-nas-1-3` | النَّاسِ → مُضَاف إِلَيْهِ | 1 |
 | 1:5 | `txt:quran-fatiha-5-form10` | إِيَّاكَ → اسْم (lesson 2), مَفْعُول بِهِ, fronted (lesson 4) · نَعْبُدُ → فِعْل; its doer is hidden (نَحْنُ) | 2, 4 |
 | 96:1 | `txt:quran-alaq-1-relative` | اقْرَأْ → فِعْل · بِـ → حَرْف · رَبِّ → مُضَاف إِلَيْهِ, and ـكَ on it → مُضَاف إِلَيْهِ | 2, 7 |
 | 109:6 | `txt:quran-kafirun-6-possessive` | لَكُمْ → خَبَر, fronted · دِينُكُمْ → مُبْتَدَأ, delayed | 3 |
-| 59:24 | `txt:quran-hashr-24-participle` | هُوَ → مُبْتَدَأ · اللَّهُ → خَبَر | 3 |
+| 59:24 (opening) | `txt:quran-hashr-24-participle` | هُوَ → مُبْتَدَأ · اللَّهُ → خَبَر | 3 |
 | 55:1–4 | `txt:quran-rahman-1-4` | الْقُرْآنَ, الْإِنْسَانَ → مَفْعُول بِهِ · the doer of عَلَّمَ and خَلَقَ is hidden; in عَلَّمَهُ الْبَيَانَ, ـهُ and الْبَيَانَ are both objects | 4 |
 | 2:282 (part) | `txt:quran-baqarah-282-scribe` | كَاتِبٌ → فَاعِل, after a phrase | 4 |
 | 2:173 (closing) | `txt:quran-baqarah-173-inna` | اللَّهَ → اسْم إِنَّ · غَفُورٌ → خَبَر إِنَّ | 6 |
@@ -186,7 +186,7 @@ Two words appear untaught on purpose, as transfer items in the unit test only (�
 | 78:40 (closing) | `txt:quran-naba-40-layta` | كُنْتُ: ـتُ → اسْم كَانَ · تُرَابًا → خَبَر كَانَ | 6 |
 | 56:77 | `txt:quran-waqiah-77-78-participle` | ـهُ in إِنَّهُ → اسْم إِنَّ · قُرْآنٌ → خَبَر إِنَّ | 6 |
 | 71:10 | `txt:quran-nuh-10-form10` | إِنَّهُ كَانَ غَفَّارًا: ـهُ → اسْم إِنَّ · غَفَّارًا → خَبَر كَانَ; كَانَ's subject is hidden | 6 (read), 8 |
-| 18:1 | `txt:quran-kahf-1-relative` | الْكِتَابَ → مَفْعُول بِهِ, after a phrase · ـهِ in عَبْدِهِ → مُضَاف إِلَيْهِ | 7 |
+| 18:1 (opening) | `txt:quran-kahf-1-relative` | الْكِتَابَ → مَفْعُول بِهِ, after a phrase · ـهِ in عَبْدِهِ → مُضَاف إِلَيْهِ | 7 |
 | 97:1 | `txt:quran-qadr-1-form4` | نَا in إِنَّا → اسْم إِنَّ · ـهُ in أَنْزَلْنَاهُ → مَفْعُول بِهِ · الْقَدْرِ → مُضَاف إِلَيْهِ | 7, 8 |
 
 **One new passage, proposed for the user's check:**
