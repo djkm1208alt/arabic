@@ -1,0 +1,514 @@
+{
+  "id": "b1-writing-checkpoint",
+  "unitId": "b1-u6",
+  "curriculumLessonId": "b1-writing-checkpoint",
+  "title": "Checkpoint: Joining Sentences",
+  "level": "B1",
+  "skills": [
+    "writing",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:joining-sequence",
+    "gr:cause-contrast"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Point d'étape : relier des phrases"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Two facts, five ways",
+      "body": [
+        "Before you go on, check that you can choose the right joining word. Two things that happened: أَكَلْنَا الْغَدَاءَ and ذَهَبْنَا إِلَى الْحَدِيقَةِ.",
+        "وَ says both happened: أَكَلْنَا الْغَدَاءَ وَذَهَبْنَا إِلَى الْحَدِيقَةِ. فَـ says the second came straight after: …فَذَهَبْنَا. ثُمَّ says some time passed: …ثُمَّ ذَهَبْنَا.",
+        "A fact and what it led to: لِذَلِكَ puts the result after the fact (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ), and لِأَنَّ puts the cause after the result (نَذْهَبُ إِلَى الْحَدِيقَةِ لِأَنَّ الطَّقْسَ جَمِيلٌ). For what you wouldn't expect: الطَّقْسُ بَارِدٌ، لَكِنْ نَذْهَبُ إِلَى الْحَدِيقَةِ.",
+        "The checkpoint is 8 questions, then a matching round, a paragraph to put in order, and a sentence to complete. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "fr": {
+        "title": "Deux faits, cinq façons",
+        "body": [
+          "Avant de continuer, vérifiez que vous savez choisir le bon mot de liaison. Deux choses qui se sont passées : أَكَلْنَا الْغَدَاءَ et ذَهَبْنَا إِلَى الْحَدِيقَةِ.",
+          "وَ dit que les deux ont eu lieu : أَكَلْنَا الْغَدَاءَ وَذَهَبْنَا إِلَى الْحَدِيقَةِ. فَـ dit que la deuxième a suivi aussitôt : …فَذَهَبْنَا. ثُمَّ dit que du temps a passé : …ثُمَّ ذَهَبْنَا.",
+          "Un fait et ce qu'il a entraîné : لِذَلِكَ place le résultat après le fait (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ), et لِأَنَّ place la cause après le résultat (نَذْهَبُ إِلَى الْحَدِيقَةِ لِأَنَّ الطَّقْسَ جَمِيلٌ). Pour ce à quoi on ne s'attendrait pas : الطَّقْسُ بَارِدٌ، لَكِنْ نَذْهَبُ إِلَى الْحَدِيقَةِ.",
+          "Le point d'étape compte 8 questions, puis une série d'associations, un paragraphe à remettre dans l'ordre et une phrase à compléter. Rien n'est verrouillé : vos réponses vont dans votre file de révision, et ce que vous manquez revient."
+        ]
+      },
+      "previewSymbols": [
+        "فَذَهَبْنَا",
+        "ثُمَّ",
+        "لِذَلِكَ",
+        "لِأَنَّ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "fr": {
+        "title": "Point d'étape : 8 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Which is written correctly?",
+          "options": [
+            {
+              "label": "وَحَلِيبًا",
+              "correct": true
+            },
+            {
+              "label": "وَ حَلِيبًا",
+              "correct": false
+            },
+            {
+              "label": "حَلِيبًا وَ",
+              "correct": false
+            }
+          ],
+          "explanation": "وَ is written on the next word: وَحَلِيبًا, \"and milk\".",
+          "_objectId": "lex:prt-14",
+          "_skill": "writing",
+          "fr": {
+            "prompt": "Laquelle est écrite correctement ?",
+            "explanation": "وَ s'écrit attaché au mot suivant : وَحَلِيبًا, « et du lait »."
+          },
+          "audioText": "وَحَلِيبًا"
+        },
+        {
+          "arabicPrompt": "دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ",
+          "prompt": "When did the students sit down?",
+          "options": [
+            {
+              "label": "Straight after the teacher came in",
+              "correct": true
+            },
+            {
+              "label": "Long after the teacher came in",
+              "correct": false
+            },
+            {
+              "label": "Before the teacher came in",
+              "correct": false
+            }
+          ],
+          "explanation": "فَـ: straight after.",
+          "_objectId": "lex:lnk-01",
+          "_skill": "comprehension",
+          "fr": {
+            "prompt": "Quand les élèves se sont-ils assis ?",
+            "explanation": "فَـ : aussitôt après."
+          },
+          "audioText": "دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ"
+        },
+        {
+          "arabicPrompt": "دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ",
+          "prompt": "What does ثُمَّ say here?",
+          "options": [
+            {
+              "label": "Time passed between the two",
+              "correct": true
+            },
+            {
+              "label": "The two happened at the same time",
+              "correct": false
+            },
+            {
+              "label": "He studied at one or the other",
+              "correct": false
+            }
+          ],
+          "explanation": "ثُمَّ: then, after a while. School came first, university years later.",
+          "_objectId": "lex:prt-26",
+          "_skill": "comprehension",
+          "fr": {
+            "prompt": "Que dit ثُمَّ ici ?",
+            "explanation": "ثُمَّ : puis, un peu plus tard. L'école d'abord, l'université des années après."
+          },
+          "audioText": "دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ"
+        },
+        {
+          "prompt": "Which word opens the last sentence of a paragraph?",
+          "options": [
+            {
+              "label": "أَخِيرًا",
+              "correct": true
+            },
+            {
+              "label": "أَوَّلًا",
+              "correct": false
+            },
+            {
+              "label": "ثُمَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "أَخِيرًا is \"finally\". أَوَّلًا opens the first sentence, and ثُمَّ a step in the middle.",
+          "_objectId": "lex:exp-14",
+          "_skill": "writing",
+          "fr": {
+            "prompt": "Quel mot ouvre la dernière phrase d'un paragraphe ?",
+            "explanation": "أَخِيرًا signifie « enfin ». أَوَّلًا ouvre la première phrase, et ثُمَّ une étape au milieu."
+          },
+          "audioText": "أَخِيرًا، أَوَّلًا، ثُمَّ"
+        },
+        {
+          "arabicPrompt": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ",
+          "prompt": "What comes after لِذَلِكَ?",
+          "options": [
+            {
+              "label": "The result",
+              "correct": true
+            },
+            {
+              "label": "The cause",
+              "correct": false
+            },
+            {
+              "label": "Something unexpected",
+              "correct": false
+            }
+          ],
+          "explanation": "لِذَلِكَ, \"therefore\", comes before the result. The cause, أَنَا مَرِيضٌ, comes first.",
+          "_objectId": "lex:lnk-02",
+          "_skill": "comprehension",
+          "fr": {
+            "prompt": "Qu'est-ce qui vient après لِذَلِكَ ?",
+            "explanation": "لِذَلِكَ, « c'est pourquoi », se place devant le résultat. La cause, أَنَا مَرِيضٌ, vient d'abord."
+          },
+          "audioText": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ"
+        },
+        {
+          "prompt": "Which is correct?",
+          "options": [
+            {
+              "label": "لِأَنَّ الطَّقْسَ حَارٌّ",
+              "correct": true
+            },
+            {
+              "label": "لِأَنَّ الطَّقْسُ حَارٌّ",
+              "correct": false
+            },
+            {
+              "label": "لِأَنَّ حَارٌّ الطَّقْسُ",
+              "correct": false
+            }
+          ],
+          "explanation": "As after إِنَّ, the noun after لِأَنَّ takes a fatḥa: لِأَنَّ الطَّقْسَ حَارٌّ.",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Laquelle est correcte ?",
+            "explanation": "Comme après إِنَّ, le nom qui suit لِأَنَّ prend une fatḥa : لِأَنَّ الطَّقْسَ حَارٌّ."
+          },
+          "audioText": "لِأَنَّ"
+        },
+        {
+          "prompt": "“The weather was cold, but we went to the garden.” Which “but” fits before ذَهَبْنَا?",
+          "options": [
+            {
+              "label": "لَكِنْ",
+              "correct": true
+            },
+            {
+              "label": "لٰكِنَّ",
+              "correct": false
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "A verb comes next, so light لَكِنْ: كَانَ الطَّقْسُ بَارِدًا، لَكِنْ ذَهَبْنَا إِلَى الْحَدِيقَةِ.",
+          "_objectId": "lex:prt-16",
+          "_skill": "writing",
+          "fr": {
+            "prompt": "« Il faisait froid, mais nous sommes allés au jardin. » Quel « mais » convient devant ذَهَبْنَا ?",
+            "explanation": "Un verbe suit, donc le léger لَكِنْ : كَانَ الطَّقْسُ بَارِدًا، لَكِنْ ذَهَبْنَا إِلَى الْحَدِيقَةِ."
+          },
+          "audioText": "لَكِنْ، لٰكِنَّ، لِأَنَّ"
+        },
+        {
+          "arabicPrompt": "الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ",
+          "prompt": "What does the ـهُ on لٰكِنَّهُ stand for?",
+          "options": [
+            {
+              "label": "الْبَيْتُ, the house",
+              "correct": true
+            },
+            {
+              "label": "Someone the sentence doesn't name",
+              "correct": false
+            },
+            {
+              "label": "صَغِيرٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "ـهُ points back to الْبَيْتُ: \"the house is small, but it is beautiful\".",
+          "_objectId": "lex:prt-35",
+          "_skill": "comprehension",
+          "fr": {
+            "prompt": "Que représente le ـهُ de لٰكِنَّهُ ?",
+            "explanation": "ـهُ renvoie à الْبَيْتُ : « la maison est petite, mais elle est belle »."
+          },
+          "audioText": "الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Each word to its meaning",
+      "fr": {
+        "title": "Chaque mot à son sens"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "gr:joining-sequence",
+          "gr:cause-contrast"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each joining word to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque mot de liaison à son sens."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "وَ",
+                "b": "and",
+                "objectId": "lex:prt-14"
+              },
+              {
+                "a": "ثُمَّ",
+                "b": "then, after a while",
+                "objectId": "lex:prt-26"
+              },
+              {
+                "a": "لِذَلِكَ",
+                "b": "therefore",
+                "objectId": "lex:lnk-02"
+              },
+              {
+                "a": "لِأَنَّ",
+                "b": "because",
+                "objectId": "lex:prt-17"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "فَـ",
+                "b": "and then, straight after",
+                "objectId": "lex:lnk-01"
+              },
+              {
+                "a": "ثُمَّ",
+                "b": "then, after a while",
+                "objectId": "lex:prt-26"
+              },
+              {
+                "a": "لَكِنْ",
+                "b": "but",
+                "objectId": "lex:prt-16"
+              },
+              {
+                "a": "أَوْ",
+                "b": "or",
+                "objectId": "lex:prt-15"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا",
+                "b": "first",
+                "objectId": "lex:exp-16"
+              },
+              {
+                "a": "أَخِيرًا",
+                "b": "finally",
+                "objectId": "lex:exp-14"
+              },
+              {
+                "a": "بَعْدَ ذَلِكَ",
+                "b": "after that",
+                "objectId": "lex:lnk-03"
+              },
+              {
+                "a": "لِأَنَّ",
+                "b": "because",
+                "objectId": "lex:prt-17"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Put the paragraph in order",
+      "fr": {
+        "title": "Remettez le paragraphe dans l'ordre"
+      },
+      "exercise": {
+        "kind": "order",
+        "skill": "writing",
+        "objectId": "gr:joining-sequence",
+        "objectIds": [
+          "gr:joining-sequence"
+        ],
+        "listenAfter": true,
+        "prompt": "Put the sentences in order. The order words, and what each sentence refers back to, tell you where each one goes.",
+        "fr": {
+          "prompt": "Remettez les phrases dans l'ordre. Les mots d'ordre, et ce à quoi chaque phrase renvoie, indiquent la place de chacune."
+        },
+        "variants": {
+          "general": {
+            "prompt": "A day out: put the sentences in order.",
+            "items": [
+              {
+                "label": "أَوَّلًا، ذَهَبْنَا إِلَى السُّوقِ وَاشْتَرَيْنَا خُبْزًا."
+              },
+              {
+                "label": "ثُمَّ ذَهَبْنَا إِلَى الْحَدِيقَةِ لِأَنَّ الطَّقْسَ كَانَ جَمِيلًا."
+              },
+              {
+                "label": "بَعْدَ ذَلِكَ، أَكَلْنَا الْخُبْزَ فِيهَا."
+              },
+              {
+                "label": "أَخِيرًا، رَجَعْنَا إِلَى الْبَيْتِ فِي الْمَسَاءِ."
+              }
+            ],
+            "fr": {
+              "prompt": "Une sortie : remettez les phrases dans l'ordre."
+            }
+          },
+          "quranic": {
+            "prompt": "At the mosque: put the sentences in order.",
+            "items": [
+              {
+                "label": "أَوَّلًا، سَمِعْنَا الْأَذَانَ فَذَهَبْنَا إِلَى الْمَسْجِدِ."
+              },
+              {
+                "label": "ثُمَّ دَخَلْنَاهُ وَصَلَّيْنَا مَعَ النَّاسِ."
+              },
+              {
+                "label": "بَعْدَ ذَلِكَ، قَرَأْنَا الْقُرْآنَ فِيهِ."
+              },
+              {
+                "label": "أَخِيرًا، رَجَعْنَا إِلَى الْبَيْتِ."
+              }
+            ],
+            "fr": {
+              "prompt": "À la mosquée : remettez les phrases dans l'ordre."
+            }
+          },
+          "both": {
+            "prompt": "A student's afternoon: put the sentences in order.",
+            "items": [
+              {
+                "label": "أَوَّلًا، ذَهَبَ الطَّالِبُ إِلَى السُّوقِ."
+              },
+              {
+                "label": "ثُمَّ اشْتَرَى كِتَابًا جَدِيدًا."
+              },
+              {
+                "label": "بَعْدَ ذَلِكَ، قَرَأَ الْكِتَابَ فِي الْحَدِيقَةِ."
+              },
+              {
+                "label": "أَخِيرًا، رَجَعَ إِلَى الْبَيْتِ."
+              }
+            ],
+            "fr": {
+              "prompt": "L'après-midi d'un élève : remettez les phrases dans l'ordre."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Complete the sentence",
+      "fr": {
+        "title": "Complétez la phrase"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "writing",
+        "objectId": "gr:cause-contrast",
+        "objectIds": [
+          "gr:cause-contrast"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose the word that fits.",
+        "fr": {
+          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
+        },
+        "variants": {
+          "general": {
+            "prompt": "“We drank a lot of water because the weather was hot.” Choose the word.",
+            "before": "شَرِبْنَا مَاءً كَثِيرًا ",
+            "after": " الطَّقْسَ كَانَ حَارًّا",
+            "options": [
+              "لِأَنَّ",
+              "لِذَلِكَ",
+              "لٰكِنَّ"
+            ],
+            "answer": "لِأَنَّ",
+            "objectId": "lex:prt-17",
+            "fr": {
+              "prompt": "« Nous avons bu beaucoup d'eau parce qu'il faisait chaud. » Choisissez le mot."
+            }
+          },
+          "quranic": {
+            "prompt": "“The mosque is near our house, so we pray in it every day.” Choose the word.",
+            "before": "الْمَسْجِدُ قَرِيبٌ مِنْ بَيْتِنَا، ",
+            "after": " نُصَلِّي فِيهِ كُلَّ يَوْمٍ",
+            "options": [
+              "لِذَلِكَ",
+              "لِأَنَّ",
+              "لٰكِنَّ"
+            ],
+            "answer": "لِذَلِكَ",
+            "objectId": "lex:lnk-02",
+            "fr": {
+              "prompt": "« La mosquée est près de chez nous, c'est pourquoi nous y prions chaque jour. » Choisissez le mot."
+            }
+          },
+          "both": {
+            "prompt": "“The house is small, but it is beautiful.” Choose the word.",
+            "before": "الْبَيْتُ صَغِيرٌ ",
+            "after": " جَمِيلٌ",
+            "options": [
+              "لٰكِنَّهُ",
+              "لَكِنْ",
+              "لِأَنَّهُ"
+            ],
+            "answer": "لٰكِنَّهُ",
+            "objectId": "lex:prt-35",
+            "fr": {
+              "prompt": "« La maison est petite, mais elle est belle. » Choisissez le mot."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "وَ and أَوْ; فَـ and ثُمَّ with the order words; لِأَنَّ, لِذَلِكَ, لَكِنْ and لٰكِنَّ. You can join sentences by order, by cause and by contrast.",
+      "finishLabel": "Continue",
+      "fr": {
+        "title": "Point d'étape terminé",
+        "message": "وَ et أَوْ ; فَـ et ثُمَّ avec les mots d'ordre ; لِأَنَّ, لِذَلِكَ, لَكِنْ et لٰكِنَّ. Vous savez relier des phrases par l'ordre, la cause et l'opposition.",
+        "finishLabel": "Continuer"
+      }
+    }
+  ]
+}

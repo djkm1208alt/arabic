@@ -1501,5 +1501,68 @@
     "prereqs": [
       "gr:root-pattern"
     ]
+  },
+  {
+    "id": "gr:joining-sequence",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Joining, and what came next (حُرُوفُ الرَّبْطِ: وَ، أَوْ، فَـ، ثُمَّ)",
+    "rule": "Joining words → join two actions, two things or two whole sentences into one. وَ adds and says nothing about order. It is written on the next word (وَيَكْتُبُ), goes before every item of a list after the first (خُبْزًا وَحَلِيبًا وَشَايًا), and lets a shared doer be named once (الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ). أَوْ is \"or\". فَـ, also written on the next word, says the second thing came straight after the first, or because of it (دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ). ثُمَّ says it came later, after a while (دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ). A paragraph marks its steps with أَوَّلًا، ثُمَّ، بَعْدَ ذَلِكَ and أَخِيرًا; an opening order word takes Arabic's comma (،).",
+    "examples": [
+      "txt:link-student-reads-writes",
+      "txt:link-bread-milk-tea",
+      "txt:link-library-or-home",
+      "txt:link-teacher-sat",
+      "txt:link-brother-studied",
+      "txt:quran-hadid-3-joining",
+      "txt:quran-ala-2-3-fa",
+      "txt:quran-abasa-21-thumma"
+    ],
+    "commonErrors": [
+      "Writing وَ or فَـ as a word on its own (وَ ذَهَبَ): both are written on the next word, وَذَهَبَ, فَذَهَبَ.",
+      "Joining a list the English way, with commas and one وَ at the end: careful Arabic puts وَ before every item after the first.",
+      "Using ثُمَّ when the second thing came straight after the first: that is فَـ.",
+      "Naming the doer again before the second verb (الطَّالِبُ يَقْرَأُ وَالطَّالِبُ يَكْتُبُ): name it once, and let وَ carry the second verb."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:nominal-sentence",
+      "gr:verbal-sentence"
+    ]
+  },
+  {
+    "id": "gr:cause-contrast",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Because, so, but (السَّبَبُ وَالنَّتِيجَةُ وَالِاسْتِدْرَاكُ)",
+    "rule": "Cause and result → لِأَنَّ comes before the cause: أَنَا فِي الْبَيْتِ لِأَنِّي مَرِيضٌ. It is a sister of إِنَّ, so a noun after it takes a fatḥa (لِأَنَّ الطَّقْسَ حَارٌّ), or it carries an attached pronoun (لِأَنَّهُ; for \"because I\", both لِأَنِّي and لِأَنَّنِي). لِذَلِكَ comes before the result, after the cause: أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ. فَـ can give the result too (كَانَ الطَّقْسُ حَارًّا فَشَرِبْنَا مَاءً كَثِيرًا). Contrast → light لَكِنْ goes before a verb or a whole sentence and changes nothing after it (لَكِنْ ذَهَبْنَا); heavy لٰكِنَّ goes before a noun, which takes a fatḥa, or carries a pronoun (الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ).",
+    "examples": [
+      "txt:link-home-because-ill",
+      "txt:link-ill-so-home",
+      "txt:link-hot-drank",
+      "txt:link-cold-but-garden",
+      "txt:link-house-small-but",
+      "txt:link-prayed-mosque-near",
+      "txt:quran-kawthar-1-3",
+      "txt:quran-sharh-5-fa",
+      "txt:quran-rum-6-lakinna"
+    ],
+    "commonErrors": [
+      "Swapping لِأَنَّ and لِذَلِكَ: لِأَنَّ comes before the cause, لِذَلِكَ before the result.",
+      "Leaving the noun after لِأَنَّ with a ḍamma (لِأَنَّ الطَّقْسُ): as after إِنَّ, it takes a fatḥa, لِأَنَّ الطَّقْسَ.",
+      "Putting heavy لٰكِنَّ straight before a verb: use light لَكِنْ, or give لٰكِنَّ a pronoun (لٰكِنَّنَا ذَهَبْنَا).",
+      "Writing لِأَنَّ أَنَا: the pronoun is attached, لِأَنِّي or لِأَنَّنِي."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:inna-sisters",
+      "gr:joining-sequence"
+    ]
   }
 ]

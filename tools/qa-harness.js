@@ -851,6 +851,109 @@ async function main() {
         await context.close();
     });
 
+    // M28-B15 — b1-u6 stays completable under every emphasis, in its new
+    // order: joining with وَ and أَوْ, what came next, why and but, then the
+    // checkpoint. Every track-tagged reading step shows each learner at least
+    // three items, an `order` step is reached and every Arabic one plays only
+    // after Check, and no learner-facing text names a raw id (m28b15 §6–8).
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B15 — every b1-u6 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u6" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const orders = Ls.flatMap(L => L.steps.filter(s => s.type === "exercise" && s.exercise.kind === "order")
+                    .map(s => ({ id: L.id, e: Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {}) })));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, cpQuiz: quizLen("b1-writing-checkpoint"),
+                    orders: orders.map(o => ({ id: o.id, n: (o.e.items || []).length, listenAfter: !!o.e.listenAfter })) };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            const order = ["b1-dual-writing", "b1-writing-sequence", "b1-writing-cause-contrast", "b1-writing-checkpoint"];
+            assert(info.ids.length >= 4, `b1-u6 has ${info.ids.length} available lessons, expected at least 4`);
+            assert(order.every((id, i) => info.ids[i] === id), `b1-u6 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            assert(info.cpQuiz === 8, `the b1-u6 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u6, found ${info.readingSteps}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.orders.length >= 2 && info.orders.every(o => o.n >= 3 && o.listenAfter), `b1-u6 order steps: ${JSON.stringify(info.orders)}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u6 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B15 — an `order` step with `listenAfter` is silent until Check, then
+    // offers one Listen control that speaks the items in the right order, even
+    // when the learner's order was wrong; Arabic tiles read right to left. An
+    // `order` item without `listenAfter` behaves as before: no audio at all.
+    await check("M28-B15 — an order step plays its text only once checked, in the right order", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        await page.evaluate(() => startCurriculumLesson("b1-writing-sequence"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const idx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "order"));
+        assert(idx > 0, "no order step in b1-writing-sequence");
+        for (let i = 0; i < idx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const before = await page.evaluate((n) => {
+            const s = activeLesson.steps[n].exercise;
+            const e = Object.assign({}, s, (s.variants || {})[getEmphasis()] || s.variants.both);
+            const tiles = [...document.querySelectorAll("#lessonStepBody .order-bank .order-tile")];
+            return { audio: document.querySelectorAll("#lessonStepBody .audio-control").length, target: e.items.map(x => x.label),
+                tiles: tiles.length, rtl: tiles.every(t => t.dir === "rtl" && t.lang === "ar") };
+        }, idx);
+        assert(before.tiles === before.target.length && before.tiles >= 3, `expected ${before.target.length} tiles, found ${before.tiles}`);
+        assert(before.rtl, "an Arabic order tile is not lang=\"ar\" dir=\"rtl\"");
+        assert(before.audio === 0, `${before.audio} audio control(s) before Check: hearing the text would give the order away`);
+        // place the tiles in the wrong order (reversed), then check
+        for (const label of before.target.slice().reverse()) {
+            await page.locator("#lessonStepBody .order-bank .order-tile").filter({ hasText: label }).first().click();
+        }
+        const rowsRtl = await page.evaluate(() => [...document.querySelectorAll("#lessonStepBody .order-answer .order-tile")].every(t => t.dir === "rtl"));
+        assert(rowsRtl, "a placed Arabic order row is not dir=\"rtl\"");
+        await page.locator("#lessonStepBody .exercise-check").click();
+        assert(await page.locator("#lessonStepBody .order-answer.wrong").count() === 1, "a reversed order was not marked wrong");
+        assert(await page.locator("#lessonStepBody .audio-control").count() === 1, "no Listen control once checked");
+        await page.locator("#lessonStepBody .audio-control .audio-btn").first().click();
+        const said = await page.evaluate(() => window.__said.slice(-1)[0]);
+        assert(said === before.target.join(" "), `the Listen control spoke "${said}", expected the right order "${before.target.join(" ")}"`);
+        // without listenAfter: no audio, before or after Check
+        const plain = await page.evaluate(() => {
+            const host = document.createElement("div"); document.body.appendChild(host);
+            let res = null;
+            exerciseTypes.order.render({ kind: "order", items: [{ label: "أَوَّلًا" }, { label: "ثُمَّ" }, { label: "أَخِيرًا" }] }, host, r => { res = r; });
+            const n0 = host.querySelectorAll(".audio-control").length;
+            ["أَوَّلًا", "ثُمَّ", "أَخِيرًا"].forEach(l => [...host.querySelectorAll(".order-bank .order-tile")].find(b => b.textContent === l).click());
+            host.querySelector(".exercise-check").click();
+            const out = { n0, n1: host.querySelectorAll(".audio-control").length, correct: res && res.correct };
+            host.remove();
+            return out;
+        });
+        assert(plain.n0 === 0 && plain.n1 === 0 && plain.correct === true, `an order item without listenAfter: ${JSON.stringify(plain)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the order test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B9 — the first authored quiz step: a b1-u1 lesson check shows its
     // score, frees Next only after the last question, and logs every answer
     // against the grammar object its question names.
@@ -943,6 +1046,9 @@ async function main() {
                         if (e.kind === "build" && e.unit !== "word" && !e.audio) miss(`${w}: spelling build without audio`);
                         if (e.kind === "match" && !e.speakTiles) miss(`${w}: match without speakTiles`);
                         if (e.kind === "cloze" && !e.listenAfter) miss(`${w}: cloze without listenAfter`);
+                        // M28-B15 — putting Arabic in order plays the text only
+                        // once checked, like a word-order build
+                        if (e.kind === "order" && (e.items || []).some(it => ar(it && it.label)) && !e.listenAfter) miss(`${w}: Arabic order without listenAfter`);
                     });
                 });
             });
