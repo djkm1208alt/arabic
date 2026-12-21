@@ -1110,6 +1110,70 @@
     ]
   },
   {
+    "id": "gr:print-habits",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Print habits (عَادَاتُ الطِّبَاعَةِ)",
+    "rule": "Print → habits of its own. Beyond leaving out the marks, print has habits a reader learns once and then meets everywhere. The hidden long ā: a few common words have a long ā that is never written, هذا (hādhā), ذلك (dhālika), لكن (lākin), الله (allāh), إله (ilāh), الرحمن (ar-raḥmān); vowelled, it is a small alif above the letter (هٰذَا, ذٰلِكَ, إِلٰه, الرَّحْمٰن), and bare it simply isn't there. The left-off hamza: much print drops the hamza on an alif, الى for إلى and اسلام for إسلام, so امام can be إمام (an imam) or أمام (in front of), and the sentence decides. ى for ي: some print writes a final ي as ى, so فى is في and الذى is الذي. The one helpful mark: print adds a shadda or a vowel just where a word would otherwise be misread, as in درّس (darrasa, he taught) and the Qur'an's كُتب (kutiba, it has been prescribed).",
+    "examples": [
+      "txt:bare-this-book-that-notebook",
+      "txt:bare-lesson-long-easy",
+      "txt:bare-went-market",
+      "txt:bare-imam-front-mosque",
+      "txt:bare-imam-prayed-front",
+      "txt:bare-book-in-library",
+      "txt:bare-taught-arabic",
+      "txt:quran-baqarah-2-opening",
+      "txt:quran-baqarah-255-opening",
+      "txt:quran-nas-1-3"
+    ],
+    "commonErrors": [
+      "Reading هذا as hadhā, with one long ā: its first ā is never written, so it is hādhā. ذلك is dhālika.",
+      "Taking الى for a word of its own: it is إلى (ilā, to), with the hamza left off.",
+      "Reading every امام as إمام: without its hamza it can also be أمام, in front of.",
+      "Reading فى as a different word from في: only the spelling of the final letter differs.",
+      "Taking a printed shadda or vowel for a slip: print adds one only where it settles the reading (درّس, darrasa)."
+    ],
+    "skills": [
+      "reading"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading"
+    ]
+  },
+  {
+    "id": "gr:pause-form",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Reading aloud at a stop (الْوَقْفُ)",
+    "rule": "Stop → drop the ending. Read aloud at a stop (the end of a sentence, a sign, a line or a verse), a word loses its last short vowel and any tanwīn: كَبِيرٌ → kabīr, الصَّمَدُ → aṣ-ṣamad. Two endings change instead: -an becomes a long ā, which is why print writes its ا (كِتَابًا → kitābā), and ة is read -ah (مَدْرَسَةٌ → madrasah, الْقَارِعَةُ → al-qāriʿah). When you don't know a word's case ending, read it as at a stop; Arab readers say سَكِّنْ تَسْلَمْ, \"put a sukūn and stay safe\". Inside a phrase, the article joins the word before it: after a vowel, the a of al- isn't said (وَالْكِتَابُ → wa-l-kitābu; بِسْمِ اللَّهِ → bismi llāhi), and before a sun letter its l becomes that letter (الشَّمْسُ → ash-shams). After a stop, you start the article fresh: al-. These are the rules for stopping at the end of a verse.",
+    "examples": [
+      "txt:bare-went-to-school",
+      "txt:bare-bought-book",
+      "txt:bare-pen-book-desk",
+      "txt:bare-city-big-beautiful",
+      "txt:bare-house-big",
+      "txt:quran-ikhlas-1-4",
+      "txt:quran-qariah-1-3",
+      "txt:quran-asr-1-3",
+      "txt:quran-qadr-1-form4"
+    ],
+    "commonErrors": [
+      "Keeping the ending at a stop: كبير at the end is kabīr, not kabīrun.",
+      "Dropping -an altogether: كتابا at a stop is kitābā, with the long ā print writes, not kitāb.",
+      "Reading ة at a stop as -at or -atun: it is -ah, madrasah.",
+      "Saying the a of al- after a vowel: والكتاب is wa-l-kitābu, not wa al-kitābu."
+    ],
+    "skills": [
+      "reading",
+      "speaking"
+    ],
+    "prereqs": [
+      "gr:sun-moon",
+      "gr:definiteness"
+    ]
+  },
+  {
     "id": "gr:case-system",
     "kind": "grammar",
     "name": "The full case system (الإِعْرَاب) — رَفْع / نَصْب / جَرّ",

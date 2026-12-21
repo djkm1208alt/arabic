@@ -310,7 +310,7 @@
       "level": "B1",
       "order": 4,
       "title": "Reading Unvowelled MSA",
-      "blurb": "Arabic as it is really printed, with no marks: الطالب يقرأ كتابا جديدا, not الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Supply the vowels yourself from the word's pattern (تعليم can only be taʿlīm), its place in the sentence and the meaning; tell apart words that share one spelling (درس: a lesson, he studied or he taught; عالم: a scholar or a world); then check yourself in a checkpoint. Each text is read bare first, then revealed with its vowels and heard.",
+      "blurb": "Arabic as it is really printed, with no marks: الطالب يقرأ كتابا جديدا, not الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Supply the vowels yourself from the word's pattern (تعليم can only be taʿlīm), its place in the sentence and the meaning; tell apart words that share one spelling (درس: a lesson, he studied or he taught); learn the habits of print (the long ā never written in هذا and الله, الى for إلى); read aloud at a stop (كتابا: kitābā); then read real signs, notices and familiar verses, with a checkpoint and a unit test. Each text is read bare first, then revealed with its vowels and heard.",
       "skills": [
         "reading"
       ],
@@ -3830,6 +3830,143 @@
       "fr": {
         "title": "Point d'étape — lire un texte sans signes",
         "blurb": "Lire un texte sans signes avec ses indices : 8 questions, une série d'associations et une lecture en contexte."
+      }
+    },
+    {
+      "id": "b1-unvowelled-print",
+      "unitId": "b1-u4",
+      "order": 5,
+      "title": "Print Habits",
+      "blurb": "Print's own habits: the long ā never written (هذا, ذلك, الله), the hamza left off (الى, امام), ى for ي (فى), and the one mark print adds (درّس).",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:print-habits",
+        "lex:wor-29",
+        "txt:bare-this-book-that-notebook",
+        "txt:bare-lesson-long-easy",
+        "txt:bare-went-market",
+        "txt:bare-imam-front-mosque",
+        "txt:bare-imam-prayed-front",
+        "txt:bare-book-in-library",
+        "txt:quran-baqarah-2-opening",
+        "txt:quran-baqarah-255-opening"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-print",
+      "fr": {
+        "title": "Les habitudes de l'imprimé",
+        "blurb": "Les habitudes de l'imprimé : le ā long jamais écrit (هذا, ذلك, الله), la hamza omise (الى, امام), ى pour ي (فى), et le seul signe que l'imprimé ajoute (درّس)."
+      }
+    },
+    {
+      "id": "b1-unvowelled-aloud",
+      "unitId": "b1-u4",
+      "order": 6,
+      "title": "Reading Aloud at a Stop",
+      "blurb": "Read bare text aloud without its endings: at a stop كتابا is kitābā and مدرسة madrasah, and the article joins the word before it (wa-l-kitābu).",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "speaking"
+      ],
+      "objectives": [
+        "gr:pause-form",
+        "txt:bare-went-to-school",
+        "txt:bare-bought-book",
+        "txt:bare-pen-book-desk",
+        "txt:bare-city-big-beautiful",
+        "txt:quran-ikhlas-1-4",
+        "txt:quran-qariah-1-3",
+        "txt:quran-asr-1-3",
+        "txt:quran-qadr-1-form4"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-aloud",
+      "fr": {
+        "title": "Lire à voix haute, à la pause",
+        "blurb": "Lire à voix haute un texte sans signes, sans ses terminaisons : à la pause, كتابا se lit kitābā et مدرسة madrasah, et l'article se lie au mot qui précède (wa-l-kitābu)."
+      }
+    },
+    {
+      "id": "b1-unvowelled-real-texts",
+      "unitId": "b1-u4",
+      "order": 7,
+      "title": "Real Texts: Signs, Notices and Verses",
+      "blurb": "Real texts, bare: signs, notices and a news item; mosque notices, al-Ikhlāṣ and al-Fātiḥa. Read them aloud, then say what they mean.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:unvowelled-reading",
+        "lex:pla-24",
+        "lex:pla-25",
+        "lex:pla-26",
+        "lex:adj-33",
+        "lex:exp-27",
+        "lex:exp-28",
+        "lex:exp-29",
+        "lex:obj-12",
+        "lex:sch-29",
+        "lex:wor-23",
+        "lex:tim-66",
+        "lex:wor-24",
+        "lex:wor-25",
+        "lex:wor-26",
+        "lex:wor-27",
+        "lex:wor-28",
+        "txt:bare-sign-no-smoking",
+        "txt:bare-sign-entrance-exit",
+        "txt:bare-sign-entry-door",
+        "txt:bare-sign-pharmacy-hours",
+        "txt:bare-notice-library-friday",
+        "txt:bare-article-new-library",
+        "txt:bare-notice-hifz-circle",
+        "txt:bare-notice-tajwid",
+        "txt:bare-notice-khutba",
+        "txt:bare-sign-wudu",
+        "txt:quran-fatiha-1-7"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-real-texts",
+      "fr": {
+        "title": "Textes réels : panneaux, annonces et versets",
+        "blurb": "Des textes réels, sans signes : panneaux, annonces et un article ; annonces de mosquée, al-Ikhlāṣ et al-Fātiḥa. Lisez-les à voix haute, puis dites ce qu'ils signifient."
+      }
+    },
+    {
+      "id": "b1-unvowelled-unit-test",
+      "unitId": "b1-u4",
+      "order": 8,
+      "title": "Unit Test — Reading Unvowelled MSA",
+      "blurb": "The whole unit: 12 questions, two of them on new words, then a word to read in context, a matching round and one more stop. No pass mark; every answer feeds your review.",
+      "level": "B1",
+      "skills": [
+        "reading",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:unvowelled-reading",
+        "gr:one-spelling",
+        "gr:print-habits",
+        "gr:pause-form",
+        "lex:sch-30",
+        "txt:bare-world-languages",
+        "txt:bare-bought-used-car",
+        "txt:bare-father-teacher",
+        "txt:bare-teaching-arabic",
+        "txt:bare-house-big"
+      ],
+      "status": "available",
+      "source": "steps:b1-unvowelled-unit-test",
+      "fr": {
+        "title": "Test d'unité — lire l'arabe sans voyelles",
+        "blurb": "Toute l'unité : 12 questions, dont deux sur des mots nouveaux, puis un mot à lire en contexte, une série d'associations et une dernière pause. Pas de note minimale ; chaque réponse alimente vos révisions."
       }
     },
     {

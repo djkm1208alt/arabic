@@ -232,6 +232,13 @@ function load() {
     // item: the hamza left off an alif, and a final ي printed as ى.
     const stripMarks = s => String(s).normalize("NFC").replace(/[\u064B-\u0652\u0670]/g, "").replace(/\u0671/g, "\u0627");
     const foldPrintHabits = s => s.replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u064A(?=$|[\s.،؟!])/g, "\u0649");
+    // Every verse text's vowelled form, whole and verse by verse, so a
+    // print-habit item can be checked never to be a verse.
+    const QURAN_VOWELLED = new Set();
+    for (const t of data.texts) if (/^txt:quran-/.test(t.id) && t.vowelled) {
+        QURAN_VOWELLED.add(t.vowelled);
+        for (const v of t.vowelled.split(" ۝ ")) QURAN_VOWELLED.add(v);
+    }
     // M28-B13 — a text carrying both forms must agree: the bare form is the
     // vowelled one with its marks removed.
     for (const t of data.texts) {
@@ -535,6 +542,8 @@ function load() {
                     const at = `lesson ${L.id}: step[${j}] item[${k}]`;
                     if (typeof it.vowelled !== "string" || !AR_HARAKAT.test(it.vowelled)) { errors.push(`${at} vowelled must be vowelled Arabic`); return; }
                     if (it.printHabit != null && it.printHabit !== true) errors.push(`${at} printHabit must be true when present`);
+                    // A verse keeps its letters: never shown with a print habit.
+                    if (it.printHabit === true && QURAN_VOWELLED.has(it.vowelled)) errors.push(`${at} printHabit on a Qur'an verse — verses keep every letter`);
                     let bare = stripMarks(it.vowelled);
                     if (it.printHabit === true) bare = foldPrintHabits(bare);
                     if (bare !== stripMarks(it.arabic)) errors.push(`${at} vowelled "${it.vowelled}" strips to "${bare}", not the letters of its arabic "${it.arabic}"`);
