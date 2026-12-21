@@ -7023,6 +7023,75 @@
     "notes": "Not a participle: the لـ has a fatḥa. With a kasra, عَالِم is \"scholar\". Its plural is in رَبِّ الْعَالَمِينَ (Qur'an 1:2), \"Lord of the worlds\"."
   },
   {
+    "id": "lex:pla-24",
+    "kind": "lexeme",
+    "ar": "مَدْخَل",
+    "translit": "madkhal",
+    "en": "entrance",
+    "pos": "noun",
+    "topic": "places",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الْمَدْخَلُ مِنْ هُنَا.",
+      "translit": "al-madkhalu min hunā",
+      "en": "The entrance is this way."
+    },
+    "fr": "entrée (lieu)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A place noun (مَفْعَل) of دَخَلَ, to enter: where you go in. Signs print it bare: مدخل."
+  },
+  {
+    "id": "lex:pla-25",
+    "kind": "lexeme",
+    "ar": "مَخْرَج",
+    "translit": "makhraj",
+    "en": "exit",
+    "pos": "noun",
+    "topic": "places",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الْمَخْرَجُ عَلَى الْيَسَارِ.",
+      "translit": "al-makhraju ʿalā l-yasāri",
+      "en": "The exit is on the left."
+    },
+    "fr": "sortie",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A place noun (مَفْعَل) of خَرَجَ, to go out: where you go out. Signs print it bare: مخرج."
+  },
+  {
+    "id": "lex:pla-26",
+    "kind": "lexeme",
+    "ar": "صَيْدَلِيَّة",
+    "translit": "ṣaydaliyya",
+    "en": "pharmacy",
+    "pos": "noun",
+    "topic": "places",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الصَّيْدَلِيَّةُ قَرِيبَةٌ مِنَ الْمُسْتَشْفَى.",
+      "translit": "aṣ-ṣaydaliyyatu qarībatun mina l-mustashfā",
+      "en": "The pharmacy is near the hospital."
+    },
+    "fr": "pharmacie",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The one who works there is a صَيْدَلِيّ, a pharmacist."
+  },
+  {
     "id": "lex:peo-24",
     "kind": "lexeme",
     "ar": "وَالِد",
@@ -7316,6 +7385,29 @@
     "prereqs": []
   },
   {
+    "id": "lex:obj-12",
+    "kind": "lexeme",
+    "ar": "جَرِيدَة",
+    "translit": "jarīda",
+    "en": "newspaper",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَقْرَأُ الْجَرِيدَةَ كُلَّ صَبَاحٍ.",
+      "translit": "aqraʾu l-jarīdata kulla ṣabāḥin",
+      "en": "I read the newspaper every morning."
+    },
+    "fr": "journal",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Each article in it has a headline, its عُنْوَان."
+  },
+  {
     "id": "lex:tim-64",
     "kind": "lexeme",
     "ar": "فَجْر",
@@ -7439,6 +7531,29 @@
       "vocabulary"
     ],
     "prereqs": []
+  },
+  {
+    "id": "lex:tim-66",
+    "kind": "lexeme",
+    "ar": "عَصْر",
+    "translit": "ʿaṣr",
+    "en": "afternoon; the ʿAṣr prayer",
+    "pos": "noun",
+    "topic": "time",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "نَقْرَأُ الْقُرْآنَ بَعْدَ الْعَصْرِ.",
+      "translit": "naqraʾu l-qurʾāna baʿda l-ʿaṣri",
+      "en": "We read the Qur'an after ʿAṣr."
+    },
+    "fr": "après-midi ; la prière du ʿaṣr",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The late afternoon, and the prayer then: صَلَاةُ الْعَصْرِ. Sūrat al-ʿAṣr (103) opens with وَالْعَصْرِ."
   },
   {
     "id": "lex:sch-23",
@@ -7786,6 +7901,52 @@
     ],
     "prereqs": [],
     "notes": "Active participle of تَعَلَّمَ (Form V, to learn): مُـ, with a kasra before the last root letter. Its maṣdar is تَعَلُّم, \"learning\"."
+  },
+  {
+    "id": "lex:sch-29",
+    "kind": "lexeme",
+    "ar": "عُنْوَان",
+    "translit": "ʿunwān",
+    "en": "title, headline; address",
+    "pos": "noun",
+    "topic": "school",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "مَا عُنْوَانُ الْكِتَابِ؟",
+      "translit": "mā ʿunwānu l-kitābi?",
+      "en": "What is the book's title?"
+    },
+    "fr": "titre ; adresse",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Two senses: a title or headline (عنوان الكتاب, the book's title) and an address (عنوان البيت)."
+  },
+  {
+    "id": "lex:sch-30",
+    "kind": "lexeme",
+    "ar": "مُدَرِّس",
+    "translit": "mudarris",
+    "en": "teacher (of a subject)",
+    "pos": "noun",
+    "topic": "school",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "أَبِي مُدَرِّسٌ فِي مَدْرَسَةٍ كَبِيرَةٍ.",
+      "translit": "abī mudarrisun fī madrasatin kabīratin",
+      "en": "My father is a teacher at a big school."
+    },
+    "fr": "enseignant (d'une matière)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Active participle of دَرَّسَ (Form II, to teach a subject): مُـ, with a kasra before the last root letter. مُعَلِّم is the everyday word for a teacher; مُدَرِّس is a teacher of a subject at a school."
   },
   {
     "id": "lex:peo-31",
@@ -8900,6 +9061,167 @@
     "notes": "Root م-ل-ك, as in مَلِك (king). Sūrat al-Mulk (67) is named after it. Bare, ملك can also be مَلِك: in 114:2 it is. Its example is Qur'an 67:1, checked by the user on 2026-12-19."
   },
   {
+    "id": "lex:wor-23",
+    "kind": "lexeme",
+    "ar": "صَلَاة",
+    "translit": "ṣalāh",
+    "en": "prayer",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "ذَهَبْتُ إِلَى الْمَسْجِدِ لِلصَّلَاةِ.",
+      "translit": "dhahabtu ilā l-masjidi li-ṣ-ṣalāti",
+      "en": "I went to the mosque for the prayer."
+    },
+    "fr": "prière",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The ritual prayer; its verb is صَلَّى, to pray. At a stop it is read ṣalāh."
+  },
+  {
+    "id": "lex:wor-24",
+    "kind": "lexeme",
+    "ar": "حَلْقَة",
+    "translit": "ḥalqa",
+    "en": "circle, study circle",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "حَلْقَةُ الْقُرْآنِ فِي الْمَسْجِدِ.",
+      "translit": "ḥalqatu l-qurʾāni fī l-masjidi",
+      "en": "The Qur'an circle is in the mosque."
+    },
+    "fr": "cercle (d'étude)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A circle; in a mosque, a group that sits together to study or learn the Qur'an by heart."
+  },
+  {
+    "id": "lex:wor-25",
+    "kind": "lexeme",
+    "ar": "تَحْفِيظ",
+    "translit": "taḥfīẓ",
+    "en": "teaching by heart",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ.",
+      "translit": "ḥalqatu taḥfīẓi l-qurʾāni baʿda ṣalāti l-ʿaṣri",
+      "en": "The Qur'an memorisation circle is after the ʿAṣr prayer."
+    },
+    "fr": "enseignement par cœur",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form II maṣdar (تَفْعِيل) of حَفَّظَ, to have someone learn by heart. Learning it by heart yourself is حِفْظ."
+  },
+  {
+    "id": "lex:wor-26",
+    "kind": "lexeme",
+    "ar": "تَجْوِيد",
+    "translit": "tajwīd",
+    "en": "tajwīd, the rules of recitation",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "دَرْسُ التَّجْوِيدِ يَوْمَ السَّبْتِ.",
+      "translit": "darsu t-tajwīdi yawma s-sabti",
+      "en": "The tajwīd lesson is on Saturday."
+    },
+    "fr": "tajwīd, les règles de la récitation",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form II maṣdar (تَفْعِيل) of جَوَّدَ, to do something well: in recitation, the rules for reciting the Qur'an well."
+  },
+  {
+    "id": "lex:wor-27",
+    "kind": "lexeme",
+    "ar": "خُطْبَة",
+    "translit": "khuṭba",
+    "en": "sermon",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "خُطْبَةُ الْجُمُعَةِ بِالْعَرَبِيَّةِ.",
+      "translit": "khuṭbatu l-jumuʿati bi-l-ʿarabiyyati",
+      "en": "The Friday sermon is in Arabic."
+    },
+    "fr": "sermon",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "خُطْبَةُ الْجُمُعَةِ is the Friday sermon, given before the Friday prayer."
+  },
+  {
+    "id": "lex:wor-28",
+    "kind": "lexeme",
+    "ar": "وُضُوء",
+    "translit": "wuḍūʾ",
+    "en": "ablution",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "quranic",
+    "example": {
+      "ar": "الْوُضُوءُ قَبْلَ الصَّلَاةِ.",
+      "translit": "al-wuḍūʾu qabla ṣ-ṣalāti",
+      "en": "Ablution comes before the prayer."
+    },
+    "fr": "ablutions",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The washing before prayer."
+  },
+  {
+    "id": "lex:wor-29",
+    "kind": "lexeme",
+    "ar": "إِمَام",
+    "translit": "imām",
+    "en": "imam",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْإِمَامُ فِي الْمَسْجِدِ.",
+      "translit": "al-imāmu fī l-masjidi",
+      "en": "The imam is in the mosque."
+    },
+    "fr": "imam",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The one who leads the prayer. With its hamza left off, print writes امام, the same letters as أَمَامَ (in front of): the sentence decides."
+  },
+  {
     "id": "lex:adj-23",
     "kind": "lexeme",
     "ar": "رَحِيم",
@@ -9245,6 +9567,29 @@
     "notes": "Passive participle of اِسْتَعْمَلَ (Form X, to use): what has been used. The one who uses it is a مُسْتَعْمِل, with a kasra."
   },
   {
+    "id": "lex:adj-33",
+    "kind": "lexeme",
+    "ar": "مَمْنُوع",
+    "translit": "mamnūʿ",
+    "en": "not allowed, forbidden",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "التَّدْخِينُ مَمْنُوعٌ هُنَا.",
+      "translit": "at-tadkhīnu mamnūʿun hunā",
+      "en": "Smoking is not allowed here."
+    },
+    "fr": "interdit",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Passive participle (مَفْعُول) of مَنَعَ, to prevent: what is prevented, so not allowed. On signs: التدخين ممنوع, no smoking."
+  },
+  {
     "id": "lex:exp-24",
     "kind": "lexeme",
     "ar": "صَبْر",
@@ -9312,6 +9657,75 @@
     ],
     "prereqs": [],
     "notes": "Maṣdar of تَعَاوَنَ (Form VI, to cooperate), on the pattern تَفَاعُل: the verb's letters, with a ḍamma before the last root letter."
+  },
+  {
+    "id": "lex:exp-27",
+    "kind": "lexeme",
+    "ar": "تَدْخِين",
+    "translit": "tadkhīn",
+    "en": "smoking",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "التَّدْخِينُ مَمْنُوعٌ فِي الْمُسْتَشْفَى.",
+      "translit": "at-tadkhīnu mamnūʿun fī l-mustashfā",
+      "en": "Smoking is not allowed in the hospital."
+    },
+    "fr": "le fait de fumer",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form II maṣdar (تَفْعِيل) of دَخَّنَ, to smoke: the ي before the last root letter gives it away, bare or not."
+  },
+  {
+    "id": "lex:exp-28",
+    "kind": "lexeme",
+    "ar": "دُخُول",
+    "translit": "dukhūl",
+    "en": "entry, going in",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الدُّخُولُ مِنَ الْبَابِ الثَّانِي.",
+      "translit": "ad-dukhūlu mina l-bābi th-thānī",
+      "en": "Entry is through the second door."
+    },
+    "fr": "entrée (le fait d'entrer)",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The maṣdar of دَخَلَ (to enter): entering, entry. The place where you go in is مَدْخَل."
+  },
+  {
+    "id": "lex:exp-29",
+    "kind": "lexeme",
+    "ar": "إِعْلَان",
+    "translit": "iʿlān",
+    "en": "notice, announcement",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B1",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "قَرَأْتُ الْإِعْلَانَ فِي الْمَكْتَبَةِ.",
+      "translit": "qaraʾtu l-iʿlāna fī l-maktabati",
+      "en": "I read the notice in the library."
+    },
+    "fr": "annonce, avis",
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form IV maṣdar (إِفْعَال) of أَعْلَنَ, to announce: the ا before the last root letter marks it."
   },
   {
     "id": "lex:lnk-01",

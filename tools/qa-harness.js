@@ -753,8 +753,10 @@ async function main() {
 
     // M28-B13 — b1-u4 stays completable under every emphasis, in its new
     // order: what print writes, the pattern, one spelling with several
-    // readings, then the checkpoint. Every reading item is bare and carries
-    // its vowelled form; every track-tagged reading step shows each learner at
+    // readings, the checkpoint, print habits, reading aloud at a stop, real
+    // texts and the unit test. Every reading item is bare and carries its
+    // vowelled form; print-habit spellings (الى, امام, فى) appear only in the
+    // print lesson; every track-tagged reading step shows each learner at
     // least three items; no learner-facing text names a raw id (m28b13 §7–8).
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B13 — every b1-u4 lesson walks to completion as a "${pref}" learner`, async () => {
@@ -777,13 +779,18 @@ async function main() {
                 };
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
-                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, cpQuiz: quizLen("b1-unvowelled-checkpoint") };
+                const printHabit = reading.flatMap(({ id, s }) => s.items.filter(it => it.printHabit).map(() => id));
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, printHabit,
+                    cpQuiz: quizLen("b1-unvowelled-checkpoint"), utQuiz: quizLen("b1-unvowelled-unit-test") };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            const order = ["b1-dual-unvowelled-reading", "b1-unvowelled-patterns", "b1-unvowelled-one-spelling", "b1-unvowelled-checkpoint"];
-            assert(info.ids.length >= 4, `b1-u4 has ${info.ids.length} available lessons, expected at least 4`);
-            assert(order.every((id, i) => info.ids[i] === id), `b1-u4 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            const order = ["b1-dual-unvowelled-reading", "b1-unvowelled-patterns", "b1-unvowelled-one-spelling", "b1-unvowelled-checkpoint",
+                "b1-unvowelled-print", "b1-unvowelled-aloud", "b1-unvowelled-real-texts", "b1-unvowelled-unit-test"];
+            assert(info.ids.join() === order.join(), `b1-u4 order is ${info.ids.join(", ")}, expected ${order.join(", ")}`);
             assert(info.cpQuiz === 8, `the b1-u4 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.utQuiz === 12, `the b1-u4 unit test quiz has ${info.utQuiz} questions, expected 12`);
+            assert(info.printHabit.length >= 3 && info.printHabit.every(id => id === "b1-unvowelled-print"),
+                `print-habit reading items: ${info.printHabit.length}, in ${[...new Set(info.printHabit)].join(", ")}; expected at least 3, all in b1-unvowelled-print`);
             assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u4, found ${info.readingSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.notBare.length === 0, `b1-u4 reading items without a vowelled form: ${info.notBare.slice(0, 4).join(" | ")}`);
@@ -1013,6 +1020,10 @@ async function main() {
                 "b1-unvowelled-patterns": "bare text: hearing it would give the vowels away",
                 "b1-unvowelled-one-spelling": "bare text: hearing it would give the vowels away",
                 "b1-unvowelled-checkpoint": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-print": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-aloud": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-real-texts": "bare text: hearing it would give the vowels away",
+                "b1-unvowelled-unit-test": "bare text: hearing it would give the vowels away",
                 "grammar-intro:11": "ash-shams would answer what happens to ل",
                 "a2-dates:0": "a voice says ١ as the cardinal, not the date ordinal",
                 "a2-telling-time:0": "a voice reads clock digits, not the taught phrase",
