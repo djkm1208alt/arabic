@@ -1,0 +1,622 @@
+{
+  "id": "b1-unvowelled-print",
+  "unitId": "b1-u4",
+  "curriculumLessonId": "b1-unvowelled-print",
+  "title": "Print Habits",
+  "level": "B1",
+  "skills": [
+    "reading",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:print-habits",
+    "lex:wor-29",
+    "txt:bare-this-book-that-notebook",
+    "txt:bare-lesson-long-easy",
+    "txt:bare-went-market",
+    "txt:bare-imam-front-mosque",
+    "txt:bare-imam-prayed-front",
+    "txt:bare-book-in-library",
+    "txt:quran-baqarah-2-opening",
+    "txt:quran-baqarah-255-opening"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Les habitudes de l'imprimé"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What print hides, and the one mark it adds",
+      "body": [
+        "Beyond leaving out the marks, print has habits of its own. You learn them once, and then you meet them everywhere.",
+        "A few common words hide a long ā that print never writes: هذا is hādhā, ذلك dhālika, لكن lākin, الله allāh, إله ilāh, الرحمن ar-raḥmān. In a vowelled text it is a small alif above the letter (هٰذَا, ذٰلِكَ); bare, it simply isn't there.",
+        "Much print leaves the hamza off an alif: الى for إلى, اسلام for إسلام. Then امام can be أمام (amāma, in front of) or إمام (imām, an imam), and the sentence decides. Some print also writes a final ي as ى: فى is في.",
+        "And print adds one mark where a word would otherwise be misread: درّس is darrasa, he taught. In the Qur'an's كُتب عليكم الصيام, the ḍamma shows kutiba, \"it has been prescribed\", not kataba, \"he wrote\"."
+      ],
+      "fr": {
+        "title": "Ce que l'imprimé cache, et le seul signe qu'il ajoute",
+        "body": [
+          "Au-delà de l'omission des signes, l'imprimé a ses propres habitudes. On les apprend une fois, puis on les retrouve partout.",
+          "Quelques mots courants cachent un ā long que l'imprimé n'écrit jamais : هذا se lit hādhā, ذلك dhālika, لكن lākin, الله allāh, إله ilāh, الرحمن ar-raḥmān. Dans un texte vocalisé, c'est un petit alif au-dessus de la lettre (هٰذَا, ذٰلِكَ) ; sans signes, il n'apparaît tout simplement pas.",
+          "Beaucoup d'imprimés omettent la hamza sur l'alif : الى pour إلى, اسلام pour إسلام. امام peut alors être أمام (amāma, devant) ou إمام (imām, un imam), et la phrase tranche. Certains imprimés écrivent aussi un ي final en ى : فى, c'est في.",
+          "Et l'imprimé ajoute un signe là où un mot serait mal lu : درّس, c'est darrasa, il a enseigné. Dans le كُتب عليكم الصيام du Coran, la ḍamma indique kutiba, « il a été prescrit », et non kataba, « il a écrit »."
+        ]
+      },
+      "previewSymbols": [
+        "هذا",
+        "الى",
+        "فى"
+      ]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read what print hides",
+      "intro": "Some of these texts are printed as you will often see them: with a hamza left off, or with ى for ي. Read each text aloud first, then tap Show vowels & meaning to check yourself. Only then can you hear it.",
+      "fr": {
+        "title": "Lisez ce que l'imprimé cache",
+        "intro": "Certains de ces textes sont imprimés comme vous les verrez souvent : sans hamza, ou avec ى pour ي. Lisez d'abord chaque texte à voix haute, puis appuyez sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter."
+      },
+      "items": [
+        {
+          "arabic": "هذا كتاب وذلك دفتر",
+          "vowelled": "هٰذَا كِتَابٌ وَذٰلِكَ دَفْتَرٌ",
+          "translit": "hādhā kitābun wa-dhālika daftarun",
+          "english": "This is a book, and that is a notebook. (هذا is hādhā and ذلك is dhālika: each hides a long ā)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الدرس طويل لكنه سهل",
+          "vowelled": "الدَّرْسُ طَوِيلٌ لٰكِنَّهُ سَهْلٌ",
+          "translit": "ad-darsu ṭawīlun lākinnahu sahlun",
+          "english": "The lesson is long, but it is easy. (لكنه is lākinnahu: a hidden long ā)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الامام امام المسجد",
+          "vowelled": "الْإِمَامُ أَمَامَ الْمَسْجِدِ",
+          "translit": "al-imāmu amāma l-masjidi",
+          "english": "The imam is in front of the mosque. (print left off both hamzas: الإمام, the imam, then أمام, in front of)",
+          "emphasisTag": "both",
+          "printHabit": true
+        },
+        {
+          "arabic": "الكتاب فى المكتبة",
+          "vowelled": "الْكِتَابُ فِي الْمَكْتَبَةِ",
+          "translit": "al-kitābu fī l-maktabati",
+          "english": "The book is in the library. (فى is في, fī, printed with a final ى)",
+          "emphasisTag": "both",
+          "printHabit": true
+        },
+        {
+          "arabic": "ذهبت الى السوق",
+          "vowelled": "ذَهَبْتُ إِلَى السُّوقِ",
+          "translit": "dhahabtu ilā s-sūqi",
+          "english": "I went to the market. (الى is إلى, ilā, with the hamza left off)",
+          "emphasisTag": "general",
+          "printHabit": true
+        },
+        {
+          "arabic": "درّس المعلم العربية",
+          "vowelled": "دَرَّسَ الْمُعَلِّمُ الْعَرَبِيَّةَ",
+          "translit": "darrasa l-muʿallimu l-ʿarabiyyata",
+          "english": "The teacher taught Arabic. (the one mark print adds: the shadda of darrasa)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "ذلك الكتاب لا ريب فيه",
+          "vowelled": "ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ",
+          "translit": "dhālika l-kitābu lā rayba fīhi",
+          "english": "That is the Book: there is no doubt in it. (Qur'an 2:2, the opening; ذلك is dhālika)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الله لا إله إلا هو الحي القيوم",
+          "vowelled": "اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+          "translit": "allāhu lā ilāha illā huwa l-ḥayyu l-qayyūmu",
+          "english": "God: there is no god but Him, the Ever-Living, the Sustainer of all. (Qur'an 2:255, the opening: two hidden long ā, in الله and إله, and four shaddas print doesn't write)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "كُتب عليكم الصيام",
+          "vowelled": "كُتِبَ عَلَيْكُمُ الصِّيَامُ",
+          "translit": "kutiba ʿalaykumu ṣ-ṣiyāmu",
+          "english": "Fasting has been prescribed for you. (Qur'an 2:183, the opening: print adds the ḍamma of kutiba, so كتب isn't read kataba, he wrote)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The long ā you don't see",
+      "fr": {
+        "title": "Le ā long qu'on ne voit pas"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:print-habits"
+        ],
+        "prompt": "A few common words hide a long ā that print never writes.",
+        "fr": {
+          "prompt": "Quelques mots courants cachent un ā long que l'imprimé n'écrit jamais."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "هذا كتاب وذلك دفتر",
+            "prompt": "How many long ā does هذا have?",
+            "options": [
+              {
+                "label": "Two: hādhā",
+                "correct": true
+              },
+              {
+                "label": "One: hadhā",
+                "correct": false
+              },
+              {
+                "label": "None: hadha",
+                "correct": false
+              }
+            ],
+            "explanation": "Print writes only the second ā, the ا. The first is a small alif over the هـ, which print never writes: هٰذَا, hādhā. ذلك hides one too: ذٰلِكَ, dhālika.",
+            "fr": {
+              "prompt": "Combien de ā longs هذا a-t-il ?",
+              "explanation": "L'imprimé n'écrit que le second ā, le ا. Le premier est un petit alif au-dessus du هـ, que l'imprimé n'écrit jamais : هٰذَا, hādhā. ذلك en cache un aussi : ذٰلِكَ, dhālika.",
+              "options": [
+                {
+                  "label": "Deux : hādhā",
+                  "correct": true
+                },
+                {
+                  "label": "Un : hadhā",
+                  "correct": false
+                },
+                {
+                  "label": "Aucun : hadha",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "الله لا إله إلا هو الحي القيوم",
+            "prompt": "How is إله read here? (Qur'an 2:255)",
+            "options": [
+              {
+                "label": "ilāha — with a long ā that isn't written",
+                "correct": true
+              },
+              {
+                "label": "ilaha — with a short a, as it is spelled",
+                "correct": false
+              }
+            ],
+            "explanation": "إله hides a long ā: إِلٰهَ, ilāha, \"god\". Vowelled, it is the small alif over the لـ; bare, it isn't there at all. الله, at the start of the verse, hides one too: allāh.",
+            "fr": {
+              "prompt": "Comment lit-on إله ici ? (Coran 2:255)",
+              "explanation": "إله cache un ā long : إِلٰهَ, ilāha, « dieu ». Vocalisé, c'est le petit alif au-dessus du لـ ; sans signes, il n'apparaît pas du tout. الله, au début du verset, en cache un aussi : allāh.",
+              "options": [
+                {
+                  "label": "ilāha — avec un ā long qui ne s'écrit pas",
+                  "correct": true
+                },
+                {
+                  "label": "ilaha — avec un a bref, comme il s'écrit",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "arabicPrompt": "ذلك الكتاب لا ريب فيه",
+            "prompt": "How is ذلك read? (Qur'an 2:2)",
+            "options": [
+              {
+                "label": "dhālika — with a long ā that isn't written",
+                "correct": true
+              },
+              {
+                "label": "dhalika — with a short a, as it is spelled",
+                "correct": false
+              }
+            ],
+            "explanation": "ذلك hides a long ā: ذٰلِكَ, dhālika, \"that\". هذا (hādhā) and لكن (lākin) do the same. Print never writes that ā, so you have to know it.",
+            "fr": {
+              "prompt": "Comment lit-on ذلك ? (Coran 2:2)",
+              "explanation": "ذلك cache un ā long : ذٰلِكَ, dhālika, « cela ». هذا (hādhā) et لكن (lākin) font de même. L'imprimé n'écrit jamais ce ā : il faut le connaître.",
+              "options": [
+                {
+                  "label": "dhālika — avec un ā long qui ne s'écrit pas",
+                  "correct": true
+                },
+                {
+                  "label": "dhalika — avec un a bref, comme il s'écrit",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Where did the hamza go?",
+      "fr": {
+        "title": "Où est passée la hamza ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:print-habits"
+        ],
+        "prompt": "Without its hamza, امام can be two words. The sentence decides.",
+        "fr": {
+          "prompt": "Sans sa hamza, امام peut être deux mots. La phrase tranche."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "الامام امام المسجد",
+            "prompt": "How is the first امام read?",
+            "options": [
+              {
+                "label": "al-imām — the imam",
+                "correct": true
+              },
+              {
+                "label": "amāma — in front of",
+                "correct": false
+              }
+            ],
+            "explanation": "Print left off both hamzas, so امام can be إمام (an imam) or أمام (in front of). The first has الـ, and only a noun takes it: الإمام, al-imām. The second, before المسجد, is أمام: \"the imam is in front of the mosque\".",
+            "fr": {
+              "prompt": "Comment lit-on le premier امام ?",
+              "explanation": "L'imprimé a omis les deux hamzas : امام peut donc être إمام (un imam) ou أمام (devant). Le premier a الـ, et seul un nom le prend : الإمام, al-imām. Le second, devant المسجد, est أمام : « l'imam est devant la mosquée ».",
+              "options": [
+                {
+                  "label": "al-imām — l'imam",
+                  "correct": true
+                },
+                {
+                  "label": "amāma — devant",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "quranic": {
+            "arabicPrompt": "صلى الامام امام الناس",
+            "prompt": "How is the second امام read?",
+            "options": [
+              {
+                "label": "amāma — in front of",
+                "correct": true
+              },
+              {
+                "label": "imām — an imam",
+                "correct": false
+              }
+            ],
+            "explanation": "Without its hamza, امام is إمام or أمام. The first, with الـ, is the imam who leads the prayer. The second, before الناس, is أمام, amāma: \"the imam led the prayer in front of the people\".",
+            "fr": {
+              "prompt": "Comment lit-on le second امام ?",
+              "explanation": "Sans sa hamza, امام est إمام ou أمام. Le premier, avec الـ, est l'imam qui dirige la prière. Le second, devant الناس, est أمام, amāma : « l'imam a dirigé la prière devant les gens ».",
+              "options": [
+                {
+                  "label": "amāma — devant",
+                  "correct": true
+                },
+                {
+                  "label": "imām — un imam",
+                  "correct": false
+                }
+              ]
+            }
+          },
+          "both": {
+            "arabicPrompt": "الامام امام المسجد",
+            "prompt": "How is the second امام read?",
+            "options": [
+              {
+                "label": "amāma — in front of",
+                "correct": true
+              },
+              {
+                "label": "imām — an imam",
+                "correct": false
+              }
+            ],
+            "explanation": "Print left off both hamzas. The first امام has الـ, so it is the imam, al-imām. The second has no الـ and comes before المسجد: it is أمام, amāma, \"in front of\".",
+            "fr": {
+              "prompt": "Comment lit-on le second امام ?",
+              "explanation": "L'imprimé a omis les deux hamzas. Le premier امام a الـ : c'est l'imam, al-imām. Le second n'a pas الـ et précède المسجد : c'est أمام, amāma, « devant ».",
+              "options": [
+                {
+                  "label": "amāma — devant",
+                  "correct": true
+                },
+                {
+                  "label": "imām — un imam",
+                  "correct": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bare word, full reading",
+      "fr": {
+        "title": "Mot nu, lecture complète"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "reading",
+        "objectIds": [
+          "gr:print-habits"
+        ],
+        "prompt": "Match each bare word to how it is read.",
+        "fr": {
+          "prompt": "Associez chaque mot nu à sa lecture."
+        },
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "هذا",
+                "b": "hādhā — this",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "ذلك",
+                "b": "dhālika — that",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "الى",
+                "b": "ilā — to (إلى)",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "فى",
+                "b": "fī — in (في)",
+                "objectId": "gr:print-habits"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "الله",
+                "b": "allāh — God",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "إله",
+                "b": "ilāh — a god",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "الرحمن",
+                "b": "ar-raḥmān — the Most Merciful",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "ذلك",
+                "b": "dhālika — that",
+                "objectId": "gr:print-habits"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "هذا",
+                "b": "hādhā — this",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "الله",
+                "b": "allāh — God",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "الى",
+                "b": "ilā — to (إلى)",
+                "objectId": "gr:print-habits"
+              },
+              {
+                "a": "فى",
+                "b": "fī — in (في)",
+                "objectId": "gr:print-habits"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "Why two long ā?",
+      "prompt": "Print writes هذا with one ا. Why is it read hādhā, with two long ā?",
+      "options": [
+        {
+          "label": "Its first ā is a small alif that print never writes.",
+          "correct": true
+        },
+        {
+          "label": "Print leaves out every long vowel.",
+          "correct": false
+        },
+        {
+          "label": "The ا at the end is read twice.",
+          "correct": false
+        }
+      ],
+      "explanation": "A few common words hide a long ā: هذا, ذلك, لكن, الله, إله, الرحمن. Every other long vowel is a letter, and print keeps it.",
+      "_objectId": "gr:print-habits",
+      "fr": {
+        "title": "Pourquoi deux ā longs ?",
+        "prompt": "L'imprimé écrit هذا avec un seul ا. Pourquoi le lit-on hādhā, avec deux ā longs ?",
+        "options": [
+          {
+            "label": "Son premier ā est un petit alif que l'imprimé n'écrit jamais.",
+            "correct": true
+          },
+          {
+            "label": "L'imprimé omet toutes les voyelles longues.",
+            "correct": false
+          },
+          {
+            "label": "Le ا final se lit deux fois.",
+            "correct": false
+          }
+        ],
+        "explanation": "Quelques mots courants cachent un ā long : هذا, ذلك, لكن, الله, إله, الرحمن. Toutes les autres voyelles longues sont des lettres, et l'imprimé les garde."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "prompt": "Some print writes في as فى. What changes?",
+          "options": [
+            {
+              "label": "Only the spelling: it is still fī, in",
+              "correct": true
+            },
+            {
+              "label": "It becomes a different word",
+              "correct": false
+            },
+            {
+              "label": "It is read fā",
+              "correct": false
+            }
+          ],
+          "explanation": "Some print writes a final ي as ى: فى is في, fī, and الذى is الذي. The word and its sound don't change.",
+          "_objectId": "gr:print-habits",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Certains imprimés écrivent في sous la forme فى. Qu'est-ce qui change ?",
+            "explanation": "Certains imprimés écrivent un ي final en ى : فى, c'est في, fī, et الذى, c'est الذي. Le mot et sa prononciation ne changent pas.",
+            "options": [
+              {
+                "label": "Seulement la graphie : c'est toujours fī, dans",
+                "correct": true
+              },
+              {
+                "label": "Cela devient un autre mot",
+                "correct": false
+              },
+              {
+                "label": "Cela se lit fā",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "الكتاب فى المكتبة",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "label": "The book is in the library.",
+              "correct": true
+            },
+            {
+              "label": "The book is on the desk.",
+              "correct": false
+            },
+            {
+              "label": "The library is new.",
+              "correct": false
+            }
+          ],
+          "explanation": "فى is في, fī, \"in\", printed with a final ى. الكتاب is al-kitābu, \"the book\", and المكتبة al-maktaba, \"the library\".",
+          "_objectId": "gr:print-habits",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Que signifie cette phrase ?",
+            "explanation": "فى, c'est في, fī, « dans », imprimé avec un ى final. الكتاب, c'est al-kitābu, « le livre », et المكتبة, al-maktaba, « la bibliothèque ».",
+            "options": [
+              {
+                "label": "Le livre est dans la bibliothèque.",
+                "correct": true
+              },
+              {
+                "label": "Le livre est sur le bureau.",
+                "correct": false
+              },
+              {
+                "label": "La bibliothèque est nouvelle.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "الدرس طويل لكنه سهل",
+          "prompt": "How is الدرس read here?",
+          "options": [
+            {
+              "label": "ad-darsu — the lesson",
+              "correct": true
+            },
+            {
+              "label": "darasa — he studied",
+              "correct": false
+            },
+            {
+              "label": "darrasa — he taught",
+              "correct": false
+            }
+          ],
+          "explanation": "With الـ in front, درس can only be the noun: ad-darsu, \"the lesson\". (And لكنه is lākinnahu, with a hidden long ā.)",
+          "_objectId": "gr:one-spelling",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Comment lit-on الدرس ici ?",
+            "explanation": "Avec الـ devant, درس ne peut être que le nom : ad-darsu, « la leçon ». (Et لكنه se lit lākinnahu, avec un ā long caché.)",
+            "options": [
+              {
+                "label": "ad-darsu — la leçon",
+                "correct": true
+              },
+              {
+                "label": "darasa — il a étudié",
+                "correct": false
+              },
+              {
+                "label": "darrasa — il a enseigné",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "Print habits, read",
+      "message": "You can see the long ā that print never writes, put back a hamza it leaves off, read ى as ي where print uses it, and trust the one mark it adds. Next: reading aloud, with the stop form and the joined article.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Les habitudes de l'imprimé, lues",
+        "message": "Vous voyez le ā long que l'imprimé n'écrit jamais, vous rétablissez la hamza qu'il omet, vous lisez ى comme ي quand il l'emploie, et vous vous fiez au seul signe qu'il ajoute. Ensuite : lire à voix haute, avec la forme de pause et l'article lié.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}
