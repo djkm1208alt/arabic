@@ -1,6 +1,6 @@
 # M28-B13 — B1 Unit 4 expansion: Reading Unvowelled MSA, deeper, with real texts and exams
 
-**Status:** ◐ Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). So the core 7 verses are proposed and no extras; each is built only once the user has checked it. PR A is being built (§9).
+**Status:** ◐ Approved 2026-12-20: the user took every §10 recommendation ("Use recommendations"). So the core 7 verses are proposed and no extras; each is built only once the user has checked it. PR A is being built (§9). On 2026-12-21 the user checked core verses 1–3 (55:1–4, 2:32, 114:1–3; their words: "verses checked"), and they are built in PR A's lesson 3 with مَلِك and مُلْك. Core verses 4–7 (2:2, 2:255, 112:1–4, 101:1–3) wait for the user's check before PR B.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u4`, which shipped in M28-B4 ([m28b4_b1_dual_track_content_scope.md](m28b4_b1_dual_track_content_scope.md)). It follows the pattern of [m28b9](m28b9_b1_u1_derived_forms_expansion_scope.md) (`b1-u1`), [m28b11](m28b11_b1_u2_relative_clauses_expansion_scope.md) (`b1-u2`) and [m28b12](m28b12_b1_u3_verbal_nouns_participles_expansion_scope.md) (`b1-u3`), and reuses their machinery: per-track `variants`, track-tagged reading items, `choice`/`match`, the `quiz` step, and M28-B9/B10's audio options.
 
@@ -75,7 +75,7 @@ The M28-B4 scope doc keeps its historical wording; it is a record, not content.
 There is no pack for B1:
 - Every string is authored from the app's leveled lexicon and **verified by the user** before merge.
 - Every Qurʾānic quotation is **checked by the user**, and none is built until checked.
-- English glosses of verses are **original literal working glosses**, never a published translation.
+- English glosses of verses are taken from the **quran.com translation (Sahih International, translation 20)**, retrieved through quran.ai on 2026-12-21 and quoted only in short phrases. No original glosses are written for verses.
 - Verses are shown **whole as cited**, in reading and in choice prompts only. They are never cut into `build` tiles or `cloze` gaps.
 - French stays provisional until M29.
 - The `reference/` PDFs are not a source for this unit.
@@ -182,6 +182,25 @@ The rest (a short General article with a headline, a second mosque notice, the r
 | 8 | [96:4–5](https://quran.com/96/4-5) | الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ | الذي علم بالقلم ۝ علم الإنسان ما لم يعلم | علم (ʿallama) next to يعلم (yaʿlam, Form I): the unwritten shadda and the prefix. 96:1 is already in the app | One spelling | extra |
 | 9 | [108:1](https://quran.com/108/1) | إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ | إنا أعطيناك الكوثر | a stop (al-kawthar); a bare Form IV verb with a pronoun | Aloud | extra |
 | 10 | [2:43](https://quran.com/2/43) | وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ | وأقيموا الصلاة وآتوا الزكاة واركعوا مع الراكعين | modern print writes الصلاة and الزكاة; the muṣḥaf writes them with a wāw (الصلوٰة): why a verse quoted in a book can look different from your muṣḥaf. Commands, so reading only | Print | extra |
+
+**Checked so far:** rows 1–3, by the user on 2026-12-21, built in PR A (`txt:quran-rahman-1-4`, `txt:quran-baqarah-32`, `txt:quran-nas-1-3`; lesson 3's reading step and its Quranic match). Rows 4–7 are still to check; the extras (8–10) are not used.
+
+**Verse check, 2026-12-21.** All ten Arabic texts above were compared with quran.com's imlaei text through quran.ai (`fetch_quran`, `ar-imlaei`), and all ten match. The English for each is the quran.com translation (Sahih International, `fetch_translation`, `en-sahih-international`), not an original gloss:
+
+| # | Verse | English (Sahih International) |
+|---|---|---|
+| 1 | 55:1–4 | The Most Merciful / Taught the Qur'ān / Created man / [And] taught him eloquence. |
+| 2 | 2:32 | "…we have no knowledge except what You have taught us." |
+| 3 | 114:1–3 | "I seek refuge in the Lord of mankind" / The Sovereign of mankind / The God of mankind. |
+| 4 | 2:2 (opening) | "This is the Book about which there is no doubt…" |
+| 5 | 2:255 (opening) | "Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining." |
+| 6 | 112:1–4 | "He is Allāh, [who is] One" / "Allāh, the Eternal Refuge." / "He neither begets nor is born" / "Nor is there to Him any equivalent." |
+| 7 | 101:1–3 | The Striking Calamity / What is the Striking Calamity? / And what can make you know what is the Striking Calamity? |
+| 8 | 96:4–5 | "Who taught by the pen" / "Taught man that which he knew not." |
+| 9 | 108:1 | "Indeed, We have granted you, [O Muḥammad], al-Kawthar." |
+| 10 | 2:43 | "And establish prayer and give zakāh and bow with those who bow…" |
+
+The bare forms are still to be derived from the vowelled text (§4). The claim in #10 about the muṣḥaf's spelling (الصلوٰة) is a rasm point and has not been checked.
 
 **Reused, already checked by the user** (only the derived bare form needs a glance): al-Fātiḥa whole, 1:1–7 (`txt:quran-fatiha-1-7`, M28-B12: read bare, with its stops and joined articles: bismi llāh, rabbi l-ʿālamīn); 20:114 (علما: ʿilmā at a stop); 67:1 (الملك: al-mulk, next to 114:2's malik); 97:1 (al-qadr at a stop; أنزلناه bare); 103:1–3 (wa-l-ʿaṣr); 2:153 (الله); 20:14 (لا إله إلا أنا: the hidden ā); and 2:183 (كُتب: the one helpful mark; a B2 text, so a reading item only, never an objective).
 

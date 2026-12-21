@@ -29,7 +29,12 @@
     "txt:bare-mentioned-name",
     "txt:gram-dpart-used-car",
     "txt:quran-taha-114-masdar",
-    "txt:quran-mulk-1-form6"
+    "txt:quran-mulk-1-form6",
+    "lex:wor-21",
+    "lex:wor-22",
+    "txt:quran-rahman-1-4",
+    "txt:quran-baqarah-32",
+    "txt:quran-nas-1-3"
   ],
   "emphasisTag": "both",
   "fr": {
@@ -41,7 +46,7 @@
       "title": "One spelling, several words",
       "body": [
         "Without its marks, one spelling can be several words. درس can be دَرْس (a lesson), دَرَسَ (he studied) or دَرَّسَ (he taught): print doesn't write the shadda that makes Form II.",
-        "The same happens with علم (عِلْم, knowledge, or عَلَّمَ, he taught), عمل (عَمَل, work, or عَمِلَ, he worked), and the doer and done-to of a derived form: معلم is مُعَلِّم or مُعَلَّم, مستعمل is مُسْتَعْمِل or مُسْتَعْمَل. And عالم is عَالِم (a scholar) or عَالَم (a world): the ا fits both.",
+        "The same happens with علم (عِلْم, knowledge, or عَلَّمَ, he taught), عمل (عَمَل, work, or عَمِلَ, he worked), ملك (مَلِك, a king, or مُلْك, dominion), and the doer and done-to of a derived form: معلم is مُعَلِّم or مُعَلَّم, مستعمل is مُسْتَعْمِل or مُسْتَعْمَل. And عالم is عَالِم (a scholar) or عَالَم (a world): the ا fits both.",
         "Four cues settle it. الـ: only a noun takes it, so الدرس is ad-dars. A verb's prefix or ending: درست is a verb. A printed mark: print adds a shadda just where a word would be misread, درّس. And the meaning: a car is مُسْتَعْمَلَة (used), not مُسْتَعْمِلَة (using).",
         "Sometimes a sentence still allows two readings: درس المعلم الدرس can be \"the teacher taught the lesson\" or \"the teacher studied the lesson\". Then the text around it decides, as it does for every reader of Arabic."
       ],
@@ -49,7 +54,7 @@
         "title": "Une graphie, plusieurs mots",
         "body": [
           "Sans ses signes, une même graphie peut être plusieurs mots. درس peut être دَرْس (une leçon), دَرَسَ (il a étudié) ou دَرَّسَ (il a enseigné) : l'imprimé n'écrit pas la shadda qui fait la forme II.",
-          "Il en va de même pour علم (عِلْم, le savoir, ou عَلَّمَ, il a enseigné), عمل (عَمَل, le travail, ou عَمِلَ, il a travaillé), et pour celui qui agit et ce qui subit d'une forme dérivée : معلم est مُعَلِّم ou مُعَلَّم, مستعمل est مُسْتَعْمِل ou مُسْتَعْمَل. Et عالم est عَالِم (un savant) ou عَالَم (un monde) : le ا convient aux deux.",
+          "Il en va de même pour علم (عِلْم, le savoir, ou عَلَّمَ, il a enseigné), عمل (عَمَل, le travail, ou عَمِلَ, il a travaillé), ملك (مَلِك, un roi, ou مُلْك, la royauté), et pour celui qui agit et ce qui subit d'une forme dérivée : معلم est مُعَلِّم ou مُعَلَّم, مستعمل est مُسْتَعْمِل ou مُسْتَعْمَل. Et عالم est عَالِم (un savant) ou عَالَم (un monde) : le ا convient aux deux.",
           "Quatre indices tranchent. الـ : seul un nom le prend, donc الدرس se lit ad-dars. Le préfixe ou la terminaison d'un verbe : درست est un verbe. Un signe imprimé : l'imprimé ajoute une shadda juste là où le mot serait mal lu, درّس. Et le sens : une voiture est مُسْتَعْمَلَة (utilisée), pas مُسْتَعْمِلَة (qui utilise).",
           "Parfois, une phrase permet encore deux lectures : درس المعلم الدرس peut être « le professeur a enseigné la leçon » ou « le professeur a étudié la leçon ». C'est alors le texte autour qui tranche, comme pour tout lecteur de l'arabe."
         ]
@@ -119,6 +124,20 @@
           "emphasisTag": "general"
         },
         {
+          "arabic": "الرحمن ۝ علم القرآن ۝ خلق الإنسان ۝ علمه البيان",
+          "vowelled": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+          "translit": "ar-raḥmānu · ʿallama l-qurʾāna · khalaqa l-insāna · ʿallamahu l-bayāna",
+          "english": "The Most Merciful. He taught the Qur'an. He created the human being. He taught him clear speech. (Qur'an 55:1–4; علم has an object, so it is ʿallama, He taught; print doesn't write its shadda)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قالوا سبحانك لا علم لنا إلا ما علمتنا إنك أنت العليم الحكيم",
+          "vowelled": "قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ",
+          "translit": "qālū subḥānaka lā ʿilma lanā illā mā ʿallamtanā innaka anta l-ʿalīmu l-ḥakīmu",
+          "english": "They said: \"Glory be to You! We have no knowledge except what You have taught us. Truly, You are the All-Knowing, the All-Wise.\" (Qur'an 2:32; علم twice: lā ʿilma, no knowledge, then ʿallamtanā, You taught us)",
+          "emphasisTag": "quranic"
+        },
+        {
           "arabic": "وقل رب زدني علما",
           "vowelled": "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
           "translit": "wa-qul rabbi zidnī ʿilman",
@@ -133,10 +152,10 @@
           "emphasisTag": "quranic"
         },
         {
-          "arabic": "المعلم يعلم الطلاب القرآن",
-          "vowelled": "الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ الْقُرْآنَ",
-          "translit": "al-muʿallimu yuʿallimu ṭ-ṭullāba l-qurʾāna",
-          "english": "The teacher teaches the students the Qur'an. (يعلم: yuʿallimu, he teaches, not yaʿlamu, he knows)",
+          "arabic": "قل أعوذ برب الناس ۝ ملك الناس ۝ إله الناس",
+          "vowelled": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ",
+          "translit": "qul aʿūdhu bi-rabbi n-nāsi · maliki n-nāsi · ilāhi n-nāsi",
+          "english": "Say: \"I seek refuge with the Lord of people, the King of people, the God of people.\" (Qur'an 114:1–3; here ملك is malik, a king, next to rabb and ilāh)",
           "emphasisTag": "quranic"
         }
       ]
@@ -433,23 +452,23 @@
           "quranic": {
             "pairs": [
               {
-                "a": "الذكر عبادة",
-                "b": "Remembrance is worship.",
+                "a": "علم القرآن",
+                "b": "He taught the Qur'an.",
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "المعلم يعلم الطلاب",
-                "b": "The teacher teaches the students.",
+                "a": "زدني علما",
+                "b": "increase me in knowledge",
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "الدرس طويل",
-                "b": "The lesson is long.",
+                "a": "ملك الناس",
+                "b": "the King of people",
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "درّس المعلم",
-                "b": "The teacher taught.",
+                "a": "بيده الملك",
+                "b": "in whose hand is the dominion",
                 "objectId": "gr:one-spelling"
               }
             ]
