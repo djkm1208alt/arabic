@@ -117,7 +117,24 @@
   {
     "id": "st:conjunction",
     "terms": ["conjunction", "and", "or", "but"],
-    "targets": ["gr:atf-nasaq", "a1-connectors"]
+    "targets": ["gr:atf-nasaq", "a1-connectors", "gr:joining-sequence", "gr:cause-contrast"]
+  },
+  {
+    "id": "st:linking-words",
+    "terms": ["linking word", "linking words", "connector", "connective", "because", "therefore", "then", "after that", "when"],
+    "targets": ["gr:joining-sequence", "gr:cause-contrast", "b1-writing-message"],
+    "note": "Arabic joins sentences with وَ, فَـ and ثُمَّ for order, لِأَنَّ and لِذَلِكَ for cause and result, لَكِنْ and لٰكِنَّ for contrast, and عِنْدَمَا for “when”."
+  },
+  {
+    "id": "st:pronoun-reference",
+    "terms": ["pronoun reference", "referring back", "antecedent", "it", "them"],
+    "targets": ["gr:pointing-back"],
+    "note": "A plural of things takes the feminine singular pronoun: الْكُتُبُ … اشْتَرَيْتُهَا, “the books … I bought them”."
+  },
+  {
+    "id": "st:writing-texts",
+    "terms": ["paragraph", "composition", "essay", "description", "email", "informal letter", "message"],
+    "targets": ["gr:connected-text", "b1-writing-description", "b1-writing-message"]
   },
   {
     "id": "st:demonstrative",

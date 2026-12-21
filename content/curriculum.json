@@ -339,7 +339,7 @@
       "level": "B1",
       "order": 6,
       "title": "Writing Connected Texts",
-      "blurb": "Description, narrative, and informal messages with conjunctions and relative clauses. In development.",
+      "blurb": "Join sentences into texts: وَ and أَوْ, what came next (فَـ, ثُمَّ), why and but (لِأَنَّ, لِذَلِكَ, لَكِنْ), pointing back with pronouns and الَّذِي, then a description and a message, with a checkpoint and a unit test.",
       "skills": [
         "writing"
       ],
@@ -4370,6 +4370,129 @@
       "fr": {
         "title": "Point d'étape : relier des phrases",
         "blurb": "Huit questions, une série d'associations, un paragraphe à remettre dans l'ordre et une phrase à compléter, sur la liaison par l'ordre, la cause et l'opposition."
+      }
+    },
+    {
+      "id": "b1-writing-pointing-back",
+      "unitId": "b1-u6",
+      "order": 5,
+      "title": "Pointing Back: هُوَ, ـهُ and الَّذِي",
+      "blurb": "Name a thing once, then point back to it with a pronoun, a verb's ending or ذَلِكَ, agreeing with it (ـهَا for a plural of things), and join two sentences with الَّذِي.",
+      "level": "B1",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:pointing-back",
+        "gr:relative-resumptive",
+        "gr:attached-possessive",
+        "lex:pro-01",
+        "lex:pro-02",
+        "lex:pro-03",
+        "lex:prt-30",
+        "txt:link-sister-teacher",
+        "txt:link-bought-book-read",
+        "txt:link-books-bought-them",
+        "txt:link-quran-read-it",
+        "txt:link-students-sat",
+        "txt:link-book-i-read",
+        "txt:link-mosque-we-pray",
+        "txt:link-weather-so-garden",
+        "txt:quran-sad-29-dpart",
+        "txt:quran-hijr-9-form2",
+        "txt:quran-baqarah-2-opening",
+        "txt:quran-ikhlas-1-4",
+        "txt:quran-quraysh-4-possessive"
+      ],
+      "status": "available",
+      "source": "steps:b1-writing-pointing-back",
+      "fr": {
+        "title": "Renvoyer à ce qui précède : هُوَ, ـهُ et الَّذِي",
+        "blurb": "Nommez une chose une fois, puis renvoyez-y avec un pronom, la terminaison d'un verbe ou ذَلِكَ, accordés avec elle (ـهَا pour un pluriel de choses), et reliez deux phrases avec الَّذِي."
+      }
+    },
+    {
+      "id": "b1-writing-description",
+      "unitId": "b1-u6",
+      "order": 6,
+      "title": "Writing a Description",
+      "blurb": "Describe a person or a place: the topic first, then facts added with وَ, أَيْضًا and لٰكِنَّ, with جِدًّا and مَعًا.",
+      "level": "B1",
+      "skills": [
+        "writing",
+        "reading"
+      ],
+      "objectives": [
+        "gr:connected-text",
+        "lex:lnk-05",
+        "lex:lnk-06",
+        "lex:exp-13",
+        "lex:prt-35",
+        "txt:model-desc-friend",
+        "txt:model-desc-mosque",
+        "txt:quran-hadid-3-joining",
+        "txt:quran-hashr-24-participle"
+      ],
+      "status": "available",
+      "source": "steps:b1-writing-description",
+      "fr": {
+        "title": "Écrire une description",
+        "blurb": "Décrivez une personne ou un lieu : le sujet d'abord, puis des faits ajoutés avec وَ, أَيْضًا et لٰكِنَّ, avec جِدًّا et مَعًا."
+      }
+    },
+    {
+      "id": "b1-writing-message",
+      "unitId": "b1-u6",
+      "order": 7,
+      "title": "Writing a Message",
+      "blurb": "Write an informal message: an opening, a greeting, a short story told with عِنْدَمَا, فَـ, ثُمَّ and لِذَلِكَ, and a closing.",
+      "level": "B1",
+      "skills": [
+        "writing",
+        "reading"
+      ],
+      "objectives": [
+        "gr:connected-text",
+        "lex:lnk-04",
+        "lex:lnk-07",
+        "lex:lnk-08",
+        "lex:obj-10",
+        "lex:gre-09",
+        "txt:model-msg-village",
+        "txt:model-msg-mosque",
+        "txt:quran-quraysh-1-4",
+        "txt:quran-nuh-10-form10"
+      ],
+      "status": "available",
+      "source": "steps:b1-writing-message",
+      "fr": {
+        "title": "Écrire un message",
+        "blurb": "Écrivez un message informel : une ouverture, une salutation, un petit récit raconté avec عِنْدَمَا, فَـ, ثُمَّ et لِذَلِكَ, et une fin."
+      }
+    },
+    {
+      "id": "b1-writing-unit-test",
+      "unitId": "b1-u6",
+      "order": 8,
+      "title": "Unit Test: Writing Connected Texts",
+      "blurb": "Twelve questions on the whole unit, two of them on words you can work out, then a text to read, a text to put in order, a sentence to complete and two sentences to join.",
+      "level": "B1",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:joining-sequence",
+        "gr:cause-contrast",
+        "gr:pointing-back",
+        "gr:connected-text"
+      ],
+      "status": "available",
+      "source": "steps:b1-writing-unit-test",
+      "fr": {
+        "title": "Test de l'unité : écrire des textes suivis",
+        "blurb": "Douze questions sur toute l'unité, dont deux sur des mots à deviner, puis un texte à lire, un texte à remettre dans l'ordre, une phrase à compléter et deux phrases à relier."
       }
     },
     {

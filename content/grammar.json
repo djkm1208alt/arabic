@@ -1725,5 +1725,68 @@
       "gr:inna-sisters",
       "gr:joining-sequence"
     ]
+  },
+  {
+    "id": "gr:pointing-back",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Pointing back (الْإِحَالَةُ)",
+    "rule": "Pointing back → once a noun is named, a pronoun stands in for it, so the noun isn't repeated: هُوَ, هِيَ, هُمْ on their own; ـهُ, ـهَا, ـهُمْ on a verb, a noun or a preposition; and a verb's own ending (دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا). The pronoun agrees with the noun it points back to: هِيَ and ـهَا for a feminine noun (عِنْدِي أُخْتٌ، وَهِيَ مُعَلِّمَةٌ), and for a plural of things too (هَذِهِ الْكُتُبُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ). ذَلِكَ points back to a whole idea (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ). الَّذِي joins two sentences about one noun, and a pronoun inside the new part points back to it: الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ; الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ. A verb before a plural doer is singular, and the verbs after it take the plural ending.",
+    "examples": [
+      "txt:link-sister-teacher",
+      "txt:link-bought-book-read",
+      "txt:link-books-bought-them",
+      "txt:link-quran-read-it",
+      "txt:link-students-sat",
+      "txt:link-book-i-read",
+      "txt:link-mosque-we-pray",
+      "txt:link-weather-so-garden",
+      "txt:quran-sad-29-dpart",
+      "txt:quran-quraysh-1-4"
+    ],
+    "commonErrors": [
+      "Repeating the noun where a pronoun would do (الطَّالِبُ يَقْرَأُ … وَالطَّالِبُ يَكْتُبُ): name it once, then let the pronoun or the verb's ending carry it.",
+      "Using ـهُمْ or هُمْ for a plural of things (الْكُتُبُ … اشْتَرَيْتُهُمْ): things in the plural take ـهَا and هِيَ, اشْتَرَيْتُهَا.",
+      "A pronoun of the wrong gender: عِنْدِي سَيَّارَةٌ، وَهُوَ جَدِيدَةٌ should be وَهِيَ.",
+      "Leaving out the pronoun after a preposition in a الَّذِي sentence: الْمَسْجِدُ الَّذِي نُصَلِّي فِي needs فِيهِ. (An object pronoun, as in قَرَأْتُهُ, may be left out in the Qur'an and in older writing; learners keep it.)",
+      "Keeping a later verb singular after a plural doer (دَخَلَ الطُّلَّابُ ثُمَّ جَلَسَ): once the doer is named, the next verbs take the plural ending, جَلَسُوا."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:attached-possessive",
+      "gr:relative-resumptive"
+    ]
+  },
+  {
+    "id": "gr:connected-text",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "A connected text: a description, a message (النَّصُّ الْمُتَرَابِطُ)",
+    "rule": "A connected text → names its topic first, then lets joining words and pronouns carry the reader from there. A description adds its facts with وَ, أَيْضًا and لٰكِنَّ, and جِدًّا comes after the describing word (جَمِيلٌ جِدًّا). A story moves with عِنْدَمَا (with a past verb), ثُمَّ, فَـ, بَعْدَ ذَلِكَ and لِذَلِكَ. An informal message has an opening (صَدِيقِي الْعَزِيزُ، أَخِي الْعَزِيزُ), a greeting (السَّلَامُ عَلَيْكُمْ، كَيْفَ حَالُكَ؟), the news, and a closing (إِلَى اللِّقَاءِ، مَعَ السَّلَامَةِ، وَالسَّلَامُ عَلَيْكُمْ).",
+    "examples": [
+      "txt:model-desc-friend",
+      "txt:model-desc-mosque",
+      "txt:model-msg-village",
+      "txt:model-msg-mosque",
+      "txt:quran-quraysh-1-4"
+    ],
+    "commonErrors": [
+      "Starting with a pronoun before its noun is named: open with the topic (صَدِيقِي طَالِبٌ …), then use هُوَ.",
+      "Putting جِدًّا before the describing word (جِدًّا جَمِيلٌ): it comes after, جَمِيلٌ جِدًّا.",
+      "Using مَتَى, \"when?\", to join two events: that is عِنْدَمَا.",
+      "Ending a message with its opening words, or opening it with a closing (إِلَى اللِّقَاءِ belongs at the end)."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:joining-sequence",
+      "gr:cause-contrast",
+      "gr:pointing-back"
+    ]
   }
 ]

@@ -859,8 +859,10 @@ async function main() {
     });
 
     // M28-B15 — b1-u6 stays completable under every emphasis, in its new
-    // order: joining with وَ and أَوْ, what came next, why and but, then the
-    // checkpoint. Every track-tagged reading step shows each learner at least
+    // order: joining with وَ and أَوْ, what came next, why and but, the
+    // checkpoint, pointing back, a description, a message, then the unit test
+    // (8 checkpoint questions, 12 in the unit test). Every track-tagged
+    // reading step shows each learner at least
     // three items, an `order` step is reached and every Arabic one plays only
     // after Check, and no learner-facing text names a raw id (m28b15 §6–8).
     for (const pref of ["general", "quranic", "both"]) {
@@ -885,17 +887,18 @@ async function main() {
                 };
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
-                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, cpQuiz: quizLen("b1-writing-checkpoint"),
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, cpQuiz: quizLen("b1-writing-checkpoint"), utQuiz: quizLen("b1-writing-unit-test"),
                     orders: orders.map(o => ({ id: o.id, n: (o.e.items || []).length, listenAfter: !!o.e.listenAfter })) };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            const order = ["b1-dual-writing", "b1-writing-sequence", "b1-writing-cause-contrast", "b1-writing-checkpoint"];
-            assert(info.ids.length >= 4, `b1-u6 has ${info.ids.length} available lessons, expected at least 4`);
-            assert(order.every((id, i) => info.ids[i] === id), `b1-u6 order is ${info.ids.join(", ")}, expected it to start ${order.join(", ")}`);
+            const order = ["b1-dual-writing", "b1-writing-sequence", "b1-writing-cause-contrast", "b1-writing-checkpoint",
+                "b1-writing-pointing-back", "b1-writing-description", "b1-writing-message", "b1-writing-unit-test"];
+            assert(info.ids.length === order.length && order.every((id, i) => info.ids[i] === id), `b1-u6 order is ${info.ids.join(", ")}, expected ${order.join(", ")}`);
             assert(info.cpQuiz === 8, `the b1-u6 checkpoint quiz has ${info.cpQuiz} questions, expected 8`);
+            assert(info.utQuiz === 12, `the b1-u6 unit test quiz has ${info.utQuiz} questions, expected 12`);
             assert(info.readingSteps >= 3, `expected at least 3 reading steps in b1-u6, found ${info.readingSteps}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
-            assert(info.orders.length >= 2 && info.orders.every(o => o.n >= 3 && o.listenAfter), `b1-u6 order steps: ${JSON.stringify(info.orders)}`);
+            assert(info.orders.length >= 4 && info.orders.every(o => o.n >= 3 && o.listenAfter), `b1-u6 order steps: ${JSON.stringify(info.orders)}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
             for (const id of info.ids) {
                 await page.goto(APP_URL, { waitUntil: "load" });
