@@ -1,6 +1,6 @@
 # M29 — The learner's language
 
-**Status:** Draft for review, 2026-12-22. The user's decisions of 2026-12-22 are recorded in §1.1. The design choices that are still open are in §10, each with a recommendation.
+**Status:** ✅ Approved 2026-12-22 with every §10 recommendation, and with the user's changes to the checking rules (§1.1 item 8, §4.11). CLAUDE.md is updated to match in the same commit. Next: M29.1.
 **Parent:** [ROADMAP.md](ROADMAP.md) M29. This replaces the M29 of 2026-09-22 ("French UI localization").
 **Base:** `main` @ `8918e92` (post #108).
 **Branch:** `claude/m29-learners-language`. Its first commit (`31c7401`) already removes the French line from the flashcards (§3.1).
@@ -31,6 +31,11 @@ English is the source language and the fallback. The Arabic itself never changes
 5. **Complete means Option A:** the interface plus 100% of every lesson, word meaning and verse explanation, before a language appears in the picker.
 6. **Scale:** languages and lessons are added in versioned batches. A language that is live is updated in each batch before that batch is released.
 7. **Arabic is an immersion mode for B1 and up.** It is not a beginner course or a course for native speakers.
+8. **At approval, the checking rule was widened to English** (the user's words, 2026-12-22):
+   - "Do not keep the strict manual QA rule for English."
+   - "Both English and translated languages use the AI-check pipeline for QA."
+   - "I will only intervene when the AI check flags something or something is wrong."
+   - Verse meanings are never AI-translated or AI-generated. They come directly from quran.com's published translations: Sahih International for English, al-Tafsīr al-Muyassar for Arabic, Hamidullah for French. AI checking only verifies the app, lesson and gloss text around them, and never produces or replaces a verse meaning.
 
 ## 2. Why it needs its own milestone
 
@@ -118,8 +123,8 @@ Arabic is not a language in the picker. It is a mode laid over the learner's lan
 - **Verse meanings come from al-Muyassar,** fetched through quran.ai, quoted word for word and credited.
 - **"Complete" (Option A) means everything the mode covers:** the interface, 100% of B1–C2 lessons, a `defAr` for every word those lessons use, and al-Muyassar for every verse they show.
 
-### 4.8 Making and checking a language batch
-For every batch, as the user decided:
+### 4.8 Making and checking a batch
+This pipeline checks **every** content batch, English included (§1.1 item 8). For an English batch, step 1 is the writing itself and step 3 reviews the English directly instead of a back-translation. For every batch:
 1. **Translation.** A session translates the batch's English through the translation memory, following the language's glossary, `content/i18n/<lang>/glossary.json`. The glossary fixes the renderings of grammar terms, interface terms and names ("Sheba (Sabaʾ)", "iḍāfa").
 2. **Automatic checks** (`tools/i18n-check.js`), which give the same result every run:
    - **matching:** every English string in scope has a current translation;
@@ -129,9 +134,9 @@ For every batch, as the user decided:
    - **overflow:** every view rendered at 375 px in the language, plus the a11y audit run in it;
    - **direction:** right-to-left and mixed text isolated correctly;
    - **verses:** every verse meaning matches the named published edition word for word and carries its credit.
-3. **AI review.** A second pass translates each string back into English and compares meanings, flagging drift, wrong register and doubtful grammar explanations. This is a judgement, not a test, so it produces flags, not passes.
-4. **Human spot-check.** A reader of the language checks only the flagged items. The batch report lists every flag and what was done about it, and goes in the PR.
-5. **Verse meanings are never machine-translated.** They always come from a published translation (§4.10).
+3. **AI review.** A second pass checks the batch's text: for a translation, it translates each string back into English and compares meanings; for English, it checks glosses, grammar explanations, level and consistency with the lexicon. It flags drift, wrong register and doubtful explanations. This is a judgement, not a test, so it produces flags, not passes.
+4. **The user steps in only on a flag, or when something is found wrong.** The batch report lists every flag and what was done about it, and goes in the PR. There is no manual review of every string.
+5. **Verse meanings are never written, translated or reworded by AI.** They are quoted from a published translation (§4.10). The checks only confirm that each quoted meaning matches its source, is credited and sits in the right place.
 
 ### 4.9 Keeping live languages current
 - A language is a **draft** until it is complete. A draft is never listed in the picker and never loaded.
@@ -144,13 +149,14 @@ For every batch, as the user decided:
 - **Each source's terms of use are checked before its language goes live.**
 - For French the choice is in R5. For Arabic immersion it is al-Muyassar (§4.7).
 
-### 4.11 CLAUDE.md changes (applied once the user approves this scope)
-- **Content provenance:**
-  - English strings keep the current rule: the user verifies each batch, and authors and checks every English gloss.
-  - **Translations follow §4.8:** automatic checks, AI review, and a human spot-check of flagged items.
-  - **Verse meanings in every language come from a named published translation**, fetched through quran.ai and quoted word for word.
-- **Runtime fetches:** keep the rule and add a clause: "Same-origin static files shipped with the app (fonts, icons, language files) are not runtime fetches; nothing may be requested from another origin on the signed-out path."
-- **Content schemas:** note that M29 removes the `fr` fields (§4.12).
+### 4.11 CLAUDE.md changes (applied with the approval, 2026-12-22)
+- **Content provenance**, as the user set it at approval:
+  - Every string is still written from the app's leveled lexicon or a licensed source.
+  - **Every batch, English and every other language, goes through the AI-check pipeline in §4.8.** The user steps in only when a check flags something or something is found wrong. The old rule that the user verifies every batch and checks every English gloss is gone.
+  - **Verse meanings are never written, translated or reworded by AI.** They are quoted word for word from quran.com's published translations, fetched through quran.ai and credited: Sahih International (translation 20) for English, Hamidullah for French, al-Tafsīr al-Muyassar for Arabic. AI checking covers only the app, lesson and gloss text around them.
+  - Canonical Qur'an text is still fetched through quran.ai, not written from memory.
+- **Runtime fetches:** the rule stays, with a clause: "Same-origin static files shipped with the app (fonts, icons, language files) are not runtime fetches; nothing may be requested from another origin on the signed-out path."
+- **Content schemas:** the note that M29 removes the `fr` fields (§4.12).
 
 ### 4.12 The old French data
 - **M29.1 deletes every `fr` field from the content files.** Per CLAUDE.md, a removal needs a scope doc, and this is it.
@@ -210,7 +216,9 @@ For every batch, as the user decided:
 - **Verse translation licences** must be checked before each language goes live.
 - **Arabic immersion needs new writing, not only translation.** `defAr` definitions are authored for many words.
 
-## 10. Open choices, with recommendations
+## 10. Choices, with recommendations
+
+All ten recommendations were approved by the user on 2026-12-22.
 
 | # | Choice | Recommendation | Alternative |
 |---|---|---|---|

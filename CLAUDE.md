@@ -54,9 +54,25 @@ scope doc already exists or is expected first.
 
 ## Content provenance (applies to every milestone)
 
-- Every string is written from the app's leveled lexicon or a licensed source, and the user verifies each batch before merge.
-- Verse glosses come from the quran.com Sahih International translation (translation 20), quoted word for word.
-- Every other English gloss is authored and checked by the user before it is added to the lexicon.
+- Every string is written from the app's leveled lexicon or a licensed source.
+- Every batch, in English and in every other language, goes through the
+  AI-check pipeline before merge (`m29_learners_language_scope.md` §4.8):
+  - the automatic checks: `npm run content:check`, `npm run qa`,
+    `node tools/a11y-audit.js`, and the translation checks once M29.1
+    builds them;
+  - an AI review of the batch's text (glosses, explanations, level,
+    consistency; for a translation, a back-translation compared with the
+    English).
+  The PR lists every flagged item and how it was resolved. The user steps
+  in only when a check flags something or something is found wrong; there
+  is no manual review of every string.
+- Verse meanings are never written, translated or reworded by AI. They are
+  quoted word for word from quran.com's published translations, fetched
+  through quran.ai and credited: Sahih International (translation 20) for
+  English, Hamidullah for French, al-Tafsīr al-Muyassar for Arabic. AI
+  checking covers only the app, lesson and gloss text around them, and
+  confirms each quoted meaning matches its source; it never produces or
+  replaces one.
 - Canonical Quran text is fetched through quran.ai, not written from memory.
 
 ## Things that must never regress
@@ -67,9 +83,12 @@ scope doc already exists or is expected first.
   runtime fetches. Core learning and review work fully offline. The only
   exception is cross-device sync for signed-in learners, which calls Supabase.
   No signed-out code path may trigger a runtime fetch; any such call violates
-  this invariant.
+  this invariant. Same-origin static files shipped with the app (fonts,
+  icons, language files) are not runtime fetches; nothing may be requested
+  from another origin on the signed-out path.
 - `content/*.json` schemas — additive changes only unless a scope doc says
-  otherwise.
+  otherwise. (M29.1 removes the `fr` fields: `m29_learners_language_scope.md`
+  §4.12.)
 - The QA/a11y baseline (`npm run qa`, `node tools/a11y-audit.js`) — treat a
   new failure as a regression to fix, not a check to relax.
 
