@@ -1,0 +1,549 @@
+{
+  "id": "b2-news-argument",
+  "unitId": "b2-u4",
+  "curriculumLessonId": "b2-news-argument",
+  "title": "Following an Article's Argument",
+  "level": "B2",
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:fact-comment",
+    "gr:cause-contrast",
+    "lex:nws-33",
+    "lex:nws-34",
+    "lex:nws-35",
+    "lex:nws-36",
+    "lex:nws-37",
+    "lex:exp-16",
+    "lex:lnk-02",
+    "lex:prt-35",
+    "txt:news-hl-paper-or-screen",
+    "txt:news-paper-position",
+    "txt:news-paper-reason1",
+    "txt:news-paper-example",
+    "txt:news-paper-reason2",
+    "txt:news-paper-other-side",
+    "txt:news-paper-conclusion",
+    "txt:news-hl-class-maghrib",
+    "txt:news-class-position",
+    "txt:news-class-reason1",
+    "txt:news-class-example",
+    "txt:news-class-reason2",
+    "txt:news-class-other-side",
+    "txt:news-class-conclusion"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "How an article argues",
+      "body": [
+        "An opinion article argues: it takes a position and backs it up. Most follow the same plan: the position (أرى أن…, \"I think that…\"), the reasons (أولا…, ثانيا…), an example (مثلا…), the other side (صحيح أن… لكن…, \"it is true that… but…\") and a conclusion (لذلك…, \"so…\").",
+        "The position is the main point; everything else supports it. An example is a detail: it shows a reason at work, but it is not a reason itself.",
+        "The other side is not the writer's view: صحيح أن grants it a point, and لكنّ brings the writer's answer. لكنّ is a sister of إنّ, so the noun after it takes a fatḥa.",
+        "The two articles below take a side on everyday questions: paper or screen, and when a mosque's children's class should be. The point here is how each argument is built, not which side is right."
+      ],
+      "previewSymbols": [
+        "أرى أن",
+        "مثلا",
+        "لذلك"
+      ]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read the articles",
+      "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
+      "items": [
+        {
+          "arabic": "الكتاب الورقي أم الشاشة؟",
+          "vowelled": "الْكِتَابُ الْوَرَقِيُّ أَمِ الشَّاشَةُ؟",
+          "translit": "al-kitābu l-waraqiyyu ami sh-shāshatu?",
+          "english": "Headline: The paper book or the screen?",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
+          "vowelled": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ.",
+          "translit": "yaqraʾu kathīrun mina ṭ-ṭullābi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati.",
+          "english": "The position: Many students today read on screens, but I think the paper book is better for study.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أولا، القراءة على الورق لا تتعب العينين.",
+          "vowelled": "أَوَّلًا، الْقِرَاءَةُ عَلَى الْوَرَقِ لَا تُتْعِبُ الْعَيْنَيْنِ.",
+          "translit": "awwalan, al-qirāʾatu ʿalā l-waraqi lā tutʿibu l-ʿaynayni.",
+          "english": "A reason: First, reading on paper does not tire the eyes.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه.",
+          "vowelled": "مَثَلًا، يَقْرَأُ أَخِي كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، وَلَا تَتْعَبُ عَيْنَاهُ.",
+          "translit": "mathalan, yaqraʾu akhī kulla masāʾin sāʿatayni fī kitābin waraqiyyin, wa-lā tatʿabu ʿaynāhu.",
+          "english": "An example: For example, my brother reads a paper book for two hours every evening, and his eyes do not get tired.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء.",
+          "vowelled": "ثَانِيًا، لَا يَحْتَاجُ الْكِتَابُ الْوَرَقِيُّ إِلَى كَهْرَبَاءَ.",
+          "translit": "thāniyan, lā yaḥtāju l-kitābu l-waraqiyyu ilā kahrabāʾa.",
+          "english": "A reason: Second, a paper book needs no electricity.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة.",
+          "vowelled": "صَحِيحٌ أَنَّ الشَّاشَةَ أَخَفُّ فِي الْحَقِيبَةِ، لٰكِنَّ الْعَيْنَيْنِ أَهَمُّ مِنَ الْحَقِيبَةِ.",
+          "translit": "ṣaḥīḥun anna sh-shāshata akhaffu fī l-ḥaqībati, lākinna l-ʿaynayni ahammu mina l-ḥaqībati.",
+          "english": "The other side: It is true that a screen is lighter in the bag, but the eyes matter more than the bag.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+          "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ طَالِبٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ.",
+          "translit": "li-dhālika anṣaḥu kulla ṭālibin bi-an yadrusa min kitābin waraqiyyin.",
+          "english": "The conclusion: So I advise every student to study from a paper book.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "درس الأطفال بعد المغرب؟",
+          "vowelled": "دَرْسُ الْأَطْفَالِ بَعْدَ الْمَغْرِبِ؟",
+          "translit": "darsu l-aṭfāli baʿda l-maghribi?",
+          "english": "Headline: The children's class after maghrib?",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "يقام درس القرآن للأطفال الآن بعد صلاة العصر، وأرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب.",
+          "vowelled": "يُقَامُ دَرْسُ الْقُرْآنِ لِلْأَطْفَالِ الْآنَ بَعْدَ صَلَاةِ الْعَصْرِ، وَأَرَى أَنَّ الْأَفْضَلَ أَنْ نَنْقُلَهُ إِلَى مَا بَعْدَ صَلَاةِ الْمَغْرِبِ.",
+          "translit": "yuqāmu darsu l-qurʾāni li-l-aṭfāli l-āna baʿda ṣalāti l-ʿaṣri, wa-arā anna l-afḍala an nanqulahu ilā mā baʿda ṣalāti l-maghribi.",
+          "english": "The position: The children's Qur'an class is now held after the ʿaṣr prayer, and I think it would be better to move it to after the maghrib prayer.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أولا، يرجع كثير من الأطفال من المدرسة متأخرين.",
+          "vowelled": "أَوَّلًا، يَرْجِعُ كَثِيرٌ مِنَ الْأَطْفَالِ مِنَ الْمَدْرَسَةِ مُتَأَخِّرِينَ.",
+          "translit": "awwalan, yarjiʿu kathīrun mina l-aṭfāli mina l-madrasati mutaʾakhkhirīna.",
+          "english": "A reason: First, many children come back from school late.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "مثلا، يصل ابني إلى المسجد كل يوم بعد أن يبدأ الدرس.",
+          "vowelled": "مَثَلًا، يَصِلُ ابْنِي إِلَى الْمَسْجِدِ كُلَّ يَوْمٍ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ.",
+          "translit": "mathalan, yaṣilu bnī ilā l-masjidi kulla yawmin baʿda an yabdaʾa d-darsu.",
+          "english": "An example: For example, my son reaches the mosque every day after the class has begun.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم.",
+          "vowelled": "ثَانِيًا، يُصَلِّي كَثِيرٌ مِنَ الْآبَاءِ الْمَغْرِبَ فِي الْمَسْجِدِ، فَيُحْضِرُونَ أَوْلَادَهُمْ مَعَهُمْ.",
+          "translit": "thāniyan, yuṣallī kathīrun mina l-ābāʾi l-maghriba fī l-masjidi, fa-yuḥḍirūna awlādahum maʿahum.",
+          "english": "A reason: Second, many fathers pray maghrib at the mosque, so they bring their children with them.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "صحيح أن الوقت بعد المغرب قصير في الشتاء، لكن ساعة واحدة تكفي للدرس.",
+          "vowelled": "صَحِيحٌ أَنَّ الْوَقْتَ بَعْدَ الْمَغْرِبِ قَصِيرٌ فِي الشِّتَاءِ، لٰكِنَّ سَاعَةً وَاحِدَةً تَكْفِي لِلدَّرْسِ.",
+          "translit": "ṣaḥīḥun anna l-waqta baʿda l-maghribi qaṣīrun fī sh-shitāʾi, lākinna sāʿatan wāḥidatan takfī li-d-darsi.",
+          "english": "The other side: It is true that the time after maghrib is short in winter, but one hour is enough for the class.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لذلك أقترح أن نجرب الوقت الجديد شهرا واحدا.",
+          "vowelled": "لِذَلِكَ أَقْتَرِحُ أَنْ نُجَرِّبَ الْوَقْتَ الْجَدِيدَ شَهْرًا وَاحِدًا.",
+          "translit": "li-dhālika aqtariḥu an nujarriba l-waqta l-jadīda shahran wāḥidan.",
+          "english": "The conclusion: So I suggest we try the new time for one month.",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The writer's position",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:fact-comment"
+        ],
+        "prompt": "Three sentences from one article. Which one gives the writer's position?",
+        "variants": {
+          "general": {
+            "prompt": "Which sentence gives the writer's position?",
+            "options": [
+              {
+                "label": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
+                "correct": true
+              },
+              {
+                "label": "أولا، القراءة على الورق لا تتعب العينين.",
+                "correct": false
+              },
+              {
+                "label": "مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه.",
+                "correct": false
+              }
+            ],
+            "explanation": "أرى أن, arā anna, \"I think that\", brings in the writer's view: the paper book is better for study (أفضل للدراسة). The other two support it: a reason (أولا) and an example (مثلا).",
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "quranic": {
+            "prompt": "Which sentence gives the writer's position?",
+            "options": [
+              {
+                "label": "يقام درس القرآن للأطفال الآن بعد صلاة العصر، وأرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب.",
+                "correct": true
+              },
+              {
+                "label": "أولا، يرجع كثير من الأطفال من المدرسة متأخرين.",
+                "correct": false
+              },
+              {
+                "label": "صحيح أن الوقت بعد المغرب قصير في الشتاء، لكن ساعة واحدة تكفي للدرس.",
+                "correct": false
+              }
+            ],
+            "explanation": "أرى أن الأفضل أن ننقله…, \"I think it would be better to move it…\": the writer's view. The class is now after ʿaṣr; the writer wants it after maghrib. The other two support it: a reason, and the other side answered.",
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "prompt": "Which sentence gives the writer's position?",
+            "options": [
+              {
+                "label": "يقام درس القرآن للأطفال الآن بعد صلاة العصر، وأرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب.",
+                "correct": true
+              },
+              {
+                "label": "ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم.",
+                "correct": false
+              },
+              {
+                "label": "مثلا، يصل ابني إلى المسجد كل يوم بعد أن يبدأ الدرس.",
+                "correct": false
+              }
+            ],
+            "explanation": "أرى أن الأفضل أن ننقله…, \"I think it would be better to move it…\": the writer's view. The other two support it: a reason (ثانيا) and an example (مثلا).",
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "An example, not a reason",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "lex:nws-33"
+        ],
+        "prompt": "Which sentence is an example, not a reason?",
+        "variants": {
+          "general": {
+            "prompt": "Which sentence is an example?",
+            "options": [
+              {
+                "label": "مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه.",
+                "correct": true
+              },
+              {
+                "label": "أولا، القراءة على الورق لا تتعب العينين.",
+                "correct": false
+              },
+              {
+                "label": "ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء.",
+                "correct": false
+              }
+            ],
+            "explanation": "مثلا, mathalan, \"for example\": one brother's evening reading shows the first reason at work. أولا and ثانيا bring in the reasons themselves.",
+            "objectIds": [
+              "lex:nws-33"
+            ]
+          },
+          "quranic": {
+            "prompt": "Which sentence is an example?",
+            "options": [
+              {
+                "label": "مثلا، يصل ابني إلى المسجد كل يوم بعد أن يبدأ الدرس.",
+                "correct": true
+              },
+              {
+                "label": "أولا، يرجع كثير من الأطفال من المدرسة متأخرين.",
+                "correct": false
+              },
+              {
+                "label": "ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم.",
+                "correct": false
+              }
+            ],
+            "explanation": "مثلا, mathalan, \"for example\": one son who arrives late shows the first reason at work. أولا and ثانيا bring in the reasons themselves.",
+            "objectIds": [
+              "lex:nws-33"
+            ]
+          },
+          "both": {
+            "prompt": "Which sentence is an example?",
+            "options": [
+              {
+                "label": "مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه.",
+                "correct": true
+              },
+              {
+                "label": "أولا، القراءة على الورق لا تتعب العينين.",
+                "correct": false
+              },
+              {
+                "label": "ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء.",
+                "correct": false
+              }
+            ],
+            "explanation": "مثلا, mathalan, \"for example\": one brother's evening reading shows the first reason at work. أولا and ثانيا bring in the reasons themselves.",
+            "objectIds": [
+              "lex:nws-33"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The other side",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "lex:nws-34"
+        ],
+        "prompt": "Which sentence grants the other side a point, then answers it?",
+        "variants": {
+          "general": {
+            "prompt": "Which sentence grants the other side a point?",
+            "options": [
+              {
+                "label": "صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة.",
+                "correct": true
+              },
+              {
+                "label": "ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء.",
+                "correct": false
+              },
+              {
+                "label": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+                "correct": false
+              }
+            ],
+            "explanation": "صحيح أن…, ṣaḥīḥun anna, \"it is true that…\", grants the screen a point: it is lighter in the bag. لكنّ, \"but\", brings the writer's answer: the eyes matter more.",
+            "objectIds": [
+              "lex:nws-34"
+            ]
+          },
+          "quranic": {
+            "prompt": "Which sentence grants the other side a point?",
+            "options": [
+              {
+                "label": "صحيح أن الوقت بعد المغرب قصير في الشتاء، لكن ساعة واحدة تكفي للدرس.",
+                "correct": true
+              },
+              {
+                "label": "ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم.",
+                "correct": false
+              },
+              {
+                "label": "لذلك أقترح أن نجرب الوقت الجديد شهرا واحدا.",
+                "correct": false
+              }
+            ],
+            "explanation": "صحيح أن…, ṣaḥīḥun anna, \"it is true that…\", grants a point: the time after maghrib is short in winter. لكنّ, \"but\", brings the writer's answer: one hour is enough.",
+            "objectIds": [
+              "lex:nws-34"
+            ]
+          },
+          "both": {
+            "prompt": "Which sentence grants the other side a point?",
+            "options": [
+              {
+                "label": "صحيح أن الوقت بعد المغرب قصير في الشتاء، لكن ساعة واحدة تكفي للدرس.",
+                "correct": true
+              },
+              {
+                "label": "أولا، يرجع كثير من الأطفال من المدرسة متأخرين.",
+                "correct": false
+              },
+              {
+                "label": "لذلك أقترح أن نجرب الوقت الجديد شهرا واحدا.",
+                "correct": false
+              }
+            ],
+            "explanation": "صحيح أن…, ṣaḥīḥun anna, \"it is true that…\", grants a point: the time after maghrib is short in winter. لكنّ, \"but\", brings the writer's answer: one hour is enough.",
+            "objectIds": [
+              "lex:nws-34"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The conclusion",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "lex:lnk-02"
+        ],
+        "prompt": "Read the article's last sentence. What does it do?",
+        "variants": {
+          "general": {
+            "arabicPrompt": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "prompt": "What does this sentence do in the article?",
+            "options": [
+              {
+                "label": "It draws the conclusion: what the writer advises.",
+                "correct": true
+              },
+              {
+                "label": "It gives a second reason.",
+                "correct": false
+              },
+              {
+                "label": "It grants the other side a point.",
+                "correct": false
+              }
+            ],
+            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل طالب, \"I advise every student\". A reason would open with أولا or ثانيا.",
+            "objectIds": [
+              "lex:lnk-02"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "لذلك أقترح أن نجرب الوقت الجديد شهرا واحدا.",
+            "prompt": "What does this sentence do in the article?",
+            "options": [
+              {
+                "label": "It draws the conclusion: what the writer suggests.",
+                "correct": true
+              },
+              {
+                "label": "It gives a second reason.",
+                "correct": false
+              },
+              {
+                "label": "It grants the other side a point.",
+                "correct": false
+              }
+            ],
+            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أقترح, \"I suggest\", trying the new time for a month.",
+            "objectIds": [
+              "lex:lnk-02"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "prompt": "What does this sentence do in the article?",
+            "options": [
+              {
+                "label": "It draws the conclusion: what the writer advises.",
+                "correct": true
+              },
+              {
+                "label": "It gives a second reason.",
+                "correct": false
+              },
+              {
+                "label": "It grants the other side a point.",
+                "correct": false
+              }
+            ],
+            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل طالب, \"I advise every student\". A reason would open with أولا or ثانيا.",
+            "objectIds": [
+              "lex:lnk-02"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "prompt": "In an opinion article, which is the main point?",
+          "options": [
+            {
+              "label": "The writer's position",
+              "correct": true
+            },
+            {
+              "label": "An example",
+              "correct": false
+            },
+            {
+              "label": "The other side",
+              "correct": false
+            }
+          ],
+          "explanation": "The position is the main point; the reasons, the example and the answer to the other side all support it. An example is a detail.",
+          "_objectId": "gr:fact-comment",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم.",
+          "prompt": "What does ثانيا tell you?",
+          "options": [
+            {
+              "label": "A second reason follows.",
+              "correct": true
+            },
+            {
+              "label": "This is the conclusion.",
+              "correct": false
+            },
+            {
+              "label": "An example follows.",
+              "correct": false
+            }
+          ],
+          "explanation": "ثانيا, thāniyan, \"second\": after أولا, it brings in the next reason. An example would open with مثلا, a conclusion with لذلك.",
+          "_objectId": "lex:nws-37",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة.",
+          "prompt": "Whose view comes after لكن here?",
+          "options": [
+            {
+              "label": "The writer's own answer",
+              "correct": true
+            },
+            {
+              "label": "The other side's",
+              "correct": false
+            },
+            {
+              "label": "A source's claim",
+              "correct": false
+            }
+          ],
+          "explanation": "صحيح أن… grants the other side its point (a screen is lighter); لكنّ, \"but\", brings the writer's answer (the eyes matter more).",
+          "_objectId": "lex:prt-35",
+          "_skill": "reading"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "An argument, followed",
+      "message": "You found an article's position, told its reasons from its example, saw the other side granted and answered, and read its conclusion. Next: whole texts.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

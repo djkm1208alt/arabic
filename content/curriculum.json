@@ -414,7 +414,7 @@
       "level": "B2",
       "order": 4,
       "title": "Reading the News",
-      "blurb": "The news as it is printed, with no marks. A headline names the event with a maṣdar (افتتاح مكتبة جديدة) or a present verb (المدينة تفتتح حديقة); the first sentence gives who, what, when and where; and a report says who said what (قال إن، أكد أن، وفقا لـ). With a checkpoint. Every report is written for the course in news style, read bare first, then revealed with its vowels and heard.",
+      "blurb": "The news as it is printed, with no marks. A headline names the event with a maṣdar (افتتاح مكتبة جديدة) or a present verb (المدينة تفتتح حديقة); the first sentence gives who, what, when and where; a report says who said what (قال إن، أكد أن، وفقا لـ); a sentence is a fact, a source's claim or the writer's comment (في رأيي، يبدو أن); and an opinion article argues from a position to a conclusion. With a checkpoint and a unit test. Every text is written for the course in news style, read bare first, then revealed with its vowels and heard.",
       "skills": [
         "reading",
         "comprehension"
@@ -5014,6 +5014,152 @@
       ],
       "status": "available",
       "source": "steps:b2-news-checkpoint"
+    },
+    {
+      "id": "b2-news-fact-comment",
+      "unitId": "b2-u4",
+      "order": 5,
+      "title": "Fact, Claim or Comment",
+      "blurb": "A report and a column on the same events. A fact can be checked, a claim is what a source says, and a comment is the writer's view, marked by في رأيي, يبدو أن or يجب أن. On the Quranic track, 49:6: news is checked before it is acted on.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:fact-comment",
+        "gr:reported-speech",
+        "lex:nws-12",
+        "lex:nws-20",
+        "lex:nws-27",
+        "lex:nws-28",
+        "lex:nws-29",
+        "lex:nws-30",
+        "lex:nws-31",
+        "lex:nws-32",
+        "lex:wrk-10",
+        "txt:news-opinion-library-wonderful",
+        "txt:news-opinion-children-love",
+        "txt:news-opinion-every-neighbourhood",
+        "txt:news-opinion-park-important",
+        "txt:news-park-far-sadly",
+        "txt:news-opinion-contest-every-child",
+        "txt:news-opinion-circle-wonderful",
+        "txt:news-opinion-circle-adults",
+        "txt:news-said-contest-success",
+        "txt:quran-hujurat-6-check"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-fact-comment"
+    },
+    {
+      "id": "b2-news-argument",
+      "unitId": "b2-u4",
+      "order": 6,
+      "title": "Following an Article's Argument",
+      "blurb": "An opinion article per track: its position (أرى أن), its reasons (أولا، ثانيا), an example (مثلا), the other side (صحيح أن… لكن…) and its conclusion (لذلك). The main point against the detail.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:fact-comment",
+        "gr:cause-contrast",
+        "lex:nws-33",
+        "lex:nws-34",
+        "lex:nws-35",
+        "lex:nws-36",
+        "lex:nws-37",
+        "lex:exp-16",
+        "lex:lnk-02",
+        "lex:prt-35",
+        "txt:news-hl-paper-or-screen",
+        "txt:news-paper-position",
+        "txt:news-paper-reason1",
+        "txt:news-paper-example",
+        "txt:news-paper-reason2",
+        "txt:news-paper-other-side",
+        "txt:news-paper-conclusion",
+        "txt:news-hl-class-maghrib",
+        "txt:news-class-position",
+        "txt:news-class-reason1",
+        "txt:news-class-example",
+        "txt:news-class-reason2",
+        "txt:news-class-other-side",
+        "txt:news-class-conclusion"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-argument"
+    },
+    {
+      "id": "b2-news-whole-texts",
+      "unitId": "b2-u4",
+      "order": 7,
+      "title": "A Whole Report, a Whole Article",
+      "blurb": "Whole texts, end to end: the best summary, the best headline, what ـها points back to, and a new word read from its root and pattern (المشاركون). On the Quranic track, 18:13, an account told as a report.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:news-headline",
+        "gr:pointing-back",
+        "gr:active-participle",
+        "lex:nws-23",
+        "lex:nws-24",
+        "lex:nws-25",
+        "lex:nws-26",
+        "lex:wor-30",
+        "txt:news-hl-young-reader-wins",
+        "txt:news-school-contest-lead",
+        "txt:news-school-contest-winner",
+        "txt:news-school-contest-quote",
+        "txt:news-rain-lead",
+        "txt:news-rain-quote",
+        "txt:news-rain-detail",
+        "txt:news-circle-lead",
+        "txt:news-circle-quote",
+        "txt:news-circle-detail",
+        "txt:quran-kahf-13-news"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-whole-texts"
+    },
+    {
+      "id": "b2-news-unit-test",
+      "unitId": "b2-u4",
+      "order": 8,
+      "title": "Unit Test — Reading the News",
+      "blurb": "Twelve questions on the whole unit, two of them on a headline and a report you have not seen, then a report, an article, a gap and a matching round.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:news-headline",
+        "gr:reported-speech",
+        "gr:fact-comment",
+        "gr:fail-maful",
+        "gr:maful-fihi",
+        "gr:pointing-back",
+        "lex:nws-20",
+        "lex:nws-21",
+        "lex:nws-22",
+        "lex:nws-23",
+        "lex:nws-25",
+        "lex:nws-27",
+        "lex:nws-33",
+        "lex:lnk-02",
+        "txt:news-hl-new-school",
+        "txt:news-book-market-lead",
+        "txt:news-book-market-quote",
+        "txt:news-opinion-book-market"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-unit-test"
     }
   ]
 }

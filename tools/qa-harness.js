@@ -1034,9 +1034,9 @@ async function main() {
                 return { emphasis: getEmphasis(), ids, thin, noReading, badItems, rawIds, quizzes, uncredited };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            // PR A ships the first four lessons; the rest follow in order
-            assert(info.ids.length >= 4 && info.ids.every((id, i) => B81_ORDER[i] === id),
-                `b2-u4 order is ${info.ids.join(", ")}, expected a prefix of ${B81_ORDER.join(", ")}`);
+            // PR A shipped the first four lessons, PR B the other four
+            assert(info.ids.length === B81_ORDER.length && info.ids.every((id, i) => B81_ORDER[i] === id),
+                `b2-u4 order is ${info.ids.join(", ")}, expected ${B81_ORDER.join(", ")}`);
             const quizWant = { "b2-news-checkpoint": 8, "b2-news-unit-test": 12 };
             const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
             assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
@@ -1399,6 +1399,10 @@ async function main() {
                 "b2-news-lead": "bare text: hearing it would give the vowels away",
                 "b2-news-who-said": "bare text: hearing it would give the vowels away",
                 "b2-news-checkpoint": "bare text: hearing it would give the vowels away",
+                "b2-news-fact-comment": "bare text: hearing it would give the vowels away",
+                "b2-news-argument": "bare text: hearing it would give the vowels away",
+                "b2-news-whole-texts": "bare text: hearing it would give the vowels away",
+                "b2-news-unit-test": "bare text: hearing it would give the vowels away",
                 "grammar-intro:11": "ash-shams would answer what happens to ل",
                 "a2-dates:0": "a voice says ١ as the cardinal, not the date ordinal",
                 "a2-telling-time:0": "a voice reads clock digits, not the taught phrase",
