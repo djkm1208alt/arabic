@@ -29,9 +29,6 @@
     "txt:news-school-contest-lead"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "La première phrase : qui, quoi, où, quand"
-  },
   "steps": [
     {
       "type": "explain",
@@ -42,15 +39,6 @@
         "So read the first sentence twice. Who is the doer, just after the verb. When is a time word such as يوم الخميس or صباح أمس, an adverb of time in the accusative (a mafʿūl fīh, b2-u1). Where usually comes after في.",
         "Each report below has a headline and three paragraphs. Read each one bare, then check it."
       ],
-      "fr": {
-        "title": "La première phrase dit tout",
-        "body": [
-          "Un article de presse donne d'abord l'essentiel. Sa première phrase, le chapeau, dit ce qui s'est passé, qui l'a fait, où et quand. Les paragraphes suivants ajoutent des détails, une citation et le contexte, du plus important au moins important.",
-          "Le chapeau est en général une phrase verbale : le verbe, puis qui a fait l'action (l'auteur, فاعل), puis quoi et où. Le temps vient souvent juste après l'auteur : افتتحت البلدية صباح أمس مكتبة جديدة في وسط المدينة, « la municipalité a inauguré hier matin une nouvelle bibliothèque au centre-ville ».",
-          "Lisez donc la première phrase deux fois. Qui : l'auteur, juste après le verbe. Quand : un mot de temps comme يوم الخميس ou صباح أمس, un complément de temps à l'accusatif (un mafʿūl fīh, b2-u1). Où : en général après في.",
-          "Chaque article ci-dessous a un titre et trois paragraphes. Lisez chacun sans signes, puis vérifiez."
-        ]
-      },
       "previewSymbols": [
         "افتتحت",
         "البلدية",
@@ -61,10 +49,6 @@
       "type": "reading-practice",
       "title": "Read the reports",
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
-      "fr": {
-        "title": "Lisez les articles",
-        "intro": "Lisez d'abord chaque ligne à voix haute, sans signes, telle que l'imprimé la donne. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter. Les versets sont donnés avec tous leurs signes, comme les imprime le muṣḥaf."
-      },
       "items": [
         {
           "arabic": "افتتاح مكتبة جديدة للأطفال في المدينة",
@@ -155,9 +139,6 @@
     {
       "type": "exercise",
       "title": "Who?",
-      "fr": {
-        "title": "Qui ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -166,9 +147,6 @@
           "gr:fail-maful"
         ],
         "prompt": "Read the lead, then answer.",
-        "fr": {
-          "prompt": "Lisez le chapeau, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
@@ -188,24 +166,6 @@
               }
             ],
             "explanation": "The verb comes first, افتتحت, iftataḥat, and the doer straight after it: البلدية, al-baladiyya, the city council. The university is only where the park is: قريبة من الجامعة.",
-            "fr": {
-              "prompt": "Qui a ouvert le parc ?",
-              "explanation": "Le verbe vient d'abord, افتتحت, iftataḥat, et l'auteur juste après : البلدية, al-baladiyya, la municipalité. L'université indique seulement où se trouve le parc : قريبة من الجامعة.",
-              "options": [
-                {
-                  "label": "La municipalité (البلدية)",
-                  "correct": true
-                },
-                {
-                  "label": "Le directeur du parc",
-                  "correct": false
-                },
-                {
-                  "label": "L'université",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:fail-maful"
             ]
@@ -228,24 +188,6 @@
               }
             ],
             "explanation": "نظم, naẓẓama, \"held, organised\", and straight after it the doer: مسجد الحي, the neighbourhood mosque. The forty students took part (شارك فيها); they did not organise it.",
-            "fr": {
-              "prompt": "Qui a organisé le concours ?",
-              "explanation": "نظم, naẓẓama, « a organisé », et juste après l'auteur : مسجد الحي, la mosquée du quartier. Les quarante élèves y ont participé (شارك فيها) ; ils ne l'ont pas organisé.",
-              "options": [
-                {
-                  "label": "La mosquée du quartier",
-                  "correct": true
-                },
-                {
-                  "label": "L'imam de la mosquée",
-                  "correct": false
-                },
-                {
-                  "label": "Quarante élèves",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:fail-maful"
             ]
@@ -268,24 +210,6 @@
               }
             ],
             "explanation": "افتتحت, then its doer, البلدية, al-baladiyya. The ت of the verb is feminine, to agree with البلدية. The director is quoted only in the next paragraph.",
-            "fr": {
-              "prompt": "Qui a ouvert la bibliothèque ?",
-              "explanation": "افتتحت, puis son auteur, البلدية, al-baladiyya. Le ت du verbe est féminin, pour s'accorder avec البلدية. Le directeur n'est cité qu'au paragraphe suivant.",
-              "options": [
-                {
-                  "label": "La municipalité",
-                  "correct": true
-                },
-                {
-                  "label": "Le directeur de la bibliothèque",
-                  "correct": false
-                },
-                {
-                  "label": "Les enfants",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:fail-maful"
             ]
@@ -296,9 +220,6 @@
     {
       "type": "exercise",
       "title": "When?",
-      "fr": {
-        "title": "Quand ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -307,9 +228,6 @@
           "gr:maful-fihi"
         ],
         "prompt": "Read the lead, then answer.",
-        "fr": {
-          "prompt": "Lisez le chapeau, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
@@ -329,24 +247,6 @@
               }
             ],
             "explanation": "يوم الخميس, yawma l-khamīsi, \"on Thursday\": a time word in the accusative, a mafʿūl fīh (b2-u1). \"Every day\" is when it is open, in a later paragraph.",
-            "fr": {
-              "prompt": "Quand le parc a-t-il ouvert ?",
-              "explanation": "يوم الخميس, yawma l-khamīsi, « jeudi » : un mot de temps à l'accusatif, un mafʿūl fīh (b2-u1). « Tous les jours », c'est quand il est ouvert, dans un paragraphe suivant.",
-              "options": [
-                {
-                  "label": "Jeudi",
-                  "correct": true
-                },
-                {
-                  "label": "Tous les jours",
-                  "correct": false
-                },
-                {
-                  "label": "Le soir",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:maful-fihi"
             ]
@@ -369,24 +269,6 @@
               }
             ],
             "explanation": "يوم الجمعة الماضي, yawma l-jumuʿati l-māḍiya, \"last Friday\". \"Every year in Ramadan\" is what the imam says later; \"next week\" is when the new circle starts.",
-            "fr": {
-              "prompt": "Quand le concours a-t-il eu lieu ?",
-              "explanation": "يوم الجمعة الماضي, yawma l-jumuʿati l-māḍiya, « vendredi dernier ». « Chaque année pendant le ramadan », c'est ce que dit l'imam plus loin ; « la semaine prochaine », c'est le début du nouveau cercle.",
-              "options": [
-                {
-                  "label": "Vendredi dernier",
-                  "correct": true
-                },
-                {
-                  "label": "Chaque année pendant le ramadan",
-                  "correct": false
-                },
-                {
-                  "label": "La semaine prochaine",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:maful-fihi"
             ]
@@ -409,24 +291,6 @@
               }
             ],
             "explanation": "صباح أمس, ṣabāḥa amsi, \"yesterday morning\", straight after the doer. Saturday is the day of the reading lessons, and nine o'clock is when it opens each day.",
-            "fr": {
-              "prompt": "Quand la bibliothèque a-t-elle ouvert ?",
-              "explanation": "صباح أمس, ṣabāḥa amsi, « hier matin », juste après l'auteur. Le samedi est le jour des cours de lecture, et neuf heures l'heure d'ouverture chaque jour.",
-              "options": [
-                {
-                  "label": "Hier matin",
-                  "correct": true
-                },
-                {
-                  "label": "Samedi",
-                  "correct": false
-                },
-                {
-                  "label": "Chaque jour à neuf heures",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:maful-fihi"
             ]
@@ -437,9 +301,6 @@
     {
       "type": "exercise",
       "title": "Where, and what?",
-      "fr": {
-        "title": "Où, et quoi ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -448,9 +309,6 @@
           "gr:news-headline"
         ],
         "prompt": "Read the lead, then answer.",
-        "fr": {
-          "prompt": "Lisez le chapeau, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
@@ -470,24 +328,6 @@
               }
             ],
             "explanation": "قريبة من الجامعة, qarībatan mina l-jāmiʿati, \"close to the university\". The library in the city centre is another report.",
-            "fr": {
-              "prompt": "Où se trouve le nouveau parc ?",
-              "explanation": "قريبة من الجامعة, qarībatan mina l-jāmiʿati, « près de l'université ». La bibliothèque du centre-ville, c'est un autre article.",
-              "options": [
-                {
-                  "label": "Près de l'université",
-                  "correct": true
-                },
-                {
-                  "label": "Au centre-ville",
-                  "correct": false
-                },
-                {
-                  "label": "À côté de la bibliothèque",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -510,24 +350,6 @@
               }
             ],
             "explanation": "لحفظ القرآن الكريم, li-ḥifẓi l-qurʾāni l-karīmi, \"in memorising the Noble Qur'an\". Tajwīd is the new circle the mosque will start.",
-            "fr": {
-              "prompt": "Dans quelle épreuve les élèves ont-ils concouru ?",
-              "explanation": "لحفظ القرآن الكريم, li-ḥifẓi l-qurʾāni l-karīmi, « de mémorisation du Noble Coran ». Le tajwīd, c'est le nouveau cercle que la mosquée va ouvrir.",
-              "options": [
-                {
-                  "label": "La mémorisation du Coran",
-                  "correct": true
-                },
-                {
-                  "label": "Le tajwīd",
-                  "correct": false
-                },
-                {
-                  "label": "La lecture de livres à voix haute",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -550,24 +372,6 @@
               }
             ],
             "explanation": "في وسط المدينة, fī wasaṭi l-madīnati, \"in the city centre\". The park near the university is another report.",
-            "fr": {
-              "prompt": "Où se trouve la bibliothèque ?",
-              "explanation": "في وسط المدينة, fī wasaṭi l-madīnati, « au centre-ville ». Le parc près de l'université, c'est un autre article.",
-              "options": [
-                {
-                  "label": "Au centre-ville",
-                  "correct": true
-                },
-                {
-                  "label": "Près de l'université",
-                  "correct": false
-                },
-                {
-                  "label": "Dans une école",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -578,9 +382,6 @@
     {
       "type": "exercise",
       "title": "Which sentence comes first?",
-      "fr": {
-        "title": "Quelle phrase vient d'abord ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -589,9 +390,6 @@
           "gr:news-headline"
         ],
         "prompt": "Three sentences from one report, out of order. Which one is its lead?",
-        "fr": {
-          "prompt": "Trois phrases d'un même article, dans le désordre. Laquelle est le chapeau ?"
-        },
         "variants": {
           "general": {
             "prompt": "Which sentence opens the report?",
@@ -610,24 +408,6 @@
               }
             ],
             "explanation": "The lead gives the event, the doer, the day and the place: افتتحت البلدية يوم الخميس حديقة جديدة. The quotation (وقال مدير الحديقة) and the opening hours are details, so they come after it, and both open with و, which carries a report on.",
-            "fr": {
-              "prompt": "Quelle phrase ouvre l'article ?",
-              "explanation": "Le chapeau donne l'événement, l'auteur, le jour et le lieu : افتتحت البلدية يوم الخميس حديقة جديدة. La citation (وقال مدير الحديقة) et les horaires sont des détails : ils viennent après, et tous deux commencent par و, qui fait suivre l'article.",
-              "options": [
-                {
-                  "label": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
-                  "correct": true
-                },
-                {
-                  "label": "وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
-                  "correct": false
-                },
-                {
-                  "label": "والحديقة مفتوحة كل يوم من الصباح إلى المساء.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -649,24 +429,6 @@
               }
             ],
             "explanation": "The lead: نظم مسجد الحي يوم الجمعة الماضي مسابقة. The imam's words (وقال إمام المسجد) and the prizes are details, and both open with و, which carries the report on.",
-            "fr": {
-              "prompt": "Quelle phrase ouvre l'article ?",
-              "explanation": "Le chapeau : نظم مسجد الحي يوم الجمعة الماضي مسابقة. Les paroles de l'imam (وقال إمام المسجد) et les prix sont des détails, et tous deux commencent par و, qui fait suivre l'article.",
-              "options": [
-                {
-                  "label": "نظم مسجد الحي يوم الجمعة الماضي مسابقة لحفظ القرآن الكريم، شارك فيها أربعون طالبا وطالبة.",
-                  "correct": true
-                },
-                {
-                  "label": "وقال إمام المسجد إن المسابقة تقام كل عام في شهر رمضان، وأشار إلى أن عدد المشاركين يزيد كل سنة.",
-                  "correct": false
-                },
-                {
-                  "label": "وحصل الفائزون على جوائز وكتب، وسيبدأ المسجد حلقة جديدة للتجويد الأسبوع القادم.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -688,24 +450,6 @@
               }
             ],
             "explanation": "The lead: افتتحت البلدية صباح أمس مكتبة جديدة للأطفال. The director's words (وقال مدير المكتبة) and the Saturday lessons are details, and both open with و, which carries the report on.",
-            "fr": {
-              "prompt": "Quelle phrase ouvre l'article ?",
-              "explanation": "Le chapeau : افتتحت البلدية صباح أمس مكتبة جديدة للأطفال. Les paroles du directeur (وقال مدير المكتبة) et les cours du samedi sont des détails, et tous deux commencent par و, qui fait suivre l'article.",
-              "options": [
-                {
-                  "label": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب.",
-                  "correct": true
-                },
-                {
-                  "label": "وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
-                  "correct": false
-                },
-                {
-                  "label": "وتقدم المكتبة دروسا في القراءة يوم السبت، وهذه الدروس جزء من مشروع لتشجيع الأطفال على القراءة.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -716,9 +460,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "نظمت المدرسة يوم الأحد مسابقة للقراءة، شارك فيها ثلاثون طالبا.",
@@ -739,25 +480,7 @@
           ],
           "explanation": "نظمت, then its doer: المدرسة, the school. The thirty students took part (شارك فيها).",
           "_objectId": "gr:fail-maful",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qui a organisé le concours de lecture ?",
-            "explanation": "نظمت, puis son auteur : المدرسة, l'école. Les trente élèves y ont participé (شارك فيها).",
-            "options": [
-              {
-                "label": "L'école",
-                "correct": true
-              },
-              {
-                "label": "Trente élèves",
-                "correct": false
-              },
-              {
-                "label": "La bibliothèque",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "In a news report, where do you find who, what, where and when?",
@@ -777,25 +500,7 @@
           ],
           "explanation": "A report gives its main facts first, in the lead. The paragraphs after it add details, quotations and background.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Dans un article de presse, où trouve-t-on qui, quoi, où et quand ?",
-            "explanation": "Un article donne d'abord l'essentiel, dans le chapeau. Les paragraphes suivants ajoutent des détails, des citations et le contexte.",
-            "options": [
-              {
-                "label": "Dans la première phrase, le chapeau",
-                "correct": true
-              },
-              {
-                "label": "Dans le dernier paragraphe",
-                "correct": false
-              },
-              {
-                "label": "Dans la citation",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "نظمت المدرسة يوم الأحد مسابقة للقراءة، شارك فيها ثلاثون طالبا.",
@@ -816,25 +521,7 @@
           ],
           "explanation": "يوم الأحد, yawma l-aḥadi, \"on Sunday\": the time word straight after the doer.",
           "_objectId": "gr:maful-fihi",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quand le concours a-t-il eu lieu ?",
-            "explanation": "يوم الأحد, yawma l-aḥadi, « dimanche » : le mot de temps juste après l'auteur.",
-            "options": [
-              {
-                "label": "Dimanche",
-                "correct": true
-              },
-              {
-                "label": "Samedi",
-                "correct": false
-              },
-              {
-                "label": "Chaque semaine",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -842,12 +529,7 @@
       "type": "complete",
       "title": "Leads, read",
       "message": "You found the main facts of a report in its first sentence: the verb, the doer straight after it, then when, what and where. Next: who said what.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Des chapeaux, lus",
-        "message": "Vous avez trouvé l'essentiel d'un article dans sa première phrase : le verbe, l'auteur juste après, puis quand, quoi et où. Ensuite : qui a dit quoi.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

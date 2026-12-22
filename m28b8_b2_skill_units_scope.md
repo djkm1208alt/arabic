@@ -12,6 +12,13 @@
 
 The user checked the 11 verses on 2026-12-22 ("Verses checked"), so every verse in §4.1 may be built, in exactly its §4.1 text. 2:111 is not used.
 
+**Changed 2026-12-22, with M29 (CLAUDE.md content provenance):** every part now goes through the AI-check pipeline instead of the user's checks. That means:
+- the automatic checks;
+- an AI review of the text;
+- for verses, a check of the Arabic and the Sahih International English against their source, word for word, with the reference, credit and formatting.
+
+Each PR lists every flag and how it was resolved, and the user steps in only on a flag. There is no separate sign-off before a verse is built. **There is no French:** new content is English only until French is complete and live (M29.2), and B8.1's French was removed before merge.
+
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. This is the third of the three B2 batches approved in [m28b6](m28b6_b2_passive_conditionals_scope.md):
 - m28b6 = `b2-u2` (merged);
 - m28b7 = `b2-u3` (merged, PR #52);
@@ -95,7 +102,7 @@ It is built in **three parts, one unit each**. Each part is a PR A and a PR B, l
 
   Words built on such roots (أَكَّدَ, رَأْي, تَمَّ) appear as vocabulary only, and are never drilled (§10.12).
 - **C1 work:** editorials and literary prose (`c1-u2`), register and formal correspondence at length (`c1-u3`), lectures and debates (`c1-u4`).
-- **Expanding `b2-u2` and `b2-u3`** (their own milestones), and **M29** (French UI).
+- **Expanding `b2-u2` and `b2-u3`** (their own milestones), and **M29** (the learner's language).
 
 ## 3. Corrections (fix first, whatever else is decided)
 
@@ -128,11 +135,11 @@ Both belong to those units' own expansions.
 ## 4. Source & provenance (standing rule 1)
 
 There is no pack for B2:
-- Every string is authored from the app's leveled lexicon and **verified by the user** before merge, as in B13–B16.
-- Every Qurʾānic quotation is **checked by the user**, and none is built until checked.
+- Every string is authored from the app's leveled lexicon and goes through the **AI-check pipeline** before merge (CLAUDE.md, from 2026-12-22). The PR lists every flag, and the user steps in only on one.
+- Every Qurʾānic quotation goes through the same pass: its Arabic and its meaning must match their source exactly, with the right reference, credit and formatting. This replaced the user's check before building on 2026-12-22.
 - English glosses of verses are **Sahih International** (quran.com translation 20), quoted word for word, fetched through quran.ai and credited after the verse reference. This replaces the original working glosses this doc first planned: CLAUDE.md's content provenance rule, added by #109 on 2026-12-22, applies to every milestone. The working glosses in §4.1 are kept only as a guide to meaning; what ships is Sahih International.
 - Verses are shown **whole as cited**, in reading items, choice prompts and transcripts only. They are never cut into `build` tiles, gaps, `order` items or `label` targets.
-- French stays provisional until M29.
+- No French: new content is English only until French is complete and live (M29.2).
 - The `reference/` PDFs are not a source for these units.
 
 **News texts are original.** Each one copies the *form* of a real report: headline, lead, quotation, background. None copies a real report's content. Topics are low-stakes and local: a library opens, a reading competition, rain tomorrow, a match, a class, a charity drive. Opinion pieces take sides only on everyday questions (paper or screen, homework at the weekend). The course takes no side on anything contested.
@@ -279,7 +286,7 @@ Weak, doubled and hamzated roots are allowed as words at B2 (§10.12). Hollow, d
 
 ### 5.3 Texts
 
-About 100 new texts, about 40 / 30 / 30 by unit. Each part drafts its texts in its PR A. The user checks the Arabic and the French after merge, as with B13–B16 (§10.13).
+About 100 new texts, about 40 / 30 / 30 by unit. Each part drafts its texts in its PR A, and they go through the AI-check pipeline in their PR (§10.13, as changed 2026-12-22).
 
 Each news text is stored as `vowelled` + `unvowelled` (B13's fields). Reading items carry B13's `vowelled` option, so they show bare and are revealed with vowels and audio. Each text keeps to these limits:
 - a paragraph is at most 30 words;
@@ -306,7 +313,7 @@ Each news text is stored as `vowelled` + `unvowelled` (B13's fields). Reading it
   - 2 summaries of a `b2-u4` article;
   - about 20 sentences for the position, reason, other-side and slip steps.
 
-**Samples, to set the register** (drafts for approval; the user checks them with the rest):
+**Samples, to set the register** (drafts; the AI-check pass checks them with the rest):
 
 *B8.1, General report* (unvowelled in the lesson; shown here vowelled):
 > اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ لِلْأَطْفَالِ فِي الْمَدِينَةِ
@@ -427,7 +434,7 @@ Writing is checked through choices, gaps, tiles and ordering, as in `b1-u6` (§2
 - an adjective that doesn't agree (`gr:naat`);
 - أَنْ where أَنَّ is needed (`gr:mudari-mood`).
 
-The wrong version must be plainly wrong in standard Arabic, with no reading in which it is acceptable. The user checks each one.
+The wrong version must be plainly wrong in standard Arabic, with no reading in which it is acceptable. The AI-check pass checks each one, and a doubtful slip is a flag for the user.
 
 ### 5.5 Exams, at three levels
 
@@ -525,11 +532,11 @@ Everything else `b2-u6` needs already exists:
 
 For each unit:
 - [ ] The unit is `available`, with 8 lessons in order, each `available`. The blurb is rewritten (§3), without "In development."
-- [ ] Every lesson has French title, blurb and strings (provisional until M29).
+- [ ] No `fr` fields: new content is English only (M29 §4.12).
 - [ ] The checkpoint has 8 questions and the unit test 12, with variants on every track.
 - [ ] Each lesson's reading or read-along items give at least 3 per track.
 - [ ] No object has more than 4 graded answers in one lesson, per track (build self-check).
-- [ ] Every verse is one the user checked, in the §4.1 text.
+- [ ] Every verse is in its §4.1 text, and the AI-check pass confirms its Arabic and its Sahih International English against quran.ai.
 - [ ] Search finds the unit's new objects (§5.7).
 - [ ] QA's walk of the unit passes on all three tracks, with headless screenshots at 375 px of a long bare prompt (B8.1), the sequence control (B8.2) and a sentence-tile `order` (B8.3).
 - [ ] `content:check`, `qa` and the a11y audit are clean.
@@ -561,7 +568,7 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
    - **PR B:** `gr:formal-message`; lessons 5–8 (with 17:53); the slips; search terms.
 5. **Close-out:** the ROADMAP row and this doc's status, as in #105 and #108.
 
-Each PR is pushed and opened only when the user asks, and the user merges it. After each merge, the user checks that part's Arabic and French, as with B13–B16.
+Each PR is pushed and opened only when the user asks, and the user merges it. Each PR lists its AI-check results and flags; the user steps in only on a flag.
 
 ## 10. Decisions to confirm
 
@@ -579,7 +586,7 @@ Each PR is pushed and opened only when the user asks, and the user merges it. Af
 10. **No typed writing.** *Recommended:* it stays its own engine milestone, as M28-B15 decided. The alternative is a self-assessed "write, then compare with a model" step.
 11. **Prerequisites unchanged** (`b1-u4`, `b1-u5`, `b1-u6`). *Recommended.* Passive and إِنَّ forms carry a note where they appear. Adding `b2-u2` would lock the units behind it.
 12. **Weak, doubled and hamzated roots allowed as words**, in the forms `b2-u3` taught or as plain vocabulary, never drilled beyond `b2-u3`. *Recommended.*
-13. **Texts drafted in each part's PR A; the user checks the Arabic and the French after merge.** *Recommended*, as in B13–B16. The §5.3 samples set the register now.
+13. **Texts drafted in each part's PR A; the user checks the Arabic and the French after merge.** *Recommended*, as in B13–B16. The §5.3 samples set the register now. **Changed 2026-12-22:** the AI-check pipeline replaces the user's check, and there is no French.
 14. **The slips (§5.4.1)** as `choice` steps between a sentence and its corrected form. *Recommended.* The alternative, a `label` step that marks the wrong word, would need a new tile set.
 
 ## 11. Risks
@@ -589,5 +596,5 @@ Each PR is pushed and opened only when the user asks, and the user merges it. Af
 - **Size.** 24 lessons, about 70 words and about 100 texts, in 6 PRs. QA grows by about 30 checks (269 today), and a full run already takes about 17 minutes. Each PR runs it in the background.
 - **News register load.** News words come fast. Hence the limit of about 8 new words per text, and the reuse of B1 words in every text.
 - **Opinion in model texts.** A model argument takes a side. Topics are kept low-stakes (paper or screen, homework, a library shelf), and the lessons say the point is how the argument is built, not which side is right.
-- **Slips that aren't wrong.** A "wrong" sentence that some grammarians accept would mislead. Each slip uses a rule the course already teaches, and each is checked by the user.
-- **Sensitivity on the Islamic track.** A Ramadan announcement or a lesson in the mosque must not read as a ruling. Hence decision 9, and the user's check.
+- **Slips that aren't wrong.** A "wrong" sentence that some grammarians accept would mislead. Each slip uses a rule the course already teaches, and the AI-check pass checks each one; a doubtful slip is a flag for the user.
+- **Sensitivity on the Islamic track.** A Ramadan announcement or a lesson in the mosque must not read as a ruling. Hence decision 9, and an AI-check flag for any line that could read as a ruling.

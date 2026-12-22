@@ -32,9 +32,6 @@
     "txt:quran-naba-1-5"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Lire un titre de presse"
-  },
   "steps": [
     {
       "type": "explain",
@@ -46,16 +43,6 @@
         "A colon or a comma joins two facts in one headline: أمطار غزيرة غدا: المدارس مغلقة, \"heavy rain tomorrow: schools closed\".",
         "The Qur'an calls news نبأ. Sūrat an-Nabaʾ opens with a question and then the news it is about: \"About what are they asking one another? · About the great news\" (78:1–2, Sahih International). In this unit verses keep all their marks, as the muṣḥaf prints them."
       ],
-      "fr": {
-        "title": "Un titre en quelques mots",
-        "body": [
-          "Un titre de presse (عنوان) est une phrase réduite à l'essentiel : pas de verbe « être », en général pas de point et, comme tous les textes de cette unité, aucun signe. Lisez-le tel que l'imprimé le donne, puis vérifiez.",
-          "Beaucoup de titres commencent par un maṣdar, le nom d'une action (b1-u3), qui nomme l'événement : افتتاح مكتبة جديدة, iftitāḥu maktabatin jadīdatin, « inauguration d'une nouvelle bibliothèque », se lit « Une nouvelle bibliothèque a ouvert ».",
-          "D'autres commencent par un nom puis un verbe au présent, même pour ce qui s'est déjà passé : المدينة تفتتح حديقة جديدة, « la ville ouvre un nouveau parc », annonce un parc qui a ouvert.",
-          "Deux-points ou une virgule relient deux faits dans un même titre : أمطار غزيرة غدا: المدارس مغلقة, « fortes pluies demain : écoles fermées ».",
-          "Le Coran appelle la nouvelle نبأ. La sourate an-Nabaʾ s'ouvre sur une question, puis sur la nouvelle dont il s'agit : « Sur quoi s'interrogent-ils mutuellement ? Sur la grande nouvelle » (78:1–2). Dans cette unité, les versets gardent tous leurs signes, comme les imprime le muṣḥaf."
-        ]
-      },
       "previewSymbols": [
         "افتتاح",
         "عنوان",
@@ -66,10 +53,6 @@
       "type": "reading-practice",
       "title": "Read the headlines",
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
-      "fr": {
-        "title": "Lisez les titres",
-        "intro": "Lisez d'abord chaque ligne à voix haute, sans signes, telle que l'imprimé la donne. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter. Les versets sont donnés avec tous leurs signes, comme les imprime le muṣḥaf."
-      },
       "items": [
         {
           "arabic": "افتتاح مكتبة جديدة للأطفال في المدينة",
@@ -152,9 +135,6 @@
     {
       "type": "exercise",
       "title": "Headline and meaning",
-      "fr": {
-        "title": "Le titre et son sens"
-      },
       "exercise": {
         "kind": "match",
         "skill": "reading",
@@ -166,9 +146,6 @@
           "lex:nws-18"
         ],
         "prompt": "Match each headline to what it reports.",
-        "fr": {
-          "prompt": "Associez chaque titre à ce qu'il annonce."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -248,9 +225,6 @@
     {
       "type": "exercise",
       "title": "What happened?",
-      "fr": {
-        "title": "Que s'est-il passé ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -259,9 +233,6 @@
           "gr:news-headline"
         ],
         "prompt": "Read the headline, then say what it reports.",
-        "fr": {
-          "prompt": "Lisez le titre, puis dites ce qu'il annonce."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "المدينة تفتتح حديقة جديدة",
@@ -281,24 +252,6 @@
               }
             ],
             "explanation": "A headline uses the present verb for news that has just happened: تفتتح, taftatiḥu, reports that the park has opened. A plan for next year would say so, with سـ or سوف.",
-            "fr": {
-              "prompt": "Qu'annonce le titre ?",
-              "explanation": "Un titre emploie le présent pour une nouvelle qui vient d'arriver : تفتتح, taftatiḥu, annonce que le parc a ouvert. Un projet pour l'an prochain le dirait, avec سـ ou سوف.",
-              "options": [
-                {
-                  "label": "La ville a ouvert un nouveau parc.",
-                  "correct": true
-                },
-                {
-                  "label": "La ville construit encore un nouveau parc.",
-                  "correct": false
-                },
-                {
-                  "label": "La ville ouvrira un nouveau parc l'an prochain.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -321,24 +274,6 @@
               }
             ],
             "explanation": "A headline uses the present verb for news that has just happened: يفتتح, yaftatiḥu, reports that the circle has opened. A plan for next year would say so, with سـ or سوف.",
-            "fr": {
-              "prompt": "Qu'annonce le titre ?",
-              "explanation": "Un titre emploie le présent pour une nouvelle qui vient d'arriver : يفتتح, yaftatiḥu, annonce que le cercle a ouvert. Un projet pour l'an prochain le dirait, avec سـ ou سوف.",
-              "options": [
-                {
-                  "label": "La mosquée a ouvert un nouveau cercle de tajwīd.",
-                  "correct": true
-                },
-                {
-                  "label": "La mosquée cherche encore un professeur de tajwīd.",
-                  "correct": false
-                },
-                {
-                  "label": "La mosquée ouvrira un cercle de tajwīd l'an prochain.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -361,24 +296,6 @@
               }
             ],
             "explanation": "افتتاح, iftitāḥ, is the maṣdar of افتتح, \"to open (a new place)\". It names the event, so the headline reads \"A new children's library has opened in the city\".",
-            "fr": {
-              "prompt": "Le titre commence par افتتاح. Que nomme-t-il ?",
-              "explanation": "افتتاح, iftitāḥ, est le maṣdar de افتتح, « ouvrir (un nouveau lieu) ». Il nomme l'événement : le titre se lit « Une nouvelle bibliothèque pour enfants a ouvert dans la ville ».",
-              "options": [
-                {
-                  "label": "L'événement : l'ouverture de la bibliothèque",
-                  "correct": true
-                },
-                {
-                  "label": "Un bâtiment à côté de la bibliothèque",
-                  "correct": false
-                },
-                {
-                  "label": "La personne qui ouvre la bibliothèque",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -389,9 +306,6 @@
     {
       "type": "exercise",
       "title": "Two facts in one headline",
-      "fr": {
-        "title": "Deux faits dans un titre"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -400,9 +314,6 @@
           "gr:news-headline"
         ],
         "prompt": "This headline joins two facts. Read it, then choose what it says.",
-        "fr": {
-          "prompt": "Ce titre relie deux faits. Lisez-le, puis choisissez ce qu'il dit."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "أمطار غزيرة غدا: المدارس مغلقة",
@@ -422,24 +333,6 @@
               }
             ],
             "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المدارس مغلقة, the schools (will be) closed.",
-            "fr": {
-              "prompt": "Que dit le titre ?",
-              "explanation": "غدا, ghadan, c'est demain, et غزيرة, ghazīra, fortes. Après les deux-points vient le second fait : المدارس مغلقة, les écoles (seront) fermées.",
-              "options": [
-                {
-                  "label": "De fortes pluies sont attendues demain, et les écoles seront fermées.",
-                  "correct": true
-                },
-                {
-                  "label": "Il a beaucoup plu hier, et les écoles sont restées ouvertes.",
-                  "correct": false
-                },
-                {
-                  "label": "Les écoles sont fermées aujourd'hui à cause de la chaleur.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -462,24 +355,6 @@
               }
             ],
             "explanation": "يبدأ غدا, yabdaʾu ghadan, \"begins tomorrow\". After the colon, صلاة التراويح الليلة, the tarāwīḥ prayer tonight: it is first prayed on the night before the first fast.",
-            "fr": {
-              "prompt": "Que dit le titre ?",
-              "explanation": "يبدأ غدا, yabdaʾu ghadan, « commence demain ». Après les deux-points, صلاة التراويح الليلة, la prière des tarāwīḥ ce soir : on la prie pour la première fois la nuit qui précède le premier jeûne.",
-              "options": [
-                {
-                  "label": "Le ramadan commence demain, et la prière des tarāwīḥ a lieu ce soir.",
-                  "correct": true
-                },
-                {
-                  "label": "Le ramadan a commencé hier, et la prière des tarāwīḥ a eu lieu hier soir.",
-                  "correct": false
-                },
-                {
-                  "label": "La prière des tarāwīḥ a lieu demain soir, après le ramadan.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -502,24 +377,6 @@
               }
             ],
             "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المدارس مغلقة, the schools (will be) closed.",
-            "fr": {
-              "prompt": "Que dit le titre ?",
-              "explanation": "غدا, ghadan, c'est demain, et غزيرة, ghazīra, fortes. Après les deux-points vient le second fait : المدارس مغلقة, les écoles (seront) fermées.",
-              "options": [
-                {
-                  "label": "De fortes pluies sont attendues demain, et les écoles seront fermées.",
-                  "correct": true
-                },
-                {
-                  "label": "Il a beaucoup plu hier, et les écoles sont restées ouvertes.",
-                  "correct": false
-                },
-                {
-                  "label": "Les écoles sont fermées aujourd'hui à cause de la chaleur.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -530,9 +387,6 @@
     {
       "type": "exercise",
       "title": "The word for news",
-      "fr": {
-        "title": "Le mot « nouvelle »"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -541,9 +395,6 @@
           "lex:exp-30"
         ],
         "prompt": "Find the word that means \"news\".",
-        "fr": {
-          "prompt": "Trouvez le mot qui veut dire « nouvelle »."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "أخبار الصباح: البلدية تفتتح حديقة جديدة",
@@ -563,24 +414,6 @@
               }
             ],
             "explanation": "أخبار is the plural of خبر, a piece of news: أخبار الصباح, the morning news.",
-            "fr": {
-              "prompt": "Quel mot veut dire « les nouvelles » ?",
-              "explanation": "أخبار est le pluriel de خبر, une nouvelle : أخبار الصباح, les nouvelles du matin.",
-              "options": [
-                {
-                  "label": "أخبار — akhbār, les nouvelles",
-                  "correct": true
-                },
-                {
-                  "label": "الصباح — aṣ-ṣabāḥ, le matin",
-                  "correct": false
-                },
-                {
-                  "label": "حديقة — ḥadīqa, un parc",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "lex:exp-30"
             ]
@@ -603,24 +436,6 @@
               }
             ],
             "explanation": "عَنِ النَّبَإِ الْعَظِيمِ, ʿani n-nabaʾi l-ʿaẓīmi, \"About the great news\" (78:2, Sahih International). نبأ is a weightier word for news than خبر; a news agency is still a وكالة أنباء, with its plural.",
-            "fr": {
-              "prompt": "La sourate an-Nabaʾ s'ouvre comme un titre : une question, puis la nouvelle. Quel mot y veut dire « nouvelle » ?",
-              "explanation": "عَنِ النَّبَإِ الْعَظِيمِ, ʿani n-nabaʾi l-ʿaẓīmi, « sur la grande nouvelle ». نبأ est un mot plus fort que خبر ; une agence de presse reste une وكالة أنباء, avec son pluriel.",
-              "options": [
-                {
-                  "label": "النَّبَإِ — an-nabaʾ, la nouvelle",
-                  "correct": true
-                },
-                {
-                  "label": "يَتَسَاءَلُونَ — yatasāʾalūna, ils s'interrogent",
-                  "correct": false
-                },
-                {
-                  "label": "الْعَظِيمِ — al-ʿaẓīm, la grande",
-                  "correct": false
-                }
-              ]
-            },
             "audioText": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ ۝ الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ ۝ كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ",
             "objectIds": [
               "lex:wor-30"
@@ -644,24 +459,6 @@
               }
             ],
             "explanation": "أخبار is the plural of خبر, a piece of news: أخبار الصباح, the morning news.",
-            "fr": {
-              "prompt": "Quel mot veut dire « les nouvelles » ?",
-              "explanation": "أخبار est le pluriel de خبر, une nouvelle : أخبار الصباح, les nouvelles du matin.",
-              "options": [
-                {
-                  "label": "أخبار — akhbār, les nouvelles",
-                  "correct": true
-                },
-                {
-                  "label": "الصباح — aṣ-ṣabāḥ, le matin",
-                  "correct": false
-                },
-                {
-                  "label": "حديقة — ḥadīqa, un parc",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "lex:exp-30"
             ]
@@ -672,9 +469,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "مسابقة للقراءة في مدارس المدينة",
@@ -695,25 +489,7 @@
           ],
           "explanation": "مسابقة, musābaqa, is a competition, and للقراءة, li-l-qirāʾa, \"in reading\". مدارس is the plural of مدرسة.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qu'annonce le titre ?",
-            "explanation": "مسابقة, musābaqa, c'est un concours, et للقراءة, li-l-qirāʾa, « de lecture ». مدارس est le pluriel de مدرسة.",
-            "options": [
-              {
-                "label": "Un concours de lecture dans les écoles de la ville",
-                "correct": true
-              },
-              {
-                "label": "Une nouvelle école dans la ville",
-                "correct": false
-              },
-              {
-                "label": "Un cours de lecture à la bibliothèque",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "فريق المدينة يفوز بثلاثة أهداف",
@@ -734,25 +510,7 @@
           ],
           "explanation": "يفوز, yafūzu, is the present of فاز, \"to win\", and a headline uses it for news that has just happened. بثلاثة أهداف, by three goals.",
           "_objectId": "lex:nws-17",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "L'équipe de la ville a-t-elle gagné ?",
-            "explanation": "يفوز, yafūzu, est le présent de فاز, « gagner », et un titre l'emploie pour une nouvelle qui vient d'arriver. بثلاثة أهداف, par trois buts.",
-            "options": [
-              {
-                "label": "Oui : le titre annonce la victoire.",
-                "correct": true
-              },
-              {
-                "label": "Non : le match a lieu demain.",
-                "correct": false
-              },
-              {
-                "label": "Non : l'équipe a perdu par trois buts.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "A headline opens with a maṣdar, such as افتتاح. How do you read it?",
@@ -772,25 +530,7 @@
           ],
           "explanation": "A maṣdar names the action, so a headline that opens with one reports that it happened: افتتاح مكتبة, a library has opened. An order would use the command form, and a plan would need سـ or سوف.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Un titre commence par un maṣdar, comme افتتاح. Comment le lire ?",
-            "explanation": "Un maṣdar nomme l'action : un titre qui commence par un maṣdar annonce qu'elle a eu lieu. افتتاح مكتبة, une bibliothèque a ouvert. Un ordre emploierait l'impératif, et un projet demanderait سـ ou سوف.",
-            "options": [
-              {
-                "label": "Comme un événement : « X a ouvert »",
-                "correct": true
-              },
-              {
-                "label": "Comme un ordre : « Ouvrez X ! »",
-                "correct": false
-              },
-              {
-                "label": "Comme un projet : « X ouvrira »",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -798,12 +538,7 @@
       "type": "complete",
       "title": "Headlines, read",
       "message": "You read headlines bare: a maṣdar names the event, a present verb reports what has just happened, and a colon joins two facts. Next: the first sentence of a report.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Des titres, lus",
-        "message": "Vous avez lu des titres sans signes : un maṣdar nomme l'événement, un verbe au présent annonce ce qui vient d'arriver, et deux-points relient deux faits. Ensuite : la première phrase d'un article.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }
