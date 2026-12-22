@@ -42,7 +42,7 @@
         "After قال comes إنّ; after the others comes أنّ: قال المدير إن المكتبة مفتوحة, but أكد المدير أن الدخول مجاني. In print both lose their shadda, so look at the hamza: under the alif (إن) after قال, on top (أن) after the others. Both are sisters of إنّ (b1-u7): read aloud, the noun after them takes a fatḥa.",
         "وفقا لـ, wafqan li-, \"according to\", names a source without a verb: وفقا للبلدية، الحديقة مفتوحة. And و + the verb carries the report on: وأضاف, \"and he added\", is the same speaker again.",
         "What a source says is their claim. The report tells you that it was said, not that it is true.",
-        "In Sūrat an-Naml the hoopoe comes back with a report and says where it comes from: \"I have come to you from Saba' with sure news\" (27:22). Sulaymān does not take it on trust: \"We will see whether you have told the truth\" (27:27)."
+        "In Sūrat an-Naml the hoopoe comes back with a report and says where it comes from: \"I have come to you from Sheba with certain news\" (27:22, Sahih International). Sulaymān (Solomon) does not take it on trust: \"We will see whether you were truthful or were of the liars\" (27:27, Sahih International)."
       ],
       "fr": {
         "title": "Qui le dit ?",
@@ -114,13 +114,13 @@
         {
           "arabic": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
           "translit": "fa-makatha ghayra baʿīdin fa-qāla aḥaṭtu bi-mā lam tuḥiṭ bihi wa-jiʾtuka min sabaʾin bi-nabaʾin yaqīnin",
-          "english": "Qur'an 27:22: He stayed not long, then said: I have learned what you have not learned, and I have come to you from Saba' with sure news.",
+          "english": "But he [i.e., the hoopoe] stayed not long and said, \"I have encompassed [in knowledge] that which you have not encompassed, and I have come to you from Sheba with certain news. (Qur'an 27:22, an-Naml, Sahih International)",
           "emphasisTag": "quranic"
         },
         {
           "arabic": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
           "translit": "qāla sa-nanẓuru a-ṣadaqta am kunta mina l-kādhibīna",
-          "english": "Qur'an 27:27: He said: We will see whether you have told the truth or are one of the liars.",
+          "english": "[Solomon] said, \"We will see whether you were truthful or were of the liars. (Qur'an 27:27, an-Naml, Sahih International)",
           "emphasisTag": "quranic"
         }
       ]
@@ -441,7 +441,7 @@
             "prompt": "The hoopoe brings Sulaymān a report. What does he say about where it comes from?",
             "options": [
               {
-                "label": "It comes from Saba', and it is sure.",
+                "label": "It comes from Sheba (Sabaʾ), and it is certain.",
                 "correct": true
               },
               {
@@ -453,7 +453,7 @@
                 "correct": false
               }
             ],
-            "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, \"I have come to you from Saba' with sure news\": he names where the news comes from (مِنْ سَبَإٍ) and how sure it is (يَقِينٍ). لَمْ تُحِطْ, \"you have not learned\", is the jussive of a hollow verb (b2-u2, b2-u3).",
+            "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, \"and I have come to you from Sheba with certain news\" (Sahih International): he names where the news comes from (مِنْ سَبَإٍ) and how sure it is (يَقِينٍ). لَمْ تُحِطْ, \"you have not encompassed\", is the jussive of a hollow verb (b2-u2, b2-u3).",
             "fr": {
               "prompt": "La huppe apporte une nouvelle à Sulaymān. Que dit-elle de sa provenance ?",
               "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, « je t'apporte de Sabaʾ une nouvelle sûre » : elle dit d'où vient la nouvelle (مِنْ سَبَإٍ) et à quel point elle est sûre (يَقِينٍ). لَمْ تُحِطْ, « tu n'as pas appris », est le jussif d'un verbe creux (b2-u2, b2-u3).",
@@ -494,7 +494,7 @@
                 "correct": false
               }
             ],
-            "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"we will see whether you have told the truth or are one of the liars\": a report is checked before it is believed. سَنَنْظُرُ has the سَـ of the future (b1-u5).",
+            "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"We will see whether you were truthful or were of the liars\" (Sahih International): a report is checked before it is believed. سَنَنْظُرُ has the سَـ of the future (b1-u5).",
             "fr": {
               "prompt": "Que dit Sulaymān qu'il va faire de la nouvelle de la huppe ?",
               "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, « nous allons voir si tu as dit vrai ou si tu es parmi les menteurs » : une nouvelle se vérifie avant d'être crue. سَنَنْظُرُ porte le سَـ du futur (b1-u5).",

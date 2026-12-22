@@ -97,6 +97,7 @@ Content quality, new texts / dialogues / audio / exercises / explanations / asse
 5. **Buildless runtime.** The shipped app keeps zero runtime dependencies and zero runtime fetches. Dev-time tooling (the `tools/*.js` compilers) is fine and expected.
 6. **The Master Standards workflow** — Plan (scope doc, hold for approval) → Branch → Draft PR → QA (live browser trace) → merge only on explicit approval — applies to every milestone.
 7. **Milestone vs. layer vs. operation.** A *milestone* ships a bounded deliverable. A *layer* (AI tutor) sits on top of finished milestones. An *operation* (content, quality) runs forever. Don't scope one as another.
+8. **Source and gloss provenance (all content).** Every string is written from the app's leveled lexicon or a licensed source, and the user verifies each batch before merge. Verse glosses come from the quran.com Sahih International translation (translation 20), quoted word for word. Every other English gloss is authored and checked by the user before it is added to the lexicon.
 
 ## Explicitly deferred
 

@@ -130,7 +130,7 @@ Both belong to those units' own expansions.
 There is no pack for B2:
 - Every string is authored from the app's leveled lexicon and **verified by the user** before merge, as in B13–B16.
 - Every Qurʾānic quotation is **checked by the user**, and none is built until checked.
-- English glosses of verses are **original literal working glosses**, never a published translation.
+- English glosses of verses are **Sahih International** (quran.com translation 20), quoted word for word, fetched through quran.ai and credited after the verse reference. This replaces the original working glosses this doc first planned: CLAUDE.md's content provenance rule, added by #109 on 2026-12-22, applies to every milestone. The working glosses in §4.1 are kept only as a guide to meaning; what ships is Sahih International.
 - Verses are shown **whole as cited**, in reading items, choice prompts and transcripts only. They are never cut into `build` tiles, gaps, `order` items or `label` targets.
 - French stays provisional until M29.
 - The `reference/` PDFs are not a source for these units.
@@ -148,7 +148,7 @@ There is no pack for B2:
 
 ### 4.1 Verses (checked by the user, 2026-12-22)
 
-Each text below was fetched from quran.com's imlaei edition on 2026-12-22 and turned into the learner script by the rules above. The user checked all 11 on 2026-12-22. A build uses exactly these texts and glosses.
+Each text below was fetched from quran.com's imlaei edition on 2026-12-22 and turned into the learner script by the rules above. The user checked all 11 on 2026-12-22. A build uses exactly these Arabic texts, with the Sahih International English (§4).
 
 **B8.1 — `b2-u4` Reading the News**
 
@@ -544,6 +544,7 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
      - Built 2026-12-22. 19 words (`lex:nws-01`–`19`) and 36 texts: 13 headlines, three reports of three paragraphs (library, both tracks; park, general; Qur'an competition, Quranic), 10 reporting sentences, 2 leads for the lesson checks, and the two verses. Every news text has its bare `unvowelled` form.
      - `gr:news-headline` covers the lead too, keeping its id: "How a report opens: the headline and the lead". The lead's who and when questions are graded against the existing `gr:fail-maful` and `gr:maful-fihi`; where, what, and "which sentence comes first" against `gr:news-headline`. No object gets more than 4 graded answers in one lesson on one track.
      - Every news prompt is bare and silent, like b1-u4's, so the four lessons are on QA's silent list; reading items are heard after the reveal, and verses keep their marks and audio.
+     - Verse English is Sahih International (§4), fetched through quran.ai on 2026-12-22, for 78:1–5, 27:22 and 27:27, in the reading items, the explanations and the texts; the b2-u4 QA walk checks the credit. Where an answer or an explanation names the place, it says Sheba (Sabaʾ), as the translation does.
      - QA: the harness's match clicker now centres each tile before tapping it. Two-line headline tiles push the grid past the viewport, and the sticky nav took the click. Search's "In development" example moves off `b2-u4`, now taught: the a11y audit's surface searches "editorials", and the M24.1 planned-content check searches "essays" (C1's `c1-u2`).
    - **PR B:** `gr:fact-comment`; lessons 5–8 (with 49:6 and 18:13); the B8.1 search terms; the full QA walk.
 3. **B8.2 — `b2-u5`**, from `main` once B8.1's PR B has merged:
