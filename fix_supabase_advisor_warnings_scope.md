@@ -1,6 +1,6 @@
 # Fix Scope: Clear the Supabase Security Advisor's Function Warnings
 
-**Status:** Prepared and dry-run against the live project (rolled back). Draft PR held for merge approval. On approval the migration `m22_advisor_hardening` is applied to the live project, then the test and the advisor are re-run.
+**Status:** Done. Merged in PR #113 and applied to the live project on 2026-12-22 as migration `m22_advisor_hardening`. The test and the advisor were re-run afterwards (see Acceptance).
 
 Backend-only. No change to `index.html`, `content/` or the QA harness.
 
@@ -57,4 +57,4 @@ Results on the live project:
 
 - **Before the fix (as it is today):** `FAIL 1/6`. Checks 1, 2, 3 and 5 fail on the warnings, and check 4 is inconclusive because `PUBLIC` still has `EXECUTE`. Only check 6 passes.
 - **Dry run, with the migration's statements inside the test's transaction:** `PASS 6/6`. Afterwards the live grants and settings were unchanged and no test user remained.
-- **After the migration is applied:** the test must read `PASS 6/6`, and the advisor must no longer list lints 0028/0029 for `handle_new_user()` or 0011 for `set_updated_at()`.
+- **After the migration was applied:** the test read `PASS 6/6`. The advisor no longer lists lints 0028/0029 for `handle_new_user()` or 0011 for `set_updated_at()`. It lists only the two expected warnings: `delete_my_account()` (0029) and leaked password protection.
