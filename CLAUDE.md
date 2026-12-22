@@ -66,14 +66,18 @@ scope doc already exists or is expected first.
   The PR lists every flagged item and how it was resolved. The user steps
   in only when a check flags something or something is found wrong; there
   is no manual review of every string.
-- Verse meanings are never written, translated or reworded by AI. They are
-  quoted word for word from quran.com's published translations, fetched
-  through quran.ai and credited: Sahih International (translation 20) for
-  English, Hamidullah for French, al-Tafsīr al-Muyassar for Arabic. AI
-  checking covers only the app, lesson and gloss text around them, and
-  confirms each quoted meaning matches its source; it never produces or
-  replaces one.
+- Verse meanings are never written, translated, paraphrased or reworded by
+  AI. Each is quoted word for word from the named published translation on
+  quran.com, fetched through quran.ai and credited: Sahih International
+  (translation 20) for English, Hamidullah for French, al-Tafsīr
+  al-Muyassar for Arabic.
 - Canonical Quran text is fetched through quran.ai, not written from memory.
+- Verses go through the same AI-check pass, which replaces the user's
+  sign-off before a verse is built; there is no separate approval gate.
+  The pass checks that each verse's Arabic and meaning match their source
+  exactly, that its reference and credit are right, and that it is
+  formatted correctly, and flags any issue. It never produces or replaces
+  a verse meaning.
 
 ## Things that must never regress
 

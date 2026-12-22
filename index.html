@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Learn Arabic — Vocabulary Trainer</title>
-<meta name="description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes — with English and French translations.">
+<meta name="description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes.">
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f6b5c">
@@ -2161,7 +2161,6 @@
             <span class="done"><span class="dot">●</span> Quizzes &amp; games</span>
             <span class="done"><span class="dot">●</span> Student progress</span>
             <span class="done"><span class="dot">●</span> Spaced repetition</span>
-            <span class="done"><span class="dot">●</span> French support</span>
             <span class="done"><span class="dot">●</span> Dark mode</span>
             <span class="done"><span class="dot">●</span> Mobile-friendly design</span>
             <span class="done"><span class="dot">●</span> Platform navigation (Home, Learn, Alphabet, Vocabulary, Practice, Progress)</span>
@@ -6641,14 +6640,8 @@ function openSettings() {
     }));
     card.appendChild(empGroup);
 
-    const langGroup = document.createElement("div");
-    langGroup.className = "modal-pref-group";
-    langGroup.innerHTML =
-        `<span class="modal-pref-label">Interface Language</span>`
-        + `<div class="lang-switch"><button class="active" type="button">English</button>`
-        + `<button type="button" disabled>Français</button></div>`
-        + `<p class="modal-note">French interface is coming soon (M29). Lesson content already includes French where available.</p>`;
-    card.appendChild(langGroup);
+    // No language choice here while English is the only language (M29):
+    // French stays hidden until it is complete and live (M29.2).
 
     // M22.3 — accounts (behind a preview flag until M22.6).
     card.appendChild(buildAccountGroup());
