@@ -7453,7 +7453,19 @@ function authErrorText(err) {
                 : "Couldn’t reach the server. Check your connection and try again.";
         case "wrong-credentials": return "Wrong email or password.";
         case "email-taken": return "That email is already registered. Choose “Sign in” instead.";
-        case "weak-password": return /^password should/i.test(msg) ? msg : "That password is too short.";
+        case "weak-password": {
+            // Leaked-password protection (HaveIBeenPwned) adds "pwned" to
+            // weak_password.reasons and its own sentence, last, to msg. Keep
+            // Supabase's "Password should…" rules, and say the leak in our
+            // words (fix_leaked_password_message_scope.md).
+            const wp = err.data && err.data.weak_password;
+            const reasons = (wp && Array.isArray(wp.reasons)) ? wp.reasons : [];
+            const leaked = reasons.indexOf("pwned") !== -1 || /known to be weak/i.test(msg);
+            const rules = leaked ? msg.replace(/\s*Password is known to be weak[^.]*\./i, "").trim() : msg;
+            const ruleText = /^password should/i.test(rules) ? rules : "";
+            if (leaked) return (ruleText ? ruleText + " That password is also" : "That password is") + " on a list of passwords leaked in data breaches, so it isn’t safe to use. Choose a different one.";
+            return ruleText || "That password is too short.";
+        }
         // Supabase also answers email_address_invalid for example/test domains.
         case "bad-email": return "That email address can’t be used. Check it for typos, or use another one.";
         case "rate-limited": return "Too many attempts. Wait a few minutes, then try again.";
