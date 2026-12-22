@@ -1,0 +1,936 @@
+{
+  "id": "b2-news-unit-test",
+  "unitId": "b2-u4",
+  "curriculumLessonId": "b2-news-unit-test",
+  "title": "Unit Test — Reading the News",
+  "level": "B2",
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:news-headline",
+    "gr:reported-speech",
+    "gr:fact-comment",
+    "gr:fail-maful",
+    "gr:maful-fihi",
+    "gr:pointing-back",
+    "lex:nws-20",
+    "lex:nws-21",
+    "lex:nws-22",
+    "lex:nws-23",
+    "lex:nws-25",
+    "lex:nws-27",
+    "lex:nws-33",
+    "lex:lnk-02",
+    "txt:news-hl-new-school",
+    "txt:news-book-market-lead",
+    "txt:news-book-market-quote",
+    "txt:news-opinion-book-market"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test de l'unité — lire la presse"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The whole unit",
+      "body": [
+        "Twelve questions on the whole unit: headlines and leads, who said it, fact, claim and comment, how an article argues, and whole texts. One headline and one report are new to you.",
+        "Then a report to read, an article to follow, a gap to fill and a matching round. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "fr": {
+        "title": "Toute l'unité",
+        "body": [
+          "Douze questions sur toute l'unité : titres et chapeaux, qui l'a dit, fait, affirmation et commentaire, l'argumentation d'un article, et des textes entiers. Un titre et un article sont nouveaux pour vous.",
+          "Ensuite, un article à lire, une argumentation à suivre, un blanc à compléter et une série d'associations. Rien n'est bloqué : vos réponses vont dans votre file de révision, et ce que vous manquez reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "عنوان",
+        "مقال",
+        "رأي"
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test de l'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "افتتاح مدرسة جديدة في الحي",
+          "prompt": "What does the headline report?",
+          "options": [
+            {
+              "label": "A new school has opened in the neighbourhood.",
+              "correct": true
+            },
+            {
+              "label": "The neighbourhood school is closing.",
+              "correct": false
+            },
+            {
+              "label": "A new school will be built next year.",
+              "correct": false
+            }
+          ],
+          "explanation": "افتتاح, the maṣdar, names the event: a new school (مدرسة جديدة) has opened in the neighbourhood (في الحي).",
+          "_objectId": "gr:news-headline",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Qu'annonce le titre ?",
+            "explanation": "افتتاح, le maṣdar, nomme l'événement : une nouvelle école (مدرسة جديدة) a ouvert dans le quartier (في الحي).",
+            "options": [
+              {
+                "label": "Une nouvelle école a ouvert dans le quartier.",
+                "correct": true
+              },
+              {
+                "label": "L'école du quartier ferme.",
+                "correct": false
+              },
+              {
+                "label": "Une nouvelle école sera construite l'an prochain.",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
+          "prompt": "Who held the book market?",
+          "options": [
+            {
+              "label": "The city council",
+              "correct": true
+            },
+            {
+              "label": "The market's manager",
+              "correct": false
+            },
+            {
+              "label": "The city park",
+              "correct": false
+            }
+          ],
+          "explanation": "نظمت, then its doer: البلدية, the city council. The park is where it was held.",
+          "_objectId": "gr:fail-maful",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Qui a organisé le marché aux livres ?",
+            "explanation": "نظمت, puis son auteur : البلدية, la municipalité. Le parc, c'est le lieu.",
+            "options": [
+              {
+                "label": "La municipalité",
+                "correct": true
+              },
+              {
+                "label": "Le responsable du marché",
+                "correct": false
+              },
+              {
+                "label": "Le parc de la ville",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
+          "prompt": "When was it held?",
+          "options": [
+            {
+              "label": "On Friday",
+              "correct": true
+            },
+            {
+              "label": "Every month",
+              "correct": false
+            },
+            {
+              "label": "On Sunday",
+              "correct": false
+            }
+          ],
+          "explanation": "يوم الجمعة, yawma l-jumuʿati, \"on Friday\": the time word straight after the doer. \"Every month\" is what the manager says about the future.",
+          "_objectId": "gr:maful-fihi",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Quand a-t-il eu lieu ?",
+            "explanation": "يوم الجمعة, yawma l-jumuʿati, « vendredi » : le mot de temps juste après l'auteur. « Chaque mois », c'est ce que dit le responsable pour la suite.",
+            "options": [
+              {
+                "label": "Vendredi",
+                "correct": true
+              },
+              {
+                "label": "Chaque mois",
+                "correct": false
+              },
+              {
+                "label": "Dimanche",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
+          "prompt": "Where was the market?",
+          "options": [
+            {
+              "label": "In the city park",
+              "correct": true
+            },
+            {
+              "label": "In the library",
+              "correct": false
+            },
+            {
+              "label": "In a school",
+              "correct": false
+            }
+          ],
+          "explanation": "في حديقة المدينة, fī ḥadīqati l-madīnati, \"in the city park\". للكتب القديمة, for old books, says what was sold.",
+          "_objectId": "gr:news-headline",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Où était le marché ?",
+            "explanation": "في حديقة المدينة, fī ḥadīqati l-madīnati, « dans le parc de la ville ». للكتب القديمة, de vieux livres, dit ce qu'on y vendait.",
+            "options": [
+              {
+                "label": "Dans le parc de la ville",
+                "correct": true
+              },
+              {
+                "label": "À la bibliothèque",
+                "correct": false
+              },
+              {
+                "label": "Dans une école",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "وقال مدير السوق إن الكتب رخيصة، وأضاف أن السوق ستقام كل شهر.",
+          "prompt": "Who says the market will be held every month?",
+          "options": [
+            {
+              "label": "The market's manager",
+              "correct": true
+            },
+            {
+              "label": "The city council",
+              "correct": false
+            },
+            {
+              "label": "The reporter",
+              "correct": false
+            }
+          ],
+          "explanation": "وقال مدير السوق إن…, then وأضاف أن…: أضاف names no new doer, so the same speaker, the manager, is making a second point.",
+          "_objectId": "gr:reported-speech",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Qui dit que le marché aura lieu chaque mois ?",
+            "explanation": "وقال مدير السوق إن…, puis وأضاف أن… : أضاف ne nomme pas de nouvel auteur, c'est donc le même, le responsable, qui ajoute un second point.",
+            "options": [
+              {
+                "label": "Le responsable du marché",
+                "correct": true
+              },
+              {
+                "label": "La municipalité",
+                "correct": false
+              },
+              {
+                "label": "Le journaliste",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "Which sentence is written correctly?",
+          "options": [
+            {
+              "label": "أشار المدير إلى أن الكتب رخيصة",
+              "correct": true
+            },
+            {
+              "label": "أشار المدير إلى إن الكتب رخيصة",
+              "correct": false
+            },
+            {
+              "label": "قال المدير أن الكتب رخيصة",
+              "correct": false
+            }
+          ],
+          "explanation": "أشار إلى takes أنّ, with the hamza on top; قال takes إنّ, with the hamza under the alif. So أشار المدير إلى أن…, but قال المدير إن….",
+          "_objectId": "gr:reported-speech",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Quelle phrase est écrite correctement ?",
+            "explanation": "أشار إلى prend أنّ, avec la hamza dessus ; قال prend إنّ, avec la hamza sous l'alif. Donc أشار المدير إلى أن…, mais قال المدير إن….",
+            "options": [
+              {
+                "label": "أشار المدير إلى أن الكتب رخيصة",
+                "correct": true
+              },
+              {
+                "label": "أشار المدير إلى إن الكتب رخيصة",
+                "correct": false
+              },
+              {
+                "label": "قال المدير أن الكتب رخيصة",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "يبدو أن الناس يحبون الكتب القديمة.",
+          "prompt": "Fact, claim or comment?",
+          "options": [
+            {
+              "label": "A fact: a reader could check it",
+              "correct": false
+            },
+            {
+              "label": "A claim: a source says it",
+              "correct": false
+            },
+            {
+              "label": "A comment: the writer's own view",
+              "correct": true
+            }
+          ],
+          "explanation": "يبدو أن, \"it seems that\": the writer's guess, so a comment. No source is named, and nothing here could be checked.",
+          "_objectId": "gr:fact-comment",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Fait, affirmation ou commentaire ?",
+            "explanation": "يبدو أن, « il semble que » : une supposition de l'auteur, donc un commentaire. Aucune source n'est nommée, et rien ici ne peut se vérifier.",
+            "options": [
+              {
+                "label": "Un fait : on peut le vérifier",
+                "correct": false
+              },
+              {
+                "label": "Une affirmation : une source le dit",
+                "correct": false
+              },
+              {
+                "label": "Un commentaire : l'avis de l'auteur",
+                "correct": true
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "وقال مدير السوق إن الكتب رخيصة، وأضاف أن السوق ستقام كل شهر.",
+          "prompt": "The manager says the books are cheap. In this report, is that a fact, a claim or a comment?",
+          "options": [
+            {
+              "label": "A fact: a reader could check it",
+              "correct": false
+            },
+            {
+              "label": "A claim: a source says it",
+              "correct": true
+            },
+            {
+              "label": "A comment: the writer's own view",
+              "correct": false
+            }
+          ],
+          "explanation": "قال مدير السوق إن…: the manager says so, and the report passes it on. It is his claim, not a fact the reporter has checked.",
+          "_objectId": "gr:fact-comment",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Le responsable dit que les livres sont bon marché. Dans cet article, est-ce un fait, une affirmation ou un commentaire ?",
+            "explanation": "قال مدير السوق إن… : le responsable le dit, et l'article le rapporte. C'est son affirmation, pas un fait vérifié par le journaliste.",
+            "options": [
+              {
+                "label": "Un fait : on peut le vérifier",
+                "correct": false
+              },
+              {
+                "label": "Une affirmation : une source le dit",
+                "correct": true
+              },
+              {
+                "label": "Un commentaire : l'avis de l'auteur",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "Which of these marks a comment?",
+          "options": [
+            {
+              "label": "في رأيي",
+              "correct": true
+            },
+            {
+              "label": "وفقا لـ",
+              "correct": false
+            },
+            {
+              "label": "يوم الجمعة",
+              "correct": false
+            }
+          ],
+          "explanation": "في رأيي, \"in my opinion\", marks the writer's own view. وفقا لـ names a source's claim, and يوم الجمعة is a fact, a day.",
+          "_objectId": "lex:nws-27",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Lequel marque un commentaire ?",
+            "explanation": "في رأيي, « à mon avis », marque l'avis de l'auteur. وفقا لـ nomme l'affirmation d'une source, et يوم الجمعة est un fait, un jour.",
+            "options": [
+              {
+                "label": "في رأيي",
+                "correct": true
+              },
+              {
+                "label": "وفقا لـ",
+                "correct": false
+              },
+              {
+                "label": "يوم الجمعة",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "نظم مسجد الحي يوم الجمعة الماضي مسابقة لحفظ القرآن الكريم، شارك فيها أربعون طالبا وطالبة.",
+          "prompt": "In شارك فيها, what does ـها point back to?",
+          "options": [
+            {
+              "label": "The competition (مسابقة)",
+              "correct": true
+            },
+            {
+              "label": "The mosque (مسجد)",
+              "correct": false
+            },
+            {
+              "label": "Friday",
+              "correct": false
+            }
+          ],
+          "explanation": "ـها is feminine, and مسابقة is the feminine noun before it: forty boys and girls took part in the competition. مسجد is masculine.",
+          "_objectId": "gr:pointing-back",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Dans شارك فيها, à quoi renvoie ـها ?",
+            "explanation": "ـها est féminin, et مسابقة est le nom féminin qui le précède : quarante élèves ont participé au concours. مسجد est masculin.",
+            "options": [
+              {
+                "label": "Le concours (مسابقة)",
+                "correct": true
+              },
+              {
+                "label": "La mosquée (مسجد)",
+                "correct": false
+              },
+              {
+                "label": "Vendredi",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "In an opinion article, what does مثلا bring in?",
+          "options": [
+            {
+              "label": "An example that shows a reason at work",
+              "correct": true
+            },
+            {
+              "label": "The writer's position",
+              "correct": false
+            },
+            {
+              "label": "The conclusion",
+              "correct": false
+            }
+          ],
+          "explanation": "مثلا, \"for example\", brings in an example: a detail that supports a reason. The position comes with أرى أن, the conclusion with لذلك.",
+          "_objectId": "lex:nws-33",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Dans un article d'opinion, qu'introduit مثلا ?",
+            "explanation": "مثلا, « par exemple », introduit un exemple : un détail qui soutient une raison. La position vient avec أرى أن, la conclusion avec لذلك.",
+            "options": [
+              {
+                "label": "Un exemple qui montre une raison à l'œuvre",
+                "correct": true
+              },
+              {
+                "label": "La position de l'auteur",
+                "correct": false
+              },
+              {
+                "label": "La conclusion",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "Which word brings in an article's conclusion?",
+          "options": [
+            {
+              "label": "لذلك",
+              "correct": true
+            },
+            {
+              "label": "أولا",
+              "correct": false
+            },
+            {
+              "label": "صحيح أن",
+              "correct": false
+            }
+          ],
+          "explanation": "لذلك, \"so, for that reason\", draws the conclusion. أولا brings in the first reason, and صحيح أن grants the other side a point.",
+          "_objectId": "lex:lnk-02",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Quel mot introduit la conclusion d'un article ?",
+            "explanation": "لذلك, « c'est pourquoi », tire la conclusion. أولا introduit la première raison, et صحيح أن accorde un point à l'autre camp.",
+            "options": [
+              {
+                "label": "لذلك",
+                "correct": true
+              },
+              {
+                "label": "أولا",
+                "correct": false
+              },
+              {
+                "label": "صحيح أن",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Read a report",
+      "fr": {
+        "title": "Lisez un article"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:news-headline"
+        ],
+        "prompt": "Read the report, then answer from it.",
+        "fr": {
+          "prompt": "Lisez l'article, puis répondez d'après lui."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "أعلنت البلدية مساء اليوم أن مدارس المدينة ستكون مغلقة غدا بسبب الأمطار الغزيرة. وتفتح المدارس أبوابها من جديد يوم الأحد.",
+            "prompt": "Why are the schools closed tomorrow, and when do they open again?",
+            "options": [
+              {
+                "label": "Because of the heavy rain; they open again on Sunday.",
+                "correct": true
+              },
+              {
+                "label": "Because of the holidays; they open again on Sunday.",
+                "correct": false
+              },
+              {
+                "label": "Because of the heavy rain; they open again next month.",
+                "correct": false
+              }
+            ],
+            "explanation": "بسبب الأمطار الغزيرة, \"because of the heavy rain\", in the lead; the last paragraph adds يوم الأحد, Sunday.",
+            "fr": {
+              "prompt": "Pourquoi les écoles sont-elles fermées demain, et quand rouvrent-elles ?",
+              "explanation": "بسبب الأمطار الغزيرة, « à cause des fortes pluies », dans le chapeau ; le dernier paragraphe ajoute يوم الأحد, dimanche.",
+              "options": [
+                {
+                  "label": "À cause des fortes pluies ; elles rouvrent dimanche.",
+                  "correct": true
+                },
+                {
+                  "label": "À cause des vacances ; elles rouvrent dimanche.",
+                  "correct": false
+                },
+                {
+                  "label": "À cause des fortes pluies ; elles rouvrent le mois prochain.",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:news-headline"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+            "prompt": "Which word tells the believers what to do with the news?",
+            "options": [
+              {
+                "label": "فَتَبَيَّنُوا — investigate",
+                "correct": true
+              },
+              {
+                "label": "جَاءَكُمْ — comes to you",
+                "correct": false
+              },
+              {
+                "label": "نَادِمِينَ — regretful",
+                "correct": false
+              }
+            ],
+            "explanation": "فَتَبَيَّنُوا, \"investigate\" (Sahih International): the فَـ brings in what to do once the condition is met (إِنْ جَاءَكُمْ, \"if there comes to you\"). نَادِمِينَ, \"regretful\", is what happens to those who don't.",
+            "fr": {
+              "prompt": "Quel mot dit aux croyants que faire de la nouvelle ?",
+              "explanation": "فَتَبَيَّنُوا, « vérifiez » : le فَـ introduit ce qu'il faut faire une fois la condition remplie (إِنْ جَاءَكُمْ, « si vous vient »). نَادِمِينَ, « pleins de regrets », c'est ce qui arrive à ceux qui ne vérifient pas.",
+              "options": [
+                {
+                  "label": "فَتَبَيَّنُوا — vérifiez",
+                  "correct": true
+                },
+                {
+                  "label": "جَاءَكُمْ — vous vient",
+                  "correct": false
+                },
+                {
+                  "label": "نَادِمِينَ — pleins de regrets",
+                  "correct": false
+                }
+              ]
+            },
+            "audioText": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "افتتح مسجد الحي يوم السبت حلقة جديدة للتجويد، حضرها عشرون طالبا وطالبة. وقال معلم الحلقة إن الدروس تبدأ بعد صلاة العصر، وأكد أن الحلقة مفتوحة للجميع.",
+            "prompt": "Who says the circle is open to everyone?",
+            "options": [
+              {
+                "label": "The circle's teacher",
+                "correct": true
+              },
+              {
+                "label": "The mosque's imam",
+                "correct": false
+              },
+              {
+                "label": "The reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وقال معلم الحلقة إن…, then وأكد أن…: the same speaker, the circle's teacher, stresses that it is open to everyone (للجميع).",
+            "fr": {
+              "prompt": "Qui dit que le cercle est ouvert à tous ?",
+              "explanation": "وقال معلم الحلقة إن…, puis وأكد أن… : la même personne, le professeur du cercle, affirme qu'il est ouvert à tous (للجميع).",
+              "options": [
+                {
+                  "label": "Le professeur du cercle",
+                  "correct": true
+                },
+                {
+                  "label": "L'imam de la mosquée",
+                  "correct": false
+                },
+                {
+                  "label": "Le journaliste",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Follow the argument",
+      "fr": {
+        "title": "Suivez l'argumentation"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:fact-comment"
+        ],
+        "prompt": "Read the whole article, then answer.",
+        "fr": {
+          "prompt": "Lisez tout l'article, puis répondez."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "prompt": "What is the writer's main point?",
+            "options": [
+              {
+                "label": "A paper book is better for study than a screen.",
+                "correct": true
+              },
+              {
+                "label": "A screen is lighter in the bag.",
+                "correct": false
+              },
+              {
+                "label": "The writer's brother reads every evening.",
+                "correct": false
+              }
+            ],
+            "explanation": "The position, with أرى أن, is the main point: the paper book is better for study. The screen's lightness is the other side, granted and answered, and the brother is an example.",
+            "fr": {
+              "prompt": "Quelle est l'idée principale de l'auteur ?",
+              "explanation": "La position, avec أرى أن, est l'idée principale : le livre papier est meilleur pour étudier. La légèreté de l'écran, c'est l'autre point de vue, reconnu puis réfuté, et le frère est un exemple.",
+              "options": [
+                {
+                  "label": "Le livre papier est meilleur que l'écran pour étudier.",
+                  "correct": true
+                },
+                {
+                  "label": "L'écran est plus léger dans le sac.",
+                  "correct": false
+                },
+                {
+                  "label": "Le frère de l'auteur lit tous les soirs.",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "يقام درس القرآن للأطفال الآن بعد صلاة العصر، وأرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب. أولا، يرجع كثير من الأطفال من المدرسة متأخرين. مثلا، يصل ابني إلى المسجد كل يوم بعد أن يبدأ الدرس. ثانيا، يصلي كثير من الآباء المغرب في المسجد، فيحضرون أولادهم معهم. صحيح أن الوقت بعد المغرب قصير في الشتاء، لكن ساعة واحدة تكفي للدرس. لذلك أقترح أن نجرب الوقت الجديد شهرا واحدا.",
+            "prompt": "What does the writer suggest?",
+            "options": [
+              {
+                "label": "Moving the children's class to after maghrib, for a month's trial",
+                "correct": true
+              },
+              {
+                "label": "Stopping the children's class in winter",
+                "correct": false
+              },
+              {
+                "label": "Moving the class to before ʿaṣr",
+                "correct": false
+              }
+            ],
+            "explanation": "أرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب, then the conclusion: أقترح أن نجرب الوقت الجديد شهرا واحدا, \"I suggest we try the new time for one month\". Winter is the other side, answered.",
+            "fr": {
+              "prompt": "Que propose l'auteur ?",
+              "explanation": "أرى أن الأفضل أن ننقله إلى ما بعد صلاة المغرب, puis la conclusion : أقترح أن نجرب الوقت الجديد شهرا واحدا, « je propose d'essayer le nouvel horaire pendant un mois ». L'hiver, c'est l'autre point de vue, réfuté.",
+              "options": [
+                {
+                  "label": "Déplacer le cours des enfants après le maghrib, à l'essai pendant un mois",
+                  "correct": true
+                },
+                {
+                  "label": "Arrêter le cours des enfants en hiver",
+                  "correct": false
+                },
+                {
+                  "label": "Avancer le cours avant le ʿaṣr",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "prompt": "What is the writer's main point?",
+            "options": [
+              {
+                "label": "A paper book is better for study than a screen.",
+                "correct": true
+              },
+              {
+                "label": "A screen is lighter in the bag.",
+                "correct": false
+              },
+              {
+                "label": "The writer's brother reads every evening.",
+                "correct": false
+              }
+            ],
+            "explanation": "The position, with أرى أن, is the main point: the paper book is better for study. The screen's lightness is the other side, granted and answered, and the brother is an example.",
+            "fr": {
+              "prompt": "Quelle est l'idée principale de l'auteur ?",
+              "explanation": "La position, avec أرى أن, est l'idée principale : le livre papier est meilleur pour étudier. La légèreté de l'écran, c'est l'autre point de vue, reconnu puis réfuté, et le frère est un exemple.",
+              "options": [
+                {
+                  "label": "Le livre papier est meilleur que l'écran pour étudier.",
+                  "correct": true
+                },
+                {
+                  "label": "L'écran est plus léger dans le sac.",
+                  "correct": false
+                },
+                {
+                  "label": "Le frère de l'auteur lit tous les soirs.",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "After the reporting verb",
+      "fr": {
+        "title": "Après le verbe de parole"
+      },
+      "exercise": {
+        "kind": "cloze",
+        "skill": "reading",
+        "objectId": "gr:reported-speech",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Choose the word that follows the reporting verb.",
+        "fr": {
+          "prompt": "Choisissez le mot qui suit le verbe de parole."
+        },
+        "variants": {
+          "general": {
+            "prompt": "“The market's manager stressed that the books are cheap.”",
+            "before": "أكد مدير السوق ",
+            "after": " الكتب رخيصة",
+            "options": [
+              "أن",
+              "إن",
+              "لأن"
+            ],
+            "answer": "أن",
+            "fr": {
+              "prompt": "« Le responsable du marché a affirmé que les livres sont bon marché. »"
+            }
+          },
+          "quranic": {
+            "prompt": "“The circle's teacher said the lessons start after the ʿaṣr prayer.”",
+            "before": "قال معلم الحلقة ",
+            "after": " الدروس تبدأ بعد صلاة العصر",
+            "options": [
+              "إن",
+              "أن",
+              "لأن"
+            ],
+            "answer": "إن",
+            "fr": {
+              "prompt": "« Le professeur du cercle a dit que les cours commencent après la prière du ʿaṣr. »"
+            }
+          },
+          "both": {
+            "prompt": "“The school's head said the competition was a success.”",
+            "before": "قال مدير المدرسة ",
+            "after": " المسابقة كانت ناجحة",
+            "options": [
+              "إن",
+              "أن",
+              "لأن"
+            ],
+            "answer": "إن",
+            "fr": {
+              "prompt": "« Le directeur de l'école a dit que le concours a été un succès. »"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "News words",
+      "fr": {
+        "title": "Les mots de la presse"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "lex:nws-21",
+          "lex:nws-22",
+          "lex:nws-20",
+          "lex:nws-25",
+          "lex:nws-23"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "fr": {
+          "prompt": "Associez chaque mot à son sens."
+        },
+        "pairs": [
+          {
+            "a": "مقال",
+            "b": "an article",
+            "objectId": "lex:nws-21"
+          },
+          {
+            "a": "مصدر",
+            "b": "a source",
+            "objectId": "lex:nws-22"
+          },
+          {
+            "a": "رأي",
+            "b": "an opinion",
+            "objectId": "lex:nws-20"
+          },
+          {
+            "a": "جائزة",
+            "b": "a prize",
+            "objectId": "lex:nws-25"
+          },
+          {
+            "a": "عدد",
+            "b": "a number, how many",
+            "objectId": "lex:nws-23"
+          }
+        ]
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit complete",
+      "message": "You can read the news as it is printed: the event in its headline, the main facts in its lead, who said what, a fact from a claim and a comment, an article's argument, and a whole text. Anything you missed comes back in review.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Unité terminée",
+        "message": "Vous savez lire la presse telle qu'elle est imprimée : l'événement dans le titre, l'essentiel dans le chapeau, qui a dit quoi, un fait d'une affirmation et d'un commentaire, l'argumentation d'un article et un texte entier. Ce que vous avez manqué reviendra en révision.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

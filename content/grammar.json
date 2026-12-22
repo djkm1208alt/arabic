@@ -2003,5 +2003,35 @@
       "gr:inna-sisters",
       "gr:news-headline"
     ]
+  },
+  {
+    "id": "gr:fact-comment",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Fact, claim or comment (الْخَبَرُ وَالرَّأْيُ)",
+    "rule": "Fact → something a reader could check: what happened, who did it, a place, a day, a number (اِفْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً جَدِيدَةً صَبَاحَ أَمْسِ). Claim → what a source says, brought in by a reporting verb or وَفْقًا لِـ (قَالَ الْمُدِيرُ إِنَّ الدُّخُولَ مَجَّانِيٌّ): the report tells you it was said, not that it is true. Comment → the writer's own view, marked by فِي رَأْيِي, أَعْتَقِدُ أَنَّ, أَرَى أَنَّ, يَبْدُو أَنَّ, مِنَ الْمُهِمِّ أَنْ, يَجِبُ أَنْ or لِلْأَسَفِ, or built on a judging word such as رَائِع (فِي رَأْيِي، الْمَكْتَبَةُ الْجَدِيدَةُ مَشْرُوعٌ رَائِعٌ). A report keeps to facts and claims; an opinion article adds comment, and argues: a position (أَرَى أَنَّ), reasons (أَوَّلًا، ثَانِيًا), an example (مَثَلًا), the other side (صَحِيحٌ أَنَّ… لٰكِنَّ…) and a conclusion (لِذَلِكَ). لِلْأَسَفِ can sit on a fact: the fact stays, and the word adds the writer's feeling.",
+    "examples": [
+      "txt:news-library-lead",
+      "txt:news-stressed-free",
+      "txt:news-opinion-library-wonderful",
+      "txt:news-opinion-children-love",
+      "txt:news-opinion-every-neighbourhood",
+      "txt:news-paper-position",
+      "txt:news-paper-other-side",
+      "txt:quran-hujurat-6-check"
+    ],
+    "commonErrors": [
+      "Taking a quotation as proof of what it says: قَالَ الْمُدِيرُ إِنَّ… tells you he said it, not that it is so.",
+      "Reading يَبْدُو أَنَّ as a fact: it is the writer's guess.",
+      "Taking an example for a reason: مَثَلًا shows a reason at work; it does not add one.",
+      "Reading the other side as the writer's view: after صَحِيحٌ أَنَّ comes the point granted, and after لٰكِنَّ the writer's answer."
+    ],
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
   }
 ]

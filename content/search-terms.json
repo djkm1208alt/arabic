@@ -185,5 +185,20 @@
     "id": "st:conditional",
     "terms": ["if", "conditional", "condition"],
     "targets": ["gr:conditional"]
+  },
+  {
+    "id": "st:news",
+    "terms": ["news", "headline", "newspaper", "news article", "report", "journalism"],
+    "targets": ["gr:news-headline", "b2-news-headlines", "b2-news-lead"]
+  },
+  {
+    "id": "st:reported-speech",
+    "terms": ["reported speech", "indirect speech", "according to", "quote", "quotation"],
+    "targets": ["gr:reported-speech"]
+  },
+  {
+    "id": "st:fact-opinion",
+    "terms": ["fact", "opinion", "fact or opinion", "bias", "comment"],
+    "targets": ["gr:fact-comment"]
   }
 ]

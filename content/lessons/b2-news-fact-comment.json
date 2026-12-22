@@ -1,0 +1,770 @@
+{
+  "id": "b2-news-fact-comment",
+  "unitId": "b2-u4",
+  "curriculumLessonId": "b2-news-fact-comment",
+  "title": "Fact, Claim or Comment",
+  "level": "B2",
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:fact-comment",
+    "gr:reported-speech",
+    "lex:nws-12",
+    "lex:nws-20",
+    "lex:nws-27",
+    "lex:nws-28",
+    "lex:nws-29",
+    "lex:nws-30",
+    "lex:nws-31",
+    "lex:nws-32",
+    "lex:wrk-10",
+    "txt:news-opinion-library-wonderful",
+    "txt:news-opinion-children-love",
+    "txt:news-opinion-every-neighbourhood",
+    "txt:news-opinion-park-important",
+    "txt:news-park-far-sadly",
+    "txt:news-opinion-contest-every-child",
+    "txt:news-opinion-circle-wonderful",
+    "txt:news-opinion-circle-adults",
+    "txt:news-said-contest-success",
+    "txt:quran-hujurat-6-check"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Fait, affirmation ou commentaire"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Three kinds of sentence",
+      "body": [
+        "A report and an opinion column can be about the same event, but they do different jobs. Each of their sentences is one of three kinds.",
+        "A fact is something a reader could check: what happened, who did it, a place, a day, a number. افتتحت البلدية مكتبة جديدة صباح أمس, \"the council opened a new library yesterday morning\", is a fact.",
+        "A claim is what a source says, brought in by قال, أكد or وفقا لـ (lesson 3). قال المدير إن الدخول مجاني tells you the director said so: it is reported, not proven.",
+        "A comment is the writer's own view. Look for its markers: في رأيي (in my opinion), أعتقد أن (I think that), يبدو أن (it seems that), من المهم أن (it is important that), يجب أن (should) and للأسف (unfortunately); or for a judging word such as رائع (wonderful). A report keeps to facts and claims; an opinion column adds comments.",
+        "The Qur'an tells the believers to check news before acting on it: \"O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful\" (49:6, Sahih International)."
+      ],
+      "fr": {
+        "title": "Trois sortes de phrases",
+        "body": [
+          "Un article et une chronique peuvent parler du même événement, mais ils ne font pas le même travail. Chacune de leurs phrases est de l'une de trois sortes.",
+          "Un fait, c'est ce qu'un lecteur pourrait vérifier : ce qui s'est passé, qui l'a fait, un lieu, un jour, un nombre. افتتحت البلدية مكتبة جديدة صباح أمس, « la municipalité a inauguré hier matin une nouvelle bibliothèque », est un fait.",
+          "Une affirmation, c'est ce que dit une source, introduite par قال, أكد ou وفقا لـ (leçon 3). قال المدير إن الدخول مجاني vous dit que le directeur l'a dit : c'est rapporté, pas prouvé.",
+          "Un commentaire, c'est l'avis de l'auteur. Cherchez ses marques : في رأيي (à mon avis), أعتقد أن (je crois que), يبدو أن (il semble que), من المهم أن (il est important que), يجب أن (il faut que) et للأسف (malheureusement) ; ou un mot qui juge, comme رائع (formidable). Un article s'en tient aux faits et aux affirmations ; une chronique y ajoute des commentaires.",
+          "Le Coran demande aux croyants de vérifier une nouvelle avant d'agir : فَتَبَيَّنُوا, « vérifiez » (49:6)."
+        ]
+      },
+      "previewSymbols": [
+        "في رأيي",
+        "يبدو أن",
+        "قال إن"
+      ]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read a report and a column",
+      "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
+      "fr": {
+        "title": "Lisez un article et une chronique",
+        "intro": "Lisez d'abord chaque ligne à voix haute, sans signes, telle que l'imprimé la donne. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter. Les versets sont donnés avec tous leurs signes, comme les imprime le muṣḥaf."
+      },
+      "items": [
+        {
+          "arabic": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب.",
+          "vowelled": "اِفْتَتَحَتِ الْبَلَدِيَّةُ صَبَاحَ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ فِي وَسَطِ الْمَدِينَةِ، فِيهَا أَكْثَرُ مِنْ أَلْفِ كِتَابٍ.",
+          "translit": "iftataḥati l-baladiyyatu ṣabāḥa amsi maktabatan jadīdatan li-l-aṭfāli fī wasaṭi l-madīnati, fīhā aktharu min alfi kitābin.",
+          "english": "From the report, a fact: Yesterday morning the city council opened a new children's library in the city centre, with more than a thousand books.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
+          "vowelled": "وَقَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً، وَأَضَافَ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
+          "translit": "wa-qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan, wa-aḍāfa anna d-dukhūla majjāniyyun.",
+          "english": "From the report, a claim: The library's director said the library is open every day from nine in the morning to five in the evening, and added that entry is free.",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "في رأيي، المكتبة الجديدة مشروع رائع للمدينة.",
+          "vowelled": "فِي رَأْيِي، الْمَكْتَبَةُ الْجَدِيدَةُ مَشْرُوعٌ رَائِعٌ لِلْمَدِينَةِ.",
+          "translit": "fī raʾyī, al-maktabatu l-jadīdatu mashrūʿun rāʾiʿun li-l-madīnati.",
+          "english": "From the column, a comment: In my opinion, the new library is a wonderful project for the city. (في رأيي and the judging word رائع)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "يبدو أن الأطفال يحبون المكتبة الجديدة كثيرا.",
+          "vowelled": "يَبْدُو أَنَّ الْأَطْفَالَ يُحِبُّونَ الْمَكْتَبَةَ الْجَدِيدَةَ كَثِيرًا.",
+          "translit": "yabdū anna l-aṭfāla yuḥibbūna l-maktabata l-jadīdata kathīran.",
+          "english": "A comment: It seems that the children love the new library very much. (يبدو أن: a guess)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "يجب أن تفتتح البلدية مكتبة مثلها في كل حي.",
+          "vowelled": "يَجِبُ أَنْ تَفْتَتِحَ الْبَلَدِيَّةُ مَكْتَبَةً مِثْلَهَا فِي كُلِّ حَيٍّ.",
+          "translit": "yajibu an taftatiḥa l-baladiyyatu maktabatan mithlahā fī kulli ḥayyin.",
+          "english": "A comment: The city council should open a library like it in every neighbourhood. (يجب أن: what the writer wants done)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أعتقد أن الحديقة الجديدة مهمة للأطفال والكبار.",
+          "vowelled": "أَعْتَقِدُ أَنَّ الْحَدِيقَةَ الْجَدِيدَةَ مُهِمَّةٌ لِلْأَطْفَالِ وَالْكِبَارِ.",
+          "translit": "aʿtaqidu anna l-ḥadīqata l-jadīdata muhimmatun li-l-aṭfāli wa-l-kibāri.",
+          "english": "A comment: I think the new park is important for children and adults. (أعتقد أن)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "للأسف، الحديقة بعيدة عن وسط المدينة.",
+          "vowelled": "لِلْأَسَفِ، الْحَدِيقَةُ بَعِيدَةٌ عَنْ وَسَطِ الْمَدِينَةِ.",
+          "translit": "li-l-asafi, al-ḥadīqatu baʿīdatun ʿan wasaṭi l-madīnati.",
+          "english": "A fact, with the writer's feeling on it: Unfortunately, the park is far from the city centre. (للأسف)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وقال إمام المسجد إن المسابقة تقام كل عام في شهر رمضان، وأشار إلى أن عدد المشاركين يزيد كل سنة.",
+          "vowelled": "وَقَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ فِي شَهْرِ رَمَضَانَ، وَأَشَارَ إِلَى أَنَّ عَدَدَ الْمُشَارِكِينَ يَزِيدُ كُلَّ سَنَةٍ.",
+          "translit": "wa-qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin fī shahri ramaḍāna, wa-ashāra ilā anna ʿadada l-mushārikīna yazīdu kulla sanatin.",
+          "english": "From the report, a claim: The mosque's imam said the competition is held every year in Ramadan, and pointed out that the number taking part grows every year.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "من المهم أن يشارك كل أطفال الحي في المسابقة.",
+          "vowelled": "مِنَ الْمُهِمِّ أَنْ يُشَارِكَ كُلُّ أَطْفَالِ الْحَيِّ فِي الْمُسَابَقَةِ.",
+          "translit": "mina l-muhimmi an yushārika kullu aṭfāli l-ḥayyi fī l-musābaqati.",
+          "english": "A comment: It is important that all the neighbourhood's children take part in the competition. (من المهم أن)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "في رأيي، حلقة التجويد الجديدة مشروع رائع للحي.",
+          "vowelled": "فِي رَأْيِي، حَلْقَةُ التَّجْوِيدِ الْجَدِيدَةُ مَشْرُوعٌ رَائِعٌ لِلْحَيِّ.",
+          "translit": "fī raʾyī, ḥalqatu t-tajwīdi l-jadīdatu mashrūʿun rāʾiʿun li-l-ḥayyi.",
+          "english": "A comment: In my opinion, the new tajwīd circle is a wonderful project for the neighbourhood. (في رأيي and رائع)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "يجب أن يفتتح المسجد حلقة للكبار أيضا.",
+          "vowelled": "يَجِبُ أَنْ يَفْتَتِحَ الْمَسْجِدُ حَلْقَةً لِلْكِبَارِ أَيْضًا.",
+          "translit": "yajibu an yaftatiḥa l-masjidu ḥalqatan li-l-kibāri ayḍan.",
+          "english": "A comment: The mosque should open a circle for adults too. (يجب أن)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+          "translit": "yā ayyuhā lladhīna āmanū in jāʾakum fāsiqun bi-nabaʾin fa-tabayyanū an tuṣībū qawman bi-jahālatin fa-tuṣbiḥū ʿalā mā faʿaltum nādimīna",
+          "english": "O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful. (Qur'an 49:6, al-Ḥujurāt, Sahih International)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The writer's view",
+      "fr": {
+        "title": "L'avis de l'auteur"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:fact-comment"
+        ],
+        "prompt": "Read the sentence. Is it a fact, a claim or a comment?",
+        "fr": {
+          "prompt": "Lisez la phrase. Est-ce un fait, une affirmation ou un commentaire ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "أعتقد أن الحديقة الجديدة مهمة للأطفال والكبار.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": false
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": true
+              }
+            ],
+            "explanation": "أعتقد أن, aʿtaqidu anna, \"I think that\", marks the writer's own view: a comment. Whether the park is important is not something a reader could check.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "أعتقد أن, aʿtaqidu anna, « je crois que », marque l'avis de l'auteur : un commentaire. Qu'un parc soit important, un lecteur ne peut pas le vérifier.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": false
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": true
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "من المهم أن يشارك كل أطفال الحي في المسابقة.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": false
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": true
+              }
+            ],
+            "explanation": "من المهم أن, mina l-muhimmi an, \"it is important that\", gives the writer's view of what should happen: a comment.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "من المهم أن, mina l-muhimmi an, « il est important que », donne l'avis de l'auteur sur ce qui devrait se faire : un commentaire.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": false
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": true
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "في رأيي، المكتبة الجديدة مشروع رائع للمدينة.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": false
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": true
+              }
+            ],
+            "explanation": "في رأيي, fī raʾyī, \"in my opinion\", and the judging word رائع, rāʾiʿ, \"wonderful\": the writer's own view, a comment.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "في رأيي, fī raʾyī, « à mon avis », et le mot qui juge رائع, rāʾiʿ, « formidable » : l'avis de l'auteur, un commentaire.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": false
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": true
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What a source says",
+      "fr": {
+        "title": "Ce que dit une source"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:fact-comment"
+        ],
+        "prompt": "Read the sentence, then answer.",
+        "fr": {
+          "prompt": "Lisez la phrase, puis répondez."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "أشار المدير إلى أن الحديقة مفتوحة لكل الناس.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": false
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": true
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": false
+              }
+            ],
+            "explanation": "أشار المدير إلى أن…: the director says it. The report tells you he said so, not that it is true: a claim.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "أشار المدير إلى أن… : c'est le directeur qui le dit. L'article vous dit qu'il l'a dit, pas que c'est vrai : une affirmation.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": false
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": true
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+            "prompt": "What does the verse tell the believers to do when someone brings them news (نَبَأ)?",
+            "options": [
+              {
+                "label": "Investigate it before acting on it (فَتَبَيَّنُوا)",
+                "correct": true
+              },
+              {
+                "label": "Pass it on at once",
+                "correct": false
+              },
+              {
+                "label": "Act on it straight away",
+                "correct": false
+              }
+            ],
+            "explanation": "فَتَبَيَّنُوا, \"investigate\" (Sahih International): news is checked before it is acted on, \"lest you harm a people out of ignorance\". بِنَبَإٍ, \"with news\", is rendered \"with information\". إِنْ جَاءَكُمْ, \"if there comes to you\", is إِنْ + a past verb, a condition (b2-u2).",
+            "fr": {
+              "prompt": "Que demande le verset aux croyants quand on leur apporte une nouvelle (نَبَأ) ?",
+              "explanation": "فَتَبَيَّنُوا, « vérifiez » : une nouvelle se vérifie avant qu'on agisse, de peur de nuire à des gens par ignorance. إِنْ جَاءَكُمْ, « si vous vient », est إِنْ + un verbe au passé, une condition (b2-u2).",
+              "options": [
+                {
+                  "label": "La vérifier avant d'agir (فَتَبَيَّنُوا)",
+                  "correct": true
+                },
+                {
+                  "label": "La transmettre tout de suite",
+                  "correct": false
+                },
+                {
+                  "label": "Agir aussitôt",
+                  "correct": false
+                }
+              ]
+            },
+            "audioText": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "أكد المدير أن الدخول مجاني.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": false
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": true
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": false
+              }
+            ],
+            "explanation": "أكد المدير أن…: the director stresses it, so it is his claim. The report tells you he said it, not that entry is free.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "أكد المدير أن… : le directeur l'affirme, c'est donc son affirmation. L'article vous dit qu'il l'a dit, pas que l'entrée est gratuite.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": false
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": true
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What a reader could check",
+      "fr": {
+        "title": "Ce qu'un lecteur peut vérifier"
+      },
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:fact-comment"
+        ],
+        "prompt": "Read the sentence. Is it a fact, a claim or a comment?",
+        "fr": {
+          "prompt": "Lisez la phrase. Est-ce un fait, une affirmation ou un commentaire ?"
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": true
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": false
+              }
+            ],
+            "explanation": "What happened (افتتحت البلدية حديقة جديدة), a day (يوم الخميس) and a place (قريبة من الجامعة): a reader could check all of it. A fact.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "Ce qui s'est passé (افتتحت البلدية حديقة جديدة), un jour (يوم الخميس) et un lieu (قريبة من الجامعة) : un lecteur peut tout vérifier. Un fait.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": true
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "نظم مسجد الحي يوم الجمعة الماضي مسابقة لحفظ القرآن الكريم، شارك فيها أربعون طالبا وطالبة.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": true
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": false
+              }
+            ],
+            "explanation": "Who held it (مسجد الحي), when (يوم الجمعة الماضي), what (مسابقة لحفظ القرآن الكريم) and how many took part (أربعون): a reader could check all of it. A fact.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "Qui l'a organisé (مسجد الحي), quand (يوم الجمعة الماضي), quoi (مسابقة لحفظ القرآن الكريم) et combien y ont participé (أربعون) : un lecteur peut tout vérifier. Un fait.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": true
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب.",
+            "prompt": "Fact, claim or comment?",
+            "options": [
+              {
+                "label": "A fact: a reader could check it",
+                "correct": true
+              },
+              {
+                "label": "A claim: a source says it",
+                "correct": false
+              },
+              {
+                "label": "A comment: the writer's own view",
+                "correct": false
+              }
+            ],
+            "explanation": "What happened (افتتحت البلدية مكتبة جديدة), when (صباح أمس), where (في وسط المدينة) and a number (أكثر من ألف كتاب): a reader could check all of it. A fact.",
+            "fr": {
+              "prompt": "Fait, affirmation ou commentaire ?",
+              "explanation": "Ce qui s'est passé (افتتحت البلدية مكتبة جديدة), quand (صباح أمس), où (في وسط المدينة) et un nombre (أكثر من ألف كتاب) : un lecteur peut tout vérifier. Un fait.",
+              "options": [
+                {
+                  "label": "Un fait : on peut le vérifier",
+                  "correct": true
+                },
+                {
+                  "label": "Une affirmation : une source le dit",
+                  "correct": false
+                },
+                {
+                  "label": "Un commentaire : l'avis de l'auteur",
+                  "correct": false
+                }
+              ]
+            },
+            "objectIds": [
+              "gr:fact-comment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Markers",
+      "fr": {
+        "title": "Les marques"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "lex:nws-27",
+          "lex:nws-28",
+          "lex:nws-29",
+          "lex:nws-30",
+          "lex:nws-12"
+        ],
+        "prompt": "Match each word to what it signals.",
+        "fr": {
+          "prompt": "Associez chaque mot à ce qu'il signale."
+        },
+        "pairs": [
+          {
+            "a": "في رأيي",
+            "b": "in my opinion: the writer's view",
+            "objectId": "lex:nws-27"
+          },
+          {
+            "a": "يبدو أن",
+            "b": "it seems that: the writer's guess",
+            "objectId": "lex:nws-28"
+          },
+          {
+            "a": "يجب أن",
+            "b": "should: what the writer wants done",
+            "objectId": "lex:nws-29"
+          },
+          {
+            "a": "للأسف",
+            "b": "unfortunately: the writer's feeling",
+            "objectId": "lex:nws-30"
+          },
+          {
+            "a": "وفقا لـ",
+            "b": "according to: a source's claim",
+            "objectId": "lex:nws-12"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "fr": {
+        "title": "Vérification : 3 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "قال مدير المدرسة إن المسابقة كانت ناجحة.",
+          "prompt": "Fact, claim or comment?",
+          "options": [
+            {
+              "label": "A fact: a reader could check it",
+              "correct": false
+            },
+            {
+              "label": "A claim: a source says it",
+              "correct": true
+            },
+            {
+              "label": "A comment: the writer's own view",
+              "correct": false
+            }
+          ],
+          "explanation": "قال مدير المدرسة إن…: the head says the competition was a success. That is his claim; the report does not prove it.",
+          "_objectId": "gr:fact-comment",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Fait, affirmation ou commentaire ?",
+            "explanation": "قال مدير المدرسة إن… : le directeur dit que le concours a été un succès. C'est son affirmation ; l'article ne le prouve pas.",
+            "options": [
+              {
+                "label": "Un fait : on peut le vérifier",
+                "correct": false
+              },
+              {
+                "label": "Une affirmation : une source le dit",
+                "correct": true
+              },
+              {
+                "label": "Un commentaire : l'avis de l'auteur",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "للأسف، الحديقة بعيدة عن وسط المدينة.",
+          "prompt": "This sentence gives a fact. Which word adds the writer's feeling?",
+          "options": [
+            {
+              "label": "للأسف — unfortunately",
+              "correct": true
+            },
+            {
+              "label": "بعيدة — far",
+              "correct": false
+            },
+            {
+              "label": "وسط — centre",
+              "correct": false
+            }
+          ],
+          "explanation": "للأسف, li-l-asafi, \"unfortunately\": the writer is sorry about it. That the park is far from the centre is still a fact.",
+          "_objectId": "lex:nws-30",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Cette phrase donne un fait. Quel mot y ajoute le sentiment de l'auteur ?",
+            "explanation": "للأسف, li-l-asafi, « malheureusement » : l'auteur le regrette. Que le parc soit loin du centre reste un fait.",
+            "options": [
+              {
+                "label": "للأسف — malheureusement",
+                "correct": true
+              },
+              {
+                "label": "بعيدة — loin",
+                "correct": false
+              },
+              {
+                "label": "وسط — centre",
+                "correct": false
+              }
+            ]
+          }
+        },
+        {
+          "arabicPrompt": "يبدو أن الأطفال يحبون المكتبة الجديدة كثيرا.",
+          "prompt": "What does يبدو أن tell you?",
+          "options": [
+            {
+              "label": "The writer is guessing; it is not a checked fact.",
+              "correct": true
+            },
+            {
+              "label": "The children said so.",
+              "correct": false
+            },
+            {
+              "label": "The council counted the children.",
+              "correct": false
+            }
+          ],
+          "explanation": "يبدو أن, yabdū anna, \"it seems that\": the writer's guess, a comment. No source is named, and nothing was counted.",
+          "_objectId": "lex:nws-28",
+          "_skill": "reading",
+          "fr": {
+            "prompt": "Que vous dit يبدو أن ?",
+            "explanation": "يبدو أن, yabdū anna, « il semble que » : une supposition de l'auteur, un commentaire. Aucune source n'est nommée, et rien n'a été compté.",
+            "options": [
+              {
+                "label": "L'auteur suppose ; ce n'est pas un fait vérifié.",
+                "correct": true
+              },
+              {
+                "label": "Les enfants l'ont dit.",
+                "correct": false
+              },
+              {
+                "label": "La municipalité a compté les enfants.",
+                "correct": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "Facts, claims and comments, told apart",
+      "message": "A fact can be checked, a claim is what a source says, and a comment is the writer's view, marked by في رأيي, يبدو أن, يجب أن or a judging word. Next: how an article argues.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Faits, affirmations et commentaires, distingués",
+        "message": "Un fait se vérifie, une affirmation est ce que dit une source, et un commentaire est l'avis de l'auteur, marqué par في رأيي, يبدو أن, يجب أن ou un mot qui juge. Ensuite : comment un article argumente.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}
