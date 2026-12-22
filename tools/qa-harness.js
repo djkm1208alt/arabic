@@ -4083,6 +4083,23 @@ async function main() {
         await context.close();
     });
 
+    await check("M14.3: a flashcard's answer shows the English, and no French (French was dropped 2026-12-22)", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await page.click('.nav-btn[data-view="vocabulary"]');
+        await page.click("#showButton");
+        const r = await page.evaluate(() => {
+            const a = document.getElementById("answer");
+            return { hidden: a.classList.contains("hidden"), text: a.innerText, english: document.getElementById("englishWord").textContent,
+                     want: cards[currentCard].english, french: !!document.getElementById("frenchWord") };
+        });
+        assert(!r.hidden, "Show Answer didn't reveal the answer");
+        assert(r.english && r.english === r.want, `the answer's English is ${JSON.stringify(r.english)}, want ${JSON.stringify(r.want)}`);
+        assert(!r.french && !/french/i.test(r.text), `the flashcard answer still shows French: ${JSON.stringify(r.text)}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "flashcard answer");
+        await context.close();
+    });
+
     await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
         await seedThenGoto(page, m143Profile({ quizBest: 9 }));

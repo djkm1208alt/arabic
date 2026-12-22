@@ -393,6 +393,9 @@
     .answer {
         text-align: center;
         min-height: 92px;
+        display: flex;              /* one line (English) sits in the middle of the box */
+        flex-direction: column;
+        justify-content: center;
         margin: 0 auto 22px;
         padding: 16px 18px;
         border-radius: var(--radius-md);
@@ -1943,7 +1946,6 @@
 
                 <div class="answer hidden" id="answer">
                     <p><strong>English</strong> <span id="englishWord">book</span></p>
-                    <p><strong>French</strong> <span id="frenchWord">livre</span></p>
                     <div class="note" id="noteWrap" style="display:none;"><b>Note —</b> <span id="noteText"></span></div>
                 </div>
 
@@ -3957,7 +3959,6 @@ function lexemeToVocab(l) {
     if (l.plural) o.plural = { arabic: l.plural.ar, translit: l.plural.translit };
     if (l.example) o.example = { arabic: l.example.ar, english: l.example.en };
     if (l.notes) o.notes = l.notes;
-    if (l.fr) o.french = l.fr;
     return o;
 }
 
@@ -3966,7 +3967,7 @@ const vocabulary = LEXEMES.map(lexemeToVocab);
 /* One Flashcards / Quiz card per lexeme. `id` is the stable lexeme id
    (mastery is keyed by it — see loadProgress). */
 function lexemeToCard(l) {
-    const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en, french: l.fr || "" };
+    const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en };
     if (l.notes) c.note = l.notes;
     return c;
 }
@@ -9567,7 +9568,6 @@ function updateCard() {
     document.getElementById("arabicWord").textContent = card.arabic;
     document.getElementById("translit").textContent = card.translit;
     document.getElementById("englishWord").textContent = card.english;
-    document.getElementById("frenchWord").textContent = card.french;
     document.getElementById("catTag").textContent = topicLabel(card.category);
 
     const noteWrap = document.getElementById("noteWrap");
