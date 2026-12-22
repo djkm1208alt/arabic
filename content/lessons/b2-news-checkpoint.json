@@ -27,9 +27,6 @@
     "txt:news-imam-circle-asr"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Point d'étape — titres, chapeaux et sources"
-  },
   "steps": [
     {
       "type": "explain",
@@ -39,14 +36,6 @@
         "Headline: a maṣdar names the event (افتتاح), a present verb reports what has just happened, a colon joins two facts. Lead: the verb, then the doer, then when, what and where. Source: إن after قال; أن after أكد, أشار إلى and أضاف; and وفقا لـ.",
         "The checkpoint is 8 questions, then a report to read, a matching round and a gap to fill. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
       ],
-      "fr": {
-        "title": "Titre, chapeau, source",
-        "body": [
-          "Avant les faits et les commentaires, vérifiez les trois choses que vous savez maintenant trouver dans un article sans signes : l'événement dans le titre, l'essentiel dans la première phrase, et qui dit quoi.",
-          "Le titre : un maṣdar nomme l'événement (افتتاح), un verbe au présent annonce ce qui vient d'arriver, deux-points relient deux faits. Le chapeau : le verbe, puis l'auteur, puis quand, quoi et où. La source : إن après قال ; أن après أكد, أشار إلى et أضاف ; et وفقا لـ.",
-          "Le point d'étape comprend 8 questions, puis un article à lire, une série d'associations et un blanc à compléter. Rien n'est bloqué : vos réponses vont dans votre file de révision, et ce que vous manquez reviendra."
-        ]
-      },
       "previewSymbols": [
         "افتتاح",
         "قال إن",
@@ -56,9 +45,6 @@
     {
       "type": "quiz",
       "title": "Checkpoint: 8 questions",
-      "fr": {
-        "title": "Point d'étape : 8 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "افتتاح مكتبة جديدة في الجامعة",
@@ -79,25 +65,7 @@
           ],
           "explanation": "افتتاح, the maṣdar, names the event: a new library (مكتبة جديدة) has opened at the university (في الجامعة).",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qu'annonce le titre ?",
-            "explanation": "افتتاح, le maṣdar, nomme l'événement : une nouvelle bibliothèque (مكتبة جديدة) a ouvert à l'université (في الجامعة).",
-            "options": [
-              {
-                "label": "Une nouvelle bibliothèque a ouvert à l'université.",
-                "correct": true
-              },
-              {
-                "label": "L'université ferme sa bibliothèque.",
-                "correct": false
-              },
-              {
-                "label": "La bibliothèque va ouvrir une nouvelle université.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "فريق المدرسة يفوز بالمسابقة",
@@ -118,25 +86,7 @@
           ],
           "explanation": "يفوز, the present of فاز, reports a win that has just happened: بالمسابقة, the competition.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qu'annonce le titre ?",
-            "explanation": "يفوز, présent de فاز, annonce une victoire qui vient d'avoir lieu : بالمسابقة, le concours.",
-            "options": [
-              {
-                "label": "L'équipe de l'école a gagné le concours.",
-                "correct": true
-              },
-              {
-                "label": "L'équipe de l'école va participer au concours.",
-                "correct": false
-              },
-              {
-                "label": "L'équipe de l'école est en train de perdre le concours.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "أمطار غزيرة اليوم: المدارس مغلقة",
@@ -157,25 +107,7 @@
           ],
           "explanation": "اليوم, al-yawma, today. After the colon, the second fact: المدارس مغلقة, the schools are closed.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Que dit le titre ?",
-            "explanation": "اليوم, al-yawma, aujourd'hui. Après les deux-points, le second fait : المدارس مغلقة, les écoles sont fermées.",
-            "options": [
-              {
-                "label": "De fortes pluies aujourd'hui, et les écoles sont fermées.",
-                "correct": true
-              },
-              {
-                "label": "De fortes pluies demain, et les écoles sont ouvertes.",
-                "correct": false
-              },
-              {
-                "label": "Les écoles sont fermées pour les vacances.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
@@ -196,25 +128,7 @@
           ],
           "explanation": "نظمت, then its doer: الجامعة, the university. The forty students took part (شارك فيها).",
           "_objectId": "gr:fail-maful",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qui a organisé le concours d'écriture ?",
-            "explanation": "نظمت, puis son auteur : الجامعة, l'université. Les quarante étudiants y ont participé (شارك فيها).",
-            "options": [
-              {
-                "label": "L'université",
-                "correct": true
-              },
-              {
-                "label": "Quarante étudiants",
-                "correct": false
-              },
-              {
-                "label": "Un journal",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
@@ -235,25 +149,7 @@
           ],
           "explanation": "يوم الاثنين, yawma l-ithnayni, \"on Monday\": the time word straight after the doer.",
           "_objectId": "gr:maful-fihi",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quand a-t-il eu lieu ?",
-            "explanation": "يوم الاثنين, yawma l-ithnayni, « lundi » : le mot de temps juste après l'auteur.",
-            "options": [
-              {
-                "label": "Lundi",
-                "correct": true
-              },
-              {
-                "label": "Dimanche",
-                "correct": false
-              },
-              {
-                "label": "Chaque mois",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "قال المدير إن الطلاب قرؤوا كتبا كثيرة.",
@@ -274,25 +170,7 @@
           ],
           "explanation": "قال المدير إن…: the director says it. The students are what he talks about (إن الطلاب…).",
           "_objectId": "gr:reported-speech",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qui dit que les élèves ont lu beaucoup de livres ?",
-            "explanation": "قال المدير إن… : c'est le directeur qui le dit. Les élèves sont ce dont il parle (إن الطلاب…).",
-            "options": [
-              {
-                "label": "Le directeur",
-                "correct": true
-              },
-              {
-                "label": "Les élèves",
-                "correct": false
-              },
-              {
-                "label": "Le journaliste",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "Which sentence is written correctly?",
@@ -312,25 +190,7 @@
           ],
           "explanation": "أكد takes أنّ, with the hamza on top; قال takes إنّ, with the hamza under the alif. So أكد المدير أن الدخول مجاني, but قال المدير إن الدخول مجاني.",
           "_objectId": "gr:reported-speech",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quelle phrase est écrite correctement ?",
-            "explanation": "أكد prend أنّ, avec la hamza dessus ; قال prend إنّ, avec la hamza sous l'alif. Donc أكد المدير أن الدخول مجاني, mais قال المدير إن الدخول مجاني.",
-            "options": [
-              {
-                "label": "أكد المدير أن الدخول مجاني",
-                "correct": true
-              },
-              {
-                "label": "أكد المدير إن الدخول مجاني",
-                "correct": false
-              },
-              {
-                "label": "قال المدير أن الدخول مجاني",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
@@ -351,34 +211,13 @@
           ],
           "explanation": "وفقا لـ, \"according to\", names the source: the city council. It does not say the reporter has checked it.",
           "_objectId": "lex:nws-12",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Que vous dit وفقا للبلدية ?",
-            "explanation": "وفقا لـ, « selon », nomme la source : la municipalité. Cela ne dit pas que le journaliste a vérifié.",
-            "options": [
-              {
-                "label": "D'où vient l'information",
-                "correct": true
-              },
-              {
-                "label": "Quand le parc ouvre",
-                "correct": false
-              },
-              {
-                "label": "Que le journaliste l'a vérifiée",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
     {
       "type": "exercise",
       "title": "Read a report",
-      "fr": {
-        "title": "Lisez un article"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -387,9 +226,6 @@
           "gr:news-headline"
         ],
         "prompt": "Read the report, then answer from it.",
-        "fr": {
-          "prompt": "Lisez l'article, puis répondez d'après lui."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة. وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
@@ -409,24 +245,6 @@
               }
             ],
             "explanation": "The lead gives both: افتتحت البلدية يوم الخميس حديقة جديدة, a new park, on Thursday. \"Every day\" is not in this report's lead.",
-            "fr": {
-              "prompt": "Qu'a ouvert la municipalité, et quand ?",
-              "explanation": "Le chapeau donne les deux : افتتحت البلدية يوم الخميس حديقة جديدة, un nouveau parc, jeudi. « Tous les jours » n'est pas dans le chapeau.",
-              "options": [
-                {
-                  "label": "Un parc, jeudi",
-                  "correct": true
-                },
-                {
-                  "label": "Une bibliothèque, jeudi",
-                  "correct": false
-                },
-                {
-                  "label": "Un parc, tous les jours",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -449,24 +267,6 @@
               }
             ],
             "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"We will see whether you were truthful or were of the liars\" (Sahih International). A report is checked before it is believed.",
-            "fr": {
-              "prompt": "Que fait Sulaymān de la nouvelle de la huppe ?",
-              "explanation": "سَنَنْظُرُ, « nous allons voir » : أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, si tu as dit vrai ou si tu es parmi les menteurs. Une nouvelle se vérifie avant d'être crue.",
-              "options": [
-                {
-                  "label": "Il va vérifier si elle est vraie.",
-                  "correct": true
-                },
-                {
-                  "label": "Il la croit tout de suite.",
-                  "correct": false
-                },
-                {
-                  "label": "Il la renvoie à Sabaʾ.",
-                  "correct": false
-                }
-              ]
-            },
             "audioText": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
             "objectIds": [
               "gr:reported-speech"
@@ -490,24 +290,6 @@
               }
             ],
             "explanation": "The lead's doer is البلدية, the council. The quotation, وقال مدير المكتبة… وأضاف أن الدخول مجاني, is the director's.",
-            "fr": {
-              "prompt": "Qui a ouvert la bibliothèque, et qui dit que l'entrée est gratuite ?",
-              "explanation": "L'auteur dans le chapeau est البلدية, la municipalité. La citation, وقال مدير المكتبة… وأضاف أن الدخول مجاني, est celle du directeur.",
-              "options": [
-                {
-                  "label": "La municipalité l'a ouverte ; son directeur dit que l'entrée est gratuite.",
-                  "correct": true
-                },
-                {
-                  "label": "Le directeur l'a ouverte ; la municipalité dit que l'entrée est gratuite.",
-                  "correct": false
-                },
-                {
-                  "label": "La municipalité l'a ouverte ; le journaliste dit que l'entrée est gratuite.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -518,9 +300,6 @@
     {
       "type": "exercise",
       "title": "News words",
-      "fr": {
-        "title": "Les mots de la presse"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -532,9 +311,6 @@
           "lex:nws-05"
         ],
         "prompt": "Match each word to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot à son sens."
-        },
         "pairs": [
           {
             "a": "عنوان",
@@ -567,9 +343,6 @@
     {
       "type": "exercise",
       "title": "After the reporting verb",
-      "fr": {
-        "title": "Après le verbe de parole"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "reading",
@@ -578,9 +351,6 @@
           "gr:reported-speech"
         ],
         "prompt": "Choose the word that follows the reporting verb.",
-        "fr": {
-          "prompt": "Choisissez le mot qui suit le verbe de parole."
-        },
         "variants": {
           "general": {
             "prompt": "“The director pointed out that the park is open to everyone.”",
@@ -591,10 +361,7 @@
               "إن",
               "لأن"
             ],
-            "answer": "أن",
-            "fr": {
-              "prompt": "« Le directeur a signalé que le parc est ouvert à tous. »"
-            }
+            "answer": "أن"
           },
           "quranic": {
             "prompt": "“The imam said the circle starts after ʿaṣr.”",
@@ -605,10 +372,7 @@
               "أن",
               "لأن"
             ],
-            "answer": "إن",
-            "fr": {
-              "prompt": "« L'imam a dit que le cercle commence après le ʿaṣr. »"
-            }
+            "answer": "إن"
           },
           "both": {
             "prompt": "“The director added that the library gives lessons on Saturdays.”",
@@ -619,10 +383,7 @@
               "إن",
               "لأن"
             ],
-            "answer": "أن",
-            "fr": {
-              "prompt": "« Le directeur a ajouté que la bibliothèque donne des cours le samedi. »"
-            }
+            "answer": "أن"
           }
         }
       }
@@ -631,12 +392,7 @@
       "type": "complete",
       "title": "Checkpoint done",
       "message": "Headlines, leads and sources: you can find all three in a bare report, and anything you missed comes back in review.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Point d'étape terminé",
-        "message": "Titres, chapeaux et sources : vous savez trouver les trois dans un article sans signes, et ce que vous avez manqué reviendra en révision.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

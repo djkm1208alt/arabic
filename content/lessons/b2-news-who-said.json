@@ -30,9 +30,6 @@
     "txt:quran-naml-27-check"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Qui l'a dit : قَالَ إِنَّ, أَكَّدَ أَنَّ"
-  },
   "steps": [
     {
       "type": "explain",
@@ -44,16 +41,6 @@
         "What a source says is their claim. The report tells you that it was said, not that it is true.",
         "In Sūrat an-Naml the hoopoe comes back with a report and says where it comes from: \"I have come to you from Sheba with certain news\" (27:22, Sahih International). Sulaymān (Solomon) does not take it on trust: \"We will see whether you were truthful or were of the liars\" (27:27, Sahih International)."
       ],
-      "fr": {
-        "title": "Qui le dit ?",
-        "body": [
-          "Un article distingue ce qui s'est passé et qui le dit. La source vient avec un verbe de parole : قال, qāla, a dit ; أكد, akkada, a affirmé ; أشار إلى, ashāra ilā, a signalé ; أضاف, aḍāfa, a ajouté.",
-          "Après قال vient إنّ ; après les autres vient أنّ : قال المدير إن المكتبة مفتوحة, mais أكد المدير أن الدخول مجاني. À l'imprimé, les deux perdent leur shadda : regardez la hamza, sous l'alif (إن) après قال, dessus (أن) après les autres. Toutes deux font partie de إنّ et ses sœurs (b1-u7) : à voix haute, le nom qui suit prend une fatḥa.",
-          "وفقا لـ, wafqan li-, « selon », nomme une source sans verbe : وفقا للبلدية، الحديقة مفتوحة. Et و + le verbe fait suivre l'article : وأضاف, « et il a ajouté », c'est encore la même personne.",
-          "Ce que dit une source est son affirmation. L'article vous dit que cela a été dit, pas que c'est vrai.",
-          "Dans la sourate an-Naml, la huppe revient avec une nouvelle et dit d'où elle vient : « Je t'apporte de Sabaʾ une nouvelle sûre » (27:22). Sulaymān ne la croit pas sur parole : « Nous allons voir si tu as dit vrai » (27:27)."
-        ]
-      },
       "previewSymbols": [
         "قال إن",
         "أكد أن",
@@ -64,10 +51,6 @@
       "type": "reading-practice",
       "title": "Read who said what",
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
-      "fr": {
-        "title": "Lisez qui a dit quoi",
-        "intro": "Lisez d'abord chaque ligne à voix haute, sans signes, telle que l'imprimé la donne. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter. Les versets sont donnés avec tous leurs signes, comme les imprime le muṣḥaf."
-      },
       "items": [
         {
           "arabic": "قال مدير المكتبة إن المكتبة مفتوحة كل يوم.",
@@ -128,9 +111,6 @@
     {
       "type": "exercise",
       "title": "إن or أن?",
-      "fr": {
-        "title": "إن ou أن ?"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "reading",
@@ -139,9 +119,6 @@
           "gr:reported-speech"
         ],
         "prompt": "Choose the word that follows the reporting verb.",
-        "fr": {
-          "prompt": "Choisissez le mot qui suit le verbe de parole."
-        },
         "variants": {
           "general": {
             "prompt": "“The director stressed that entry is free.” Choose the word after أكد.",
@@ -152,10 +129,7 @@
               "إن",
               "إلى"
             ],
-            "answer": "أن",
-            "fr": {
-              "prompt": "« Le directeur a affirmé que l'entrée est gratuite. » Choisissez le mot après أكد."
-            }
+            "answer": "أن"
           },
           "quranic": {
             "prompt": "“The mosque's imam said the competition is held every year.” Choose the word after قال.",
@@ -166,10 +140,7 @@
               "أن",
               "إلى"
             ],
-            "answer": "إن",
-            "fr": {
-              "prompt": "« L'imam de la mosquée a dit que le concours a lieu chaque année. » Choisissez le mot après قال."
-            }
+            "answer": "إن"
           },
           "both": {
             "prompt": "“The library's director said the library is open every day.” Choose the word after قال.",
@@ -180,10 +151,7 @@
               "أن",
               "إلى"
             ],
-            "answer": "إن",
-            "fr": {
-              "prompt": "« Le directeur de la bibliothèque a dit que la bibliothèque est ouverte tous les jours. » Choisissez le mot après قال."
-            }
+            "answer": "إن"
           }
         }
       }
@@ -191,9 +159,6 @@
     {
       "type": "exercise",
       "title": "Who says so?",
-      "fr": {
-        "title": "Qui le dit ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -202,9 +167,6 @@
           "gr:reported-speech"
         ],
         "prompt": "Read the paragraph, then find the speaker.",
-        "fr": {
-          "prompt": "Lisez le paragraphe, puis trouvez qui parle."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
@@ -224,24 +186,6 @@
               }
             ],
             "explanation": "وقال مدير الحديقة إن…, then وأكد أن…: أكد names no new doer, so it is the same speaker, the park's director. The report tells you he said it.",
-            "fr": {
-              "prompt": "Qui dit que l'entrée est gratuite ?",
-              "explanation": "وقال مدير الحديقة إن…, puis وأكد أن… : أكد ne nomme pas de nouvel auteur, c'est donc la même personne, le directeur du parc. L'article vous dit qu'il l'a dit.",
-              "options": [
-                {
-                  "label": "Le directeur du parc",
-                  "correct": true
-                },
-                {
-                  "label": "Le journaliste",
-                  "correct": false
-                },
-                {
-                  "label": "La municipalité",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -264,24 +208,6 @@
               }
             ],
             "explanation": "وقال إمام المسجد إن…, then وأشار إلى أن…: the same speaker, the imam, carries on. عدد المشاركين, the number of those taking part.",
-            "fr": {
-              "prompt": "Qui dit que le nombre de participants augmente chaque année ?",
-              "explanation": "وقال إمام المسجد إن…, puis وأشار إلى أن… : la même personne, l'imam, continue. عدد المشاركين, le nombre de participants.",
-              "options": [
-                {
-                  "label": "L'imam de la mosquée",
-                  "correct": true
-                },
-                {
-                  "label": "Le journaliste",
-                  "correct": false
-                },
-                {
-                  "label": "Les gagnants",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -304,24 +230,6 @@
               }
             ],
             "explanation": "وقال مدير المكتبة إن…, then وأضاف أن…: أضاف, \"he added\", keeps the same speaker, the director.",
-            "fr": {
-              "prompt": "Qui dit que l'entrée est gratuite ?",
-              "explanation": "وقال مدير المكتبة إن…, puis وأضاف أن… : أضاف, « il a ajouté », garde la même personne, le directeur.",
-              "options": [
-                {
-                  "label": "Le directeur de la bibliothèque",
-                  "correct": true
-                },
-                {
-                  "label": "La municipalité",
-                  "correct": false
-                },
-                {
-                  "label": "Le journaliste",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -332,9 +240,6 @@
     {
       "type": "exercise",
       "title": "Reporting words",
-      "fr": {
-        "title": "Les mots pour rapporter"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -346,9 +251,6 @@
           "lex:nws-12"
         ],
         "prompt": "Match each reporting word to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot à son sens."
-        },
         "pairs": [
           {
             "a": "قال",
@@ -381,9 +283,6 @@
     {
       "type": "exercise",
       "title": "Where does it come from?",
-      "fr": {
-        "title": "D'où cela vient-il ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -392,9 +291,6 @@
           "gr:reported-speech"
         ],
         "prompt": "Find the source of the information.",
-        "fr": {
-          "prompt": "Trouvez la source de l'information."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
@@ -414,24 +310,6 @@
               }
             ],
             "explanation": "وفقا للبلدية, wafqan li-l-baladiyyati, \"according to the city council\": the council is the source, named without a verb.",
-            "fr": {
-              "prompt": "Qui est la source de cette information ?",
-              "explanation": "وفقا للبلدية, wafqan li-l-baladiyyati, « selon la municipalité » : la municipalité est la source, nommée sans verbe.",
-              "options": [
-                {
-                  "label": "La municipalité",
-                  "correct": true
-                },
-                {
-                  "label": "Le directeur du parc",
-                  "correct": false
-                },
-                {
-                  "label": "Le journaliste",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -454,24 +332,6 @@
               }
             ],
             "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, \"and I have come to you from Sheba with certain news\" (Sahih International): he names where the news comes from (مِنْ سَبَإٍ) and how sure it is (يَقِينٍ). لَمْ تُحِطْ, \"you have not encompassed\", is the jussive of a hollow verb (b2-u2, b2-u3).",
-            "fr": {
-              "prompt": "La huppe apporte une nouvelle à Sulaymān. Que dit-elle de sa provenance ?",
-              "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, « je t'apporte de Sabaʾ une nouvelle sûre » : elle dit d'où vient la nouvelle (مِنْ سَبَإٍ) et à quel point elle est sûre (يَقِينٍ). لَمْ تُحِطْ, « tu n'as pas appris », est le jussif d'un verbe creux (b2-u2, b2-u3).",
-              "options": [
-                {
-                  "label": "Elle vient de Sabaʾ, et elle est sûre.",
-                  "correct": true
-                },
-                {
-                  "label": "Elle l'a apprise de l'armée de Sulaymān.",
-                  "correct": false
-                },
-                {
-                  "label": "Elle ne le dit pas.",
-                  "correct": false
-                }
-              ]
-            },
             "audioText": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
             "objectIds": [
               "gr:reported-speech"
@@ -495,24 +355,6 @@
               }
             ],
             "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"We will see whether you were truthful or were of the liars\" (Sahih International): a report is checked before it is believed. سَنَنْظُرُ has the سَـ of the future (b1-u5).",
-            "fr": {
-              "prompt": "Que dit Sulaymān qu'il va faire de la nouvelle de la huppe ?",
-              "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, « nous allons voir si tu as dit vrai ou si tu es parmi les menteurs » : une nouvelle se vérifie avant d'être crue. سَنَنْظُرُ porte le سَـ du futur (b1-u5).",
-              "options": [
-                {
-                  "label": "Vérifier si elle est vraie",
-                  "correct": true
-                },
-                {
-                  "label": "La croire tout de suite",
-                  "correct": false
-                },
-                {
-                  "label": "La transmettre à d'autres",
-                  "correct": false
-                }
-              ]
-            },
             "audioText": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
             "objectIds": [
               "gr:reported-speech"
@@ -524,9 +366,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "أكد المدير … الدخول مجاني",
@@ -547,25 +386,7 @@
           ],
           "explanation": "After أكد, أشار إلى and أضاف comes أنّ, with the hamza on top. Only قال takes إنّ.",
           "_objectId": "gr:reported-speech",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quel mot va dans le blanc, après أكد, « il a affirmé » ?",
-            "explanation": "Après أكد, أشار إلى et أضاف vient أنّ, avec la hamza dessus. Seul قال prend إنّ.",
-            "options": [
-              {
-                "label": "أن",
-                "correct": true
-              },
-              {
-                "label": "إن",
-                "correct": false
-              },
-              {
-                "label": "لأن",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وأضاف المدير أن المكتبة تقدم دروسا يوم السبت.",
@@ -586,25 +407,7 @@
           ],
           "explanation": "أضاف, aḍāfa, \"he added\": the director goes on with a second point, here the Saturday lessons.",
           "_objectId": "lex:nws-11",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Que vous dit أضاف ici ?",
-            "explanation": "أضاف, aḍāfa, « il a ajouté » : le directeur continue avec un second point, ici les cours du samedi.",
-            "options": [
-              {
-                "label": "Le même directeur ajoute un second point.",
-                "correct": true
-              },
-              {
-                "label": "Une nouvelle personne parle.",
-                "correct": false
-              },
-              {
-                "label": "Le journaliste n'est pas d'accord avec le directeur.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وفقا للصحيفة، فاز فريق المدينة يوم السبت.",
@@ -625,25 +428,7 @@
           ],
           "explanation": "وفقا للصحيفة, wafqan li-ṣ-ṣaḥīfati, \"according to the newspaper\": the newspaper is the source.",
           "_objectId": "lex:nws-12",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qui dit que l'équipe de la ville a gagné ?",
-            "explanation": "وفقا للصحيفة, wafqan li-ṣ-ṣaḥīfati, « selon le journal » : le journal est la source.",
-            "options": [
-              {
-                "label": "Le journal",
-                "correct": true
-              },
-              {
-                "label": "L'équipe de la ville",
-                "correct": false
-              },
-              {
-                "label": "La municipalité",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -651,12 +436,7 @@
       "type": "complete",
       "title": "Sources, found",
       "message": "You found who said what: إن after قال, أن after أكد, أشار إلى and أضاف, and وفقا لـ for a source with no verb. Next: the checkpoint.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Des sources, trouvées",
-        "message": "Vous avez trouvé qui a dit quoi : إن après قال, أن après أكد, أشار إلى et أضاف, et وفقا لـ pour une source sans verbe. Ensuite : le point d'étape.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }
