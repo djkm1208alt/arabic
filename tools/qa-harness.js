@@ -782,7 +782,7 @@ async function main() {
                 const printHabit = reading.flatMap(({ id, s }) => s.items.filter(it => it.printHabit).map(() => id));
                 // Verse English is quoted from Sahih International and credited (CLAUDE.md, content provenance).
                 const uncredited = reading.flatMap(({ id, s }) => s.items
-                    .filter(it => /Qur'an \d+:\d+/.test(it.english || "") && !/Sahih International/.test(it.english))
+                    .filter(it => /Qur'an \d+\b/.test(it.english || "") && !/Sahih International/.test(it.english))
                     .map(it => `${id}: ${it.english.slice(0, 50)}`));
                 return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, printHabit, uncredited,
                     cpQuiz: quizLen("b1-unvowelled-checkpoint"), utQuiz: quizLen("b1-unvowelled-unit-test") };
