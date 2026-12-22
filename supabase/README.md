@@ -24,6 +24,10 @@ upsert (M22.4). Signed out, it makes no request at all.
 - `delete_my_account.sql` — M22.4 / D10: `delete_my_account()`, which
   deletes the caller's `auth.users` row and so all of their data. Apply
   after `sync.sql`. See "Account deletion (M22.4)" below.
+- `advisor_hardening.sql`: the security advisor clean-up for `schema.sql`'s
+  two trigger functions. It closes direct calls to `handle_new_user()` and
+  pins `set_updated_at()`'s search path. Apply after `schema.sql`. See
+  "Security advisor clean-up" below.
 - `functions/create-checkout-session/` — client-invoked Edge Function that
   starts a Stripe Checkout session.
 - `functions/stripe-webhook/` — Stripe-invoked Edge Function; the only
@@ -32,9 +36,9 @@ upsert (M22.4). Signed out, it makes no request at all.
   of Supabase's `auth` schema to prove `schema.sql`'s RLS policies against
   a plain local Postgres install. Never apply `testing/mock_auth.sql` to a
   real Supabase project — it already provides `auth.users`/`auth.uid()`.
-  `testing/sync_push_test.sql` and `testing/delete_my_account_test.sql`
-  are the exceptions: they are written to run against the live project
-  and roll themselves back.
+  `testing/sync_push_test.sql`, `testing/delete_my_account_test.sql` and
+  `testing/advisor_hardening_test.sql` are the exceptions: they are written
+  to run against the live project and roll themselves back.
 
 ## Applying the schema to a real project
 
@@ -261,4 +265,47 @@ statements in where the test's marker comment says, each as an
 
 ```
 DELETE_MY_ACCOUNT_TEST PASS 5/5 (all changes rolled back)
+```
+
+## Security advisor clean-up
+
+`advisor_hardening.sql` clears three of the Supabase security advisor's
+warnings without changing what any function does. Apply it as migration
+`m22_advisor_hardening`. See
+[../fix_supabase_advisor_warnings_scope.md](../fix_supabase_advisor_warnings_scope.md).
+
+- `handle_new_user()` (lints 0028 and 0029): the sign-up trigger that
+  creates a learner's `profiles` row. It runs as its owner (`security
+  definer`), and by default anyone could ask to call it through
+  `/rest/v1/rpc/handle_new_user`. Postgres already refused that call
+  ("trigger functions can only be called as triggers"). Now `PUBLIC`,
+  `anon` and `authenticated` lose `EXECUTE`, so it's a permission error
+  too. Postgres checks `EXECUTE` only when a trigger is created, not each
+  time it fires, so sign-up still creates the profile.
+- `set_updated_at()` (lint 0011): its search path is now empty. It only
+  calls `now()`, which is always found in `pg_catalog`.
+
+The advisor still flags `delete_my_account()` (lint 0029). That is intended:
+see "Account deletion (M22.4)" above.
+
+### Testing the clean-up
+
+`testing/advisor_hardening_test.sql` runs 6 checks:
+
+1. `handle_new_user()`'s settings and grants.
+2. `anon` is refused with `42501`.
+3. A signed-in user is refused with `42501`.
+4. A new `auth.users` row still gets its `profiles` row. For this check the
+   test also revokes `EXECUTE` from `postgres` and `service_role`, so no role
+   involved can execute the function.
+5. `set_updated_at()`'s settings.
+6. `updated_at` is still stamped on update.
+
+Like the other live tests, it is one DO block that always raises, so
+everything rolls back. To try it before applying the migration, paste the
+migration's statements in where the test's marker comment says, each as an
+`execute`. A pass reads:
+
+```
+ADVISOR_HARDENING_TEST PASS 6/6 (all changes rolled back)
 ```
