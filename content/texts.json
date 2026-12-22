@@ -13479,5 +13479,270 @@
     "prereqs": [
       "gr:fail-maful"
     ]
+  },
+  {
+    "id": "txt:role-weather-was-beautiful",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "kana-inna-roles",
+    "emphasisTag": "both",
+    "vowelled": "كَانَ الطَّقْسُ جَمِيلًا",
+    "translit": "kāna ṭ-ṭaqsu jamīlan",
+    "en": "The weather was beautiful.",
+    "parse": [
+      {
+        "word": "الطَّقْسُ",
+        "role": "ismkana"
+      },
+      {
+        "word": "جَمِيلًا",
+        "role": "khabarkana"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. الطَّقْسُ is the subject of كَانَ, and جَمِيلًا its predicate.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:kana-inna-roles"
+    ]
+  },
+  {
+    "id": "txt:role-i-was-ill",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "kana-inna-roles",
+    "emphasisTag": "general",
+    "vowelled": "كُنْتُ مَرِيضًا",
+    "translit": "kuntu marīḍan",
+    "en": "I was ill.",
+    "parse": [
+      {
+        "word": "مَرِيضًا",
+        "role": "khabarkana"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The subject of كَانَ is its ending ـتُ, \"I\".",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:kana-inna-roles"
+    ]
+  },
+  {
+    "id": "txt:role-library-in-school",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "kana-inna-roles",
+    "emphasisTag": "general",
+    "vowelled": "إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً",
+    "translit": "inna fī l-madrasati maktabatan",
+    "en": "The school truly has a library.",
+    "parse": [
+      {
+        "word": "مَكْتَبَةً",
+        "role": "isminna"
+      },
+      {
+        "word": "فِي الْمَدْرَسَةِ",
+        "role": "khabarinna"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate of إِنَّ, a phrase, comes first, and its subject مَكْتَبَةً waits.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:kana-inna-roles"
+    ]
+  },
+  {
+    "id": "txt:role-boy-was-happy",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "kana-inna-roles",
+    "emphasisTag": "general",
+    "vowelled": "كَانَ الْوَلَدُ سَعِيدًا",
+    "translit": "kāna l-waladu saʿīdan",
+    "en": "The boy was happy.",
+    "parse": [
+      {
+        "word": "الْوَلَدُ",
+        "role": "ismkana"
+      },
+      {
+        "word": "سَعِيدًا",
+        "role": "khabarkana"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. الْوَلَدُ comes after a verb but is not its doer: it is the subject of كَانَ.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:kana-inna-roles"
+    ]
+  },
+  {
+    "id": "txt:role-student-read-teachers-book",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mabni-murab",
+    "emphasisTag": "both",
+    "vowelled": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+    "translit": "qaraʾa ṭ-ṭālibu kitāba l-muʿallimi",
+    "en": "The student read the teacher's book.",
+    "parse": [
+      {
+        "word": "الطَّالِبُ",
+        "role": "fail"
+      },
+      {
+        "word": "كِتَابَ",
+        "role": "mafulbih"
+      },
+      {
+        "word": "الْمُعَلِّمِ",
+        "role": "mudafilayhi"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Every word has a role: a verb, its doer, its object, and the object's possessor.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mabni-murab"
+    ]
+  },
+  {
+    "id": "txt:role-boy-opened-house-door",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "mabni-murab",
+    "emphasisTag": "both",
+    "vowelled": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+    "translit": "fataḥa l-waladu bāba l-bayti",
+    "en": "The boy opened the door of the house.",
+    "parse": [
+      {
+        "word": "الْوَلَدُ",
+        "role": "fail"
+      },
+      {
+        "word": "بَابَ",
+        "role": "mafulbih"
+      },
+      {
+        "word": "الْبَيْتِ",
+        "role": "mudafilayhi"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. بَابَ is the object of فَتَحَ and also the first noun of an iḍāfa.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:mabni-murab"
+    ]
+  },
+  {
+    "id": "txt:role-grandfathers-door-new",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "idafa",
+    "emphasisTag": "both",
+    "vowelled": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+    "translit": "bābu bayti jaddī jadīdun",
+    "en": "The door of my grandfather's house is new.",
+    "parse": [
+      {
+        "word": "بَابُ",
+        "role": "mubtada"
+      },
+      {
+        "word": "بَيْتِ",
+        "role": "mudafilayhi"
+      },
+      {
+        "word": "جَدِيدٌ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A chain of three possessors: بَيْتِ, جَدِّ and the ending ـي, \"my\", each the possessor of the word before it.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:idafa"
+    ]
+  },
+  {
+    "id": "txt:role-his-book-new",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "idafa",
+    "emphasisTag": "general",
+    "vowelled": "كِتَابُهُ جَدِيدٌ",
+    "translit": "kitābuhu jadīdun",
+    "en": "His book is new.",
+    "parse": [
+      {
+        "word": "جَدِيدٌ",
+        "role": "khabar"
+      }
+    ],
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. On a noun, the pronoun ـهُ, \"his\", is a possessor.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:idafa"
+    ]
+  },
+  {
+    "id": "txt:quran-nisa-17-kana",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "kana",
+    "emphasisTag": "quranic",
+    "vowelled": "وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا",
+    "translit": "wa-kāna llāhu ʿalīman ḥakīman",
+    "en": "And God is ever Knowing, Wise.",
+    "notes": "Qur'an 4:17, the verse's closing words; the same words close 4:104 and 48:4. اللَّهُ is the subject of كَانَ and عَلِيمًا its predicate (حَكِيمًا is a second predicate). كَانَ here says what God always is, not a past that has ended. Matched against quran.com's imlaei text on 2026-12-21 and checked by the user the same day (M28-B16 scope §5.3); written in the app's learner script (a sukūn on every unvowelled letter, no stop marks). English: original literal working gloss, not a published translation.",
+    "level": "B1",
+    "skills": [
+      "reading",
+      "comprehension",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:kana"
+    ]
   }
 ]

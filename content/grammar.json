@@ -1883,5 +1883,68 @@
       "gr:verbal-sentence",
       "gr:parts-of-speech"
     ]
+  },
+  {
+    "id": "gr:kana-inna-roles",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "The subject and predicate after كَانَ and إِنَّ (اسْمُ كَانَ وَخَبَرُهَا، اسْمُ إِنَّ وَخَبَرُهَا)",
+    "rule": "The two halves after كَانَ and إِنَّ → كَانَ and إِنَّ come before a nominal sentence and rename its two halves. After كَانَ, the subject becomes اسْم كَانَ and the predicate خَبَر كَانَ: كَانَ الطَّقْسُ جَمِيلًا, \"the weather was beautiful\". After إِنَّ, they become اسْم إِنَّ and خَبَر إِنَّ: إِنَّ الدَّرْسَ سَهْلٌ, \"the lesson is truly easy\". You already know which half changes its ending after each. The noun after كَانَ is not a doer (فَاعِل), though كَانَ is a verb: it is the sentence's subject, renamed. The subject of كَانَ can be the verb's ending (كُنْتُ مَرِيضًا, \"I was ill\") or hidden in it (إِنَّهُ كَانَ غَفَّارًا, \"truly, He is ever-forgiving\", Qur'an 71:10). The subject of إِنَّ can be a pronoun on it (إِنَّهُ, إِنَّا), and it comes after the predicate when the predicate is a phrase: إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً, \"the school truly has a library\"; إِنَّ مَعَ الْعُسْرِ يُسْرًا, \"truly, with hardship there is ease\" (Qur'an 94:6).",
+    "examples": [
+      "txt:role-weather-was-beautiful",
+      "txt:role-i-was-ill",
+      "txt:role-library-in-school",
+      "txt:role-boy-was-happy",
+      "txt:gram-lookalike-inna-lesson",
+      "txt:quran-nisa-17-kana",
+      "txt:quran-baqarah-173-inna",
+      "txt:quran-imran-19-dmasdar",
+      "txt:quran-sharh-6-inna",
+      "txt:quran-naba-40-layta",
+      "txt:quran-waqiah-77-78-participle",
+      "txt:quran-nuh-10-form10"
+    ],
+    "commonErrors": [
+      "Calling the noun after كَانَ its doer: in كَانَ الْوَلَدُ سَعِيدًا, الْوَلَدُ is اسْم كَانَ, the subject renamed.",
+      "Looking for the subject of كُنْتُ after it: it is the ending ـتُ, \"I\".",
+      "Taking the first word after إِنَّ to be its subject every time: in إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً, the phrase comes first and مَكْتَبَةً is اسْم إِنَّ.",
+      "Missing the pronoun on إِنَّ: in إِنَّهُ and إِنَّا, the subject of إِنَّ is ـهُ or نَا."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:kana",
+      "gr:inna-sisters",
+      "gr:mubtada-khabar"
+    ]
+  },
+  {
+    "id": "gr:mabni-murab",
+    "kind": "grammar",
+    "level": "B1",
+    "name": "Words whose ending moves, and words that never change (الْمُعْرَبُ وَالْمَبْنِيُّ)",
+    "rule": "Words whose ending moves, and words that never change → a noun's last vowel moves with its role: الْكِتَابُ, الْكِتَابَ, الْكِتَابِ are one word in three roles. Such a word is مُعْرَب. Some words never change, whatever their role: pronouns (هُوَ, أَنَا), هَذَا, الَّذِي and every particle (فِي, مِنْ, إِنَّ). These are مَبْنِيّ, \"built\": هُوَ is هُوَ as a subject, and still هُوَ after إِنَّ. The past verb is مَبْنِيّ too: its ending changes only with its doer (كَتَبَ, كَتَبْتُ, كَتَبُوا), never with the sentence around it. B2 names the endings; B1 only sorts the words.",
+    "examples": [
+      "txt:role-student-read-teachers-book",
+      "txt:role-boy-opened-house-door",
+      "txt:role-he-at-home",
+      "txt:role-this-book-i-read",
+      "txt:link-book-i-read"
+    ],
+    "commonErrors": [
+      "Thinking every word changes its ending with its role: هُوَ, هَذَا and الَّذِي stay the same wherever they stand.",
+      "Calling a word مَبْنِيّ because its ending didn't change in one sentence: الْكِتَابُ is مُعْرَب, since in other roles it becomes الْكِتَابَ or الْكِتَابِ.",
+      "Treating a particle as مُعْرَب: فِي, مِنْ and إِنَّ never change."
+    ],
+    "skills": [
+      "grammar",
+      "reading"
+    ],
+    "prereqs": [
+      "gr:parts-of-speech",
+      "gr:fail-maful"
+    ]
   }
 ]

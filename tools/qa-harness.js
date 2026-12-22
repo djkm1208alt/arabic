@@ -913,10 +913,12 @@ async function main() {
     }
 
     // M28-B16 — b1-u7 stays completable under every emphasis, in its new
-    // order (m28b16 §5.4). Every lesson ends in a lesson check of 3 (the
-    // checkpoint's has 8, the unit test's 12), every reading step shows each
-    // learner at least three items, every label the learner meets can be
-    // heard, and no learner-facing text names a raw id (m28b16 §6–8).
+    // order (m28b16 §5.4): all eight lessons. Every lesson ends in a lesson
+    // check of 3 (the checkpoint's has 8, the unit test's 12); every lesson
+    // but the two exams has a reading step, and every reading step shows each
+    // learner at least three items; each lesson has at least 4 labels (the
+    // checkpoint 3); every label the learner meets can be heard; and no
+    // learner-facing text names a raw id (m28b16 §5.5, §6–8).
     const B16_ORDER = ["b1-role-recognition", "b1-parts-of-speech", "b1-mubtada-khabar", "b1-fail-maful",
         "b1-roles-checkpoint", "b1-roles-kana-inna", "b1-roles-whole-sentence", "b1-roles-unit-test"];
     for (const pref of ["general", "quranic", "both"]) {
@@ -930,6 +932,10 @@ async function main() {
                 const Ls = ids.map(id => lessons[id]).filter(Boolean);
                 const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
                 const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const EXAMS = ["b1-roles-checkpoint", "b1-roles-unit-test"];
+                const noReading = Ls.filter(L => !EXAMS.includes(L.id) && !L.steps.some(s => s.type === "reading-practice")).map(L => L.id);
+                const fewLabels = Ls.map(L => ({ id: L.id, n: L.steps.filter(s => s.type === "exercise" && s.exercise.kind === "label").length }))
+                    .filter(x => x.n < (x.id === "b1-roles-checkpoint" ? 3 : 4));
                 const labels = Ls.flatMap(L => L.steps.map((s, j) => ({ L, s, j })).filter(x => x.s.type === "exercise" && x.s.exercise.kind === "label")
                     .map(({ L, s, j }) => ({ at: `${L.id} step ${j}`, e: Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {}) })));
                 const silent = labels.filter(x => x.e.audioText !== String(x.e.sentenceHtml || "").replace(/<[^>]*>/g, "")).map(x => x.at);
@@ -944,19 +950,18 @@ async function main() {
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizzes = Ls.map(L => ({ id: L.id, n: (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length }));
                 const untagged = Ls.flatMap(L => L.steps.filter(s => s.type === "practice-choice" && !s._objectId).map(() => L.id));
-                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, rawIds, quizzes, untagged,
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, noReading, fewLabels, rawIds, quizzes, untagged,
                     labels: labels.length, silent, unknown };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            const want = B16_ORDER.filter(id => info.ids.includes(id));
-            assert(want.length >= 4 && info.ids.length === want.length && want.every((id, i) => info.ids[i] === id) && want.every((id, i) => id === B16_ORDER[i]),
-                `b1-u7 order is ${info.ids.join(", ")}, expected the start of ${B16_ORDER.join(", ")}`);
+            assert(info.ids.length === B16_ORDER.length && B16_ORDER.every((id, i) => info.ids[i] === id),
+                `b1-u7 order is ${info.ids.join(", ")}, expected ${B16_ORDER.join(", ")}`);
             const quizWant = { "b1-roles-checkpoint": 8, "b1-roles-unit-test": 12 };
             const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
             assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
-            assert(info.readingSteps >= info.ids.length, `expected a reading step in every b1-u7 lesson, found ${info.readingSteps}`);
+            assert(info.noReading.length === 0, `b1-u7 lessons with no reading step: ${info.noReading.join(", ")}`);
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
-            assert(info.labels >= 4 * info.ids.length, `only ${info.labels} label steps in b1-u7 for "${pref}"`);
+            assert(info.fewLabels.length === 0, `b1-u7 lessons with too few label steps: ${JSON.stringify(info.fewLabels)}`);
             assert(info.silent.length === 0, `labels whose audio is not their sentence: ${info.silent.join(", ")}`);
             assert(info.unknown.length === 0, `labels with a bad tile or answer: ${info.unknown.join(", ")}`);
             assert(info.untagged.length === 0, `practice-choice steps that log against no object: ${info.untagged.join(", ")}`);

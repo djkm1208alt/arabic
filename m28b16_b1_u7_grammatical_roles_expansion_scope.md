@@ -1,6 +1,6 @@
 # M28-B16 — B1 Unit 7 expansion: Grammatical Roles & Iʿrāb Readiness, with the word classes, the roles after كَانَ and إِنَّ, and exams
 
-**Status:** ◐ Approved 2026-12-21 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved: the eight lessons of §5.4; the three kinds of word at B1; مُعْرَب / مَبْنِيّ named at B1 with no case names (lesson 7, `gr:mabni-murab`); the tiles kept as they are, with the explanations aligned to them; `label` audio in every unit, `b2-u1` included; only كَانَ, إِنَّ and أَنَّ labelled; new labels graded against their role's grammar object; verses as in §5.3; whole verses in labels; and the two transfer items. The verse parses in §5.3 and the one new passage (4:17's closing, وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا) were **checked by the user on 2026-12-21** ("Parses checked"). Each marked word had been matched against quran.com's imlaei text the same day. **PR A built 2026-12-21** on branch `claude/m28b16-b1-u7-expansion-a`, not pushed: §3's four fixes; §6's `label` audio (in every unit, `b2-u1`'s 29 labels included), the four role tiles, the validator rule and the QA checks; lessons 1–4; `gr:parts-of-speech`, `gr:mubtada-khabar`, `gr:fail-maful`; 15 new sentences. PR B (lessons 5–8) is next.
+**Status:** ◐ Approved 2026-12-21 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved: the eight lessons of §5.4; the three kinds of word at B1; مُعْرَب / مَبْنِيّ named at B1 with no case names (lesson 7, `gr:mabni-murab`); the tiles kept as they are, with the explanations aligned to them; `label` audio in every unit, `b2-u1` included; only كَانَ, إِنَّ and أَنَّ labelled; new labels graded against their role's grammar object; verses as in §5.3; whole verses in labels; and the two transfer items. The verse parses in §5.3 and the one new passage (4:17's closing, وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا) were **checked by the user on 2026-12-21** ("Parses checked"). Each marked word had been matched against quran.com's imlaei text the same day. **PR A** (open as #106, 2026-12-21): §3's four fixes; §6's `label` audio (in every unit, `b2-u1`'s 29 labels included), the four role tiles, the validator rule and the QA checks; lessons 1–4; `gr:parts-of-speech`, `gr:mubtada-khabar`, `gr:fail-maful`; 15 new sentences. **PR B built 2026-12-22** on branch `claude/m28b16-b1-u7-expansion-b` (on top of PR A), not pushed: lessons 5–8; `gr:kana-inna-roles` and `gr:mabni-murab`; the 4:17 passage; 8 new sentences; the unit blurb; the search entries; the QA walk over all eight lessons. What differs from the draft is under §9's PR B. Still open: the user's check of the new Arabic and the French.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28 · revisits `b1-u7`, which shipped in M21.7 ([m21.7_b1_role_recognition_scope.md](m21.7_b1_role_recognition_scope.md)) on the `label` engine from M21.6 ([m21.6_parse_label_exercise_type_scope.md](m21.6_parse_label_exercise_type_scope.md)), whose role set M21.8 extended for B2 ([m21.8_label_roles_b2_scope.md](m21.8_label_roles_b2_scope.md)). It follows the pattern of M28-B9 to M28-B15 (`b1-u1` to `b1-u6`), most recently [m28b15](m28b15_b1_u6_connected_writing_expansion_scope.md). With it, every B1 unit has been expanded.
 
@@ -160,9 +160,9 @@ Two words appear untaught on purpose, as transfer items in the unit test only (�
 | 6 | كَانَ الطَّقْسُ جَمِيلًا | الطَّقْسُ اسْم كَانَ · جَمِيلًا خَبَر كَانَ |
 | 6 | كُنْتُ مَرِيضًا | مَرِيضًا خَبَر كَانَ · the subject is ـتُ (a choice) |
 | 6 | إِنَّ الدَّرْسَ سَهْلٌ | الدَّرْسَ اسْم إِنَّ · سَهْلٌ خَبَر إِنَّ (reuses `txt:gram-lookalike-inna-lesson` if the text matches) |
-| 6 | إِنَّ فِي الْبَيْتِ حَدِيقَةً | حَدِيقَةً اسْم إِنَّ · فِي الْبَيْتِ خَبَر إِنَّ |
+| 6 | إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً (built in place of إِنَّ فِي الْبَيْتِ حَدِيقَةً) | مَكْتَبَةً اسْم إِنَّ · فِي الْمَدْرَسَةِ خَبَر إِنَّ |
 | 7 | قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ | every word: فِعْل · فَاعِل · مَفْعُول بِهِ · مُضَاف إِلَيْهِ |
-| 7 | بَابُ بَيْتِ جَدِّي جَدِيدٌ | بَابُ مُبْتَدَأ · بَيْتِ and ـي, both مُضَاف إِلَيْهِ · جَدِيدٌ خَبَر |
+| 7 | بَابُ بَيْتِ جَدِّي جَدِيدٌ | بَابُ مُبْتَدَأ · بَيْتِ, جَدِّ and ـي, each the مُضَاف إِلَيْهِ of the word before (a chain of three; the draft missed جَدِّ) · جَدِيدٌ خَبَر |
 | 7 | الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ | reuses `txt:link-book-i-read` (b1-u6): الْكِتَابُ مُبْتَدَأ · جَمِيلٌ خَبَر |
 
 **Verse passages, all already in the app and checked by the user.** The parses are new and listed for the user's check. Each marked word was matched against quran.com's imlaei text on 2026-12-21:
@@ -338,6 +338,12 @@ Two PRs, as in M28-B9 to B15:
   - `search-terms.json` for `gr:kana-inna-roles` and `gr:mabni-murab`;
   - the QA walk extended to all 8 lessons;
   - the ROADMAP status.
+  - built (2026-12-22), with these differences from the draft:
+    - **The word-by-word walks.** A pronoun joined to a word can't be marked, and a step has one kind on every track, so each walk mixes `label` and `choice` steps. Lesson 7: General and Both label فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ word by word (so the unit test's قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ is new to the learner); Quranic labels 1:5 نَعْبُدُ, 18:1 الْكِتَابَ, 97:1 الْقَدْرِ and 13:28 اللَّهِ, and asks 55:4's ـهُ and 18:1's ـهِ by choice. Unit test: 97:1's الْقَدْرِ by label, then نَا and ـهُ by choice. Every graded verse word is one of §5.3's checked parses.
+    - **The iḍāfa chain** has three possessors, بَيْتِ, جَدِّ and ـي; the draft's table missed جَدِّ. Only بَيْتِ is marked; the count is a quiz question.
+    - **Transfer item 2** is تَشْرَبُ الْعَصَافِيرُ الْمَاءَ: تَطِيرُ isn't a course word, so only عَصَافِير is untaught.
+    - **No cloze**, as in PR A: a gap tests a word, not its role, and verses are never gapped. The checkpoint and the unit test have no reading step, like `b1-u2`'s; the QA walk asks for one in the other six.
+    - **Search:** a new "declinable / indeclinable" entry for `gr:mabni-murab`, and `gr:kana-inna-roles` added to "sentence parts".
 
 Content comes from a scratch generator, idempotent, as in B15, with a self-check:
 - one right answer everywhere;
