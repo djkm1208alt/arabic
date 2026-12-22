@@ -10,7 +10,7 @@
 - prerequisites unchanged, and weak, doubled and hamzated roots allowed as words;
 - texts drafted in each part's PR A, and the slips as `choice` steps.
 
-None of the 11 verses (§4.1) may be built until the user has checked it.
+The user checked the 11 verses on 2026-12-22 ("Verses checked"), so every verse in §4.1 may be built, in exactly its §4.1 text. 2:111 is not used.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. This is the third of the three B2 batches approved in [m28b6](m28b6_b2_passive_conditionals_scope.md):
 - m28b6 = `b2-u2` (merged);
@@ -146,9 +146,9 @@ There is no pack for B2:
 
 **Audio of a verse.** A verse's `audioText` is its learner-script text, as for every verse since M28-B10. Every verse below is under 25 words.
 
-### 4.1 Proposed verses (for the user to check)
+### 4.1 Verses (checked by the user, 2026-12-22)
 
-Each text below was fetched from quran.com's imlaei edition on 2026-12-22 and turned into the learner script by the rules above.
+Each text below was fetched from quran.com's imlaei edition on 2026-12-22 and turned into the learner script by the rules above. The user checked all 11 on 2026-12-22. A build uses exactly these texts and glosses.
 
 **B8.1 — `b2-u4` Reading the News**
 
@@ -538,7 +538,7 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
 
 ## 9. Build order (after approval)
 
-1. **The user checks the verses** of §4.1. That can be all at once, or one part's verses before that part.
+1. **The user checks the verses** of §4.1. ✅ Done 2026-12-22, all 11 at once.
 2. **B8.1 — `b2-u4`**, cut from `main`:
    - **PR A:** the blurb fix; `gr:news-headline` and `gr:reported-speech`; the B8.1 words and texts lessons 1–4 need; lessons 1–4 (with 78:1–5 reused, and 27:22 and 27:27); the unit `available`; the QA walk for lessons 1–4.
    - **PR B:** `gr:fact-comment`; lessons 5–8 (with 49:6 and 18:13); the B8.1 search terms; the full QA walk.
