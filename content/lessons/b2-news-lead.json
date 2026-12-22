@@ -38,7 +38,7 @@
       "title": "The first sentence tells all",
       "body": [
         "A news report puts its main facts first. Its first sentence, the lead, says what happened, who did it, where and when. The paragraphs after it add details, a quotation and background, the most important first.",
-        "The lead is usually a verbal sentence: the verb, then who did it (the doer, فاعل), then what. Time and place follow: افتتحت البلدية صباح أمس مكتبة جديدة في وسط المدينة, \"the city council opened a new library in the city centre yesterday morning\".",
+        "The lead is usually a verbal sentence: the verb, then who did it (the doer, فاعل), then what and where. The time often comes straight after the doer: افتتحت البلدية صباح أمس مكتبة جديدة في وسط المدينة, \"the city council opened a new library in the city centre yesterday morning\".",
         "So read the first sentence twice. Who is the doer, just after the verb. When is a time word such as يوم الخميس or صباح أمس, an adverb of time in the accusative (a mafʿūl fīh, b2-u1). Where usually comes after في.",
         "Each report below has a headline and three paragraphs. Read each one bare, then check it."
       ],
@@ -46,7 +46,7 @@
         "title": "La première phrase dit tout",
         "body": [
           "Un article de presse donne d'abord l'essentiel. Sa première phrase, le chapeau, dit ce qui s'est passé, qui l'a fait, où et quand. Les paragraphes suivants ajoutent des détails, une citation et le contexte, du plus important au moins important.",
-          "Le chapeau est en général une phrase verbale : le verbe, puis qui a fait l'action (l'auteur, فاعل), puis quoi. Le temps et le lieu suivent : افتتحت البلدية صباح أمس مكتبة جديدة في وسط المدينة, « la municipalité a inauguré hier matin une nouvelle bibliothèque au centre-ville ».",
+          "Le chapeau est en général une phrase verbale : le verbe, puis qui a fait l'action (l'auteur, فاعل), puis quoi et où. Le temps vient souvent juste après l'auteur : افتتحت البلدية صباح أمس مكتبة جديدة في وسط المدينة, « la municipalité a inauguré hier matin une nouvelle bibliothèque au centre-ville ».",
           "Lisez donc la première phrase deux fois. Qui : l'auteur, juste après le verbe. Quand : un mot de temps comme يوم الخميس ou صباح أمس, un complément de temps à l'accusatif (un mafʿūl fīh, b2-u1). Où : en général après في.",
           "Chaque article ci-dessous a un titre et trois paragraphes. Lisez chacun sans signes, puis vérifiez."
         ]
@@ -841,11 +841,11 @@
     {
       "type": "complete",
       "title": "Leads, read",
-      "message": "You found the main facts of a report in its first sentence: the verb, the doer straight after it, then what, when and where. Next: who said what.",
+      "message": "You found the main facts of a report in its first sentence: the verb, the doer straight after it, then when, what and where. Next: who said what.",
       "finishLabel": "Finish",
       "fr": {
         "title": "Des chapeaux, lus",
-        "message": "Vous avez trouvé l'essentiel d'un article dans sa première phrase : le verbe, l'auteur juste après, puis quoi, quand et où. Ensuite : qui a dit quoi.",
+        "message": "Vous avez trouvé l'essentiel d'un article dans sa première phrase : le verbe, l'auteur juste après, puis quand, quoi et où. Ensuite : qui a dit quoi.",
         "finishLabel": "Terminer"
       }
     }
