@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Learn Arabic — Vocabulary Trainer</title>
-<meta name="description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes — with English and French translations.">
+<meta name="description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes.">
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f6b5c">
@@ -393,6 +393,9 @@
     .answer {
         text-align: center;
         min-height: 92px;
+        display: flex;              /* one line (English) sits in the middle of the box */
+        flex-direction: column;
+        justify-content: center;
         margin: 0 auto 22px;
         padding: 16px 18px;
         border-radius: var(--radius-md);
@@ -1943,7 +1946,6 @@
 
                 <div class="answer hidden" id="answer">
                     <p><strong>English</strong> <span id="englishWord">book</span></p>
-                    <p><strong>French</strong> <span id="frenchWord">livre</span></p>
                     <div class="note" id="noteWrap" style="display:none;"><b>Note —</b> <span id="noteText"></span></div>
                 </div>
 
@@ -2159,7 +2161,6 @@
             <span class="done"><span class="dot">●</span> Quizzes &amp; games</span>
             <span class="done"><span class="dot">●</span> Student progress</span>
             <span class="done"><span class="dot">●</span> Spaced repetition</span>
-            <span class="done"><span class="dot">●</span> French support</span>
             <span class="done"><span class="dot">●</span> Dark mode</span>
             <span class="done"><span class="dot">●</span> Mobile-friendly design</span>
             <span class="done"><span class="dot">●</span> Platform navigation (Home, Learn, Alphabet, Vocabulary, Practice, Progress)</span>
@@ -3957,7 +3958,6 @@ function lexemeToVocab(l) {
     if (l.plural) o.plural = { arabic: l.plural.ar, translit: l.plural.translit };
     if (l.example) o.example = { arabic: l.example.ar, english: l.example.en };
     if (l.notes) o.notes = l.notes;
-    if (l.fr) o.french = l.fr;
     return o;
 }
 
@@ -3966,7 +3966,7 @@ const vocabulary = LEXEMES.map(lexemeToVocab);
 /* One Flashcards / Quiz card per lexeme. `id` is the stable lexeme id
    (mastery is keyed by it — see loadProgress). */
 function lexemeToCard(l) {
-    const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en, french: l.fr || "" };
+    const c = { id: l.id, category: l.topic, arabic: l.ar, translit: l.translit, english: l.en };
     if (l.notes) c.note = l.notes;
     return c;
 }
@@ -6640,14 +6640,8 @@ function openSettings() {
     }));
     card.appendChild(empGroup);
 
-    const langGroup = document.createElement("div");
-    langGroup.className = "modal-pref-group";
-    langGroup.innerHTML =
-        `<span class="modal-pref-label">Interface Language</span>`
-        + `<div class="lang-switch"><button class="active" type="button">English</button>`
-        + `<button type="button" disabled>Français</button></div>`
-        + `<p class="modal-note">French interface is coming soon (M29). Lesson content already includes French where available.</p>`;
-    card.appendChild(langGroup);
+    // No language choice here while English is the only language (M29):
+    // French stays hidden until it is complete and live (M29.2).
 
     // M22.3 — accounts (behind a preview flag until M22.6).
     card.appendChild(buildAccountGroup());
@@ -9579,7 +9573,6 @@ function updateCard() {
     document.getElementById("arabicWord").textContent = card.arabic;
     document.getElementById("translit").textContent = card.translit;
     document.getElementById("englishWord").textContent = card.english;
-    document.getElementById("frenchWord").textContent = card.french;
     document.getElementById("catTag").textContent = topicLabel(card.category);
 
     const noteWrap = document.getElementById("noteWrap");
