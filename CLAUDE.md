@@ -52,6 +52,13 @@ criteria. `ROADMAP.md` is the index — each milestone gets a row there with
 its status. Don't start building a new feature without checking whether a
 scope doc already exists or is expected first.
 
+## Content provenance (applies to every milestone)
+
+- Every string is written from the app's leveled lexicon or a licensed source, and the user verifies each batch before merge.
+- Verse glosses come from the quran.com Sahih International translation (translation 20), quoted word for word.
+- Every other English gloss is authored and checked by the user before it is added to the lexicon.
+- Canonical Quran text is fetched through quran.ai, not written from memory.
+
 ## Things that must never regress
 
 - `buildAudioControl()` / `playArabicAudio()` behavior — the audio system

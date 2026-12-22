@@ -780,7 +780,11 @@ async function main() {
                 Ls.forEach(L => walk(L.steps, "steps", L.id));
                 const quizLen = (id) => { const L = lessons[id]; return L ? (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length : 0; };
                 const printHabit = reading.flatMap(({ id, s }) => s.items.filter(it => it.printHabit).map(() => id));
-                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, printHabit,
+                // Verse English is quoted from Sahih International and credited (CLAUDE.md, content provenance).
+                const uncredited = reading.flatMap(({ id, s }) => s.items
+                    .filter(it => /Qur'an \d+\b/.test(it.english || "") && !/Sahih International/.test(it.english))
+                    .map(it => `${id}: ${it.english.slice(0, 50)}`));
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, notBare, rawIds, printHabit, uncredited,
                     cpQuiz: quizLen("b1-unvowelled-checkpoint"), utQuiz: quizLen("b1-unvowelled-unit-test") };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
@@ -795,6 +799,7 @@ async function main() {
             assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.notBare.length === 0, `b1-u4 reading items without a vowelled form: ${info.notBare.slice(0, 4).join(" | ")}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            assert(info.uncredited.length === 0, `b1-u4 verse items without the Sahih International credit: ${info.uncredited.slice(0, 4).join(" | ")}`);
             for (const id of info.ids) {
                 await page.goto(APP_URL, { waitUntil: "load" });
                 await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
