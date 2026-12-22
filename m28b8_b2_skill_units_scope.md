@@ -1,6 +1,6 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ◐ Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) is next, then B8.3 (`b2-u6`). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
 - one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
 - 8 lessons per unit;
 - texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
@@ -560,6 +560,18 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
      - A whole-article question (the unit test's "Follow the argument") puts about 70 bare words above its options. At 375 px that is about one and a half screens, and it reads well (§11). Reading items stay one paragraph each, under 30 words, so each is heard whole.
      - Search: "article" already belongs to `st:article` (the definite article), so `st:news` takes "news article" and "report" instead. عَدَد is glossed "number, count (of people or things)" in the expressions topic, so "numbers" still finds Counting 1-10 first (M24.1 §6).
      - QA: the b2-u4 walk now requires all 8 lessons in order, and the four new lessons join the silent list.
+   - **AI check, then merge** (2026-12-22, under the new rule above):
+     - Four wording flags, all fixed, and no wrong answer key:
+       - "Both are sisters of إنّ" now reads "Both belong to إنّ and its sisters";
+       - a lead's time comes straight after the doer, as every lead in the unit has it;
+       - مُشَارِك's plural note now names the accusative and genitive (مُشَارِكِينَ);
+       - a unit-test explanation no longer points to a sentence that comes two questions later.
+     - The source checks:
+       - every verse's English is Sahih International word for word;
+       - every verse's Arabic has quran.ai's imlaei letters;
+       - all 74 bare forms match their vowelled texts.
+     - B8.1's French was removed, so the unit is English only.
+     - ✅ Merged via #110 (PR A) and #111 (PR B) on 2026-12-22, after main's #114. On the merged result, `npm run qa` 283/283, `tools/a11y-audit.js` and `content:check` are clean.
 3. **B8.2 — `b2-u5`**, from `main` once B8.1's PR B has merged:
    - **PR A:** `audioParts` and its validator and QA checks; `gr:broadcast-structure` and `gr:extended-listening`; lessons 1–4 (with 7:204 reused, and 46:29).
    - **PR B:** `gr:speaker-stance`; lessons 5–8 (with 50:37, 17:36, 39:18 reused, and 20:13); search terms.
