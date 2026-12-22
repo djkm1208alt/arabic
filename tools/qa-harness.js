@@ -912,6 +912,113 @@ async function main() {
         });
     }
 
+    // M28-B16 — b1-u7 stays completable under every emphasis, in its new
+    // order (m28b16 §5.4): all eight lessons. Every lesson ends in a lesson
+    // check of 3 (the checkpoint's has 8, the unit test's 12); every lesson
+    // but the two exams has a reading step, and every reading step shows each
+    // learner at least three items; each lesson has at least 4 labels (the
+    // checkpoint 3); every label the learner meets can be heard; and no
+    // learner-facing text names a raw id (m28b16 §5.5, §6–8).
+    const B16_ORDER = ["b1-role-recognition", "b1-parts-of-speech", "b1-mubtada-khabar", "b1-fail-maful",
+        "b1-roles-checkpoint", "b1-roles-kana-inna", "b1-roles-whole-sentence", "b1-roles-unit-test"];
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B16 — every b1-u7 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u7" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const EXAMS = ["b1-roles-checkpoint", "b1-roles-unit-test"];
+                const noReading = Ls.filter(L => !EXAMS.includes(L.id) && !L.steps.some(s => s.type === "reading-practice")).map(L => L.id);
+                const fewLabels = Ls.map(L => ({ id: L.id, n: L.steps.filter(s => s.type === "exercise" && s.exercise.kind === "label").length }))
+                    .filter(x => x.n < (x.id === "b1-roles-checkpoint" ? 3 : 4));
+                const labels = Ls.flatMap(L => L.steps.map((s, j) => ({ L, s, j })).filter(x => x.s.type === "exercise" && x.s.exercise.kind === "label")
+                    .map(({ L, s, j }) => ({ at: `${L.id} step ${j}`, e: Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {}) })));
+                const silent = labels.filter(x => x.e.audioText !== String(x.e.sentenceHtml || "").replace(/<[^>]*>/g, "")).map(x => x.at);
+                const unknown = labels.filter(x => !x.e.options.every(o => o.ar && o.en) || !x.e.options.some(o => o.key === x.e.answer)).map(x => x.at);
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizzes = Ls.map(L => ({ id: L.id, n: (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length }));
+                const untagged = Ls.flatMap(L => L.steps.filter(s => s.type === "practice-choice" && !s._objectId).map(() => L.id));
+                return { emphasis: getEmphasis(), ids, readingSteps: reading.length, thin, noReading, fewLabels, rawIds, quizzes, untagged,
+                    labels: labels.length, silent, unknown };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            assert(info.ids.length === B16_ORDER.length && B16_ORDER.every((id, i) => info.ids[i] === id),
+                `b1-u7 order is ${info.ids.join(", ")}, expected ${B16_ORDER.join(", ")}`);
+            const quizWant = { "b1-roles-checkpoint": 8, "b1-roles-unit-test": 12 };
+            const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
+            assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
+            assert(info.noReading.length === 0, `b1-u7 lessons with no reading step: ${info.noReading.join(", ")}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.fewLabels.length === 0, `b1-u7 lessons with too few label steps: ${JSON.stringify(info.fewLabels)}`);
+            assert(info.silent.length === 0, `labels whose audio is not their sentence: ${info.silent.join(", ")}`);
+            assert(info.unknown.length === 0, `labels with a bad tile or answer: ${info.unknown.join(", ")}`);
+            assert(info.untagged.length === 0, `practice-choice steps that log against no object: ${info.untagged.join(", ")}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b1-u7 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B16 — a `label` with `audioText` shows one Listen control from the
+    // start, which speaks the sentence without its mark; one tile click
+    // resolves the step and logs against the item's object. Without
+    // `audioText` there is no control. A generated label's audio is its text
+    // (m28b16 §6.1). The tile keys are checked by the M21.8 checks below.
+    await check("M28-B16 — a label step can be heard from the start", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        await page.evaluate(() => { window.__said = []; window.playArabicAudio = (src) => { window.__said.push(typeof src === "object" ? src.text : src); return true; }; });
+        const r = await page.evaluate(() => {
+            const run = (item) => {
+                const host = document.createElement("div"); document.body.appendChild(host);
+                let res = null;
+                exerciseTypes.label.render(item, host, x => { res = x; });
+                const n0 = host.querySelectorAll(".audio-control").length;
+                const btn = host.querySelector(".audio-control .audio-btn");
+                if (btn) btn.click();
+                const want = item.options.find(o => o.key === item.answer).en;
+                const tile = [...host.querySelectorAll(".label-option")].find(b => b.querySelector(".label-en").textContent === want);
+                tile.click();
+                const out = { n0, said: window.__said.slice(-1)[0] || null, res };
+                host.remove();
+                return out;
+            };
+            const opts = ["isminna", "khabarinna", "mubtada"].map(k => ({ key: k, ar: LABEL_ROLES[k].ar, en: LABEL_ROLES[k].en }));
+            const withAudio = run({ kind: "label", objectId: "gr:inna-sisters", sentenceHtml: 'إِنَّ <mark class="label-target">الدَّرْسَ</mark> سَهْلٌ',
+                audioText: "إِنَّ الدَّرْسَ سَهْلٌ", options: opts, answer: "isminna" });
+            const without = run({ kind: "label", sentenceHtml: 'إِنَّ الدَّرْسَ <mark class="label-target">سَهْلٌ</mark>', options: opts, answer: "khabarinna" });
+            const gen = exGenLabel("txt:gram-nominal-father");
+            return { withAudio, without, gen: gen && { audio: gen.audioText, plain: gen.sentenceHtml.replace(/<[^>]*>/g, "") } };
+        });
+        assert(r.withAudio.n0 === 1, `a label with audioText showed ${r.withAudio.n0} Listen controls before any tap, expected 1`);
+        assert(r.withAudio.said === "إِنَّ الدَّرْسَ سَهْلٌ", `the Listen control spoke "${r.withAudio.said}", expected the sentence without its mark`);
+        assert(r.withAudio.res && r.withAudio.res.correct === true && r.withAudio.res.objectResults[0].objectId === "gr:inna-sisters",
+            `one right tile click gave ${JSON.stringify(r.withAudio.res)}`);
+        assert(r.without.n0 === 0 && r.without.res && r.without.res.correct === true, `a label without audioText: ${JSON.stringify(r.without)}`);
+        assert(r.gen && r.gen.audio === r.gen.plain, `a generated label's audio is ${JSON.stringify(r.gen)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the label audio test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B15 — an `order` step with `listenAfter` is silent until Check, then
     // offers one Listen control that speaks the items in the right order, even
     // when the learner's order was wrong; Arabic tiles read right to left. An
@@ -1244,6 +1351,13 @@ async function main() {
                         // M28-B15 — putting Arabic in order plays the text only
                         // once checked, like a word-order build
                         if (e.kind === "order" && (e.items || []).some(it => ar(it && it.label)) && !e.listenAfter) miss(`${w}: Arabic order without listenAfter`);
+                        // M28-B16 — a label's sentence can be heard from the start,
+                        // and what plays is the sentence itself, without its mark
+                        if (e.kind === "label") {
+                            const plain = String(e.sentenceHtml || "").replace(/<[^>]*>/g, "");
+                            if (ar(plain) && !e.audioText) miss(`${w}: Arabic label without audioText`);
+                            else if (e.audioText && e.audioText !== plain) miss(`${w}: label audioText is not its sentence`);
+                        }
                     });
                 });
             });
@@ -1529,12 +1643,33 @@ async function main() {
         const report = await page.evaluate(() => {
             const problems = [];
             const perLesson = {};
+            // M28-B16 — the three word classes are authored-only tiles, with
+            // this fixed wording (m28b16 §6.3).
+            const CLASSES = { ism: { ar: "اسْم", en: "noun (ism)" }, fil: { ar: "فِعْل", en: "verb (fiʿl)" }, harf: { ar: "حَرْف", en: "particle (ḥarf)" } };
             (CONTENT.lessons || []).forEach(L => (L.steps || []).forEach((s, i) => {
-                const ex = s && s.exercise;
-                if (!ex || ex.kind !== "label") return;
+                const step = s && s.exercise;
+                if (!step || step.kind !== "label") return;
                 perLesson[L.id] = (perLesson[L.id] || 0) + 1;
-                const where = `${L.id} step[${i}]`;
+                // M28-B16 — a label may carry per-track variants: check each one
+                const forms = step.variants ? Object.keys(step.variants).map(k => [k, Object.assign({}, step, step.variants[k])]) : [[null, step]];
+                forms.forEach(([k, ex]) => {
+                const where = `${L.id} step[${i}]${k ? ` (${k})` : ""}`;
                 const t = OBJECT_BY_ID.get(ex.objectId);
+                // M28-B16 — a label graded against a grammar object (b1-u7's new
+                // lessons, and verses on the Quranic track) has no parse to match;
+                // a label graded against a text still matches that text's parse.
+                if (!t || t.kind !== "text") {
+                    if (!t || t.kind !== "grammar") problems.push(`${where}: objectId ${ex.objectId} is neither a text nor a grammar object`);
+                    const keys = ex.options.map(o => o.key);
+                    if (keys.indexOf(ex.answer) === -1) problems.push(`${where}: answer not among options`);
+                    if (new Set(keys).size !== keys.length) problems.push(`${where}: duplicate option keys`);
+                    ex.options.forEach(o => {
+                        const want = CLASSES[o.key] || LABEL_ROLES[o.key];
+                        if (!want) problems.push(`${where}: unknown option key ${o.key}`);
+                        else if (o.ar !== want.ar || o.en !== want.en) problems.push(`${where}: option ${o.key} wording differs from LABEL_ROLES`);
+                    });
+                    return;
+                }
                 const p = t && Array.isArray(t.parse) && t.parse.find(x => ex.sentenceHtml.indexOf(`<mark class="label-target">${x.word}</mark>`) !== -1);
                 if (!p) { problems.push(`${where}: no parse entry of ${ex.objectId} is the marked word`); return; }
                 // A step may use the role-only tier even when the text carries a
@@ -1550,6 +1685,7 @@ async function main() {
                     const ar = c ? LABEL_ROLES[r].ar + " — " + LABEL_CASES[c].ar : LABEL_ROLES[r].ar;
                     const en = c ? LABEL_ROLES[r].en + ", " + LABEL_CASES[c].en : LABEL_ROLES[r].en;
                     if (o.ar !== ar || o.en !== en) problems.push(`${where}: option ${o.key} wording differs from LABEL_ROLES/LABEL_CASES`);
+                });
                 });
             }));
             return { problems, perLesson };

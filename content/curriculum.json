@@ -353,7 +353,7 @@
       "level": "B1",
       "order": 7,
       "title": "Grammatical Roles & Iʿrāb Readiness",
-      "blurb": "Naming the roles you already use — مبتدأ، خبر، فاعل، مفعول به، مضاف إليه — on sentences you've already read. Full case marking (إعراب) waits for B2.",
+      "blurb": "The three kinds of word, and the role every word plays: مُبْتَدَأ, خَبَر, فَاعِل, مَفْعُول بِهِ, مُضَاف إِلَيْهِ, and the two halves after كَانَ and إِنَّ, named word by word on sentences and verses you can read. The case endings themselves wait for B2.",
       "skills": [
         "grammar",
         "reading"
@@ -2842,8 +2842,8 @@
       "id": "b1-role-recognition",
       "unitId": "b1-u7",
       "order": 1,
-      "title": "Naming the Roles — مُبْتَدَأ / خَبَر",
-      "blurb": "Five grammatical roles you've already been using correctly since A1/A2, finally named — on seven sentences you've already read.",
+      "title": "Naming the Five Roles",
+      "blurb": "The five roles you've built since A1 and A2, named: مُبْتَدَأ, خَبَر, فَاعِل, مَفْعُول بِهِ and مُضَاف إِلَيْهِ, on sentences you know, and on verses on the Quranic track.",
       "level": "B1",
       "skills": [
         "grammar",
@@ -2859,10 +2859,237 @@
         "txt:gram-past-1sg",
         "txt:gram-idafa-phrase",
         "txt:gram-idafa-sentence",
-        "txt:gram-idafa-pen-student"
+        "txt:gram-idafa-pen-student",
+        "txt:quran-ikhlas-1-4",
+        "txt:quran-buruj-21-22",
+        "txt:quran-raad-28-masdar",
+        "txt:quran-baqarah-286-opening",
+        "txt:quran-nas-1-3"
       ],
       "status": "available",
-      "source": "steps:b1-role-recognition"
+      "source": "steps:b1-role-recognition",
+      "fr": {
+        "title": "Nommer les cinq rôles",
+        "blurb": "Les cinq rôles que vous construisez depuis A1 et A2, enfin nommés : مُبْتَدَأ, خَبَر, فَاعِل, مَفْعُول بِهِ et مُضَاف إِلَيْهِ, sur des phrases connues, et sur des versets pour le parcours coranique."
+      }
+    },
+    {
+      "id": "b1-parts-of-speech",
+      "unitId": "b1-u7",
+      "order": 2,
+      "title": "Noun, Verb, Particle (اسْم، فِعْل، حَرْف)",
+      "blurb": "The three kinds of word and the signs of each: ال and tanwīn for a noun, a time and endings for a verb, and particles that mean something only with other words.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:parts-of-speech",
+        "lex:pro-01",
+        "lex:pro-04",
+        "lex:pro-08",
+        "lex:prt-30",
+        "lex:prt-01",
+        "lex:prt-03",
+        "lex:prt-04",
+        "txt:role-student-went-school",
+        "txt:role-he-at-home",
+        "txt:role-this-book-i-read",
+        "txt:role-boy-will-write",
+        "txt:role-we-read-quran-mosque",
+        "txt:quran-fatiha-5-form10",
+        "txt:quran-alaq-1-relative"
+      ],
+      "status": "available",
+      "source": "steps:b1-parts-of-speech",
+      "fr": {
+        "title": "Nom, verbe, particule (اسْم، فِعْل، حَرْف)",
+        "blurb": "Les trois sortes de mots et les signes de chacune : ال et le tanwīn pour le nom, un temps et des terminaisons pour le verbe, et des particules qui n'ont de sens qu'avec d'autres mots."
+      }
+    },
+    {
+      "id": "b1-mubtada-khabar",
+      "unitId": "b1-u7",
+      "order": 3,
+      "title": "Subject and Predicate, Deeper",
+      "blurb": "A predicate that is a word, a phrase or a whole sentence; the predicate first, as in فِي الْبَيْتِ رَجُلٌ and لَكُمْ دِينُكُمْ; and a pronoun as the subject.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:mubtada-khabar",
+        "gr:nominal-sentence",
+        "txt:role-man-in-house",
+        "txt:role-i-have-question",
+        "txt:role-student-in-library",
+        "txt:role-teacher-writes-lesson",
+        "txt:role-i-am-student",
+        "txt:quran-kafirun-6-possessive",
+        "txt:quran-hashr-24-participle",
+        "txt:quran-buruj-21-22",
+        "txt:quran-ikhlas-1-4",
+        "txt:quran-fatiha-2"
+      ],
+      "status": "available",
+      "source": "steps:b1-mubtada-khabar",
+      "fr": {
+        "title": "Le sujet et le prédicat, plus loin",
+        "blurb": "Un prédicat qui est un mot, un groupe ou toute une phrase ; le prédicat en premier, comme dans فِي الْبَيْتِ رَجُلٌ et لَكُمْ دِينُكُمْ ; et un pronom comme sujet."
+      }
+    },
+    {
+      "id": "b1-fail-maful",
+      "unitId": "b1-u7",
+      "order": 4,
+      "title": "Doer and Object, Deeper",
+      "blurb": "A doer that is the verb's ending or hidden in it, why the noun before a verb isn't its doer, an object that is a pronoun or comes first, and verbs with two objects.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:fail-maful",
+        "gr:verbal-sentence",
+        "txt:role-students-wrote-vso",
+        "txt:role-students-wrote-svo",
+        "txt:role-boy-drinks-milk",
+        "txt:role-read-it-yesterday",
+        "txt:role-teacher-teaches-arabic",
+        "txt:quran-rahman-1-4",
+        "txt:quran-baqarah-282-scribe",
+        "txt:quran-fatiha-5-form10"
+      ],
+      "status": "available",
+      "source": "steps:b1-fail-maful",
+      "fr": {
+        "title": "L'auteur de l'action et le complément d'objet, plus loin",
+        "blurb": "Un auteur qui est la terminaison du verbe ou y reste sous-entendu, pourquoi le nom placé avant un verbe n'est pas son auteur, un complément qui est un pronom ou vient en premier, et les verbes à deux compléments."
+      }
+    },
+    {
+      "id": "b1-roles-checkpoint",
+      "unitId": "b1-u7",
+      "order": 5,
+      "title": "Checkpoint: the Roles So Far",
+      "blurb": "The kinds of word and the five roles, checked before كَانَ and إِنَّ: 8 questions, three words to tag, a matching round and one more question.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:parts-of-speech",
+        "gr:mubtada-khabar",
+        "gr:fail-maful",
+        "gr:idafa",
+        "gr:verbal-sentence",
+        "gr:nominal-sentence",
+        "txt:quran-buruj-21-22"
+      ],
+      "status": "available",
+      "source": "steps:b1-roles-checkpoint",
+      "fr": {
+        "title": "Point d'étape : les rôles jusqu'ici",
+        "blurb": "Les sortes de mots et les cinq rôles, vérifiés avant كَانَ et إِنَّ : 8 questions, trois mots à repérer, une série d'associations et une dernière question."
+      }
+    },
+    {
+      "id": "b1-roles-kana-inna",
+      "unitId": "b1-u7",
+      "order": 6,
+      "title": "After كَانَ and إِنَّ",
+      "blurb": "The subject and predicate renamed after كَانَ and إِنَّ, a subject that is an ending (كُنْتُ) or a pronoun on إِنَّ (إِنَّهُ), and a subject that waits after a phrase.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:kana-inna-roles",
+        "gr:kana",
+        "gr:inna-sisters",
+        "txt:role-i-was-ill",
+        "txt:quran-waqiah-77-78-participle",
+        "txt:role-boy-was-happy",
+        "txt:gram-lookalike-inna-lesson",
+        "txt:role-weather-was-beautiful",
+        "gr:parts-of-speech"
+      ],
+      "status": "available",
+      "source": "steps:b1-roles-kana-inna",
+      "fr": {
+        "title": "Après كَانَ et إِنَّ",
+        "blurb": "Le sujet et le prédicat renommés après كَانَ et إِنَّ, un sujet qui est une terminaison (كُنْتُ) ou un pronom attaché à إِنَّ (إِنَّهُ), et un sujet qui attend après un groupe."
+      }
+    },
+    {
+      "id": "b1-roles-whole-sentence",
+      "unitId": "b1-u7",
+      "order": 7,
+      "title": "Every Word Has a Role",
+      "blurb": "A sentence word by word, an iḍāfa chain, a pronoun ending's role from where it sits, and words whose ending never changes (مَبْنِيّ).",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:mabni-murab",
+        "gr:parts-of-speech",
+        "gr:fail-maful",
+        "gr:idafa",
+        "txt:role-read-it-yesterday",
+        "txt:quran-rahman-1-4",
+        "txt:role-his-book-new",
+        "txt:link-book-i-read",
+        "txt:quran-kahf-1-relative",
+        "txt:role-grandfathers-door-new",
+        "txt:role-boy-opened-house-door",
+        "gr:kana-inna-roles"
+      ],
+      "status": "available",
+      "source": "steps:b1-roles-whole-sentence",
+      "fr": {
+        "title": "Chaque mot a un rôle",
+        "blurb": "Une phrase mot à mot, une chaîne d'iḍāfa, le rôle d'un pronom attaché selon sa place, et les mots dont la terminaison ne change jamais (مَبْنِيّ)."
+      }
+    },
+    {
+      "id": "b1-roles-unit-test",
+      "unitId": "b1-u7",
+      "order": 8,
+      "title": "Unit Test: Grammatical Roles",
+      "blurb": "The whole unit, tested: 12 questions, two of them on words you haven't met, then four words to tag, one sentence word by word, a close reading and a matching round.",
+      "level": "B1",
+      "skills": [
+        "grammar",
+        "reading"
+      ],
+      "objectives": [
+        "gr:parts-of-speech",
+        "gr:mubtada-khabar",
+        "gr:fail-maful",
+        "gr:kana-inna-roles",
+        "gr:mabni-murab",
+        "gr:idafa",
+        "gr:verbal-sentence",
+        "txt:role-student-read-teachers-book",
+        "txt:quran-qadr-1-form4",
+        "txt:role-grandfathers-door-new",
+        "txt:quran-nuh-10-form10",
+        "gr:inna-sisters",
+        "gr:kana"
+      ],
+      "status": "available",
+      "source": "steps:b1-roles-unit-test",
+      "fr": {
+        "title": "Test de l'unité : les rôles grammaticaux",
+        "blurb": "Toute l'unité, testée : 12 questions, dont deux sur des mots que vous n'avez pas vus, puis quatre mots à repérer, une phrase mot à mot, une lecture attentive et une série d'associations."
+      }
     },
     {
       "id": "b2-case-system-first-look",

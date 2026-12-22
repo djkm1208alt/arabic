@@ -117,6 +117,8 @@ const LABEL_ROLE_IDS = [
     "mubtada", "khabar", "fail", "mafulbih", "mudafilayhi",
     // M21.8 — B2 roles (b2-u1)
     "hal", "tamyiz", "mafulfihi", "mafulmaahu", "mafulmutlaq", "mafullahu", "naat", "matuf", "ismla",
+    // M28-B16 — the two halves after كَانَ and إِنَّ (b1-u7)
+    "isminna", "khabarinna", "ismkana", "khabarkana",
 ];
 const LABEL_CASE_IDS = ["raf", "nasb", "jarr"];
 

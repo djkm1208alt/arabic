@@ -84,6 +84,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-hal-rajaa-saeed", "objectIds": ["txt:gram-hal-rajaa-saeed"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "رَجَعَ الرَّجُلُ <mark class=\"label-target\">سَعِيدًا</mark>",
+        "audioText": "رَجَعَ الرَّجُلُ سَعِيدًا",
         "options": [
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
           { "key": "tamyiz+nasb", "ar": "تَمْيِيز — مَنْصُوب", "en": "specifier (tamyīz), accusative (naṣb)" },
@@ -100,6 +101,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-hal-jaa-hazin", "objectIds": ["txt:gram-hal-jaa-hazin"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "جَاءَ الطَّالِبُ <mark class=\"label-target\">حَزِينًا</mark>",
+        "audioText": "جَاءَ الطَّالِبُ حَزِينًا",
         "options": [
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
           { "key": "mafulbih+nasb", "ar": "مَفْعُول بِهِ — مَنْصُوب", "en": "object (mafʿūl bih), accusative (naṣb)" },
@@ -116,6 +118,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-num-20", "objectIds": ["txt:gram-num-20"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "عِنْدِي عِشْرُونَ <mark class=\"label-target\">كِتَابًا</mark>",
+        "audioText": "عِنْدِي عِشْرُونَ كِتَابًا",
         "options": [
           { "key": "tamyiz+nasb", "ar": "تَمْيِيز — مَنْصُوب", "en": "specifier (tamyīz), accusative (naṣb)" },
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
@@ -132,6 +135,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-neg-no-water", "objectIds": ["txt:gram-neg-no-water"],
         "prompt": "What role does the marked word play?",
         "sentenceHtml": "لَا <mark class=\"label-target\">مَاءَ</mark> فِي الْحَقِيبَةِ",
+        "audioText": "لَا مَاءَ فِي الْحَقِيبَةِ",
         "options": [
           { "key": "ismla", "ar": "اِسْم لَا", "en": "noun after absolute lā (ism lā)" },
           { "key": "mafulbih", "ar": "مَفْعُول بِهِ", "en": "object (mafʿūl bih)" },

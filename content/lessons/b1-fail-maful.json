@@ -1,0 +1,883 @@
+{
+  "id": "b1-fail-maful",
+  "unitId": "b1-u7",
+  "curriculumLessonId": "b1-fail-maful",
+  "title": "Doer and Object, Deeper",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:fail-maful",
+    "gr:verbal-sentence",
+    "txt:role-students-wrote-vso",
+    "txt:role-students-wrote-svo",
+    "txt:role-boy-drinks-milk",
+    "txt:role-read-it-yesterday",
+    "txt:role-teacher-teaches-arabic",
+    "txt:quran-rahman-1-4",
+    "txt:quran-baqarah-282-scribe",
+    "txt:quran-fatiha-5-form10"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "L'auteur de l'action et le complément d'objet, plus loin"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Who does it, and to what",
+      "body": [
+        "In a verbal sentence, the doer (فَاعِل) comes after its verb: كَتَبَ الطُّلَّابُ الدَّرْسَ, \"the students wrote the lesson\". The verb stays singular before a plural doer.",
+        "The doer isn't always a separate word. It can be the verb's own ending: the ـتُ of كَتَبْتُ, \"I wrote\", the ـنَا of كَتَبْنَا, \"we wrote\", the ـوا of كَتَبُوا, \"they wrote\". Or it is hidden in the verb: كَتَبَ alone means \"he wrote\", and نَعْبُدُ means \"we worship\".",
+        "A noun before the verb is not its doer. In الطُّلَّابُ كَتَبُوا الدَّرْسَ, الطُّلَّابُ is the subject (مُبْتَدَأ) of a nominal sentence, and the doer is the ending ـوا. That's why the verb now agrees: كَتَبُوا, not كَتَبَ, as in دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا from b1-u6.",
+        "The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first for emphasis (إِيَّاكَ نَعْبُدُ, \"You alone we worship\", Qur'an 1:5), and some verbs take two: يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ, \"the teacher teaches the students Arabic\"."
+      ],
+      "fr": {
+        "title": "Qui fait l'action, et sur quoi",
+        "body": [
+          "Dans une phrase verbale, l'auteur de l'action (فَاعِل) vient après son verbe : كَتَبَ الطُّلَّابُ الدَّرْسَ, « les élèves ont écrit la leçon ». Le verbe reste au singulier devant un auteur pluriel.",
+          "L'auteur n'est pas toujours un mot à part. Ce peut être la terminaison du verbe : le ـتُ de كَتَبْتُ, « j'ai écrit », le ـنَا de كَتَبْنَا, « nous avons écrit », le ـوا de كَتَبُوا, « ils ont écrit ». Ou bien il est sous-entendu dans le verbe : كَتَبَ seul veut dire « il a écrit », et نَعْبُدُ « nous adorons ».",
+          "Un nom placé avant le verbe n'est pas son auteur. Dans الطُّلَّابُ كَتَبُوا الدَّرْسَ, الطُّلَّابُ est le sujet (مُبْتَدَأ) d'une phrase nominale, et l'auteur est la terminaison ـوا. C'est pourquoi le verbe s'accorde maintenant : كَتَبُوا, et non كَتَبَ, comme dans دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا vu en b1-u6.",
+          "Le complément d'objet (مَفْعُول بِهِ) est ce que l'action atteint. Ce peut être un pronom attaché au verbe (قَرَأْتُهُ, « je l'ai lu »), il peut venir en premier pour insister (إِيَّاكَ نَعْبُدُ, « c'est Toi seul que nous adorons », Coran 1:5), et certains verbes en prennent deux : يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ, « l'enseignant enseigne l'arabe aux élèves »."
+        ]
+      },
+      "previewSymbols": [
+        "فَاعِل",
+        "مَفْعُول بِهِ",
+        "كَتَبُوا",
+        "قَرَأْتُهُ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "reading-practice",
+      "title": "Who does it?",
+      "intro": "Read each line and tap 🔊. Reveal the meaning to check yourself. Find the doer, even when it is only an ending.",
+      "fr": {
+        "title": "Qui fait l'action ?",
+        "intro": "Lisez chaque ligne et appuyez sur 🔊. Affichez le sens pour vérifier. Trouvez l'auteur de l'action, même quand ce n'est qu'une terminaison."
+      },
+      "items": [
+        {
+          "arabic": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "translit": "kataba ṭ-ṭullābu d-darsa",
+          "english": "The students wrote the lesson. (الطُّلَّابُ, after the verb, is the doer)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+          "translit": "aṭ-ṭullābu katabū d-darsa",
+          "english": "The students wrote the lesson. (الطُّلَّابُ is the subject; the doer is ـوا)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+          "translit": "yashrabu l-waladu l-ḥalība",
+          "english": "The boy drinks the milk. (الْحَلِيبَ is the object)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "قَرَأْتُهُ أَمْسِ",
+          "translit": "qaraʾtuhu amsi",
+          "english": "I read it yesterday. (the doer is ـتُ, the object ـهُ)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+          "translit": "yuʿallimu l-muʿallimu ṭ-ṭullāba l-ʿarabiyyata",
+          "english": "The teacher teaches the students Arabic. (two objects)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+          "translit": "ar-raḥmānu · ʿallama l-qurʾāna · khalaqa l-insāna · ʿallamahu l-bayāna",
+          "english": "The Most Merciful. He taught the Qur'an. He created the human being. He taught him clear speech. (Qur'an 55:1–4: the doer of each verb is hidden, \"He\")",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَلْيَكْتُبْ بَيْنَكُمْ كَاتِبٌ بِالْعَدْلِ",
+          "translit": "wa-l-yaktub baynakum kātibun bi-l-ʿadli",
+          "english": "and let a scribe write [it] between you in justice. (Qur'an 2:282, part: كَاتِبٌ is the doer, after a phrase)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "translit": "iyyāka naʿbudu wa-iyyāka nastaʿīnu",
+          "english": "You alone we worship, and You alone we ask for help. (Qur'an 1:5: the object comes first)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The doer",
+      "fr": {
+        "title": "L'auteur de l'action"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الطُّلَّابُ</mark> الدَّرْسَ",
+            "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "fail"
+          },
+          "quranic": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "وَلْيَكْتُبْ بَيْنَكُمْ <mark class=\"label-target\">كَاتِبٌ</mark> بِالْعَدْلِ",
+            "audioText": "وَلْيَكْتُبْ بَيْنَكُمْ كَاتِبٌ بِالْعَدْلِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "fail"
+          },
+          "both": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الطُّلَّابُ</mark> الدَّرْسَ",
+            "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "fail"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Before the verb",
+      "fr": {
+        "title": "Avant le verbe"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "sentenceHtml": "<mark class=\"label-target\">الطُّلَّابُ</mark> كَتَبُوا الدَّرْسَ",
+        "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "answer": "mubtada"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The object",
+      "fr": {
+        "title": "Le complément d'objet"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "يَشْرَبُ الْوَلَدُ <mark class=\"label-target\">الْحَلِيبَ</mark>",
+            "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          },
+          "quranic": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">إِيَّاكَ</mark> نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            "audioText": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          },
+          "both": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">إِيَّاكَ</mark> نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            "audioText": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Verbs that teach",
+      "fr": {
+        "title": "Les verbes d'enseignement"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ <mark class=\"label-target\">الْعَرَبِيَّةَ</mark>",
+            "audioText": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          },
+          "quranic": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "الرَّحْمٰنُ ۝ عَلَّمَ <mark class=\"label-target\">الْقُرْآنَ</mark> ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          },
+          "both": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ <mark class=\"label-target\">الْبَيَانَ</mark>",
+            "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mafulbih"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Where is the doer?",
+      "fr": {
+        "title": "Où est l'auteur de l'action ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "txt:role-read-it-yesterday"
+        ],
+        "prompt": "Choose the answer.",
+        "fr": {
+          "prompt": "Choisissez la réponse."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "قَرَأْتُهُ أَمْسِ",
+            "prompt": "Who is the doer of قَرَأْتُهُ?",
+            "options": [
+              {
+                "label": "ـتُ: \"I\"",
+                "correct": true
+              },
+              {
+                "label": "ـهُ: \"it\"",
+                "correct": false
+              },
+              {
+                "label": "There is no doer",
+                "correct": false
+              }
+            ],
+            "explanation": "The doer is the ending ـتُ, \"I\". The ـهُ after it is the object, \"it\".",
+            "fr": {
+              "prompt": "Qui est l'auteur de قَرَأْتُهُ ?",
+              "explanation": "L'auteur est la terminaison ـتُ, « je ». Le ـهُ qui suit est le complément d'objet, « le »."
+            },
+            "audioText": "قَرَأْتُهُ أَمْسِ"
+          },
+          "quranic": {
+            "arabicPrompt": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "prompt": "Who is the doer of عَلَّمَ?",
+            "options": [
+              {
+                "label": "He, hidden in the verb: the Most Merciful named in 55:1",
+                "correct": true
+              },
+              {
+                "label": "الْقُرْآنَ",
+                "correct": false
+              },
+              {
+                "label": "There is no doer",
+                "correct": false
+              }
+            ],
+            "explanation": "عَلَّمَ, \"He taught\", has no noun after it as its doer: the doer is hidden in the verb, \"He\", the Most Merciful named first. الْقُرْآنَ is its object. In عَلَّمَهُ الْبَيَانَ, both ـهُ, \"him\", and الْبَيَانَ, \"clear speech\", are objects (Qur'an 55:1–4).",
+            "fr": {
+              "prompt": "Qui est l'auteur de عَلَّمَ ?",
+              "explanation": "عَلَّمَ, « Il a enseigné », n'a pas de nom après lui comme auteur : l'auteur est sous-entendu dans le verbe, « Il », le Tout Miséricordieux nommé en premier. الْقُرْآنَ est son complément d'objet. Dans عَلَّمَهُ الْبَيَانَ, ـهُ, « lui », et الْبَيَانَ, « l'expression claire », sont tous deux compléments d'objet (Coran 55:1–4)."
+            },
+            "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "objectIds": [
+              "txt:quran-rahman-1-4"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "prompt": "Who is the doer of عَلَّمَ?",
+            "options": [
+              {
+                "label": "He, hidden in the verb: the Most Merciful named in 55:1",
+                "correct": true
+              },
+              {
+                "label": "الْقُرْآنَ",
+                "correct": false
+              },
+              {
+                "label": "There is no doer",
+                "correct": false
+              }
+            ],
+            "explanation": "عَلَّمَ, \"He taught\", has no noun after it as its doer: the doer is hidden in the verb, \"He\", the Most Merciful named first. الْقُرْآنَ is its object. In عَلَّمَهُ الْبَيَانَ, both ـهُ, \"him\", and الْبَيَانَ, \"clear speech\", are objects (Qur'an 55:1–4).",
+            "fr": {
+              "prompt": "Qui est l'auteur de عَلَّمَ ?",
+              "explanation": "عَلَّمَ, « Il a enseigné », n'a pas de nom après lui comme auteur : l'auteur est sous-entendu dans le verbe, « Il », le Tout Miséricordieux nommé en premier. الْقُرْآنَ est son complément d'objet. Dans عَلَّمَهُ الْبَيَانَ, ـهُ, « lui », et الْبَيَانَ, « l'expression claire », sont tous deux compléments d'objet (Coran 55:1–4)."
+            },
+            "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
+            "objectIds": [
+              "txt:quran-rahman-1-4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "The noun before the verb",
+      "_objectId": "txt:role-students-wrote-svo",
+      "_skill": "grammar",
+      "arabicPrompt": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+      "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+      "prompt": "Who is the doer of كَتَبُوا?",
+      "options": [
+        {
+          "label": "The ending ـوا, \"they\"",
+          "correct": true
+        },
+        {
+          "label": "الطُّلَّابُ",
+          "correct": false
+        },
+        {
+          "label": "الدَّرْسَ",
+          "correct": false
+        }
+      ],
+      "explanation": "Before the verb, الطُّلَّابُ is the subject of a nominal sentence. The doer of كَتَبُوا is its ending ـوا, \"they\", which points back to the students. الدَّرْسَ is the object.",
+      "fr": {
+        "title": "Le nom avant le verbe",
+        "prompt": "Qui est l'auteur de كَتَبُوا ?",
+        "explanation": "Avant le verbe, الطُّلَّابُ est le sujet d'une phrase nominale. L'auteur de كَتَبُوا est sa terminaison ـوا, « ils », qui renvoie aux élèves. الدَّرْسَ est le complément d'objet."
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Who did it?",
+      "fr": {
+        "title": "Qui l'a fait ?"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:verbal-sentence"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each verb to its doer.",
+        "fr": {
+          "prompt": "Associez chaque verbe à son auteur."
+        },
+        "pairs": [
+          {
+            "a": "كَتَبْتُ",
+            "b": "I: the ending ـتُ",
+            "objectId": "gr:verbal-sentence"
+          },
+          {
+            "a": "كَتَبْنَا",
+            "b": "we: the ending ـنَا",
+            "objectId": "gr:verbal-sentence"
+          },
+          {
+            "a": "كَتَبُوا",
+            "b": "they: the ending ـوا",
+            "objectId": "gr:verbal-sentence"
+          },
+          {
+            "a": "كَتَبَ",
+            "b": "he: hidden in the verb",
+            "objectId": "gr:verbal-sentence"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Vérification"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "prompt": "Which word is the object (مَفْعُول بِهِ)?",
+          "options": [
+            {
+              "label": "الدَّرْسَ",
+              "correct": true
+            },
+            {
+              "label": "الطُّلَّابُ",
+              "correct": false
+            },
+            {
+              "label": "كَتَبَ",
+              "correct": false
+            }
+          ],
+          "explanation": "الدَّرْسَ, \"the lesson\", is what was written: the object. الطُّلَّابُ is the doer, and كَتَبَ the verb.",
+          "_objectId": "txt:role-students-wrote-vso",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot est le complément d'objet (مَفْعُول بِهِ) ?",
+            "explanation": "الدَّرْسَ, « la leçon », est ce qui a été écrit : le complément d'objet. الطُّلَّابُ est l'auteur, et كَتَبَ le verbe."
+          },
+          "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ"
+        },
+        {
+          "prompt": "From the last lesson: which sentence starts with a subject (مُبْتَدَأ)?",
+          "options": [
+            {
+              "label": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+              "correct": true
+            },
+            {
+              "label": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+              "correct": false
+            },
+            {
+              "label": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+              "correct": false
+            }
+          ],
+          "explanation": "الطُّلَّابُ comes before its verb, so it starts a nominal sentence as its subject, and كَتَبُوا الدَّرْسَ is said about it. The other two start with a verb.",
+          "_objectId": "gr:mubtada-khabar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Rappel de la leçon précédente : quelle phrase commence par un sujet (مُبْتَدَأ) ?",
+            "explanation": "الطُّلَّابُ vient avant son verbe : il ouvre donc une phrase nominale comme sujet, et كَتَبُوا الدَّرْسَ est dit de lui. Les deux autres commencent par un verbe."
+          },
+          "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ، كَتَبَ الطُّلَّابُ الدَّرْسَ، يَشْرَبُ الْوَلَدُ الْحَلِيبَ"
+        },
+        {
+          "arabicPrompt": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+          "prompt": "How many objects does يُعَلِّمُ have here?",
+          "options": [
+            {
+              "label": "Two: الطُّلَّابَ and الْعَرَبِيَّةَ",
+              "correct": true
+            },
+            {
+              "label": "One: الطُّلَّابَ",
+              "correct": false
+            },
+            {
+              "label": "None",
+              "correct": false
+            }
+          ],
+          "explanation": "يُعَلِّمُ takes two objects: the people taught, الطُّلَّابَ, and what is taught, الْعَرَبِيَّةَ. الْمُعَلِّمُ is the doer.",
+          "_objectId": "txt:role-teacher-teaches-arabic",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Combien de compléments d'objet يُعَلِّمُ a-t-il ici ?",
+            "explanation": "يُعَلِّمُ prend deux compléments : ceux qu'on enseigne, الطُّلَّابَ, et ce qu'on enseigne, الْعَرَبِيَّةَ. الْمُعَلِّمُ est l'auteur."
+          },
+          "audioText": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "Doer and object, found",
+      "message": "The doer can be a noun, an ending or hidden in the verb, and the object can be a pronoun or come first. Next: a checkpoint on everything so far.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "L'auteur et le complément, trouvés",
+        "message": "L'auteur peut être un nom, une terminaison ou rester sous-entendu, et le complément peut être un pronom ou venir en premier. Ensuite : un point d'étape sur tout ce qui précède.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}

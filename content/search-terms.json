@@ -158,8 +158,18 @@
   },
   {
     "id": "st:sentence-parts",
-    "terms": ["subject", "predicate", "direct object", "sentence structure", "parsing"],
-    "targets": ["b1-role-recognition", "gr:nominal-sentence", "gr:verbal-sentence"]
+    "terms": ["subject", "predicate", "direct object", "sentence structure", "parsing", "subject and predicate", "doer", "object"],
+    "targets": ["b1-role-recognition", "gr:nominal-sentence", "gr:verbal-sentence", "gr:mubtada-khabar", "gr:fail-maful", "gr:kana-inna-roles"]
+  },
+  {
+    "id": "st:parts-of-speech",
+    "terms": ["parts of speech", "part of speech", "word class", "particle"],
+    "targets": ["b1-parts-of-speech", "gr:parts-of-speech"]
+  },
+  {
+    "id": "st:declinable",
+    "terms": ["declinable", "indeclinable", "invariable word"],
+    "targets": ["b1-roles-whole-sentence", "gr:mabni-murab"]
   },
   {
     "id": "st:negation",

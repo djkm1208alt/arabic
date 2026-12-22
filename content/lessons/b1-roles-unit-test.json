@@ -1,0 +1,1619 @@
+{
+  "id": "b1-roles-unit-test",
+  "unitId": "b1-u7",
+  "curriculumLessonId": "b1-roles-unit-test",
+  "title": "Unit Test: Grammatical Roles",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Test de l'unité : les rôles grammaticaux"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The unit test",
+      "body": [
+        "This test covers the whole unit: the three kinds of word, the subject and predicate, the doer and object, the possessor, the halves after كَانَ and إِنَّ, and words whose ending never changes.",
+        "It has 12 questions. Two of them use a word you haven't met: work out its kind from its signs, and its role from its place.",
+        "Then come four words to tag, one sentence taken word by word, one more question and a matching round. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "fr": {
+        "title": "Le test de l'unité",
+        "body": [
+          "Ce test couvre toute l'unité : les trois sortes de mots, le sujet et le prédicat, l'auteur et le complément d'objet, le complément du nom, les moitiés après كَانَ et إِنَّ, et les mots dont la terminaison ne change jamais.",
+          "Il compte 12 questions. Deux d'entre elles emploient un mot que vous n'avez pas vu : trouvez sa sorte grâce à ses signes, et son rôle grâce à sa place.",
+          "Viennent ensuite quatre mots à repérer, une phrase prise mot à mot, une dernière question et une série d'associations. Rien n'est verrouillé : vos réponses vont dans votre file de révision, et ce que vous manquez reviendra."
+        ]
+      },
+      "previewSymbols": [
+        "اسْم",
+        "فَاعِل",
+        "مُضَاف إِلَيْهِ",
+        "اسْم إِنَّ",
+        "مَبْنِيّ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "fr": {
+        "title": "Test de l'unité : 12 questions"
+      },
+      "questions": [
+        {
+          "arabicPrompt": "الْمَجَلَّةُ",
+          "prompt": "You haven't met this word. What kind of word is it?",
+          "options": [
+            {
+              "label": "اسْم, a noun",
+              "correct": true
+            },
+            {
+              "label": "فِعْل, a verb",
+              "correct": false
+            },
+            {
+              "label": "حَرْف, a particle",
+              "correct": false
+            }
+          ],
+          "explanation": "It has ال, a sign of a noun, so it is an اسْم, whatever it means. It means \"the magazine\".",
+          "_objectId": "gr:parts-of-speech",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Vous n'avez pas vu ce mot. Quelle sorte de mot est-ce ?",
+            "explanation": "Il a ال, un signe du nom : c'est donc un اسْم, quel que soit son sens. Il signifie « le magazine »."
+          },
+          "audioText": "الْمَجَلَّةُ"
+        },
+        {
+          "arabicPrompt": "تَشْرَبُ الْعَصَافِيرُ الْمَاءَ",
+          "prompt": "You haven't met الْعَصَافِيرُ. What role does it play?",
+          "options": [
+            {
+              "label": "فَاعِل, the doer",
+              "correct": true
+            },
+            {
+              "label": "مُبْتَدَأ, the subject",
+              "correct": false
+            },
+            {
+              "label": "مَفْعُول بِهِ, the object",
+              "correct": false
+            }
+          ],
+          "explanation": "It comes right after the verb تَشْرَبُ, so it is its doer; الْمَاءَ, \"the water\", is the object. الْعَصَافِيرُ means \"the sparrows\": a plural of animals or things takes a feminine singular verb, تَشْرَبُ.",
+          "_objectId": "gr:fail-maful",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Vous n'avez pas vu الْعَصَافِيرُ. Quel rôle joue-t-il ?",
+            "explanation": "Il vient juste après le verbe تَشْرَبُ : c'est donc son auteur ; الْمَاءَ, « l'eau », est le complément d'objet. الْعَصَافِيرُ signifie « les moineaux » : un pluriel d'animaux ou de choses prend un verbe au féminin singulier, تَشْرَبُ."
+          },
+          "audioText": "تَشْرَبُ الْعَصَافِيرُ الْمَاءَ"
+        },
+        {
+          "prompt": "Which word is a particle (حَرْف)?",
+          "options": [
+            {
+              "label": "عَلَى",
+              "correct": true
+            },
+            {
+              "label": "هَذَا",
+              "correct": false
+            },
+            {
+              "label": "كَتَبَ",
+              "correct": false
+            }
+          ],
+          "explanation": "عَلَى, \"on\", means something only with the noun after it: a particle. هَذَا, \"this\", is a noun, and كَتَبَ, \"he wrote\", a verb.",
+          "_objectId": "gr:parts-of-speech",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot est une particule (حَرْف) ?",
+            "explanation": "عَلَى, « sur », n'a de sens qu'avec le nom qui le suit : c'est une particule. هَذَا, « ceci », est un nom, et كَتَبَ, « il a écrit », un verbe."
+          },
+          "audioText": "عَلَى، هَذَا، كَتَبَ"
+        },
+        {
+          "arabicPrompt": "هُوَ فِي الْبَيْتِ",
+          "prompt": "What is the predicate (خَبَر)?",
+          "options": [
+            {
+              "label": "The whole phrase فِي الْبَيْتِ",
+              "correct": true
+            },
+            {
+              "label": "الْبَيْتِ alone",
+              "correct": false
+            },
+            {
+              "label": "هُوَ",
+              "correct": false
+            }
+          ],
+          "explanation": "What is said about هُوَ, \"he\", is where he is: the whole phrase فِي الْبَيْتِ, \"at home\". هُوَ is the subject.",
+          "_objectId": "gr:mubtada-khabar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel est le prédicat (خَبَر) ?",
+            "explanation": "Ce qu'on dit de هُوَ, « il », c'est où il est : tout le groupe فِي الْبَيْتِ, « à la maison ». هُوَ est le sujet."
+          },
+          "audioText": "هُوَ فِي الْبَيْتِ"
+        },
+        {
+          "prompt": "Which sentence has a whole sentence as its predicate?",
+          "options": [
+            {
+              "label": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+              "correct": true
+            },
+            {
+              "label": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+              "correct": false
+            },
+            {
+              "label": "أَنَا طَالِبٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "In الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, what is said about the teacher is a sentence of its own, يَكْتُبُ الدَّرْسَ. The others have a phrase and a single word.",
+          "_objectId": "gr:mubtada-khabar",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle phrase a toute une phrase comme prédicat ?",
+            "explanation": "Dans الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, ce qu'on dit de l'enseignant est une phrase à part entière, يَكْتُبُ الدَّرْسَ. Les autres ont un groupe de mots et un seul mot."
+          },
+          "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ، الطَّالِبُ فِي الْمَكْتَبَةِ، أَنَا طَالِبٌ"
+        },
+        {
+          "arabicPrompt": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+          "prompt": "Where is the doer of كَتَبُوا?",
+          "options": [
+            {
+              "label": "The ending ـوا",
+              "correct": true
+            },
+            {
+              "label": "الطُّلَّابُ",
+              "correct": false
+            },
+            {
+              "label": "الدَّرْسَ",
+              "correct": false
+            }
+          ],
+          "explanation": "الطُّلَّابُ comes before the verb, so it is the subject; the doer of كَتَبُوا is its ending ـوا, \"they\". That is why the verb is plural here.",
+          "_objectId": "gr:fail-maful",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Où est l'auteur de كَتَبُوا ?",
+            "explanation": "الطُّلَّابُ vient avant le verbe : c'est donc le sujet ; l'auteur de كَتَبُوا est sa terminaison ـوا, « ils ». C'est pourquoi le verbe est ici au pluriel."
+          },
+          "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ"
+        },
+        {
+          "arabicPrompt": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ",
+          "prompt": "What is الْمُعَلِّمَ?",
+          "options": [
+            {
+              "label": "اسْم إِنَّ, the subject of inna",
+              "correct": true
+            },
+            {
+              "label": "خَبَر إِنَّ, the predicate of inna",
+              "correct": false
+            },
+            {
+              "label": "مَفْعُول بِهِ, an object",
+              "correct": false
+            }
+          ],
+          "explanation": "الْمُعَلِّمَ, \"the teacher\", is what the sentence is about, after إِنَّ: اسْم إِنَّ. The phrase فِي الْمَدْرَسَةِ is خَبَر إِنَّ. إِنَّ is a particle, so it takes no object.",
+          "_objectId": "gr:kana-inna-roles",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Qu'est-ce que الْمُعَلِّمَ ?",
+            "explanation": "الْمُعَلِّمَ, « l'enseignant », est ce dont parle la phrase, après إِنَّ : اسْم إِنَّ. Le groupe فِي الْمَدْرَسَةِ est خَبَر إِنَّ. إِنَّ est une particule : elle ne prend pas de complément d'objet."
+          },
+          "audioText": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ"
+        },
+        {
+          "arabicPrompt": "كُنَّا فِي الْمَكْتَبَةِ",
+          "prompt": "Where is the subject of كَانَ (اسْم كَانَ)?",
+          "options": [
+            {
+              "label": "The ending نَا, \"we\"",
+              "correct": true
+            },
+            {
+              "label": "فِي الْمَكْتَبَةِ",
+              "correct": false
+            },
+            {
+              "label": "There is none",
+              "correct": false
+            }
+          ],
+          "explanation": "In كُنَّا, \"we were\", the ending نَا is the subject of كَانَ, and the phrase فِي الْمَكْتَبَةِ, \"in the library\", is its predicate.",
+          "_objectId": "gr:kana-inna-roles",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Où est le sujet de كَانَ (اسْم كَانَ) ?",
+            "explanation": "Dans كُنَّا, « nous étions », la terminaison نَا est le sujet de كَانَ, et le groupe فِي الْمَكْتَبَةِ, « à la bibliothèque », en est le prédicat."
+          },
+          "audioText": "كُنَّا فِي الْمَكْتَبَةِ"
+        },
+        {
+          "arabicPrompt": "قَلَمُ الْمُعَلِّمِ جَدِيدٌ",
+          "prompt": "Which word is the possessor (مُضَاف إِلَيْهِ)?",
+          "options": [
+            {
+              "label": "الْمُعَلِّمِ",
+              "correct": true
+            },
+            {
+              "label": "قَلَمُ",
+              "correct": false
+            },
+            {
+              "label": "جَدِيدٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "قَلَمُ الْمُعَلِّمِ, \"the teacher's pen\", is an iḍāfa, and its second noun, الْمُعَلِّمِ, is the possessor. The whole phrase is the subject, and جَدِيدٌ, \"new\", the predicate.",
+          "_objectId": "gr:idafa",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot est le complément du nom (مُضَاف إِلَيْهِ) ?",
+            "explanation": "قَلَمُ الْمُعَلِّمِ, « le stylo de l'enseignant », est une iḍāfa, et son second nom, الْمُعَلِّمِ, en est le complément du nom. Toute l'expression est le sujet, et جَدِيدٌ, « neuf », le prédicat."
+          },
+          "audioText": "قَلَمُ الْمُعَلِّمِ جَدِيدٌ"
+        },
+        {
+          "prompt": "Which word's ending moves with its role (مُعْرَب)?",
+          "options": [
+            {
+              "label": "الطَّالِبُ",
+              "correct": true
+            },
+            {
+              "label": "هُوَ",
+              "correct": false
+            },
+            {
+              "label": "الَّذِي",
+              "correct": false
+            }
+          ],
+          "explanation": "الطَّالِبُ is a noun whose ending moves with its role: الطَّالِبُ, الطَّالِبَ, الطَّالِبِ. هُوَ and الَّذِي never change: they are مَبْنِيّ.",
+          "_objectId": "gr:mabni-murab",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel mot a une terminaison qui bouge avec son rôle (مُعْرَب) ?",
+            "explanation": "الطَّالِبُ est un nom dont la terminaison bouge avec son rôle : الطَّالِبُ, الطَّالِبَ, الطَّالِبِ. هُوَ et الَّذِي ne changent jamais : ils sont مَبْنِيّ."
+          },
+          "audioText": "الطَّالِبُ، هُوَ، الَّذِي"
+        },
+        {
+          "arabicPrompt": "هَذَا",
+          "prompt": "هَذَا is مَبْنِيّ. What does that mean?",
+          "options": [
+            {
+              "label": "Its ending never changes, whatever its role",
+              "correct": true
+            },
+            {
+              "label": "It is always the subject",
+              "correct": false
+            },
+            {
+              "label": "It is a particle",
+              "correct": false
+            }
+          ],
+          "explanation": "مَبْنِيّ, \"built\", means its ending stays the same in every role. هَذَا is a noun, and it can be a subject, an object or a possessor.",
+          "_objectId": "gr:mabni-murab",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "هَذَا est مَبْنِيّ. Qu'est-ce que cela veut dire ?",
+            "explanation": "مَبْنِيّ, « bâti », veut dire que sa terminaison reste la même dans tous ses rôles. هَذَا est un nom, et il peut être sujet, complément d'objet ou complément du nom."
+          },
+          "audioText": "هَذَا"
+        },
+        {
+          "arabicPrompt": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "prompt": "Why is كَتَبَ singular, though الطُّلَّابُ is plural?",
+          "options": [
+            {
+              "label": "The verb comes before its doer, so it stays singular",
+              "correct": true
+            },
+            {
+              "label": "الطُّلَّابُ is the object",
+              "correct": false
+            },
+            {
+              "label": "كَتَبَ has no doer",
+              "correct": false
+            }
+          ],
+          "explanation": "A verb that comes before its doer stays singular: كَتَبَ الطُّلَّابُ. Put الطُّلَّابُ first and the verb agrees, كَتَبُوا, because its doer is then the ending ـوا.",
+          "_objectId": "gr:verbal-sentence",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Pourquoi كَتَبَ est-il au singulier, alors que الطُّلَّابُ est au pluriel ?",
+            "explanation": "Un verbe placé avant son auteur reste au singulier : كَتَبَ الطُّلَّابُ. Mettez الطُّلَّابُ en premier et le verbe s'accorde, كَتَبُوا, car son auteur est alors la terminaison ـوا."
+          },
+          "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Four to tag (1)",
+      "fr": {
+        "title": "Quatre à repérer (1)"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          },
+          {
+            "key": "mudafilayhi",
+            "ar": "مُضَاف إِلَيْهِ",
+            "en": "possessor (muḍāf ilayhi)",
+            "fr": "complément du nom (muḍāf ilayhi)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "يَشْرَبُ <mark class=\"label-target\">الْوَلَدُ</mark> الْحَلِيبَ",
+            "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "fail"
+          },
+          "quranic": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "لَا يُكَلِّفُ <mark class=\"label-target\">اللَّهُ</mark> نَفْسًا إِلَّا وُسْعَهَا",
+            "audioText": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "fail"
+          },
+          "both": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "لَا يُكَلِّفُ <mark class=\"label-target\">اللَّهُ</mark> نَفْسًا إِلَّا وُسْعَهَا",
+            "audioText": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "fail"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Four to tag (2)",
+      "fr": {
+        "title": "Quatre à repérer (2)"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:mubtada-khabar",
+        "objectIds": [
+          "gr:mubtada-khabar"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          },
+          {
+            "key": "mudafilayhi",
+            "ar": "مُضَاف إِلَيْهِ",
+            "en": "possessor (muḍāf ilayhi)",
+            "fr": "complément du nom (muḍāf ilayhi)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "أَنَا <mark class=\"label-target\">طَالِبٌ</mark>",
+            "audioText": "أَنَا طَالِبٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "khabar"
+          },
+          "quranic": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ <mark class=\"label-target\">الصَّمَدُ</mark> ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+            "audioText": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "khabar"
+          },
+          "both": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "أَنَا <mark class=\"label-target\">طَالِبٌ</mark>",
+            "audioText": "أَنَا طَالِبٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "khabar"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Four to tag (3)",
+      "fr": {
+        "title": "Quatre à repérer (3)"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:kana-inna-roles",
+        "objectIds": [
+          "gr:kana-inna-roles"
+        ],
+        "options": [
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "ismkana",
+            "ar": "اسْم كَانَ",
+            "en": "subject of kāna (ism kāna)",
+            "fr": "sujet de kāna (ism kāna)"
+          },
+          {
+            "key": "khabarkana",
+            "ar": "خَبَر كَانَ",
+            "en": "predicate of kāna (khabar kāna)",
+            "fr": "prédicat de kāna (khabar kāna)"
+          },
+          {
+            "key": "isminna",
+            "ar": "اسْم إِنَّ",
+            "en": "subject of inna (ism inna)",
+            "fr": "sujet de inna (ism inna)"
+          },
+          {
+            "key": "khabarinna",
+            "ar": "خَبَر إِنَّ",
+            "en": "predicate of inna (khabar inna)",
+            "fr": "prédicat de inna (khabar inna)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:kana-inna-roles",
+            "objectIds": [
+              "gr:kana-inna-roles"
+            ],
+            "sentenceHtml": "كُنْتُ <mark class=\"label-target\">مَرِيضًا</mark>",
+            "audioText": "كُنْتُ مَرِيضًا",
+            "options": [
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "ismkana",
+                "ar": "اسْم كَانَ",
+                "en": "subject of kāna (ism kāna)",
+                "fr": "sujet de kāna (ism kāna)"
+              },
+              {
+                "key": "khabarkana",
+                "ar": "خَبَر كَانَ",
+                "en": "predicate of kāna (khabar kāna)",
+                "fr": "prédicat de kāna (khabar kāna)"
+              },
+              {
+                "key": "isminna",
+                "ar": "اسْم إِنَّ",
+                "en": "subject of inna (ism inna)",
+                "fr": "sujet de inna (ism inna)"
+              },
+              {
+                "key": "khabarinna",
+                "ar": "خَبَر إِنَّ",
+                "en": "predicate of inna (khabar inna)",
+                "fr": "prédicat de inna (khabar inna)"
+              }
+            ],
+            "answer": "khabarkana"
+          },
+          "quranic": {
+            "objectId": "gr:kana-inna-roles",
+            "objectIds": [
+              "gr:kana-inna-roles"
+            ],
+            "sentenceHtml": "إِنَّ <mark class=\"label-target\">الدِّينَ</mark> عِنْدَ اللَّهِ الْإِسْلَامُ",
+            "audioText": "إِنَّ الدِّينَ عِنْدَ اللَّهِ الْإِسْلَامُ",
+            "options": [
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "ismkana",
+                "ar": "اسْم كَانَ",
+                "en": "subject of kāna (ism kāna)",
+                "fr": "sujet de kāna (ism kāna)"
+              },
+              {
+                "key": "khabarkana",
+                "ar": "خَبَر كَانَ",
+                "en": "predicate of kāna (khabar kāna)",
+                "fr": "prédicat de kāna (khabar kāna)"
+              },
+              {
+                "key": "isminna",
+                "ar": "اسْم إِنَّ",
+                "en": "subject of inna (ism inna)",
+                "fr": "sujet de inna (ism inna)"
+              },
+              {
+                "key": "khabarinna",
+                "ar": "خَبَر إِنَّ",
+                "en": "predicate of inna (khabar inna)",
+                "fr": "prédicat de inna (khabar inna)"
+              }
+            ],
+            "answer": "isminna"
+          },
+          "both": {
+            "objectId": "gr:kana-inna-roles",
+            "objectIds": [
+              "gr:kana-inna-roles"
+            ],
+            "sentenceHtml": "كُنْتُ <mark class=\"label-target\">مَرِيضًا</mark>",
+            "audioText": "كُنْتُ مَرِيضًا",
+            "options": [
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "ismkana",
+                "ar": "اسْم كَانَ",
+                "en": "subject of kāna (ism kāna)",
+                "fr": "sujet de kāna (ism kāna)"
+              },
+              {
+                "key": "khabarkana",
+                "ar": "خَبَر كَانَ",
+                "en": "predicate of kāna (khabar kāna)",
+                "fr": "prédicat de kāna (khabar kāna)"
+              },
+              {
+                "key": "isminna",
+                "ar": "اسْم إِنَّ",
+                "en": "subject of inna (ism inna)",
+                "fr": "sujet de inna (ism inna)"
+              },
+              {
+                "key": "khabarinna",
+                "ar": "خَبَر إِنَّ",
+                "en": "predicate of inna (khabar inna)",
+                "fr": "prédicat de inna (khabar inna)"
+              }
+            ],
+            "answer": "khabarkana"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Four to tag (4)",
+      "fr": {
+        "title": "Quatre à repérer (4)"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:idafa",
+        "objectIds": [
+          "gr:idafa"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          },
+          {
+            "key": "mudafilayhi",
+            "ar": "مُضَاف إِلَيْهِ",
+            "en": "possessor (muḍāf ilayhi)",
+            "fr": "complément du nom (muḍāf ilayhi)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:idafa",
+            "objectIds": [
+              "gr:idafa"
+            ],
+            "sentenceHtml": "بَيْتُ <mark class=\"label-target\">الرَّجُلِ</mark> كَبِيرٌ",
+            "audioText": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "mudafilayhi"
+          },
+          "quranic": {
+            "objectId": "gr:idafa",
+            "objectIds": [
+              "gr:idafa"
+            ],
+            "sentenceHtml": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ <mark class=\"label-target\">النَّاسِ</mark> ۝ إِلٰهِ النَّاسِ",
+            "audioText": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "mudafilayhi"
+          },
+          "both": {
+            "objectId": "gr:idafa",
+            "objectIds": [
+              "gr:idafa"
+            ],
+            "sentenceHtml": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ <mark class=\"label-target\">النَّاسِ</mark> ۝ إِلٰهِ النَّاسِ",
+            "audioText": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "mudafilayhi"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One sentence, word by word (1)",
+      "fr": {
+        "title": "Une phrase, mot à mot (1)"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:fail-maful",
+        "objectIds": [
+          "gr:fail-maful"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          },
+          {
+            "key": "mudafilayhi",
+            "ar": "مُضَاف إِلَيْهِ",
+            "en": "possessor (muḍāf ilayhi)",
+            "fr": "complément du nom (muḍāf ilayhi)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:fail-maful",
+            "objectIds": [
+              "gr:fail-maful"
+            ],
+            "sentenceHtml": "قَرَأَ <mark class=\"label-target\">الطَّالِبُ</mark> كِتَابَ الْمُعَلِّمِ",
+            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "fail"
+          },
+          "quranic": {
+            "objectId": "gr:idafa",
+            "objectIds": [
+              "gr:idafa"
+            ],
+            "sentenceHtml": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ <mark class=\"label-target\">الْقَدْرِ</mark>",
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "mudafilayhi"
+          },
+          "both": {
+            "objectId": "gr:idafa",
+            "objectIds": [
+              "gr:idafa"
+            ],
+            "sentenceHtml": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ <mark class=\"label-target\">الْقَدْرِ</mark>",
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              },
+              {
+                "key": "mudafilayhi",
+                "ar": "مُضَاف إِلَيْهِ",
+                "en": "possessor (muḍāf ilayhi)",
+                "fr": "complément du nom (muḍāf ilayhi)"
+              }
+            ],
+            "answer": "mudafilayhi"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One sentence, word by word (2)",
+      "fr": {
+        "title": "Une phrase, mot à mot (2)"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "txt:role-student-read-teachers-book"
+        ],
+        "prompt": "Choose the answer.",
+        "fr": {
+          "prompt": "Choisissez la réponse."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "prompt": "What role does كِتَابَ play?",
+            "options": [
+              {
+                "label": "مَفْعُول بِهِ, the object of قَرَأَ",
+                "correct": true
+              },
+              {
+                "label": "مُضَاف إِلَيْهِ, a possessor",
+                "correct": false
+              },
+              {
+                "label": "فَاعِل, the doer",
+                "correct": false
+              }
+            ],
+            "explanation": "كِتَابَ is what the student read: the object. It is also the first noun of an iḍāfa, whose possessor is الْمُعَلِّمِ.",
+            "fr": {
+              "prompt": "Quel rôle joue كِتَابَ ?",
+              "explanation": "كِتَابَ est ce que l'élève a lu : le complément d'objet. C'est aussi le premier nom d'une iḍāfa, dont le complément du nom est الْمُعَلِّمِ."
+            },
+            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "objectIds": [
+              "txt:role-student-read-teachers-book"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "prompt": "In إِنَّا, what role does نَا play?",
+            "options": [
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": true
+              },
+              {
+                "label": "خَبَر إِنَّ, the predicate of inna",
+                "correct": false
+              },
+              {
+                "label": "فَاعِل, a doer",
+                "correct": false
+              }
+            ],
+            "explanation": "نَا, \"We\", sits on إِنَّ as its subject, and the sentence after it, أَنْزَلْنَاهُ, \"We sent it down\", is its predicate (Qur'an 97:1).",
+            "fr": {
+              "prompt": "Dans إِنَّا, quel rôle joue نَا ?",
+              "explanation": "نَا, « Nous », est attaché à إِنَّ comme son sujet, et la phrase qui suit, أَنْزَلْنَاهُ, « Nous l'avons fait descendre », en est le prédicat (Coran 97:1)."
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "objectIds": [
+              "txt:quran-qadr-1-form4"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "prompt": "In إِنَّا, what role does نَا play?",
+            "options": [
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": true
+              },
+              {
+                "label": "خَبَر إِنَّ, the predicate of inna",
+                "correct": false
+              },
+              {
+                "label": "فَاعِل, a doer",
+                "correct": false
+              }
+            ],
+            "explanation": "نَا, \"We\", sits on إِنَّ as its subject, and the sentence after it, أَنْزَلْنَاهُ, \"We sent it down\", is its predicate (Qur'an 97:1).",
+            "fr": {
+              "prompt": "Dans إِنَّا, quel rôle joue نَا ?",
+              "explanation": "نَا, « Nous », est attaché à إِنَّ comme son sujet, et la phrase qui suit, أَنْزَلْنَاهُ, « Nous l'avons fait descendre », en est le prédicat (Coran 97:1)."
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "objectIds": [
+              "txt:quran-qadr-1-form4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One sentence, word by word (3)",
+      "fr": {
+        "title": "Une phrase, mot à mot (3)"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "txt:role-student-read-teachers-book"
+        ],
+        "prompt": "Choose the answer.",
+        "fr": {
+          "prompt": "Choisissez la réponse."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "prompt": "And الْمُعَلِّمِ?",
+            "options": [
+              {
+                "label": "مُضَاف إِلَيْهِ, the possessor of كِتَابَ",
+                "correct": true
+              },
+              {
+                "label": "مَفْعُول بِهِ, a second object",
+                "correct": false
+              },
+              {
+                "label": "خَبَر, the predicate",
+                "correct": false
+              }
+            ],
+            "explanation": "الْمُعَلِّمِ is the second noun of the iḍāfa كِتَابَ الْمُعَلِّمِ, \"the teacher's book\": the possessor. So the sentence is a verb, its doer, its object, and the object's possessor.",
+            "fr": {
+              "prompt": "Et الْمُعَلِّمِ ?",
+              "explanation": "الْمُعَلِّمِ est le second nom de l'iḍāfa كِتَابَ الْمُعَلِّمِ, « le livre de l'enseignant » : le complément du nom. La phrase est donc un verbe, son auteur, son complément d'objet et le complément du nom de celui-ci."
+            },
+            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "objectIds": [
+              "txt:role-student-read-teachers-book"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "prompt": "In أَنْزَلْنَاهُ, what is ـهُ?",
+            "options": [
+              {
+                "label": "مَفْعُول بِهِ, the object",
+                "correct": true
+              },
+              {
+                "label": "مُضَاف إِلَيْهِ, a possessor",
+                "correct": false
+              },
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": false
+              }
+            ],
+            "explanation": "On the verb أَنْزَلْنَا, \"We sent down\", the pronoun ـهُ, \"it\", the Qur'an, is the object: what was sent down (Qur'an 97:1).",
+            "fr": {
+              "prompt": "Dans أَنْزَلْنَاهُ, qu'est-ce que ـهُ ?",
+              "explanation": "Sur le verbe أَنْزَلْنَا, « Nous avons fait descendre », le pronom ـهُ, « le », le Coran, est le complément d'objet : ce qui a été descendu (Coran 97:1)."
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "objectIds": [
+              "txt:quran-qadr-1-form4"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "prompt": "In أَنْزَلْنَاهُ, what is ـهُ?",
+            "options": [
+              {
+                "label": "مَفْعُول بِهِ, the object",
+                "correct": true
+              },
+              {
+                "label": "مُضَاف إِلَيْهِ, a possessor",
+                "correct": false
+              },
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": false
+              }
+            ],
+            "explanation": "On the verb أَنْزَلْنَا, \"We sent down\", the pronoun ـهُ, \"it\", the Qur'an, is the object: what was sent down (Qur'an 97:1).",
+            "fr": {
+              "prompt": "Dans أَنْزَلْنَاهُ, qu'est-ce que ـهُ ?",
+              "explanation": "Sur le verbe أَنْزَلْنَا, « Nous avons fait descendre », le pronom ـهُ, « le », le Coran, est le complément d'objet : ce qui a été descendu (Coran 97:1)."
+            },
+            "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            "objectIds": [
+              "txt:quran-qadr-1-form4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Read it, then answer",
+      "fr": {
+        "title": "Lisez, puis répondez"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "txt:role-grandfathers-door-new"
+        ],
+        "prompt": "Choose the answer.",
+        "fr": {
+          "prompt": "Choisissez la réponse."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+            "prompt": "What is the subject (مُبْتَدَأ)?",
+            "options": [
+              {
+                "label": "بَابُ",
+                "correct": true
+              },
+              {
+                "label": "بَيْتِ",
+                "correct": false
+              },
+              {
+                "label": "جَدِيدٌ",
+                "correct": false
+              }
+            ],
+            "explanation": "The sentence is about the door, بَابُ, with its chain of possessors; جَدِيدٌ, \"new\", is what is said about it, the predicate.",
+            "fr": {
+              "prompt": "Quel est le sujet (مُبْتَدَأ) ?",
+              "explanation": "La phrase parle de la porte, بَابُ, avec sa chaîne de compléments du nom ; جَدِيدٌ, « neuve », est ce qu'on en dit, le prédicat."
+            },
+            "audioText": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+            "objectIds": [
+              "txt:role-grandfathers-door-new"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا",
+            "prompt": "In إِنَّهُ كَانَ غَفَّارًا, what is غَفَّارًا?",
+            "options": [
+              {
+                "label": "خَبَر كَانَ, the predicate of kāna",
+                "correct": true
+              },
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": false
+              },
+              {
+                "label": "مَفْعُول بِهِ, an object",
+                "correct": false
+              }
+            ],
+            "explanation": "Two layers: ـهُ is the subject of إِنَّ, and كَانَ غَفَّارًا is its predicate. Inside it, the subject of كَانَ is hidden, \"He\", and غَفَّارًا, \"ever-forgiving\", is خَبَر كَانَ (Qur'an 71:10).",
+            "fr": {
+              "prompt": "Dans إِنَّهُ كَانَ غَفَّارًا, qu'est-ce que غَفَّارًا ?",
+              "explanation": "Deux niveaux : ـهُ est le sujet de إِنَّ, et كَانَ غَفَّارًا en est le prédicat. À l'intérieur, le sujet de كَانَ est sous-entendu, « Il », et غَفَّارًا, « Grand Pardonneur », est خَبَر كَانَ (Coran 71:10)."
+            },
+            "audioText": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا",
+            "objectIds": [
+              "txt:quran-nuh-10-form10"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا",
+            "prompt": "In إِنَّهُ كَانَ غَفَّارًا, what is غَفَّارًا?",
+            "options": [
+              {
+                "label": "خَبَر كَانَ, the predicate of kāna",
+                "correct": true
+              },
+              {
+                "label": "اسْم إِنَّ, the subject of inna",
+                "correct": false
+              },
+              {
+                "label": "مَفْعُول بِهِ, an object",
+                "correct": false
+              }
+            ],
+            "explanation": "Two layers: ـهُ is the subject of إِنَّ, and كَانَ غَفَّارًا is its predicate. Inside it, the subject of كَانَ is hidden, \"He\", and غَفَّارًا, \"ever-forgiving\", is خَبَر كَانَ (Qur'an 71:10).",
+            "fr": {
+              "prompt": "Dans إِنَّهُ كَانَ غَفَّارًا, qu'est-ce que غَفَّارًا ?",
+              "explanation": "Deux niveaux : ـهُ est le sujet de إِنَّ, et كَانَ غَفَّارًا en est le prédicat. À l'intérieur, le sujet de كَانَ est sous-entendu, « Il », et غَفَّارًا, « Grand Pardonneur », est خَبَر كَانَ (Coran 71:10)."
+            },
+            "audioText": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا",
+            "objectIds": [
+              "txt:quran-nuh-10-form10"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Five names",
+      "fr": {
+        "title": "Cinq noms"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:idafa",
+          "gr:inna-sisters",
+          "gr:kana",
+          "gr:verbal-sentence",
+          "gr:mabni-murab"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each name to what it means.",
+        "fr": {
+          "prompt": "Associez chaque nom à ce qu'il veut dire."
+        },
+        "pairs": [
+          {
+            "a": "مُضَاف إِلَيْهِ",
+            "b": "the second noun of an iḍāfa",
+            "objectId": "gr:idafa"
+          },
+          {
+            "a": "اسْم إِنَّ",
+            "b": "the subject after inna",
+            "objectId": "gr:inna-sisters"
+          },
+          {
+            "a": "خَبَر كَانَ",
+            "b": "the predicate after kāna",
+            "objectId": "gr:kana"
+          },
+          {
+            "a": "فَاعِل",
+            "b": "who does the verb",
+            "objectId": "gr:verbal-sentence"
+          },
+          {
+            "a": "مَبْنِيّ",
+            "b": "its ending never changes",
+            "objectId": "gr:mabni-murab"
+          }
+        ]
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit test done",
+      "message": "You can name every word's kind and role, the halves after كَانَ and إِنَّ, and words whose ending never changes. B2 adds the endings themselves: the full iʿrāb.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Test de l'unité terminé",
+        "message": "Vous savez nommer la sorte et le rôle de chaque mot, les moitiés après كَانَ et إِنَّ, et les mots dont la terminaison ne change jamais. B2 ajoute les terminaisons elles-mêmes : l'iʿrāb complète.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ],
+  "objectives": [
+    "gr:parts-of-speech",
+    "gr:mubtada-khabar",
+    "gr:fail-maful",
+    "gr:kana-inna-roles",
+    "gr:mabni-murab",
+    "gr:idafa",
+    "gr:verbal-sentence",
+    "txt:role-student-read-teachers-book",
+    "txt:quran-qadr-1-form4",
+    "txt:role-grandfathers-door-new",
+    "txt:quran-nuh-10-form10",
+    "gr:inna-sisters",
+    "gr:kana"
+  ]
+}

@@ -83,6 +83,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-naat-big-house", "objectIds": ["txt:gram-naat-big-house"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "الْبَيْتُ <mark class=\"label-target\">الْكَبِيرُ</mark> جَمِيلٌ",
+        "audioText": "الْبَيْتُ الْكَبِيرُ جَمِيلٌ",
         "options": [
           { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" },
           { "key": "khabar+raf", "ar": "خَبَر — مَرْفُوع", "en": "predicate (khabar), nominative (rafʿ)" },
@@ -99,6 +100,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-naat-tall-man", "objectIds": ["txt:gram-naat-tall-man"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "رَأَيْتُ الرَّجُلَ <mark class=\"label-target\">الطَّوِيلَ</mark>",
+        "audioText": "رَأَيْتُ الرَّجُلَ الطَّوِيلَ",
         "options": [
           { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" },
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },
@@ -115,6 +117,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-atf-father-mother", "objectIds": ["txt:gram-atf-father-mother"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "الْأَبُ وَ<mark class=\"label-target\">الْأُمُّ</mark> سَعِيدَانِ",
+        "audioText": "الْأَبُ وَالْأُمُّ سَعِيدَانِ",
         "options": [
           { "key": "matuf+raf", "ar": "مَعْطُوف — مَرْفُوع", "en": "conjoined noun (maʿṭūf), nominative (rafʿ)" },
           { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" },
@@ -131,6 +134,7 @@
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-atf-book-lesson", "objectIds": ["txt:gram-atf-book-lesson"],
         "prompt": "What role AND case does the marked word have?",
         "sentenceHtml": "قَرَأْتُ الْكِتَابَ وَ<mark class=\"label-target\">الدَّرْسَ</mark>",
+        "audioText": "قَرَأْتُ الْكِتَابَ وَالدَّرْسَ",
         "options": [
           { "key": "matuf+nasb", "ar": "مَعْطُوف — مَنْصُوب", "en": "conjoined noun (maʿṭūf), accusative (naṣb)" },
           { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" },

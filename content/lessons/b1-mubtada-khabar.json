@@ -1,0 +1,989 @@
+{
+  "id": "b1-mubtada-khabar",
+  "unitId": "b1-u7",
+  "curriculumLessonId": "b1-mubtada-khabar",
+  "title": "Subject and Predicate, Deeper",
+  "level": "B1",
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:mubtada-khabar",
+    "gr:nominal-sentence",
+    "txt:role-man-in-house",
+    "txt:role-i-have-question",
+    "txt:role-student-in-library",
+    "txt:role-teacher-writes-lesson",
+    "txt:role-i-am-student",
+    "txt:quran-kafirun-6-possessive",
+    "txt:quran-hashr-24-participle",
+    "txt:quran-buruj-21-22",
+    "txt:quran-ikhlas-1-4",
+    "txt:quran-fatiha-2"
+  ],
+  "emphasisTag": "both",
+  "fr": {
+    "title": "Le sujet et le prédicat, plus loin"
+  },
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What it's about, and what's said about it",
+      "body": [
+        "The subject (مُبْتَدَأ) is what a nominal sentence is about, and it is usually definite: a name, a word with ال, a pronoun (أَنَا طَالِبٌ, \"I am a student\") or an iḍāfa (بَيْتُ الرَّجُلِ كَبِيرٌ).",
+        "The predicate (خَبَر) is what is said about the subject. It can be one word (الطَّالِبُ سَعِيدٌ), a phrase (الطَّالِبُ فِي الْمَكْتَبَةِ, \"the student is in the library\") or a whole sentence (الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, \"the teacher is writing the lesson\", where يَكْتُبُ الدَّرْسَ is said about the teacher).",
+        "When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْبَيْتِ رَجُلٌ, \"there is a man in the house\"; عِنْدِي سُؤَالٌ, \"I have a question\". English says \"there is\" or \"I have\"; Arabic puts the phrase first.",
+        "The predicate can also come first for emphasis. In لَكُمْ دِينُكُمْ وَلِيَ دِينِ (Qur'an 109:6), لَكُمْ, \"yours\", comes before دِينُكُمْ, \"your religion\": yours is your religion, and mine is my religion."
+      ],
+      "fr": {
+        "title": "Ce dont on parle, et ce qu'on en dit",
+        "body": [
+          "Le sujet (مُبْتَدَأ) est ce dont parle une phrase nominale, et il est en général défini : un nom propre, un mot avec ال, un pronom (أَنَا طَالِبٌ, « je suis étudiant ») ou une iḍāfa (بَيْتُ الرَّجُلِ كَبِيرٌ).",
+          "Le prédicat (خَبَر) est ce qu'on dit du sujet. Il peut être un seul mot (الطَّالِبُ سَعِيدٌ), un groupe de mots (الطَّالِبُ فِي الْمَكْتَبَةِ, « l'élève est à la bibliothèque ») ou toute une phrase (الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, « l'enseignant écrit la leçon », où يَكْتُبُ الدَّرْسَ est dit de l'enseignant).",
+          "Quand le sujet est indéfini et que le prédicat est un groupe de mots, le prédicat vient en premier : فِي الْبَيْتِ رَجُلٌ, « il y a un homme dans la maison » ; عِنْدِي سُؤَالٌ, « j'ai une question ». Le français dit « il y a » ou « j'ai » ; l'arabe met le groupe en premier.",
+          "Le prédicat peut aussi venir en premier pour insister. Dans لَكُمْ دِينُكُمْ وَلِيَ دِينِ (Coran 109:6), لَكُمْ, « à vous », vient avant دِينُكُمْ, « votre religion » : à vous votre religion, et à moi ma religion."
+        ]
+      },
+      "previewSymbols": [
+        "مُبْتَدَأ",
+        "خَبَر",
+        "فِي الْبَيْتِ رَجُلٌ",
+        "عِنْدِي سُؤَالٌ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "reading-practice",
+      "title": "Which half is which?",
+      "intro": "Read each line and tap 🔊. Reveal the meaning to check yourself. Find the subject, then what is said about it.",
+      "fr": {
+        "title": "Quelle moitié est laquelle ?",
+        "intro": "Lisez chaque ligne et appuyez sur 🔊. Affichez le sens pour vérifier. Trouvez le sujet, puis ce qu'on en dit."
+      },
+      "items": [
+        {
+          "arabic": "فِي الْبَيْتِ رَجُلٌ",
+          "translit": "fī l-bayti rajulun",
+          "english": "There is a man in the house. (the subject, رَجُلٌ, comes second)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "عِنْدِي سُؤَالٌ",
+          "translit": "ʿindī suʾālun",
+          "english": "I have a question. (the subject, سُؤَالٌ, comes second)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+          "translit": "aṭ-ṭālibu fī l-maktabati",
+          "english": "The student is in the library. (the predicate is a phrase)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+          "translit": "al-muʿallimu yaktubu d-darsa",
+          "english": "The teacher is writing the lesson. (the predicate is a sentence)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَنَا طَالِبٌ",
+          "translit": "anā ṭālibun",
+          "english": "I am a student. (a pronoun as the subject)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+          "translit": "lakum dīnukum wa-liya dīni",
+          "english": "Yours is your religion, and mine is my religion. (Qur'an 109:6: the predicate, لَكُمْ, comes first)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+          "translit": "huwa llāhu l-khāliqu l-bāriʾu l-muṣawwiru",
+          "english": "He is God, the Creator, the Maker, the Fashioner. (Qur'an 59:24, its opening words: هُوَ is the subject)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "بَلْ هُوَ قُرْآنٌ مَجِيدٌ ۝ فِي لَوْحٍ مَحْفُوظٍ",
+          "translit": "bal huwa qurʾānun majīdun · fī lawḥin maḥfūẓin",
+          "english": "Nay, it is a glorious Qur'an, in a preserved tablet. (Qur'an 85:21–22: هُوَ is the subject, قُرْآنٌ the predicate)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "translit": "al-ḥamdu lillāhi rabbi l-ʿālamīna",
+          "english": "All praise is due to God, Lord of the worlds. (Qur'an 1:2: الْحَمْدُ is the subject, and لِلَّهِ, \"is God's\", its predicate)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The subject comes second",
+      "fr": {
+        "title": "Le sujet vient en second"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:mubtada-khabar",
+        "objectIds": [
+          "gr:mubtada-khabar"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "فِي الْبَيْتِ <mark class=\"label-target\">رَجُلٌ</mark>",
+            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          },
+          "quranic": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "لَكُمْ <mark class=\"label-target\">دِينُكُمْ</mark> وَلِيَ دِينِ",
+            "audioText": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          },
+          "both": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "فِي الْبَيْتِ <mark class=\"label-target\">رَجُلٌ</mark>",
+            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A phrase as the predicate",
+      "fr": {
+        "title": "Un groupe de mots comme prédicat"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:mubtada-khabar",
+        "objectIds": [
+          "gr:mubtada-khabar"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "الطَّالِبُ <mark class=\"label-target\">فِي الْمَكْتَبَةِ</mark>",
+            "audioText": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "khabar"
+          },
+          "quranic": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">لَكُمْ</mark> دِينُكُمْ وَلِيَ دِينِ",
+            "audioText": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "khabar"
+          },
+          "both": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">فِي الْبَيْتِ</mark> رَجُلٌ",
+            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "khabar"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A pronoun as the subject",
+      "fr": {
+        "title": "Un pronom comme sujet"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:mubtada-khabar",
+        "objectIds": [
+          "gr:mubtada-khabar"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">أَنَا</mark> طَالِبٌ",
+            "audioText": "أَنَا طَالِبٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          },
+          "quranic": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+            "audioText": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          },
+          "both": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+            "audioText": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Before a sentence",
+      "fr": {
+        "title": "Devant une phrase"
+      },
+      "exercise": {
+        "kind": "label",
+        "skill": "grammar",
+        "prompt": "What role does the marked word play?",
+        "fr": {
+          "prompt": "Quel rôle joue le mot surligné ?"
+        },
+        "objectId": "gr:mubtada-khabar",
+        "objectIds": [
+          "gr:mubtada-khabar"
+        ],
+        "options": [
+          {
+            "key": "mubtada",
+            "ar": "مُبْتَدَأ",
+            "en": "subject (mubtadaʾ)",
+            "fr": "sujet (mubtadaʾ)"
+          },
+          {
+            "key": "khabar",
+            "ar": "خَبَر",
+            "en": "predicate (khabar)",
+            "fr": "prédicat (khabar)"
+          },
+          {
+            "key": "fail",
+            "ar": "فَاعِل",
+            "en": "doer (fāʿil)",
+            "fr": "auteur de l'action (fāʿil)"
+          },
+          {
+            "key": "mafulbih",
+            "ar": "مَفْعُول بِهِ",
+            "en": "object (mafʿūl bih)",
+            "fr": "complément d'objet (mafʿūl bih)"
+          }
+        ],
+        "variants": {
+          "general": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">الْمُعَلِّمُ</mark> يَكْتُبُ الدَّرْسَ",
+            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          },
+          "quranic": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ <mark class=\"label-target\">الصَّمَدُ</mark> ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+            "audioText": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "khabar"
+          },
+          "both": {
+            "objectId": "gr:mubtada-khabar",
+            "objectIds": [
+              "gr:mubtada-khabar"
+            ],
+            "sentenceHtml": "<mark class=\"label-target\">الْمُعَلِّمُ</mark> يَكْتُبُ الدَّرْسَ",
+            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "options": [
+              {
+                "key": "mubtada",
+                "ar": "مُبْتَدَأ",
+                "en": "subject (mubtadaʾ)",
+                "fr": "sujet (mubtadaʾ)"
+              },
+              {
+                "key": "khabar",
+                "ar": "خَبَر",
+                "en": "predicate (khabar)",
+                "fr": "prédicat (khabar)"
+              },
+              {
+                "key": "fail",
+                "ar": "فَاعِل",
+                "en": "doer (fāʿil)",
+                "fr": "auteur de l'action (fāʿil)"
+              },
+              {
+                "key": "mafulbih",
+                "ar": "مَفْعُول بِهِ",
+                "en": "object (mafʿūl bih)",
+                "fr": "complément d'objet (mafʿūl bih)"
+              }
+            ],
+            "answer": "mubtada"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "How long is the predicate?",
+      "fr": {
+        "title": "Quelle est la longueur du prédicat ?"
+      },
+      "exercise": {
+        "kind": "choice",
+        "skill": "grammar",
+        "objectIds": [
+          "txt:role-teacher-writes-lesson"
+        ],
+        "prompt": "Choose the answer.",
+        "fr": {
+          "prompt": "Choisissez la réponse."
+        },
+        "variants": {
+          "general": {
+            "arabicPrompt": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "prompt": "What is the predicate (خَبَر)?",
+            "options": [
+              {
+                "label": "The whole sentence يَكْتُبُ الدَّرْسَ",
+                "correct": true
+              },
+              {
+                "label": "الدَّرْسَ alone",
+                "correct": false
+              },
+              {
+                "label": "يَكْتُبُ alone",
+                "correct": false
+              }
+            ],
+            "explanation": "What is said about the teacher is that he is writing the lesson: the whole sentence يَكْتُبُ الدَّرْسَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
+            "fr": {
+              "prompt": "Quel est le prédicat (خَبَر) ?",
+              "explanation": "Ce qu'on dit de l'enseignant, c'est qu'il écrit la leçon : toute la phrase يَكْتُبُ الدَّرْسَ est le prédicat. À l'intérieur, l'auteur de يَكْتُبُ est sous-entendu, « il »."
+            },
+            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ"
+          },
+          "quranic": {
+            "arabicPrompt": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "prompt": "Why does لَكُمْ come before دِينُكُمْ?",
+            "options": [
+              {
+                "label": "For emphasis: yours, and no one else's",
+                "correct": true
+              },
+              {
+                "label": "Because دِينُكُمْ is indefinite",
+                "correct": false
+              },
+              {
+                "label": "Because لَكُمْ is the subject",
+                "correct": false
+              }
+            ],
+            "explanation": "دِينُكُمْ is definite, made so by ـكُمْ, \"your\", so nothing forces the order: لَكُمْ comes first for emphasis. It is the predicate, and دِينُكُمْ is the subject (Qur'an 109:6).",
+            "fr": {
+              "prompt": "Pourquoi لَكُمْ vient-il avant دِينُكُمْ ?",
+              "explanation": "دِينُكُمْ est défini, grâce à ـكُمْ, « votre » : rien n'impose donc l'ordre, et لَكُمْ vient en premier pour insister. C'est le prédicat, et دِينُكُمْ est le sujet (Coran 109:6)."
+            },
+            "audioText": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            "objectIds": [
+              "txt:quran-kafirun-6-possessive"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "prompt": "What is the predicate (خَبَر)?",
+            "options": [
+              {
+                "label": "The whole sentence يَكْتُبُ الدَّرْسَ",
+                "correct": true
+              },
+              {
+                "label": "الدَّرْسَ alone",
+                "correct": false
+              },
+              {
+                "label": "يَكْتُبُ alone",
+                "correct": false
+              }
+            ],
+            "explanation": "What is said about the teacher is that he is writing the lesson: the whole sentence يَكْتُبُ الدَّرْسَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
+            "fr": {
+              "prompt": "Quel est le prédicat (خَبَر) ?",
+              "explanation": "Ce qu'on dit de l'enseignant, c'est qu'il écrit la leçon : toute la phrase يَكْتُبُ الدَّرْسَ est le prédicat. À l'intérieur, l'auteur de يَكْتُبُ est sous-entendu, « il »."
+            },
+            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ"
+          }
+        }
+      }
+    },
+    {
+      "type": "practice-choice",
+      "title": "Why the phrase comes first",
+      "_objectId": "txt:role-man-in-house",
+      "_skill": "grammar",
+      "arabicPrompt": "فِي الْبَيْتِ رَجُلٌ",
+      "audioText": "فِي الْبَيْتِ رَجُلٌ",
+      "prompt": "Why does فِي الْبَيْتِ come first?",
+      "options": [
+        {
+          "label": "رَجُلٌ is indefinite, so the phrase goes first",
+          "correct": true
+        },
+        {
+          "label": "فِي الْبَيْتِ is the subject",
+          "correct": false
+        },
+        {
+          "label": "رَجُلٌ is the doer",
+          "correct": false
+        }
+      ],
+      "explanation": "رَجُلٌ, \"a man\", is the subject, but it is indefinite, so the predicate, the phrase فِي الْبَيْتِ, goes first. There is no verb, so there is no doer.",
+      "fr": {
+        "title": "Pourquoi le groupe vient en premier",
+        "prompt": "Pourquoi فِي الْبَيْتِ vient-il en premier ?",
+        "explanation": "رَجُلٌ, « un homme », est le sujet, mais il est indéfini : le prédicat, le groupe فِي الْبَيْتِ, passe donc en premier. Il n'y a pas de verbe, donc pas d'auteur de l'action."
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What kind of predicate?",
+      "fr": {
+        "title": "Quelle sorte de prédicat ?"
+      },
+      "exercise": {
+        "kind": "match",
+        "skill": "grammar",
+        "objectIds": [
+          "gr:nominal-sentence",
+          "txt:role-student-in-library",
+          "txt:role-teacher-writes-lesson"
+        ],
+        "speakTiles": true,
+        "prompt": "Match each sentence to the kind of predicate it has.",
+        "fr": {
+          "prompt": "Associez chaque phrase à la sorte de prédicat qu'elle a."
+        },
+        "pairs": [
+          {
+            "a": "الطَّالِبُ سَعِيدٌ",
+            "b": "one word",
+            "objectId": "gr:nominal-sentence"
+          },
+          {
+            "a": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+            "b": "a phrase",
+            "objectId": "txt:role-student-in-library"
+          },
+          {
+            "a": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "b": "a whole sentence",
+            "objectId": "txt:role-teacher-writes-lesson"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check",
+      "fr": {
+        "title": "Vérification"
+      },
+      "questions": [
+        {
+          "prompt": "Which sentence puts its predicate first?",
+          "options": [
+            {
+              "label": "عِنْدِي سُؤَالٌ",
+              "correct": true
+            },
+            {
+              "label": "أَنَا طَالِبٌ",
+              "correct": false
+            },
+            {
+              "label": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+              "correct": false
+            }
+          ],
+          "explanation": "In عِنْدِي سُؤَالٌ the subject, سُؤَالٌ, is indefinite, so the predicate عِنْدِي, \"with me\", comes first.",
+          "_objectId": "txt:role-i-have-question",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quelle phrase met son prédicat en premier ?",
+            "explanation": "Dans عِنْدِي سُؤَالٌ, le sujet, سُؤَالٌ, est indéfini : le prédicat عِنْدِي, « chez moi », vient donc en premier."
+          },
+          "audioText": "عِنْدِي سُؤَالٌ، أَنَا طَالِبٌ، الطَّالِبُ فِي الْمَكْتَبَةِ"
+        },
+        {
+          "arabicPrompt": "أَنَا طَالِبٌ",
+          "prompt": "What role does أَنَا play?",
+          "options": [
+            {
+              "label": "مُبْتَدَأ, the subject",
+              "correct": true
+            },
+            {
+              "label": "خَبَر, the predicate",
+              "correct": false
+            },
+            {
+              "label": "فَاعِل, the doer",
+              "correct": false
+            }
+          ],
+          "explanation": "أَنَا, \"I\", is what the sentence is about, so it is the subject. طَالِبٌ is the predicate. There is no verb, so there is no doer.",
+          "_objectId": "txt:role-i-am-student",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Quel rôle joue أَنَا ?",
+            "explanation": "أَنَا, « je », est ce dont parle la phrase : c'est donc le sujet. طَالِبٌ est le prédicat. Il n'y a pas de verbe, donc pas d'auteur de l'action."
+          },
+          "audioText": "أَنَا طَالِبٌ"
+        },
+        {
+          "arabicPrompt": "فِي",
+          "prompt": "From the last lesson: what kind of word is فِي?",
+          "options": [
+            {
+              "label": "a particle (حَرْف)",
+              "correct": true
+            },
+            {
+              "label": "a noun (اسْم)",
+              "correct": false
+            },
+            {
+              "label": "a verb (فِعْل)",
+              "correct": false
+            }
+          ],
+          "explanation": "فِي, \"in\", has its meaning only with the noun after it: a particle.",
+          "_objectId": "gr:parts-of-speech",
+          "_skill": "grammar",
+          "fr": {
+            "prompt": "Rappel de la leçon précédente : quelle sorte de mot est فِي ?",
+            "explanation": "فِي, « dans », n'a de sens qu'avec le nom qui le suit : c'est une particule."
+          },
+          "audioText": "فِي"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "Subject and predicate, in any order",
+      "message": "A predicate can be a word, a phrase or a sentence, and it can come first. Next: the doer and the object, wherever they hide.",
+      "finishLabel": "Finish",
+      "fr": {
+        "title": "Le sujet et le prédicat, dans tous les ordres",
+        "message": "Un prédicat peut être un mot, un groupe ou une phrase, et il peut venir en premier. Ensuite : l'auteur de l'action et le complément d'objet, où qu'ils se cachent.",
+        "finishLabel": "Terminer"
+      }
+    }
+  ]
+}
