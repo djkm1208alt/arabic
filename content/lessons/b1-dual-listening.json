@@ -35,7 +35,7 @@
       "type": "explain",
       "title": "Understand it by ear",
       "body": [
-        "Now without the text in front of you. Press ▶, listen to the whole sentence, and choose what it means. Once you've answered, you'll see what was said. Most Arabic you meet is heard, not read, and the Qur'an praises \"those who listen to what is said and follow the best of it\" (39:18).",
+        "Now without the text in front of you. Press ▶, listen to the whole sentence, and choose what it means. Once you've answered, you'll see what was said. Most Arabic you meet is heard, not read, and the Qur'an praises those \"who listen to speech and follow the best of it\" (39:18, Sahih International).",
         "The verb tells you who, and when. A present verb starts with a prefix: أَـ I (أَذْهَبُ), نَـ we (نَذْهَبُ), تَـ you or she (تَذْهَبُ), يَـ he (يَذْهَبُ), and يَـ…ونَ they (يَذْهَبُونَ). Not every word that starts with ي is a verb: يَوْم is a day.",
         "A past verb ends in one: ـْتُ I (ذَهَبْتُ), ـَتْ she (ذَهَبَتْ), ـُوا they (ذَهَبُوا), ـْنَا we (ذَهَبْنَا), and no ending for he (ذَهَبَ). ذَهَبْتُ and ذَهَبَتْ differ only in where one vowel falls: dhahabtu, dhahabat.",
         "The voice here is synthesized by your device, not a native speaker: a practice aid, not a pronunciation model. It reads the verses; it doesn't recite them. For recitation, listen to a reciter."
@@ -315,15 +315,15 @@
             "prompt": "What did you hear? (Qur'an 39:18)",
             "options": [
               {
-                "label": "those who listen to what is said and follow the best of it",
+                "label": "Who listen to speech and follow the best of it",
                 "correct": true
               },
               {
-                "label": "those who listened to what was said and followed the best of it",
+                "label": "Who listened to speech and followed the best of it",
                 "correct": false
               },
               {
-                "label": "he who listens to what is said and follows the best of it",
+                "label": "He who listens to speech and follows the best of it",
                 "correct": false
               }
             ],
@@ -662,19 +662,19 @@
         {
           "arabic": "الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ",
           "translit": "alladhīna yastamiʿūna l-qawla fa-yattabiʿūna aḥsanahu",
-          "english": "those who listen to what is said and follow the best of it (Qur'an 39:18, the opening: يَـ…ونَ, they)",
+          "english": "Who listen to speech and follow the best of it… (Qur'an 39:18, Sahih International, the opening: يَـ…ونَ, they)",
           "emphasisTag": "quranic"
         },
         {
           "arabic": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
           "translit": "lā aʿbudu mā taʿbudūna",
-          "english": "I do not worship what you worship. (Qur'an 109:2: أَعْبُدُ I, تَعْبُدُونَ you all)",
+          "english": "I do not worship what you worship. (Qur'an 109:2, Sahih International: أَعْبُدُ I, تَعْبُدُونَ you all)",
           "emphasisTag": "quranic"
         },
         {
           "arabic": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
           "translit": "wa-lā antum ʿābidūna mā aʿbudu",
-          "english": "Nor are you worshippers of what I worship. (Qur'an 109:3: أَعْبُدُ, I worship, again)",
+          "english": "Nor are you worshippers of what I worship. (Qur'an 109:3, Sahih International: أَعْبُدُ, I worship, again)",
           "emphasisTag": "quranic"
         },
         {

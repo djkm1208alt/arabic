@@ -124,19 +124,19 @@
             "prompt": "What did you hear? (Qur'an 102:3–4)",
             "options": [
               {
-                "label": "No indeed! You will come to know.",
+                "label": "No! You are going to know.",
                 "correct": true
               },
               {
-                "label": "No indeed! You knew.",
+                "label": "No! You knew.",
                 "correct": false
               },
               {
-                "label": "No indeed! You know.",
+                "label": "No! You know.",
                 "correct": false
               }
             ],
-            "explanation": "سَوْفَ تَعْلَمُونَ, sawfa taʿlamūna: سَوْفَ before the present verb, \"you will come to know\". Without سَوْفَ, تَعْلَمُونَ is \"you know\"; \"you knew\" would be عَلِمْتُمْ.",
+            "explanation": "سَوْفَ تَعْلَمُونَ, sawfa taʿlamūna: سَوْفَ before the present verb, \"you are going to know\" (Sahih International). Without سَوْفَ, تَعْلَمُونَ is \"you know\"; \"you knew\" would be عَلِمْتُمْ.",
             "fr": {
               "explanation": "سَوْفَ تَعْلَمُونَ, sawfa taʿlamūna : سَوْفَ devant le verbe au présent, « vous saurez bientôt ». Sans سَوْفَ, تَعْلَمُونَ, c'est « vous savez » ; « vous saviez » serait عَلِمْتُمْ.",
               "prompt": "Qu'avez-vous entendu ? (Coran 102:3–4)",
@@ -268,22 +268,22 @@
             "objectIds": [
               "gr:present-tense"
             ],
-            "prompt": "Who will come to know? (Qur'an 78:4–5)",
+            "prompt": "Who is going to know? (Qur'an 78:4–5)",
             "options": [
               {
-                "label": "They will come to know.",
+                "label": "They are going to know.",
                 "correct": true
               },
               {
-                "label": "You will come to know.",
+                "label": "You are going to know.",
                 "correct": false
               },
               {
-                "label": "We will come to know.",
+                "label": "We are going to know.",
                 "correct": false
               }
             ],
-            "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna: سَـ, then يَـ…ونَ, \"they\". 102:3 has the same verb with تَـ: سَوْفَ تَعْلَمُونَ, \"you will know\".",
+            "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna: سَـ, then يَـ…ونَ, \"they\". 102:3 has the same verb with تَـ: سَوْفَ تَعْلَمُونَ, \"you are going to know\".",
             "fr": {
               "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna : سَـ, puis يَـ…ونَ, « ils ». 102:3 a le même verbe avec تَـ : سَوْفَ تَعْلَمُونَ, « vous saurez ».",
               "prompt": "Qui saura ? (Coran 78:4–5)",
@@ -610,13 +610,13 @@
         {
           "arabic": "كَلَّا سَوْفَ تَعْلَمُونَ ۝ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
           "translit": "kallā sawfa taʿlamūna · thumma kallā sawfa taʿlamūna",
-          "english": "No indeed! You will come to know. Then, no indeed! You will come to know. (Qur'an 102:3–4: سَوْفَ تَـ, you will)",
+          "english": "No! You are going to know. · Then, no! You are going to know. (Qur'an 102:3–4, Sahih International: سَوْفَ تَـ, you will)",
           "emphasisTag": "quranic"
         },
         {
           "arabic": "كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ",
           "translit": "kallā sa-yaʿlamūna · thumma kallā sa-yaʿlamūna",
-          "english": "No indeed! They will come to know. Then, no indeed! They will come to know. (Qur'an 78:4–5: سَيَـ…ونَ, they will)",
+          "english": "No! They are going to know. · Then, no! They are going to know. (Qur'an 78:4–5, Sahih International: سَيَـ…ونَ, they will)",
           "emphasisTag": "quranic"
         }
       ]
