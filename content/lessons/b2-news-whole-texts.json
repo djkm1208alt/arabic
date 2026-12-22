@@ -30,9 +30,6 @@
     "txt:quran-kahf-13-news"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Un article entier, d'un bout à l'autre"
-  },
   "steps": [
     {
       "type": "explain",
@@ -43,15 +40,6 @@
         "Two things carry you through. A pronoun points back to a noun already named (b1-u6): in شارك فيها, ـها is the competition. And a word you have not met can often be read from its root and pattern: المشاركون, from شارك, \"to take part\", in the pattern of a doer (مُفاعِل), is \"those taking part\".",
         "The Qur'an tells the story of the young men of the cave as a report: it first says it is true, then gives the facts. \"It is We who relate to you, [O Muḥammad], their story in truth. Indeed, they were youths who believed in their Lord, and We increased them in guidance\" (18:13, Sahih International)."
       ],
-      "fr": {
-        "title": "Lire un texte entier",
-        "body": [
-          "Lisez un article entier en deux passages. D'abord le titre et la première phrase : ils donnent l'idée principale. Puis le reste, pour les détails qu'une question demande.",
-          "Un résumé garde l'idée principale et laisse les détails. Un titre réduit l'idée principale à quelques mots.",
-          "Deux choses vous guident. Un pronom renvoie à un nom déjà nommé (b1-u6) : dans شارك فيها, ـها, c'est le concours. Et un mot inconnu se lit souvent à partir de sa racine et de son schème : المشاركون, de شارك, « participer », sur le schème de celui qui fait l'action (مُفاعِل), ce sont « ceux qui participent ».",
-          "Le Coran raconte l'histoire des jeunes gens de la caverne comme un article : il dit d'abord qu'elle est vraie (بِالْحَقِّ, « en vérité »), puis donne les faits (18:13)."
-        ]
-      },
       "previewSymbols": [
         "الخبر",
         "فيها",
@@ -62,10 +50,6 @@
       "type": "reading-practice",
       "title": "Read the whole reports",
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
-      "fr": {
-        "title": "Lisez les articles en entier",
-        "intro": "Lisez d'abord chaque ligne à voix haute, sans signes, telle que l'imprimé la donne. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter. Les versets sont donnés avec tous leurs signes, comme les imprime le muṣḥaf."
-      },
       "items": [
         {
           "arabic": "طالبة صغيرة تفوز بمسابقة القراءة",
@@ -162,9 +146,6 @@
     {
       "type": "exercise",
       "title": "The best summary",
-      "fr": {
-        "title": "Le meilleur résumé"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -173,9 +154,6 @@
           "gr:news-headline"
         ],
         "prompt": "Read the whole report. Which is the best summary?",
-        "fr": {
-          "prompt": "Lisez tout l'article. Quel est le meilleur résumé ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "أعلنت البلدية مساء اليوم أن مدارس المدينة ستكون مغلقة غدا بسبب الأمطار الغزيرة. وقال مدير البلدية إن الطرق خطيرة في المطر، ونصح الناس بالبقاء في بيوتهم. وتفتح المدارس أبوابها من جديد يوم الأحد.",
@@ -195,24 +173,6 @@
               }
             ],
             "explanation": "The lead gives the main point: the schools will be closed tomorrow (غدا) because of the heavy rain, and the last paragraph says when they reopen. The roads are a detail from the quotation, and the rain is tomorrow, not yesterday.",
-            "fr": {
-              "prompt": "Quel est le meilleur résumé ?",
-              "explanation": "Le chapeau donne l'idée principale : les écoles seront fermées demain (غدا) à cause des fortes pluies, et le dernier paragraphe dit quand elles rouvrent. Les routes sont un détail de la citation, et la pluie, c'est demain, pas hier.",
-              "options": [
-                {
-                  "label": "De fortes pluies ferment les écoles de la ville demain ; elles rouvrent dimanche.",
-                  "correct": true
-                },
-                {
-                  "label": "Le directeur de la municipalité dit que les routes sont dangereuses sous la pluie.",
-                  "correct": false
-                },
-                {
-                  "label": "Il a beaucoup plu dans la ville hier.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -235,24 +195,6 @@
               }
             ],
             "explanation": "The lead gives the main point: the mosque opened a new tajwīd circle (افتتح… حلقة جديدة للتجويد). The quotation adds when and who for. Reciting to the teacher is a detail, and the circle has already opened.",
-            "fr": {
-              "prompt": "Quel est le meilleur résumé ?",
-              "explanation": "Le chapeau donne l'idée principale : la mosquée a ouvert un nouveau cercle de tajwīd (افتتح… حلقة جديدة للتجويد). La citation ajoute quand et pour qui. Réciter devant le professeur est un détail, et le cercle est déjà ouvert.",
-              "options": [
-                {
-                  "label": "La mosquée du quartier a ouvert un nouveau cercle de tajwīd après le ʿaṣr, ouvert à tous.",
-                  "correct": true
-                },
-                {
-                  "label": "Vingt élèves ont récité ce qu'ils avaient appris par cœur.",
-                  "correct": false
-                },
-                {
-                  "label": "La mosquée ouvrira un cercle de tajwīd l'an prochain.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -275,24 +217,6 @@
               }
             ],
             "explanation": "The main point is the competition and its winner (فازت بالمسابقة طالبة); the head adds that more took part than last year. The writing competition is a detail at the end, and only the winner read forty books.",
-            "fr": {
-              "prompt": "Quel est le meilleur résumé ?",
-              "explanation": "L'idée principale, c'est le concours et sa gagnante (فازت بالمسابقة طالبة) ; le directeur ajoute qu'il y a eu plus de participants que l'an dernier. Le concours d'écriture est un détail de la fin, et seule la gagnante a lu quarante livres.",
-              "options": [
-                {
-                  "label": "Une élève de dix ans a gagné le concours de lecture de l'école, qui a eu plus de participants que l'an dernier.",
-                  "correct": true
-                },
-                {
-                  "label": "L'école organisera un concours d'écriture au printemps.",
-                  "correct": false
-                },
-                {
-                  "label": "Trente élèves ont lu chacun quarante livres en un an.",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -303,9 +227,6 @@
     {
       "type": "exercise",
       "title": "The best headline",
-      "fr": {
-        "title": "Le meilleur titre"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -314,9 +235,6 @@
           "gr:news-headline"
         ],
         "prompt": "Read the report, then choose its headline.",
-        "fr": {
-          "prompt": "Lisez l'article, puis choisissez son titre."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "نظمت المدرسة يوم الأحد مسابقة للقراءة، شارك فيها ثلاثون طالبا. وفازت بالمسابقة طالبة عمرها عشر سنوات، قرأت أربعين كتابا في سنة واحدة. وقال مدير المدرسة إن عدد المشاركين أكبر من عددهم في العام الماضي، وأضاف أن المدرسة ستنظم مسابقة للكتابة في الربيع.",
@@ -336,24 +254,6 @@
               }
             ],
             "explanation": "طالبة صغيرة تفوز بمسابقة القراءة, \"a young pupil wins the reading competition\": the main point, cut to a few words, with a present verb for news that has just happened. The writing competition is a detail, and no library opens.",
-            "fr": {
-              "prompt": "Quel est le meilleur titre pour cet article ?",
-              "explanation": "طالبة صغيرة تفوز بمسابقة القراءة, « une jeune élève gagne le concours de lecture » : l'idée principale en quelques mots, avec un verbe au présent pour une nouvelle qui vient d'arriver. Le concours d'écriture est un détail, et aucune bibliothèque n'ouvre.",
-              "options": [
-                {
-                  "label": "طالبة صغيرة تفوز بمسابقة القراءة",
-                  "correct": true
-                },
-                {
-                  "label": "مسابقة للكتابة في الربيع",
-                  "correct": false
-                },
-                {
-                  "label": "افتتاح مكتبة جديدة في المدرسة",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -376,24 +276,6 @@
               }
             ],
             "explanation": "نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ, \"It is We who relate to you … their story in truth\" (Sahih International): it first says the account is true, then gives the facts: إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ, \"Indeed, they were youths who believed in their Lord\". نَبَأ, \"news\", is rendered \"story\" here.",
-            "fr": {
-              "prompt": "Ce verset ouvre un récit raconté comme un article. Que dit-il d'abord ?",
-              "explanation": "نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ : le récit dit d'abord qu'il est vrai (بِالْحَقِّ, « en vérité »), puis donne les faits : إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ, des jeunes gens (فِتْيَة) qui croyaient (آمَنُوا) en leur Seigneur.",
-              "options": [
-                {
-                  "label": "Que le récit est raconté en vérité (بِالْحَقِّ)",
-                  "correct": true
-                },
-                {
-                  "label": "Où vivaient les jeunes gens",
-                  "correct": false
-                },
-                {
-                  "label": "Combien ils étaient",
-                  "correct": false
-                }
-              ]
-            },
             "audioText": "نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى",
             "objectIds": [
               "gr:news-headline"
@@ -417,24 +299,6 @@
               }
             ],
             "explanation": "أمطار غزيرة غدا: المدارس مغلقة, \"heavy rain tomorrow: schools closed\": the main point, two facts joined by a colon. The schools open again on Sunday, not today, and the rain is tomorrow.",
-            "fr": {
-              "prompt": "Quel est le meilleur titre pour cet article ?",
-              "explanation": "أمطار غزيرة غدا: المدارس مغلقة, « fortes pluies demain : écoles fermées » : l'idée principale, deux faits reliés par deux-points. Les écoles rouvrent dimanche, pas aujourd'hui, et la pluie, c'est demain.",
-              "options": [
-                {
-                  "label": "أمطار غزيرة غدا: المدارس مغلقة",
-                  "correct": true
-                },
-                {
-                  "label": "المدارس تفتح أبوابها اليوم",
-                  "correct": false
-                },
-                {
-                  "label": "أمطار غزيرة أمس في المدينة",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:news-headline"
             ]
@@ -445,9 +309,6 @@
     {
       "type": "exercise",
       "title": "Pointing back",
-      "fr": {
-        "title": "Le renvoi"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -456,9 +317,6 @@
           "gr:pointing-back"
         ],
         "prompt": "Read the sentence. What does ـها point back to?",
-        "fr": {
-          "prompt": "Lisez la phrase. À quoi renvoie ـها ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "وتفتح المدارس أبوابها من جديد يوم الأحد.",
@@ -478,24 +336,6 @@
               }
             ],
             "explanation": "A plural of things takes the feminine singular pronoun (b1-u6): أبوابها, \"their doors\", points back to المدارس, the schools.",
-            "fr": {
-              "prompt": "Dans أبوابها, à quoi renvoie ـها ?",
-              "explanation": "Un pluriel de choses prend le pronom féminin singulier (b1-u6) : أبوابها, « leurs portes », renvoie à المدارس, les écoles.",
-              "options": [
-                {
-                  "label": "Les écoles (المدارس)",
-                  "correct": true
-                },
-                {
-                  "label": "La municipalité",
-                  "correct": false
-                },
-                {
-                  "label": "Dimanche",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:pointing-back"
             ]
@@ -518,24 +358,6 @@
               }
             ],
             "explanation": "ـها is feminine, and حلقة is the feminine noun named before it: twenty boys and girls attended the circle. مسجد is masculine, so it would be ـه.",
-            "fr": {
-              "prompt": "Dans حضرها, à quoi renvoie ـها ?",
-              "explanation": "ـها est féminin, et حلقة est le nom féminin nommé avant : vingt élèves ont assisté au cercle. مسجد est masculin : ce serait ـه.",
-              "options": [
-                {
-                  "label": "Le nouveau cercle de tajwīd (حلقة)",
-                  "correct": true
-                },
-                {
-                  "label": "La mosquée (مسجد)",
-                  "correct": false
-                },
-                {
-                  "label": "Samedi",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:pointing-back"
             ]
@@ -558,24 +380,6 @@
               }
             ],
             "explanation": "المدرسة and مسابقة are both feminine, so the meaning decides: thirty pupils took part in the competition, فيها, \"in it\".",
-            "fr": {
-              "prompt": "Dans شارك فيها, à quoi renvoie ـها ?",
-              "explanation": "المدرسة et مسابقة sont tous deux féminins : c'est le sens qui tranche. Trente élèves ont participé au concours, فيها, « à celui-ci ».",
-              "options": [
-                {
-                  "label": "Le concours (مسابقة)",
-                  "correct": true
-                },
-                {
-                  "label": "L'école (المدرسة)",
-                  "correct": false
-                },
-                {
-                  "label": "Dimanche",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:pointing-back"
             ]
@@ -586,9 +390,6 @@
     {
       "type": "exercise",
       "title": "A word from its root",
-      "fr": {
-        "title": "Un mot par sa racine"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -597,9 +398,6 @@
           "gr:active-participle"
         ],
         "prompt": "A word you may not know. Read it from its root and pattern.",
-        "fr": {
-          "prompt": "Un mot que vous ne connaissez peut-être pas. Lisez-le par sa racine et son schème."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "وقال مدير المدرسة إن عدد المشاركين أكبر من عددهم في العام الماضي، وأضاف أن المدرسة ستنظم مسابقة للكتابة في الربيع.",
@@ -619,24 +417,6 @@
               }
             ],
             "explanation": "مُشارِك has the pattern مُفاعِل, the active participle of Form III (b1-u3): one who does the action. شارك, to take part → مشارك, one who takes part. عدد المشاركين, the number of those taking part.",
-            "fr": {
-              "prompt": "المشاركين vient de شارك, « participer ». Que veut-il dire ?",
-              "explanation": "مُشارِك suit le schème مُفاعِل, le participe actif de la forme III (b1-u3) : celui qui fait l'action. شارك, participer → مشارك, celui qui participe. عدد المشاركين, le nombre de participants.",
-              "options": [
-                {
-                  "label": "Ceux qui participent",
-                  "correct": true
-                },
-                {
-                  "label": "Les prix",
-                  "correct": false
-                },
-                {
-                  "label": "Les organisateurs",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:active-participle"
             ]
@@ -659,24 +439,6 @@
               }
             ],
             "explanation": "مُشارِك has the pattern مُفاعِل, the active participle of Form III (b1-u3): one who does the action. شارك, to take part → مشارك, one who takes part; المشاركون is its plural.",
-            "fr": {
-              "prompt": "المشاركون vient de شارك, « participer ». Que veut-il dire ?",
-              "explanation": "مُشارِك suit le schème مُفاعِل, le participe actif de la forme III (b1-u3) : celui qui fait l'action. شارك, participer → مشارك, celui qui participe ; المشاركون en est le pluriel.",
-              "options": [
-                {
-                  "label": "Ceux qui participent",
-                  "correct": true
-                },
-                {
-                  "label": "Les professeurs",
-                  "correct": false
-                },
-                {
-                  "label": "Les règles",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:active-participle"
             ]
@@ -699,24 +461,6 @@
               }
             ],
             "explanation": "مُشارِك has the pattern مُفاعِل, the active participle of Form III (b1-u3): one who does the action. شارك, to take part → مشارك, one who takes part. عدد المشاركين, the number of those taking part.",
-            "fr": {
-              "prompt": "المشاركين vient de شارك, « participer ». Que veut-il dire ?",
-              "explanation": "مُشارِك suit le schème مُفاعِل, le participe actif de la forme III (b1-u3) : celui qui fait l'action. شارك, participer → مشارك, celui qui participe. عدد المشاركين, le nombre de participants.",
-              "options": [
-                {
-                  "label": "Ceux qui participent",
-                  "correct": true
-                },
-                {
-                  "label": "Les prix",
-                  "correct": false
-                },
-                {
-                  "label": "Les organisateurs",
-                  "correct": false
-                }
-              ]
-            },
             "objectIds": [
               "gr:active-participle"
             ]
@@ -727,9 +471,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "prompt": "What does a good summary of a report keep?",
@@ -749,25 +490,7 @@
           ],
           "explanation": "A summary keeps the main point, which the headline and the lead give, and drops the details.",
           "_objectId": "gr:news-headline",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Que garde un bon résumé d'article ?",
-            "explanation": "Un résumé garde l'idée principale, que donnent le titre et le chapeau, et laisse les détails.",
-            "options": [
-              {
-                "label": "L'idée principale, sans les détails",
-                "correct": true
-              },
-              {
-                "label": "Chaque nombre et chaque nom",
-                "correct": false
-              },
-              {
-                "label": "La citation, mot pour mot",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب.",
@@ -788,25 +511,7 @@
           ],
           "explanation": "Three feminine nouns come before it, so the meaning decides: the thousand books are in the library.",
           "_objectId": "gr:pointing-back",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Dans فيها, à quoi renvoie ـها ?",
-            "explanation": "Trois noms féminins le précèdent : c'est le sens qui tranche. Les mille livres sont dans la bibliothèque.",
-            "options": [
-              {
-                "label": "La nouvelle bibliothèque (مكتبة)",
-                "correct": true
-              },
-              {
-                "label": "La municipalité (البلدية)",
-                "correct": false
-              },
-              {
-                "label": "La ville (المدينة)",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وحصل الفائزون على جوائز وكتب، وسيبدأ المسجد حلقة جديدة للتجويد الأسبوع القادم.",
@@ -827,25 +532,7 @@
           ],
           "explanation": "حصل الفائزون على جوائز وكتب, \"the winners received prizes and books\": جوائز is the plural of جائزة, a prize, and حصل على is to receive. The tajwīd circle is the mosque's next project.",
           "_objectId": "lex:nws-25",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qu'ont reçu les gagnants ?",
-            "explanation": "حصل الفائزون على جوائز وكتب, « les gagnants ont reçu des prix et des livres » : جوائز est le pluriel de جائزة, un prix, et حصل على veut dire recevoir. Le cercle de tajwīd est le prochain projet de la mosquée.",
-            "options": [
-              {
-                "label": "Des prix et des livres",
-                "correct": true
-              },
-              {
-                "label": "Une place dans le cercle de tajwīd",
-                "correct": false
-              },
-              {
-                "label": "Rien encore : le concours a lieu la semaine prochaine",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -853,12 +540,7 @@
       "type": "complete",
       "title": "Whole texts, read",
       "message": "You read whole reports in two passes, chose the summary and the headline that keep the main point, followed ـها back, and read a new word from its root and pattern. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Des textes entiers, lus",
-        "message": "Vous avez lu des articles entiers en deux passages, choisi le résumé et le titre qui gardent l'idée principale, suivi le renvoi de ـها et lu un mot nouveau par sa racine et son schème. Ensuite : le test de l'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

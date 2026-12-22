@@ -5050,11 +5050,7 @@
         "txt:quran-hujurat-6-check"
       ],
       "status": "available",
-      "source": "steps:b2-news-fact-comment",
-      "fr": {
-        "title": "Fait, affirmation ou commentaire",
-        "blurb": "Un article et une chronique sur les mêmes événements. Un fait se vérifie, une affirmation est ce que dit une source, et un commentaire est l'avis de l'auteur, marqué par في رأيي, يبدو أن ou يجب أن. Sur le parcours coranique, 49:6 : une nouvelle se vérifie avant d'agir."
-      }
+      "source": "steps:b2-news-fact-comment"
     },
     {
       "id": "b2-news-argument",
@@ -5094,11 +5090,7 @@
         "txt:news-class-conclusion"
       ],
       "status": "available",
-      "source": "steps:b2-news-argument",
-      "fr": {
-        "title": "Suivre l'argumentation d'un article",
-        "blurb": "Un article d'opinion par parcours : sa position (أرى أن), ses raisons (أولا، ثانيا), un exemple (مثلا), l'autre point de vue (صحيح أن… لكن…) et sa conclusion (لذلك). L'idée principale face au détail."
-      }
+      "source": "steps:b2-news-argument"
     },
     {
       "id": "b2-news-whole-texts",
@@ -5133,11 +5125,7 @@
         "txt:quran-kahf-13-news"
       ],
       "status": "available",
-      "source": "steps:b2-news-whole-texts",
-      "fr": {
-        "title": "Un article entier, d'un bout à l'autre",
-        "blurb": "Des textes entiers, du début à la fin : le meilleur résumé, le meilleur titre, ce à quoi renvoie ـها, et un mot nouveau lu par sa racine et son schème (المشاركون). Sur le parcours coranique, 18:13, un récit raconté comme un article."
-      }
+      "source": "steps:b2-news-whole-texts"
     },
     {
       "id": "b2-news-unit-test",
@@ -5171,11 +5159,7 @@
         "txt:news-opinion-book-market"
       ],
       "status": "available",
-      "source": "steps:b2-news-unit-test",
-      "fr": {
-        "title": "Test de l'unité — lire la presse",
-        "blurb": "Douze questions sur toute l'unité, dont deux sur un titre et un article inédits, puis un article, une argumentation, un blanc et une série d'associations."
-      }
+      "source": "steps:b2-news-unit-test"
     }
   ]
 }
