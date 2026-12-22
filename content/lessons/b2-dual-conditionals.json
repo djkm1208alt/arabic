@@ -4,10 +4,23 @@
   "curriculumLessonId": "b2-dual-conditionals",
   "title": "Conditional Sentences — If and When",
   "level": "B2",
-  "skills": ["grammar", "reading"],
-  "objectives": ["gr:conditional", "lex:prt-43", "lex:prt-44", "txt:gram-conditional-read", "txt:gram-conditional-travel", "txt:quran-zalzalah-7-conditional", "txt:quran-baqarah-197-conditional"],
+  "skills": [
+    "grammar",
+    "reading"
+  ],
+  "objectives": [
+    "gr:conditional",
+    "lex:prt-43",
+    "lex:prt-44",
+    "txt:gram-conditional-read",
+    "txt:gram-conditional-travel",
+    "txt:quran-zalzalah-7-conditional",
+    "txt:quran-baqarah-197-conditional"
+  ],
   "emphasisTag": "both",
-  "fr": { "title": "La phrase conditionnelle — si et quand" },
+  "fr": {
+    "title": "La phrase conditionnelle — si et quand"
+  },
   "steps": [
     {
       "type": "explain",
@@ -27,51 +40,96 @@
           "La nuance : إِنْ pour ce qui peut arriver ou non ; إِذَا pour ce qu'on s'attend à voir arriver."
         ]
       },
-      "previewSymbols": ["إِنْ", "إِذَا", "مَنْ"],
+      "previewSymbols": [
+        "إِنْ",
+        "إِذَا",
+        "مَنْ"
+      ],
       "previewAudio": true
     },
     {
       "type": "reading-practice",
       "title": "Read the conditionals",
       "intro": "Read each one and tap 🔊. Watch both verbs in the إِنْ sentences — they are clipped. Reveal the meaning to check yourself.",
-      "fr": { "title": "Lisez les conditionnelles", "intro": "Lisez chacune et appuyez sur 🔊. Observez les deux verbes des phrases avec إِنْ — ils sont abrégés. Affichez le sens pour vérifier." },
+      "fr": {
+        "title": "Lisez les conditionnelles",
+        "intro": "Lisez chacune et appuyez sur 🔊. Observez les deux verbes des phrases avec إِنْ — ils sont abrégés. Affichez le sens pour vérifier."
+      },
       "items": [
-        { "arabic": "إِنْ تَقْرَأْ تَعْلَمْ", "translit": "in taqraʾ taʿlam", "english": "If you read, you will know.", "emphasisTag": "general" },
-        { "arabic": "إِذَا سَافَرْتَ فَاكْتُبْ لِي", "translit": "idhā sāfarta fa-ktub lī", "english": "When you travel, write to me.", "emphasisTag": "general" },
-        { "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ", "translit": "fa-man yaʿmal mithqāla dharratin khayran yarah", "english": "So whoever does an atom's weight of good will see it. (Qur'an 99:7)", "emphasisTag": "quranic" },
-        { "arabic": "وَمَا تَفْعَلُوا مِنْ خَيْرٍ يَعْلَمْهُ اللهُ", "translit": "wa-mā tafʿalū min khayrin yaʿlamhu llāhu", "english": "And whatever good you do, God knows it. (Qur'an 2:197)", "emphasisTag": "quranic" }
+        {
+          "arabic": "إِنْ تَقْرَأْ تَعْلَمْ",
+          "translit": "in taqraʾ taʿlam",
+          "english": "If you read, you will know.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "إِذَا سَافَرْتَ فَاكْتُبْ لِي",
+          "translit": "idhā sāfarta fa-ktub lī",
+          "english": "When you travel, write to me.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+          "translit": "fa-man yaʿmal mithqāla dharratin khayran yarah",
+          "english": "So whoever does an atom's weight of good will see it (Qur'an 99:7, Sahih International)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَمَا تَفْعَلُوا مِنْ خَيْرٍ يَعْلَمْهُ اللهُ",
+          "translit": "wa-mā tafʿalū min khayrin yaʿlamhu llāhu",
+          "english": "…And whatever good you do - Allāh knows it… (Qur'an 2:197, Sahih International)",
+          "emphasisTag": "quranic"
+        }
       ]
     },
     {
       "type": "exercise",
       "title": "Which particle?",
-      "fr": { "title": "Quelle particule ?" },
+      "fr": {
+        "title": "Quelle particule ?"
+      },
       "exercise": {
         "kind": "cloze",
         "listenAfter": true,
         "drillType": "conditional-particle",
         "skill": "grammar",
         "objectId": "gr:conditional",
-        "objectIds": ["gr:conditional"],
+        "objectIds": [
+          "gr:conditional"
+        ],
         "prompt": "Choose the particle that fits.",
-        "fr": { "prompt": "Choisissez la particule qui convient." },
+        "fr": {
+          "prompt": "Choisissez la particule qui convient."
+        },
         "variants": {
           "general": {
             "before": "",
             "after": " تَقْرَأْ تَعْلَمْ",
-            "options": ["إِنْ", "إِذَا", "إِنَّ"],
+            "options": [
+              "إِنْ",
+              "إِذَا",
+              "إِنَّ"
+            ],
             "answer": "إِنْ"
           },
           "quranic": {
             "before": "",
             "after": " تَعْمَلْ خَيْرًا تَجِدْهُ",
-            "options": ["إِنْ", "إِذَا", "إِنَّ"],
+            "options": [
+              "إِنْ",
+              "إِذَا",
+              "إِنَّ"
+            ],
             "answer": "إِنْ"
           },
           "both": {
             "before": "",
             "after": " سَافَرْتَ فَاكْتُبْ لِي",
-            "options": ["إِذَا", "إِنْ", "لَمْ"],
+            "options": [
+              "إِذَا",
+              "إِنْ",
+              "لَمْ"
+            ],
             "answer": "إِذَا"
           }
         }
@@ -80,7 +138,9 @@
     {
       "type": "exercise",
       "title": "Build the condition",
-      "fr": { "title": "Construisez la condition" },
+      "fr": {
+        "title": "Construisez la condition"
+      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -88,12 +148,27 @@
         "drillType": "sentence-builder",
         "skill": "grammar",
         "objectId": "gr:conditional",
-        "objectIds": ["gr:conditional"],
+        "objectIds": [
+          "gr:conditional"
+        ],
         "prompt": "Build: “If you read, you will know.”",
         "hint": "The condition comes first, then its answer — and both verbs stay clipped.",
-        "target": ["إِنْ", "تَقْرَأْ", "تَعْلَمْ"],
-        "acceptedOrders": [[0, 1, 2]],
-        "fr": { "prompt": "Construisez : « Si tu lis, tu sauras. »", "hint": "La condition d'abord, puis sa réponse — et les deux verbes restent abrégés." }
+        "target": [
+          "إِنْ",
+          "تَقْرَأْ",
+          "تَعْلَمْ"
+        ],
+        "acceptedOrders": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "fr": {
+          "prompt": "Construisez : « Si tu lis, tu sauras. »",
+          "hint": "La condition d'abord, puis sa réponse — et les deux verbes restent abrégés."
+        }
       }
     },
     {
@@ -102,9 +177,18 @@
       "prompt": "Which one would you use for something you fully expect to happen — “when the sun rises…”?",
       "audioText": "إِذَا، إِنْ",
       "options": [
-        { "label": "إِذَا — it is for what is expected, and takes a past-form verb.", "correct": true },
-        { "label": "إِنْ — it is for what is expected, and takes the jussive.", "correct": false },
-        { "label": "Either one; they are interchangeable in every context.", "correct": false }
+        {
+          "label": "إِذَا — it is for what is expected, and takes a past-form verb.",
+          "correct": true
+        },
+        {
+          "label": "إِنْ — it is for what is expected, and takes the jussive.",
+          "correct": false
+        },
+        {
+          "label": "Either one; they are interchangeable in every context.",
+          "correct": false
+        }
       ],
       "explanation": "إِذَا suits the expected (“when”), with a past-form verb and often a فَ before its answer. إِنْ suits the uncertain (“if”), and clips both verbs to the jussive.",
       "fr": {
@@ -118,14 +202,24 @@
       "title": "You can read a conditional",
       "message": "You matched the particle to its pattern — إِنْ clipping both verbs, إِذَا taking a past-form verb with a فَ answer — and saw مَنْ and مَا doing the same work.",
       "finishLabel": "Finish",
-      "fr": { "title": "Vous savez lire une conditionnelle", "message": "Vous avez associé chaque particule à son schéma — إِنْ abrégeant les deux verbes, إِذَا prenant un verbe au passé avec une réponse en فَ — et vu مَنْ et مَا faire le même travail.", "finishLabel": "Terminer" }
+      "fr": {
+        "title": "Vous savez lire une conditionnelle",
+        "message": "Vous avez associé chaque particule à son schéma — إِنْ abrégeant les deux verbes, إِذَا prenant un verbe au passé avec une réponse en فَ — et vu مَنْ et مَا faire le même travail.",
+        "finishLabel": "Terminer"
+      }
     }
   ],
   "smartNudge": {
     "rule": "general-to-quranic",
-    "trigger": { "on": "lesson-complete" },
+    "trigger": {
+      "on": "lesson-complete"
+    },
     "prompt": "This exact pattern — a conditional with both verbs clipped — carries one of the Qur'an's most quoted promises.",
-    "fr": { "prompt": "Ce schéma exact — une conditionnelle aux deux verbes abrégés — porte l'une des promesses les plus citées du Coran." },
-    "payload": { "textId": "txt:quran-zalzalah-7-conditional" }
+    "fr": {
+      "prompt": "Ce schéma exact — une conditionnelle aux deux verbes abrégés — porte l'une des promesses les plus citées du Coran."
+    },
+    "payload": {
+      "textId": "txt:quran-zalzalah-7-conditional"
+    }
   }
 }
