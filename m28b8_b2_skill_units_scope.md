@@ -1,6 +1,16 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ○ Draft 2026-12-22, awaiting approval. None of the 11 proposed verses (§4.1) may be built until the user has checked it.
+**Status:** ◐ Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+- one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
+- 8 lessons per unit;
+- texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
+- the 11 core verses only (2:111 is not used), with `b2-u4`'s verses shown vowelled;
+- `audioParts`, one voice with speakers named in the audio, and no typed writing;
+- Islamic-track texts about events and practice only;
+- prerequisites unchanged, and weak, doubled and hamzated roots allowed as words;
+- texts drafted in each part's PR A, and the slips as `choice` steps.
+
+None of the 11 verses (§4.1) may be built until the user has checked it.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. This is the third of the three B2 batches approved in [m28b6](m28b6_b2_passive_conditionals_scope.md):
 - m28b6 = `b2-u2` (merged);
