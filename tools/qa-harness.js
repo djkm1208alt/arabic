@@ -197,12 +197,20 @@ async function resolveExerciseHost(page) {
     // shared data-i the renderer already assigns — deterministic regardless
     // of shuffle order, and never guesses at a pairing.
     if (await host.locator(".match-tile").count()) {
+        // M28-B8.1 — headline tiles wrap to two or three lines, so a grid can
+        // run past the viewport. Playwright then scrolls a tile only just into
+        // view, under the sticky nav, which takes the click. Centre each tile
+        // first, as a learner scrolling to it would.
+        const tap = async (tile) => {
+            await tile.evaluate(e => e.scrollIntoView({ block: "center" }));
+            await tile.click({ force: true });
+        };
         for (let guard = 0; guard < 25; guard++) {
             const left = host.locator(".match-tile[data-side='l']:not(.done)").first();
             if (!(await left.count())) break;
             const dataI = await left.getAttribute("data-i");
-            await left.click({ force: true });
-            await host.locator(`.match-tile[data-side='r'][data-i='${dataI}']`).click({ force: true });
+            await tap(left);
+            await tap(host.locator(`.match-tile[data-side='r'][data-i='${dataI}']`));
             await page.waitForTimeout(60);
         }
         return true;
@@ -978,6 +986,67 @@ async function main() {
         });
     }
 
+    // M28-B8.1 — b2-u4 (Reading the News) stays completable under every
+    // emphasis, in its order (m28b8 §5.4): headlines, the lead, who said it,
+    // the checkpoint (PR A), then facts and comment, the argument, whole
+    // texts and the unit test (PR B). Every lesson check has 3 questions (the
+    // checkpoint's 8, the unit test's 12); every lesson but the two exams has
+    // a reading step showing each learner at least three items; every news
+    // item is shown bare and carries its vowelled form, while a verse keeps
+    // all its marks; no learner-facing text names a raw id.
+    const B81_ORDER = ["b2-news-headlines", "b2-news-lead", "b2-news-who-said", "b2-news-checkpoint",
+        "b2-news-fact-comment", "b2-news-argument", "b2-news-whole-texts", "b2-news-unit-test"];
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B8.1 — every b2-u4 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u4" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const EXAMS = ["b2-news-checkpoint", "b2-news-unit-test"];
+                const noReading = Ls.filter(L => !EXAMS.includes(L.id) && !L.steps.some(s => s.type === "reading-practice")).map(L => L.id);
+                const marked = s => /[\u064B-\u0652]/.test(s || "");
+                // a news item is bare with a vowelled form; a verse is printed whole
+                const badItems = reading.flatMap(({ id, s }) => s.items.filter(it => it.vowelled ? marked(it.arabic) : !marked(it.arabic))
+                    .map(it => `${id}: ${String(it.arabic).slice(0, 30)}`));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizzes = Ls.map(L => ({ id: L.id, n: (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length }));
+                return { emphasis: getEmphasis(), ids, thin, noReading, badItems, rawIds, quizzes };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            // PR A ships the first four lessons; the rest follow in order
+            assert(info.ids.length >= 4 && info.ids.every((id, i) => B81_ORDER[i] === id),
+                `b2-u4 order is ${info.ids.join(", ")}, expected a prefix of ${B81_ORDER.join(", ")}`);
+            const quizWant = { "b2-news-checkpoint": 8, "b2-news-unit-test": 12 };
+            const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
+            assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
+            assert(info.noReading.length === 0, `b2-u4 lessons with no reading step: ${info.noReading.join(", ")}`);
+            assert(info.thin.length === 0, `reading steps with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.badItems.length === 0, `news items not bare with a vowelled form, or verses without their marks: ${info.badItems.slice(0, 4).join(" | ")}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b2-u4 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
     // M28-B16 — a `label` with `audioText` shows one Listen control from the
     // start, which speaks the sentence without its mark; one tile click
     // resolves the step and logs against the item's object. Without
@@ -1313,6 +1382,13 @@ async function main() {
                 "b1-unvowelled-aloud": "bare text: hearing it would give the vowels away",
                 "b1-unvowelled-real-texts": "bare text: hearing it would give the vowels away",
                 "b1-unvowelled-unit-test": "bare text: hearing it would give the vowels away",
+                // M28-B8.1 — b2-u4 reads the news bare, as print gives it: its
+                // news prompts are silent like b1-u4's, its reading items are
+                // heard after the reveal, and its verses keep their audio.
+                "b2-news-headlines": "bare text: hearing it would give the vowels away",
+                "b2-news-lead": "bare text: hearing it would give the vowels away",
+                "b2-news-who-said": "bare text: hearing it would give the vowels away",
+                "b2-news-checkpoint": "bare text: hearing it would give the vowels away",
                 "grammar-intro:11": "ash-shams would answer what happens to ل",
                 "a2-dates:0": "a voice says ١ as the cardinal, not the date ordinal",
                 "a2-telling-time:0": "a voice reads clock digits, not the taught phrase",
@@ -4412,20 +4488,21 @@ async function main() {
         await context.close();
     });
 
-    await check("M24.1: planned content shows “In development” with no Start button (Reading the News, He, She, They)", async () => {
+    // M28-B8.1 — b2-u4 (Reading the News) is taught now; a C1 unit stands in.
+    await check("M24.1: planned content shows “In development” with no Start button (Editorials & Essays, He, She, They)", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
-        await searchFor(page, "news");
-        const unit = await page.$eval('#searchResults [data-search-id="b2-u4"]', el => ({
+        await searchFor(page, "essays");
+        const unit = await page.$eval('#searchResults [data-search-id="c1-u2"]', el => ({
             text: el.textContent, buttons: el.querySelectorAll("button").length, dashed: el.classList.contains("is-planned") }));
-        assert(/Reading the News/.test(unit.text) && /In development/.test(unit.text), `news: ${unit.text}`);
+        assert(/Editorials, Essays/.test(unit.text) && /In development/.test(unit.text), `essays: ${unit.text}`);
         assert(unit.buttons === 0 && unit.dashed, "a planned unit has a button or isn't marked planned");
         await searchFor(page, "pronouns");
         const pl = await page.$eval('#searchResults [data-search-id="a1-pronouns"]', el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
         assert(/In development/.test(pl.text) && pl.buttons === 0, `planned lesson: ${pl.text}`);
         // openable results rank above planned ones when neither is a crosswalk target
         const order = await page.evaluate(() => {
-            const g = searchRun("news").groups.find(x => x.key === "lessons");
+            const g = searchRun("essays").groups.find(x => x.key === "lessons");
             return g.items.map(r => !!r.doc.planned);
         });
         assert(order.indexOf(false) === -1 || order.indexOf(true) > order.lastIndexOf(false), "a planned result ranked above an openable one");

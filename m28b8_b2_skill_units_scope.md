@@ -541,6 +541,10 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
 1. **The user checks the verses** of §4.1. ✅ Done 2026-12-22, all 11 at once.
 2. **B8.1 — `b2-u4`**, cut from `main`:
    - **PR A:** the blurb fix; `gr:news-headline` and `gr:reported-speech`; the B8.1 words and texts lessons 1–4 need; lessons 1–4 (with 78:1–5 reused, and 27:22 and 27:27); the unit `available`; the QA walk for lessons 1–4.
+     - Built 2026-12-22. 19 words (`lex:nws-01`–`19`) and 36 texts: 13 headlines, three reports of three paragraphs (library, both tracks; park, general; Qur'an competition, Quranic), 10 reporting sentences, 2 leads for the lesson checks, and the two verses. Every news text has its bare `unvowelled` form.
+     - `gr:news-headline` covers the lead too, keeping its id: "How a report opens: the headline and the lead". The lead's who and when questions are graded against the existing `gr:fail-maful` and `gr:maful-fihi`; where, what, and "which sentence comes first" against `gr:news-headline`. No object gets more than 4 graded answers in one lesson on one track.
+     - Every news prompt is bare and silent, like b1-u4's, so the four lessons are on QA's silent list; reading items are heard after the reveal, and verses keep their marks and audio.
+     - QA: the harness's match clicker now centres each tile before tapping it. Two-line headline tiles push the grid past the viewport, and the sticky nav took the click. Search's "In development" example moves off `b2-u4`, now taught: the a11y audit's surface searches "editorials", and the M24.1 planned-content check searches "essays" (C1's `c1-u2`).
    - **PR B:** `gr:fact-comment`; lessons 5–8 (with 49:6 and 18:13); the B8.1 search terms; the full QA walk.
 3. **B8.2 — `b2-u5`**, from `main` once B8.1's PR B has merged:
    - **PR A:** `audioParts` and its validator and QA checks; `gr:broadcast-structure` and `gr:extended-listening`; lessons 1–4 (with 7:204 reused, and 46:29).

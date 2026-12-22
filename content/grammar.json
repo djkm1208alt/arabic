@@ -1946,5 +1946,62 @@
       "gr:parts-of-speech",
       "gr:fail-maful"
     ]
+  },
+  {
+    "id": "gr:news-headline",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "How a report opens: the headline and the lead (الْعُنْوَانُ وَالْمُقَدِّمَةُ)",
+    "rule": "Headline → a sentence cut to its core: no verb \"to be\" and usually no full stop. It opens with a maṣdar that names the event (اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ: \"a new library has opened\"), or with a noun and then a present verb, even for what has already happened (الْمَدِينَةُ تَفْتَتِحُ حَدِيقَةً جَدِيدَةً: \"the city has opened a new park\"). A colon or a comma joins two facts (أَمْطَارٌ غَزِيرَةٌ غَدًا: الْمَدَارِسُ مُغْلَقَةٌ). Lead → the first sentence gives the main facts. It is usually a verbal sentence: the verb, then who did it (the doer), then what, when and where (اِفْتَتَحَتِ الْبَلَدِيَّةُ صَبَاحَ أَمْسِ مَكْتَبَةً جَدِيدَةً فِي وَسَطِ الْمَدِينَةِ). The paragraphs after it add details, a quotation and background, the most important first.",
+    "examples": [
+      "txt:news-hl-library-children",
+      "txt:news-hl-city-park",
+      "txt:news-hl-rain-schools",
+      "txt:news-library-lead",
+      "txt:news-park-lead",
+      "txt:news-contest-lead"
+    ],
+    "commonErrors": [
+      "Reading a headline's present verb as \"is doing now\": الْمَدِينَةُ تَفْتَتِحُ حَدِيقَةً reports that the park has opened.",
+      "Taking the maṣdar for a thing: اِفْتِتَاح is the opening, the event, not a building.",
+      "Looking for who and when at the end of the report: the lead gives them in its first sentence."
+    ],
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:unvowelled-reading",
+      "gr:verbal-sentence"
+    ]
+  },
+  {
+    "id": "gr:reported-speech",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Who said it: reporting verbs (نَقْلُ الْكَلَامِ)",
+    "rule": "Source → a report names who says something with a reporting verb: قَالَ (said), أَكَّدَ (stressed), أَشَارَ إِلَى (pointed out), أَضَافَ (added). After قَالَ comes إِنَّ; after the others, أَنَّ: قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ, but أَكَّدَ الْمُدِيرُ أَنَّ الدُّخُولَ مَجَّانِيٌّ. Both are sisters of إِنَّ, so the noun after them takes a fatḥa. In print both lose their shadda, and the hamza tells them apart: إن, أن. وَفْقًا لِـ (\"according to\") names a source without a verb: وَفْقًا لِلْبَلَدِيَّةِ، الْحَدِيقَةُ مَفْتُوحَةٌ كُلَّ يَوْمٍ. وَ + the verb carries the report on: وَأَضَافَ is the same speaker again. What a source says is its claim: the report tells you it was said, not that it is true.",
+    "examples": [
+      "txt:news-said-library-open",
+      "txt:news-stressed-free",
+      "txt:news-pointed-park-open",
+      "txt:news-according-council",
+      "txt:news-library-quote",
+      "txt:quran-naml-22-news",
+      "txt:quran-naml-27-check"
+    ],
+    "commonErrors": [
+      "أَنَّ after قَالَ: it is قَالَ إِنَّ.",
+      "Reading the noun after إِنَّ or أَنَّ aloud with a ḍamma: إِنَّ الْمَكْتَبَةَ, with a fatḥa.",
+      "Reading the source's words as the reporter's own: they are reported, not checked."
+    ],
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:inna-sisters",
+      "gr:news-headline"
+    ]
   }
 ]

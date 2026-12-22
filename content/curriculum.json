@@ -414,12 +414,12 @@
       "level": "B2",
       "order": 4,
       "title": "Reading the News",
-      "blurb": "Unvowelled authentic articles and reports; following the argument and separating fact from comment. In development.",
+      "blurb": "The news as it is printed, with no marks. A headline names the event with a maṣdar (افتتاح مكتبة جديدة) or a present verb (المدينة تفتتح حديقة); the first sentence gives who, what, when and where; and a report says who said what (قال إن، أكد أن، وفقا لـ). With a checkpoint. Every report is written for the course in news style, read bare first, then revealed with its vowels and heard.",
       "skills": [
         "reading",
         "comprehension"
       ],
-      "status": "planned",
+      "status": "available",
       "prereqs": [
         "b1-u4"
       ]
@@ -4875,6 +4875,160 @@
       "fr": {
         "title": "Le verbe défectueux — quand la dernière lettre tombe",
         "blurb": "La lettre faible finale tombe chaque fois que le verbe est abrégé — يَدْعُو → لَمْ يَدْعُ, يَهْدِي → اِهْدِ — et cette chute fait le travail du sukūn."
+      }
+    },
+    {
+      "id": "b2-news-headlines",
+      "unitId": "b2-u4",
+      "order": 1,
+      "title": "Reading a Headline",
+      "blurb": "Headlines have no verb \"to be\": a maṣdar names the event (افتتاح), a present verb reports what has just happened, and a colon joins two facts.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:news-headline",
+        "gr:derived-masdar",
+        "lex:nws-03",
+        "lex:nws-04",
+        "lex:nws-05",
+        "lex:nws-16",
+        "lex:nws-17",
+        "lex:nws-18",
+        "lex:exp-30",
+        "lex:wor-30",
+        "txt:news-hl-library-children",
+        "txt:news-hl-reading-contest",
+        "txt:news-hl-city-park",
+        "txt:news-hl-rain-schools",
+        "txt:news-hl-team-wins",
+        "txt:news-hl-morning-news",
+        "txt:news-hl-quran-contest",
+        "txt:news-hl-tajwid-circle",
+        "txt:news-hl-mosque-library",
+        "txt:news-hl-ramadan-tomorrow",
+        "txt:quran-naba-1-5"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-headlines",
+      "fr": {
+        "title": "Lire un titre de presse",
+        "blurb": "Les titres n'ont pas de verbe « être » : un maṣdar nomme l'événement (افتتاح), un verbe au présent annonce ce qui vient d'arriver, et deux-points relient deux faits."
+      }
+    },
+    {
+      "id": "b2-news-lead",
+      "unitId": "b2-u4",
+      "order": 2,
+      "title": "The First Sentence: Who, What, Where, When",
+      "blurb": "A report gives its main facts first: the verb, who did it, what, when and where. The details come after.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:news-headline",
+        "gr:fail-maful",
+        "gr:maful-fihi",
+        "lex:nws-06",
+        "lex:nws-08",
+        "lex:nws-13",
+        "lex:nws-14",
+        "lex:nws-15",
+        "txt:news-library-lead",
+        "txt:news-library-quote",
+        "txt:news-library-detail",
+        "txt:news-park-lead",
+        "txt:news-park-quote",
+        "txt:news-park-detail",
+        "txt:news-contest-lead",
+        "txt:news-contest-quote",
+        "txt:news-contest-detail",
+        "txt:news-school-contest-lead"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-lead",
+      "fr": {
+        "title": "La première phrase : qui, quoi, où, quand",
+        "blurb": "Un article donne d'abord l'essentiel : le verbe, qui a fait l'action, quoi, quand et où. Les détails viennent ensuite."
+      }
+    },
+    {
+      "id": "b2-news-who-said",
+      "unitId": "b2-u4",
+      "order": 3,
+      "title": "Who Said It: قَالَ إِنَّ, أَكَّدَ أَنَّ",
+      "blurb": "Reporting verbs name the source: إن after قال, أن after أكد, أشار إلى and أضاف, and وفقا لـ for \"according to\". On the Quranic track, the hoopoe's report and how Sulaymān checks it.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:reported-speech",
+        "gr:inna-sisters",
+        "lex:ver-41",
+        "lex:nws-09",
+        "lex:nws-10",
+        "lex:nws-11",
+        "lex:nws-12",
+        "lex:nws-07",
+        "lex:nws-19",
+        "txt:news-said-library-open",
+        "txt:news-stressed-free",
+        "txt:news-pointed-park-open",
+        "txt:news-according-council",
+        "txt:news-imam-said-yearly",
+        "txt:news-added-circle-asr",
+        "txt:news-according-paper-team",
+        "txt:news-added-saturday-lessons",
+        "txt:quran-naml-22-news",
+        "txt:quran-naml-27-check"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-who-said",
+      "fr": {
+        "title": "Qui l'a dit : قَالَ إِنَّ, أَكَّدَ أَنَّ",
+        "blurb": "Les verbes de parole nomment la source : إن après قال, أن après أكد, أشار إلى et أضاف, et وفقا لـ pour « selon ». Sur le parcours coranique, la nouvelle de la huppe et la façon dont Sulaymān la vérifie."
+      }
+    },
+    {
+      "id": "b2-news-checkpoint",
+      "unitId": "b2-u4",
+      "order": 4,
+      "title": "Checkpoint — Headlines, Leads and Sources",
+      "blurb": "Eight questions, a report to read, a matching round and a gap to fill, on headlines, leads and who said what.",
+      "level": "B2",
+      "skills": [
+        "reading",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:news-headline",
+        "gr:reported-speech",
+        "gr:fail-maful",
+        "gr:maful-fihi",
+        "lex:sch-29",
+        "lex:nws-01",
+        "lex:nws-02",
+        "lex:nws-05",
+        "lex:nws-06",
+        "lex:nws-12",
+        "txt:news-hl-university-library",
+        "txt:news-hl-school-team",
+        "txt:news-hl-rain-today",
+        "txt:news-university-contest-lead",
+        "txt:news-director-students-read",
+        "txt:news-imam-circle-asr"
+      ],
+      "status": "available",
+      "source": "steps:b2-news-checkpoint",
+      "fr": {
+        "title": "Point d'étape — titres, chapeaux et sources",
+        "blurb": "Huit questions, un article à lire, une série d'associations et un blanc à compléter, sur les titres, les chapeaux et qui a dit quoi."
       }
     }
   ]
