@@ -13744,5 +13744,759 @@
     "prereqs": [
       "gr:kana"
     ]
+  },
+  {
+    "id": "txt:news-hl-library-children",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ لِلْأَطْفَالِ فِي الْمَدِينَةِ",
+    "unvowelled": "افتتاح مكتبة جديدة للأطفال في المدينة",
+    "translit": "iftitāḥu maktabatin jadīdatin li-l-aṭfāli fī l-madīnati",
+    "en": "A new children's library opens in the city.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. A headline that opens with a maṣdar, اِفْتِتَاح, naming the event.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-reading-contest",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "مُسَابَقَةٌ لِلْقِرَاءَةِ فِي مَدَارِسِ الْمَدِينَةِ",
+    "unvowelled": "مسابقة للقراءة في مدارس المدينة",
+    "translit": "musābaqatun li-l-qirāʾati fī madārisi l-madīnati",
+    "en": "A reading competition in the city's schools.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-city-park",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "الْمَدِينَةُ تَفْتَتِحُ حَدِيقَةً جَدِيدَةً",
+    "unvowelled": "المدينة تفتتح حديقة جديدة",
+    "translit": "al-madīnatu taftatiḥu ḥadīqatan jadīdatan",
+    "en": "The city opens a new park.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. A noun, then a present verb, reporting what has just happened.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-rain-schools",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "أَمْطَارٌ غَزِيرَةٌ غَدًا: الْمَدَارِسُ مُغْلَقَةٌ",
+    "unvowelled": "أمطار غزيرة غدا: المدارس مغلقة",
+    "translit": "amṭārun ghazīratun ghadan: al-madārisu mughlaqatun",
+    "en": "Heavy rain tomorrow: schools closed.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. A colon joins two facts.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-team-wins",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "فَرِيقُ الْمَدِينَةِ يَفُوزُ بِثَلَاثَةِ أَهْدَافٍ",
+    "unvowelled": "فريق المدينة يفوز بثلاثة أهداف",
+    "translit": "farīqu l-madīnati yafūzu bi-thalāthati ahdāfin",
+    "en": "The city team wins by three goals.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-morning-news",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "أَخْبَارُ الصَّبَاحِ: الْبَلَدِيَّةُ تَفْتَتِحُ حَدِيقَةً جَدِيدَةً",
+    "unvowelled": "أخبار الصباح: البلدية تفتتح حديقة جديدة",
+    "translit": "akhbāru ṣ-ṣabāḥi: al-baladiyyatu taftatiḥu ḥadīqatan jadīdatan",
+    "en": "The morning news: the city council opens a new park.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-quran-contest",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "مُسَابَقَةٌ لِحِفْظِ الْقُرْآنِ الْكَرِيمِ فِي مَسْجِدِ الْحَيِّ",
+    "unvowelled": "مسابقة لحفظ القرآن الكريم في مسجد الحي",
+    "translit": "musābaqatun li-ḥifẓi l-qurʾāni l-karīmi fī masjidi l-ḥayyi",
+    "en": "A competition in memorising the Noble Qur'an at the neighbourhood mosque.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-tajwid-circle",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "الْمَسْجِدُ يَفْتَتِحُ حَلْقَةً جَدِيدَةً لِلتَّجْوِيدِ",
+    "unvowelled": "المسجد يفتتح حلقة جديدة للتجويد",
+    "translit": "al-masjidu yaftatiḥu ḥalqatan jadīdatan li-t-tajwīdi",
+    "en": "The mosque opens a new tajwīd circle.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-mosque-library",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "اِفْتِتَاحُ مَكْتَبَةٍ إِسْلَامِيَّةٍ فِي مَسْجِدِ الْحَيِّ",
+    "unvowelled": "افتتاح مكتبة إسلامية في مسجد الحي",
+    "translit": "iftitāḥu maktabatin islāmiyyatin fī masjidi l-ḥayyi",
+    "en": "An Islamic library opens at the neighbourhood mosque.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-ramadan-tomorrow",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "رَمَضَانُ يَبْدَأُ غَدًا: صَلَاةُ التَّرَاوِيحِ اللَّيْلَةَ",
+    "unvowelled": "رمضان يبدأ غدا: صلاة التراويح الليلة",
+    "translit": "ramaḍānu yabdaʾu ghadan: ṣalātu t-tarāwīḥi l-laylata",
+    "en": "Ramadan begins tomorrow: the tarāwīḥ prayer tonight.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. No date and no country: an announcement written for the course.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-university-library",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ فِي الْجَامِعَةِ",
+    "unvowelled": "افتتاح مكتبة جديدة في الجامعة",
+    "translit": "iftitāḥu maktabatin jadīdatin fī l-jāmiʿati",
+    "en": "A new library opens at the university.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-school-team",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "فَرِيقُ الْمَدْرَسَةِ يَفُوزُ بِالْمُسَابَقَةِ",
+    "unvowelled": "فريق المدرسة يفوز بالمسابقة",
+    "translit": "farīqu l-madrasati yafūzu bi-l-musābaqati",
+    "en": "The school team wins the competition.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-hl-rain-today",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "أَمْطَارٌ غَزِيرَةٌ الْيَوْمَ: الْمَدَارِسُ مُغْلَقَةٌ",
+    "unvowelled": "أمطار غزيرة اليوم: المدارس مغلقة",
+    "translit": "amṭārun ghazīratun al-yawma: al-madārisu mughlaqatun",
+    "en": "Heavy rain today: schools closed.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-library-lead",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "اِفْتَتَحَتِ الْبَلَدِيَّةُ صَبَاحَ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ فِي وَسَطِ الْمَدِينَةِ، فِيهَا أَكْثَرُ مِنْ أَلْفِ كِتَابٍ.",
+    "unvowelled": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب.",
+    "translit": "iftataḥati l-baladiyyatu ṣabāḥa amsi maktabatan jadīdatan li-l-aṭfāli fī wasaṭi l-madīnati, fīhā aktharu min alfi kitābin.",
+    "en": "Yesterday morning the city council opened a new children's library in the city centre, with more than a thousand books.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. The lead: the verb, its doer, when, what and where.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-library-quote",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "وَقَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً، وَأَضَافَ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
+    "unvowelled": "وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
+    "translit": "wa-qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan, wa-aḍāfa anna d-dukhūla majjāniyyun.",
+    "en": "The library's director said the library is open every day from nine in the morning to five in the evening, and added that entry is free.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. قَالَ … إِنَّ, then أَضَافَ أَنَّ: the same speaker.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-library-detail",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "وَتُقَدِّمُ الْمَكْتَبَةُ دُرُوسًا فِي الْقِرَاءَةِ يَوْمَ السَّبْتِ، وَهَذِهِ الدُّرُوسُ جُزْءٌ مِنْ مَشْرُوعٍ لِتَشْجِيعِ الْأَطْفَالِ عَلَى الْقِرَاءَةِ.",
+    "unvowelled": "وتقدم المكتبة دروسا في القراءة يوم السبت، وهذه الدروس جزء من مشروع لتشجيع الأطفال على القراءة.",
+    "translit": "wa-tuqaddimu l-maktabatu durūsan fī l-qirāʾati yawma s-sabti, wa-hādhihi d-durūsu juzʾun min mashrūʿin li-tashjīʿi l-aṭfāli ʿalā l-qirāʾati.",
+    "en": "The library gives reading lessons on Saturdays; these lessons are part of a project to encourage children to read.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-park-lead",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "اِفْتَتَحَتِ الْبَلَدِيَّةُ يَوْمَ الْخَمِيسِ حَدِيقَةً جَدِيدَةً قَرِيبَةً مِنَ الْجَامِعَةِ.",
+    "unvowelled": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة.",
+    "translit": "iftataḥati l-baladiyyatu yawma l-khamīsi ḥadīqatan jadīdatan qarībatan mina l-jāmiʿati.",
+    "en": "On Thursday the city council opened a new park close to the university.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-park-quote",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "general",
+    "vowelled": "وَقَالَ مُدِيرُ الْحَدِيقَةِ إِنَّ الْحَدِيقَةَ مَفْتُوحَةٌ لِكُلِّ النَّاسِ، وَأَكَّدَ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
+    "unvowelled": "وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
+    "translit": "wa-qāla mudīru l-ḥadīqati inna l-ḥadīqata maftūḥatun li-kulli n-nāsi, wa-akkada anna d-dukhūla majjāniyyun.",
+    "en": "The park's director said the park is open to everyone, and stressed that entry is free.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-park-detail",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "general",
+    "vowelled": "وَالْحَدِيقَةُ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ الصَّبَاحِ إِلَى الْمَسَاءِ.",
+    "unvowelled": "والحديقة مفتوحة كل يوم من الصباح إلى المساء.",
+    "translit": "wa-l-ḥadīqatu maftūḥatun kulla yawmin mina ṣ-ṣabāḥi ilā l-masāʾi.",
+    "en": "The park is open every day from morning to evening.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-contest-lead",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "نَظَّمَ مَسْجِدُ الْحَيِّ يَوْمَ الْجُمُعَةِ الْمَاضِيَ مُسَابَقَةً لِحِفْظِ الْقُرْآنِ الْكَرِيمِ، شَارَكَ فِيهَا أَرْبَعُونَ طَالِبًا وَطَالِبَةً.",
+    "unvowelled": "نظم مسجد الحي يوم الجمعة الماضي مسابقة لحفظ القرآن الكريم، شارك فيها أربعون طالبا وطالبة.",
+    "translit": "naẓẓama masjidu l-ḥayyi yawma l-jumuʿati l-māḍiya musābaqatan li-ḥifẓi l-qurʾāni l-karīmi, shāraka fīhā arbaʿūna ṭāliban wa-ṭālibatan.",
+    "en": "Last Friday the neighbourhood mosque held a competition in memorising the Noble Qur'an, in which forty boys and girls took part.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-contest-quote",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "وَقَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ فِي شَهْرِ رَمَضَانَ، وَأَشَارَ إِلَى أَنَّ عَدَدَ الْمُشَارِكِينَ يَزِيدُ كُلَّ سَنَةٍ.",
+    "unvowelled": "وقال إمام المسجد إن المسابقة تقام كل عام في شهر رمضان، وأشار إلى أن عدد المشاركين يزيد كل سنة.",
+    "translit": "wa-qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin fī shahri ramaḍāna, wa-ashāra ilā anna ʿadada l-mushārikīna yazīdu kulla sanatin.",
+    "en": "The mosque's imam said the competition is held every year in Ramadan, and pointed out that the number taking part grows every year.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. تُقَامُ is the passive of أَقَامَ, a hollow verb (b2-u2, b2-u3).",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-contest-detail",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "quranic",
+    "vowelled": "وَحَصَلَ الْفَائِزُونَ عَلَى جَوَائِزَ وَكُتُبٍ، وَسَيَبْدَأُ الْمَسْجِدُ حَلْقَةً جَدِيدَةً لِلتَّجْوِيدِ الْأُسْبُوعَ الْقَادِمَ.",
+    "unvowelled": "وحصل الفائزون على جوائز وكتب، وسيبدأ المسجد حلقة جديدة للتجويد الأسبوع القادم.",
+    "translit": "wa-ḥaṣala l-fāʾizūna ʿalā jawāʾiza wa-kutubin, wa-sa-yabdaʾu l-masjidu ḥalqatan jadīdatan li-t-tajwīdi l-usbūʿa l-qādima.",
+    "en": "The winners received prizes and books, and next week the mosque will start a new tajwīd circle.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. جَوَائِزَ is a diptote: after عَلَى it takes a fatḥa (b2-u1).",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-said-library-open",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "قَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ.",
+    "unvowelled": "قال مدير المكتبة إن المكتبة مفتوحة كل يوم.",
+    "translit": "qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin.",
+    "en": "The library's director said the library is open every day.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. قَالَ is followed by إِنَّ.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-stressed-free",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "أَكَّدَ الْمُدِيرُ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
+    "unvowelled": "أكد المدير أن الدخول مجاني.",
+    "translit": "akkada l-mudīru anna d-dukhūla majjāniyyun.",
+    "en": "The director stressed that entry is free.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. أَكَّدَ is followed by أَنَّ.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-pointed-park-open",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "general",
+    "vowelled": "أَشَارَ الْمُدِيرُ إِلَى أَنَّ الْحَدِيقَةَ مَفْتُوحَةٌ لِكُلِّ النَّاسِ.",
+    "unvowelled": "أشار المدير إلى أن الحديقة مفتوحة لكل الناس.",
+    "translit": "ashāra l-mudīru ilā anna l-ḥadīqata maftūḥatun li-kulli n-nāsi.",
+    "en": "The director pointed out that the park is open to everyone.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-according-council",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "general",
+    "vowelled": "وَفْقًا لِلْبَلَدِيَّةِ، الْحَدِيقَةُ مَفْتُوحَةٌ مِنَ الصَّبَاحِ إِلَى الْمَسَاءِ.",
+    "unvowelled": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
+    "translit": "wafqan li-l-baladiyyati, al-ḥadīqatu maftūḥatun mina ṣ-ṣabāḥi ilā l-masāʾi.",
+    "en": "According to the city council, the park is open from morning to evening.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-imam-said-yearly",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ.",
+    "unvowelled": "قال إمام المسجد إن المسابقة تقام كل عام.",
+    "translit": "qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin.",
+    "en": "The mosque's imam said the competition is held every year.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-added-circle-asr",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "وَأَضَافَ أَنَّ الْحَلْقَةَ الْجَدِيدَةَ تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ.",
+    "unvowelled": "وأضاف أن الحلقة الجديدة تبدأ بعد صلاة العصر.",
+    "translit": "wa-aḍāfa anna l-ḥalqata l-jadīdata tabdaʾu baʿda ṣalāti l-ʿaṣri.",
+    "en": "He added that the new circle starts after the ʿaṣr prayer.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-according-paper-team",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "وَفْقًا لِلصَّحِيفَةِ، فَازَ فَرِيقُ الْمَدِينَةِ يَوْمَ السَّبْتِ.",
+    "unvowelled": "وفقا للصحيفة، فاز فريق المدينة يوم السبت.",
+    "translit": "wafqan li-ṣ-ṣaḥīfati, fāza farīqu l-madīnati yawma s-sabti.",
+    "en": "According to the newspaper, the city team won on Saturday.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-added-saturday-lessons",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "وَأَضَافَ الْمُدِيرُ أَنَّ الْمَكْتَبَةَ تُقَدِّمُ دُرُوسًا يَوْمَ السَّبْتِ.",
+    "unvowelled": "وأضاف المدير أن المكتبة تقدم دروسا يوم السبت.",
+    "translit": "wa-aḍāfa l-mudīru anna l-maktabata tuqaddimu durūsan yawma s-sabti.",
+    "en": "The director added that the library gives lessons on Saturdays.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-director-students-read",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "both",
+    "vowelled": "قَالَ الْمُدِيرُ إِنَّ الطُّلَّابَ قَرَؤُوا كُتُبًا كَثِيرَةً.",
+    "unvowelled": "قال المدير إن الطلاب قرؤوا كتبا كثيرة.",
+    "translit": "qāla l-mudīru inna ṭ-ṭullāba qaraʾū kutuban kathīratan.",
+    "en": "The director said the students read many books.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-imam-circle-asr",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "قَالَ الْإِمَامُ إِنَّ الْحَلْقَةَ تَبْدَأُ بَعْدَ الْعَصْرِ.",
+    "unvowelled": "قال الإمام إن الحلقة تبدأ بعد العصر.",
+    "translit": "qāla l-imāmu inna l-ḥalqata tabdaʾu baʿda l-ʿaṣri.",
+    "en": "The imam said the circle starts after ʿaṣr.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:news-school-contest-lead",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "نَظَّمَتِ الْمَدْرَسَةُ يَوْمَ الْأَحَدِ مُسَابَقَةً لِلْقِرَاءَةِ، شَارَكَ فِيهَا ثَلَاثُونَ طَالِبًا.",
+    "unvowelled": "نظمت المدرسة يوم الأحد مسابقة للقراءة، شارك فيها ثلاثون طالبا.",
+    "translit": "naẓẓamati l-madrasatu yawma l-aḥadi musābaqatan li-l-qirāʾati, shāraka fīhā thalāthūna ṭāliban.",
+    "en": "On Sunday the school held a reading competition, in which thirty students took part.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:news-university-contest-lead",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "news-headline",
+    "emphasisTag": "both",
+    "vowelled": "نَظَّمَتِ الْجَامِعَةُ يَوْمَ الِاثْنَيْنِ مُسَابَقَةً لِلْكِتَابَةِ، شَارَكَ فِيهَا أَرْبَعُونَ طَالِبًا.",
+    "unvowelled": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
+    "translit": "naẓẓamati l-jāmiʿatu yawma l-ithnayni musābaqatan li-l-kitābati, shāraka fīhā arbaʿūna ṭāliban.",
+    "en": "On Monday the university held a writing competition, in which forty students took part.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:news-headline"
+    ]
+  },
+  {
+    "id": "txt:quran-naml-22-news",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
+    "translit": "fa-makatha ghayra baʿīdin fa-qāla aḥaṭtu bi-mā lam tuḥiṭ bihi wa-jiʾtuka min sabaʾin bi-nabaʾin yaqīnin",
+    "en": "But he [i.e., the hoopoe] stayed not long and said, \"I have encompassed [in knowledge] that which you have not encompassed, and I have come to you from Sheba with certain news.",
+    "notes": "Qur'an 27:22. The hoopoe's report to Sulaymān (Solomon) names where it comes from (مِنْ سَبَإٍ, from Sabaʾ, Sheba) and how sure it is (يَقِينٍ). لَمْ تُحِطْ is the jussive of the hollow verb أَحَاطَ (b2-u2, b2-u3). Shown whole, vowelled as the muṣḥaf prints it. Checked by the user on 2026-12-22 (M28-B8 scope §4.1), from quran.com's imlaei text fetched 2026-12-22; written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: Sahih International (quran.com translation 20), quoted word for word, fetched through quran.ai on 2026-12-22.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "txt:quran-naml-27-check",
+    "kind": "text",
+    "textType": "sentence",
+    "source": "m20",
+    "concept": "reported-speech",
+    "emphasisTag": "quranic",
+    "vowelled": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+    "translit": "qāla sa-nanẓuru a-ṣadaqta am kunta mina l-kādhibīna",
+    "en": "[Solomon] said, \"We will see whether you were truthful or were of the liars.",
+    "notes": "Qur'an 27:27. Sulaymān's answer to the hoopoe: the report is checked before it is believed. سَنَنْظُرُ has the سَـ of the future (b1-u5); أَ … أَمْ asks \"whether … or\". Shown whole, vowelled as the muṣḥaf prints it. Checked by the user on 2026-12-22 (M28-B8 scope §4.1), from quran.com's imlaei text fetched 2026-12-22; written in the app's learner script (a sukūn on every unvowelled letter, no assimilation shadda across words, no stop marks). English: Sahih International (quran.com translation 20), quoted word for word, fetched through quran.ai on 2026-12-22.",
+    "level": "B2",
+    "skills": [
+      "reading",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:reported-speech"
+    ]
   }
 ]

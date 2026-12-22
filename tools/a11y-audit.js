@@ -110,7 +110,7 @@ const SEARCH_SURFACES = [
     { name: "search: adverbs (note, lessons, grammar, words)", root: "#view-search", open: searchState("adverbs") },
     { name: "search: house (words with audio, Learn it in / Find it in Vocabulary)", root: "#view-search", open: searchState("house") },
     { name: "search: listening (skill with Arabic name, every lesson shown)", root: "#view-search", open: searchState("listening", "lessons") },
-    { name: "search: news (In development)", root: "#view-search", open: searchState("news") },
+    { name: "search: editorials (In development)", root: "#view-search", open: searchState("editorials") },   // M28-B8.1: the news unit is taught now
     { name: "search: comparative (Not in the course yet)", root: "#view-search", open: searchState("comparative") },   // M28-B14: the future is taught now
     { name: "search: no results", root: "#view-search", open: searchState("zzqxv") },
 ];

@@ -1,0 +1,398 @@
+{
+  "id": "b2-news-checkpoint",
+  "unitId": "b2-u4",
+  "curriculumLessonId": "b2-news-checkpoint",
+  "title": "Checkpoint — Headlines, Leads and Sources",
+  "level": "B2",
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:news-headline",
+    "gr:reported-speech",
+    "gr:fail-maful",
+    "gr:maful-fihi",
+    "lex:sch-29",
+    "lex:nws-01",
+    "lex:nws-02",
+    "lex:nws-05",
+    "lex:nws-06",
+    "lex:nws-12",
+    "txt:news-hl-university-library",
+    "txt:news-hl-school-team",
+    "txt:news-hl-rain-today",
+    "txt:news-university-contest-lead",
+    "txt:news-director-students-read",
+    "txt:news-imam-circle-asr"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Headline, lead, source",
+      "body": [
+        "Before facts and comments, check the three things you can now find in a bare report: the event in its headline, the main facts in its first sentence, and who says what.",
+        "Headline: a maṣdar names the event (افتتاح), a present verb reports what has just happened, a colon joins two facts. Lead: the verb, then the doer, then when, what and where. Source: إن after قال; أن after أكد, أشار إلى and أضاف; and وفقا لـ.",
+        "The checkpoint is 8 questions, then a report to read, a matching round and a gap to fill. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
+      ],
+      "previewSymbols": [
+        "افتتاح",
+        "قال إن",
+        "أكد أن"
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "questions": [
+        {
+          "arabicPrompt": "افتتاح مكتبة جديدة في الجامعة",
+          "prompt": "What does the headline report?",
+          "options": [
+            {
+              "label": "A new library has opened at the university.",
+              "correct": true
+            },
+            {
+              "label": "The university is closing its library.",
+              "correct": false
+            },
+            {
+              "label": "The library will open a new university.",
+              "correct": false
+            }
+          ],
+          "explanation": "افتتاح, the maṣdar, names the event: a new library (مكتبة جديدة) has opened at the university (في الجامعة).",
+          "_objectId": "gr:news-headline",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "فريق المدرسة يفوز بالمسابقة",
+          "prompt": "What does the headline report?",
+          "options": [
+            {
+              "label": "The school team has won the competition.",
+              "correct": true
+            },
+            {
+              "label": "The school team will take part in the competition.",
+              "correct": false
+            },
+            {
+              "label": "The school team is losing the competition.",
+              "correct": false
+            }
+          ],
+          "explanation": "يفوز, the present of فاز, reports a win that has just happened: بالمسابقة, the competition.",
+          "_objectId": "gr:news-headline",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "أمطار غزيرة اليوم: المدارس مغلقة",
+          "prompt": "What does the headline say?",
+          "options": [
+            {
+              "label": "Heavy rain today, and the schools are closed.",
+              "correct": true
+            },
+            {
+              "label": "Heavy rain tomorrow, and the schools are open.",
+              "correct": false
+            },
+            {
+              "label": "The schools are closed for the holidays.",
+              "correct": false
+            }
+          ],
+          "explanation": "اليوم, al-yawma, today. After the colon, the second fact: المدارس مغلقة, the schools are closed.",
+          "_objectId": "gr:news-headline",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
+          "prompt": "Who held the writing competition?",
+          "options": [
+            {
+              "label": "The university",
+              "correct": true
+            },
+            {
+              "label": "Forty students",
+              "correct": false
+            },
+            {
+              "label": "A newspaper",
+              "correct": false
+            }
+          ],
+          "explanation": "نظمت, then its doer: الجامعة, the university. The forty students took part (شارك فيها).",
+          "_objectId": "gr:fail-maful",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
+          "prompt": "When was it held?",
+          "options": [
+            {
+              "label": "On Monday",
+              "correct": true
+            },
+            {
+              "label": "On Sunday",
+              "correct": false
+            },
+            {
+              "label": "Every month",
+              "correct": false
+            }
+          ],
+          "explanation": "يوم الاثنين, yawma l-ithnayni, \"on Monday\": the time word straight after the doer.",
+          "_objectId": "gr:maful-fihi",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "قال المدير إن الطلاب قرؤوا كتبا كثيرة.",
+          "prompt": "Who says the students read many books?",
+          "options": [
+            {
+              "label": "The director",
+              "correct": true
+            },
+            {
+              "label": "The students",
+              "correct": false
+            },
+            {
+              "label": "The reporter",
+              "correct": false
+            }
+          ],
+          "explanation": "قال المدير إن…: the director says it. The students are what he talks about (إن الطلاب…).",
+          "_objectId": "gr:reported-speech",
+          "_skill": "reading"
+        },
+        {
+          "prompt": "Which sentence is written correctly?",
+          "options": [
+            {
+              "label": "أكد المدير أن الدخول مجاني",
+              "correct": true
+            },
+            {
+              "label": "أكد المدير إن الدخول مجاني",
+              "correct": false
+            },
+            {
+              "label": "قال المدير أن الدخول مجاني",
+              "correct": false
+            }
+          ],
+          "explanation": "أكد takes أنّ, with the hamza on top; قال takes إنّ, with the hamza under the alif. So أكد المدير أن الدخول مجاني, but قال المدير إن الدخول مجاني.",
+          "_objectId": "gr:reported-speech",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
+          "prompt": "What does وفقا للبلدية tell you?",
+          "options": [
+            {
+              "label": "Where the information comes from",
+              "correct": true
+            },
+            {
+              "label": "When the park opens",
+              "correct": false
+            },
+            {
+              "label": "That the reporter has checked it",
+              "correct": false
+            }
+          ],
+          "explanation": "وفقا لـ, \"according to\", names the source: the city council. It does not say the reporter has checked it.",
+          "_objectId": "lex:nws-12",
+          "_skill": "reading"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Read a report",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:news-headline"
+        ],
+        "prompt": "Read the report, then answer from it.",
+        "variants": {
+          "general": {
+            "arabicPrompt": "افتتحت البلدية يوم الخميس حديقة جديدة قريبة من الجامعة. وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
+            "prompt": "What did the council open, and when?",
+            "options": [
+              {
+                "label": "A park, on Thursday",
+                "correct": true
+              },
+              {
+                "label": "A library, on Thursday",
+                "correct": false
+              },
+              {
+                "label": "A park, every day",
+                "correct": false
+              }
+            ],
+            "explanation": "The lead gives both: افتتحت البلدية يوم الخميس حديقة جديدة, a new park, on Thursday. \"Every day\" is not in this report's lead.",
+            "objectIds": [
+              "gr:news-headline"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+            "prompt": "What does Sulaymān do with the hoopoe's news?",
+            "options": [
+              {
+                "label": "He will check whether it is true.",
+                "correct": true
+              },
+              {
+                "label": "He believes it at once.",
+                "correct": false
+              },
+              {
+                "label": "He sends it back to Sheba.",
+                "correct": false
+              }
+            ],
+            "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"We will see whether you were truthful or were of the liars\" (Sahih International). A report is checked before it is believed.",
+            "audioText": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب. وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
+            "prompt": "Who opened the library, and who says entry is free?",
+            "options": [
+              {
+                "label": "The council opened it; its director says entry is free.",
+                "correct": true
+              },
+              {
+                "label": "The director opened it; the council says entry is free.",
+                "correct": false
+              },
+              {
+                "label": "The council opened it; the reporter says entry is free.",
+                "correct": false
+              }
+            ],
+            "explanation": "The lead's doer is البلدية, the council. The quotation, وقال مدير المكتبة… وأضاف أن الدخول مجاني, is the director's.",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "News words",
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "lex:sch-29",
+          "lex:nws-02",
+          "lex:nws-01",
+          "lex:nws-06",
+          "lex:nws-05"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          {
+            "a": "عنوان",
+            "b": "a headline, a title",
+            "objectId": "lex:sch-29"
+          },
+          {
+            "a": "تقرير",
+            "b": "a report",
+            "objectId": "lex:nws-02"
+          },
+          {
+            "a": "صحيفة",
+            "b": "a newspaper",
+            "objectId": "lex:nws-01"
+          },
+          {
+            "a": "بلدية",
+            "b": "a city council",
+            "objectId": "lex:nws-06"
+          },
+          {
+            "a": "مسابقة",
+            "b": "a competition",
+            "objectId": "lex:nws-05"
+          }
+        ]
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "After the reporting verb",
+      "exercise": {
+        "kind": "cloze",
+        "skill": "reading",
+        "objectId": "gr:reported-speech",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Choose the word that follows the reporting verb.",
+        "variants": {
+          "general": {
+            "prompt": "“The director pointed out that the park is open to everyone.”",
+            "before": "أشار المدير إلى ",
+            "after": " الحديقة مفتوحة لكل الناس",
+            "options": [
+              "أن",
+              "إن",
+              "لأن"
+            ],
+            "answer": "أن"
+          },
+          "quranic": {
+            "prompt": "“The imam said the circle starts after ʿaṣr.”",
+            "before": "قال الإمام ",
+            "after": " الحلقة تبدأ بعد العصر",
+            "options": [
+              "إن",
+              "أن",
+              "لأن"
+            ],
+            "answer": "إن"
+          },
+          "both": {
+            "prompt": "“The director added that the library gives lessons on Saturdays.”",
+            "before": "أضاف المدير ",
+            "after": " المكتبة تقدم دروسا يوم السبت",
+            "options": [
+              "أن",
+              "إن",
+              "لأن"
+            ],
+            "answer": "أن"
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "Headlines, leads and sources: you can find all three in a bare report, and anything you missed comes back in review.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

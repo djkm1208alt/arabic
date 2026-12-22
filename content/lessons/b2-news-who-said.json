@@ -1,0 +1,442 @@
+{
+  "id": "b2-news-who-said",
+  "unitId": "b2-u4",
+  "curriculumLessonId": "b2-news-who-said",
+  "title": "Who Said It: قَالَ إِنَّ, أَكَّدَ أَنَّ",
+  "level": "B2",
+  "skills": [
+    "reading",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:reported-speech",
+    "gr:inna-sisters",
+    "lex:ver-41",
+    "lex:nws-09",
+    "lex:nws-10",
+    "lex:nws-11",
+    "lex:nws-12",
+    "lex:nws-07",
+    "lex:nws-19",
+    "txt:news-said-library-open",
+    "txt:news-stressed-free",
+    "txt:news-pointed-park-open",
+    "txt:news-according-council",
+    "txt:news-imam-said-yearly",
+    "txt:news-added-circle-asr",
+    "txt:news-according-paper-team",
+    "txt:news-added-saturday-lessons",
+    "txt:quran-naml-22-news",
+    "txt:quran-naml-27-check"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Who says so?",
+      "body": [
+        "A report keeps apart what happened and who says so. The source comes with a reporting verb: قال, qāla, said; أكد, akkada, stressed; أشار إلى, ashāra ilā, pointed out; أضاف, aḍāfa, added.",
+        "After قال comes إنّ; after the others comes أنّ: قال المدير إن المكتبة مفتوحة, but أكد المدير أن الدخول مجاني. In print both lose their shadda, so look at the hamza: under the alif (إن) after قال, on top (أن) after the others. Both belong to إنّ and its sisters (b1-u7): read aloud, the noun after them takes a fatḥa.",
+        "وفقا لـ, wafqan li-, \"according to\", names a source without a verb: وفقا للبلدية، الحديقة مفتوحة. And و + the verb carries the report on: وأضاف, \"and he added\", is the same speaker again.",
+        "What a source says is their claim. The report tells you that it was said, not that it is true.",
+        "In Sūrat an-Naml the hoopoe comes back with a report and says where it comes from: \"I have come to you from Sheba with certain news\" (27:22, Sahih International). Sulaymān (Solomon) does not take it on trust: \"We will see whether you were truthful or were of the liars\" (27:27, Sahih International)."
+      ],
+      "previewSymbols": [
+        "قال إن",
+        "أكد أن",
+        "وفقا لـ"
+      ]
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read who said what",
+      "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
+      "items": [
+        {
+          "arabic": "قال مدير المكتبة إن المكتبة مفتوحة كل يوم.",
+          "vowelled": "قَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ.",
+          "translit": "qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin.",
+          "english": "The library's director said the library is open every day. (قال, then إن)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أكد المدير أن الدخول مجاني.",
+          "vowelled": "أَكَّدَ الْمُدِيرُ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
+          "translit": "akkada l-mudīru anna d-dukhūla majjāniyyun.",
+          "english": "The director stressed that entry is free. (أكد, then أن)",
+          "emphasisTag": "both"
+        },
+        {
+          "arabic": "أشار المدير إلى أن الحديقة مفتوحة لكل الناس.",
+          "vowelled": "أَشَارَ الْمُدِيرُ إِلَى أَنَّ الْحَدِيقَةَ مَفْتُوحَةٌ لِكُلِّ النَّاسِ.",
+          "translit": "ashāra l-mudīru ilā anna l-ḥadīqata maftūḥatun li-kulli n-nāsi.",
+          "english": "The director pointed out that the park is open to everyone. (أشار إلى, then أن)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
+          "vowelled": "وَفْقًا لِلْبَلَدِيَّةِ، الْحَدِيقَةُ مَفْتُوحَةٌ مِنَ الصَّبَاحِ إِلَى الْمَسَاءِ.",
+          "translit": "wafqan li-l-baladiyyati, al-ḥadīqatu maftūḥatun mina ṣ-ṣabāḥi ilā l-masāʾi.",
+          "english": "According to the city council, the park is open from morning to evening. (وفقا لـ: a source without a verb)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "قال إمام المسجد إن المسابقة تقام كل عام.",
+          "vowelled": "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ.",
+          "translit": "qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin.",
+          "english": "The mosque's imam said the competition is held every year. (قال, then إن)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وأضاف أن الحلقة الجديدة تبدأ بعد صلاة العصر.",
+          "vowelled": "وَأَضَافَ أَنَّ الْحَلْقَةَ الْجَدِيدَةَ تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ.",
+          "translit": "wa-aḍāfa anna l-ḥalqata l-jadīdata tabdaʾu baʿda ṣalāti l-ʿaṣri.",
+          "english": "He added that the new circle starts after the ʿaṣr prayer. (وأضاف: the same speaker again)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
+          "translit": "fa-makatha ghayra baʿīdin fa-qāla aḥaṭtu bi-mā lam tuḥiṭ bihi wa-jiʾtuka min sabaʾin bi-nabaʾin yaqīnin",
+          "english": "But he [i.e., the hoopoe] stayed not long and said, \"I have encompassed [in knowledge] that which you have not encompassed, and I have come to you from Sheba with certain news. (Qur'an 27:22, an-Naml, Sahih International)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+          "translit": "qāla sa-nanẓuru a-ṣadaqta am kunta mina l-kādhibīna",
+          "english": "[Solomon] said, \"We will see whether you were truthful or were of the liars. (Qur'an 27:27, an-Naml, Sahih International)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "إن or أن?",
+      "exercise": {
+        "kind": "cloze",
+        "skill": "reading",
+        "objectId": "gr:reported-speech",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Choose the word that follows the reporting verb.",
+        "variants": {
+          "general": {
+            "prompt": "“The director stressed that entry is free.” Choose the word after أكد.",
+            "before": "أكد المدير ",
+            "after": " الدخول مجاني",
+            "options": [
+              "أن",
+              "إن",
+              "إلى"
+            ],
+            "answer": "أن"
+          },
+          "quranic": {
+            "prompt": "“The mosque's imam said the competition is held every year.” Choose the word after قال.",
+            "before": "قال إمام المسجد ",
+            "after": " المسابقة تقام كل عام",
+            "options": [
+              "إن",
+              "أن",
+              "إلى"
+            ],
+            "answer": "إن"
+          },
+          "both": {
+            "prompt": "“The library's director said the library is open every day.” Choose the word after قال.",
+            "before": "قال مدير المكتبة ",
+            "after": " المكتبة مفتوحة كل يوم",
+            "options": [
+              "إن",
+              "أن",
+              "إلى"
+            ],
+            "answer": "إن"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Who says so?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Read the paragraph, then find the speaker.",
+        "variants": {
+          "general": {
+            "arabicPrompt": "وقال مدير الحديقة إن الحديقة مفتوحة لكل الناس، وأكد أن الدخول مجاني.",
+            "prompt": "Who says that entry is free?",
+            "options": [
+              {
+                "label": "The park's director",
+                "correct": true
+              },
+              {
+                "label": "The reporter",
+                "correct": false
+              },
+              {
+                "label": "The city council",
+                "correct": false
+              }
+            ],
+            "explanation": "وقال مدير الحديقة إن…, then وأكد أن…: أكد names no new doer, so it is the same speaker, the park's director. The report tells you he said it.",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "وقال إمام المسجد إن المسابقة تقام كل عام في شهر رمضان، وأشار إلى أن عدد المشاركين يزيد كل سنة.",
+            "prompt": "Who says the number taking part grows every year?",
+            "options": [
+              {
+                "label": "The mosque's imam",
+                "correct": true
+              },
+              {
+                "label": "The reporter",
+                "correct": false
+              },
+              {
+                "label": "The winners",
+                "correct": false
+              }
+            ],
+            "explanation": "وقال إمام المسجد إن…, then وأشار إلى أن…: the same speaker, the imam, carries on. عدد المشاركين, the number of those taking part.",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
+            "prompt": "Who says that entry is free?",
+            "options": [
+              {
+                "label": "The library's director",
+                "correct": true
+              },
+              {
+                "label": "The city council",
+                "correct": false
+              },
+              {
+                "label": "The reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وقال مدير المكتبة إن…, then وأضاف أن…: أضاف, \"he added\", keeps the same speaker, the director.",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Reporting words",
+      "exercise": {
+        "kind": "match",
+        "skill": "vocabulary",
+        "objectIds": [
+          "lex:ver-41",
+          "lex:nws-09",
+          "lex:nws-10",
+          "lex:nws-11",
+          "lex:nws-12"
+        ],
+        "prompt": "Match each reporting word to its meaning.",
+        "pairs": [
+          {
+            "a": "قال",
+            "b": "he said",
+            "objectId": "lex:ver-41"
+          },
+          {
+            "a": "أكد",
+            "b": "he stressed, confirmed",
+            "objectId": "lex:nws-09"
+          },
+          {
+            "a": "أشار إلى",
+            "b": "he pointed out",
+            "objectId": "lex:nws-10"
+          },
+          {
+            "a": "أضاف",
+            "b": "he added",
+            "objectId": "lex:nws-11"
+          },
+          {
+            "a": "وفقا لـ",
+            "b": "according to",
+            "objectId": "lex:nws-12"
+          }
+        ]
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Where does it come from?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "unvowelled-reading",
+        "skill": "reading",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Find the source of the information.",
+        "variants": {
+          "general": {
+            "arabicPrompt": "وفقا للبلدية، الحديقة مفتوحة من الصباح إلى المساء.",
+            "prompt": "Who is the source of this information?",
+            "options": [
+              {
+                "label": "The city council",
+                "correct": true
+              },
+              {
+                "label": "The park's director",
+                "correct": false
+              },
+              {
+                "label": "The reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وفقا للبلدية, wafqan li-l-baladiyyati, \"according to the city council\": the council is the source, named without a verb.",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          },
+          "quranic": {
+            "arabicPrompt": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
+            "prompt": "The hoopoe brings Sulaymān a report. What does he say about where it comes from?",
+            "options": [
+              {
+                "label": "It comes from Sheba (Sabaʾ), and it is certain.",
+                "correct": true
+              },
+              {
+                "label": "He heard it from Sulaymān's army.",
+                "correct": false
+              },
+              {
+                "label": "He does not say.",
+                "correct": false
+              }
+            ],
+            "explanation": "وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ, \"and I have come to you from Sheba with certain news\" (Sahih International): he names where the news comes from (مِنْ سَبَإٍ) and how sure it is (يَقِينٍ). لَمْ تُحِطْ, \"you have not encompassed\", is the jussive of a hollow verb (b2-u2, b2-u3).",
+            "audioText": "فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          },
+          "both": {
+            "arabicPrompt": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+            "prompt": "What does Sulaymān say he will do with the hoopoe's report?",
+            "options": [
+              {
+                "label": "Check whether it is true",
+                "correct": true
+              },
+              {
+                "label": "Believe it at once",
+                "correct": false
+              },
+              {
+                "label": "Pass it on to others",
+                "correct": false
+              }
+            ],
+            "explanation": "سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ, \"We will see whether you were truthful or were of the liars\" (Sahih International): a report is checked before it is believed. سَنَنْظُرُ has the سَـ of the future (b1-u5).",
+            "audioText": "قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ",
+            "objectIds": [
+              "gr:reported-speech"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "arabicPrompt": "أكد المدير … الدخول مجاني",
+          "prompt": "Which word goes in the gap, after أكد, \"he stressed\"?",
+          "options": [
+            {
+              "label": "أن",
+              "correct": true
+            },
+            {
+              "label": "إن",
+              "correct": false
+            },
+            {
+              "label": "لأن",
+              "correct": false
+            }
+          ],
+          "explanation": "After أكد, أشار إلى and أضاف comes أنّ, with the hamza on top. Only قال takes إنّ.",
+          "_objectId": "gr:reported-speech",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "وأضاف المدير أن المكتبة تقدم دروسا يوم السبت.",
+          "prompt": "What does أضاف tell you here?",
+          "options": [
+            {
+              "label": "The same director is making a second point.",
+              "correct": true
+            },
+            {
+              "label": "A new person is speaking.",
+              "correct": false
+            },
+            {
+              "label": "The reporter disagrees with the director.",
+              "correct": false
+            }
+          ],
+          "explanation": "أضاف, aḍāfa, \"he added\": the director goes on with a second point, here the Saturday lessons.",
+          "_objectId": "lex:nws-11",
+          "_skill": "reading"
+        },
+        {
+          "arabicPrompt": "وفقا للصحيفة، فاز فريق المدينة يوم السبت.",
+          "prompt": "Who says the city team won?",
+          "options": [
+            {
+              "label": "The newspaper",
+              "correct": true
+            },
+            {
+              "label": "The city team",
+              "correct": false
+            },
+            {
+              "label": "The city council",
+              "correct": false
+            }
+          ],
+          "explanation": "وفقا للصحيفة, wafqan li-ṣ-ṣaḥīfati, \"according to the newspaper\": the newspaper is the source.",
+          "_objectId": "lex:nws-12",
+          "_skill": "reading"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "Sources, found",
+      "message": "You found who said what: إن after قال, أن after أكد, أشار إلى and أضاف, and وفقا لـ for a source with no verb. Next: the checkpoint.",
+      "finishLabel": "Finish"
+    }
+  ]
+}
