@@ -2991,6 +2991,51 @@ async function main() {
         await context.close();
     });
 
+    // Supabase's leaked-password protection (HaveIBeenPwned), in Auth's legacy
+    // error shape: "pwned" in weak_password.reasons, its sentence last in msg
+    // (fix_leaked_password_message_scope.md).
+    await check("M22.3: a leaked password at sign-up gets its own message, with any other password rule kept; signing in with one still works", async () => {
+        const mock = makeAuthMock({ users: [{ email: "known@example.invalid", password: "right-password" }] });
+        const { context, page, pageErrors } = await authPage(mock);
+        const fail = [];
+        const PWNED = "Password is known to be weak and easy to guess, please choose a different one.";
+        const LEAKED = "on a list of passwords leaked in data breaches, so it isn’t safe to use. Choose a different one.";
+        const weak = (msg, reasons) => ({ status: 422, body: Object.assign({ code: 422, error_code: "weak_password", msg }, reasons ? { weak_password: { reasons } } : {}) });
+        const cases = [
+            ["leaked", weak(PWNED, ["pwned"]), "That password is " + LEAKED],
+            ["leaked and too short", weak("Password should be at least 6 characters. " + PWNED, ["length", "pwned"]), "Password should be at least 6 characters. That password is also " + LEAKED],
+            ["leaked, no reasons sent", weak(PWNED, null), "That password is " + LEAKED],
+            ["too short only (unchanged)", weak("Password should be at least 6 characters.", ["length"]), "Password should be at least 6 characters."],
+        ];
+        for (const [label, reply, want] of cases) {
+            mock.force["/auth/v1/signup"] = reply;
+            await openAccountDialog(page, "signup");
+            await submitAccount(page, "new@example.invalid", "password123");
+            let t;
+            try { t = await errorText(page); } catch (e) { fail.push(`${label}: no error shown`); await page.keyboard.press("Escape"); continue; }
+            if (t !== want) fail.push(`${label}: "${t}"\n  want "${want}"`);
+            const st = await page.evaluate((k) => ({ s: localStorage.getItem(k[0]), d: localStorage.getItem(k[1]), label: document.getElementById("accountSubmit").textContent }), [SESSION_KEY, DEVICE_KEY]);
+            if (st.s !== null || st.d !== null) fail.push(`${label}: a refused sign-up stored a session or device ID`);
+            if (st.label !== "Create account") fail.push(`${label}: submit label not restored: ${st.label}`);
+            await page.keyboard.press("Escape");
+        }
+        delete mock.force["/auth/v1/signup"];
+        assert(fail.length === 0, fail.join("\n"));
+        // Supabase's docs: existing users can still sign in with a password a
+        // newer rule rejects; the reply can carry a weak_password note.
+        const u = mock.users.get("known@example.invalid");
+        mock.force["/auth/v1/token?grant_type=password"] = { status: 200, body: Object.assign(mock.issue(u), { weak_password: { reasons: ["pwned"] } }) };
+        await openAccountDialog(page, "signin");
+        await submitAccount(page, "known@example.invalid", "right-password");
+        await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+        delete mock.force["/auth/v1/token?grant_type=password"];
+        await settle(page);
+        const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]) }), [SESSION_KEY, DEVICE_KEY]);
+        assert(st.s && st.s.user.email === "known@example.invalid" && UUID_RE.test(st.d || ""), `signing in with a leaked password did not store the session and device ID: ${JSON.stringify(st)}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
     await check("M22.3: supabaseRequest() refreshes ahead of expiry and after a 401, one refresh at a time, and a refused refresh token signs out", async () => {
         const mock = makeAuthMock();
         const fail = [];
@@ -4161,6 +4206,43 @@ async function main() {
         assert(r.wordBank, "the worship topic has no \"Worship & Faith\" label");
         assert(r.counts.total === 46 && r.counts.masteredCount === 0, `fresh counts: ${JSON.stringify(r.counts)}`);
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "fresh flashcards deck");
+        await context.close();
+    });
+
+    await check("M14.3: a flashcard's answer shows the English, and no French (French was dropped 2026-12-22)", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        await page.click('.nav-btn[data-view="vocabulary"]');
+        await page.click("#showButton");
+        const r = await page.evaluate(() => {
+            const a = document.getElementById("answer");
+            return { hidden: a.classList.contains("hidden"), text: a.innerText, english: document.getElementById("englishWord").textContent,
+                     want: cards[currentCard].english, french: !!document.getElementById("frenchWord") };
+        });
+        assert(!r.hidden, "Show Answer didn't reveal the answer");
+        assert(r.english && r.english === r.want, `the answer's English is ${JSON.stringify(r.english)}, want ${JSON.stringify(r.want)}`);
+        assert(!r.french && !/french/i.test(r.text), `the flashcard answer still shows French: ${JSON.stringify(r.text)}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "flashcard answer");
+        await context.close();
+    });
+
+    await check("M29: no learner-facing text claims French: not What's built, not Settings, not the page description (French stays hidden until M29.2 is complete and live)", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => ({
+            roadmap: (document.querySelector("details.roadmap") || {}).textContent || null,
+            description: (document.querySelector('meta[name="description"]') || {}).content || "",
+            page: document.body.innerText,
+        }));
+        assert(r.roadmap, "the What's built & what's next list is missing");
+        assert(!/french|français/i.test(r.roadmap), "What's built & what's next still mentions French");
+        assert(!/french|français/i.test(r.description), `the page description still mentions French: ${JSON.stringify(r.description)}`);
+        assert(!/french|français/i.test(r.page), "the home page still mentions French");
+        await page.click("#settingsToggle");
+        await page.waitForFunction(() => [...document.querySelectorAll(".modal-card")].some(c => /Learning Preferences/.test(c.innerText)), null, { timeout: 5000 });
+        const settings = await page.evaluate(() => [...document.querySelectorAll(".modal-card")].find(c => /Learning Preferences/.test(c.innerText)).innerText);
+        assert(!/french|français/i.test(settings), `Settings still mentions French: ${JSON.stringify(settings)}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "no French claims");
         await context.close();
     });
 
