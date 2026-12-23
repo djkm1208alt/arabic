@@ -52,6 +52,28 @@ criteria. `ROADMAP.md` is the index — each milestone gets a row there with
 its status. Don't start building a new feature without checking whether a
 scope doc already exists or is expected first.
 
+## What is built, and where scope stops (as of 2026-12-22)
+
+- **Built:** A0, A1, A2 and B1 in full, and B2 units 1–4: 26 units and
+  148 lessons. `b2-u5`, `b2-u6` and all of C1–C2 are planned, with no
+  lessons. `content/curriculum.json` is the source of truth: count the
+  lessons with `status: "available"`.
+- **M29's completeness gate** is the interface plus the lessons built when
+  a language is released. Lessons built later, planned units and the M25+
+  tutor's text are later batches, which carry every live language
+  (`m29_learners_language_scope.md` §1.2, §4.9). Arabic immersion today
+  covers B1 to B2 unit 4.
+- **Not in the static spine:** early adaptive speaking and listening loops,
+  conversation, and sentence-level writing feedback at A1–A2. They belong
+  to the M25+ AI tutor layer.
+- **Audio:** M15.6's AI-generated audio is wired, but no files have been
+  generated (`AI_VOICE_ENABLED = false`). Don't assume it is live in
+  listening lessons, which use the device's own voice for now. M29's text
+  doesn't wait for it.
+- **Changes queued for built lessons** (number polarity in `a2-u4`,
+  sentences in `a1-u3`, the vowel gradient in `a2-u5`) are listed in
+  `ROADMAP.md` under "Continuous". They are noted only, not scoped.
+
 ## Content provenance (applies to every milestone)
 
 - Every string is written from the app's leveled lexicon or a licensed source.
