@@ -1,0 +1,670 @@
+{
+  "id": "b2-broadcast-interview",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-interview",
+  "title": "A Long Interview",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:listening-main-points",
+    "gr:broadcast-structure",
+    "gr:cause-contrast",
+    "lex:brd-26",
+    "lex:brd-27",
+    "lex:brd-28",
+    "lex:prt-17",
+    "lex:lnk-02",
+    "lex:prt-21",
+    "lex:prt-22",
+    "lex:prt-23",
+    "lex:prt-24",
+    "lex:prt-46",
+    "txt:brd-lib-1",
+    "txt:brd-lib-2",
+    "txt:brd-lib-3",
+    "txt:brd-lib-4",
+    "txt:brd-lib-5",
+    "txt:brd-teach-1",
+    "txt:brd-teach-2",
+    "txt:brd-teach-3",
+    "txt:brd-teach-4",
+    "txt:brd-teach-5",
+    "txt:quran-qaf-37-listen"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "The question tells you what is coming",
+      "body": [
+        "In an interview, the host brings in the guest: ضَيْفُنَا الْيَوْمَ…, \"our guest today is…\". One device voice reads both of them, so the questions tell you when the host is speaking.",
+        "Each question opens with a question word, and the word tells you what the answer will give: مَتَى a time, كَمْ a number, كَيْفَ a way, لِمَاذَا a reason, and هَلْ a yes or a no (b1-u5).",
+        "A long answer gives its reasons. لِأَنَّ, \"because\", comes before a whole sentence, and بِسَبَبِ, \"because of\", before a noun (بِسَبَبِ الْمَطَرِ). لِذَلِكَ, \"so\", comes before the result (b1-u6).",
+        "So listen for the question word first: it tells you what to listen for in the answer.",
+        "On listening, 50:37: \"Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind]\" (Sahih International). On the Quranic track, the guest teaches a children's Qur'an circle."
+      ],
+      "previewSymbols": [
+        "ضَيْف",
+        "لِمَاذَا",
+        "لِأَنَّ",
+        "بِسَبَبِ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "Who is the guest?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:brd-26"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-26"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who is the guest, and what is the interview about?",
+            "options": [
+              {
+                "label": "A teacher, about the reading lessons",
+                "correct": false
+              },
+              {
+                "label": "The director of the new children's library, about the library",
+                "correct": true
+              },
+              {
+                "label": "A child, about the books he reads",
+                "correct": false
+              }
+            ],
+            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ, \"our guest today is the director of the new children's library\". Every question after that is about the library: when it is open, why it opened, how many children come, and whether entry is free."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-26"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُعَلِّمُ حَلْقَةِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى تَكُونُ الْحَلْقَةُ؟ تَكُونُ كُلَّ يَوْمٍ بَعْدَ صَلَاةِ الْعَصْرِ، وَهِيَ سَاعَةٌ وَاحِدَةٌ.",
+              "كَيْفَ يَحْفَظُ الْأَطْفَالُ؟ يَسْمَعُ كُلُّ طِفْلٍ الْقِرَاءَةَ الصَّحِيحَةَ أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ مَعَ عَائِلَتِهِ.",
+              "لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ.",
+              "كَمْ طَالِبًا فِي الْحَلْقَةِ؟ فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who is the guest, and what is the interview about?",
+            "options": [
+              {
+                "label": "The teacher of the children's Qur'an circle, about the circle",
+                "correct": true
+              },
+              {
+                "label": "The mosque's imam, about the Friday sermon",
+                "correct": false
+              },
+              {
+                "label": "A student, about the tajwīd circle for adults",
+                "correct": false
+              }
+            ],
+            "explanation": "ضَيْفُنَا الْيَوْمَ مُعَلِّمُ حَلْقَةِ الْقُرْآنِ لِلْأَطْفَالِ, \"our guest today is the teacher of the children's Qur'an circle\". Every question after that is about the circle: when it is, how the children memorise, why it begins with tajwīd, and how many students it has."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-26"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who is the guest, and what is the interview about?",
+            "options": [
+              {
+                "label": "A teacher, about the reading lessons",
+                "correct": false
+              },
+              {
+                "label": "The director of the new children's library, about the library",
+                "correct": true
+              },
+              {
+                "label": "A child, about the books he reads",
+                "correct": false
+              }
+            ],
+            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ, \"our guest today is the director of the new children's library\". Every question after that is about the library: when it is open, why it opened, how many children come, and whether entry is free."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The question word",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:prt-21"
+            ],
+            "audioText": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+            "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+            "transcript": true,
+            "prompt": "The host asks with مَتَى. What does the answer give?",
+            "options": [
+              {
+                "label": "A place: close to the school",
+                "correct": false
+              },
+              {
+                "label": "A reason: because reading matters",
+                "correct": false
+              },
+              {
+                "label": "A time: every day, from nine in the morning to five in the evening",
+                "correct": true
+              }
+            ],
+            "explanation": "مَتَى, \"when?\", asks for a time, and the answer gives one: كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:prt-23"
+            ],
+            "audioText": "كَيْفَ يَحْفَظُ الْأَطْفَالُ؟ يَسْمَعُ كُلُّ طِفْلٍ الْقِرَاءَةَ الصَّحِيحَةَ أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ مَعَ عَائِلَتِهِ.",
+            "translit": "kayfa yaḥfaẓu l-aṭfālu? yasmaʿu kullu ṭiflin al-qirāʾata ṣ-ṣaḥīḥata awwalan, thumma yaqraʾu maʿī, thumma yaqraʾu fī l-bayti maʿa ʿāʾilatihi",
+            "transcript": true,
+            "prompt": "The host asks with كَيْفَ. What does the answer give?",
+            "options": [
+              {
+                "label": "A time: every day after the ʿaṣr prayer",
+                "correct": false
+              },
+              {
+                "label": "A way: the child hears the correct reading, then reads with the teacher, then reads at home",
+                "correct": true
+              },
+              {
+                "label": "A number: twenty students",
+                "correct": false
+              }
+            ],
+            "explanation": "كَيْفَ, \"how?\", asks for a way, and the answer gives it step by step: يَسْمَعُ… أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ. The time and the number answer other questions (مَتَى, كَمْ)."
+          },
+          "both": {
+            "objectIds": [
+              "lex:prt-21"
+            ],
+            "audioText": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+            "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+            "transcript": true,
+            "prompt": "The host asks with مَتَى. What does the answer give?",
+            "options": [
+              {
+                "label": "A place: close to the school",
+                "correct": false
+              },
+              {
+                "label": "A reason: because reading matters",
+                "correct": false
+              },
+              {
+                "label": "A time: every day, from nine in the morning to five in the evening",
+                "correct": true
+              }
+            ],
+            "explanation": "مَتَى, \"when?\", asks for a time, and the answer gives one: كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A reason",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:prt-17"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:prt-17"
+            ],
+            "audioText": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+            "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
+            "transcript": true,
+            "prompt": "Why did the council open a library for children?",
+            "options": [
+              {
+                "label": "There are many children in the neighbourhood, and the old library is far away",
+                "correct": true
+              },
+              {
+                "label": "The old library was closed",
+                "correct": false
+              },
+              {
+                "label": "The children asked for one",
+                "correct": false
+              }
+            ],
+            "explanation": "لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a library close by."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:prt-17"
+            ],
+            "audioText": "لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ.",
+            "translit": "li-mādhā tabdaʾu l-ḥalqatu bi-t-tajwīdi? li-anna l-qirāʾata ṣ-ṣaḥīḥata muhimmatun qabla l-ḥifẓi, li-dhālika nabdaʾu bihi",
+            "transcript": true,
+            "prompt": "Why does the circle begin with tajwīd?",
+            "options": [
+              {
+                "label": "Because the children already know the Qur'an by heart",
+                "correct": false
+              },
+              {
+                "label": "Because the circle is only one hour",
+                "correct": false
+              },
+              {
+                "label": "Because reading correctly matters before memorising",
+                "correct": true
+              }
+            ],
+            "explanation": "لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ: \"because reading correctly matters before memorising\". Then لِذَلِكَ نَبْدَأُ بِهِ, \"so we begin with it\"."
+          },
+          "both": {
+            "objectIds": [
+              "lex:prt-17"
+            ],
+            "audioText": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+            "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
+            "transcript": true,
+            "prompt": "Why did the council open a library for children?",
+            "options": [
+              {
+                "label": "There are many children in the neighbourhood, and the old library is far away",
+                "correct": true
+              },
+              {
+                "label": "The old library was closed",
+                "correct": false
+              },
+              {
+                "label": "The children asked for one",
+                "correct": false
+              }
+            ],
+            "explanation": "لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a library close by."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Because of",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:brd-27"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-27"
+            ],
+            "audioParts": [
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Why are there more children on Saturday?",
+            "options": [
+              {
+                "label": "Because entry is free on Saturday",
+                "correct": false
+              },
+              {
+                "label": "Because of the reading lessons",
+                "correct": true
+              },
+              {
+                "label": "Because the school is closed on Saturday",
+                "correct": false
+              }
+            ],
+            "explanation": "وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ: \"on Saturday there are more children, because of the reading lessons\". بِسَبَبِ comes before a noun. Free entry, for all children, is the next answer."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-27"
+            ],
+            "audioParts": [
+              "لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ.",
+              "كَمْ طَالِبًا فِي الْحَلْقَةِ؟ فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Why do they want a second circle?",
+            "options": [
+              {
+                "label": "Because of the number of students",
+                "correct": true
+              },
+              {
+                "label": "Because the first circle is too long",
+                "correct": false
+              },
+              {
+                "label": "Because the circle begins with tajwīd",
+                "correct": false
+              }
+            ],
+            "explanation": "فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً: twenty students, \"and because of that number we want a second circle\". بِسَبَبِ comes before a noun, here هَذَا الْعَدَدِ."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-27"
+            ],
+            "audioParts": [
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Why are there more children on Saturday?",
+            "options": [
+              {
+                "label": "Because entry is free on Saturday",
+                "correct": false
+              },
+              {
+                "label": "Because of the reading lessons",
+                "correct": true
+              },
+              {
+                "label": "Because the school is closed on Saturday",
+                "correct": false
+              }
+            ],
+            "explanation": "وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ: \"on Saturday there are more children, because of the reading lessons\". بِسَبَبِ comes before a noun. Free entry, for all children, is the next answer."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Listen closely",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:brd-15"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-15"
+            ],
+            "audioText": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+            "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum",
+            "transcript": true,
+            "prompt": "What does the host do at the end?",
+            "options": [
+              {
+                "label": "Asks the guest one more question",
+                "correct": false
+              },
+              {
+                "label": "Thanks the guest, then the listeners",
+                "correct": true
+              },
+              {
+                "label": "Reads the news",
+                "correct": false
+              }
+            ],
+            "explanation": "شُكْرًا لَكَ, to the guest, then شُكْرًا لِاسْتِمَاعِكُمْ, to the listeners: the interview is over. Before that, هَلْ asked for a yes or a no, and the answer was نَعَمْ: entry is free."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:ver-07"
+            ],
+            "audioText": "إِنَّ فِي ذَلِكَ لَذِكْرَى لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ",
+            "translit": "inna fī dhālika la-dhikrā li-man kāna lahu qalbun aw alqā s-samʿa wa-huwa shahīdun",
+            "transcript": true,
+            "prompt": "The verse says that in that is a reminder. For whom?",
+            "options": [
+              {
+                "label": "Whoever reads it aloud",
+                "correct": false
+              },
+              {
+                "label": "Whoever writes it down",
+                "correct": false
+              },
+              {
+                "label": "Whoever has a heart or who listens while he is present [in mind]",
+                "correct": true
+              }
+            ],
+            "explanation": "لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ: \"Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind]\" (Qur'an 50:37, Sahih International)."
+          },
+          "both": {
+            "objectIds": [
+              "lex:ver-07"
+            ],
+            "audioText": "إِنَّ فِي ذَلِكَ لَذِكْرَى لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ",
+            "translit": "inna fī dhālika la-dhikrā li-man kāna lahu qalbun aw alqā s-samʿa wa-huwa shahīdun",
+            "transcript": true,
+            "prompt": "The verse says that in that is a reminder. For whom?",
+            "options": [
+              {
+                "label": "Whoever reads it aloud",
+                "correct": false
+              },
+              {
+                "label": "Whoever writes it down",
+                "correct": false
+              },
+              {
+                "label": "Whoever has a heart or who listens while he is present [in mind]",
+                "correct": true
+              }
+            ],
+            "explanation": "لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ: \"Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind]\" (Qur'an 50:37, Sahih International)."
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
+      "items": [
+        {
+          "arabic": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+          "translit": "ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-maktabati l-jadīdati li-l-aṭfāli. ahlan bika, wa-shukran li-annaka maʿanā",
+          "english": "Welcome. Our guest today is the director of the new children's library. Welcome, and thank you for being with us.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+          "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+          "english": "When is the library open? It is open every day from nine in the morning to five in the evening.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+          "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
+          "english": "Why a library for children? Because there are many children in the neighbourhood, and the old library is far away, so the council opened one close by.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+          "translit": "kam ṭiflan fī l-maktabati kulla yawmin? fīhā aktharu min khamsīna ṭiflan, wa-yawma s-sabti fīhā aṭfālun aktharu bi-sababi durūsi l-qirāʾati",
+          "english": "How many children are in the library each day? More than fifty, and on Saturday there are more, because of the reading lessons.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+          "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum",
+          "english": "Is entry free? Yes, entry is free for all children. Thank you, and thank you for listening.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُعَلِّمُ حَلْقَةِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+          "translit": "ahlan wa-sahlan. ḍayfunā l-yawma muʿallimu ḥalqati l-qurʾāni li-l-aṭfāli fī masjidi l-ḥayyi. ahlan bika, wa-shukran li-annaka maʿanā",
+          "english": "Welcome. Our guest today is the teacher of the children's Qur'an circle at the neighbourhood mosque. Welcome, and thank you for being with us.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "مَتَى تَكُونُ الْحَلْقَةُ؟ تَكُونُ كُلَّ يَوْمٍ بَعْدَ صَلَاةِ الْعَصْرِ، وَهِيَ سَاعَةٌ وَاحِدَةٌ.",
+          "translit": "matā takūnu l-ḥalqatu? takūnu kulla yawmin baʿda ṣalāti l-ʿaṣri, wa-hiya sāʿatun wāḥidatun",
+          "english": "When is the circle? It is every day after the ʿaṣr prayer, and it lasts one hour.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "كَيْفَ يَحْفَظُ الْأَطْفَالُ؟ يَسْمَعُ كُلُّ طِفْلٍ الْقِرَاءَةَ الصَّحِيحَةَ أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ مَعَ عَائِلَتِهِ.",
+          "translit": "kayfa yaḥfaẓu l-aṭfālu? yasmaʿu kullu ṭiflin al-qirāʾata ṣ-ṣaḥīḥata awwalan, thumma yaqraʾu maʿī, thumma yaqraʾu fī l-bayti maʿa ʿāʾilatihi",
+          "english": "How do the children memorise? Each child first hears the correct reading, then reads with me, then reads at home with his family.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ.",
+          "translit": "li-mādhā tabdaʾu l-ḥalqatu bi-t-tajwīdi? li-anna l-qirāʾata ṣ-ṣaḥīḥata muhimmatun qabla l-ḥifẓi, li-dhālika nabdaʾu bihi",
+          "english": "Why does the circle begin with tajwīd? Because reading correctly matters before memorising, so we begin with it.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "كَمْ طَالِبًا فِي الْحَلْقَةِ؟ فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+          "translit": "kam ṭāliban fī l-ḥalqati? fīhā ʿishrūna ṭāliban, wa-bi-sababi hādhā l-ʿadadi nurīdu ḥalqatan thāniyatan. shukran laka, wa-shukran li-stimāʿikum",
+          "english": "How many students are in the circle? Twenty, and because of that number we want a second circle. Thank you, and thank you for listening.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "إِنَّ فِي ذَلِكَ لَذِكْرَى لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ",
+          "translit": "inna fī dhālika la-dhikrā li-man kāna lahu qalbun aw alqā s-samʿa wa-huwa shahīdun",
+          "english": "Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind]. (Qur'an 50:37, Qāf, Sahih International)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "audioText": "هَلِ الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ؟",
+          "translit": "hali l-maktabatu qarībatun mina l-madrasati?",
+          "transcript": true,
+          "prompt": "What kind of answer will this question get?",
+          "options": [
+            {
+              "label": "A time",
+              "correct": false
+            },
+            {
+              "label": "A reason",
+              "correct": false
+            },
+            {
+              "label": "A yes or a no",
+              "correct": true
+            }
+          ],
+          "explanation": "هَلْ asks a yes-or-no question: \"is the library close to the school?\". The answer starts with نَعَمْ or لَا.",
+          "_objectId": "lex:prt-46",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "لِمَاذَا تَدْرُسُ الْعَرَبِيَّةَ؟ لِأَنِّي أُرِيدُ أَنْ أَقْرَأَ الْكُتُبَ الْقَدِيمَةَ.",
+          "translit": "li-mādhā tadrusu l-ʿarabiyyata? li-annī urīdu an aqraʾa l-kutuba l-qadīmata",
+          "transcript": true,
+          "prompt": "Why does the guest study Arabic?",
+          "options": [
+            {
+              "label": "To read old books",
+              "correct": true
+            },
+            {
+              "label": "To teach at a school",
+              "correct": false
+            },
+            {
+              "label": "To work at a radio station",
+              "correct": false
+            }
+          ],
+          "explanation": "لِمَاذَا asks for a reason, and لِأَنِّي, \"because I\", gives it: أُرِيدُ أَنْ أَقْرَأَ الْكُتُبَ الْقَدِيمَةَ, \"I want to read old books\".",
+          "_objectId": "lex:prt-22",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "ضَيْفُنَا الْيَوْمَ مُدِيرُ مَدْرَسَةِ الْحَيِّ.",
+            "لِمَاذَا الْمَدْرَسَةُ مُغْلَقَةٌ الْيَوْمَ؟ هِيَ مُغْلَقَةٌ بِسَبَبِ الْمَطَرِ الْغَزِيرِ، وَسَتُفْتَحُ غَدًا."
+          ],
+          "transcript": true,
+          "prompt": "Why is the school closed today?",
+          "options": [
+            {
+              "label": "Because of a holiday",
+              "correct": false
+            },
+            {
+              "label": "Because of the heavy rain",
+              "correct": true
+            },
+            {
+              "label": "Because the director is away",
+              "correct": false
+            }
+          ],
+          "explanation": "بِسَبَبِ الْمَطَرِ الْغَزِيرِ, \"because of the heavy rain\": بِسَبَبِ comes before a noun. وَسَتُفْتَحُ غَدًا, \"and it will open tomorrow\".",
+          "_objectId": "lex:brd-27",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed an interview",
+      "message": "The question word told you what each answer would give, and لِأَنَّ, بِسَبَبِ and لِذَلِكَ gave the reasons. Next: a discussion, where the guests disagree.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "id": "b2-broadcast-whole-programme",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-whole-programme",
+  "title": "A Whole Programme, Start to End",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension",
+    "speaking"
+  ],
+  "objectives": [
+    "gr:extended-listening",
+    "gr:broadcast-structure",
+    "gr:speaker-stance",
+    "lex:brd-35",
+    "gr:la-nafiya-jins",
+    "lex:ver-63",
+    "lex:brd-39",
+    "txt:brd-eve-1",
+    "txt:brd-eve-2",
+    "txt:brd-eve-3",
+    "txt:brd-eve-4",
+    "txt:brd-eve-5",
+    "txt:brd-eve-6",
+    "txt:brd-fri-1",
+    "txt:brd-fri-2",
+    "txt:brd-fri-3",
+    "txt:brd-fri-4",
+    "txt:brd-fri-5",
+    "txt:brd-fri-6",
+    "txt:quran-taha-13-listen"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "A whole programme",
+      "body": [
+        "A programme can hold more than one piece. The opening gives the plan: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ, \"we start with the news, and after that, a short discussion\".",
+        "Each piece has its signposts: فِي الْأَخْبَارِ and وَفِي أَخْبَارِ الطَّقْسِ inside the news. Then a turn: وَالْآنَ إِلَى النِّقَاشِ, \"and now to the discussion\". When you hear it, the news is over.",
+        "Listen once for the plan and the turns, then again for what each part says, as you did with the narrated programme. In the discussion, listen for the point granted and the view after لٰكِنَّ.",
+        "On the Quranic track, 20:13: \"And I have chosen you, so listen to what is revealed [to you]\" (Sahih International)."
+      ],
+      "previewSymbols": [
+        "بَرْنَامَج",
+        "نِقَاش",
+        "وَالْآنَ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "The plan",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:extended-listening"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What is in this programme, in order?",
+            "options": [
+              {
+                "label": "The news, then a short discussion about the new park",
+                "correct": true
+              },
+              {
+                "label": "A discussion, then the news",
+                "correct": false
+              },
+              {
+                "label": "The news, then an interview with a teacher",
+                "correct": false
+              }
+            ],
+            "explanation": "The opening gives the plan: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ, \"we start with the news, and after that, a short discussion about the new park\". The parts keep to it."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْجُمُعَةِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ.",
+              "فِي الْأَخْبَارِ، بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ.",
+              "يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ.",
+              "شُكْرًا يَا عُمَرُ. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْجُمُعَةِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What is in this programme, in order?",
+            "options": [
+              {
+                "label": "A discussion, then the news",
+                "correct": false
+              },
+              {
+                "label": "The news, then an interview with the imam",
+                "correct": false
+              },
+              {
+                "label": "The news, then a short discussion about the tajwīd circle for adults",
+                "correct": true
+              }
+            ],
+            "explanation": "The opening gives the plan: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ, \"we start with the news, and after that, a short discussion about the tajwīd circle for adults\". The parts keep to it."
+          },
+          "both": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What is in this programme, in order?",
+            "options": [
+              {
+                "label": "The news, then a short discussion about the new park",
+                "correct": true
+              },
+              {
+                "label": "A discussion, then the news",
+                "correct": false
+              },
+              {
+                "label": "The news, then an interview with a teacher",
+                "correct": false
+              }
+            ],
+            "explanation": "The opening gives the plan: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ, \"we start with the news, and after that, a short discussion about the new park\". The parts keep to it."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The news",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What was in the news?",
+            "options": [
+              {
+                "label": "The school won a match, and rain is expected",
+                "correct": false
+              },
+              {
+                "label": "The school won the reading competition, and fine weather is expected at the weekend",
+                "correct": true
+              },
+              {
+                "label": "A new park opened, and the weather is hot",
+                "correct": false
+              }
+            ],
+            "explanation": "فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ, then وَفِي أَخْبَارِ الطَّقْسِ: طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ. The park is the discussion's topic, not news."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْجُمُعَةِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ.",
+              "فِي الْأَخْبَارِ، بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ.",
+              "يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ.",
+              "شُكْرًا يَا عُمَرُ. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْجُمُعَةِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What was in the news?",
+            "options": [
+              {
+                "label": "A new Qur'an circle for children began, and fine weather is expected tomorrow",
+                "correct": true
+              },
+              {
+                "label": "A competition was held, and rain is expected",
+                "correct": false
+              },
+              {
+                "label": "The tajwīd circle ended, and the weather is hot",
+                "correct": false
+              }
+            ],
+            "explanation": "بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ, then وَفِي أَخْبَارِ الطَّقْسِ: طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ. The tajwīd circle is the discussion's topic, not news."
+          },
+          "both": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "What was in the news?",
+            "options": [
+              {
+                "label": "The school won a match, and rain is expected",
+                "correct": false
+              },
+              {
+                "label": "The school won the reading competition, and fine weather is expected at the weekend",
+                "correct": true
+              },
+              {
+                "label": "A new park opened, and the weather is hot",
+                "correct": false
+              }
+            ],
+            "explanation": "فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ, then وَفِي أَخْبَارِ الطَّقْسِ: طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ. The park is the discussion's topic, not news."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The turn",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "In which part does the discussion begin?",
+            "options": [
+              {
+                "label": "The second: فِي الْأَخْبَارِ",
+                "correct": false
+              },
+              {
+                "label": "The sixth: شُكْرًا لِاسْتِمَاعِكُمْ",
+                "correct": false
+              },
+              {
+                "label": "The fourth: وَالْآنَ إِلَى النِّقَاشِ",
+                "correct": true
+              }
+            ],
+            "explanation": "وَالْآنَ إِلَى النِّقَاشِ, \"and now to the discussion\", opens part 4: the news is over. Tap a part's button to hear it again on its own."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْجُمُعَةِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ.",
+              "فِي الْأَخْبَارِ، بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ.",
+              "يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ.",
+              "شُكْرًا يَا عُمَرُ. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْجُمُعَةِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "In which part does the discussion begin?",
+            "options": [
+              {
+                "label": "The second: فِي الْأَخْبَارِ",
+                "correct": false
+              },
+              {
+                "label": "The fourth: وَالْآنَ إِلَى النِّقَاشِ",
+                "correct": true
+              },
+              {
+                "label": "The sixth: شُكْرًا لِاسْتِمَاعِكُمْ",
+                "correct": false
+              }
+            ],
+            "explanation": "وَالْآنَ إِلَى النِّقَاشِ, \"and now to the discussion\", opens part 4: the news is over. Tap a part's button to hear it again on its own."
+          },
+          "both": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "In which part does the discussion begin?",
+            "options": [
+              {
+                "label": "The second: فِي الْأَخْبَارِ",
+                "correct": false
+              },
+              {
+                "label": "The sixth: شُكْرًا لِاسْتِمَاعِكُمْ",
+                "correct": false
+              },
+              {
+                "label": "The fourth: وَالْآنَ إِلَى النِّقَاشِ",
+                "correct": true
+              }
+            ],
+            "explanation": "وَالْآنَ إِلَى النِّقَاشِ, \"and now to the discussion\", opens part 4: the news is over. Tap a part's button to hear it again on its own."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The guest's view",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:speaker-stance"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:speaker-stance"
+            ],
+            "audioParts": [
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ."
+            ],
+            "transcript": true,
+            "prompt": "What does Layla think?",
+            "options": [
+              {
+                "label": "Children play there a lot, but the park is for everyone",
+                "correct": true
+              },
+              {
+                "label": "The park is for children only",
+                "correct": false
+              },
+              {
+                "label": "Adults shouldn't walk in the park",
+                "correct": false
+              }
+            ],
+            "explanation": "صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا: she grants that children play there a lot. Her view comes after لٰكِنَّ: لٰكِنَّهَا لِكُلِّ النَّاسِ, \"but it is for everyone\". Adults walk there every morning."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:speaker-stance"
+            ],
+            "audioParts": [
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ.",
+              "يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ."
+            ],
+            "transcript": true,
+            "prompt": "What does Umar think?",
+            "options": [
+              {
+                "label": "The circle is too hard for adults",
+                "correct": false
+              },
+              {
+                "label": "Tajwīd is easy from the start",
+                "correct": false
+              },
+              {
+                "label": "Tajwīd is hard, but the teacher explains everything and the circle is wonderful",
+                "correct": true
+              }
+            ],
+            "explanation": "صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ: he grants that tajwīd is hard. His view comes after لٰكِنَّ: الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ, \"the teacher explains everything, and the circle is wonderful\"."
+          },
+          "both": {
+            "objectIds": [
+              "gr:speaker-stance"
+            ],
+            "audioParts": [
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ."
+            ],
+            "transcript": true,
+            "prompt": "What does Layla think?",
+            "options": [
+              {
+                "label": "Children play there a lot, but the park is for everyone",
+                "correct": true
+              },
+              {
+                "label": "The park is for children only",
+                "correct": false
+              },
+              {
+                "label": "Adults shouldn't walk in the park",
+                "correct": false
+              }
+            ],
+            "explanation": "صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا: she grants that children play there a lot. Her view comes after لٰكِنَّ: لٰكِنَّهَا لِكُلِّ النَّاسِ, \"but it is for everyone\". Adults walk there every morning."
+          }
+        }
+      }
+    },
+    {
+      "type": "listen-repeat",
+      "word": {
+        "arabic": "وَالْآنَ إِلَى النِّقَاشِ",
+        "translit": "wa-l-āna ilā n-niqāshi",
+        "english": "And now to the discussion."
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Listen closely",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:la-nafiya-jins"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:la-nafiya-jins"
+            ],
+            "audioText": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+            "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu ṭaqsun jamīlun fī ʿuṭlati nihāyati l-usbūʿi, wa-lā maṭara",
+            "transcript": true,
+            "prompt": "What is the weather at the weekend?",
+            "options": [
+              {
+                "label": "Fine, with no rain",
+                "correct": true
+              },
+              {
+                "label": "Fine, with a little rain",
+                "correct": false
+              },
+              {
+                "label": "Cold, with rain",
+                "correct": false
+              }
+            ],
+            "explanation": "يُتَوَقَّعُ طَقْسٌ جَمِيلٌ…، وَلَا مَطَرَ: \"fine weather is expected…, and no rain\". This لَا denies rain altogether, so مَطَرَ has a fatḥa and no tanwīn."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَى",
+            "translit": "wa-ana khtartuka fa-stamiʿ li-mā yūḥā",
+            "transcript": true,
+            "prompt": "What is the one addressed told to do?",
+            "options": [
+              {
+                "label": "Recite what is revealed",
+                "correct": false
+              },
+              {
+                "label": "Listen to what is revealed [to you]",
+                "correct": true
+              },
+              {
+                "label": "Write down what is revealed",
+                "correct": false
+              }
+            ],
+            "explanation": "فَاسْتَمِعْ لِمَا يُوحَى: \"so listen to what is revealed [to you]\" (Qur'an 20:13, Sahih International). اسْتَمِعْ is the command of اِسْتَمَعَ, and يُوحَى is a passive present (b2-u2)."
+          },
+          "both": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَى",
+            "translit": "wa-ana khtartuka fa-stamiʿ li-mā yūḥā",
+            "transcript": true,
+            "prompt": "What is the one addressed told to do?",
+            "options": [
+              {
+                "label": "Recite what is revealed",
+                "correct": false
+              },
+              {
+                "label": "Listen to what is revealed [to you]",
+                "correct": true
+              },
+              {
+                "label": "Write down what is revealed",
+                "correct": false
+              }
+            ],
+            "explanation": "فَاسْتَمِعْ لِمَا يُوحَى: \"so listen to what is revealed [to you]\" (Qur'an 20:13, Sahih International). اسْتَمِعْ is the command of اِسْتَمَعَ, and يُوحَى is a passive present (b2-u2)."
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
+      "items": [
+        {
+          "arabic": "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+          "translit": "hunā idhāʿatu l-madīnati, wa-hādhā barnāmaju l-masāʾi: nabdaʾu bi-l-akhbāri, wa-baʿdahā niqāshun qaṣīrun ʿani l-ḥadīqati l-jadīdati",
+          "english": "This is City Radio, and this is the evening programme: we start with the news, and after that, a short discussion about the new park.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+          "translit": "fī l-akhbāri, fāzat madrasatu l-ḥayyi amsi bi-musābaqati l-qirāʾati fī l-madīnati",
+          "english": "In the news, the neighbourhood school won the city's reading competition yesterday.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+          "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu ṭaqsun jamīlun fī ʿuṭlati nihāyati l-usbūʿi, wa-lā maṭara",
+          "english": "In the weather, fine weather is expected at the weekend, and no rain.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+          "translit": "wa-l-āna ilā n-niqāshi: hali l-ḥadīqatu l-jadīdatu li-l-aṭfāli faqaṭ? maʿanā laylā, wa-hiya min sukkāni l-ḥayyi",
+          "english": "And now to the discussion: is the new park for children only? With us is Layla, one of the neighbourhood's residents.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+          "translit": "yā laylā, mā raʾyuki? ṣaḥīḥun anna l-aṭfāla yalʿabūna fīhā kathīran, lākinnahā li-kulli n-nāsi: al-kibāru yamshūna fīhā kulla ṣabāḥin",
+          "english": "Layla, what do you think? It is true that children play there a lot, but it is for everyone: adults walk there every morning.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ.",
+          "translit": "shukran yā laylā. hādhā kullu shayʾin fī barnāmaji l-masāʾi. shukran li-stimāʿikum, wa-ilā l-liqāʾi",
+          "english": "Thank you, Layla. That's all for the evening programme. Thank you for listening, and until next time.",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْجُمُعَةِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ.",
+          "translit": "hunā idhāʿatu l-madīnati, wa-hādhā barnāmaju l-jumuʿati: nabdaʾu bi-l-akhbāri, wa-baʿdahā niqāshun qaṣīrun ʿan ḥalqati t-tajwīdi li-l-kibāri",
+          "english": "This is City Radio, and this is the Friday programme: we start with the news, and after that, a short discussion about the tajwīd circle for adults.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "فِي الْأَخْبَارِ، بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ.",
+          "translit": "fī l-akhbāri, badaʾat amsi ḥalqatun jadīdatun li-ḥifẓi l-qurʾāni li-l-aṭfāli fī masjidi l-ḥayyi",
+          "english": "In the news, a new circle for children to memorise the Qur'an began yesterday at the neighbourhood mosque.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ.",
+          "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu ṭaqsun jamīlun ghadan, wa-lā maṭara",
+          "english": "In the weather, fine weather is expected tomorrow, and no rain.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ.",
+          "translit": "wa-l-āna ilā n-niqāshi: hal ḥalqatu t-tajwīdi ṣaʿbatun? maʿanā ʿumaru, wa-huwa ṭālibun fī l-ḥalqati",
+          "english": "And now to the discussion: is the tajwīd circle hard? With us is Umar, a student in the circle.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ.",
+          "translit": "yā ʿumaru, mā raʾyuka? ṣaḥīḥun anna t-tajwīda ṣaʿbun, lākinna l-muʿallima yashraḥu kulla shayʾin, wa-l-ḥalqatu rāʾiʿatun",
+          "english": "Umar, what do you think? It is true that tajwīd is hard, but the teacher explains everything, and the circle is wonderful.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "شُكْرًا يَا عُمَرُ. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْجُمُعَةِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ.",
+          "translit": "shukran yā ʿumaru. hādhā kullu shayʾin fī barnāmaji l-jumuʿati. shukran li-stimāʿikum, wa-ilā l-liqāʾi",
+          "english": "Thank you, Umar. That's all for the Friday programme. Thank you for listening, and until next time.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَى",
+          "translit": "wa-ana khtartuka fa-stamiʿ li-mā yūḥā",
+          "english": "And I have chosen you, so listen to what is revealed [to you]. (Qur'an 20:13, Ṭā Hā, Sahih International)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "audioParts": [
+            "هَذَا بَرْنَامَجُ الصَّبَاحِ: الْأَخْبَارُ، ثُمَّ ضَيْفُ الْيَوْمِ.",
+            "فِي الْأَخْبَارِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا.",
+            "وَالْآنَ إِلَى ضَيْفِنَا الْيَوْمَ، مُدِيرِ مَدْرَسَةِ الْحَيِّ."
+          ],
+          "transcript": true,
+          "prompt": "What comes after the news?",
+          "options": [
+            {
+              "label": "Sport",
+              "correct": false
+            },
+            {
+              "label": "An interview with the neighbourhood school's director",
+              "correct": true
+            },
+            {
+              "label": "A discussion between two guests",
+              "correct": false
+            }
+          ],
+          "explanation": "The plan says it first: الْأَخْبَارُ، ثُمَّ ضَيْفُ الْيَوْمِ, \"the news, then today's guest\". Then the turn: وَالْآنَ إِلَى ضَيْفِنَا الْيَوْمَ، مُدِيرِ مَدْرَسَةِ الْحَيِّ.",
+          "_objectId": "lex:brd-26",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "وَالْآنَ إِلَى الرِّيَاضَةِ.",
+          "translit": "wa-l-āna ilā r-riyāḍati",
+          "transcript": true,
+          "prompt": "What is starting?",
+          "options": [
+            {
+              "label": "The weather",
+              "correct": false
+            },
+            {
+              "label": "A discussion",
+              "correct": false
+            },
+            {
+              "label": "Sport",
+              "correct": true
+            }
+          ],
+          "explanation": "وَالْآنَ إِلَى…, \"and now to…\", turns the programme to its next piece: here, الرِّيَاضَة, sport.",
+          "_objectId": "lex:brd-06",
+          "_skill": "listening"
+        },
+        {
+          "prompt": "A programme has six parts, and you have heard it once, for its plan. What do you listen for the second time?",
+          "options": [
+            {
+              "label": "The details that the question asks about",
+              "correct": true
+            },
+            {
+              "label": "Every word, one by one",
+              "correct": false
+            },
+            {
+              "label": "Nothing new: once is enough",
+              "correct": false
+            }
+          ],
+          "explanation": "First the plan and the turns, then the details. You can also hear any part again on its own, with its button.",
+          "_objectId": "gr:extended-listening",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed a whole programme",
+      "message": "The plan, the news, the turn to the discussion, and each guest's view: you can follow a whole programme part by part. Next: the unit test.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

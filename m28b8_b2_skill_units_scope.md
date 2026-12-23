@@ -1,6 +1,6 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A built 2026-12-23: `audioParts` and lessons 1–4 (§9). B8.2's PR B is next, then B8.3 (`b2-u6`). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A ✅ merged via PR #117, 2026-12-23: `audioParts` and lessons 1–4. B8.2 PR B built 2026-12-23: lessons 5–8 (§9). B8.3 (`b2-u6`) is next. Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
 - one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
 - 8 lessons per unit;
 - texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
@@ -455,8 +455,8 @@ New entries in `content/search-terms.json`, edited as text in its inline-array f
 - `st:news` — "news", "headline", "newspaper", "article", "report", "journalism" → `gr:news-headline`, `b2-news-headlines`, `b2-news-lead`;
 - `st:reported-speech` — "reported speech", "indirect speech", "according to", "quote", "quotation" → `gr:reported-speech`;
 - `st:fact-opinion` — "fact", "opinion", "fact or opinion", "bias", "comment" → `gr:fact-comment`;
-- `st:broadcast` — "broadcast", "radio", "news bulletin", "podcast", "documentary", "interview", "discussion" → `gr:broadcast-structure`, `gr:extended-listening`, `b2-broadcast-bulletin`;
-- `st:stance` — "agree", "disagree", "point of view", "stance" → `gr:speaker-stance`;
+- `st:broadcast` — "broadcast", "radio", "news bulletin", "podcast", "documentary", "interview" → `gr:broadcast-structure`, `gr:extended-listening`, `b2-broadcast-bulletin`;
+- `st:stance` — "discussion", "agree", "disagree", "point of view", "stance" → `gr:speaker-stance`. **Changed 2026-12-23 (B8.2 PR B):** "discussion" is here, not in `st:broadcast`, so it opens lesson 6, the discussion, first;
 - `st:argument` — "argument", "argumentative", "persuasive", "thesis", "debate" → `gr:argument-paragraph`, `b2-argument-paragraph`;
 - `st:concession` — "although", "even though", "despite", "concession" → `gr:concession`;
 - `st:formal-letter` — "formal letter", "formal email", "letter of request" → `gr:formal-message`;
@@ -596,7 +596,24 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
        - Search's "a word with no lesson" check (M24.1) moves from مِحْرَاب, which lesson 3 now teaches, to فَجْر.
      - The a11y audit has two lesson surfaces: a bulletin mid-play, and the same question answered.
      - There are headless screenshots at 375 px (§8) of the control playing and of the answered question.
+   - ✅ PR A merged via #117 on 2026-12-23. On it, `npm run qa` 292/292, `tools/a11y-audit.js` and `content:check` are clean.
    - **PR B:** `gr:speaker-stance`; lessons 5–8 (with 50:37, 17:36, 39:18 reused, and 20:13); search terms.
+     - Built 2026-12-23. 15 words (`lex:brd-26`–`40`): ضَيْف, بِسَبَبِ, حَفِظَ, وَافَقَ, ضِدَّ, بِالتَّأْكِيدِ, لَا شَكَّ أَنَّ, رُبَّمَا, قَدْ, نِقَاش, عُطْلَة, فَقَطْ, حَلّ, شَرَحَ and بَعْض. Existing words are reused (مُقَابَلَة, رَأْي, صَحِيح, لِأَنَّ, لِذَلِكَ, لٰكِنَّ, the question words).
+     - 32 texts and two new verses besides 50:37:
+       - two interviews of 5 parts: the director of the children's library (General) and the teacher of the children's Qur'an circle (Quranic);
+       - two discussions of 5 parts, a host and two guests: homework at the weekend (General), and Arabic only in the children's circle (Quranic);
+       - two whole programmes of 6 parts, the news and then a short discussion: the new park (General) and the tajwīd circle for adults (Quranic).
+       - The lesson checks and the unit test have their own short pieces. Two of the unit test's 12 questions are on a bulletin not heard in the unit (an old-book market by the university).
+     - Changes from §5.4: the Qur'an circle meets after ʿaṣr, because the lexicon has no word for maghrib. "discussion" moved to `st:stance` (§5.7).
+     - `gr:speaker-stance` covers for or against, how sure, granting a point (the view after لٰكِنَّ, or the light لَكِنْ before a verb), a reported view (يَقُولُ بَعْضُ النَّاسِ إِنَّ…) and the host naming each guest.
+     - Lesson 7 has a `listen-repeat` of وَالْآنَ إِلَى النِّقَاشِ. The unit test has 12 questions, then an interview, a discussion, one more piece and a match. The quizzes are verse-free.
+     - Lesson choice steps and quizzes show their options in the order written, so the right answer moves round the three positions (24 / 26 / 25 of 75 questions). Most earlier units put it first; that is a follow-up, not part of this PR.
+     - Verses:
+       - 50:37 (new) is in lesson 5, 17:36 (new) in lessons 6 and 8, and 20:13 (new) in lesson 7. 39:18 is reused in lesson 6's explain step and read-along.
+       - All four were fetched through quran.ai on 2026-12-23, and their letters match the imlaei text.
+       - Each is in Sahih International's English, word for word, with the credit.
+     - QA: the `b2-u5` walk covers all 8 lessons on all three tracks, the checkpoint's 8 questions, the unit test's 12, the programme's 6 parts and its listen-repeat. Search's top-result table adds "radio", "interview", "discussion" and "agree".
+     - There are headless screenshots at 375 px (§8) of the discussion's first question, before and after the answer, and of the unit test's unseen bulletin.
 4. **B8.3 — `b2-u6`**, after B8.2:
    - **PR A:** the long-`order` sequence; `gr:argument-paragraph` and `gr:concession`; lessons 1–4 (with 33:70 and 16:125).
    - **PR B:** `gr:formal-message`; lessons 5–8 (with 17:53); the slips; search terms.
