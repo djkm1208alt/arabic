@@ -1,0 +1,436 @@
+{
+  "id": "b2-argument-checkpoint",
+  "unitId": "b2-u6",
+  "curriculumLessonId": "b2-argument-checkpoint",
+  "title": "Checkpoint — Position, Reasons, the Other Side",
+  "level": "B2",
+  "skills": [
+    "writing",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:argument-paragraph",
+    "gr:concession",
+    "lex:arg-01",
+    "lex:arg-02",
+    "lex:arg-05",
+    "lex:arg-08",
+    "lex:prt-35",
+    "lex:brd-27",
+    "lex:lnk-02"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What you can do now",
+      "body": [
+        "This checkpoint covers lessons 1–3: a position (أَرَى أَنَّ…, مِنَ الْأَفْضَلِ أَنْ…), its reasons and an example (لِأَنَّ, بِسَبَبِ, أَوَّلًا، ثَانِيًا, بِالْإِضَافَةِ إِلَى ذَلِكَ, مَثَلًا), and the other side with your answer (صَحِيحٌ أَنَّ… لٰكِنَّ…, عَلَى الرَّغْمِ مِنْ أَنَّ… فَإِنَّ…).",
+        "Eight questions, then three more steps. The last one puts a whole paragraph in order. Once you check it, you hear it sentence by sentence, in the right order."
+      ],
+      "previewSymbols": [
+        "أَرَى أَنَّ",
+        "صَحِيحٌ أَنَّ",
+        "لِذَلِكَ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "questions": [
+        {
+          "prompt": "Which sentence gives a position?",
+          "options": [
+            {
+              "label": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ.",
+              "correct": true
+            },
+            {
+              "label": "الْمَكْتَبَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ.",
+              "correct": false
+            },
+            {
+              "label": "الْقِرَاءَةُ كُلَّ يَوْمٍ.",
+              "correct": false
+            }
+          ],
+          "explanation": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ is a view: \"it is better to read every day\". When the library is open can be checked, and الْقِرَاءَةُ كُلَّ يَوْمٍ only names a topic.",
+          "_objectId": "gr:argument-paragraph",
+          "_skill": "writing",
+          "audioText": "الْقِرَاءَةُ كُلَّ يَوْمٍ، الْمَكْتَبَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ، مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ"
+        },
+        {
+          "prompt": "In a paragraph that argues, what comes straight after the position?",
+          "options": [
+            {
+              "label": "Its reasons, with an example",
+              "correct": true
+            },
+            {
+              "label": "The conclusion",
+              "correct": false
+            },
+            {
+              "label": "A second position",
+              "correct": false
+            }
+          ],
+          "explanation": "The position comes first, then its reasons (أَوَّلًا، ثَانِيًا) with an example, then the other side and its answer, and last the conclusion (لِذَلِكَ).",
+          "_objectId": "gr:argument-paragraph",
+          "_skill": "writing"
+        },
+        {
+          "arabicPrompt": "أَرَى ___ الْقِرَاءَةَ مُفِيدَةٌ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "أَنَّ",
+              "correct": true
+            },
+            {
+              "label": "أَنْ",
+              "correct": false
+            },
+            {
+              "label": "إِنَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "After أَرَى comes أَنَّ, with a noun in the accusative: الْقِرَاءَةَ. أَنْ comes before a verb, and إِنَّ after قَالَ.",
+          "_objectId": "lex:arg-01",
+          "_skill": "writing",
+          "audioText": "أَرَى، الْقِرَاءَةَ مُفِيدَةٌ"
+        },
+        {
+          "arabicPrompt": "مِنَ الْأَفْضَلِ ___ نَمْشِيَ إِلَى الْمَسْجِدِ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "أَنْ",
+              "correct": true
+            },
+            {
+              "label": "أَنَّ",
+              "correct": false
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "After مِنَ الْأَفْضَلِ comes أَنْ, with a present verb in the subjunctive: نَمْشِيَ.",
+          "_objectId": "lex:arg-02",
+          "_skill": "writing",
+          "audioText": "مِنَ الْأَفْضَلِ، نَمْشِيَ إِلَى الْمَسْجِدِ"
+        },
+        {
+          "prompt": "Which one is right?",
+          "options": [
+            {
+              "label": "لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ بِسَبَبِ الْمَطَرِ.",
+              "correct": true
+            },
+            {
+              "label": "لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ بِسَبَبِ الْمَطَرُ غَزِيرٌ.",
+              "correct": false
+            },
+            {
+              "label": "لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ لِأَنَّ الْمَطَرِ.",
+              "correct": false
+            }
+          ],
+          "explanation": "بِسَبَبِ comes before a noun in the genitive: بِسَبَبِ الْمَطَرِ. A whole sentence needs لِأَنَّ, with its noun in the accusative: لِأَنَّ الْمَطَرَ غَزِيرٌ.",
+          "_objectId": "lex:brd-27",
+          "_skill": "writing",
+          "audioText": "لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ بِسَبَبِ الْمَطَرُ غَزِيرٌ، لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ بِسَبَبِ الْمَطَرِ، لَمْ يَذْهَبِ الطُّلَّابُ إِلَى الْحَدِيقَةِ لِأَنَّ الْمَطَرِ"
+        },
+        {
+          "prompt": "Which one adds one more reason?",
+          "options": [
+            {
+              "label": "بِالْإِضَافَةِ إِلَى ذَلِكَ",
+              "correct": true
+            },
+            {
+              "label": "عَلَى سَبِيلِ الْمِثَالِ",
+              "correct": false
+            },
+            {
+              "label": "صَحِيحٌ أَنَّ",
+              "correct": false
+            }
+          ],
+          "explanation": "بِالْإِضَافَةِ إِلَى ذَلِكَ, \"in addition to that\", adds a reason. عَلَى سَبِيلِ الْمِثَالِ brings in an example, and صَحِيحٌ أَنَّ grants a point.",
+          "_objectId": "lex:arg-05",
+          "_skill": "writing",
+          "audioText": "بِالْإِضَافَةِ إِلَى ذَلِكَ، صَحِيحٌ أَنَّ، عَلَى سَبِيلِ الْمِثَالِ"
+        },
+        {
+          "arabicPrompt": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ.",
+          "prompt": "What does the writer think?",
+          "options": [
+            {
+              "label": "The book is useful, even if it is expensive",
+              "correct": true
+            },
+            {
+              "label": "The book is too expensive to buy",
+              "correct": false
+            },
+            {
+              "label": "The book is cheap and useful",
+              "correct": false
+            }
+          ],
+          "explanation": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ grants that it is expensive. The writer's view comes after لٰكِنَّ: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\".",
+          "_objectId": "gr:concession",
+          "_skill": "writing",
+          "audioText": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ."
+        },
+        {
+          "arabicPrompt": "صَحِيحٌ أَنَّ الشِّتَاءَ بَارِدٌ، ___ الْمَشْيَ مُفِيدٌ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "لٰكِنَّ",
+              "correct": true
+            },
+            {
+              "label": "لَكِنْ",
+              "correct": false
+            },
+            {
+              "label": "أَنْ",
+              "correct": false
+            }
+          ],
+          "explanation": "A noun in the accusative follows, الْمَشْيَ, so it is لٰكِنَّ. The light لَكِنْ comes before a verb.",
+          "_objectId": "lex:prt-35",
+          "_skill": "writing",
+          "audioText": "صَحِيحٌ أَنَّ الشِّتَاءَ بَارِدٌ،، الْمَشْيَ مُفِيدٌ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "What kind of sentence?",
+      "exercise": {
+        "kind": "choice",
+        "skill": "writing",
+        "objectIds": [
+          "gr:argument-paragraph"
+        ],
+        "prompt": "Read, then choose.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:argument-paragraph"
+            ],
+            "arabicPrompt": "الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
+            "audioText": "الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
+            "prompt": "What is this sentence?",
+            "options": [
+              {
+                "label": "A position: a reader could disagree with it",
+                "correct": false
+              },
+              {
+                "label": "A fact: it can be checked",
+                "correct": true
+              },
+              {
+                "label": "A topic: it only names what a paragraph is about",
+                "correct": false
+              }
+            ],
+            "explanation": "Where the library is can be checked, so it is a fact. No one argues about it."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:argument-paragraph"
+            ],
+            "arabicPrompt": "تَعَلُّمُ التَّجْوِيدِ.",
+            "audioText": "تَعَلُّمُ التَّجْوِيدِ.",
+            "prompt": "What is this sentence?",
+            "options": [
+              {
+                "label": "A position: a reader could disagree with it",
+                "correct": false
+              },
+              {
+                "label": "A fact: it can be checked",
+                "correct": false
+              },
+              {
+                "label": "A topic: it only names what a paragraph is about",
+                "correct": true
+              }
+            ],
+            "explanation": "تَعَلُّمُ التَّجْوِيدِ, \"learning tajwīd\", only names what a paragraph is about. It says nothing about it, so it is a topic."
+          },
+          "both": {
+            "objectIds": [
+              "gr:argument-paragraph"
+            ],
+            "arabicPrompt": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ مَعَ الْأَطْفَالِ.",
+            "audioText": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ مَعَ الْأَطْفَالِ.",
+            "prompt": "What is this sentence?",
+            "options": [
+              {
+                "label": "A position: a reader could disagree with it",
+                "correct": true
+              },
+              {
+                "label": "A fact: it can be checked",
+                "correct": false
+              },
+              {
+                "label": "A topic: it only names what a paragraph is about",
+                "correct": false
+              }
+            ],
+            "explanation": "مِنَ الْأَفْضَلِ أَنْ… gives a view: \"it is better to read with the children\". Someone could think otherwise, so it is a position."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The word that answers",
+      "exercise": {
+        "kind": "cloze",
+        "skill": "writing",
+        "objectId": "lex:prt-35",
+        "objectIds": [
+          "lex:prt-35"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose what fits.",
+        "variants": {
+          "general": {
+            "objectId": "lex:prt-35",
+            "prompt": "“It is true that the book is expensive, but it is useful.” Choose the word.",
+            "before": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، ",
+            "after": " مُفِيدٌ.",
+            "options": [
+              "لٰكِنَّهُ",
+              "لٰكِنَّهَا",
+              "أَنَّهُ"
+            ],
+            "answer": "لٰكِنَّهُ",
+            "explanation": "لٰكِنَّ takes a pronoun too: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\", with ـهُ for الْكِتَاب, a masculine word. أَنَّهُ can't answer a granted point."
+          },
+          "quranic": {
+            "objectId": "lex:arg-08",
+            "prompt": "“Although the circle is long, the children memorise in it every day.” Choose the word.",
+            "before": "عَلَى الرَّغْمِ مِنْ أَنَّ الْحَلْقَةَ طَوِيلَةٌ، ",
+            "after": " الْأَطْفَالَ يَحْفَظُونَ فِيهَا كُلَّ يَوْمٍ.",
+            "options": [
+              "فَإِنَّ",
+              "لِأَنَّ",
+              "أَنْ"
+            ],
+            "answer": "فَإِنَّ",
+            "explanation": "After عَلَى الرَّغْمِ مِنْ أَنَّ…، the answer opens with فَإِنَّ, and its noun is in the accusative: الْأَطْفَالَ."
+          },
+          "both": {
+            "objectId": "lex:arg-01",
+            "prompt": "“I think walking is good for your health.” Choose the word after أَرَى.",
+            "before": "أَرَى ",
+            "after": " الْمَشْيَ مُفِيدٌ لِلصِّحَّةِ.",
+            "options": [
+              "أَنَّ",
+              "أَنْ",
+              "إِنَّ"
+            ],
+            "answer": "أَنَّ",
+            "explanation": "After أَرَى comes أَنَّ, with a noun in the accusative: الْمَشْيَ."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A whole paragraph",
+      "exercise": {
+        "kind": "order",
+        "skill": "writing",
+        "objectId": "gr:argument-paragraph",
+        "objectIds": [
+          "gr:argument-paragraph"
+        ],
+        "listenAfter": true,
+        "prompt": "Put the sentences in order: the position, its reasons, the other side, then the conclusion.",
+        "variants": {
+          "general": {
+            "prompt": "Walking to school: put the paragraph in order.",
+            "items": [
+              {
+                "label": "أَرَى أَنَّ الْمَشْيَ إِلَى الْمَدْرَسَةِ أَفْضَلُ مِنَ السَّيَّارَةِ."
+              },
+              {
+                "label": "أَوَّلًا، الْمَشْيُ مُفِيدٌ لِلصِّحَّةِ."
+              },
+              {
+                "label": "ثَانِيًا، يَتَكَلَّمُ الطُّلَّابُ مَعَ أَصْدِقَائِهِمْ فِي الشَّارِعِ."
+              },
+              {
+                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ مِنَ الْبَيْتِ."
+              },
+              {
+                "label": "لِذَلِكَ أَمْشِي إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ."
+              }
+            ]
+          },
+          "quranic": {
+            "prompt": "A little every day: put the paragraph in order.",
+            "items": [
+              {
+                "label": "أَرَى أَنَّ الْحِفْظَ الْقَلِيلَ كُلَّ يَوْمٍ أَفْضَلُ لِلْأَطْفَالِ."
+              },
+              {
+                "label": "أَوَّلًا، الْحِفْظُ الْقَلِيلُ سَهْلٌ عَلَى الْأَطْفَالِ."
+              },
+              {
+                "label": "ثَانِيًا، يَقْرَأُ الطِّفْلُ مَا حَفِظَهُ فِي الصَّلَاةِ كُلَّ يَوْمٍ."
+              },
+              {
+                "label": "صَحِيحٌ أَنَّ الْحَلْقَةَ الطَّوِيلَةَ مُفِيدَةٌ، لٰكِنَّ الطِّفْلَ صَغِيرٌ."
+              },
+              {
+                "label": "لِذَلِكَ أَحْفَظُ مَعَ ابْنِي ثَلَاثَ آيَاتٍ كُلَّ يَوْمٍ."
+              }
+            ]
+          },
+          "both": {
+            "prompt": "Walking to school: put the paragraph in order.",
+            "items": [
+              {
+                "label": "أَرَى أَنَّ الْمَشْيَ إِلَى الْمَدْرَسَةِ أَفْضَلُ مِنَ السَّيَّارَةِ."
+              },
+              {
+                "label": "أَوَّلًا، الْمَشْيُ مُفِيدٌ لِلصِّحَّةِ."
+              },
+              {
+                "label": "ثَانِيًا، يَتَكَلَّمُ الطُّلَّابُ مَعَ أَصْدِقَائِهِمْ فِي الشَّارِعِ."
+              },
+              {
+                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ مِنَ الْبَيْتِ."
+              },
+              {
+                "label": "لِذَلِكَ أَمْشِي إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "A position, its reasons with an example, the other side granted and answered, and a conclusion with لِذَلِكَ: you can build a paragraph that argues. Anything you missed comes back in review.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

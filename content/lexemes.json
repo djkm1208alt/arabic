@@ -12139,5 +12139,285 @@
     ],
     "prereqs": [],
     "notes": "It is the first word of an iḍāfa: بَعْضُ النَّاسِ, \"some people\". يَقُولُ بَعْضُ النَّاسِ إِنَّ… reports a view, which need not be the speaker's own."
+  },
+  {
+    "id": "lex:arg-01",
+    "kind": "lexeme",
+    "ar": "أَرَى أَنَّ",
+    "translit": "arā anna",
+    "en": "I think that, in my view",
+    "pos": "phrase",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "أَرَى أَنَّ الدَّرْسَ مُفِيدٌ.",
+      "translit": "arā anna d-darsa mufīdun",
+      "en": "I think the lesson is useful."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "From رَأَى, \"to see\": \"I see that…\", that is, \"in my view\". After أَنَّ, the noun is in the accusative: أَرَى أَنَّ الْمَشْيَ مُفِيدٌ. It opens a position, something a reader could disagree with."
+  },
+  {
+    "id": "lex:arg-02",
+    "kind": "lexeme",
+    "ar": "أَفْضَل",
+    "translit": "afḍal",
+    "en": "better, best",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْمَشْيُ أَفْضَلُ مِنَ السَّيَّارَةِ.",
+      "translit": "al-mashyu afḍalu mina s-sayyārati",
+      "en": "Walking is better than the car."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "أَفْعَلُ مِنْ, \"more … than\": أَفْضَلُ مِنْ is \"better than\". It takes no tanwīn, and it stays the same with a feminine word. مِنَ الْأَفْضَلِ أَنْ, \"it is better to…\", gives a position too. After أَنْ, a present verb ends in a fatḥa: مِنَ الْأَفْضَلِ أَنْ نَمْشِيَ."
+  },
+  {
+    "id": "lex:arg-03",
+    "kind": "lexeme",
+    "ar": "سَبَب",
+    "translit": "sabab",
+    "en": "reason, cause",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "plural": {
+      "ar": "أَسْبَاب",
+      "translit": "asbāb"
+    },
+    "example": {
+      "ar": "لِهَذَا الرَّأْيِ سَبَبَانِ.",
+      "translit": "li-hādhā r-raʾyi sababāni",
+      "en": "There are two reasons for this view."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "بِسَبَبِ, \"because of\", is بِـ + سَبَب. Two reasons are counted with أَوَّلًا… ثَانِيًا…."
+  },
+  {
+    "id": "lex:arg-04",
+    "kind": "lexeme",
+    "ar": "مِثَال",
+    "translit": "mithāl",
+    "en": "example",
+    "pos": "noun",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "plural": {
+      "ar": "أَمْثِلَة",
+      "translit": "amthilah"
+    },
+    "example": {
+      "ar": "هَذَا مِثَالٌ جَيِّدٌ.",
+      "translit": "hādhā mithālun jayyidun",
+      "en": "This is a good example."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "عَلَى سَبِيلِ الْمِثَالِ, \"by way of example\", is a longer مَثَلًا, \"for example\". Either one brings in an example after a reason."
+  },
+  {
+    "id": "lex:arg-05",
+    "kind": "lexeme",
+    "ar": "بِالْإِضَافَةِ إِلَى",
+    "translit": "bi-l-iḍāfati ilā",
+    "en": "in addition to",
+    "pos": "phrase",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "بِالْإِضَافَةِ إِلَى ذَلِكَ، الْمَشْيُ مَجَّانِيٌّ.",
+      "translit": "bi-l-iḍāfati ilā dhālika, al-mashyu majjāniyyun",
+      "en": "In addition to that, walking is free."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A noun follows إِلَى, in the genitive. بِالْإِضَافَةِ إِلَى ذَلِكَ, \"in addition to that\", adds one more reason."
+  },
+  {
+    "id": "lex:arg-06",
+    "kind": "lexeme",
+    "ar": "مُفِيد",
+    "translit": "mufīd",
+    "en": "useful, good (for)",
+    "pos": "adjective",
+    "topic": "adjectives",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْكِتَابُ مُفِيدٌ لِلطُّلَّابِ.",
+      "translit": "al-kitābu mufīdun li-ṭ-ṭullābi",
+      "en": "The book is useful for the students."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "مُفِيدٌ لِـ is \"good for\": مُفِيدٌ لِلصِّحَّةِ, \"good for your health\". With a feminine word, مُفِيدَة."
+  },
+  {
+    "id": "lex:arg-07",
+    "kind": "lexeme",
+    "ar": "صِحَّة",
+    "translit": "ṣiḥḥah",
+    "en": "health",
+    "pos": "noun",
+    "topic": "body",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْمَشْيُ مُفِيدٌ لِلصِّحَّةِ.",
+      "translit": "al-mashyu mufīdun li-ṣ-ṣiḥḥati",
+      "en": "Walking is good for your health."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Arabic says \"good for health\", لِلصِّحَّةِ, where English says \"for your health\"."
+  },
+  {
+    "id": "lex:arg-08",
+    "kind": "lexeme",
+    "ar": "عَلَى الرَّغْمِ مِنْ",
+    "translit": "ʿalā r-raghmi min",
+    "en": "despite, in spite of; (with أَنَّ) although",
+    "pos": "phrase",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "عَلَى الرَّغْمِ مِنَ الْمَطَرِ، مَشَيْنَا إِلَى الْمَدْرَسَةِ.",
+      "translit": "ʿalā r-raghmi mina l-maṭari, mashaynā ilā l-madrasati",
+      "en": "Despite the rain, we walked to school."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A noun follows مِنْ, in the genitive. Before a whole sentence it is عَلَى الرَّغْمِ مِنْ أَنَّ…, \"although…\", and the answer opens with فَإِنَّ: عَلَى الرَّغْمِ مِنْ أَنَّ الْمَشْيَ صَعْبٌ فِي الشِّتَاءِ، فَإِنَّهُ مُفِيدٌ."
+  },
+  {
+    "id": "lex:arg-09",
+    "kind": "lexeme",
+    "ar": "غَيْرَ أَنَّ",
+    "translit": "ghayra anna",
+    "en": "however, but",
+    "pos": "phrase",
+    "topic": "expressions",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْكِتَابُ غَالٍ، غَيْرَ أَنَّهُ مُفِيدٌ.",
+      "translit": "al-kitābu ghālin, ghayra annahu mufīdun",
+      "en": "The book is expensive; however, it is useful."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A more formal لٰكِنَّ. Like it, it takes a noun or a pronoun in the accusative: غَيْرَ أَنَّ الْمَدْرَسَةَ قَرِيبَةٌ, غَيْرَ أَنَّهُ مُفِيدٌ."
+  },
+  {
+    "id": "lex:arg-10",
+    "kind": "lexeme",
+    "ar": "مَرَّة",
+    "translit": "marrah",
+    "en": "time (one occasion)",
+    "pos": "noun",
+    "topic": "time",
+    "level": "B2",
+    "emphasisTag": "both",
+    "plural": {
+      "ar": "مَرَّات",
+      "translit": "marrāt"
+    },
+    "example": {
+      "ar": "أَقْرَأُ هَذَا الْكِتَابَ مَرَّةً فِي الْأُسْبُوعِ.",
+      "translit": "aqraʾu hādhā l-kitāba marratan fī l-usbūʿi",
+      "en": "I read this book once a week."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "مَرَّةً, in the accusative, is \"once\": مَرَّةً فِي الْأُسْبُوعِ, \"once a week\". In the accusative of the dual, مَرَّتَيْنِ is \"twice\"."
+  },
+  {
+    "id": "lex:arg-11",
+    "kind": "lexeme",
+    "ar": "مَشْي",
+    "translit": "mashy",
+    "en": "walking",
+    "pos": "noun",
+    "topic": "verbs",
+    "level": "B2",
+    "emphasisTag": "both",
+    "example": {
+      "ar": "الْمَشْيُ فِي الصَّبَاحِ جَمِيلٌ.",
+      "translit": "al-mashyu fī ṣ-ṣabāḥi jamīlun",
+      "en": "Walking in the morning is lovely."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "The maṣdar of مَشَى, \"to walk\" (يَمْشِي): the walking itself. A maṣdar can be the subject of a sentence: الْمَشْيُ مُفِيدٌ."
+  },
+  {
+    "id": "lex:arg-12",
+    "kind": "lexeme",
+    "ar": "آيَة",
+    "translit": "āyah",
+    "en": "verse (of the Qur'an); sign",
+    "pos": "noun",
+    "topic": "worship",
+    "level": "B2",
+    "emphasisTag": "quranic",
+    "plural": {
+      "ar": "آيَات",
+      "translit": "āyāt"
+    },
+    "example": {
+      "ar": "يَحْفَظُ الطِّفْلُ آيَةً كُلَّ يَوْمٍ.",
+      "translit": "yaḥfaẓu ṭ-ṭiflu āyatan kulla yawmin",
+      "en": "The child memorises a verse every day."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "A sūra is made of آيَات. With a number from three to ten, the number takes the other gender: ثَلَاثُ آيَاتٍ."
   }
 ]

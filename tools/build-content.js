@@ -701,6 +701,12 @@ function load() {
                         if (items.some(it => !it || !String(it.label || "").trim())) errors.push(`${at} has an item with an empty label`);
                         if (new Set(items.map(it => it && it.label)).size !== items.length) errors.push(`${at} has duplicate item labels`);
                         if (e.acceptedOrders != null) errors.push(`${at} grades one order only: acceptedOrders is not allowed`);
+                        // M28-B8.3 — a long order is heard item after item, so
+                        // each item is one utterance: at most 30 Arabic words.
+                        if (e.listenAfter) items.forEach((it, i) => {
+                            const n = String((it && it.label) || "").trim().split(/\s+/).filter(w => /[\u0621-\u064A]/.test(w)).length;
+                            if (n > 30) errors.push(`${at} item[${i}] has ${n} words: an item heard after Check is at most 30`);
+                        });
                     }
                 }
                 // M28-B16 — an authored `label` exercise, and each of its

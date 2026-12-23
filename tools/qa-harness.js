@@ -1144,6 +1144,116 @@ async function main() {
         });
     }
 
+    // M28-B8.3 — b2-u6 (Argumentative Writing) stays completable under every
+    // emphasis, in its order (m28b8 §5.4): the position, reasons and examples,
+    // the other side, and the checkpoint (PR A). Every lesson check has 3
+    // questions (the checkpoint's 8); every teaching lesson has a read-along
+    // showing each learner at least three vowelled items; every cloze, build
+    // and order is heard after Check (listenAfter); the checkpoint's paragraph
+    // is over 30 words for each learner, so it is heard as a sequence (§6.3);
+    // verses are credited to Sahih International; no learner-facing text names
+    // a raw id, and nothing carries `fr`.
+    const B83_ORDER = ["b2-argument-position", "b2-argument-reasons", "b2-argument-other-side", "b2-argument-checkpoint"];
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B8.3 — every b2-u6 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u6" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const teaching = Ls.filter(L => L.id !== "b2-argument-checkpoint");
+                const thin = teaching.map(L => ({ id: L.id, n: L.steps.filter(s => s.type === "reading-practice").reduce((k, s) => k + filterByEmphasis(s.items).length, 0) })).filter(x => x.n < 3);
+                const unmarked = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").flatMap(s => s.items.filter(it => !/[\u064B-\u0652]/.test(it.arabic || "")).map(it => `${L.id}: ${String(it.arabic).slice(0, 30)}`)));
+                const forms = Ls.flatMap(L => L.steps.filter(s => s.type === "exercise").map(s => ({ L: L.id, e: Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {}) })));
+                const silent = forms.filter(f => ["cloze", "build", "order"].includes(f.e.kind) && f.e.listenAfter !== true).map(f => `${f.L} ${f.e.kind}`);
+                const words = t => t.trim().split(/\s+/).filter(w => /[\u0621-\u064A]/.test(w)).length;
+                const orders = forms.filter(f => f.e.kind === "order").map(f => ({ L: f.L, n: words(f.e.items.map(i => i.label).join(" ")) }));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (key === "fr") rawIds.push(`${at}: an fr field`);
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizzes = Ls.map(L => ({ id: L.id, n: (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length }));
+                const uncredited = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").flatMap(s => s.items
+                    .filter(it => /Qur'an \d+\b/.test(it.english || "") && !/Sahih International/.test(it.english)).map(it => `${L.id}: ${it.english.slice(0, 50)}`)));
+                const unit = CURRICULUM.units.find(u => u.id === "b2-u6");
+                return { emphasis: getEmphasis(), ids, thin, unmarked, silent, orders, rawIds, quizzes, uncredited, unitStatus: unit && unit.status, blurb: unit && unit.blurb };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            assert(info.ids.length >= B83_ORDER.length && B83_ORDER.every((id, i) => info.ids[i] === id),
+                `b2-u6 order is ${info.ids.join(", ")}, expected it to start ${B83_ORDER.join(", ")}`);
+            assert(info.unitStatus === "available" && !/In development/.test(info.blurb), `b2-u6 is "${info.unitStatus}", blurb "${String(info.blurb).slice(0, 60)}…"`);
+            const quizWant = { "b2-argument-checkpoint": 8 };
+            const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
+            assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
+            assert(info.thin.length === 0, `read-alongs with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.unmarked.length === 0, `read-along items without their vowels: ${info.unmarked.slice(0, 4).join(" | ")}`);
+            assert(info.silent.length === 0, `b2-u6 writing steps not heard after Check: ${info.silent.join(", ")}`);
+            assert(info.orders.length >= 1 && info.orders.every(o => o.n > 30), `the checkpoint's paragraph should be over 30 words for "${pref}": ${JSON.stringify(info.orders)}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            assert(info.uncredited.length === 0, `b2-u6 verse items without the Sahih International credit: ${info.uncredited.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b2-u6 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B8.3 §6.3 — a long `order` is heard as a sequence. The checkpoint's
+    // paragraph (over 30 words) is silent until Check; then, even after a wrong
+    // order, it offers the sequence control (not the plain one), and ▶ Play all
+    // plays each sentence in the right order. A short order (b1-writing-sequence)
+    // still gets the plain control: the M28-B15 check above.
+    await check("M28-B8.3 — the checkpoint's long paragraph is heard sentence by sentence, in the right order, once checked", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "general" })]]);
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        await page.evaluate(() => {
+            window.__said = [];
+            window.playArabicAudio = (src, o) => { window.__said.push(typeof src === "object" ? src.text : src); if (o && o.onend) o.onend(); return true; };
+            startCurriculumLesson("b2-argument-checkpoint");
+        });
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        const idx = await page.evaluate(() => activeLesson.steps.findIndex(s => s.type === "exercise" && s.exercise.kind === "order"));
+        assert(idx > 0, "no order step in b2-argument-checkpoint");
+        for (let i = 0; i < idx; i++) { await resolveGatedStep(page); await page.locator("#lessonNextBtn").click(); }
+        const target = await page.evaluate((n) => {
+            const s = activeLesson.steps[n].exercise;
+            return Object.assign({}, s, s.variants[getEmphasis()] || s.variants.both).items.map(x => x.label);
+        }, idx);
+        const before = await page.evaluate(() => document.querySelectorAll("#lessonStepBody .audio-control").length);
+        assert(before === 0, `${before} audio control(s) before Check: hearing the paragraph would give the order away`);
+        for (const label of target.slice().reverse()) {
+            await page.locator("#lessonStepBody .order-bank .order-tile").filter({ hasText: label }).first().click();
+        }
+        await page.locator("#lessonStepBody .exercise-check").click();
+        assert(await page.locator("#lessonStepBody .order-answer.wrong").count() === 1, "a reversed paragraph was not marked wrong");
+        const after = await page.evaluate(() => {
+            const body = document.getElementById("lessonStepBody");
+            return { seq: body.querySelectorAll(".audio-sequence").length, plain: body.querySelectorAll(".audio-control:not(.audio-sequence)").length,
+                parts: body.querySelectorAll(".audio-seq-part").length };
+        });
+        assert(after.seq === 1 && after.plain === 0 && after.parts === target.length,
+            `expected one sequence control with ${target.length} parts once checked, found ${JSON.stringify(after)}`);
+        await page.locator("#lessonStepBody .audio-sequence > .audio-btn").first().click();
+        const said = await page.evaluate(() => window.__said.slice());
+        assert(said.join("|") === target.join("|"), `Play all played ${JSON.stringify(said)}, expected the right order`);
+        assert(await page.locator("#lessonNextBtn").isEnabled(), "Next is not enabled once the paragraph is checked");
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) in the checkpoint's order — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B8.2 — in the lesson itself: the bulletin's first question shows the
     // sequence control and nothing of the bulletin; ▶ Play all plays the
     // learner's bulletin, every part in order; once answered, the transcript

@@ -2121,5 +2121,65 @@
       "gr:broadcast-structure",
       "gr:cause-contrast"
     ]
+  },
+  {
+    "id": "gr:argument-paragraph",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "A paragraph that argues (الْفِقْرَةُ الْحِجَاجِيَّةُ)",
+    "rule": "A position → what the writer thinks, said plainly, something a reader could disagree with: أَرَى أَنَّ… (I think that…; after أَنَّ, a noun in the accusative) or مِنَ الْأَفْضَلِ أَنْ… (it is better to…; after أَنْ, a present verb in the subjunctive). A position is not a fact, which can be checked (الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْبَيْتِ), and not a topic, which only names what the paragraph is about (الْمَشْيُ إِلَى الْمَدْرَسَةِ). Reasons → why the writer thinks so: لِأَنَّ + a sentence, بِسَبَبِ + a noun; counted with أَوَّلًا… ثَانِيًا…, and one more added with بِالْإِضَافَةِ إِلَى ذَلِكَ. An example → one case that shows a reason at work: مَثَلًا or عَلَى سَبِيلِ الْمِثَالِ. The other side → granted, then answered (صَحِيحٌ أَنَّ… لٰكِنَّ…). A conclusion → the position again, as the result of the reasons: لِذَلِكَ…. The topics here are everyday ones: the point is how an argument is built, not which side is right.",
+    "examples": [
+      "txt:arg-pos-1",
+      "txt:arg-pos-2",
+      "txt:arg-pos-3",
+      "txt:arg-rsn-1",
+      "txt:arg-ex-1",
+      "txt:arg-rsn-4",
+      "txt:arg-ex-2"
+    ],
+    "commonErrors": [
+      "Giving a fact as the position: الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْبَيْتِ can be checked, so no one argues about it. أَرَى أَنَّ الْمَشْيَ أَفْضَلُ is a view.",
+      "Giving only a topic: الْمَشْيُ إِلَى الْمَدْرَسَةِ names what the paragraph is about, and says nothing about it.",
+      "أَنْ after أَرَى: it is أَرَى أَنَّ + a noun in the accusative. أَنْ + a verb comes after مِنَ الْأَفْضَلِ.",
+      "A noun in the nominative after لِأَنَّ: it takes the accusative, like إِنَّ (لِأَنَّ الْمَدْرَسَةَ قَرِيبَةٌ)."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:fact-comment",
+      "gr:cause-contrast",
+      "gr:joining-sequence"
+    ]
+  },
+  {
+    "id": "gr:concession",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Granting a point, then answering it (الِاسْتِدْرَاكُ)",
+    "rule": "صَحِيحٌ أَنَّ…، لٰكِنَّ… → it is true that…, but…: the point after صَحِيحٌ أَنَّ is granted, and the writer's own view comes after لٰكِنَّ. لٰكِنَّ, like إِنَّ, takes a noun or a pronoun in the accusative (لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ, لٰكِنَّهُ مُفِيدٌ); before a verb, use the light لَكِنْ. عَلَى الرَّغْمِ مِنْ أَنَّ…، فَإِنَّ… → although…, …: the answer opens with فَإِنَّ, and its noun is in the accusative too. With a noun alone: عَلَى الرَّغْمِ مِنَ الْمَطَرِ, \"despite the rain\". قَدْ يَقُولُ بَعْضُهُمْ إِنَّ…، غَيْرَ أَنَّ… → some may say that…; however…: the other side is reported, then answered. غَيْرَ أَنَّ is a more formal لٰكِنَّ. A fair answer grants what is true in the other side, then shows why the position still stands.",
+    "examples": [
+      "txt:arg-con-1",
+      "txt:arg-con-2",
+      "txt:arg-con-3",
+      "txt:arg-con-4",
+      "txt:arg-con-5",
+      "txt:arg-con-6"
+    ],
+    "commonErrors": [
+      "The light لَكِنْ before a noun in the accusative: it is لٰكِنَّ that takes one (لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ).",
+      "Leaving out the فَـ: in standard written Arabic, the answer after عَلَى الرَّغْمِ مِنْ أَنَّ… opens with فَإِنَّ.",
+      "Taking the granted point for the writer's view: after صَحِيحٌ أَنَّ, the view comes after لٰكِنَّ.",
+      "Denying what is true instead of answering it: grant that the car is handy in the rain, then give the reason that still stands."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:argument-paragraph",
+      "gr:inna-sisters"
+    ]
   }
 ]
