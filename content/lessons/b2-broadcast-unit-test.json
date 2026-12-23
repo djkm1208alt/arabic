@@ -1,0 +1,732 @@
+{
+  "id": "b2-broadcast-unit-test",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-unit-test",
+  "title": "Unit Test — Broadcast & Extended Audio",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:broadcast-structure",
+    "gr:extended-listening",
+    "gr:speaker-stance",
+    "gr:listening-main-points",
+    "lex:brd-25",
+    "lex:brd-26",
+    "lex:brd-27",
+    "lex:brd-29",
+    "lex:brd-30",
+    "lex:brd-32",
+    "lex:brd-33",
+    "lex:brd-34",
+    "lex:brd-35",
+    "lex:nws-11",
+    "lex:nws-19",
+    "lex:wea-04",
+    "lex:peo-35",
+    "lex:tim-20",
+    "lex:ver-07"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What you can follow now",
+      "body": [
+        "A bulletin: the station, each item after its signpost, and the close. A report from the scene: each speaker named before their words, and أَضَافَ or أَضَافَتْ when they go on.",
+        "A programme: the plan first, then each part after its marker or its turn (وَالْآنَ إِلَى…). An interview: the question word tells you what the answer gives, and لِأَنَّ, بِسَبَبِ and لِذَلِكَ give the reasons.",
+        "A discussion: who is for and who against, how sure each one is (بِالتَّأْكِيدِ, رُبَّمَا), and the point granted before لٰكِنَّ.",
+        "This unit test has 12 questions, then an interview, a discussion, one more piece and a matching round. Two of the questions are on a bulletin you haven't heard. Nothing is locked and there is no pass mark: whatever you miss comes back in review."
+      ],
+      "previewSymbols": [
+        "نَشْرَة",
+        "ضَيْف",
+        "نِقَاش",
+        "رُبَّمَا"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "questions": [
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الظُّهْرِ.",
+            "اِفْتَتَحَتِ الْبَلَدِيَّةُ الْيَوْمَ سُوقًا لِلْكُتُبِ الْقَدِيمَةِ بِجَانِبِ الْجَامِعَةِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ قَلِيلٌ مَسَاءَ الْيَوْمِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "How many news items are in this bulletin?",
+          "options": [
+            {
+              "label": "Three: a book market, the university and the weather",
+              "correct": false
+            },
+            {
+              "label": "One: the weather",
+              "correct": false
+            },
+            {
+              "label": "Two: a book market and the weather",
+              "correct": true
+            }
+          ],
+          "explanation": "After the opening come two items: the council opened a market for old books beside the university, then وَفِي أَخْبَارِ الطَّقْسِ, the weather. The university is only where the market is.",
+          "_objectId": "gr:broadcast-structure",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الظُّهْرِ.",
+            "اِفْتَتَحَتِ الْبَلَدِيَّةُ الْيَوْمَ سُوقًا لِلْكُتُبِ الْقَدِيمَةِ بِجَانِبِ الْجَامِعَةِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ قَلِيلٌ مَسَاءَ الْيَوْمِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "When is rain expected, and how much?",
+          "options": [
+            {
+              "label": "This evening, and only a little",
+              "correct": true
+            },
+            {
+              "label": "Tomorrow, and heavy",
+              "correct": false
+            },
+            {
+              "label": "This morning, and only a little",
+              "correct": false
+            }
+          ],
+          "explanation": "يُتَوَقَّعُ مَطَرٌ قَلِيلٌ مَسَاءَ الْيَوْمِ: \"a little rain is expected this evening\". مَسَاءَ الْيَوْمِ is this evening.",
+          "_objectId": "lex:wea-04",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "قَالَ أَحَدُ الطُّلَّابِ إِنَّ الْمُسَابَقَةَ صَعْبَةٌ، وَأَضَافَ أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ.",
+          "translit": "qāla aḥadu ṭ-ṭullābi inna l-musābaqata ṣaʿbatun, wa-aḍāfa annahu sa-yushāriku fīhā s-sanata l-qādimata",
+          "transcript": true,
+          "prompt": "Who will take part next year?",
+          "options": [
+            {
+              "label": "A new speaker",
+              "correct": false
+            },
+            {
+              "label": "The student who said the competition is hard",
+              "correct": true
+            },
+            {
+              "label": "The reporter",
+              "correct": false
+            }
+          ],
+          "explanation": "أَضَافَ, with no new name, is the same student going on: أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ, \"that he will take part in it next year\".",
+          "_objectId": "lex:nws-11",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "ثَالِثًا، مَاذَا نَأْكُلُ فِي الصَّحْرَاءِ؟",
+          "translit": "thālithan, mādhā naʾkulu fī ṣ-ṣaḥrāʾi?",
+          "transcript": true,
+          "prompt": "Which part of the programme is starting?",
+          "options": [
+            {
+              "label": "The first",
+              "correct": false
+            },
+            {
+              "label": "The close",
+              "correct": false
+            },
+            {
+              "label": "The third",
+              "correct": true
+            }
+          ],
+          "explanation": "ثَالِثًا, \"third\", opens the third part, and the part opens with its question: what do we eat in the desert?",
+          "_objectId": "lex:brd-25",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "كَمْ سَاعَةً تَقْرَأُ كُلَّ يَوْمٍ؟",
+          "translit": "kam sāʿatan taqraʾu kulla yawmin?",
+          "transcript": true,
+          "prompt": "What will the answer to this question give?",
+          "options": [
+            {
+              "label": "A number: how many hours",
+              "correct": true
+            },
+            {
+              "label": "A place",
+              "correct": false
+            },
+            {
+              "label": "A reason",
+              "correct": false
+            }
+          ],
+          "explanation": "كَمْ asks how many: كَمْ سَاعَةً, \"how many hours\". The answer will give a number.",
+          "_objectId": "gr:listening-main-points",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "لَا نَلْعَبُ فِي الْحَدِيقَةِ الْيَوْمَ بِسَبَبِ الْمَطَرِ.",
+          "translit": "lā nalʿabu fī l-ḥadīqati l-yawma bi-sababi l-maṭari",
+          "transcript": true,
+          "prompt": "Why aren't they playing in the park today?",
+          "options": [
+            {
+              "label": "Because the park is closed",
+              "correct": false
+            },
+            {
+              "label": "Because of the rain",
+              "correct": true
+            },
+            {
+              "label": "Because of their homework",
+              "correct": false
+            }
+          ],
+          "explanation": "بِسَبَبِ الْمَطَرِ, \"because of the rain\": بِسَبَبِ comes before a noun, in the genitive.",
+          "_objectId": "lex:brd-27",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "أَنَا ضِدَّ الْوَاجِبِ الطَّوِيلِ فِي الْعُطْلَةِ.",
+          "translit": "anā ḍidda l-wājibi ṭ-ṭawīli fī l-ʿuṭlati",
+          "transcript": true,
+          "prompt": "What is the speaker against?",
+          "options": [
+            {
+              "label": "All homework",
+              "correct": false
+            },
+            {
+              "label": "The holidays",
+              "correct": false
+            },
+            {
+              "label": "Long homework in the holidays",
+              "correct": true
+            }
+          ],
+          "explanation": "أَنَا ضِدَّ الْوَاجِبِ الطَّوِيلِ فِي الْعُطْلَةِ: \"I am against long homework in the holidays\". Only long homework, and only in the holidays.",
+          "_objectId": "lex:brd-30",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "رُبَّمَا نَذْهَبُ إِلَى السُّوقِ مَسَاءً.",
+          "translit": "rubbamā nadhhabu ilā s-sūqi masāʾan",
+          "transcript": true,
+          "prompt": "Are they going to the market this evening?",
+          "options": [
+            {
+              "label": "Perhaps: the speaker isn't sure",
+              "correct": true
+            },
+            {
+              "label": "Yes, certainly",
+              "correct": false
+            },
+            {
+              "label": "No: they went this morning",
+              "correct": false
+            }
+          ],
+          "explanation": "رُبَّمَا, \"perhaps\": the speaker isn't sure. Certainly would be بِالتَّأْكِيدِ.",
+          "_objectId": "lex:brd-33",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "لَا شَكَّ أَنَّ هَذَا الْبَرْنَامَجَ مُهِمٌّ لِلطُّلَّابِ.",
+          "translit": "lā shakka anna hādhā l-barnāmaja muhimmun li-ṭ-ṭullābi",
+          "transcript": true,
+          "prompt": "What does the speaker say about the programme?",
+          "options": [
+            {
+              "label": "It may be important for students",
+              "correct": false
+            },
+            {
+              "label": "It is certainly important for students",
+              "correct": true
+            },
+            {
+              "label": "It isn't important",
+              "correct": false
+            }
+          ],
+          "explanation": "لَا شَكَّ أَنَّ…, \"there is no doubt that…\": the speaker is sure. \"It may be\" would be قَدْ يَكُونُ.",
+          "_objectId": "lex:brd-32",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "صَحِيحٌ أَنَّ الشَّاشَةَ سَهْلَةٌ، لٰكِنِّي أَقْرَأُ فِي كِتَابٍ وَرَقِيٍّ.",
+          "translit": "ṣaḥīḥun anna sh-shāshata sahlatun, lākinnī aqraʾu fī kitābin waraqiyyin",
+          "transcript": true,
+          "prompt": "What does the speaker do?",
+          "options": [
+            {
+              "label": "Reads on a screen, because it is easy",
+              "correct": false
+            },
+            {
+              "label": "Finds a paper book hard",
+              "correct": false
+            },
+            {
+              "label": "Reads a paper book, while granting that a screen is easy",
+              "correct": true
+            }
+          ],
+          "explanation": "صَحِيحٌ أَنَّ الشَّاشَةَ سَهْلَةٌ grants a point. The speaker's own choice comes after لٰكِنِّي: أَقْرَأُ فِي كِتَابٍ وَرَقِيٍّ, \"I read a paper book\".",
+          "_objectId": "gr:speaker-stance",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "لَا أُوَافِقُ عَلَى هَذَا الرَّأْيِ.",
+          "translit": "lā uwāfiqu ʿalā hādhā r-raʾyi",
+          "transcript": true,
+          "prompt": "Does the speaker agree?",
+          "options": [
+            {
+              "label": "No",
+              "correct": true
+            },
+            {
+              "label": "Yes",
+              "correct": false
+            },
+            {
+              "label": "Perhaps",
+              "correct": false
+            }
+          ],
+          "explanation": "لَا أُوَافِقُ, \"I don't agree\": one short لَا turns أُوَافِقُ, \"I agree\", into its opposite.",
+          "_objectId": "lex:brd-29",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "يَقُولُ بَعْضُ النَّاسِ إِنَّ الْبَرْنَامَجَ طَوِيلٌ.",
+            "لٰكِنِّي لَا أُوَافِقُ: هُوَ سَاعَةٌ وَاحِدَةٌ فَقَطْ."
+          ],
+          "transcript": true,
+          "prompt": "What does the speaker think of the programme?",
+          "options": [
+            {
+              "label": "It is long",
+              "correct": false
+            },
+            {
+              "label": "It isn't long: it is only one hour",
+              "correct": true
+            },
+            {
+              "label": "It is one hour, and that is too long",
+              "correct": false
+            }
+          ],
+          "explanation": "يَقُولُ بَعْضُ النَّاسِ إِنَّ…, \"some people say that…\", reports a view. Then لٰكِنِّي لَا أُوَافِقُ: for the speaker, it is only one hour.",
+          "_objectId": "gr:speaker-stance",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "An interview",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:nws-19"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:nws-19"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "What does the director say about entry?",
+            "options": [
+              {
+                "label": "It is free on Saturday only",
+                "correct": false
+              },
+              {
+                "label": "It is free, for all children",
+                "correct": true
+              },
+              {
+                "label": "Children pay a little",
+                "correct": false
+              }
+            ],
+            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ: \"is entry free? Yes, entry is free for all children\". Saturday is when the reading lessons bring more children."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:tim-20"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُعَلِّمُ حَلْقَةِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى تَكُونُ الْحَلْقَةُ؟ تَكُونُ كُلَّ يَوْمٍ بَعْدَ صَلَاةِ الْعَصْرِ، وَهِيَ سَاعَةٌ وَاحِدَةٌ.",
+              "كَيْفَ يَحْفَظُ الْأَطْفَالُ؟ يَسْمَعُ كُلُّ طِفْلٍ الْقِرَاءَةَ الصَّحِيحَةَ أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ مَعَ عَائِلَتِهِ.",
+              "لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ.",
+              "كَمْ طَالِبًا فِي الْحَلْقَةِ؟ فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "When is the circle, and how long is it?",
+            "options": [
+              {
+                "label": "Every Friday after the noon prayer, for one hour",
+                "correct": false
+              },
+              {
+                "label": "Every day after the ʿaṣr prayer, for two hours",
+                "correct": false
+              },
+              {
+                "label": "Every day after the ʿaṣr prayer, for one hour",
+                "correct": true
+              }
+            ],
+            "explanation": "مَتَى تَكُونُ الْحَلْقَةُ؟ تَكُونُ كُلَّ يَوْمٍ بَعْدَ صَلَاةِ الْعَصْرِ، وَهِيَ سَاعَةٌ وَاحِدَةٌ: \"every day after the ʿaṣr prayer, and it lasts one hour\"."
+          },
+          "both": {
+            "objectIds": [
+              "lex:nws-19"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
+              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "What does the director say about entry?",
+            "options": [
+              {
+                "label": "It is free on Saturday only",
+                "correct": false
+              },
+              {
+                "label": "It is free, for all children",
+                "correct": true
+              },
+              {
+                "label": "Children pay a little",
+                "correct": false
+              }
+            ],
+            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ: \"is entry free? Yes, entry is free for all children\". Saturday is when the reading lessons bring more children."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "A discussion",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:brd-29"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-29"
+            ],
+            "audioParts": [
+              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ.",
+              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ.",
+              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ.",
+              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
+              "يَا سَامِي، هَلْ تُوَافِقُ الْآنَ؟ نَعَمْ، أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who changes their view by the end?",
+            "options": [
+              {
+                "label": "Maryam: at first she is for homework, then against it",
+                "correct": false
+              },
+              {
+                "label": "No one changes",
+                "correct": false
+              },
+              {
+                "label": "Sami: at first he doesn't agree, then he agrees to twenty minutes",
+                "correct": true
+              }
+            ],
+            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for homework throughout, and only offers a shorter one."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-29"
+            ],
+            "audioParts": [
+              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ نُعَلِّمُ الْأَطْفَالَ فِي حَلْقَةِ الْقُرْآنِ بِالْعَرَبِيَّةِ فَقَطْ؟ مَعَنَا خَالِدٌ، وَهُوَ مُعَلِّمُ الْحَلْقَةِ، وَفَاطِمَةُ، وَهِيَ أُمٌّ لِطِفْلَيْنِ.",
+              "يَا خَالِدُ، مَا رَأْيُكَ؟ أَنَا مَعَ الْعَرَبِيَّةِ فَقَطْ. لَا شَكَّ أَنَّ الْأَطْفَالَ يَتَعَلَّمُونَ اللُّغَةَ إِذَا سَمِعُوهَا كُلَّ يَوْمٍ.",
+              "وَأَنْتِ يَا فَاطِمَةُ، هَلْ تُوَافِقِينَ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْعَرَبِيَّةَ مُهِمَّةٌ، لَكِنْ يَجِبُ أَنْ يَفْهَمَ الْأَطْفَالُ مَا يَقْرَؤُونَ.",
+              "يَا خَالِدُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ نَشْرَحُ الْكَلِمَاتِ الصَّعْبَةَ بِلُغَةِ الْأَطْفَالِ، وَالدَّرْسُ كُلُّهُ بِالْعَرَبِيَّةِ.",
+              "يَا فَاطِمَةُ، هَلْ تُوَافِقِينَ الْآنَ؟ نَعَمْ، بِالتَّأْكِيدِ، هَذَا حَلٌّ جَيِّدٌ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who changes their view by the end?",
+            "options": [
+              {
+                "label": "Fatima: at first she doesn't agree, then she agrees",
+                "correct": true
+              },
+              {
+                "label": "Khalid: at first he is for Arabic only, then against it",
+                "correct": false
+              },
+              {
+                "label": "No one changes",
+                "correct": false
+              }
+            ],
+            "explanation": "Fatima begins with لَا أُوَافِقُ and ends with نَعَمْ، بِالتَّأْكِيدِ، هَذَا حَلٌّ جَيِّدٌ. Khalid keeps the lesson in Arabic, and only offers to explain the difficult words in the children's language."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-29"
+            ],
+            "audioParts": [
+              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ.",
+              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ.",
+              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ.",
+              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
+              "يَا سَامِي، هَلْ تُوَافِقُ الْآنَ؟ نَعَمْ، أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+            ],
+            "transcript": true,
+            "prompt": "Who changes their view by the end?",
+            "options": [
+              {
+                "label": "Maryam: at first she is for homework, then against it",
+                "correct": false
+              },
+              {
+                "label": "No one changes",
+                "correct": false
+              },
+              {
+                "label": "Sami: at first he doesn't agree, then he agrees to twenty minutes",
+                "correct": true
+              }
+            ],
+            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for homework throughout, and only offers a shorter one."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One more piece",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:peo-35"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:peo-35"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
+              "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
+              "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
+              "شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ."
+            ],
+            "transcript": true,
+            "prompt": "Who is Layla?",
+            "options": [
+              {
+                "label": "A resident of the neighbourhood",
+                "correct": true
+              },
+              {
+                "label": "The programme's host",
+                "correct": false
+              },
+              {
+                "label": "A teacher at the school",
+                "correct": false
+              }
+            ],
+            "explanation": "مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ: \"with us is Layla, one of the neighbourhood's residents\" (سُكَّان, the plural of سَاكِن). The host is the one who asks her: يَا لَيْلَى، مَا رَأْيُكِ؟"
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:ver-07"
+            ],
+            "audioText": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَئِكَ كَانَ عَنْهُ مَسْئُولًا",
+            "translit": "wa-lā taqfu mā laysa laka bihi ʿilmun inna s-samʿa wa-l-baṣara wa-l-fuʾāda kullu ulāʾika kāna ʿanhu masʾūlan",
+            "transcript": true,
+            "prompt": "Which three does the verse name?",
+            "options": [
+              {
+                "label": "The hearing, the sight and the tongue",
+                "correct": false
+              },
+              {
+                "label": "The hearing, the sight and the heart",
+                "correct": true
+              },
+              {
+                "label": "The sight, the heart and the hand",
+                "correct": false
+              }
+            ],
+            "explanation": "إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ: \"Indeed, the hearing, the sight and the heart\" (Qur'an 17:36, Sahih International). السَّمْع is the maṣdar of سَمِعَ."
+          },
+          "both": {
+            "objectIds": [
+              "lex:ver-07"
+            ],
+            "audioText": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَئِكَ كَانَ عَنْهُ مَسْئُولًا",
+            "translit": "wa-lā taqfu mā laysa laka bihi ʿilmun inna s-samʿa wa-l-baṣara wa-l-fuʾāda kullu ulāʾika kāna ʿanhu masʾūlan",
+            "transcript": true,
+            "prompt": "Which three does the verse name?",
+            "options": [
+              {
+                "label": "The hearing, the sight and the tongue",
+                "correct": false
+              },
+              {
+                "label": "The hearing, the sight and the heart",
+                "correct": true
+              },
+              {
+                "label": "The sight, the heart and the hand",
+                "correct": false
+              }
+            ],
+            "explanation": "إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ: \"Indeed, the hearing, the sight and the heart\" (Qur'an 17:36, Sahih International). السَّمْع is the maṣdar of سَمِعَ."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What does it tell you?",
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:speaker-stance"
+        ],
+        "prompt": "Tap each line to hear it, then match it to what it tells you.",
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "ضَيْفُنَا الْيَوْمَ",
+                "b": "the host brings in the guest",
+                "objectId": "lex:brd-26"
+              },
+              {
+                "a": "وَالْآنَ إِلَى النِّقَاشِ",
+                "b": "the discussion begins",
+                "objectId": "lex:brd-35"
+              },
+              {
+                "a": "لَا شَكَّ أَنَّ",
+                "b": "the speaker is sure",
+                "objectId": "lex:brd-32"
+              },
+              {
+                "a": "قَدْ يَكُونُ",
+                "b": "the speaker isn't sure",
+                "objectId": "lex:brd-34"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "ضَيْفُنَا الْيَوْمَ",
+                "b": "the host brings in the guest",
+                "objectId": "lex:brd-26"
+              },
+              {
+                "a": "وَالْآنَ إِلَى النِّقَاشِ",
+                "b": "the discussion begins",
+                "objectId": "lex:brd-35"
+              },
+              {
+                "a": "لَا شَكَّ أَنَّ",
+                "b": "the speaker is sure",
+                "objectId": "lex:brd-32"
+              },
+              {
+                "a": "قَدْ يَكُونُ",
+                "b": "the speaker isn't sure",
+                "objectId": "lex:brd-34"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "ضَيْفُنَا الْيَوْمَ",
+                "b": "the host brings in the guest",
+                "objectId": "lex:brd-26"
+              },
+              {
+                "a": "وَالْآنَ إِلَى النِّقَاشِ",
+                "b": "the discussion begins",
+                "objectId": "lex:brd-35"
+              },
+              {
+                "a": "لَا شَكَّ أَنَّ",
+                "b": "the speaker is sure",
+                "objectId": "lex:brd-32"
+              },
+              {
+                "a": "قَدْ يَكُونُ",
+                "b": "the speaker isn't sure",
+                "objectId": "lex:brd-34"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit test done",
+      "message": "Bulletins, reports, programmes, interviews and discussions: you can follow a whole broadcast, tell who is speaking and what each one thinks. Anything you missed comes back in review.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

@@ -200,5 +200,15 @@
     "id": "st:fact-opinion",
     "terms": ["fact", "opinion", "fact or opinion", "bias", "comment"],
     "targets": ["gr:fact-comment"]
+  },
+  {
+    "id": "st:broadcast",
+    "terms": ["broadcast", "radio", "news bulletin", "podcast", "documentary", "interview"],
+    "targets": ["gr:broadcast-structure", "gr:extended-listening", "b2-broadcast-bulletin"]
+  },
+  {
+    "id": "st:stance",
+    "terms": ["discussion", "agree", "disagree", "point of view", "stance"],
+    "targets": ["gr:speaker-stance"]
   }
 ]

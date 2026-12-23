@@ -1059,15 +1059,18 @@ async function main() {
 
     // M28-B8.2 — b2-u5 (Broadcast & Extended Audio) stays completable under
     // every emphasis, in its order (m28b8 §5.4): the bulletin, the report from
-    // the scene, the narrated programme and the checkpoint (PR A). Every lesson
-    // check has 3 questions (the checkpoint's 8); every lesson but the
-    // checkpoint ends with a read-along showing each learner at least three
-    // vowelled items; every listening question (audioText or audioParts, under
+    // the scene, the narrated programme and the checkpoint (PR A); the long
+    // interview, the discussion, the whole programme and the unit test (PR B).
+    // Every lesson check has 3 questions (the checkpoint's 8, the unit test's
+    // 12); every lesson but the checkpoint and the unit test ends with a
+    // read-along showing each learner at least three vowelled items; the whole
+    // programme plays 6 parts for each learner and has its listen-repeat line; every listening question (audioText or audioParts, under
     // the learner's track) carries `transcript`, and none shows what it plays
     // as its prompt; each lesson has a piece heard whole (audioParts) for each
     // learner; verses are credited to Sahih International; no learner-facing
     // text names a raw id.
-    const B82_ORDER = ["b2-broadcast-bulletin", "b2-broadcast-report", "b2-broadcast-narrated", "b2-broadcast-checkpoint"];
+    const B82_ORDER = ["b2-broadcast-bulletin", "b2-broadcast-report", "b2-broadcast-narrated", "b2-broadcast-checkpoint",
+        "b2-broadcast-interview", "b2-broadcast-discussion", "b2-broadcast-whole-programme", "b2-broadcast-unit-test"];
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B8.2 — every b2-u5 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
@@ -1079,7 +1082,7 @@ async function main() {
                 const Ls = ids.map(id => lessons[id]).filter(Boolean);
                 const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
                 const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
-                const EXAMS = ["b2-broadcast-checkpoint"];
+                const EXAMS = ["b2-broadcast-checkpoint", "b2-broadcast-unit-test"];
                 const noReading = Ls.filter(L => !EXAMS.includes(L.id) && L.steps[L.steps.length - 3].type !== "reading-practice").map(L => L.id);   // reading, quiz, complete
                 const unmarked = reading.flatMap(({ id, s }) => s.items.filter(it => !/[\u064B-\u0652]/.test(it.arabic || "")).map(it => `${id}: ${String(it.arabic).slice(0, 30)}`));
                 const flat = x => String(x || "").replace(/[\u064B-\u0652\u0670\s.،؟!]/g, "");
@@ -1107,18 +1110,23 @@ async function main() {
                 const uncredited = reading.flatMap(({ id, s }) => s.items
                     .filter(it => /Qur'an \d+\b/.test(it.english || "") && !/Sahih International/.test(it.english))
                     .map(it => `${id}: ${it.english.slice(0, 50)}`));
-                return { emphasis: getEmphasis(), ids, thin, noReading, unmarked, heard: heard.length, noTranscript, shown, whole, rawIds, quizzes, uncredited };
+                const prog = lessons["b2-broadcast-whole-programme"];
+                const six = heard.filter(m => m.L === "b2-broadcast-whole-programme" && (m.q.audioParts || []).length === 6).length;
+                const repeat = prog ? prog.steps.filter(s => s.type === "listen-repeat" && s.word && /[\u064B-\u0652]/.test(s.word.arabic || "")).length : 0;
+                return { emphasis: getEmphasis(), ids, thin, noReading, unmarked, heard: heard.length, noTranscript, shown, whole, rawIds, quizzes, uncredited, six, repeat };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
             assert(info.ids.length === B82_ORDER.length && info.ids.every((id, i) => B82_ORDER[i] === id),
                 `b2-u5 order is ${info.ids.join(", ")}, expected ${B82_ORDER.join(", ")}`);
-            const quizWant = { "b2-broadcast-checkpoint": 8 };
+            assert(info.six >= 1, `the whole programme has no 6-part question for "${pref}"`);
+            assert(info.repeat === 1, `the whole programme has ${info.repeat} listen-repeat step(s), expected 1`);
+            const quizWant = { "b2-broadcast-checkpoint": 8, "b2-broadcast-unit-test": 12 };
             const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
             assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
             assert(info.noReading.length === 0, `b2-u5 lessons with no read-along: ${info.noReading.join(", ")}`);
             assert(info.thin.length === 0, `read-alongs with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.unmarked.length === 0, `read-along items without their vowels: ${info.unmarked.slice(0, 4).join(" | ")}`);
-            assert(info.heard >= 25, `expected at least 25 listening questions in b2-u5, found ${info.heard}`);
+            assert(info.heard >= 60, `expected at least 60 listening questions in b2-u5, found ${info.heard}`);
             assert(info.noTranscript.length === 0, `b2-u5 listening questions without transcript: ${info.noTranscript.join(", ")}`);
             assert(info.shown.length === 0, `b2-u5 listening questions that show what they play before it is heard: ${info.shown.join(", ")}`);
             assert(info.whole.every(x => x.n >= 1), `b2-u5 lessons with no piece heard whole for "${pref}": ${JSON.stringify(info.whole.filter(x => x.n < 1))}`);
@@ -4734,6 +4742,10 @@ async function main() {
             ["بيت", "words", "house", "بَيْت"],
             ["بَيْت", "words", "house", "بَيْت"],
             ["posession", "lessons", "Possession — “X of Y”"],          // one-letter typo
+            ["radio", "lessons", "A News Bulletin"],                     // M28-B8.2: st:broadcast
+            ["interview", "lessons", "A Long Interview"],
+            ["discussion", "lessons", "A Discussion: Who Thinks What"],  // st:stance
+            ["agree", "grammar", "What the speaker thinks (مَوْقِفُ الْمُتَكَلِّمِ)"],
         ];
         const fail = [];
         for (const [q, group, want, ar] of table) {

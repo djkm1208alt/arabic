@@ -54,16 +54,15 @@ scope doc already exists or is expected first.
 
 ## What is built, and where scope stops (as of 2026-12-23)
 
-- **Built:** A0, A1, A2 and B1 in full, B2 units 1–4, and `b2-u5`'s
-  first 4 lessons: 27 units and 152 lessons. `b2-u5`'s lessons 5–8 come
-  next (M28-B8.2 PR B). `b2-u6` and all of C1–C2 are planned, with no
-  lessons. `content/curriculum.json` is the source of truth: count the
-  lessons with `status: "available"`.
+- **Built:** A0, A1, A2 and B1 in full, and B2 units 1–5: 27 units and
+  156 lessons. `b2-u6` comes next (M28-B8.3). It and all of C1–C2 are
+  planned, with no lessons. `content/curriculum.json` is the source of
+  truth: count the lessons with `status: "available"`.
 - **M29's completeness gate** is the interface plus the lessons built when
   a language is released. Lessons built later, planned units and the M25+
   tutor's text are later batches, which carry every live language
   (`m29_learners_language_scope.md` §1.2, §4.9). Arabic immersion today
-  covers B1 to B2 unit 4.
+  covers B1 to B2 unit 5 (later B2 units join as they are built, §1.2).
 - **Not in the static spine:** early adaptive speaking and listening loops,
   conversation, and sentence-level writing feedback at A1–A2. They belong
   to the M25+ AI tutor layer.

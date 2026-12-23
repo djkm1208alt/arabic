@@ -2091,5 +2091,35 @@
       "gr:listening-main-points",
       "gr:broadcast-structure"
     ]
+  },
+  {
+    "id": "gr:speaker-stance",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "What the speaker thinks (مَوْقِفُ الْمُتَكَلِّمِ)",
+    "rule": "For or against → أُوَافِقُ (I agree) and لَا أُوَافِقُ (I don't agree); أَنَا مَعَ الْوَاجِبِ (I'm for homework) and أَنَا ضِدَّ الْوَاجِبِ (I'm against homework). How sure → sure: بِالتَّأْكِيدِ (certainly) and لَا شَكَّ أَنَّ… (there is no doubt that…, with the لَا that denies a whole kind). Not sure: رُبَّمَا (perhaps), and قَدْ before a present verb (قَدْ يَكُونُ, \"it may be\"). Granting a point → صَحِيحٌ أَنَّ…، لٰكِنَّ… (it is true that…, but…): the speaker grants the first part, and their own view comes after لٰكِنَّ (before a verb, the light لَكِنْ). The other side → يَقُولُ بَعْضُ النَّاسِ إِنَّ… (some people say that…) reports a view; it is not the speaker's own. Who is speaking → in a discussion the host names each guest before they speak: يَا مَرْيَمُ، مَا رَأْيُكِ؟ The ـكِ of رَأْيُكِ is said to a woman, the ـكَ of رَأْيُكَ to a man.",
+    "examples": [
+      "txt:brd-hw-2",
+      "txt:brd-hw-3",
+      "txt:brd-hw-4",
+      "txt:brd-hw-5",
+      "txt:brd-arabic-2",
+      "txt:brd-arabic-3",
+      "txt:brd-eve-5"
+    ],
+    "commonErrors": [
+      "Taking a reported view for the speaker's own: after يَقُولُ بَعْضُ النَّاسِ إِنَّ…, listen for what comes next (لٰكِنِّي لَا أُوَافِقُ).",
+      "Hearing رُبَّمَا as a yes: it is \"perhaps\", and قَدْ يَكُونُ is \"it may be\".",
+      "Missing the لَا of لَا أُوَافِقُ: one short word turns agreeing into disagreeing.",
+      "Taking the point after صَحِيحٌ أَنَّ for the speaker's view: it is only granted, and the view comes after لٰكِنَّ."
+    ],
+    "skills": [
+      "listening",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:broadcast-structure",
+      "gr:cause-contrast"
+    ]
   }
 ]
