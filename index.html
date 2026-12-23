@@ -13524,7 +13524,13 @@ function renderMCQ(container, cfg, onDone) {
     // renders LTR with its Arabic isolated, so one question never mixes
     // directions. Otherwise Arabic labels stay RTL, as before.
     const mixedSet = cfg.options.some(o => AR_LETTER_RE.test(o.label || "") && LATIN_LETTER_RE.test(o.label || ""));
-    cfg.options.forEach(opt => {
+    // Options show in a random order, shuffled from a copy once per render,
+    // so the right answer is not always where it was written (most lessons
+    // write it first). The lesson data keeps its order; grading reads each
+    // option's own `correct`. A caller that needs the written order passes
+    // `fixedOrder: true`.
+    const shown = cfg.fixedOrder ? cfg.options.slice() : shuffleArray(cfg.options);
+    shown.forEach(opt => {
         const btn = document.createElement("button");
         const isArabicOpt = cfg.arabicOptions || (!mixedSet && isArabicText(opt.label));
         btn.className = "quiz-opt" + (isArabicOpt ? " quiz-opt-ar" : "");
