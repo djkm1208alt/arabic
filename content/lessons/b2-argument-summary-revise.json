@@ -1,0 +1,410 @@
+{
+  "id": "b2-argument-summary-revise",
+  "unitId": "b2-u6",
+  "curriculumLessonId": "b2-argument-summary-revise",
+  "title": "A Summary, and Checking Your Own Writing",
+  "level": "B2",
+  "skills": [
+    "writing",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:argument-paragraph",
+    "lex:arg-31",
+    "lex:arg-32",
+    "gr:inna-sisters",
+    "gr:kana",
+    "gr:case-system",
+    "gr:naat",
+    "gr:mudari-mood",
+    "txt:arg-sum-g1",
+    "txt:arg-sum-g2",
+    "txt:arg-sum-g-ex",
+    "txt:arg-sum-q1",
+    "txt:arg-sum-q2",
+    "txt:arg-sum-q-ex"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "A summary keeps the argument",
+      "body": [
+        "A summary (مُلَخَّص) gives an article's argument in two sentences. It keeps the position and the reasons, and leaves out the examples and the quotations.",
+        "The first sentence gives the position, reported: يَرَى الْكَاتِبُ أَنَّ… (\"the writer thinks that…\"). The second gives the reasons: وَيَقُولُ إِنَّ…، وَإِنَّ…. After قَالَ and يَقُولُ, it is إِنَّ, as in the news.",
+        "The articles are from Reading the News, lesson 6 (Following an Article's Argument): \"The paper book or the screen?\" and \"The children's class after maghrib?\".",
+        "Then check your own writing, one slip (خَطَأ) at a time. After إِنَّ or أَنَّ, the noun is in the accusative. After كَانَ, the predicate is in the accusative. A verb's object is in the accusative. A diptote after a preposition takes a fatḥa: عَنْ فَوَائِدَ كَثِيرَةٍ. An adjective agrees with its noun. After أَنْ, a present verb ends in a fatḥa."
+      ],
+      "previewSymbols": [
+        "مُلَخَّص",
+        "يَرَى الْكَاتِبُ أَنَّ",
+        "خَطَأ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "reading-practice",
+      "title": "Two summaries",
+      "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself. What does each summary keep, and what does it leave out?",
+      "items": [
+        {
+          "arabic": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ مِنَ الشَّاشَةِ.",
+          "translit": "yarā l-kātibu anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati mina sh-shāshati",
+          "english": "The writer thinks the paper book is better for study than the screen. (the summary: the position)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَيَقُولُ إِنَّ الْقِرَاءَةَ عَلَى الْوَرَقِ لَا تُتْعِبُ الْعَيْنَيْنِ، وَإِنَّ الْكِتَابَ الْوَرَقِيَّ لَا يَحْتَاجُ إِلَى كَهْرَبَاءَ.",
+          "translit": "wa-yaqūlu inna l-qirāʾata ʿalā l-waraqi lā tutʿibu l-ʿaynayni, wa-inna l-kitāba l-waraqiyya lā yaḥtāju ilā kahrabāʾa",
+          "english": "He says that reading on paper does not tire the eyes, and that a paper book needs no electricity. (the summary: the reasons)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَثَلًا، يَقْرَأُ أَخِي كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ.",
+          "translit": "mathalan, yaqraʾu akhī kulla masāʾin sāʿatayni fī kitābin waraqiyyin",
+          "english": "For example, my brother reads a paper book for two hours every evening. (from the article: an example, which the summary leaves out)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "يَرَى الْكَاتِبُ أَنَّ الْأَفْضَلَ أَنْ يَكُونَ دَرْسُ الْأَطْفَالِ بَعْدَ صَلَاةِ الْمَغْرِبِ.",
+          "translit": "yarā l-kātibu anna l-afḍala an yakūna darsu l-aṭfāli baʿda ṣalāti l-maghribi",
+          "english": "The writer thinks it would be better to hold the children's class after the maghrib prayer. (the summary: the position)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَيَقُولُ إِنَّ كَثِيرًا مِنَ الْأَطْفَالِ يَرْجِعُونَ مِنَ الْمَدْرَسَةِ مُتَأَخِّرِينَ، وَإِنَّ الْآبَاءَ يُصَلُّونَ الْمَغْرِبَ فِي الْمَسْجِدِ.",
+          "translit": "wa-yaqūlu inna kathīran mina l-aṭfāli yarjiʿūna mina l-madrasati mutaʾakhkhirīna, wa-inna l-ābāʾa yuṣallūna l-maghriba fī l-masjidi",
+          "english": "He says that many children come back from school late, and that the fathers pray maghrib at the mosque. (the summary: the reasons)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "مَثَلًا، يَصِلُ ابْنِي إِلَى الْمَسْجِدِ كُلَّ يَوْمٍ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ.",
+          "translit": "mathalan, yaṣilu bnī ilā l-masjidi kulla yawmin baʿda an yabdaʾa d-darsu",
+          "english": "For example, my son reaches the mosque every day after the class has begun. (from the article: an example, which the summary leaves out)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "The best summary",
+      "exercise": {
+        "kind": "choice",
+        "skill": "writing",
+        "objectIds": [
+          "lex:arg-32"
+        ],
+        "prompt": "Read, then choose.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:arg-32"
+            ],
+            "prompt": "The article \"The paper book or the screen?\": which sentence sums it up best?",
+            "options": [
+              {
+                "label": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ.",
+                "correct": true
+              },
+              {
+                "label": "يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ.",
+                "correct": false
+              },
+              {
+                "label": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many students read on screens is only where the article starts.",
+            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ"
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:arg-32"
+            ],
+            "prompt": "The article \"The children's class after maghrib?\": which sentence sums it up best?",
+            "options": [
+              {
+                "label": "يَرَى الْكَاتِبُ أَنَّ الْأَفْضَلَ أَنْ يَكُونَ الدَّرْسُ بَعْدَ الْمَغْرِبِ، لِأَنَّ كَثِيرًا مِنَ الْأَطْفَالِ يَرْجِعُونَ مُتَأَخِّرِينَ.",
+                "correct": true
+              },
+              {
+                "label": "يَصِلُ ابْنُ الْكَاتِبِ إِلَى الْمَسْجِدِ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ.",
+                "correct": false
+              },
+              {
+                "label": "يُقَامُ الدَّرْسُ الْآنَ بَعْدَ الْعَصْرِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "The best summary keeps the position and a reason. The writer's son is an example, and the class's time now is only where the article starts.",
+            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْأَفْضَلَ أَنْ يَكُونَ الدَّرْسُ بَعْدَ الْمَغْرِبِ، لِأَنَّ كَثِيرًا مِنَ الْأَطْفَالِ يَرْجِعُونَ مُتَأَخِّرِينَ، يَصِلُ ابْنُ الْكَاتِبِ إِلَى الْمَسْجِدِ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ، يُقَامُ الدَّرْسُ الْآنَ بَعْدَ الْعَصْرِ"
+          },
+          "both": {
+            "objectIds": [
+              "gr:argument-paragraph"
+            ],
+            "prompt": "The article \"The paper book or the screen?\": which sentence sums it up best?",
+            "options": [
+              {
+                "label": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ.",
+                "correct": true
+              },
+              {
+                "label": "يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ.",
+                "correct": false
+              },
+              {
+                "label": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many students read on screens is only where the article starts.",
+            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Find the slip",
+      "exercise": {
+        "kind": "choice",
+        "skill": "writing",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "Read, then choose.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:inna-sisters"
+            ],
+            "arabicPrompt": "أَرَى أَنَّ الْمَكْتَبَةُ مُفِيدَةٌ لِلطُّلَّابِ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "أَرَى أَنَّ الْمَكْتَبَةَ مُفِيدَةٌ لِلطُّلَّابِ.",
+                "correct": true
+              },
+              {
+                "label": "أَرَى أَنَّ الْمَكْتَبَةَ مُفِيدَةً لِلطُّلَّابِ.",
+                "correct": false
+              },
+              {
+                "label": "أَرَى أَنَّ الْمَكْتَبَةِ مُفِيدَةٌ لِلطُّلَّابِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "After أَنَّ, the noun is in the accusative: الْمَكْتَبَةَ. Its predicate, مُفِيدَةٌ, stays in the nominative.",
+            "audioText": "أَرَى أَنَّ الْمَكْتَبَةُ مُفِيدَةٌ لِلطُّلَّابِ."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:kana"
+            ],
+            "arabicPrompt": "كَانَتِ الْحَلْقَةُ طَوِيلَةٌ أَمْسِ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "كَانَتِ الْحَلْقَةُ طَوِيلَةً أَمْسِ.",
+                "correct": true
+              },
+              {
+                "label": "كَانَتِ الْحَلْقَةَ طَوِيلَةً أَمْسِ.",
+                "correct": false
+              },
+              {
+                "label": "كَانَتِ الْحَلْقَةِ طَوِيلَةٌ أَمْسِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "After كَانَ, the predicate is in the accusative: طَوِيلَةً. Its subject, الْحَلْقَةُ, stays in the nominative.",
+            "audioText": "كَانَتِ الْحَلْقَةُ طَوِيلَةٌ أَمْسِ."
+          },
+          "both": {
+            "objectIds": [
+              "gr:case-system"
+            ],
+            "arabicPrompt": "قَرَأَ الطُّلَّابُ الْمَقَالُ أَمْسِ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "قَرَأَ الطُّلَّابُ الْمَقَالَ أَمْسِ.",
+                "correct": true
+              },
+              {
+                "label": "قَرَأَ الطُّلَّابَ الْمَقَالَ أَمْسِ.",
+                "correct": false
+              },
+              {
+                "label": "قَرَأَ الطُّلَّابِ الْمَقَالُ أَمْسِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "The verb's object is in the accusative: الْمَقَالَ. The doer, الطُّلَّابُ, stays in the nominative.",
+            "audioText": "قَرَأَ الطُّلَّابُ الْمَقَالُ أَمْسِ."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Find another slip",
+      "exercise": {
+        "kind": "choice",
+        "skill": "writing",
+        "objectIds": [
+          "gr:case-system"
+        ],
+        "prompt": "Read, then choose.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:case-system"
+            ],
+            "arabicPrompt": "قَرَأْتُ عَنْ فَوَائِدٍ كَثِيرَةٍ لِلْمَشْيِ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "قَرَأْتُ عَنْ فَوَائِدَ كَثِيرَةٍ لِلْمَشْيِ.",
+                "correct": true
+              },
+              {
+                "label": "قَرَأْتُ عَنْ فَوَائِدَ كَثِيرَةً لِلْمَشْيِ.",
+                "correct": false
+              },
+              {
+                "label": "قَرَأْتُ عَنْ فَوَائِدُ كَثِيرَةٍ لِلْمَشْيِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "فَوَائِد is a diptote: after عَنْ it takes a fatḥa, with no tanwīn. Its adjective, كَثِيرَةٍ, is in the genitive.",
+            "audioText": "قَرَأْتُ عَنْ فَوَائِدٍ كَثِيرَةٍ لِلْمَشْيِ."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:naat"
+            ],
+            "arabicPrompt": "فِي الْمَسْجِدِ مَكْتَبَةٌ صَغِيرٌ لِلْأَطْفَالِ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "فِي الْمَسْجِدِ مَكْتَبَةٌ صَغِيرَةٌ لِلْأَطْفَالِ.",
+                "correct": true
+              },
+              {
+                "label": "فِي الْمَسْجِدِ مَكْتَبَةٌ الصَّغِيرَةِ لِلْأَطْفَالِ.",
+                "correct": false
+              },
+              {
+                "label": "فِي الْمَسْجِدِ مَكْتَبَةٌ صَغِيرَةٍ لِلْأَطْفَالِ.",
+                "correct": false
+              }
+            ],
+            "explanation": "An adjective agrees with its noun: مَكْتَبَةٌ is feminine, indefinite and in the nominative, so it is صَغِيرَةٌ.",
+            "audioText": "فِي الْمَسْجِدِ مَكْتَبَةٌ صَغِيرٌ لِلْأَطْفَالِ."
+          },
+          "both": {
+            "objectIds": [
+              "gr:mudari-mood"
+            ],
+            "arabicPrompt": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأُ كُلَّ يَوْمٍ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ.",
+                "correct": true
+              },
+              {
+                "label": "مِنَ الْأَفْضَلِ أَنَّ نَقْرَأَ كُلَّ يَوْمٍ.",
+                "correct": false
+              },
+              {
+                "label": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأْ كُلَّ يَوْمٍ.",
+                "correct": false
+              }
+            ],
+            "explanation": "After أَنْ, a present verb is in the subjunctive: نَقْرَأَ, with a fatḥa. أَنَّ would need a noun after it.",
+            "audioText": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأُ كُلَّ يَوْمٍ."
+          }
+        }
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "prompt": "What does a summary keep?",
+          "options": [
+            {
+              "label": "The position and the reasons",
+              "correct": true
+            },
+            {
+              "label": "The examples and the quotations",
+              "correct": false
+            },
+            {
+              "label": "Only the headline",
+              "correct": false
+            }
+          ],
+          "explanation": "A مُلَخَّص keeps the argument: the position and the reasons. It leaves out the examples and the quotations.",
+          "_objectId": "lex:arg-32",
+          "_skill": "writing"
+        },
+        {
+          "prompt": "Which one is right?",
+          "options": [
+            {
+              "label": "الْمَكْتَبَةُ الْجَدِيدَةُ مَفْتُوحَةٌ.",
+              "correct": true
+            },
+            {
+              "label": "الْمَكْتَبَةُ الْجَدِيدُ مَفْتُوحَةٌ.",
+              "correct": false
+            },
+            {
+              "label": "الْمَكْتَبَةُ جَدِيدَةُ مَفْتُوحَةٌ.",
+              "correct": false
+            }
+          ],
+          "explanation": "An adjective agrees with its noun: الْمَكْتَبَةُ is feminine and definite, so it is الْجَدِيدَةُ.",
+          "_objectId": "gr:naat",
+          "_skill": "writing",
+          "audioText": "الْمَكْتَبَةُ الْجَدِيدَةُ مَفْتُوحَةٌ، الْمَكْتَبَةُ الْجَدِيدُ مَفْتُوحَةٌ، الْمَكْتَبَةُ جَدِيدَةُ مَفْتُوحَةٌ"
+        },
+        {
+          "arabicPrompt": "إِنَّ الطُّلَّابُ يَقْرَؤُونَ كَثِيرًا.",
+          "prompt": "Where is the slip?",
+          "options": [
+            {
+              "label": "الطُّلَّابُ: after إِنَّ, it is الطُّلَّابَ",
+              "correct": true
+            },
+            {
+              "label": "يَقْرَؤُونَ: it should be يَقْرَأُ",
+              "correct": false
+            },
+            {
+              "label": "كَثِيرًا: it should be كَثِيرٌ",
+              "correct": false
+            }
+          ],
+          "explanation": "After إِنَّ, the noun is in the accusative: إِنَّ الطُّلَّابَ يَقْرَؤُونَ كَثِيرًا. The verb agrees with الطُّلَّاب, and كَثِيرًا, \"a lot\", is right.",
+          "_objectId": "gr:inna-sisters",
+          "_skill": "writing",
+          "audioText": "إِنَّ الطُّلَّابُ يَقْرَؤُونَ كَثِيرًا."
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You summed up, and checked",
+      "message": "A summary keeps the position and the reasons, and you can find a slip in your own writing: the case after إِنَّ, كَانَ, a verb or a preposition, an adjective that agrees, and a verb after أَنْ. Next: the unit test.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

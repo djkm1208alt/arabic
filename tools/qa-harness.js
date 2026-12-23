@@ -1146,14 +1146,17 @@ async function main() {
 
     // M28-B8.3 — b2-u6 (Argumentative Writing) stays completable under every
     // emphasis, in its order (m28b8 §5.4): the position, reasons and examples,
-    // the other side, and the checkpoint (PR A). Every lesson check has 3
-    // questions (the checkpoint's 8); every teaching lesson has a read-along
-    // showing each learner at least three vowelled items; every cloze, build
-    // and order is heard after Check (listenAfter); the checkpoint's paragraph
-    // is over 30 words for each learner, so it is heard as a sequence (§6.3);
+    // the other side, the checkpoint (PR A), then the whole paragraph, a formal
+    // message, a summary and the slips, and the unit test (PR B). Every lesson
+    // check has 3 questions (the checkpoint's 8, the unit test's 12); every
+    // teaching lesson has a read-along showing each learner at least three
+    // vowelled items; every cloze, build and order is heard after Check
+    // (listenAfter); every order (a paragraph, a message) is over 30 words for
+    // each learner, so it is heard as a sequence (§6.3);
     // verses are credited to Sahih International; no learner-facing text names
     // a raw id, and nothing carries `fr`.
-    const B83_ORDER = ["b2-argument-position", "b2-argument-reasons", "b2-argument-other-side", "b2-argument-checkpoint"];
+    const B83_ORDER = ["b2-argument-position", "b2-argument-reasons", "b2-argument-other-side", "b2-argument-checkpoint",
+        "b2-argument-paragraph", "b2-argument-formal", "b2-argument-summary-revise", "b2-argument-unit-test"];
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B8.3 — every b2-u6 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
@@ -1163,7 +1166,7 @@ async function main() {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u6" && l.status === "available")
                     .sort((a, b) => a.order - b.order).map(l => l.id);
                 const Ls = ids.map(id => lessons[id]).filter(Boolean);
-                const teaching = Ls.filter(L => L.id !== "b2-argument-checkpoint");
+                const teaching = Ls.filter(L => !["b2-argument-checkpoint", "b2-argument-unit-test"].includes(L.id));
                 const thin = teaching.map(L => ({ id: L.id, n: L.steps.filter(s => s.type === "reading-practice").reduce((k, s) => k + filterByEmphasis(s.items).length, 0) })).filter(x => x.n < 3);
                 const unmarked = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").flatMap(s => s.items.filter(it => !/[\u064B-\u0652]/.test(it.arabic || "")).map(it => `${L.id}: ${String(it.arabic).slice(0, 30)}`)));
                 const forms = Ls.flatMap(L => L.steps.filter(s => s.type === "exercise").map(s => ({ L: L.id, e: Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {}) })));
@@ -1186,16 +1189,16 @@ async function main() {
                 return { emphasis: getEmphasis(), ids, thin, unmarked, silent, orders, rawIds, quizzes, uncredited, unitStatus: unit && unit.status, blurb: unit && unit.blurb };
             });
             assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
-            assert(info.ids.length >= B83_ORDER.length && B83_ORDER.every((id, i) => info.ids[i] === id),
-                `b2-u6 order is ${info.ids.join(", ")}, expected it to start ${B83_ORDER.join(", ")}`);
+            assert(info.ids.length === B83_ORDER.length && B83_ORDER.every((id, i) => info.ids[i] === id),
+                `b2-u6 order is ${info.ids.join(", ")}, expected ${B83_ORDER.join(", ")}`);
             assert(info.unitStatus === "available" && !/In development/.test(info.blurb), `b2-u6 is "${info.unitStatus}", blurb "${String(info.blurb).slice(0, 60)}…"`);
-            const quizWant = { "b2-argument-checkpoint": 8 };
+            const quizWant = { "b2-argument-checkpoint": 8, "b2-argument-unit-test": 12 };
             const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
             assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
             assert(info.thin.length === 0, `read-alongs with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
             assert(info.unmarked.length === 0, `read-along items without their vowels: ${info.unmarked.slice(0, 4).join(" | ")}`);
             assert(info.silent.length === 0, `b2-u6 writing steps not heard after Check: ${info.silent.join(", ")}`);
-            assert(info.orders.length >= 1 && info.orders.every(o => o.n > 30), `the checkpoint's paragraph should be over 30 words for "${pref}": ${JSON.stringify(info.orders)}`);
+            assert(info.orders.length >= 3 && info.orders.every(o => o.n > 30), `every b2-u6 order should be over 30 words for "${pref}": ${JSON.stringify(info.orders)}`);
             assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
             assert(info.uncredited.length === 0, `b2-u6 verse items without the Sahih International credit: ${info.uncredited.slice(0, 4).join(" | ")}`);
             for (const id of info.ids) {
@@ -4950,6 +4953,10 @@ async function main() {
             ["interview", "lessons", "A Long Interview"],
             ["discussion", "lessons", "A Discussion: Who Thinks What"],  // st:stance
             ["agree", "grammar", "What the speaker thinks (مَوْقِفُ الْمُتَكَلِّمِ)"],
+            ["persuasive", "lessons", "The Whole Paragraph"],             // M28-B8.3: st:argument
+            ["although", "grammar", "Granting a point, then answering it (الِاسْتِدْرَاكُ)"],  // st:concession
+            ["formal letter", "grammar", "A formal message (الرِّسَالَةُ الرَّسْمِيَّةُ)"],    // st:formal-letter
+            ["summary", "lessons", "A Summary, and Checking Your Own Writing"],               // st:summary
         ];
         const fail = [];
         for (const [q, group, want, ar] of table) {

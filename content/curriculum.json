@@ -444,7 +444,7 @@
       "level": "B2",
       "order": 6,
       "title": "Argumentative Writing",
-      "blurb": "Writing an argument, built step by step: a position a reader could disagree with (أَرَى أَنَّ…, مِنَ الْأَفْضَلِ أَنْ…); reasons, counted and joined, with an example; and the other side, granted fairly and then answered (صَحِيحٌ أَنَّ… لٰكِنَّ…, عَلَى الرَّغْمِ مِنْ أَنَّ… فَإِنَّ…). With a checkpoint that puts a whole paragraph in order. Writing is checked through choices, gaps, word tiles and putting sentences in order, and each finished sentence can be heard. The topics are everyday ones: the point is how an argument is built, not which side is right.",
+      "blurb": "Writing an argument, built step by step: a position a reader could disagree with (أَرَى أَنَّ…, مِنَ الْأَفْضَلِ أَنْ…); reasons, counted and joined, with an example; the other side, granted fairly and then answered (صَحِيحٌ أَنَّ… لٰكِنَّ…, عَلَى الرَّغْمِ مِنْ أَنَّ… فَإِنَّ…); a whole paragraph with its conclusion; a formal message that asks for something, to أَنْتُمْ for respect; a summary that keeps the argument; and finding a slip in your own writing. Writing is checked through choices, gaps, word tiles and putting sentences in order, and each finished text can be heard. The topics are everyday ones: the point is how an argument is built, not which side is right.",
       "skills": [
         "writing"
       ],
@@ -5587,6 +5587,150 @@
       ],
       "status": "available",
       "source": "steps:b2-argument-checkpoint"
+    },
+    {
+      "id": "b2-argument-paragraph",
+      "unitId": "b2-u6",
+      "order": 5,
+      "title": "The Whole Paragraph",
+      "blurb": "A whole paragraph that argues, followed by its signposts: the position, two reasons, the other side and its answer, and a conclusion with لِذَلِكَ or فِي الْخِتَامِ. Put one back together, and hear it sentence by sentence.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "lex:arg-15",
+        "lex:arg-16",
+        "lex:arg-17",
+        "lex:arg-23",
+        "lex:arg-24",
+        "lex:arg-25",
+        "lex:arg-26",
+        "lex:arg-27",
+        "lex:arg-28",
+        "lex:arg-29",
+        "lex:arg-30",
+        "lex:lnk-02",
+        "lex:exp-16",
+        "lex:nws-37",
+        "lex:nws-35",
+        "lex:nws-36",
+        "txt:arg-par-g1",
+        "txt:arg-par-g2",
+        "txt:arg-par-g3",
+        "txt:arg-par-g4",
+        "txt:arg-par-g5",
+        "txt:arg-par-q1",
+        "txt:arg-par-q2",
+        "txt:arg-par-q3",
+        "txt:arg-par-q4",
+        "txt:arg-par-q5"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-paragraph"
+    },
+    {
+      "id": "b2-argument-formal",
+      "unitId": "b2-u6",
+      "order": 6,
+      "title": "A Formal Message That Asks for Something",
+      "blurb": "A message to a school's director or the mosque committee: the greeting, تَحِيَّةً طَيِّبَةً، وَبَعْدُ، the purpose with بِخُصُوصِ, the request and its reason, the close and the name, all to أَنْتُمْ for respect. On the Quranic track, 17:53.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:formal-message",
+        "lex:arg-13",
+        "lex:arg-14",
+        "lex:arg-15",
+        "lex:arg-18",
+        "lex:arg-19",
+        "lex:arg-20",
+        "lex:arg-21",
+        "lex:arg-22",
+        "lex:lnk-08",
+        "lex:nws-07",
+        "lex:brd-09",
+        "txt:arg-msg-g1",
+        "txt:arg-msg-g2",
+        "txt:arg-msg-g3",
+        "txt:arg-msg-g4",
+        "txt:arg-msg-g5",
+        "txt:arg-msg-g6",
+        "txt:arg-msg-q1",
+        "txt:arg-msg-q2",
+        "txt:arg-msg-q3",
+        "txt:arg-msg-q4",
+        "txt:arg-msg-q5",
+        "txt:arg-msg-q6",
+        "txt:quran-isra-53-formal"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-formal"
+    },
+    {
+      "id": "b2-argument-summary-revise",
+      "unitId": "b2-u6",
+      "order": 7,
+      "title": "A Summary, and Checking Your Own Writing",
+      "blurb": "Sum up an article in two sentences: keep the position and the reasons, leave out the examples. Then find the slip: the case after إِنَّ, كَانَ, a verb or a preposition, an adjective that agrees, and a verb after أَنْ.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "lex:arg-31",
+        "lex:arg-32",
+        "gr:inna-sisters",
+        "gr:kana",
+        "gr:case-system",
+        "gr:naat",
+        "gr:mudari-mood",
+        "txt:arg-sum-g1",
+        "txt:arg-sum-g2",
+        "txt:arg-sum-g-ex",
+        "txt:arg-sum-q1",
+        "txt:arg-sum-q2",
+        "txt:arg-sum-q-ex"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-summary-revise"
+    },
+    {
+      "id": "b2-argument-unit-test",
+      "unitId": "b2-u6",
+      "order": 8,
+      "title": "Unit Test — Argumentative Writing",
+      "blurb": "Twelve questions on the whole unit, two of them on a paragraph you have not seen, then a slip to find, a gap, a line to build, and the signposts matched to their jobs.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "gr:concession",
+        "gr:formal-message",
+        "lex:arg-01",
+        "lex:arg-08",
+        "lex:arg-21",
+        "lex:arg-22",
+        "lex:arg-32",
+        "lex:lnk-02",
+        "lex:brd-27",
+        "lex:prt-16",
+        "lex:prt-35",
+        "gr:kana",
+        "gr:naat"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-unit-test"
     }
   ]
 }
