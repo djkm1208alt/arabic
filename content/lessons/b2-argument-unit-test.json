@@ -1,0 +1,595 @@
+{
+  "id": "b2-argument-unit-test",
+  "unitId": "b2-u6",
+  "curriculumLessonId": "b2-argument-unit-test",
+  "title": "Unit Test — Argumentative Writing",
+  "level": "B2",
+  "skills": [
+    "writing",
+    "grammar"
+  ],
+  "objectives": [
+    "gr:argument-paragraph",
+    "gr:concession",
+    "gr:formal-message",
+    "lex:arg-01",
+    "lex:arg-08",
+    "lex:arg-21",
+    "lex:arg-22",
+    "lex:arg-32",
+    "lex:lnk-02",
+    "lex:brd-27",
+    "lex:prt-16",
+    "lex:prt-35",
+    "gr:kana",
+    "gr:naat"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What this test covers",
+      "body": [
+        "This test covers the whole unit: a position and its reasons, the other side and its answer, a whole paragraph, a formal message, a summary, and finding a slip.",
+        "Twelve questions, then three more steps and a match. Two of the questions are on a paragraph you have not seen."
+      ],
+      "previewSymbols": [
+        "أَرَى أَنَّ",
+        "صَحِيحٌ أَنَّ",
+        "بِخُصُوصِ",
+        "لِذَلِكَ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Unit test: 12 questions",
+      "questions": [
+        {
+          "arabicPrompt": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
+          "prompt": "A paragraph you have not seen: what is the writer's position?",
+          "options": [
+            {
+              "label": "Short homework is better for students",
+              "correct": true
+            },
+            {
+              "label": "Homework is not useful",
+              "correct": false
+            },
+            {
+              "label": "Students should play more than they sleep",
+              "correct": false
+            }
+          ],
+          "explanation": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ: short homework is better. The writer grants that homework is useful (صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ), and sleep and play are the reasons.",
+          "_objectId": "gr:argument-paragraph",
+          "_skill": "writing",
+          "audioText": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
+        },
+        {
+          "arabicPrompt": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
+          "prompt": "The same paragraph has no conclusion. Which sentence would end it best?",
+          "options": [
+            {
+              "label": "لِذَلِكَ مِنَ الْأَفْضَلِ أَنْ يَكُونَ الْوَاجِبُ قَصِيرًا.",
+              "correct": true
+            },
+            {
+              "label": "مَثَلًا، يَنَامُ أَخِي مُبَكِّرًا.",
+              "correct": false
+            },
+            {
+              "label": "أَرَى أَنَّ الْوَاجِبَ الطَّوِيلَ أَفْضَلُ.",
+              "correct": false
+            }
+          ],
+          "explanation": "لِذَلِكَ opens the conclusion and says the position again. مَثَلًا brings in an example, and the third sentence argues for the other side.",
+          "_objectId": "lex:lnk-02",
+          "_skill": "writing",
+          "audioText": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
+        },
+        {
+          "arabicPrompt": "أَرَى ___ الْمَكْتَبَةَ مُفِيدَةٌ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "أَنَّ",
+              "correct": true
+            },
+            {
+              "label": "إِنَّ",
+              "correct": false
+            },
+            {
+              "label": "بِسَبَبِ",
+              "correct": false
+            }
+          ],
+          "explanation": "After أَرَى comes أَنَّ, with a noun in the accusative: الْمَكْتَبَةَ. إِنَّ comes after قَالَ, and بِسَبَبِ needs a noun in the genitive.",
+          "_objectId": "lex:arg-01",
+          "_skill": "writing",
+          "audioText": "أَرَى، الْمَكْتَبَةَ مُفِيدَةٌ"
+        },
+        {
+          "arabicPrompt": "لَمْ نَذْهَبْ إِلَى الْحَدِيقَةِ ___ الْمَطَرِ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "بِسَبَبِ",
+              "correct": true
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            },
+            {
+              "label": "أَوَّلًا",
+              "correct": false
+            }
+          ],
+          "explanation": "A noun follows in the genitive, الْمَطَرِ, so it is بِسَبَبِ. لِأَنَّ would need a whole sentence.",
+          "_objectId": "lex:brd-27",
+          "_skill": "writing",
+          "audioText": "لَمْ نَذْهَبْ إِلَى الْحَدِيقَةِ، الْمَطَرِ"
+        },
+        {
+          "arabicPrompt": "عَلَى الرَّغْمِ مِنْ أَنَّ الْمَسْجِدَ بَعِيدٌ، ___ الْأَطْفَالَ يَذْهَبُونَ إِلَيْهِ كُلَّ يَوْمٍ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "فَإِنَّ",
+              "correct": true
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            },
+            {
+              "label": "أَنْ",
+              "correct": false
+            }
+          ],
+          "explanation": "After عَلَى الرَّغْمِ مِنْ أَنَّ…، the answer opens with فَإِنَّ, and its noun is in the accusative: الْأَطْفَالَ.",
+          "_objectId": "lex:arg-08",
+          "_skill": "writing",
+          "audioText": "عَلَى الرَّغْمِ مِنْ أَنَّ الْمَسْجِدَ بَعِيدٌ،، الْأَطْفَالَ يَذْهَبُونَ إِلَيْهِ كُلَّ يَوْمٍ"
+        },
+        {
+          "arabicPrompt": "صَحِيحٌ أَنَّ الشِّتَاءَ بَارِدٌ، ___ نَمْشِي كُلَّ يَوْمٍ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "لَكِنْ",
+              "correct": true
+            },
+            {
+              "label": "لٰكِنَّ",
+              "correct": false
+            },
+            {
+              "label": "أَنْ",
+              "correct": false
+            }
+          ],
+          "explanation": "A verb follows, نَمْشِي, so it is the light لَكِنْ. لٰكِنَّ needs a noun in the accusative, and after أَنْ the verb would be نَمْشِيَ.",
+          "_objectId": "lex:prt-16",
+          "_skill": "writing",
+          "audioText": "صَحِيحٌ أَنَّ الشِّتَاءَ بَارِدٌ،، نَمْشِي كُلَّ يَوْمٍ"
+        },
+        {
+          "prompt": "Which line opens a formal message, after the greeting?",
+          "options": [
+            {
+              "label": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ،",
+              "correct": true
+            },
+            {
+              "label": "مَرْحَبًا يَا صَدِيقِي!",
+              "correct": false
+            },
+            {
+              "label": "مَعَ السَّلَامَةِ.",
+              "correct": false
+            }
+          ],
+          "explanation": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ، opens a formal message. مَرْحَبًا is for a friend, and مَعَ السَّلَامَةِ says goodbye.",
+          "_objectId": "gr:formal-message",
+          "_skill": "writing",
+          "audioText": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ، مَرْحَبًا يَا صَدِيقِي، مَعَ السَّلَامَةِ"
+        },
+        {
+          "prompt": "Which close fits a message to the school's director?",
+          "options": [
+            {
+              "label": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ.",
+              "correct": true
+            },
+            {
+              "label": "مَعَ السَّلَامَةِ يَا صَدِيقِي.",
+              "correct": false
+            },
+            {
+              "label": "إِلَى اللِّقَاءِ يَا أَحْمَدُ.",
+              "correct": false
+            }
+          ],
+          "explanation": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ, \"yours faithfully\", closes a formal message, to أَنْتُمْ. The other two are for a friend.",
+          "_objectId": "lex:arg-22",
+          "_skill": "writing",
+          "audioText": "إِلَى اللِّقَاءِ يَا أَحْمَدُ، مَعَ السَّلَامَةِ يَا صَدِيقِي، وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ"
+        },
+        {
+          "arabicPrompt": "أَكْتُبُ إِلَيْكُمْ ___ الْحَلْقَةِ الْجَدِيدَةِ.",
+          "prompt": "Which word fills the gap?",
+          "options": [
+            {
+              "label": "بِخُصُوصِ",
+              "correct": true
+            },
+            {
+              "label": "لِأَنَّ",
+              "correct": false
+            },
+            {
+              "label": "ثَانِيًا",
+              "correct": false
+            }
+          ],
+          "explanation": "بِخُصُوصِ, \"about\", gives the purpose, with a noun in the genitive after it: الْحَلْقَةِ.",
+          "_objectId": "lex:arg-21",
+          "_skill": "writing",
+          "audioText": "أَكْتُبُ إِلَيْكُمْ، الْحَلْقَةِ الْجَدِيدَةِ"
+        },
+        {
+          "prompt": "A summary of an article: what does it leave out?",
+          "options": [
+            {
+              "label": "The examples and the quotations",
+              "correct": true
+            },
+            {
+              "label": "The position",
+              "correct": false
+            },
+            {
+              "label": "The reasons",
+              "correct": false
+            }
+          ],
+          "explanation": "A مُلَخَّص keeps the position and the reasons, and leaves out the examples and the quotations.",
+          "_objectId": "lex:arg-32",
+          "_skill": "writing"
+        },
+        {
+          "prompt": "Which one is right?",
+          "options": [
+            {
+              "label": "كَانَ الدَّرْسُ طَوِيلًا.",
+              "correct": true
+            },
+            {
+              "label": "كَانَ الدَّرْسُ طَوِيلٌ.",
+              "correct": false
+            },
+            {
+              "label": "كَانَ الدَّرْسَ طَوِيلًا.",
+              "correct": false
+            }
+          ],
+          "explanation": "After كَانَ, the subject stays in the nominative (الدَّرْسُ) and the predicate is in the accusative (طَوِيلًا).",
+          "_objectId": "gr:kana",
+          "_skill": "writing",
+          "audioText": "كَانَ الدَّرْسَ طَوِيلًا، كَانَ الدَّرْسُ طَوِيلًا، كَانَ الدَّرْسُ طَوِيلٌ"
+        },
+        {
+          "prompt": "Which one is right?",
+          "options": [
+            {
+              "label": "قَرَأْتُ مَقَالًا جَدِيدًا.",
+              "correct": true
+            },
+            {
+              "label": "قَرَأْتُ مَقَالًا جَدِيدٌ.",
+              "correct": false
+            },
+            {
+              "label": "قَرَأْتُ مَقَالًا جَدِيدٍ.",
+              "correct": false
+            }
+          ],
+          "explanation": "An adjective agrees with its noun: مَقَالًا is indefinite and in the accusative, so it is جَدِيدًا.",
+          "_objectId": "gr:naat",
+          "_skill": "writing",
+          "audioText": "قَرَأْتُ مَقَالًا جَدِيدًا، قَرَأْتُ مَقَالًا جَدِيدٌ، قَرَأْتُ مَقَالًا جَدِيدٍ"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Find the slip",
+      "exercise": {
+        "kind": "choice",
+        "skill": "writing",
+        "objectIds": [
+          "gr:inna-sisters"
+        ],
+        "prompt": "Read, then choose.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:inna-sisters"
+            ],
+            "arabicPrompt": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةُ مَفْتُوحَةٌ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ.",
+                "correct": true
+              },
+              {
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةً.",
+                "correct": false
+              },
+              {
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةِ مَفْتُوحَةٌ.",
+                "correct": false
+              }
+            ],
+            "explanation": "After إِنَّ, the noun is in the accusative: الْمَكْتَبَةَ. Its predicate, مَفْتُوحَةٌ, stays in the nominative.",
+            "audioText": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةُ مَفْتُوحَةٌ."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:case-system"
+            ],
+            "arabicPrompt": "يَقْرَأُ الْأَطْفَالُ عَنْ أَنْبِيَاءٍ كَثِيرِينَ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "يَقْرَأُ الْأَطْفَالُ عَنْ أَنْبِيَاءَ كَثِيرِينَ.",
+                "correct": true
+              },
+              {
+                "label": "يَقْرَأُ الْأَطْفَالُ عَنْ أَنْبِيَاءَ كَثِيرُونَ.",
+                "correct": false
+              },
+              {
+                "label": "يَقْرَأُ الْأَطْفَالُ عَنْ أَنْبِيَاءُ كَثِيرِينَ.",
+                "correct": false
+              }
+            ],
+            "explanation": "أَنْبِيَاء is a diptote: after عَنْ it takes a fatḥa, with no tanwīn. Its adjective, كَثِيرِينَ, is in the genitive.",
+            "audioText": "يَقْرَأُ الْأَطْفَالُ عَنْ أَنْبِيَاءٍ كَثِيرِينَ."
+          },
+          "both": {
+            "objectIds": [
+              "gr:mudari-mood"
+            ],
+            "arabicPrompt": "أَقْتَرِحُ أَنْ نَبْدَأُ بِرَفٍّ صَغِيرٍ.",
+            "prompt": "This sentence has one slip. Which is the corrected form?",
+            "options": [
+              {
+                "label": "أَقْتَرِحُ أَنْ نَبْدَأَ بِرَفٍّ صَغِيرٍ.",
+                "correct": true
+              },
+              {
+                "label": "أَقْتَرِحُ أَنَّ نَبْدَأَ بِرَفٍّ صَغِيرٍ.",
+                "correct": false
+              },
+              {
+                "label": "أَقْتَرِحُ أَنْ نَبْدَأْ بِرَفٍّ صَغِيرٍ.",
+                "correct": false
+              }
+            ],
+            "explanation": "After أَنْ, a present verb is in the subjunctive: نَبْدَأَ, with a fatḥa. أَنَّ would need a noun after it.",
+            "audioText": "أَقْتَرِحُ أَنْ نَبْدَأُ بِرَفٍّ صَغِيرٍ."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The right word",
+      "exercise": {
+        "kind": "cloze",
+        "skill": "writing",
+        "objectId": "lex:prt-33",
+        "objectIds": [
+          "lex:prt-33"
+        ],
+        "listenAfter": true,
+        "prompt": "Read the whole sentence, then choose what fits.",
+        "variants": {
+          "general": {
+            "objectId": "lex:prt-33",
+            "prompt": "“The problem is that some students have no room to study in.” Choose the word.",
+            "before": "الْمُشْكِلَةُ ",
+            "after": " بَعْضَ الطُّلَّابِ لَا يَجِدُونَ غُرْفَةً لِلدِّرَاسَةِ.",
+            "options": [
+              "أَنَّ",
+              "إِنَّ",
+              "لِذَلِكَ"
+            ],
+            "answer": "أَنَّ",
+            "explanation": "What follows says what the problem is, with its noun in the accusative (بَعْضَ), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
+          },
+          "quranic": {
+            "objectId": "lex:prt-35",
+            "prompt": "“It is true that the mosque is small, but one shelf is enough.” Choose the word.",
+            "before": "صَحِيحٌ أَنَّ الْمَسْجِدَ صَغِيرٌ، ",
+            "after": " رَفًّا وَاحِدًا يَكْفِي.",
+            "options": [
+              "لٰكِنَّ",
+              "لَكِنْ",
+              "بِسَبَبِ"
+            ],
+            "answer": "لٰكِنَّ",
+            "explanation": "A noun follows in the accusative, رَفًّا, so it is لٰكِنَّ. The light لَكِنْ comes before a verb, and بِسَبَبِ needs a noun in the genitive."
+          },
+          "both": {
+            "objectId": "lex:prt-33",
+            "prompt": "“The problem is that some students have no room to study in.” Choose the word.",
+            "before": "الْمُشْكِلَةُ ",
+            "after": " بَعْضَ الطُّلَّابِ لَا يَجِدُونَ غُرْفَةً لِلدِّرَاسَةِ.",
+            "options": [
+              "أَنَّ",
+              "إِنَّ",
+              "لِذَلِكَ"
+            ],
+            "answer": "أَنَّ",
+            "explanation": "What follows says what the problem is, with its noun in the accusative (بَعْضَ), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Build a line of a formal message",
+      "exercise": {
+        "kind": "build",
+        "listenAfter": true,
+        "unit": "word",
+        "drillType": "sentence-builder",
+        "skill": "writing",
+        "objectId": "lex:arg-21",
+        "objectIds": [
+          "lex:arg-21"
+        ],
+        "prompt": "Put the words in order to build the sentence.",
+        "hint": "Start with the verb.",
+        "variants": {
+          "general": {
+            "objectId": "lex:arg-21",
+            "prompt": "Build: “I am writing to you about the school library.”",
+            "target": [
+              "أَكْتُبُ",
+              "إِلَيْكُمْ",
+              "بِخُصُوصِ",
+              "مَكْتَبَةِ",
+              "الْمَدْرَسَةِ"
+            ]
+          },
+          "quranic": {
+            "objectId": "lex:arg-15",
+            "prompt": "Build: “I suggest we start with a small shelf.”",
+            "target": [
+              "أَقْتَرِحُ",
+              "أَنْ",
+              "نَبْدَأَ",
+              "بِرَفٍّ",
+              "صَغِيرٍ"
+            ]
+          },
+          "both": {
+            "objectId": "lex:arg-21",
+            "prompt": "Build: “I am writing to you about the school library.”",
+            "target": [
+              "أَكْتُبُ",
+              "إِلَيْكُمْ",
+              "بِخُصُوصِ",
+              "مَكْتَبَةِ",
+              "الْمَدْرَسَةِ"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each signpost and its job",
+      "exercise": {
+        "kind": "match",
+        "skill": "writing",
+        "speakTiles": true,
+        "objectIds": [
+          "lex:exp-16",
+          "lex:nws-33",
+          "lex:nws-34",
+          "lex:lnk-02"
+        ],
+        "prompt": "Tap each signpost to hear it, then match it to its job in a paragraph.",
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا",
+                "b": "Counts the first reason",
+                "objectId": "lex:exp-16"
+              },
+              {
+                "a": "مَثَلًا",
+                "b": "Brings in an example",
+                "objectId": "lex:nws-33"
+              },
+              {
+                "a": "صَحِيحٌ أَنَّ",
+                "b": "Grants the other side",
+                "objectId": "lex:nws-34"
+              },
+              {
+                "a": "لِذَلِكَ",
+                "b": "Opens the conclusion",
+                "objectId": "lex:lnk-02"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا",
+                "b": "Counts the first reason",
+                "objectId": "lex:exp-16"
+              },
+              {
+                "a": "مَثَلًا",
+                "b": "Brings in an example",
+                "objectId": "lex:nws-33"
+              },
+              {
+                "a": "صَحِيحٌ أَنَّ",
+                "b": "Grants the other side",
+                "objectId": "lex:nws-34"
+              },
+              {
+                "a": "لِذَلِكَ",
+                "b": "Opens the conclusion",
+                "objectId": "lex:lnk-02"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا",
+                "b": "Counts the first reason",
+                "objectId": "lex:exp-16"
+              },
+              {
+                "a": "مَثَلًا",
+                "b": "Brings in an example",
+                "objectId": "lex:nws-33"
+              },
+              {
+                "a": "صَحِيحٌ أَنَّ",
+                "b": "Grants the other side",
+                "objectId": "lex:nws-34"
+              },
+              {
+                "a": "لِذَلِكَ",
+                "b": "Opens the conclusion",
+                "objectId": "lex:lnk-02"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Unit test done",
+      "message": "A position with its reasons, the other side granted and answered, a whole paragraph in order, a formal message that asks with respect, a summary that keeps the argument, and a slip found and put right: you can write an argument in Arabic, step by step. Anything you missed comes back in review.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

@@ -2181,5 +2181,36 @@
       "gr:argument-paragraph",
       "gr:inna-sisters"
     ]
+  },
+  {
+    "id": "gr:formal-message",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "A formal message (الرِّسَالَةُ الرَّسْمِيَّةُ)",
+    "rule": "A message to an office, or to someone you write to with respect: a director, a committee. Its parts come in order. The greeting → السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ، or إِلَى لَجْنَةِ الْمَسْجِدِ الْمُحْتَرَمَةِ، (الْمُحْتَرَم agrees with the noun it describes). The opening → تَحِيَّةً طَيِّبَةً، وَبَعْدُ، (\"kind greetings; and now to my subject\"). The purpose → أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ… (\"I am writing to you about…\"). The request and its reasons → أَطْلُبُ مِنْكُمْ أَنْ… or أَقْتَرِحُ أَنْ…, with لِأَنَّ… or الْمُشْكِلَةُ أَنَّ…. The close → وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ (\"yours faithfully\"), or وَجَزَاكُمُ اللَّهُ خَيْرًا, the plural of جَزَاكَ اللَّهُ خَيْرًا. Then the name. Use أَنْتُمْ for respect, even to one person: إِلَيْكُمْ, مِنْكُمْ, تَفْتَحُوا. Unlike a message to a friend, there is no مَرْحَبًا and no first name.",
+    "examples": [
+      "txt:arg-msg-g1",
+      "txt:arg-msg-g2",
+      "txt:arg-msg-g3",
+      "txt:arg-msg-g4",
+      "txt:arg-msg-g5",
+      "txt:arg-msg-q1",
+      "txt:arg-msg-q4",
+      "txt:arg-msg-q5"
+    ],
+    "commonErrors": [
+      "Opening with مَرْحَبًا or a first name: those are for a friend. A formal message opens with the greeting line, then تَحِيَّةً طَيِّبَةً، وَبَعْدُ.",
+      "أَنْتَ to a director: a formal message uses أَنْتُمْ for respect, so أَكْتُبُ إِلَيْكُمْ, not أَكْتُبُ إِلَيْكَ.",
+      "A الْمُحْتَرَم that doesn't agree: السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ, but لَجْنَةِ الْمَسْجِدِ الْمُحْتَرَمَةِ.",
+      "The request before the purpose: say what the message is about (بِخُصُوصِ…) before asking for anything."
+    ],
+    "skills": [
+      "writing",
+      "grammar"
+    ],
+    "prereqs": [
+      "gr:argument-paragraph",
+      "gr:connected-text"
+    ]
   }
 ]

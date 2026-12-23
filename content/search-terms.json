@@ -134,7 +134,7 @@
   {
     "id": "st:writing-texts",
     "terms": ["paragraph", "composition", "essay", "description", "email", "informal letter", "message"],
-    "targets": ["gr:connected-text", "b1-writing-description", "b1-writing-message"]
+    "targets": ["gr:connected-text", "b1-writing-description", "b1-writing-message", "b2-argument-paragraph"]
   },
   {
     "id": "st:demonstrative",
@@ -210,5 +210,25 @@
     "id": "st:stance",
     "terms": ["discussion", "agree", "disagree", "point of view", "stance"],
     "targets": ["gr:speaker-stance"]
+  },
+  {
+    "id": "st:argument",
+    "terms": ["argument", "argumentative", "persuasive", "thesis", "debate"],
+    "targets": ["gr:argument-paragraph", "b2-argument-paragraph"]
+  },
+  {
+    "id": "st:concession",
+    "terms": ["although", "even though", "despite", "concession"],
+    "targets": ["gr:concession"]
+  },
+  {
+    "id": "st:formal-letter",
+    "terms": ["formal letter", "formal email", "letter of request"],
+    "targets": ["gr:formal-message"]
+  },
+  {
+    "id": "st:summary",
+    "terms": ["summary", "summarize", "summarise"],
+    "targets": ["b2-argument-summary-revise"]
   }
 ]
