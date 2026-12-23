@@ -1,6 +1,6 @@
 # M29 — The learner's language
 
-**Status:** ✅ Approved 2026-12-22 with every §10 recommendation, and with the user's changes to the checking rules (§1.1 item 8, §4.11). CLAUDE.md is updated to match in the same commit. Before merge the user settled two more points the same day: verses go through the AI-check pass too, and no learner-facing text may claim French (§1.1 item 9). Next: M29.1.
+**Status:** ✅ Approved 2026-12-22 with every §10 recommendation, and with the user's changes to the checking rules (§1.1 item 8, §4.11). CLAUDE.md is updated to match in the same commit. Before merge the user settled two more points the same day: verses go through the AI-check pass too, and no learner-facing text may claim French (§1.1 item 9). Scope notes added 2026-12-22 (§1.2): the gate covers the lessons built at release, and Arabic immersion covers B1 to B2 unit 4 today. Next: M29.1.
 **Parent:** [ROADMAP.md](ROADMAP.md) M29. This replaces the M29 of 2026-09-22 ("French UI localization").
 **Base:** `main` @ `8918e92` (post #108).
 **Branch:** `claude/m29-learners-language`. Its first commit (`31c7401`) already removes the French line from the flashcards (§3.1).
@@ -39,6 +39,47 @@ English is the source language and the fallback. The Arabic itself never changes
 9. **Before merge, two more points** (2026-12-22):
    - **Verses:** the AI-check pass replaces the user's sign-off before a verse is built. There is no separate approval gate; the user still sees the verses as they are built. The strict rule stays: verse meanings always come from the named published translation (Sahih International, al-Tafsīr al-Muyassar, Hamidullah) and are never AI-generated or paraphrased. The AI check confirms an exact match with the source, the reference and the formatting, and flags any issue.
    - **French in the interface:** no learner-facing text may say French is built or supported. French stays hidden until M29.2 is 100% complete and live.
+
+### 1.2 Scope notes, decided by the user, 2026-12-22
+
+These notes set scope only. They build no lesson and start no later milestone.
+
+1. **What is built, and what the gate covers.**
+   - Built today (lessons with `status: "available"` in `content/curriculum.json`, `main` @ `5bb0b05`):
+
+     | Level | Units | Lessons |
+     |---|---|---|
+     | A0 | 4 | 15 |
+     | A1 | 5 | 32 |
+     | A2 | 6 | 17 |
+     | B1 | 7 | 62 |
+     | B2 | units 1–4 | 22 (14 in units 1–3, 8 in unit 4) |
+     | **All** | **26** | **148** |
+
+   - The user's note gave 25 units and 140 lessons, A0 to B2 unit 3. That was the count before B8.1 merged (`b2-u4` Reading the News, 8 lessons, #110 and #111, 2026-12-22). The user then confirmed, the same day, that `b2-u4` is inside the gate.
+   - Planned, with no lessons: `b2-u5`, `b2-u6` and all ten C1–C2 units. They stay outside the gate until they are built.
+   - **"Complete" (§1.1 item 5) means the interface plus every lesson built when the language is released.** Lessons built later, planned units and the M25+ tutor's text are new batches (§4.9). They don't hold back the first French release or the first Arabic immersion release.
+2. **Changes queued for built lessons.** These are noted here, not built. Each goes through the normal scope-doc process.
+   - **Number gender polarity:** `a2-u4` (Numbers, Counting & Time) calls back to it and practises it (`ثلاثة كتب` against `ثلاث بنات`), so it isn't left to the one `a1-u5` lesson.
+   - **Everyday words in sentences:** `a1-u3` (Everyday Words, 15 lessons) uses its words again in whole sentences across the unit, not only as word lists.
+   - **The vowel gradient:** `a2-u5` (Reading Short Paragraphs) carries on the vowel removal that `a1-u2` begins, and doesn't go back to fully vowelled text.
+   - Each changes the English of built lessons. If it lands before French goes live, it is translated with the rest. If it lands after, it is a batch that carries French too (§4.9).
+3. **Left to the M25+ tutor layer.** Three things belong to the AI tutor, which is built on M15's learner model, M16's spine and M18/M19's assessment and mistake history:
+   - early adaptive speaking and listening loops;
+   - conversation;
+   - sentence-level writing feedback at A1–A2.
+
+   The static spine doesn't take them on now. When M25+ ships, its prompts and feedback text are a later M29 translation batch, outside the first gate.
+4. **Audio (M15.6).** The machinery for AI-generated audio is on `main`: the labelled third tier, the manifest and `tools/generate-ai-audio.py`. But no audio files have been generated yet, and `AI_VOICE_ENABLED` is `false`.
+   - Lessons that depend on listening are wired but still wait for those files: A0 listening and pronunciation, `b1-u5`, and the planned `b2-u5`. Until then they use the device's own voice. Don't assume the generated audio is live.
+   - M29's text doesn't wait for it. Audio stays Arabic in every language (§8).
+5. **Arabic immersion today (M29.3).** C1–C2 aren't built, so "Arabic immersion from B1 up" covers today:
+   - the interface;
+   - B1 (7 units, 62 lessons) and B2 units 1–4 (22 lessons), 84 lessons in all;
+   - a short Arabic definition (`defAr`) for every word used from B1 up;
+   - verse meanings from al-Muyassar.
+
+   The user's note said B2 units 1–3 and 76 lessons, written before `b2-u4` merged. The user confirmed `b2-u4` is in (item 1), so the count is 84. B2 units 5–6 and C1–C2 join the mode as they are built.
 
 ## 2. Why it needs its own milestone
 
@@ -89,7 +130,7 @@ This touches the build tool, the content files, the interface, the layout, QA an
 |---|---|---|
 | **M29.1** Machinery | interface table, content layer by language, language step, right-to-left readiness, pseudo-languages for QA, the old `fr` data removed | nothing new: English only, as today |
 | **M29.2** French | French for the interface and 100% of the content, built in batches by level and released together | French appears in the picker |
-| **M29.3** Arabic immersion | Arabic interface and B1–C2 content, Arabic word definitions, verse meanings from al-Muyassar | an "Arabic immersion" switch from B1 up |
+| **M29.3** Arabic immersion | Arabic interface and the built B1–C2 content (today B1 to B2 unit 4, §1.2), Arabic word definitions, verse meanings from al-Muyassar | an "Arabic immersion" switch from B1 up |
 | **M29.4+** More languages | one language per milestone, in batches | each language appears when complete |
 
 Each part gets its own PRs. M29.2 and later are content batches that follow the pipeline in §4.8.
@@ -132,6 +173,7 @@ Arabic is not a language in the picker. It is a mode laid over the learner's lan
 - **Word meanings become Arabic definitions:** a short explanation or a synonym, not a translation. This is a new kind of string, `defAr`, written for every word that any B1–C2 lesson shows or grades. Such a word can be first taught at A1 and still appear in a B1 quiz.
 - **Verse meanings come from al-Muyassar,** fetched through quran.ai, quoted word for word and credited.
 - **"Complete" (Option A) means everything the mode covers:** the interface, 100% of B1–C2 lessons, a `defAr` for every word those lessons use, and al-Muyassar for every verse they show.
+- **"B1–C2" means the lessons built so far.** Today that is B1 and B2 units 1–4, 84 lessons. Later units join the mode as they are built (§1.2 item 5).
 
 ### 4.8 Making and checking a batch
 This pipeline checks **every** content batch, English included (§1.1 item 8). For an English batch, step 1 is the writing itself and step 3 reviews the English directly instead of a back-translation. For every batch:
@@ -198,14 +240,14 @@ This pipeline checks **every** content batch, English included (§1.1 item 8). F
 - `npm run qa`, the a11y audit and `content:check` are clean. English rendering is unchanged (§5).
 
 **M29.2 (French):**
-- French covers 100% of the interface, every lesson, every word meaning and every verse meaning.
+- French covers 100% of the interface, every built lesson (§1.2 item 1), every word meaning and every verse meaning.
 - The batch reports list every flag and its resolution, and the user has spot-checked the flagged items.
 - French appears in the picker. A French learner can finish any lesson with no English on screen except names that stay English by the glossary.
 - QA and the a11y audit pass in French.
 
 **M29.3 (Arabic immersion):**
 - The switch is offered from B1.
-- B1–C2 lessons, the interface, `defAr` for every word those lessons use, and al-Muyassar for every verse they show are complete.
+- The built B1–C2 lessons (today 84, B1 to B2 unit 4), the interface, `defAr` for every word those lessons use, and al-Muyassar for every verse they show are complete.
 - Right-to-left layout passes QA and the a11y audit.
 
 ## 7. How QA covers this
