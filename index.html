@@ -13591,8 +13591,13 @@ function renderMCQ(container, cfg, onDone) {
     // option's own `correct`. A caller that needs the written order passes
     // `fixedOrder: true`.
     const shown = cfg.fixedOrder ? cfg.options.slice() : shuffleArray(cfg.options);
+    // Each button keeps its own option, so the wrong-answer highlight finds the
+    // right button by identity, not by label text: it holds in any order and
+    // once M29 shows labels in the learner's language.
+    const optOf = new Map();
     shown.forEach(opt => {
         const btn = document.createElement("button");
+        optOf.set(btn, opt);
         const isArabicOpt = cfg.arabicOptions || (!mixedSet && isArabicText(opt.label));
         btn.className = "quiz-opt" + (isArabicOpt ? " quiz-opt-ar" : "");
         if (isArabicOpt) { btn.lang = "ar"; btn.dir = "rtl"; }
@@ -13607,7 +13612,7 @@ function renderMCQ(container, cfg, onDone) {
             } else {
                 btn.classList.add("wrong");
                 optWrap.querySelectorAll(".quiz-opt").forEach(b => {
-                    const match = cfg.options.find(o => o.label === b.textContent);
+                    const match = optOf.get(b);
                     if (match && match.correct) b.classList.add("correct");
                 });
                 feedback.textContent = "Not quite. " + (cfg.explanation || "");
