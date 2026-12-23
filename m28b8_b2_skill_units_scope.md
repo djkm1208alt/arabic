@@ -1,6 +1,6 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A ✅ merged via PR #117, 2026-12-23: `audioParts` and lessons 1–4. B8.2 PR B ✅ merged via PR #118, 2026-12-23: lessons 5–8 (§9). B8.3 (`b2-u6`) PR A ✅ merged via PR #120, 2026-12-23: a long `order` heard as a sequence, and lessons 1–4. B8.3 PR B built 2026-12-23: lessons 5–8 (§9). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+**Status:** ✅ Done 2026-12-23: all three units are built and merged, and B2 is built in full. B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A ✅ merged via PR #117, 2026-12-23: `audioParts` and lessons 1–4. B8.2 PR B ✅ merged via PR #118, 2026-12-23: lessons 5–8 (§9). B8.3 (`b2-u6`) PR A ✅ merged via PR #120, 2026-12-23: a long `order` heard as a sequence, and lessons 1–4. B8.3 PR B ✅ merged via PR #121, 2026-12-23: lessons 5–8 (§9). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
 - one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
 - 8 lessons per unit;
 - texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
@@ -634,7 +634,9 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
      - Search (§5.7): `st:argument`, `st:concession`, `st:formal-letter` and `st:summary`. A term can belong to one entry only, so "essay" stays with `st:writing-texts`, which now also leads to `b2-argument-paragraph`.
      - 17:53 is in lesson 6, in the read-along and the explain step. It was fetched through quran.ai on 2026-12-23, its letters match the imlaei text after the learner-script rules (here, no assimilation shadda across words: وَقُلْ لِعِبَادِي, عَدُوًّا مُبِينًا), and its English is Sahih International, word for word, with the credit.
      - QA: the `b2-u6` walk covers all 8 lessons on all three tracks (every order over 30 words, the unit test's 12 questions), and the search table has "persuasive", "although", "formal letter" and "summary".
-5. **Close-out:** the ROADMAP row and this doc's status, as in #105 and #108.
+     - The AI check made eight fixes, with no wrong answer key. The one that reached back into PR A: lessons 1 and 3 had framed 33:70 and 16:125 in the course's own words, and now read "From the Qur'an:" with Sahih International's words only. The others replaced distractors and slip corrections that had an acceptable reading, kept a summary as faithful as its article, and shortened one choice's audio to under 30 words.
+   - ✅ PR B merged via #121 on 2026-12-23. On it, `npm run qa` 309/309, `tools/a11y-audit.js` and `content:check` are clean. B8.3 is done.
+5. **Close-out:** the ROADMAP row and this doc's status, as in #105 and #108. ✅ Written 2026-12-23, after #121: M28-B8 is done. `b2-u4`, `b2-u5` and `b2-u6` have 8 lessons each (24 in all), B2 is built in full, and CLAUDE.md's "What is built" reads 28 units and 164 lessons.
 
 Each PR is pushed and opened only when the user asks, and the user merges it. Each PR lists its AI-check results and flags; the user steps in only on a flag.
 
