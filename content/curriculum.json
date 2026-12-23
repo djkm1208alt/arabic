@@ -429,12 +429,12 @@
       "level": "B2",
       "order": 5,
       "title": "Broadcast & Extended Audio",
-      "blurb": "News bulletins, documentaries, and discussion on concrete and abstract topics. In development.",
+      "blurb": "Radio Arabic, heard whole: a news bulletin and its signposts; a report from the scene, where one voice gives every speaker; and a narrated programme, followed first for its plan and then part by part. With a checkpoint. A long piece plays part after part in the device's voice, and each part can be heard again on its own. Nothing is on screen until you answer; then you see what was said, and each lesson ends with a read-along. Every broadcast is written for the course.",
       "skills": [
         "listening",
         "comprehension"
       ],
-      "status": "planned",
+      "status": "available",
       "prereqs": [
         "b1-u5"
       ]
@@ -5160,6 +5160,153 @@
       ],
       "status": "available",
       "source": "steps:b2-news-unit-test"
+    },
+    {
+      "id": "b2-broadcast-bulletin",
+      "unitId": "b2-u5",
+      "order": 1,
+      "title": "A News Bulletin",
+      "blurb": "A bulletin, heard whole: the station opens it, each item follows its signpost (وَفِي أَخْبَارِ الطَّقْسِ، وَفِي الرِّيَاضَةِ), and وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes it. On the Quranic track, the start of Ramadan, with 7:204.",
+      "level": "B2",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:broadcast-structure",
+        "lex:brd-01",
+        "lex:brd-05",
+        "lex:brd-06",
+        "lex:brd-07",
+        "lex:brd-08",
+        "lex:brd-09",
+        "lex:brd-10",
+        "lex:brd-11",
+        "lex:brd-12",
+        "lex:exp-31",
+        "lex:wea-06",
+        "lex:nws-15",
+        "lex:ver-63",
+        "txt:brd-city-1",
+        "txt:brd-city-2",
+        "txt:brd-city-3",
+        "txt:brd-city-4",
+        "txt:brd-ramadan-1",
+        "txt:brd-ramadan-2",
+        "txt:brd-ramadan-3",
+        "txt:brd-ramadan-4",
+        "txt:quran-araf-204-form8"
+      ],
+      "status": "available",
+      "source": "steps:b2-broadcast-bulletin"
+    },
+    {
+      "id": "b2-broadcast-report",
+      "unitId": "b2-u5",
+      "order": 2,
+      "title": "A Report from the Scene",
+      "blurb": "One voice, many speakers: the reporter (مَعَكُمْ…), then each person quoted (قَالَ أَحَدُ السُّكَّانِ, تَقُولُ مُعَلِّمَةٌ), and أَضَافَتْ when a woman goes on. On the Quranic track, 46:29.",
+      "level": "B2",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:broadcast-structure",
+        "gr:reported-speech",
+        "lex:brd-02",
+        "lex:brd-03",
+        "lex:brd-14",
+        "lex:nws-11",
+        "lex:peo-35",
+        "lex:ver-63",
+        "txt:brd-park-1",
+        "txt:brd-park-2",
+        "txt:brd-park-3",
+        "txt:brd-park-4",
+        "txt:brd-tajwid-1",
+        "txt:brd-tajwid-2",
+        "txt:brd-tajwid-3",
+        "txt:brd-tajwid-4",
+        "txt:quran-ahqaf-29-listen"
+      ],
+      "status": "available",
+      "source": "steps:b2-broadcast-report"
+    },
+    {
+      "id": "b2-broadcast-narrated",
+      "unitId": "b2-u5",
+      "order": 3,
+      "title": "A Narrated Programme",
+      "blurb": "A programme in five parts, heard twice: first for its plan, then for the details, part by part (أَوَّلًا، ثَانِيًا، ثَالِثًا). The date palm, or the parts of a mosque.",
+      "level": "B2",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:extended-listening",
+        "lex:brd-04",
+        "lex:brd-15",
+        "lex:brd-16",
+        "lex:brd-17",
+        "lex:brd-18",
+        "lex:brd-19",
+        "lex:brd-20",
+        "lex:brd-21",
+        "lex:brd-22",
+        "lex:brd-23",
+        "lex:brd-24",
+        "lex:brd-25",
+        "lex:nws-37",
+        "lex:exp-16",
+        "lex:pla-22",
+        "lex:ver-40",
+        "txt:brd-palm-1",
+        "txt:brd-palm-2",
+        "txt:brd-palm-3",
+        "txt:brd-palm-4",
+        "txt:brd-palm-5",
+        "txt:brd-mosque-1",
+        "txt:brd-mosque-2",
+        "txt:brd-mosque-3",
+        "txt:brd-mosque-4",
+        "txt:brd-mosque-5"
+      ],
+      "status": "available",
+      "source": "steps:b2-broadcast-narrated"
+    },
+    {
+      "id": "b2-broadcast-checkpoint",
+      "unitId": "b2-u5",
+      "order": 4,
+      "title": "Checkpoint — Bulletins, Reports and Programmes",
+      "blurb": "Eight questions, a matching round and one more bulletin, each heard before you see it.",
+      "level": "B2",
+      "skills": [
+        "listening",
+        "comprehension"
+      ],
+      "objectives": [
+        "gr:broadcast-structure",
+        "gr:extended-listening",
+        "gr:reported-speech",
+        "lex:brd-01",
+        "lex:brd-02",
+        "lex:brd-03",
+        "lex:brd-04",
+        "lex:brd-06",
+        "lex:brd-08",
+        "lex:brd-13",
+        "lex:brd-14",
+        "lex:nws-11",
+        "lex:nws-25",
+        "lex:wea-06",
+        "lex:sch-03",
+        "lex:wor-29"
+      ],
+      "status": "available",
+      "source": "steps:b2-broadcast-checkpoint"
     }
   ]
 }

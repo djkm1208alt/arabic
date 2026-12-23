@@ -1,0 +1,661 @@
+{
+  "id": "b2-broadcast-bulletin",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-bulletin",
+  "title": "A News Bulletin",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:broadcast-structure",
+    "lex:brd-01",
+    "lex:brd-05",
+    "lex:brd-06",
+    "lex:brd-07",
+    "lex:brd-08",
+    "lex:brd-09",
+    "lex:brd-10",
+    "lex:brd-11",
+    "lex:brd-12",
+    "lex:exp-31",
+    "lex:wea-06",
+    "lex:nws-15",
+    "lex:ver-63",
+    "txt:brd-city-1",
+    "txt:brd-city-2",
+    "txt:brd-city-3",
+    "txt:brd-city-4",
+    "txt:brd-ramadan-1",
+    "txt:brd-ramadan-2",
+    "txt:brd-ramadan-3",
+    "txt:brd-ramadan-4",
+    "txt:quran-araf-204-form8"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "A bulletin has a plan",
+      "body": [
+        "A radio bulletin (نَشْرَة) follows a plan. The station opens it: هُنَا إِذَاعَةُ الْمَدِينَةِ, \"this is City Radio\". Then come the items, one at a time, and each new item has a signpost: وَفِي أَخْبَارِ الطَّقْسِ, \"and in the weather\", or وَفِي الرِّيَاضَةِ, \"and in sport\". Then the close: وَهَذِهِ نِهَايَةُ النَّشْرَةِ, \"and that is the end of the news\".",
+        "Listen for the signposts, and you know which item you are in, even when you miss a word.",
+        "Here a bulletin is heard whole. ▶ Play all plays it part after part, and a line shows which part is playing. Each part also has its own button, to hear it again. 🐢 Slower plays them all slowly.",
+        "One device voice reads the whole bulletin, so the words, not the voices, tell you what is happening. Nothing is on screen until you answer; then you see what was said.",
+        "On listening, 7:204: \"So when the Qur’ān is recited, then listen to it and pay attention that you may receive mercy\" (7:204, Sahih International). On the Quranic track, the bulletin announces the start of Ramadan."
+      ],
+      "previewSymbols": [
+        "نَشْرَة",
+        "إِذَاعَة",
+        "رِيَاضَة",
+        "نِهَايَة"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "The whole bulletin",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "How many news items are in this bulletin?",
+            "options": [
+              {
+                "label": "Three: a library, the weather and a match",
+                "correct": true
+              },
+              {
+                "label": "Two: a library and the weather",
+                "correct": false
+              },
+              {
+                "label": "Four: a library, the schools, the weather and a match",
+                "correct": false
+              }
+            ],
+            "explanation": "After the opening come three items: the new library, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The schools are part of the weather item: they close because of the rain (لِذَلِكَ, \"so\")."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+              "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ مَسَاءَ الْيَوْمِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ شَهْرِ رَمَضَانَ.",
+              "وَسَتُقَامُ صَلَاةُ التَّرَاوِيحِ فِي الْمَسَاجِدِ اللَّيْلَةَ.",
+              "وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "Which news comes first in this bulletin?",
+            "options": [
+              {
+                "label": "Ramadan begins tomorrow",
+                "correct": true
+              },
+              {
+                "label": "The tarāwīḥ prayer is tonight",
+                "correct": false
+              },
+              {
+                "label": "A Qur'an circle for children",
+                "correct": false
+              }
+            ],
+            "explanation": "After the opening, the first item is the committee's announcement: غَدًا هُوَ أَوَّلُ أَيَّامِ شَهْرِ رَمَضَانَ, \"tomorrow is the first day of Ramadan\". Then tonight's prayer, then وَفِي أَخْبَارِ الْحَيِّ, local news."
+          },
+          "both": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "How many news items are in this bulletin?",
+            "options": [
+              {
+                "label": "Three: a library, the weather and a match",
+                "correct": true
+              },
+              {
+                "label": "Two: a library and the weather",
+                "correct": false
+              },
+              {
+                "label": "Four: a library, the schools, the weather and a match",
+                "correct": false
+              }
+            ],
+            "explanation": "After the opening come three items: the new library, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The schools are part of the weather item: they close because of the rain (لِذَلِكَ, \"so\")."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One part",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:wea-06"
+            ],
+            "audioText": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+            "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan",
+            "transcript": true,
+            "prompt": "What is this part of the bulletin about?",
+            "options": [
+              {
+                "label": "The weather, and what it means for the schools",
+                "correct": true
+              },
+              {
+                "label": "Sport",
+                "correct": false
+              },
+              {
+                "label": "A new library",
+                "correct": false
+              }
+            ],
+            "explanation": "وَفِي أَخْبَارِ الطَّقْسِ, \"and in the weather news\", opens the item: heavy rain tomorrow (مَطَرٌ غَزِيرٌ), so the schools will be closed."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:nws-15"
+            ],
+            "audioText": "وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+            "translit": "wa-fī akhbāri l-ḥayyi, tabdaʾu ḥalqatu l-qurʾāni li-l-aṭfāli yawma s-sabti baʿda ṣalāti l-ʿaṣri. wa-hādhihi nihāyatu n-nashrati",
+            "transcript": true,
+            "prompt": "What is this part of the bulletin about?",
+            "options": [
+              {
+                "label": "Local news: a Qur'an circle for children",
+                "correct": true
+              },
+              {
+                "label": "The weather",
+                "correct": false
+              },
+              {
+                "label": "The start of Ramadan",
+                "correct": false
+              }
+            ],
+            "explanation": "وَفِي أَخْبَارِ الْحَيِّ, \"and in local news\", opens the item: the children's Qur'an circle begins on Saturday after the ʿaṣr prayer. Then وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes the bulletin."
+          },
+          "both": {
+            "objectIds": [
+              "lex:nws-15"
+            ],
+            "audioText": "وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+            "translit": "wa-fī akhbāri l-ḥayyi, tabdaʾu ḥalqatu l-qurʾāni li-l-aṭfāli yawma s-sabti baʿda ṣalāti l-ʿaṣri. wa-hādhihi nihāyatu n-nashrati",
+            "transcript": true,
+            "prompt": "What is this part of the bulletin about?",
+            "options": [
+              {
+                "label": "Local news: a Qur'an circle for children",
+                "correct": true
+              },
+              {
+                "label": "The weather",
+                "correct": false
+              },
+              {
+                "label": "The start of Ramadan",
+                "correct": false
+              }
+            ],
+            "explanation": "وَفِي أَخْبَارِ الْحَيِّ, \"and in local news\", opens the item: the children's Qur'an circle begins on Saturday after the ʿaṣr prayer. Then وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes the bulletin."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "What comes next?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-08"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "What will happen tomorrow?",
+            "options": [
+              {
+                "label": "Heavy rain, and the schools will be closed",
+                "correct": true
+              },
+              {
+                "label": "The new library will open",
+                "correct": false
+              },
+              {
+                "label": "The city team will play a match",
+                "correct": false
+              }
+            ],
+            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً, \"so the schools will be closed\". The library opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-12"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+              "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ مَسَاءَ الْيَوْمِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ شَهْرِ رَمَضَانَ.",
+              "وَسَتُقَامُ صَلَاةُ التَّرَاوِيحِ فِي الْمَسَاجِدِ اللَّيْلَةَ.",
+              "وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "What happens tonight?",
+            "options": [
+              {
+                "label": "The tarāwīḥ prayer is held in the mosques",
+                "correct": true
+              },
+              {
+                "label": "Ramadan begins",
+                "correct": false
+              },
+              {
+                "label": "The children's Qur'an circle begins",
+                "correct": false
+              }
+            ],
+            "explanation": "وَسَتُقَامُ صَلَاةُ التَّرَاوِيحِ فِي الْمَسَاجِدِ اللَّيْلَةَ: tonight (اللَّيْلَةَ), the tarāwīḥ prayer. Ramadan's first day is tomorrow, and the circle begins on Saturday."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-08"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "What will happen tomorrow?",
+            "options": [
+              {
+                "label": "Heavy rain, and the schools will be closed",
+                "correct": true
+              },
+              {
+                "label": "The new library will open",
+                "correct": false
+              },
+              {
+                "label": "The city team will play a match",
+                "correct": false
+              }
+            ],
+            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً, \"so the schools will be closed\". The library opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Listen closely",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-07"
+            ],
+            "audioText": "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+            "translit": "wa-fī r-riyāḍati, fāza farīqu l-madīnati bi-thalāthati ahdāfin. wa-hādhihi nihāyatu n-nashrati",
+            "transcript": true,
+            "prompt": "How many goals did the city team score?",
+            "options": [
+              {
+                "label": "Three",
+                "correct": true
+              },
+              {
+                "label": "Two",
+                "correct": false
+              },
+              {
+                "label": "One",
+                "correct": false
+              }
+            ],
+            "explanation": "بِثَلَاثَةِ أَهْدَافٍ, \"with three goals\": أَهْدَاف is the plural of هَدَف. Then the close, وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ",
+            "translit": "wa-idhā quriʾa l-qurʾānu fa-stamiʿū lahu wa-anṣitū laʿallakum turḥamūna",
+            "transcript": true,
+            "prompt": "What does the verse tell the listener to do when the Qur'an is recited?",
+            "options": [
+              {
+                "label": "Listen to it and pay attention",
+                "correct": true
+              },
+              {
+                "label": "Recite it aloud with the reciter",
+                "correct": false
+              },
+              {
+                "label": "Write it down",
+                "correct": false
+              }
+            ],
+            "explanation": "فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا: \"then listen to it and pay attention\" (Qur'an 7:204, Sahih International). اسْتَمِعُوا is the command of اِسْتَمَعَ, \"to listen\"."
+          },
+          "both": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ",
+            "translit": "wa-idhā quriʾa l-qurʾānu fa-stamiʿū lahu wa-anṣitū laʿallakum turḥamūna",
+            "transcript": true,
+            "prompt": "What does the verse tell the listener to do when the Qur'an is recited?",
+            "options": [
+              {
+                "label": "Listen to it and pay attention",
+                "correct": true
+              },
+              {
+                "label": "Recite it aloud with the reciter",
+                "correct": false
+              },
+              {
+                "label": "Write it down",
+                "correct": false
+              }
+            ],
+            "explanation": "فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا: \"then listen to it and pay attention\" (Qur'an 7:204, Sahih International). اسْتَمِعُوا is the command of اِسْتَمَعَ, \"to listen\"."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Signposts",
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Tap a signpost to hear it, then match it to what it tells you.",
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the station names itself",
+                "objectId": "lex:brd-01"
+              },
+              {
+                "a": "وَفِي أَخْبَارِ الطَّقْسِ",
+                "b": "the weather comes next",
+                "objectId": "lex:wea-06"
+              },
+              {
+                "a": "وَفِي الرِّيَاضَةِ",
+                "b": "sport comes next",
+                "objectId": "lex:brd-06"
+              },
+              {
+                "a": "وَهَذِهِ نِهَايَةُ النَّشْرَةِ",
+                "b": "the bulletin is over",
+                "objectId": "lex:brd-05"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the station names itself",
+                "objectId": "lex:brd-01"
+              },
+              {
+                "a": "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ",
+                "b": "the moon-sighting committee has made an announcement",
+                "objectId": "lex:brd-09"
+              },
+              {
+                "a": "وَفِي أَخْبَارِ الْحَيِّ",
+                "b": "local news comes next",
+                "objectId": "lex:nws-15"
+              },
+              {
+                "a": "وَهَذِهِ نِهَايَةُ النَّشْرَةِ",
+                "b": "the bulletin is over",
+                "objectId": "lex:brd-05"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the station names itself",
+                "objectId": "lex:brd-01"
+              },
+              {
+                "a": "وَفِي أَخْبَارِ الطَّقْسِ",
+                "b": "the weather comes next",
+                "objectId": "lex:wea-06"
+              },
+              {
+                "a": "وَفِي الرِّيَاضَةِ",
+                "b": "sport comes next",
+                "objectId": "lex:brd-06"
+              },
+              {
+                "a": "وَهَذِهِ نِهَايَةُ النَّشْرَةِ",
+                "b": "the bulletin is over",
+                "objectId": "lex:brd-05"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
+      "items": [
+        {
+          "arabic": "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
+          "translit": "hunā idhāʿatu l-madīnati, wa-hādhihi nashratu l-akhbāri",
+          "english": "This is City Radio, and this is the news. (the station opens the bulletin)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+          "translit": "iftataḥati l-baladiyyatu amsi maktabatan jadīdatan li-l-aṭfāli, wa-qāla mudīruhā inna d-dukhūla majjāniyyun",
+          "english": "Yesterday the city council opened a new children's library, and its director said entry is free. (the first item)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+          "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan",
+          "english": "In the weather, heavy rain is expected tomorrow, so the schools will be closed. (the signpost: وَفِي أَخْبَارِ الطَّقْسِ)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+          "translit": "wa-fī r-riyāḍati, fāza farīqu l-madīnati bi-thalāthati ahdāfin. wa-hādhihi nihāyatu n-nashrati",
+          "english": "In sport, the city team won, with three goals. That is the end of the news. (the signpost, then the close)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+          "translit": "hunā idhāʿatu l-madīnati, wa-hādhihi nashratu l-masāʾi",
+          "english": "This is City Radio, and this is the evening news. (the station opens the bulletin)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ مَسَاءَ الْيَوْمِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ شَهْرِ رَمَضَانَ.",
+          "translit": "aʿlanat lajnatu ruʾyati l-hilāli masāʾa l-yawmi anna ghadan huwa awwalu ayyāmi shahri ramaḍāna",
+          "english": "This evening the moon-sighting committee announced that tomorrow is the first day of the month of Ramadan. (the first item)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَسَتُقَامُ صَلَاةُ التَّرَاوِيحِ فِي الْمَسَاجِدِ اللَّيْلَةَ.",
+          "translit": "wa-sa-tuqāmu ṣalātu t-tarāwīḥi fī l-masājidi l-laylata",
+          "english": "The tarāwīḥ prayer will be held in the mosques tonight.",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ",
+          "translit": "wa-idhā quriʾa l-qurʾānu fa-stamiʿū lahu wa-anṣitū laʿallakum turḥamūna",
+          "english": "So when the Qur’ān is recited, then listen to it and pay attention that you may receive mercy. (Qur'an 7:204, al-Aʿrāf, Sahih International)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+          "translit": "wa-fī akhbāri l-ḥayyi, tabdaʾu ḥalqatu l-qurʾāni li-l-aṭfāli yawma s-sabti baʿda ṣalāti l-ʿaṣri. wa-hādhihi nihāyatu n-nashrati",
+          "english": "In local news, the children's Qur'an circle begins on Saturday after the ʿaṣr prayer. That is the end of the news. (the signpost, then the close)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "audioText": "وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+          "translit": "wa-hādhihi nihāyatu n-nashrati",
+          "transcript": true,
+          "prompt": "Where in a bulletin do you hear this?",
+          "options": [
+            {
+              "label": "At the end",
+              "correct": true
+            },
+            {
+              "label": "At the start",
+              "correct": false
+            },
+            {
+              "label": "Just before the weather",
+              "correct": false
+            }
+          ],
+          "explanation": "نِهَايَة is \"end\": وَهَذِهِ نِهَايَةُ النَّشْرَةِ, \"and that is the end of the news\", closes a bulletin.",
+          "_objectId": "lex:brd-05",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
+          "translit": "hunā idhāʿatu l-madīnati, wa-hādhihi akhbāru ṣ-ṣabāḥi",
+          "transcript": true,
+          "prompt": "What is starting?",
+          "options": [
+            {
+              "label": "The morning news on City Radio",
+              "correct": true
+            },
+            {
+              "label": "The evening news on City Radio",
+              "correct": false
+            },
+            {
+              "label": "A programme about the city",
+              "correct": false
+            }
+          ],
+          "explanation": "هُنَا إِذَاعَةُ الْمَدِينَةِ, \"this is City Radio\", opens a bulletin, and أَخْبَارُ الصَّبَاحِ is \"the morning news\". The evening news would be نَشْرَةُ الْمَسَاءِ.",
+          "_objectId": "lex:brd-01",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+            "فِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدْرَسَةِ بِهَدَفَيْنِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَدًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "Which item comes first in this bulletin?",
+          "options": [
+            {
+              "label": "Sport",
+              "correct": true
+            },
+            {
+              "label": "The weather",
+              "correct": false
+            },
+            {
+              "label": "A new library",
+              "correct": false
+            }
+          ],
+          "explanation": "After the opening, فِي الرِّيَاضَةِ brings in sport: the school team won with two goals (بِهَدَفَيْنِ). Then وَفِي أَخْبَارِ الطَّقْسِ, the weather, and the close.",
+          "_objectId": "gr:broadcast-structure",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed a bulletin",
+      "message": "The station, the items one by one after their signposts, then the close: listen for the signpost, and you know where you are. Next: a report from the scene.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

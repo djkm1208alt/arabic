@@ -1,0 +1,440 @@
+{
+  "id": "b2-broadcast-checkpoint",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-checkpoint",
+  "title": "Checkpoint — Bulletins, Reports and Programmes",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:broadcast-structure",
+    "gr:extended-listening",
+    "gr:reported-speech",
+    "lex:brd-01",
+    "lex:brd-02",
+    "lex:brd-03",
+    "lex:brd-04",
+    "lex:brd-06",
+    "lex:brd-08",
+    "lex:brd-13",
+    "lex:brd-14",
+    "lex:nws-11",
+    "lex:nws-25",
+    "lex:wea-06",
+    "lex:sch-03",
+    "lex:wor-29"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "What you can follow now",
+      "body": [
+        "A bulletin opens with the station, takes one item at a time, each after its signpost (وَفِي أَخْبَارِ الطَّقْسِ، وَفِي الرِّيَاضَةِ), and ends: وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
+        "A report from the scene names each speaker before their words: قَالَ أَحَدُ السُّكَّانِ, وَتَقُولُ مُعَلِّمَةٌ. أَضَافَتْ is a woman going on.",
+        "A programme says first what it will cover, then marks each part: أَوَّلًا، ثَانِيًا، ثَالِثًا.",
+        "This checkpoint has 8 questions, a matching round and one more bulletin. Each is heard first; once you answer, you see what was said. Nothing is locked and there is no pass mark: whatever you miss comes back in review."
+      ],
+      "previewSymbols": [
+        "نَشْرَة",
+        "مُرَاسِل",
+        "بَرْنَامَج"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "quiz",
+      "title": "Checkpoint: 8 questions",
+      "questions": [
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
+            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "How many news items are in this bulletin?",
+          "options": [
+            {
+              "label": "Two: a prize and the weather",
+              "correct": true
+            },
+            {
+              "label": "Three: a prize, the weather and sport",
+              "correct": false
+            },
+            {
+              "label": "One: the weather",
+              "correct": false
+            }
+          ],
+          "explanation": "After the opening come two items: a student's reading prize, then وَفِي أَخْبَارِ الطَّقْسِ, the weather. Then وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes it. There is no sport signpost.",
+          "_objectId": "gr:broadcast-structure",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
+            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "Who won the reading prize?",
+          "options": [
+            {
+              "label": "A student from the neighbourhood school",
+              "correct": true
+            },
+            {
+              "label": "A teacher from the neighbourhood school",
+              "correct": false
+            },
+            {
+              "label": "The city team",
+              "correct": false
+            }
+          ],
+          "explanation": "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ: \"a student from the neighbourhood school won the reading prize yesterday\". فَازَ بِـ is \"to win (something)\".",
+          "_objectId": "lex:nws-25",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
+            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+          ],
+          "transcript": true,
+          "prompt": "What is the weather?",
+          "options": [
+            {
+              "label": "Very hot, today and tomorrow",
+              "correct": true
+            },
+            {
+              "label": "Very hot today, with rain tomorrow",
+              "correct": false
+            },
+            {
+              "label": "Cold today and tomorrow",
+              "correct": false
+            }
+          ],
+          "explanation": "الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا: \"today is very hot, and tomorrow too\". أَيْضًا, \"also\", carries the heat into tomorrow.",
+          "_objectId": "lex:wea-06",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "مَعَكُمْ سَارَةُ، مُرَاسِلَةُ إِذَاعَةِ الْمَدِينَةِ، مِنَ السُّوقِ.",
+            "قَالَ رَجُلٌ فِي السُّوقِ إِنَّ الْفَاكِهَةَ كَثِيرَةٌ الْيَوْمَ، وَأَضَافَ أَنَّ التَّمْرَ حُلْوٌ وَرَخِيصٌ."
+          ],
+          "transcript": true,
+          "prompt": "Who is Sara?",
+          "options": [
+            {
+              "label": "A reporter for City Radio",
+              "correct": true
+            },
+            {
+              "label": "A woman selling dates",
+              "correct": false
+            },
+            {
+              "label": "The newsreader",
+              "correct": false
+            }
+          ],
+          "explanation": "مَعَكُمْ سَارَةُ، مُرَاسِلَةُ إِذَاعَةِ الْمَدِينَةِ: \"with you is Sara, City Radio's reporter\". مُرَاسِلَة is a woman reporter.",
+          "_objectId": "lex:brd-03",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "مَعَكُمْ سَارَةُ، مُرَاسِلَةُ إِذَاعَةِ الْمَدِينَةِ، مِنَ السُّوقِ.",
+            "قَالَ رَجُلٌ فِي السُّوقِ إِنَّ الْفَاكِهَةَ كَثِيرَةٌ الْيَوْمَ، وَأَضَافَ أَنَّ التَّمْرَ حُلْوٌ وَرَخِيصٌ."
+          ],
+          "transcript": true,
+          "prompt": "Who says the dates are sweet and cheap?",
+          "options": [
+            {
+              "label": "A man at the market",
+              "correct": true
+            },
+            {
+              "label": "Sara, the reporter",
+              "correct": false
+            },
+            {
+              "label": "The newsreader",
+              "correct": false
+            }
+          ],
+          "explanation": "قَالَ رَجُلٌ فِي السُّوقِ إِنَّ…، وَأَضَافَ أَنَّ التَّمْرَ حُلْوٌ وَرَخِيصٌ: the man is named first, and أَضَافَ, with no ـَتْ, is the same man going on.",
+          "_objectId": "gr:reported-speech",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْجَامِعَةِ بِهَدَفَيْنِ.",
+          "translit": "wa-fī r-riyāḍati, fāza farīqu l-jāmiʿati bi-hadafayni",
+          "transcript": true,
+          "prompt": "Which item is starting?",
+          "options": [
+            {
+              "label": "Sport",
+              "correct": true
+            },
+            {
+              "label": "The weather",
+              "correct": false
+            },
+            {
+              "label": "Local news",
+              "correct": false
+            }
+          ],
+          "explanation": "وَفِي الرِّيَاضَةِ, \"and in sport\", is the signpost: the university team won with two goals (بِهَدَفَيْنِ).",
+          "_objectId": "lex:brd-06",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "بَرْنَامَجُنَا الْيَوْمَ عَنِ الصَّحْرَاءِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ.",
+          "translit": "barnāmajunā l-yawma ʿani ṣ-ṣaḥrāʾi, wa-fīhi thalāthatu asʾilatin",
+          "transcript": true,
+          "prompt": "What is the host telling you?",
+          "options": [
+            {
+              "label": "What today's programme is about, and that it has three questions",
+              "correct": true
+            },
+            {
+              "label": "That the programme is over",
+              "correct": false
+            },
+            {
+              "label": "That the desert has three cities",
+              "correct": false
+            }
+          ],
+          "explanation": "بَرْنَامَجُنَا الْيَوْمَ عَنِ الصَّحْرَاءِ, \"our programme today is about the desert\", وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ, \"and it has three questions\": the plan, before the first part.",
+          "_objectId": "lex:brd-04",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "وَأَضَافَتِ الْمُدِيرَةُ أَنَّ الدُّخُولَ إِلَى الْمَكْتَبَةِ مَجَّانِيٌّ.",
+          "translit": "wa-aḍāfati l-mudīratu anna d-dukhūla ilā l-maktabati majjāniyyun",
+          "transcript": true,
+          "prompt": "Who added that entry to the library is free?",
+          "options": [
+            {
+              "label": "The director, a woman",
+              "correct": true
+            },
+            {
+              "label": "A man at the library",
+              "correct": false
+            },
+            {
+              "label": "The reporter",
+              "correct": false
+            }
+          ],
+          "explanation": "وَأَضَافَتِ الْمُدِيرَةُ: \"and the director added\". The ـَتْ and الْمُدِيرَة (a woman director) both say it is a woman.",
+          "_objectId": "lex:nws-11",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Who says it?",
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Tap each opening to hear it, then match it to who is speaking.",
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ الْإِذَاعَةِ",
+                "b": "the reporter",
+                "objectId": "lex:brd-03"
+              },
+              {
+                "a": "قَالَ أَحَدُ السُّكَّانِ",
+                "b": "a resident",
+                "objectId": "lex:brd-14"
+              },
+              {
+                "a": "وَتَقُولُ مُعَلِّمَةٌ",
+                "b": "a teacher",
+                "objectId": "lex:sch-03"
+              },
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the newsreader, opening the bulletin",
+                "objectId": "lex:brd-02"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ الْإِذَاعَةِ",
+                "b": "the reporter",
+                "objectId": "lex:brd-03"
+              },
+              {
+                "a": "قَالَ إِمَامُ الْمَسْجِدِ",
+                "b": "the imam",
+                "objectId": "lex:wor-29"
+              },
+              {
+                "a": "وَتَقُولُ إِحْدَى الطَّالِبَاتِ",
+                "b": "a student",
+                "objectId": "lex:brd-14"
+              },
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the newsreader, opening the bulletin",
+                "objectId": "lex:brd-02"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ الْإِذَاعَةِ",
+                "b": "the reporter",
+                "objectId": "lex:brd-03"
+              },
+              {
+                "a": "قَالَ أَحَدُ السُّكَّانِ",
+                "b": "a resident",
+                "objectId": "lex:brd-14"
+              },
+              {
+                "a": "وَتَقُولُ مُعَلِّمَةٌ",
+                "b": "a teacher",
+                "objectId": "lex:sch-03"
+              },
+              {
+                "a": "هُنَا إِذَاعَةُ الْمَدِينَةِ",
+                "b": "the newsreader, opening the bulletin",
+                "objectId": "lex:brd-02"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "One more bulletin",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-08"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الظُّهْرِ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ فِي الشَّمَالِ غَدًا.",
+              "وَفِي الْجَنُوبِ، الطَّقْسُ حَارٌّ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "Where and when is heavy rain expected?",
+            "options": [
+              {
+                "label": "In the north, tomorrow",
+                "correct": true
+              },
+              {
+                "label": "In the south, tomorrow",
+                "correct": false
+              },
+              {
+                "label": "In the north, today",
+                "correct": false
+              }
+            ],
+            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ فِي الشَّمَالِ غَدًا: \"heavy rain is expected in the north tomorrow\". In the south (فِي الْجَنُوبِ), the weather is hot."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-13"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+              "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ الْعِيدِ.",
+              "وَسَتُقَامُ صَلَاةُ الْعِيدِ فِي الْمَسَاجِدِ غَدًا صَبَاحًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "When is the Eid prayer?",
+            "options": [
+              {
+                "label": "Tomorrow morning",
+                "correct": true
+              },
+              {
+                "label": "Tonight",
+                "correct": false
+              },
+              {
+                "label": "Tomorrow evening",
+                "correct": false
+              }
+            ],
+            "explanation": "وَسَتُقَامُ صَلَاةُ الْعِيدِ فِي الْمَسَاجِدِ غَدًا صَبَاحًا: \"the Eid prayer will be held in the mosques tomorrow morning\". The committee's announcement comes in the evening bulletin (نَشْرَةُ الْمَسَاءِ), the night before."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-13"
+            ],
+            "audioParts": [
+              "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
+              "أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ الْعِيدِ.",
+              "وَسَتُقَامُ صَلَاةُ الْعِيدِ فِي الْمَسَاجِدِ غَدًا صَبَاحًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
+            ],
+            "transcript": true,
+            "prompt": "When is the Eid prayer?",
+            "options": [
+              {
+                "label": "Tomorrow morning",
+                "correct": true
+              },
+              {
+                "label": "Tonight",
+                "correct": false
+              },
+              {
+                "label": "Tomorrow evening",
+                "correct": false
+              }
+            ],
+            "explanation": "وَسَتُقَامُ صَلَاةُ الْعِيدِ فِي الْمَسَاجِدِ غَدًا صَبَاحًا: \"the Eid prayer will be held in the mosques tomorrow morning\". The committee's announcement comes in the evening bulletin (نَشْرَةُ الْمَسَاءِ), the night before."
+          }
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "title": "Checkpoint done",
+      "message": "Bulletins, reports and programmes: you can follow each part by part and tell who is speaking. Anything you missed comes back in review.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

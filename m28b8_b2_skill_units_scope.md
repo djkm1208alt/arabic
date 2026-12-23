@@ -1,6 +1,6 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) is next, then B8.3 (`b2-u6`). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A built 2026-12-23: `audioParts` and lessons 1–4 (§9). B8.2's PR B is next, then B8.3 (`b2-u6`). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
 - one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
 - 8 lessons per unit;
 - texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
@@ -574,6 +574,28 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
      - ✅ Merged via #110 (PR A) and #111 (PR B) on 2026-12-22, after main's #114. On the merged result, `npm run qa` 283/283, `tools/a11y-audit.js` and `content:check` are clean.
 3. **B8.2 — `b2-u5`**, from `main` once B8.1's PR B has merged:
    - **PR A:** `audioParts` and its validator and QA checks; `gr:broadcast-structure` and `gr:extended-listening`; lessons 1–4 (with 7:204 reused, and 46:29).
+     - Built 2026-12-23. The engine (§6.2): `buildAudioSequenceControl()` sits beside `buildAudioControl()`, and `renderMCQ()` uses it for a question with `audioParts`. It has ▶ Play all, 🐢 Slower (every part at the slow rate), ■ Stop, a "Part 2 of 4" line and a button for each part. It only calls `playArabicAudio()`, so `buildAudioControl()`, `playArabicAudio()` and `speakText()` are unchanged. Each part starts from the last one's `onend`. A late `onend` after Stop, or after the control has left the page, plays nothing. If a voice never fires `onend`, each part's own button still plays (§11). After the answer, the transcript shows each part as its own paragraph.
+     - The validator: `audioParts` is allowed only on a `choice` (and its variants), a `practice-choice` or a quiz question. It needs 2–6 Arabic parts of at most 30 words each. It can't be used with `audioText` or `translit`, since the read-along gives each part's transliteration. No part may be the prompt. A part that shares four words in a row with a verse must hold the whole verse. Every part here is at most 25 words (§5.3).
+     - 25 words (`lex:brd-01`–`25`), more than §5.2's list. The signposts and the programme need words the lexicon didn't have: أَحَد / إِحْدَى, نِهَايَة, ثَالِثًا, شُكْرًا لِاسْتِمَاعِكُمْ, يُتَوَقَّعُ, عِيد, قِبْلَة, وَقَفَ, صَنَعَ, حُلْو.
+     - 26 texts (2 bulletins of 4 parts, 2 reports of 4, 2 programmes of 5) and 46:29. The lesson checks and the checkpoint have their own short pieces.
+     - Changes from §5.3's sample bulletin:
+       - part 3 closes the schools instead of the police advising drivers (نَصَحَ, سَائِق and حَذَر are not in the lexicon);
+       - the score has no مُقَابِلَ;
+       - the tarāwīḥ part has no "after ʿishāʾ" (there is no word for the prayer);
+       - the Quranic bulletin opens with the station and ends with local news, so it has 4 parts like the General one.
+     - Grading: each listening question is graded against what it tests (`gr:broadcast-structure`, `gr:extended-listening`, `gr:reported-speech`, أَضَافَ, a word). No object gets more than 4 graded answers in one lesson on one track.
+     - Verses:
+       - 7:204 (reused) is in lesson 1: a question, the read-along and the explain step;
+       - 46:29 (new) is in lesson 2. It was fetched through quran.ai on 2026-12-23, and its letters match the imlaei text;
+       - both are in Sahih International's English, word for word, with the credit.
+     - QA:
+       - the sequence control, with the audio stubbed: Play all, Slower, one part, Stop, a control taken off the page, and the transcript;
+       - the bulletin in the lesson itself;
+       - the M28-B10 audio check accepts `audioParts`;
+       - the `b2-u5` walk on all three tracks.
+       - Search's "a word with no lesson" check (M24.1) moves from مِحْرَاب, which lesson 3 now teaches, to فَجْر.
+     - The a11y audit has two lesson surfaces: a bulletin mid-play, and the same question answered.
+     - There are headless screenshots at 375 px (§8) of the control playing and of the answered question.
    - **PR B:** `gr:speaker-stance`; lessons 5–8 (with 50:37, 17:36, 39:18 reused, and 20:13); search terms.
 4. **B8.3 — `b2-u6`**, after B8.2:
    - **PR A:** the long-`order` sequence; `gr:argument-paragraph` and `gr:concession`; lessons 1–4 (with 33:70 and 16:125).

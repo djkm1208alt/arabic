@@ -1,0 +1,646 @@
+{
+  "id": "b2-broadcast-report",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-report",
+  "title": "A Report from the Scene",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:broadcast-structure",
+    "gr:reported-speech",
+    "lex:brd-02",
+    "lex:brd-03",
+    "lex:brd-14",
+    "lex:nws-11",
+    "lex:peo-35",
+    "lex:ver-63",
+    "txt:brd-park-1",
+    "txt:brd-park-2",
+    "txt:brd-park-3",
+    "txt:brd-park-4",
+    "txt:brd-tajwid-1",
+    "txt:brd-tajwid-2",
+    "txt:brd-tajwid-3",
+    "txt:brd-tajwid-4",
+    "txt:quran-ahqaf-29-listen"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "One voice, many speakers",
+      "body": [
+        "A reporter (مُرَاسِل) speaks from where the news is: مَعَكُمْ يُوسُفُ, \"with you is Yusuf\", then where he is. One device voice reads everyone in this unit, so the words tell you who is speaking.",
+        "Each person quoted is named before their words: قَالَ أَحَدُ السُّكَّانِ, \"one of the residents said\", or تَقُولُ مُعَلِّمَةٌ, \"a teacher says\". After قَالَ and تَقُولُ comes إِنَّ (b2-u4).",
+        "أَضَافَ, \"he added\", and أَضَافَتْ, \"she added\": the same person goes on. The ـَتْ tells you it is a woman, so listen for it.",
+        "The reporter signs off with the station, his name and the place: لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
+        "46:29 begins with listening and ends with what came after it: \"And when it was concluded, they went back to their people as warners\" (Sahih International)."
+      ],
+      "previewSymbols": [
+        "مُرَاسِل",
+        "أَحَدُ السُّكَّانِ",
+        "أَضَافَ",
+        "أَضَافَتْ"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "Who is speaking?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:brd-03"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-03"
+            ],
+            "audioText": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. جَاءَ كَثِيرٌ مِنَ السُّكَّانِ إِلَى الْحَدِيقَةِ صَبَاحَ الْيَوْمِ.",
+            "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, mina l-ḥadīqati l-jadīdati. jāʾa kathīrun mina s-sukkāni ilā l-ḥadīqati ṣabāḥa l-yawmi",
+            "transcript": true,
+            "prompt": "Who is speaking?",
+            "options": [
+              {
+                "label": "Yusuf, a reporter for City Radio",
+                "correct": true
+              },
+              {
+                "label": "One of the residents",
+                "correct": false
+              },
+              {
+                "label": "The park's director",
+                "correct": false
+              }
+            ],
+            "explanation": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ, \"with you is Yusuf, City Radio's reporter\": a report from the scene opens with who is speaking and where he is, مِنَ الْحَدِيقَةِ الْجَدِيدَةِ, \"at the new park\"."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-03"
+            ],
+            "audioText": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنْ مَسْجِدِ الْحَيِّ. بَدَأَتْ هُنَا الْيَوْمَ حَلْقَةٌ جَدِيدَةٌ لِلتَّجْوِيدِ.",
+            "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, min masjidi l-ḥayyi. badaʾat hunā l-yawma ḥalqatun jadīdatun li-t-tajwīdi",
+            "transcript": true,
+            "prompt": "Who is speaking?",
+            "options": [
+              {
+                "label": "Yusuf, a reporter for City Radio",
+                "correct": true
+              },
+              {
+                "label": "The mosque's imam",
+                "correct": false
+              },
+              {
+                "label": "One of the students",
+                "correct": false
+              }
+            ],
+            "explanation": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ, \"with you is Yusuf, City Radio's reporter\": a report from the scene opens with who is speaking and where he is, مِنْ مَسْجِدِ الْحَيِّ, \"at the neighbourhood mosque\"."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-03"
+            ],
+            "audioText": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. جَاءَ كَثِيرٌ مِنَ السُّكَّانِ إِلَى الْحَدِيقَةِ صَبَاحَ الْيَوْمِ.",
+            "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, mina l-ḥadīqati l-jadīdati. jāʾa kathīrun mina s-sukkāni ilā l-ḥadīqati ṣabāḥa l-yawmi",
+            "transcript": true,
+            "prompt": "Who is speaking?",
+            "options": [
+              {
+                "label": "Yusuf, a reporter for City Radio",
+                "correct": true
+              },
+              {
+                "label": "One of the residents",
+                "correct": false
+              },
+              {
+                "label": "The park's director",
+                "correct": false
+              }
+            ],
+            "explanation": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ, \"with you is Yusuf, City Radio's reporter\": a report from the scene opens with who is speaking and where he is, مِنَ الْحَدِيقَةِ الْجَدِيدَةِ, \"at the new park\"."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Who said it?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:reported-speech"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:reported-speech"
+            ],
+            "audioParts": [
+              "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. جَاءَ كَثِيرٌ مِنَ السُّكَّانِ إِلَى الْحَدِيقَةِ صَبَاحَ الْيَوْمِ.",
+              "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ.",
+              "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ."
+            ],
+            "transcript": true,
+            "prompt": "Who says the students will go to the park on Thursday?",
+            "options": [
+              {
+                "label": "A teacher from the neighbourhood school",
+                "correct": true
+              },
+              {
+                "label": "One of the residents",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ…: the teacher is named first, then her words. The resident spoke before her, about the park and his children."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:reported-speech"
+            ],
+            "audioParts": [
+              "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنْ مَسْجِدِ الْحَيِّ. بَدَأَتْ هُنَا الْيَوْمَ حَلْقَةٌ جَدِيدَةٌ لِلتَّجْوِيدِ.",
+              "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ، وَإِنَّهَا تُقَامُ كُلَّ يَوْمِ سَبْتٍ بَعْدَ صَلَاةِ الْعَصْرِ.",
+              "وَتَقُولُ إِحْدَى الطَّالِبَاتِ إِنَّهَا تَقْرَأُ الْقُرْآنَ كُلَّ يَوْمٍ، لٰكِنَّهَا تُرِيدُ أَنْ تَقْرَأَهُ بِالتَّجْوِيدِ."
+            ],
+            "transcript": true,
+            "prompt": "Who says the circle is for adults?",
+            "options": [
+              {
+                "label": "The mosque's imam",
+                "correct": true
+              },
+              {
+                "label": "One of the students",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ: the imam is named first, then his words. The student speaks next (وَتَقُولُ إِحْدَى الطَّالِبَاتِ), about her own reading."
+          },
+          "both": {
+            "objectIds": [
+              "gr:reported-speech"
+            ],
+            "audioParts": [
+              "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنْ مَسْجِدِ الْحَيِّ. بَدَأَتْ هُنَا الْيَوْمَ حَلْقَةٌ جَدِيدَةٌ لِلتَّجْوِيدِ.",
+              "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ، وَإِنَّهَا تُقَامُ كُلَّ يَوْمِ سَبْتٍ بَعْدَ صَلَاةِ الْعَصْرِ.",
+              "وَتَقُولُ إِحْدَى الطَّالِبَاتِ إِنَّهَا تَقْرَأُ الْقُرْآنَ كُلَّ يَوْمٍ، لٰكِنَّهَا تُرِيدُ أَنْ تَقْرَأَهُ بِالتَّجْوِيدِ."
+            ],
+            "transcript": true,
+            "prompt": "Who says the circle is for adults?",
+            "options": [
+              {
+                "label": "The mosque's imam",
+                "correct": true
+              },
+              {
+                "label": "One of the students",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ: the imam is named first, then his words. The student speaks next (وَتَقُولُ إِحْدَى الطَّالِبَاتِ), about her own reading."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "He added, or she added?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "lex:nws-11"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:nws-11"
+            ],
+            "audioParts": [
+              "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ.",
+              "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ.",
+              "وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ."
+            ],
+            "transcript": true,
+            "prompt": "Who added that the park is close to the school?",
+            "options": [
+              {
+                "label": "The teacher",
+                "correct": true
+              },
+              {
+                "label": "The resident",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وَأَضَافَتْ, with ـَتْ: a woman goes on. The last woman quoted is the teacher (وَتَقُولُ مُعَلِّمَةٌ). The resident is a man: أَطْفَالَهُ, \"his children\"."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:nws-11"
+            ],
+            "audioParts": [
+              "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ، وَإِنَّهَا تُقَامُ كُلَّ يَوْمِ سَبْتٍ بَعْدَ صَلَاةِ الْعَصْرِ.",
+              "وَتَقُولُ إِحْدَى الطَّالِبَاتِ إِنَّهَا تَقْرَأُ الْقُرْآنَ كُلَّ يَوْمٍ، لٰكِنَّهَا تُرِيدُ أَنْ تَقْرَأَهُ بِالتَّجْوِيدِ.",
+              "وَأَضَافَتْ أَنَّ الْحَلْقَةَ مَجَّانِيَّةٌ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنْ مَسْجِدِ الْحَيِّ."
+            ],
+            "transcript": true,
+            "prompt": "Who added that the circle is free?",
+            "options": [
+              {
+                "label": "The student",
+                "correct": true
+              },
+              {
+                "label": "The imam",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وَأَضَافَتْ, with ـَتْ: a woman goes on. The last woman quoted is the student (وَتَقُولُ إِحْدَى الطَّالِبَاتِ). The imam is a man, and he spoke before her."
+          },
+          "both": {
+            "objectIds": [
+              "lex:nws-11"
+            ],
+            "audioParts": [
+              "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ.",
+              "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ.",
+              "وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ."
+            ],
+            "transcript": true,
+            "prompt": "Who added that the park is close to the school?",
+            "options": [
+              {
+                "label": "The teacher",
+                "correct": true
+              },
+              {
+                "label": "The resident",
+                "correct": false
+              },
+              {
+                "label": "Yusuf, the reporter",
+                "correct": false
+              }
+            ],
+            "explanation": "وَأَضَافَتْ, with ـَتْ: a woman goes on. The last woman quoted is the teacher (وَتَقُولُ مُعَلِّمَةٌ). The resident is a man: أَطْفَالَهُ, \"his children\"."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Listen closely",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:listening-main-points"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:peo-35"
+            ],
+            "audioText": "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ.",
+            "translit": "qāla aḥadu s-sukkāni inna l-ḥadīqata kabīratun wa-naẓīfatun, wa-inna aṭfālahu sa-yalʿabūna fīhā kulla yawmin",
+            "transcript": true,
+            "prompt": "What does the resident say about the park?",
+            "options": [
+              {
+                "label": "It is big and clean",
+                "correct": true
+              },
+              {
+                "label": "It is small but clean",
+                "correct": false
+              },
+              {
+                "label": "It is closed on Thursdays",
+                "correct": false
+              }
+            ],
+            "explanation": "إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ, \"that the park is big and clean\", and that his children will play there every day. أَحَدُ السُّكَّانِ is \"one of the residents\": سُكَّان is the plural of سَاكِن."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنْصِتُوا فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ",
+            "translit": "wa-idh ṣarafnā ilayka nafaran mina l-jinni yastamiʿūna l-qurʾāna fa-lammā ḥaḍarūhu qālū anṣitū fa-lammā quḍiya wallaw ilā qawmihim mundhirīna",
+            "transcript": true,
+            "prompt": "When it was over, what did they do?",
+            "options": [
+              {
+                "label": "They went back to their people as warners",
+                "correct": true
+              },
+              {
+                "label": "They stayed to listen again",
+                "correct": false
+              },
+              {
+                "label": "They asked the reciter a question",
+                "correct": false
+              }
+            ],
+            "explanation": "فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ: \"And when it was concluded, they went back to their people as warners\" (Qur'an 46:29, Sahih International)."
+          },
+          "both": {
+            "objectIds": [
+              "lex:ver-63"
+            ],
+            "audioText": "وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنْصِتُوا فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ",
+            "translit": "wa-idh ṣarafnā ilayka nafaran mina l-jinni yastamiʿūna l-qurʾāna fa-lammā ḥaḍarūhu qālū anṣitū fa-lammā quḍiya wallaw ilā qawmihim mundhirīna",
+            "transcript": true,
+            "prompt": "When it was over, what did they do?",
+            "options": [
+              {
+                "label": "They went back to their people as warners",
+                "correct": true
+              },
+              {
+                "label": "They stayed to listen again",
+                "correct": false
+              },
+              {
+                "label": "They asked the reciter a question",
+                "correct": false
+              }
+            ],
+            "explanation": "فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ: \"And when it was concluded, they went back to their people as warners\" (Qur'an 46:29, Sahih International)."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "The sign-off",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:broadcast-structure"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioText": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
+            "translit": "li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati",
+            "transcript": true,
+            "prompt": "Where in the report do you hear this?",
+            "options": [
+              {
+                "label": "At the end: the reporter signs off",
+                "correct": true
+              },
+              {
+                "label": "At the start: the reporter says who he is",
+                "correct": false
+              },
+              {
+                "label": "In the middle: someone he met is speaking",
+                "correct": false
+              }
+            ],
+            "explanation": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ: \"for City Radio, Yusuf, …\": the station, the reporter's name and the place close a report. At the start he says مَعَكُمْ يُوسُفُ, \"with you is Yusuf\"."
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioText": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنْ مَسْجِدِ الْحَيِّ.",
+            "translit": "li-idhāʿati l-madīnati, yūsufu, min masjidi l-ḥayyi",
+            "transcript": true,
+            "prompt": "Where in the report do you hear this?",
+            "options": [
+              {
+                "label": "At the end: the reporter signs off",
+                "correct": true
+              },
+              {
+                "label": "At the start: the reporter says who he is",
+                "correct": false
+              },
+              {
+                "label": "In the middle: someone he met is speaking",
+                "correct": false
+              }
+            ],
+            "explanation": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنْ مَسْجِدِ الْحَيِّ: \"for City Radio, Yusuf, …\": the station, the reporter's name and the place close a report. At the start he says مَعَكُمْ يُوسُفُ, \"with you is Yusuf\"."
+          },
+          "both": {
+            "objectIds": [
+              "gr:broadcast-structure"
+            ],
+            "audioText": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
+            "translit": "li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati",
+            "transcript": true,
+            "prompt": "Where in the report do you hear this?",
+            "options": [
+              {
+                "label": "At the end: the reporter signs off",
+                "correct": true
+              },
+              {
+                "label": "At the start: the reporter says who he is",
+                "correct": false
+              },
+              {
+                "label": "In the middle: someone he met is speaking",
+                "correct": false
+              }
+            ],
+            "explanation": "لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ: \"for City Radio, Yusuf, …\": the station, the reporter's name and the place close a report. At the start he says مَعَكُمْ يُوسُفُ, \"with you is Yusuf\"."
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
+      "items": [
+        {
+          "arabic": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. جَاءَ كَثِيرٌ مِنَ السُّكَّانِ إِلَى الْحَدِيقَةِ صَبَاحَ الْيَوْمِ.",
+          "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, mina l-ḥadīqati l-jadīdati. jāʾa kathīrun mina s-sukkāni ilā l-ḥadīqati ṣabāḥa l-yawmi",
+          "english": "With you is Yusuf, City Radio's reporter, at the new park. Many residents came to the park this morning. (the reporter, and where he is)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ.",
+          "translit": "qāla aḥadu s-sukkāni inna l-ḥadīqata kabīratun wa-naẓīfatun, wa-inna aṭfālahu sa-yalʿabūna fīhā kulla yawmin",
+          "english": "One of the residents said the park is big and clean, and that his children will play there every day. (قَالَ أَحَدُ السُّكَّانِ: a resident speaks)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ.",
+          "translit": "wa-taqūlu muʿallimatun min madrasati l-ḥayyi inna ṭ-ṭullāba sa-yadhhabūna ilā l-ḥadīqati yawma l-khamīsi",
+          "english": "A teacher from the neighbourhood school says the students will go to the park on Thursday. (تَقُولُ مُعَلِّمَةٌ: a new speaker)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
+          "translit": "wa-aḍāfat anna l-ḥadīqata qarībatun mina l-madrasati. li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati",
+          "english": "She added that the park is close to the school. For City Radio, Yusuf, at the new park. (أَضَافَتْ: the teacher goes on; then the sign-off)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنْ مَسْجِدِ الْحَيِّ. بَدَأَتْ هُنَا الْيَوْمَ حَلْقَةٌ جَدِيدَةٌ لِلتَّجْوِيدِ.",
+          "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, min masjidi l-ḥayyi. badaʾat hunā l-yawma ḥalqatun jadīdatun li-t-tajwīdi",
+          "english": "With you is Yusuf, City Radio's reporter, at the neighbourhood mosque. A new tajwīd circle began here today. (the reporter, and where he is)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ، وَإِنَّهَا تُقَامُ كُلَّ يَوْمِ سَبْتٍ بَعْدَ صَلَاةِ الْعَصْرِ.",
+          "translit": "qāla imāmu l-masjidi inna l-ḥalqata li-l-kibāri, wa-innahā tuqāmu kulla yawmi sabtin baʿda ṣalāti l-ʿaṣri",
+          "english": "The mosque's imam said the circle is for adults, and that it is held every Saturday after the ʿaṣr prayer. (قَالَ إِمَامُ الْمَسْجِدِ: the imam speaks)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَتَقُولُ إِحْدَى الطَّالِبَاتِ إِنَّهَا تَقْرَأُ الْقُرْآنَ كُلَّ يَوْمٍ، لٰكِنَّهَا تُرِيدُ أَنْ تَقْرَأَهُ بِالتَّجْوِيدِ.",
+          "translit": "wa-taqūlu iḥdā ṭ-ṭālibāti innahā taqraʾu l-qurʾāna kulla yawmin, lākinnahā turīdu an taqraʾahu bi-t-tajwīdi",
+          "english": "One of the students says she reads the Qur'an every day, but she wants to read it with tajwīd. (تَقُولُ إِحْدَى الطَّالِبَاتِ: a new speaker)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَأَضَافَتْ أَنَّ الْحَلْقَةَ مَجَّانِيَّةٌ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنْ مَسْجِدِ الْحَيِّ.",
+          "translit": "wa-aḍāfat anna l-ḥalqata majjāniyyatun. li-idhāʿati l-madīnati, yūsufu, min masjidi l-ḥayyi",
+          "english": "She added that the circle is free. For City Radio, Yusuf, at the neighbourhood mosque. (أَضَافَتْ: the student goes on; then the sign-off)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنْصِتُوا فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ",
+          "translit": "wa-idh ṣarafnā ilayka nafaran mina l-jinni yastamiʿūna l-qurʾāna fa-lammā ḥaḍarūhu qālū anṣitū fa-lammā quḍiya wallaw ilā qawmihim mundhirīna",
+          "english": "And [mention, O Muḥammad], when We directed to you a few of the jinn, listening to the Qur’ān. And when they attended it, they said, \"Listen attentively.\" And when it was concluded, they went back to their people as warners. (Qur'an 46:29, al-Aḥqāf, Sahih International)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "audioText": "قَالَ مُدِيرُ الْمَدْرَسَةِ إِنَّ الِامْتِحَانَ يَوْمَ الْأَحَدِ، وَقَالَتْ إِحْدَى الْأُمَّهَاتِ إِنَّ الْوَقْتَ قَلِيلٌ.",
+          "translit": "qāla mudīru l-madrasati inna l-imtiḥāna yawma l-aḥadi, wa-qālat iḥdā l-ummahāti inna l-waqta qalīlun",
+          "transcript": true,
+          "prompt": "Who says there isn't much time?",
+          "options": [
+            {
+              "label": "One of the mothers",
+              "correct": true
+            },
+            {
+              "label": "The head of the school",
+              "correct": false
+            },
+            {
+              "label": "The reporter",
+              "correct": false
+            }
+          ],
+          "explanation": "وَقَالَتْ إِحْدَى الْأُمَّهَاتِ إِنَّ الْوَقْتَ قَلِيلٌ: \"and one of the mothers said time is short\". The head of the school said only when the exam is.",
+          "_objectId": "gr:reported-speech",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ السُّوقِ.",
+          "translit": "maʿakum yūsufu, murāsilu idhāʿati l-madīnati, mina s-sūqi",
+          "transcript": true,
+          "prompt": "Who is speaking, and where is he?",
+          "options": [
+            {
+              "label": "A reporter, at the market",
+              "correct": true
+            },
+            {
+              "label": "A newsreader, at the radio station",
+              "correct": false
+            },
+            {
+              "label": "A resident, at the market",
+              "correct": false
+            }
+          ],
+          "explanation": "مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ is City Radio's reporter, and مِنَ السُّوقِ is where he is: at the market. A newsreader (مُذِيع) reads the news from the station.",
+          "_objectId": "lex:brd-03",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "وَأَضَافَتْ أَنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ يَوْمَ السَّبْتِ.",
+          "translit": "wa-aḍāfat anna l-maktabata maftūḥatun yawma s-sabti",
+          "transcript": true,
+          "prompt": "Whose words does the reporter give here?",
+          "options": [
+            {
+              "label": "A woman's: the one quoted just before",
+              "correct": true
+            },
+            {
+              "label": "A man's: a new speaker",
+              "correct": false
+            },
+            {
+              "label": "His own",
+              "correct": false
+            }
+          ],
+          "explanation": "أَضَافَتْ, \"she added\": the ـَتْ is a woman, and with no new name it is the woman quoted before, going on. A new speaker would be named first, as in قَالَ أَحَدُ السُّكَّانِ.",
+          "_objectId": "lex:nws-11",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed a report",
+      "message": "The reporter, then each person named before their words, and أَضَافَتْ when a woman goes on. Next: a programme in five parts.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

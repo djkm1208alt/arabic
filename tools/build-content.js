@@ -564,16 +564,55 @@ function load() {
                     const checkTranscript = (q, at) => {
                         if (!q || q.transcript == null) return;
                         if (q.transcript !== true) { errors.push(`${at} transcript must be true when present`); return; }
-                        if (typeof q.audioText !== "string" || !q.audioText.trim()) errors.push(`${at} transcript needs an audioText`);
+                        if (Array.isArray(q.audioParts)) {
+                            if (q.arabicPrompt && q.audioParts.some(p => flat(q.arabicPrompt) === flat(p))) errors.push(`${at} transcript: its arabicPrompt is a whole part of its audioParts, so the answer shows before it is heard`);
+                        } else if (typeof q.audioText !== "string" || !q.audioText.trim()) errors.push(`${at} transcript needs an audioText or audioParts`);
                         else if (q.arabicPrompt && flat(q.arabicPrompt) === flat(q.audioText)) errors.push(`${at} transcript: its arabicPrompt is the whole audioText, so the answer shows before it is heard`);
                         if (q.translit != null && (typeof q.translit !== "string" || !q.translit.trim())) errors.push(`${at} translit must be a non-empty string when present`);
                     };
-                    if (s && s.type === "practice-choice") checkTranscript(s, `lesson ${L.id}: step[${j}] practice-choice`);
-                    if (s && s.type === "quiz" && Array.isArray(s.questions)) s.questions.forEach((q, k) => checkTranscript(q, `lesson ${L.id}: step[${j}] quiz question[${k}]`));
+                    // M28-B8.2 — `audioParts`: a listening question heard as 2–6
+                    // parts in turn, on a choice exercise (and its variants), a
+                    // practice-choice or a quiz question. Each part is Arabic of
+                    // at most 30 words; a question carries audioParts or
+                    // audioText, not both; it takes no translit (the read-along
+                    // gives each part's); and a verse is a part only whole: a
+                    // part that shares four words in a row with a verse holds
+                    // all of it, so a verse is never split across parts.
+                    const checkParts = (q, at) => {
+                        if (!q || q.audioParts == null) return;
+                        const P = q.audioParts;
+                        if (!Array.isArray(P) || P.length < 2 || P.length > 6) { errors.push(`${at} audioParts needs 2–6 parts`); return; }
+                        if (q.audioText != null) errors.push(`${at} carries both audioParts and audioText: one or the other`);
+                        if (q.translit != null) errors.push(`${at} audioParts takes no translit: the read-along gives each part's`);
+                        P.forEach((p, k) => {
+                            if (typeof p !== "string" || !/[\u0621-\u064A]/.test(p)) { errors.push(`${at} audioParts[${k}] must be Arabic text`); return; }
+                            const n = p.trim().split(/\s+/).filter(w => /[\u0621-\u064A]/.test(w)).length;
+                            if (n > 30) errors.push(`${at} audioParts[${k}] has ${n} words (over 30)`);
+                        });
+                        const words = x => String(x).normalize("NFC").replace(/[.،؟!:«»"]/g, " ").trim().split(/\s+/).filter(Boolean);
+                        const plainParts = P.map(p => " " + words(p).join(" ") + " ");
+                        for (const v of QURAN_VOWELLED) {
+                            if (v.includes("۝")) continue;   // a multi-verse text: its verses are checked one by one
+                            const vw = words(v), whole = " " + vw.join(" ") + " ", w = Math.min(4, vw.length);
+                            for (let i = 0; i + w <= vw.length; i++) {
+                                const win = " " + vw.slice(i, i + w).join(" ") + " ";
+                                const k = plainParts.findIndex(pp => pp.includes(win) && !pp.includes(whole));
+                                if (k >= 0) { errors.push(`${at} audioParts[${k}] holds part of a verse ("${vw.slice(0, 4).join(" ")}…") but not all of it: a verse is never split across parts`); break; }
+                            }
+                        }
+                    };
+                    const AUDIO_PARTS_STEPS = new Set(["practice-choice", "quiz", "exercise"]);
+                    if (s && s.audioParts != null && !AUDIO_PARTS_STEPS.has(s.type)) errors.push(`lesson ${L.id}: step[${j}] ${s.type} takes no audioParts`);
+                    if (s && s.type === "practice-choice") { checkTranscript(s, `lesson ${L.id}: step[${j}] practice-choice`); checkParts(s, `lesson ${L.id}: step[${j}] practice-choice`); }
+                    if (s && s.type === "quiz" && Array.isArray(s.questions)) s.questions.forEach((q, k) => { checkTranscript(q, `lesson ${L.id}: step[${j}] quiz question[${k}]`); checkParts(q, `lesson ${L.id}: step[${j}] quiz question[${k}]`); });
                     const exT = s && s.exercise;
-                    if (exT && exT.kind === "choice") {
+                    if (exT) {
                         const forms = exT.variants ? Object.keys(exT.variants).map(k => [k, Object.assign({}, exT, exT.variants[k])]) : [[null, exT]];
-                        for (const [k, e] of forms) checkTranscript(e, `lesson ${L.id}: step[${j}] choice${k ? ` (${k})` : ""}`);
+                        for (const [k, e] of forms) {
+                            const at = `lesson ${L.id}: step[${j}] ${e.kind}${k ? ` (${k})` : ""}`;
+                            if (e.kind === "choice") { checkTranscript(e, at); checkParts(e, at); }
+                            else if (e.audioParts != null) errors.push(`${at} takes no audioParts: only a choice is heard in parts`);
+                        }
                     }
                     // M28-B14 — a sentence dictation (`dictation: true`) is a
                     // word-order build heard first: its audio is exactly its

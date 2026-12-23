@@ -52,10 +52,11 @@ criteria. `ROADMAP.md` is the index — each milestone gets a row there with
 its status. Don't start building a new feature without checking whether a
 scope doc already exists or is expected first.
 
-## What is built, and where scope stops (as of 2026-12-22)
+## What is built, and where scope stops (as of 2026-12-23)
 
-- **Built:** A0, A1, A2 and B1 in full, and B2 units 1–4: 26 units and
-  148 lessons. `b2-u5`, `b2-u6` and all of C1–C2 are planned, with no
+- **Built:** A0, A1, A2 and B1 in full, B2 units 1–4, and `b2-u5`'s
+  first 4 lessons: 27 units and 152 lessons. `b2-u5`'s lessons 5–8 come
+  next (M28-B8.2 PR B). `b2-u6` and all of C1–C2 are planned, with no
   lessons. `content/curriculum.json` is the source of truth: count the
   lessons with `status: "available"`.
 - **M29's completeness gate** is the interface plus the lessons built when

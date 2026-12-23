@@ -2033,5 +2033,63 @@
     "prereqs": [
       "gr:reported-speech"
     ]
+  },
+  {
+    "id": "gr:broadcast-structure",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "How a broadcast is built (بِنَاءُ النَّشْرَةِ)",
+    "rule": "Bulletin → the station opens it (هُنَا إِذَاعَةُ الْمَدِينَةِ, \"this is City Radio\"). Then the items, one at a time, each after its signpost: وَفِي أَخْبَارِ الطَّقْسِ (\"and in the weather\"), وَفِي الرِّيَاضَةِ (\"and in sport\"), وَفِي أَخْبَارِ الْحَيِّ (\"and in local news\"). Then the close: وَهَذِهِ نِهَايَةُ النَّشْرَةِ. Report from the scene → the reporter says who he is and where (مَعَكُمْ يُوسُفُ، مُرَاسِلُ الْإِذَاعَةِ، مِنَ السُّوقِ), names each person before their words (قَالَ أَحَدُ السُّكَّانِ إِنَّ…, تَقُولُ مُعَلِّمَةٌ إِنَّ…), and signs off with the station, his name and the place. أَضَافَ or أَضَافَتْ: the same person goes on, and the ـَتْ is a woman. Programme → the host says what it is about, and often its questions, before the first part. Listen for the signpost, and you know which item you are in, and whose words you are hearing.",
+    "examples": [
+      "txt:brd-city-1",
+      "txt:brd-city-3",
+      "txt:brd-city-4",
+      "txt:brd-ramadan-4",
+      "txt:brd-park-1",
+      "txt:brd-park-2",
+      "txt:brd-park-4",
+      "txt:quran-ahqaf-29-listen"
+    ],
+    "commonErrors": [
+      "Taking a quoted speaker's words for the reporter's: after قَالَ أَحَدُ السُّكَّانِ, it is the resident's view.",
+      "Missing the ـَتْ of أَضَافَتْ: a woman goes on speaking, not the man quoted before her.",
+      "Counting a reason as a new item: in لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً, the schools are part of the weather item."
+    ],
+    "skills": [
+      "listening",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:listening-main-points",
+      "gr:reported-speech"
+    ]
+  },
+  {
+    "id": "gr:extended-listening",
+    "kind": "grammar",
+    "level": "B2",
+    "name": "Following a long piece (الِاسْتِمَاعُ الْمُمْتَدُّ)",
+    "rule": "Twice → listen once for the plan, then again for the details. Plan → the opening says what is coming: بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ, \"our programme today is about the date palm, and it has three questions\". Parts → each part opens with its marker, أَوَّلًا (first), ثَانِيًا (second), ثَالِثًا (third), and often repeats its question, so you know where you are. Close → هَذَا كُلُّ شَيْءٍ, شُكْرًا لِاسْتِمَاعِكُمْ, وَإِلَى اللِّقَاءِ. Here a long piece plays part after part, and each part can be heard again on its own. A word you don't know: keep going, since what follows often makes it clear.",
+    "examples": [
+      "txt:brd-palm-1",
+      "txt:brd-palm-2",
+      "txt:brd-palm-3",
+      "txt:brd-palm-5",
+      "txt:brd-mosque-1",
+      "txt:brd-mosque-4"
+    ],
+    "commonErrors": [
+      "Listening for every word the first time: the first listen is for the plan.",
+      "Stopping at a word you don't know: keep listening, since the next sentence often explains it.",
+      "Losing your place: the marker (أَوَّلًا، ثَانِيًا، ثَالِثًا) tells you which part you are in."
+    ],
+    "skills": [
+      "listening",
+      "comprehension"
+    ],
+    "prereqs": [
+      "gr:listening-main-points",
+      "gr:broadcast-structure"
+    ]
   }
 ]
