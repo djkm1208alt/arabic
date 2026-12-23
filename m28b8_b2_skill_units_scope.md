@@ -607,7 +607,7 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
      - Changes from §5.4: the Qur'an circle meets after ʿaṣr, because the lexicon has no word for maghrib. "discussion" moved to `st:stance` (§5.7).
      - `gr:speaker-stance` covers for or against, how sure, granting a point (the view after لٰكِنَّ, or the light لَكِنْ before a verb), a reported view (يَقُولُ بَعْضُ النَّاسِ إِنَّ…) and the host naming each guest.
      - Lesson 7 has a `listen-repeat` of وَالْآنَ إِلَى النِّقَاشِ. The unit test has 12 questions, then an interview, a discussion, one more piece and a match. The quizzes are verse-free.
-     - Lesson choice steps and quizzes show their options in the order written, so the right answer moves round the three positions (24 / 26 / 25 of 75 questions). Most earlier units put it first; that is a follow-up, not part of this PR.
+     - The right answer is written in rotated positions (24 / 26 / 25 of 75 questions), because lesson options used to be shown in the order written. Since the MCQ shuffle fix (2026-12-23, `claude/mcq-option-shuffle`), `renderMCQ` shows them in a random order, so the written order no longer reaches the learner. The option data keeps its order.
      - Verses:
        - 50:37 (new) is in lesson 5, 17:36 (new) in lessons 6 and 8, and 20:13 (new) in lesson 7. 39:18 is reused in lesson 6's explain step and read-along.
        - All four were fetched through quran.ai on 2026-12-23, and their letters match the imlaei text.

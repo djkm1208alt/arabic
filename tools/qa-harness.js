@@ -1586,6 +1586,100 @@ async function main() {
         await context.close();
     });
 
+    // Lesson MCQs show their options in a random order: renderMCQ shuffles a
+    // copy once per render, because most lessons write the right answer first.
+    // Through each lesson caller (a practice-choice step, a quiz question, a
+    // choice exercise with variants), one question whose right answer is
+    // written first is rendered 24 times. Its right option must sit somewhere
+    // other than index 0 at least once (all 24 at index 0 by chance: 1 in
+    // 3^24), every render shows the same labels, and the lesson data keeps its
+    // written order. Clicking the right label still grades it correct and logs
+    // a correct answer. A wrong label grades wrong and marks the right button.
+    // A config with `fixedOrder: true` keeps the written order.
+    await check("MCQ options show in a random order; the right label still grades correct", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const cases = [
+            { lesson: "a1-grammar-function-words", type: "practice-choice" },
+            { lesson: "b1-derived-forms-checkpoint", type: "quiz" },
+            { lesson: "a1-dual-demonstratives", type: "choice" },
+        ];
+        for (const c of cases) {
+            const r = await page.evaluate(({ lesson, type }) => {
+                startCurriculumLesson(lesson);
+                const idx = activeLesson.steps.findIndex(s => type === "choice" ? (s.type === "exercise" && s.exercise.kind === "choice") : s.type === type);
+                if (idx < 0) return { err: `no ${type} step` };
+                const step = activeLesson.steps[idx];
+                const written = () => {
+                    if (type === "practice-choice") return step.options;
+                    if (type === "quiz") return step.questions[0].options;
+                    const v = step.exercise.variants || {};
+                    return (v[getEmphasis()] || v.both || Object.values(v)[0] || step.exercise).options || step.exercise.options;
+                };
+                const labels0 = written().map(o => o.label);
+                const right = written().find(o => o.correct).label;
+                const wrong = written().find(o => !o.correct).label;
+                const sorted = labels0.slice().sort().join("|");
+                const buttons = () => [...document.querySelectorAll("#lessonStepBody .quiz-opt")];
+                lessonStepIndex = idx;
+                const at = [];
+                let sameSet = true;
+                for (let n = 0; n < 24; n++) {
+                    renderLessonStep();
+                    const shown = buttons().map(b => b.textContent);
+                    if (shown.slice().sort().join("|") !== sorted) sameSet = false;
+                    at.push(shown.indexOf(right));
+                }
+                const kept = written().map(o => o.label).join("|") === labels0.join("|");
+                const grade = (label) => {
+                    const n0 = (progress.interactionLog || []).length;
+                    buttons().find(b => b.textContent === label).click();
+                    const fb = document.querySelector("#lessonStepBody .quiz-feedback");
+                    const ev = (progress.interactionLog || []).slice(n0);
+                    return {
+                        fb: fb.classList.contains("correct") ? "correct" : fb.classList.contains("wrong") ? "wrong" : "none",
+                        marked: buttons().filter(b => b.classList.contains("correct")).map(b => b.textContent),
+                        disabled: buttons().every(b => b.disabled),
+                        events: ev.map(e => ({ correct: e.correct, itemType: e.itemType })),
+                    };
+                };
+                const onRight = grade(right);
+                renderLessonStep();
+                const onWrong = grade(wrong);
+                return { labels0, right, at, sameSet, kept, onRight, onWrong };
+            }, c);
+            const where = `${c.lesson} (${c.type})`;
+            assert(!r.err, `${where}: ${r.err}`);
+            assert(r.labels0[0] === r.right, `${where}: the right answer is not written first, so this case tests nothing: ${JSON.stringify(r.labels0)}`);
+            assert(r.sameSet, `${where}: a render showed a different set of labels from ${JSON.stringify(r.labels0)}`);
+            assert(r.at.every(i => i >= 0), `${where}: the right label was missing from a render: ${JSON.stringify(r.at)}`);
+            assert(r.at.some(i => i !== 0), `${where}: the right option was first in all ${r.at.length} renders`);
+            assert(r.kept, `${where}: rendering changed the lesson data's option order`);
+            assert(r.onRight.fb === "correct" && r.onRight.marked.join("|") === r.right && r.onRight.disabled,
+                `${where}: clicking the right label: ${JSON.stringify(r.onRight)}`);
+            assert(r.onRight.events.length === 1 && r.onRight.events[0].correct === true && r.onRight.events[0].itemType === "choice",
+                `${where}: the right answer logged ${JSON.stringify(r.onRight.events)}`);
+            assert(r.onWrong.fb === "wrong" && r.onWrong.marked.join("|") === r.right && r.onWrong.disabled,
+                `${where}: clicking a wrong label: ${JSON.stringify(r.onWrong)}`);
+            assert(r.onWrong.events.length === 1 && r.onWrong.events[0].correct === false,
+                `${where}: the wrong answer logged ${JSON.stringify(r.onWrong.events)}`);
+        }
+        const fixed = await page.evaluate(() => {
+            const options = [{ label: "one", correct: true }, { label: "two" }, { label: "three" }, { label: "four" }];
+            const host = document.createElement("div"); document.body.appendChild(host);
+            const orders = [];
+            for (let n = 0; n < 12; n++) {
+                renderMCQ(host, { prompt: "Which?", fixedOrder: true, options }, () => {});
+                orders.push([...host.querySelectorAll(".quiz-opt")].map(b => b.textContent).join("|"));
+            }
+            host.remove();
+            return orders;
+        });
+        assert(fixed.every(o => o === "one|two|three|four"), `fixedOrder: true changed the order: ${JSON.stringify(fixed)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) during the option-order test — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B9 / M28-B10 — learners at every level are still finding their ears:
     // every Arabic prompt in every lesson (content/lessons, the inline catalog
     // and the lessons generateLessonSteps() builds) can be heard. Checked two

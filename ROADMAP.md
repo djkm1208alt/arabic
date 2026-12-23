@@ -92,6 +92,9 @@ Content quality, new texts / dialogues / audio / exercises / explanations / asse
 - `a1-u3` (Everyday Words, 15 lessons) uses its words again in whole sentences across the unit, not only as flat word lists.
 - `a2-u5` (Reading Short Paragraphs) carries on the vowel removal that `a1-u2` begins, and doesn't go back to fully vowelled text.
 
+**Engine fixes:**
+- Lesson multiple-choice options show in a random order (2026-12-23, found while building M28-B8.2 PR B). Most lessons write the right answer first, and `renderMCQ` used to draw the options in their written order, so a learner could learn to tap the first one. `renderMCQ` now shuffles a copy of the options once per render. This covers practice-choice steps, quiz questions, `choice` exercises and their `variants`, listening questions and review items. The lesson data keeps its order, and grading, feedback, the "What you heard" transcript and the logged answer still read each option's own `correct`. After a wrong answer, the right button is found by the option it was drawn from, not by its label text, so the highlight holds in any order and once M29 shows labels in the learner's language. A caller that needs the written order passes `fixedOrder: true`; none does today, and placement has its own renderer, which already shuffles. No lesson content changed. QA: "MCQ options show in a random order; the right label still grades correct".
+
 ---
 
 ## Standing rules (apply to every milestone)
