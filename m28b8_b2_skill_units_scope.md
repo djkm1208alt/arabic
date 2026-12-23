@@ -1,6 +1,6 @@
 # M28-B8 — B2 skill units: Reading the News, Broadcast & Extended Audio, Argumentative Writing
 
-**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A ✅ merged via PR #117, 2026-12-23: `audioParts` and lessons 1–4. B8.2 PR B built 2026-12-23: lessons 5–8 (§9). B8.3 (`b2-u6`) is next. Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
+**Status:** ◐ B8.1 (`b2-u4`) ✅ merged via PR #110 (PR A) and PR #111 (PR B), 2026-12-22 (§9). B8.2 (`b2-u5`) PR A ✅ merged via PR #117, 2026-12-23: `audioParts` and lessons 1–4. B8.2 PR B ✅ merged via PR #118, 2026-12-23: lessons 5–8 (§9). B8.3 (`b2-u6`) PR A built 2026-12-23: a long `order` heard as a sequence, and lessons 1–4 (§9). Approved 2026-12-22 (all §10 recommendations). The user said "Use recommendations", so every §10 recommendation is approved:
 - one scope in three parts, built one unit at a time, `b2-u4` → `b2-u5` → `b2-u6`;
 - 8 lessons per unit;
 - texts written for the course, with no real places, people, organisations or statistics, and numbers as words;
@@ -614,8 +614,16 @@ For the batch: B2 shows all six units available, and the roadmap row is ✅.
        - Each is in Sahih International's English, word for word, with the credit.
      - QA: the `b2-u5` walk covers all 8 lessons on all three tracks, the checkpoint's 8 questions, the unit test's 12, the programme's 6 parts and its listen-repeat. Search's top-result table adds "radio", "interview", "discussion" and "agree".
      - There are headless screenshots at 375 px (§8) of the discussion's first question, before and after the answer, and of the unit test's unseen bulletin.
+   - ✅ PR B merged via #118 on 2026-12-23. On it, `npm run qa` 296/296, `tools/a11y-audit.js` and `content:check` are clean. B8.2 is done.
 4. **B8.3 — `b2-u6`**, after B8.2:
    - **PR A:** the long-`order` sequence; `gr:argument-paragraph` and `gr:concession`; lessons 1–4 (with 33:70 and 16:125).
+     - Built 2026-12-23, from `main` after #119 (lesson options now shuffle on every render, so the right answer is written first again).
+     - The engine (§6.3): once an `order` with `listenAfter` is checked, a joined text of over 30 words plays item after item through B8.2's sequence control, in the right order, with ▶ Play all, 🐢 Slower, ■ Stop and a button for each sentence. A shorter order keeps its one Listen control. `buildAudioControl()`, `playArabicAudio()` and `speakText()` are unchanged. The validator now holds each item of a heard order to at most 30 words. (The 30-word lint named in §6.3 only ever read `audioText`, so it had nothing to stop flagging.)
+     - 12 words (`lex:arg-01`–`12`): أَرَى أَنَّ, أَفْضَل, سَبَب, مِثَال, بِالْإِضَافَةِ إِلَى, مُفِيد, صِحَّة, عَلَى الرَّغْمِ مِنْ, غَيْرَ أَنَّ, مَرَّة, مَشْي and آيَة. فَائِدَة, مُشْكِلَة, اقْتَرَحَ, نَصَحَ and the formal-message words wait for PR B, which uses them. Existing words are reused (لِأَنَّ, بِسَبَبِ, أَوَّلًا, ثَانِيًا, مَثَلًا, صَحِيح, لٰكِنَّ, لَكِنْ, لِذَلِكَ, بَعْض).
+     - 22 texts and the two verses. The General track argues for walking to school; the Quranic track, for memorising a little every day. Each lesson has positions, facts and topics (lesson 1), reasons and examples (lesson 2), or the other side granted and answered (lesson 3).
+     - Lesson 1 grades the position against `gr:argument-paragraph` and `gr:fact-comment` (a position is a comment), أَنَّ after أَرَى and أَنْ after مِنَ الْأَفْضَلِ against their words. Lesson 2's match pairs a position with the reason that supports it. Lesson 3 grades لٰكِنَّ (before a noun in the accusative) against the light لَكِنْ (before a verb), and فَإِنَّ. The checkpoint ends with an `order` of a 5-sentence paragraph per track (36 and 40 words), so it is heard as a sequence. No object gets more than 4 graded answers in one lesson on one track.
+     - Verses: 33:70 is in lesson 1 and 16:125 in lesson 3, in the read-along and the explain step. Both were fetched through quran.ai on 2026-12-23, their letters match the imlaei text, and their English is Sahih International, word for word, with the credit. The quizzes are verse-free.
+     - QA: the `b2-u6` walk covers lessons 1–4 on all three tracks (the order, the lesson checks, the read-alongs, every writing step heard after Check, no raw ids and no `fr`), and the checkpoint's paragraph is checked in the lesson itself: silent before Check, then a sequence control that plays each sentence in the right order, even after a wrong order.
    - **PR B:** `gr:formal-message`; lessons 5–8 (with 17:53); the slips; search terms.
 5. **Close-out:** the ROADMAP row and this doc's status, as in #105 and #108.
 

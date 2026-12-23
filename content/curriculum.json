@@ -444,11 +444,11 @@
       "level": "B2",
       "order": 6,
       "title": "Argumentative Writing",
-      "blurb": "A paragraph that states a position, supports it, and concludes — with paragraphing and cohesion. In development.",
+      "blurb": "Writing an argument, built step by step: a position a reader could disagree with (أَرَى أَنَّ…, مِنَ الْأَفْضَلِ أَنْ…); reasons, counted and joined, with an example; and the other side, granted fairly and then answered (صَحِيحٌ أَنَّ… لٰكِنَّ…, عَلَى الرَّغْمِ مِنْ أَنَّ… فَإِنَّ…). With a checkpoint that puts a whole paragraph in order. Writing is checked through choices, gaps, word tiles and putting sentences in order, and each finished sentence can be heard. The topics are everyday ones: the point is how an argument is built, not which side is right.",
       "skills": [
         "writing"
       ],
-      "status": "planned",
+      "status": "available",
       "prereqs": [
         "b1-u6"
       ]
@@ -5462,6 +5462,131 @@
       ],
       "status": "available",
       "source": "steps:b2-broadcast-unit-test"
+    },
+    {
+      "id": "b2-argument-position",
+      "unitId": "b2-u6",
+      "order": 1,
+      "title": "Taking a Position",
+      "blurb": "A paragraph that argues opens with a position, something a reader could disagree with: أَرَى أَنَّ… or مِنَ الْأَفْضَلِ أَنْ…. Tell it from a fact and from a topic. On the Quranic track, 33:70.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "gr:fact-comment",
+        "lex:arg-01",
+        "lex:arg-02",
+        "lex:arg-10",
+        "lex:arg-11",
+        "lex:brd-28",
+        "gr:mudari-mood",
+        "txt:arg-pos-1",
+        "txt:arg-pos-2",
+        "txt:arg-fact-1",
+        "txt:arg-topic-1",
+        "txt:arg-pos-3",
+        "txt:arg-pos-4",
+        "txt:arg-fact-2",
+        "txt:arg-topic-2",
+        "txt:quran-ahzab-70-argue"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-position"
+    },
+    {
+      "id": "b2-argument-reasons",
+      "unitId": "b2-u6",
+      "order": 2,
+      "title": "Reasons and Examples",
+      "blurb": "Why you think so: لِأَنَّ and بِسَبَبِ, reasons counted with أَوَّلًا and ثَانِيًا and added with بِالْإِضَافَةِ إِلَى ذَلِكَ, and an example with مَثَلًا or عَلَى سَبِيلِ الْمِثَالِ.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "lex:arg-02",
+        "lex:arg-03",
+        "lex:arg-04",
+        "lex:arg-05",
+        "lex:arg-06",
+        "lex:arg-07",
+        "lex:arg-12",
+        "lex:prt-17",
+        "lex:brd-27",
+        "lex:exp-16",
+        "lex:nws-37",
+        "lex:nws-33",
+        "txt:arg-rsn-1",
+        "txt:arg-rsn-2",
+        "txt:arg-rsn-3",
+        "txt:arg-ex-1",
+        "txt:arg-rsn-4",
+        "txt:arg-rsn-5",
+        "txt:arg-rsn-6",
+        "txt:arg-ex-2"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-reasons"
+    },
+    {
+      "id": "b2-argument-other-side",
+      "unitId": "b2-u6",
+      "order": 3,
+      "title": "The Other Side, and Your Answer",
+      "blurb": "Grant the other side, then answer it: صَحِيحٌ أَنَّ… لٰكِنَّ…, عَلَى الرَّغْمِ مِنْ أَنَّ… فَإِنَّ…, and قَدْ يَقُولُ بَعْضُهُمْ إِنَّ… غَيْرَ أَنَّ…. On the Quranic track, 16:125.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:concession",
+        "lex:arg-08",
+        "lex:arg-09",
+        "lex:prt-35",
+        "lex:prt-16",
+        "lex:nws-34",
+        "lex:brd-40",
+        "txt:arg-con-1",
+        "txt:arg-con-2",
+        "txt:arg-con-3",
+        "txt:arg-con-4",
+        "txt:arg-con-5",
+        "txt:arg-con-6",
+        "txt:quran-nahl-125-argue"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-other-side"
+    },
+    {
+      "id": "b2-argument-checkpoint",
+      "unitId": "b2-u6",
+      "order": 4,
+      "title": "Checkpoint — Position, Reasons, the Other Side",
+      "blurb": "Eight questions on the position, its reasons and the other side, then a whole paragraph to put in order and hear sentence by sentence.",
+      "level": "B2",
+      "skills": [
+        "writing",
+        "grammar"
+      ],
+      "objectives": [
+        "gr:argument-paragraph",
+        "gr:concession",
+        "lex:arg-01",
+        "lex:arg-02",
+        "lex:arg-05",
+        "lex:arg-08",
+        "lex:prt-35",
+        "lex:brd-27",
+        "lex:lnk-02"
+      ],
+      "status": "available",
+      "source": "steps:b2-argument-checkpoint"
     }
   ]
 }
