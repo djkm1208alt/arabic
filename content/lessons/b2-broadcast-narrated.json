@@ -1,0 +1,599 @@
+{
+  "id": "b2-broadcast-narrated",
+  "unitId": "b2-u5",
+  "curriculumLessonId": "b2-broadcast-narrated",
+  "title": "A Narrated Programme",
+  "level": "B2",
+  "skills": [
+    "listening",
+    "comprehension"
+  ],
+  "objectives": [
+    "gr:extended-listening",
+    "lex:brd-04",
+    "lex:brd-15",
+    "lex:brd-16",
+    "lex:brd-17",
+    "lex:brd-18",
+    "lex:brd-19",
+    "lex:brd-20",
+    "lex:brd-21",
+    "lex:brd-22",
+    "lex:brd-23",
+    "lex:brd-24",
+    "lex:brd-25",
+    "lex:nws-37",
+    "lex:exp-16",
+    "lex:pla-22",
+    "lex:ver-40",
+    "txt:brd-palm-1",
+    "txt:brd-palm-2",
+    "txt:brd-palm-3",
+    "txt:brd-palm-4",
+    "txt:brd-palm-5",
+    "txt:brd-mosque-1",
+    "txt:brd-mosque-2",
+    "txt:brd-mosque-3",
+    "txt:brd-mosque-4",
+    "txt:brd-mosque-5"
+  ],
+  "emphasisTag": "both",
+  "steps": [
+    {
+      "type": "explain",
+      "title": "Listen twice: the plan, then the details",
+      "body": [
+        "A programme (بَرْنَامَج) is longer than a bulletin, so listen to it twice: once for its plan, then again for the details.",
+        "The opening gives you the plan: بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ, \"our programme today is about the date palm, and it has three questions\". Each part then opens with its marker: أَوَّلًا (first), ثَانِيًا (second), ثَالِثًا (third).",
+        "You will meet words you don't know. Don't stop: what comes next often makes them clear.",
+        "The close: هَذَا كُلُّ شَيْءٍ (that's all), شُكْرًا لِاسْتِمَاعِكُمْ (thank you for listening), وَإِلَى اللِّقَاءِ (until next time). On the Quranic track, the programme visits the neighbourhood mosque: its minaret, its miḥrāb and its minbar."
+      ],
+      "previewSymbols": [
+        "أَوَّلًا",
+        "ثَانِيًا",
+        "ثَالِثًا"
+      ],
+      "previewAudio": true
+    },
+    {
+      "type": "exercise",
+      "title": "First listen: the plan",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:extended-listening"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+              "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+              "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+              "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "First listen, for the plan: what is the programme about?",
+            "options": [
+              {
+                "label": "The date palm: where we find it, what we eat from it and what we make from it",
+                "correct": true
+              },
+              {
+                "label": "Dates, and where to buy them",
+                "correct": false
+              },
+              {
+                "label": "The desert, and its weather",
+                "correct": false
+              }
+            ],
+            "explanation": "The opening gives the plan: بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ, \"our programme today is about the date palm\", وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ, \"and it has three questions\": أَيْنَ نَجِدُهَا؟ مَاذَا نَأْكُلُ مِنْهَا؟ مَاذَا نَصْنَعُ مِنْهَا؟"
+          },
+          "quranic": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ.",
+              "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ.",
+              "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ.",
+              "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "First listen, for the plan: what is the programme about?",
+            "options": [
+              {
+                "label": "Three parts of the neighbourhood mosque",
+                "correct": true
+              },
+              {
+                "label": "The times of the prayers",
+                "correct": false
+              },
+              {
+                "label": "A new mosque in the neighbourhood",
+                "correct": false
+              }
+            ],
+            "explanation": "The opening gives the plan: نَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ, \"we talk about three things in it\": الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ, the minaret, the miḥrāb and the minbar."
+          },
+          "both": {
+            "objectIds": [
+              "gr:extended-listening"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+              "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+              "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+              "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "First listen, for the plan: what is the programme about?",
+            "options": [
+              {
+                "label": "The date palm: where we find it, what we eat from it and what we make from it",
+                "correct": true
+              },
+              {
+                "label": "Dates, and where to buy them",
+                "correct": false
+              },
+              {
+                "label": "The desert, and its weather",
+                "correct": false
+              }
+            ],
+            "explanation": "The opening gives the plan: بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ, \"our programme today is about the date palm\", وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ, \"and it has three questions\": أَيْنَ نَجِدُهَا؟ مَاذَا نَأْكُلُ مِنْهَا؟ مَاذَا نَصْنَعُ مِنْهَا؟"
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Second listen: a detail",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:extended-listening"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:brd-18"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+              "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+              "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+              "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Second listen, for a detail: where do we find the date palm?",
+            "options": [
+              {
+                "label": "In the desert, by water",
+                "correct": true
+              },
+              {
+                "label": "In the city's gardens",
+                "correct": false
+              },
+              {
+                "label": "By the sea",
+                "correct": false
+              }
+            ],
+            "explanation": "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ: \"we find it in the desert, by water\". The part repeats its question, so you know which detail is coming."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-20"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ.",
+              "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ.",
+              "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ.",
+              "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Second listen, for a detail: where do we hear the call to prayer from?",
+            "options": [
+              {
+                "label": "The minaret",
+                "correct": true
+              },
+              {
+                "label": "The miḥrāb",
+                "correct": false
+              },
+              {
+                "label": "The minbar",
+                "correct": false
+              }
+            ],
+            "explanation": "أَوَّلًا، الْمِئْذَنَةُ…: وَمِنْهَا نَسْمَعُ الْأَذَانَ, \"and from it we hear the call to prayer\". The imam stands in the miḥrāb to lead the prayer, and on the minbar for the Friday sermon."
+          },
+          "both": {
+            "objectIds": [
+              "lex:brd-20"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ.",
+              "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ.",
+              "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ.",
+              "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Second listen, for a detail: where do we hear the call to prayer from?",
+            "options": [
+              {
+                "label": "The minaret",
+                "correct": true
+              },
+              {
+                "label": "The miḥrāb",
+                "correct": false
+              },
+              {
+                "label": "The minbar",
+                "correct": false
+              }
+            ],
+            "explanation": "أَوَّلًا، الْمِئْذَنَةُ…: وَمِنْهَا نَسْمَعُ الْأَذَانَ, \"and from it we hear the call to prayer\". The imam stands in the miḥrāb to lead the prayer, and on the minbar for the Friday sermon."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Which part?",
+      "exercise": {
+        "kind": "choice",
+        "drillType": "listen-choose-meaning",
+        "skill": "listening",
+        "objectIds": [
+          "gr:extended-listening"
+        ],
+        "prompt": "Listen, then choose. You'll see what was said once you've answered.",
+        "variants": {
+          "general": {
+            "objectIds": [
+              "lex:nws-37"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+              "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+              "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+              "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Which word opened the part about dates?",
+            "options": [
+              {
+                "label": "ثَانِيًا, second",
+                "correct": true
+              },
+              {
+                "label": "أَوَّلًا, first",
+                "correct": false
+              },
+              {
+                "label": "ثَالِثًا, third",
+                "correct": false
+              }
+            ],
+            "explanation": "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ: the second part is about what we eat. أَوَّلًا opened the part about where we find the palm, and ثَالِثًا the part about what we make from it."
+          },
+          "quranic": {
+            "objectIds": [
+              "lex:brd-25"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ.",
+              "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ.",
+              "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ.",
+              "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Which word opened the part about the minbar?",
+            "options": [
+              {
+                "label": "ثَالِثًا, third",
+                "correct": true
+              },
+              {
+                "label": "أَوَّلًا, first",
+                "correct": false
+              },
+              {
+                "label": "ثَانِيًا, second",
+                "correct": false
+              }
+            ],
+            "explanation": "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ: the third part is about the minbar. أَوَّلًا opened the part about the minaret, and ثَانِيًا the part about the miḥrāb."
+          },
+          "both": {
+            "objectIds": [
+              "lex:nws-37"
+            ],
+            "audioParts": [
+              "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+              "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+              "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+              "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+              "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ."
+            ],
+            "transcript": true,
+            "prompt": "Which word opened the part about dates?",
+            "options": [
+              {
+                "label": "ثَانِيًا, second",
+                "correct": true
+              },
+              {
+                "label": "أَوَّلًا, first",
+                "correct": false
+              },
+              {
+                "label": "ثَالِثًا, third",
+                "correct": false
+              }
+            ],
+            "explanation": "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ: the second part is about what we eat. أَوَّلًا opened the part about where we find the palm, and ثَالِثًا the part about what we make from it."
+          }
+        }
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Each part and its topic",
+      "exercise": {
+        "kind": "match",
+        "skill": "listening",
+        "speakTiles": true,
+        "objectIds": [
+          "gr:extended-listening"
+        ],
+        "prompt": "Tap the start of each part to hear it, then match it to what the part is about.",
+        "variants": {
+          "general": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟",
+                "b": "where the palm is found",
+                "objectId": "lex:ver-40"
+              },
+              {
+                "a": "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟",
+                "b": "what we eat from it",
+                "objectId": "lex:nws-37"
+              },
+              {
+                "a": "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟",
+                "b": "what we make from it",
+                "objectId": "lex:brd-24"
+              },
+              {
+                "a": "شُكْرًا لِاسْتِمَاعِكُمْ",
+                "b": "the programme is ending",
+                "objectId": "lex:brd-15"
+              }
+            ]
+          },
+          "quranic": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ",
+                "b": "where the call to prayer comes from",
+                "objectId": "lex:brd-20"
+              },
+              {
+                "a": "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ",
+                "b": "where the imam stands to lead the prayer",
+                "objectId": "lex:pla-22"
+              },
+              {
+                "a": "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ",
+                "b": "where the Friday sermon is given",
+                "objectId": "lex:brd-21"
+              },
+              {
+                "a": "شُكْرًا لِاسْتِمَاعِكُمْ",
+                "b": "the programme is ending",
+                "objectId": "lex:brd-15"
+              }
+            ]
+          },
+          "both": {
+            "pairs": [
+              {
+                "a": "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟",
+                "b": "where the palm is found",
+                "objectId": "lex:ver-40"
+              },
+              {
+                "a": "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟",
+                "b": "what we eat from it",
+                "objectId": "lex:nws-37"
+              },
+              {
+                "a": "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟",
+                "b": "what we make from it",
+                "objectId": "lex:brd-24"
+              },
+              {
+                "a": "شُكْرًا لِاسْتِمَاعِكُمْ",
+                "b": "the programme is ending",
+                "objectId": "lex:brd-15"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "reading-practice",
+      "title": "Read along",
+      "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
+      "items": [
+        {
+          "arabic": "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟",
+          "translit": "ahlan wa-sahlan. barnāmajunā l-yawma ʿani n-nakhlati, wa-fīhi thalāthatu asʾilatin: ayna najiduhā? wa-mādhā naʾkulu minhā? wa-mādhā naṣnaʿu minhā?",
+          "english": "Welcome. Our programme today is about the date palm, and it has three questions: where do we find it? What do we eat from it? And what do we make from it? (the plan)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ.",
+          "translit": "awwalan, ayna najidu n-nakhlata? najiduhā fī ṣ-ṣaḥrāʾi bi-jānibi l-māʾi, wa-ṭ-ṭaqsu hunāka ḥārrun wa-sh-shamsu kathīratun",
+          "english": "First, where do we find the date palm? We find it in the desert, by water, where the weather is hot and there is a lot of sun. (أَوَّلًا: the first part)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ.",
+          "translit": "thāniyan, mādhā naʾkulu mina n-nakhlati? naʾkulu t-tamra. at-tamru ḥulwun, wa-yaʾkuluhu n-nāsu maʿa l-ḥalībi aw maʿa l-qahwati",
+          "english": "Second, what do we eat from the date palm? We eat dates. Dates are sweet, and people eat them with milk or with coffee. (ثَانِيًا: the second part)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ.",
+          "translit": "thālithan, mādhā naṣnaʿu mina n-nakhlati? min awrāqihā ṭ-ṭawīlati naṣnaʿu ashyāʾa kathīratan li-l-bayti",
+          "english": "Third, what do we make from the date palm? From its long leaves we make many things for the home. (ثَالِثًا: the third part)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ.",
+          "translit": "hādhā kullu shayʾin ʿani n-nakhlati l-yawma. shukran li-stimāʿikum, wa-ilā l-liqāʾi fī l-barnāmaji l-qādimi",
+          "english": "That's all about the date palm today. Thank you for listening, and until the next programme. (the close)",
+          "emphasisTag": "general"
+        },
+        {
+          "arabic": "أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ.",
+          "translit": "ahlan wa-sahlan. naḥnu l-yawma fī masjidi l-ḥayyi, wa-natakallamu ʿan thalāthati ashyāʾa fīhi: al-miʾdhanati, wa-l-miḥrābi, wa-l-minbari",
+          "english": "Welcome. Today we are at the neighbourhood mosque, and we talk about three things in it: the minaret, the miḥrāb and the minbar. (the plan)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ.",
+          "translit": "awwalan, al-miʾdhanatu ṭawīlatun, wa-minhā nasmaʿu l-adhāna li-kulli ṣalātin",
+          "english": "First, the minaret is tall, and from it we hear the call to prayer for every prayer. (أَوَّلًا: the first part)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ.",
+          "translit": "thāniyan, al-miḥrābu fī jidāri l-qiblati, wa-fīhi yaqifu l-imāmu fī ṣ-ṣalāti",
+          "english": "Second, the miḥrāb is in the qiblah wall, and the imam stands in it during the prayer. (ثَانِيًا: the second part)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ.",
+          "translit": "thālithan, al-minbaru bi-jānibi l-miḥrābi, wa-ʿalayhi yaqifu l-imāmu fī khuṭbati l-jumuʿati",
+          "english": "Third, the minbar is beside the miḥrāb, and the imam stands on it for the Friday sermon. (ثَالِثًا: the third part)",
+          "emphasisTag": "quranic"
+        },
+        {
+          "arabic": "هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ.",
+          "translit": "hādhā kullu shayʾin ʿan masjidi l-ḥayyi l-yawma. shukran li-stimāʿikum, wa-ilā l-liqāʾi fī l-barnāmaji l-qādimi",
+          "english": "That's all about the neighbourhood mosque today. Thank you for listening, and until the next programme. (the close)",
+          "emphasisTag": "quranic"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Lesson check: 3 questions",
+      "questions": [
+        {
+          "prompt": "In the middle of a long programme you hear a word you don't know. What do you do?",
+          "options": [
+            {
+              "label": "Keep listening: what comes next often makes it clear",
+              "correct": true
+            },
+            {
+              "label": "Stop listening until you have worked the word out",
+              "correct": false
+            },
+            {
+              "label": "Skip the rest of that part",
+              "correct": false
+            }
+          ],
+          "explanation": "A long piece is followed for its plan and its parts, not word by word. The next sentence often explains the word, and you can hear the part again on its own.",
+          "_objectId": "gr:extended-listening",
+          "_skill": "listening"
+        },
+        {
+          "audioText": "أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ الشِّتَاءِ فِي الشَّمَالِ، وَفِيهِ سُؤَالَانِ: كَيْفَ الطَّقْسُ هُنَاكَ؟ وَمَاذَا يَأْكُلُ النَّاسُ؟",
+          "translit": "ahlan wa-sahlan. barnāmajunā l-yawma ʿani sh-shitāʾi fī sh-shamāli, wa-fīhi suʾālāni: kayfa ṭ-ṭaqsu hunāka? wa-mādhā yaʾkulu n-nāsu?",
+          "transcript": true,
+          "prompt": "What will this programme tell you about?",
+          "options": [
+            {
+              "label": "Winter in the north: the weather, and what people eat",
+              "correct": true
+            },
+            {
+              "label": "Summer in the south: the weather, and what people eat",
+              "correct": false
+            },
+            {
+              "label": "Winter in the north: the weather, and where people live",
+              "correct": false
+            }
+          ],
+          "explanation": "The opening gives the plan: عَنِ الشِّتَاءِ فِي الشَّمَالِ, \"about winter in the north\", وَفِيهِ سُؤَالَانِ, \"and it has two questions\": كَيْفَ الطَّقْسُ هُنَاكَ؟ وَمَاذَا يَأْكُلُ النَّاسُ؟",
+          "_objectId": "gr:broadcast-structure",
+          "_skill": "listening"
+        },
+        {
+          "audioParts": [
+            "هَذَا بَرْنَامَجٌ قَصِيرٌ عَنِ التَّمْرِ.",
+            "التَّمْرُ حُلْوٌ جِدًّا، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ فِي الصَّبَاحِ."
+          ],
+          "transcript": true,
+          "prompt": "In this programme, when do people eat dates with milk?",
+          "options": [
+            {
+              "label": "In the morning",
+              "correct": true
+            },
+            {
+              "label": "In the evening",
+              "correct": false
+            },
+            {
+              "label": "At midday",
+              "correct": false
+            }
+          ],
+          "explanation": "وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ فِي الصَّبَاحِ: \"and people eat them with milk in the morning\". التَّمْر is a collective noun, so it takes ـهُ, \"it\".",
+          "_objectId": "lex:brd-17",
+          "_skill": "listening"
+        }
+      ]
+    },
+    {
+      "type": "complete",
+      "title": "You followed a programme",
+      "message": "First the plan, then each part after its marker, then the close: you can follow a long piece without every word. Next: the checkpoint.",
+      "finishLabel": "Finish"
+    }
+  ]
+}

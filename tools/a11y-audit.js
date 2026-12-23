@@ -114,6 +114,27 @@ const SEARCH_SURFACES = [
     { name: "search: comparative (Not in the course yet)", root: "#view-search", open: searchState("comparative") },   // M28-B14: the future is taught now
     { name: "search: no results", root: "#view-search", open: searchState("zzqxv") },
 ];
+// M28-B8.2 — a bulletin heard whole (`audioParts`, m28b8 §6.2): the sequence
+// control while a part is playing (■ Stop shown, the part's button lit), then
+// the same question answered, with every part in its transcript. The audio is
+// stubbed to hold each part, so nothing is spoken and the control stays mid-play.
+const openBulletin = async (page) => {
+    await page.evaluate(() => {
+        window.playArabicAudio = () => true;   // holds the part: no onend, so the sequence stays on part 1
+        startCurriculumLesson("b2-broadcast-bulletin");
+    });
+    await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+    for (let i = 0; i < 4 && !(await page.locator("#lessonStepBody .audio-sequence").count()); i++) await page.locator("#lessonNextBtn").click();
+    await page.locator("#lessonStepBody .audio-sequence > .audio-btn").first().click();
+};
+const LESSON_SURFACES = [
+    { name: "lesson: a bulletin playing part by part", root: "#view-lesson", open: openBulletin },
+    { name: "lesson: a bulletin answered (every part in the transcript)", root: "#view-lesson", open: async (page) => {
+        await openBulletin(page);
+        await page.locator("#lessonStepBody .quiz-opt").first().click();
+        await page.waitForSelector("#lessonStepBody .mcq-transcript-part", { timeout: 5000 });
+    } },
+];
 const SUPABASE_RE = /^https:\/\/[^/]*\.supabase\.co\//;
 const MIN_TARGET_PX = 44;
 const MIN_CONTRAST_NORMAL = 4.5;
@@ -315,12 +336,24 @@ async function main() {
                 for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
                 for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
             }
+
+            // last in each pass: the next width reloads the page, clearing the stub
+            for (const surface of LESSON_SURFACES) {
+                await surface.open(page);
+                await page.waitForSelector(surface.root, { timeout: 5000 });
+                const result = await page.evaluate(auditInPage, { MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, LARGE_TEXT_PX, LARGE_TEXT_BOLD_PX, rootSelector: surface.root });
+                checkedTargets += result.targetCount;
+                checkedText += result.textNodeCount;
+                const view = surface.name;
+                for (const f of result.targetFindings) findings.touchTargets.push({ theme, width, view, ...f });
+                for (const f of result.contrastFindings) findings.contrast.push({ theme, width, view, ...f });
+            }
         }
     }
 
     await browser.close();
 
-    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces + ${SEARCH_SURFACES.length} search surfaces).`);
+    console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces + ${SEARCH_SURFACES.length} search surfaces + ${LESSON_SURFACES.length} lesson surfaces).`);
     if (supabaseRequests.length) {
         console.log(`Supabase requests while signed out (D6): ${supabaseRequests.length} — ${supabaseRequests.join(", ")}`);
         process.exitCode = 1;

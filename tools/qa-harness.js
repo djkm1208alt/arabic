@@ -1057,6 +1057,125 @@ async function main() {
         });
     }
 
+    // M28-B8.2 — b2-u5 (Broadcast & Extended Audio) stays completable under
+    // every emphasis, in its order (m28b8 §5.4): the bulletin, the report from
+    // the scene, the narrated programme and the checkpoint (PR A). Every lesson
+    // check has 3 questions (the checkpoint's 8); every lesson but the
+    // checkpoint ends with a read-along showing each learner at least three
+    // vowelled items; every listening question (audioText or audioParts, under
+    // the learner's track) carries `transcript`, and none shows what it plays
+    // as its prompt; each lesson has a piece heard whole (audioParts) for each
+    // learner; verses are credited to Sahih International; no learner-facing
+    // text names a raw id.
+    const B82_ORDER = ["b2-broadcast-bulletin", "b2-broadcast-report", "b2-broadcast-narrated", "b2-broadcast-checkpoint"];
+    for (const pref of ["general", "quranic", "both"]) {
+        await check(`M28-B8.2 — every b2-u5 lesson walks to completion as a "${pref}" learner`, async () => {
+            const { context, page, pageErrors } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            const info = await page.evaluate(() => {
+                const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u5" && l.status === "available")
+                    .sort((a, b) => a.order - b.order).map(l => l.id);
+                const Ls = ids.map(id => lessons[id]).filter(Boolean);
+                const reading = Ls.flatMap(L => L.steps.filter(s => s.type === "reading-practice").map(s => ({ id: L.id, s })));
+                const thin = reading.map(({ id, s }) => ({ id, n: filterByEmphasis(s.items).length })).filter(x => x.n < 3);
+                const EXAMS = ["b2-broadcast-checkpoint"];
+                const noReading = Ls.filter(L => !EXAMS.includes(L.id) && L.steps[L.steps.length - 3].type !== "reading-practice").map(L => L.id);   // reading, quiz, complete
+                const unmarked = reading.flatMap(({ id, s }) => s.items.filter(it => !/[\u064B-\u0652]/.test(it.arabic || "")).map(it => `${id}: ${String(it.arabic).slice(0, 30)}`));
+                const flat = x => String(x || "").replace(/[\u064B-\u0652\u0670\s.،؟!]/g, "");
+                const mcqs = [];
+                Ls.forEach(L => L.steps.forEach((s, j) => {
+                    if (s.type === "exercise" && s.exercise.kind === "choice") {
+                        const e = Object.assign({}, s.exercise, (s.exercise.variants || {})[getEmphasis()] || (s.exercise.variants || {}).both || {});
+                        mcqs.push({ L: L.id, at: `${L.id} step ${j}`, q: e });
+                    }
+                    if (s.type === "quiz") s.questions.forEach((q, k) => mcqs.push({ L: L.id, at: `${L.id} step ${j} q${k + 1}`, q }));
+                }));
+                const heard = mcqs.filter(m => m.q.audioText || m.q.audioParts);
+                const noTranscript = heard.filter(m => m.q.transcript !== true).map(m => m.at);
+                const shown = heard.filter(m => m.q.arabicPrompt && [m.q.audioText, ...(m.q.audioParts || [])].some(a => a && flat(a) === flat(m.q.arabicPrompt))).map(m => m.at);
+                const whole = ids.map(id => ({ id, n: heard.filter(m => m.L === id && m.q.audioParts).length }));
+                const rawIds = [];
+                const walk = (v, key, at) => {
+                    if (/^(id|objectId|objectIds|_objectId|objectives|curriculumLessonId|unitId|textId)$/.test(key)) return;
+                    if (typeof v === "string") { if (/\b(gr|lex|txt):[a-z]/.test(v)) rawIds.push(`${at}: ${v.slice(0, 60)}`); }
+                    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, key, at));
+                    else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k], k, at));
+                };
+                Ls.forEach(L => walk(L.steps, "steps", L.id));
+                const quizzes = Ls.map(L => ({ id: L.id, n: (L.steps.find(s => s.type === "quiz") || { questions: [] }).questions.length }));
+                const uncredited = reading.flatMap(({ id, s }) => s.items
+                    .filter(it => /Qur'an \d+\b/.test(it.english || "") && !/Sahih International/.test(it.english))
+                    .map(it => `${id}: ${it.english.slice(0, 50)}`));
+                return { emphasis: getEmphasis(), ids, thin, noReading, unmarked, heard: heard.length, noTranscript, shown, whole, rawIds, quizzes, uncredited };
+            });
+            assert(info.emphasis === pref, `emphasis is "${info.emphasis}", expected "${pref}"`);
+            assert(info.ids.length === B82_ORDER.length && info.ids.every((id, i) => B82_ORDER[i] === id),
+                `b2-u5 order is ${info.ids.join(", ")}, expected ${B82_ORDER.join(", ")}`);
+            const quizWant = { "b2-broadcast-checkpoint": 8 };
+            const badQuiz = info.quizzes.filter(q => q.n !== (quizWant[q.id] || 3));
+            assert(badQuiz.length === 0, `lesson checks of the wrong length: ${JSON.stringify(badQuiz)}`);
+            assert(info.noReading.length === 0, `b2-u5 lessons with no read-along: ${info.noReading.join(", ")}`);
+            assert(info.thin.length === 0, `read-alongs with fewer than 3 items for "${pref}": ${JSON.stringify(info.thin)}`);
+            assert(info.unmarked.length === 0, `read-along items without their vowels: ${info.unmarked.slice(0, 4).join(" | ")}`);
+            assert(info.heard >= 25, `expected at least 25 listening questions in b2-u5, found ${info.heard}`);
+            assert(info.noTranscript.length === 0, `b2-u5 listening questions without transcript: ${info.noTranscript.join(", ")}`);
+            assert(info.shown.length === 0, `b2-u5 listening questions that show what they play before it is heard: ${info.shown.join(", ")}`);
+            assert(info.whole.every(x => x.n >= 1), `b2-u5 lessons with no piece heard whole for "${pref}": ${JSON.stringify(info.whole.filter(x => x.n < 1))}`);
+            assert(info.rawIds.length === 0, `learner-facing text names a raw id: ${info.rawIds.slice(0, 4).join(" | ")}`);
+            assert(info.uncredited.length === 0, `b2-u5 verse items without the Sahih International credit: ${info.uncredited.slice(0, 4).join(" | ")}`);
+            for (const id of info.ids) {
+                await page.goto(APP_URL, { waitUntil: "load" });
+                await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+                await page.evaluate((nid) => startCurriculumLesson(nid), id);
+                await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+                await walkActiveLessonToCompletion(page, `${id} (${pref})`);
+            }
+            assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) walking b2-u5 as "${pref}" — ${pageErrors.join(" | ")}`);
+            await context.close();
+        });
+    }
+
+    // M28-B8.2 — in the lesson itself: the bulletin's first question shows the
+    // sequence control and nothing of the bulletin; ▶ Play all plays the
+    // learner's bulletin, every part in order; once answered, the transcript
+    // shows every part, and the step can be left.
+    await check("M28-B8.2 — b2-u5's first bulletin is heard whole in the lesson, then shown part by part", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "quranic" })]]);
+        await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+        await page.evaluate(() => {
+            window.__said = [];
+            window.playArabicAudio = (src, o) => { window.__said.push(typeof src === "object" ? src.text : src); if (o && o.onend) o.onend(); return true; };
+            startCurriculumLesson("b2-broadcast-bulletin");
+        });
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.locator("#lessonNextBtn").click();
+        const before = await page.evaluate(() => {
+            const s = activeLesson.steps.find(x => x.type === "exercise" && x.exercise.kind === "choice");
+            const e = Object.assign({}, s.exercise, s.exercise.variants[getEmphasis()]);
+            const body = document.getElementById("lessonStepBody");
+            return { parts: e.audioParts, seq: body.querySelectorAll(".audio-sequence").length, btns: body.querySelectorAll(".audio-seq-part").length,
+                plain: body.querySelectorAll(".audio-control:not(.audio-sequence)").length,
+                shown: (e.audioParts || []).some(p => body.textContent.includes(p)), next: document.getElementById("lessonNextBtn").disabled };
+        });
+        assert(Array.isArray(before.parts) && before.parts.length === 4, `the first question's parts: ${JSON.stringify(before.parts)}`);
+        assert(before.seq === 1 && before.plain === 0 && before.btns === 4, `expected one sequence control with 4 part buttons, found ${JSON.stringify(before)}`);
+        assert(!before.shown, "a part of the bulletin is on screen before the question is answered");
+        assert(before.next === true, "Next is enabled before the question is answered");
+        await page.locator("#lessonStepBody .audio-sequence > .audio-btn").first().click();
+        const said = await page.evaluate(() => window.__said.slice());
+        assert(said.join("|") === before.parts.join("|"), `Play all played ${JSON.stringify(said)}`);
+        await page.locator("#lessonStepBody .quiz-opt").first().click();
+        const after = await page.evaluate(() => ({
+            parts: [...document.querySelectorAll("#lessonStepBody .mcq-transcript .mcq-transcript-part")].map(e => e.textContent),
+            next: document.getElementById("lessonNextBtn").disabled }));
+        assert(after.parts.join("|") === before.parts.join("|"), `the transcript shows ${JSON.stringify(after.parts)}`);
+        assert(after.next === false, "Next is still disabled after the answer");
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) in b2-broadcast-bulletin — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B16 — a `label` with `audioText` shows one Listen control from the
     // start, which speaks the sentence without its mark; one tile click
     // resolves the step and logs against the item's object. Without
@@ -1291,6 +1410,104 @@ async function main() {
         await context.close();
     });
 
+    // M28-B8.2 — a question heard in parts (`audioParts`, m28b8 §6.2) gets
+    // the sequence control, not the single Listen control. With
+    // playArabicAudio() stubbed to record calls: ▶ Play all plays every part
+    // in order, one call per part, each started from the last one's onend;
+    // 🐢 Slower plays them all at the slow rate; a part's own button plays that
+    // part alone; the status line names the part that is playing; ■ Stop ends
+    // the sequence, so a late onend plays nothing more, and so does a control
+    // taken off the page. Nothing of the piece is on screen before the answer;
+    // after it, the transcript shows every part, each its own paragraph. A
+    // question with audioText still gets the plain control.
+    await check("M28-B8.2 — a broadcast plays part by part: Play all, one part, Slower and Stop", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const parts = ["هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.", "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا.", "وَهَذِهِ نِهَايَةُ النَّشْرَةِ."];
+            const said = [], pending = [];
+            let auto = true;
+            window.playArabicAudio = (src, o) => {
+                said.push({ text: typeof src === "object" ? src.text : src, rate: o && o.rate });
+                if (auto) { if (o && o.onend) o.onend(); } else pending.push(o);
+                return true;
+            };
+            const host = document.createElement("div"); document.body.appendChild(host);
+            renderMCQ(host, { audioParts: parts, transcript: true, prompt: "How many items?",
+                options: [{ label: "One", correct: true }, { label: "Two", correct: false }] }, () => {});
+            const q = sel => host.querySelector(sel);
+            const status = () => q(".audio-seq-status").textContent;
+            const out = {};
+            out.controls = host.querySelectorAll(".audio-control").length;
+            out.sequences = host.querySelectorAll(".audio-sequence").length;
+            out.partBtns = [...host.querySelectorAll(".audio-seq-part")].map(b => b.getAttribute("aria-label"));
+            out.status0 = status();
+            out.stopHidden0 = q(".audio-seq-stop").hidden;
+            out.shownBefore = parts.some(p => host.textContent.includes(p)) || !!q(".mcq-transcript");
+            const btns = [...host.querySelectorAll(".audio-sequence > .audio-btn")];
+            const playAll = btns[0], slower = btns[1], stop = q(".audio-seq-stop");
+            playAll.click();
+            out.all = said.splice(0).map(x => x.text);
+            out.statusAfter = status();
+            out.idleAfter = !playAll.disabled && stop.hidden;
+            slower.click();
+            out.slow = said.splice(0).map(x => x.rate);
+            host.querySelectorAll(".audio-seq-part")[1].click();
+            out.one = said.splice(0).map(x => x.text);
+            // a sequence that waits on each part's onend, then is stopped
+            auto = false;
+            playAll.click();
+            out.p1 = said.map(x => x.text);
+            out.status1 = status();
+            out.busy1 = playAll.disabled && !stop.hidden && host.querySelectorAll(".audio-seq-part")[0].classList.contains("audio-btn-playing");
+            pending.shift().onend();
+            out.p2 = said.map(x => x.text);
+            out.status2 = status();
+            stop.click();
+            out.statusStopped = status();
+            out.idleStopped = !playAll.disabled && stop.hidden;
+            pending.shift().onend();
+            out.afterStop = said.splice(0).map(x => x.text);
+            // a control taken off the page plays nothing more
+            playAll.click();
+            const n0 = said.length;
+            host.remove();
+            pending.shift().onend();
+            out.afterRemove = said.length - n0;
+            // answer: the transcript shows every part
+            document.body.appendChild(host);
+            host.querySelectorAll(".quiz-opt")[1].click();
+            const t = q(".mcq-transcript");
+            out.transcript = t ? [...t.querySelectorAll(".mcq-transcript-part")].map(e => ({ text: e.textContent, lang: e.lang, dir: e.dir })) : null;
+            host.remove();
+            // an audioText question keeps the plain control
+            const h2 = document.createElement("div"); document.body.appendChild(h2);
+            renderMCQ(h2, { audioText: parts[0], prompt: "What did you hear?", options: [{ label: "A", correct: true }, { label: "B", correct: false }] }, () => {});
+            out.plain = { controls: h2.querySelectorAll(".audio-control").length, sequences: h2.querySelectorAll(".audio-sequence").length };
+            h2.remove();
+            out.parts = parts;
+            return out;
+        });
+        assert(r.controls === 1 && r.sequences === 1, `expected one sequence control and no other, found ${r.controls} controls (${r.sequences} sequences)`);
+        assert(r.partBtns.join("|") === "Hear part 1 of 3|Hear part 2 of 3|Hear part 3 of 3", `part buttons: ${r.partBtns.join(", ")}`);
+        assert(r.status0 === "3 parts" && r.stopHidden0, `before playing, the status reads "${r.status0}" and Stop is ${r.stopHidden0 ? "hidden" : "shown"}`);
+        assert(!r.shownBefore, "the piece is on screen before the question is answered");
+        assert(r.all.join("|") === r.parts.join("|"), `Play all played ${JSON.stringify(r.all)}`);
+        assert(r.statusAfter === "3 parts" && r.idleAfter, `after the last part the status reads "${r.statusAfter}", and the control is ${r.idleAfter ? "" : "not "}idle`);
+        assert(r.slow.length === 3 && r.slow.every(x => x === 0.55), `Slower played at ${JSON.stringify(r.slow)}`);
+        assert(r.one.length === 1 && r.one[0] === r.parts[1], `part 2's button played ${JSON.stringify(r.one)}`);
+        assert(r.p1.length === 1 && r.status1 === "Part 1 of 3" && r.busy1, `while part 1 plays: ${JSON.stringify({ said: r.p1, status: r.status1, busy: r.busy1 })}`);
+        assert(r.p2.length === 2 && r.p2[1] === r.parts[1] && r.status2 === "Part 2 of 3", `part 1's onend started ${JSON.stringify(r.p2)}, status "${r.status2}"`);
+        assert(r.statusStopped === "Stopped" && r.idleStopped, `after Stop the status reads "${r.statusStopped}"`);
+        assert(r.afterStop.length === 2, `after Stop, a late onend played more: ${JSON.stringify(r.afterStop)}`);
+        assert(r.afterRemove === 0, `a control taken off the page played ${r.afterRemove} more part(s)`);
+        assert(r.transcript && r.transcript.length === 3 && r.transcript.every((x, i) => x.text === r.parts[i] && x.lang === "ar" && x.dir === "rtl"),
+            `the transcript after answering: ${JSON.stringify(r.transcript)}`);
+        assert(r.plain.controls === 1 && r.plain.sequences === 0, `an audioText question got ${JSON.stringify(r.plain)}`);
+        assert(pageErrors.length === 0, `${pageErrors.length} pageerror(s) — ${pageErrors.join(" | ")}`);
+        await context.close();
+    });
+
     // M28-B14 — a sentence dictation (`dictation: true`) offers its sentence
     // to hear before it is checked, labelled "Hear the sentence", above the
     // tiles; its prompt and hint don't show the sentence; built in order it is
@@ -1419,7 +1636,8 @@ async function main() {
                     const at = `${id} step ${i}`;
                     const key = SILENT_BY_DESIGN[id] ? id : SILENT_BY_DESIGN[`${id}:${i}`] ? `${id}:${i}` : null;
                     const miss = msg => { if (key) used.add(key); else gaps.push(msg); };
-                    const mcq = (q, w) => { if ((ar(q.arabicPrompt) || (q.options || []).some(o => ar(o.label))) && !q.audioText) miss(`${w}: no audioText`); };
+                    // M28-B8.2 — a question heard in parts (`audioParts`) can be heard too
+                    const mcq = (q, w) => { if ((ar(q.arabicPrompt) || (q.options || []).some(o => ar(o.label))) && !q.audioText && !(q.audioParts || []).length) miss(`${w}: no audioText`); };
                     if (s.type === "explain" && (s.previewSymbols || []).some(ar) && !s.previewAudio) miss(`${at}: symbols without previewAudio`);
                     if (s.type === "practice-choice") mcq(s, at);
                     if (s.type === "quiz") s.questions.forEach((q, k) => mcq(q, `${at} q${k + 1}`));
@@ -4640,12 +4858,13 @@ async function main() {
         await page.waitForSelector("#view-search:not([hidden])", { timeout: 5000 });
         assert(await page.inputValue("#searchInput") === "past tense", "the query was lost");
         assert(!!(await page.$('#searchResults [data-search-lesson="a2-verbal-sentence"]')), "the results were lost");
-        // a word with no lesson opens Vocabulary → Word Bank on that word
-        await searchFor(page, "prayer niche");
-        await page.click('#searchResults [data-search-vocab="lex:pla-22"]');
+        // a word with no lesson opens Vocabulary → Word Bank on that word.
+        // M28-B8.2: مِحْرَاب (lex:pla-22) is taught in b2-u5 now; فَجْر is not.
+        await searchFor(page, "dawn");
+        await page.click('#searchResults [data-search-vocab="lex:tim-64"]');
         await page.waitForSelector("#view-vocabulary:not([hidden])", { timeout: 5000 });
         const sel = await page.evaluate(() => ({ mode, id: selectedVocabId, detail: document.getElementById("wordBankDetail").textContent }));
-        assert(sel.mode === "wordbank" && sel.id === "pla-22" && /مِحْرَاب/.test(sel.detail), `Find it in Vocabulary: ${JSON.stringify(sel).slice(0, 200)}`);
+        assert(sel.mode === "wordbank" && sel.id === "tim-64" && /فَجْر/.test(sel.detail), `Find it in Vocabulary: ${JSON.stringify(sel).slice(0, 200)}`);
         // no result: the message, and Browse Learn works
         await searchFor(page, "zzqxv");
         const none = await page.$eval("#searchResults", el => el.textContent);
