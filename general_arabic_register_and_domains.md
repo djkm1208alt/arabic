@@ -1,6 +1,6 @@
 # General Arabic: register and domains
 
-**Status:** proposed with M28-B17 ([m28b17_general_arabic_register_scope.md](m28b17_general_arabic_register_scope.md)), 2026-12-24; it becomes policy when that batch merges. The audit and the rewrite plan are in [docs/general-arabic-register-audit.md](docs/general-arabic-register-audit.md).
+**Status:** policy, adopted with M28-B17 ([m28b17_general_arabic_register_scope.md](m28b17_general_arabic_register_scope.md)), merged via PR #123 on 2026-12-24. The audit and the rewrite plan are in [docs/general-arabic-register-audit.md](docs/general-arabic-register-audit.md).
 **Applies to:** every General Arabic string a learner meets, from A0 to C2. That means every text, lexeme example, data lesson and hand-authored catalog lesson whose `emphasisTag` is `general` or `both` (or absent), and every `variants.general` / `variants.both` of an exercise.
 **Does not apply to:** the Quranic track (`emphasisTag: "quranic"`, `variants.quranic`, `txt:quran-*`), or to verse text and verse meanings. Those keep the rules in CLAUDE.md ("Content provenance"): canonical text through quran.ai, meanings quoted word for word from the named quran.com translation. Nothing here changes a verse.
 **Language:** English only for now. M29 translations key on the English text (`m29_learners_language_scope.md` §4.3), so §9 sets rules for that text.

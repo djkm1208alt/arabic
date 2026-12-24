@@ -1,6 +1,6 @@
 # M28-B17 — General Arabic register and domains: the policy, its lint, the audit and the first rewrite
 
-**Status:** ◐ Built on branch `claude/general-arabic-register` (2026-12-24) and not yet merged. The user asked for this batch and its four deliverables in one request, so this scope is written up with the build, not before it.
+**Status:** ✅ merged via PR #123, 2026-12-24 (main d303a86). The user asked for this batch and its four deliverables in one request, so this scope is written up with the build, not before it.
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. It runs before M29, so M29's translations key on the rewritten English.
 **Policy:** [general_arabic_register_and_domains.md](general_arabic_register_and_domains.md). **Audit and plan:** [docs/general-arabic-register-audit.md](docs/general-arabic-register-audit.md).
 
