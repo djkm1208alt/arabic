@@ -7,22 +7,24 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 
 | | count |
 |---|---:|
-| Distinct targets | 756 |
-| — Tier 1 (foundation) | 214 |
-| — Tier 2 (vocabulary) | 465 |
+| Distinct targets | 1898 |
+| — Tier 1 (foundation) | 782 |
+| — Tier 2 (vocabulary) | 1039 |
 | — Tier 3 (stays TTS) | 77 |
-| Unique native recordings needed (Tier 1+2) | 667 |
+| Unique native recordings needed (Tier 1+2) | 1790 |
 | — of those, present on disk | 0 |
-| — still missing | 667 |
+| — still missing | 1790 |
 | — AI-voice files present (`audio-ai/`, see M15.6) | 0 |
-| Aliases (share another recording) | 12 |
+| Aliases (share another recording) | 31 |
 
 ## Tier 1 — Foundation
 
 | file | Arabic | translit | English | role | playback |
 |---|---|---|---|---|---|
+| `sentences/dlg-greet-general.mp3` | السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ — مَا اسْمُكَ؟ — اسْمِي سَمِيرٌ، وَأَنَا مُهَنْدِسٌ. وَأَنْتَ؟ — أَنَا دَانِيَال، وَأَنَا طَبِيبٌ. | as-salāmu ʿalaykum — wa-ʿalaykumu s-salāmu wa-raḥmatu llāhi — mā smuka? — ismī samīrun, wa-anā muhandisun. wa-anta? — anā dāniyāl, wa-anā ṭabībun. | — Peace be upon you. — And upon you be peace and Allah's mercy. — What is your name? — My name is Samir, and I am an engineer. And you? — I am Daniel, and I am a doctor. | recording | tts |
+| `sentences/dlg-greet-quranic.mp3` | السَّلَامُ عَلَيْكُمْ يَا أَخِي — وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ — هَلْ أَنْتَ ذَاهِبٌ إِلَى الْمَسْجِدِ؟ — نَعَمْ، أَنَا ذَاهِبٌ لِلصَّلَاةِ إِنْ شَاءَ اللهُ — أَنَا قَادِمٌ مَعَكَ | as-salāmu ʿalaykum yā akhī — wa-ʿalaykumu s-salāmu wa-raḥmatu llāhi wa-barakātuhu — hal anta dhāhibun ilā l-masjidi? — naʿam, anā dhāhibun li-ṣ-ṣalāti in shāʾa llāhu — anā qādimun maʿaka | — Peace be upon you, my brother. — And upon you be peace, and Allah's mercy and blessings. — Are you going to the mosque? — Yes, I am going for the prayer, God willing. — I am coming with you. | recording | tts |
 | `sentences/read-dlg-asking-way.mp3` | أَيْنَ الْمَحَطَّةُ؟ — الْمَحَطَّةُ هُنَاكَ، عَلَى الْيَمِينِ | ayna al-maḥaṭṭatu? — al-maḥaṭṭatu hunāka, ʿalā al-yamīni | — Where is the station? — The station is over there, on the right. | recording | tts |
-| `sentences/read-dlg-directions.mp3` | عَفْوًا، أَيْنَ الْبَنْكُ؟ — الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. — هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ — لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْمَكْتَبَةِ. — شُكْرًا! — عَفْوًا! | ʿafwan, ayna al-banku? — al-banku qarībun, bijānibi al-maṭʿami. — hal huwa baʿīdun min hunā? — lā, huwa qarībun. al-banku amāma al-maktabati. — shukran! — ʿafwan! | — Excuse me, where is the bank? — The bank is near, next to the restaurant. — Is it far from here? — No, it's near. The bank is in front of the library. — Thank you! — You're welcome! | recording | tts |
+| `sentences/read-dlg-directions.mp3` | عَفْوًا، أَيْنَ الْبَنْكُ؟ — الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. — هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ — لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْفُنْدُقِ. — شُكْرًا! — عَفْوًا! | ʿafwan, ayna al-banku? — al-banku qarībun, bijānibi al-maṭʿami. — hal huwa baʿīdun min hunā? — lā, huwa qarībun. al-banku amāma al-funduqi. — shukran! — ʿafwan! | — Excuse me, where is the bank? — The bank is near, next to the restaurant. — Is it far from here? — No, it's near. The bank is in front of the hotel. — Thank you! — You're welcome! | recording | tts |
 | `sentences/read-dlg-greeting.mp3` | السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ — كَيْفَ حَالُكَ؟ — أَنَا بِخَيْرٍ، شُكْرًا | as-salāmu ʿalaykum — wa-ʿalaykumu s-salāmu — kayfa ḥāluka? — anā bikhayrin, shukran | — Peace be upon you. — And upon you be peace. — How are you? — I'm fine, thank you. | recording | tts |
 | `sentences/read-dlg-name.mp3` | مَا اسْمُكِ؟ — اسْمِي سَارَةُ — تَشَرَّفْنَا | mā ismuki? — ismī sāratu — tasharrafnā | — What is your name? — My name is Sara. — Nice to meet you. | recording | tts |
 | `sentences/read-dlg-permission.mp3` | مُمْكِن؟ هَلْ عِنْدَكَ قَلَمٌ؟ — طَبْعًا! — شُكْرًا! — لَا بَأْسَ. | mumkin? hal ʿindaka qalamun? — ṭabʿan! — shukran! — lā baʾsa. | — May I? Do you have a pen? — Of course! — Thank you! — No problem. | recording | tts |
@@ -90,85 +92,385 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `marks/fathatayn.mp3` | فً | an | fatḥatayn on a carrier letter | recording | tts |
 | `marks/kasra.mp3` | فِ | i | kasrah on a carrier letter | recording | tts |
 | `marks/kasratayn.mp3` | فٍ | in | kasratayn on a carrier letter | recording | tts |
+| `sentences/arg-con-1.mp3` | صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ مِنَ الْبَيْتِ. | ṣaḥīḥun anna s-sayyārata afḍalu fī l-maṭari, lākinna l-maktaba qarībun mina l-bayti. | It is true that the car is better in the rain, but the office is close to home. | recording | tts |
+| `sentences/arg-con-2.mp3` | عَلَى الرَّغْمِ مِنْ أَنَّ الْمَشْيَ صَعْبٌ فِي الشِّتَاءِ، فَإِنَّهُ مُفِيدٌ لِلصِّحَّةِ. | ʿalā r-raghmi min anna l-mashya ṣaʿbun fī sh-shitāʾi, fa-innahu mufīdun li-ṣ-ṣiḥḥati | Although walking is hard in winter, it is good for your health. | recording | tts |
+| `sentences/arg-con-3.mp3` | قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَشْيَ صَعْبٌ فِي الْمَطَرِ، غَيْرَ أَنَّ الْمَكْتَبَ قَرِيبٌ. | qad yaqūlu baʿḍuhum inna l-mashya ṣaʿbun fī l-maṭari, ghayra anna l-maktaba qarībun. | Some may say that walking is hard in the rain; however, the office is close. | recording | tts |
+| `sentences/arg-con-4.mp3` | صَحِيحٌ أَنَّ الْحَلْقَةَ قَصِيرَةٌ، لٰكِنَّ الْأَطْفَالَ يَحْفَظُونَ فِيهَا كُلَّ يَوْمٍ. | ṣaḥīḥun anna l-ḥalqata qaṣīratun, lākinna l-aṭfāla yaḥfaẓūna fīhā kulla yawmin | It is true that the circle is short, but the children memorise in it every day. | recording | tts |
+| `sentences/arg-con-5.mp3` | عَلَى الرَّغْمِ مِنْ أَنَّ الْمَسْجِدَ بَعِيدٌ، فَإِنَّ الْأَطْفَالَ فِي الْحَلْقَةِ كُلَّ يَوْمٍ. | ʿalā r-raghmi min anna l-masjida baʿīdun, fa-inna l-aṭfāla fī l-ḥalqati kulla yawmin | Although the mosque is far, the children are at the circle every day. | recording | tts |
+| `sentences/arg-con-6.mp3` | قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الطِّفْلَ يَحْفَظُ أَكْثَرَ فِي الْحَلْقَةِ الطَّوِيلَةِ، غَيْرَ أَنَّ الْقَلِيلَ كُلَّ يَوْمٍ سَهْلٌ عَلَيْهِ. | qad yaqūlu baʿḍuhum inna ṭ-ṭifla yaḥfaẓu akthara fī l-ḥalqati ṭ-ṭawīlati, ghayra anna l-qalīla kulla yawmin sahlun ʿalayhi | Some may say that a child memorises more in a long circle; however, a little every day is easy for him. | recording | tts |
+| `sentences/arg-ex-1.mp3` | عَلَى سَبِيلِ الْمِثَالِ، يَمْشِي أَخِي عِشْرِينَ دَقِيقَةً كُلَّ صَبَاحٍ. | ʿalā sabīli l-mithāli, yamshī akhī ʿishrīna daqīqatan kulla ṣabāḥin | For example, my brother walks for twenty minutes every morning. | recording | tts |
+| `sentences/arg-ex-2.mp3` | مَثَلًا، يَحْفَظُ ابْنِي ثَلَاثَ آيَاتٍ كُلَّ يَوْمٍ. | mathalan, yaḥfaẓu bnī thalātha āyātin kulla yawmin | For example, my son memorises three verses every day. | recording | tts |
+| `sentences/arg-fact-1.mp3` | الْمَكْتَبُ قَرِيبٌ مِنَ الْبَيْتِ. | al-maktabu qarībun mina l-bayti. | The office is close to home. | recording | tts |
+| `sentences/arg-fact-2.mp3` | الْحَلْقَةُ بَعْدَ صَلَاةِ الْعَصْرِ. | al-ḥalqatu baʿda ṣalāti l-ʿaṣri | The circle is after the ʿaṣr prayer. | recording | tts |
+| `sentences/arg-msg-g1.mp3` | السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ، | as-sayyidu l-mudīru l-muḥtaramu | Dear Director, | recording | tts |
+| `sentences/arg-msg-g2.mp3` | تَحِيَّةً طَيِّبَةً، وَبَعْدُ، | taḥiyyatan ṭayyibatan, wa-baʿdu | Kind greetings; and now to my subject: | recording | tts |
+| `sentences/arg-msg-g3.mp3` | أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ. | aktubu ilaykum bi-khuṣūṣi maktabati l-madīnati | I am writing to you about the city library. | recording | tts |
+| `sentences/arg-msg-g4.mp3` | الْمُشْكِلَةُ أَنَّ كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ يَوْمَ السَّبْتِ. | al-mushkilatu anna kathīran mina n-nāsi yaʿmalūna ḥattā l-masāʾi, li-dhālika aṭlubu minkum an taftaḥū l-maktabata yawma s-sabti | The problem is that many people work until the evening, so I ask you to open the library on Saturdays. | recording | tts |
+| `sentences/arg-msg-g5.mp3` | وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ. | wa-tafaḍḍalū bi-qabūli fāʾiqi l-iḥtirāmi | Yours faithfully. | recording | tts |
+| `sentences/arg-msg-g6.mp3` | سَارَةُ خَالِد، مِنْ قُرَّاءِ الْمَكْتَبَةِ | sāratu khālid, min qurrāʾi l-maktabati | Sara Khalid, one of the library's readers | recording | tts |
+| `sentences/arg-msg-q1.mp3` | إِلَى لَجْنَةِ الْمَسْجِدِ الْمُحْتَرَمَةِ، | ilā lajnati l-masjidi l-muḥtaramati | To the respected mosque committee, | recording | tts |
+| `sentences/arg-msg-g2.mp3` | تَحِيَّةً طَيِّبَةً، وَبَعْدُ، | taḥiyyatan ṭayyibatan, wa-baʿdu | Kind greetings; and now to my subject: | alias | tts |
+| `sentences/arg-msg-q3.mp3` | أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةٍ لِلْأَطْفَالِ فِي الْمَسْجِدِ. | aktubu ilaykum bi-khuṣūṣi maktabatin li-l-aṭfāli fī l-masjidi | I am writing to you about a library for children at the mosque. | recording | tts |
+| `sentences/arg-msg-q4.mp3` | أَقْتَرِحُ أَنْ نَبْدَأَ بِرَفٍّ صَغِيرٍ لِلْأَطْفَالِ، لِأَنَّ لِلْقِرَاءَةِ فَوَائِدَ كَثِيرَةً لَهُمْ. | aqtariḥu an nabdaʾa bi-raffin ṣaghīrin li-l-aṭfāli, li-anna li-l-qirāʾati fawāʾida kathīratan lahum | I suggest we start with a small shelf for the children, because reading has many benefits for them. | recording | tts |
+| `sentences/arg-msg-q5.mp3` | وَجَزَاكُمُ اللَّهُ خَيْرًا. | wa-jazākumu llāhu khayran | And may Allah reward you with good. | recording | tts |
+| `sentences/arg-msg-q6.mp3` | أَخُوكُمْ أَبُو يُوسُفَ | akhūkum abū yūsufa | Your brother, Abu Yusuf | recording | tts |
+| `sentences/arg-par-g1.mp3` | أَرَى أَنَّ الْقِرَاءَةَ فِي كِتَابٍ وَرَقِيٍّ أَفْضَلُ مِنَ الْقِرَاءَةِ عَلَى الشَّاشَةِ. | arā anna l-qirāʾata fī kitābin waraqiyyin afḍalu mina l-qirāʾati ʿalā sh-shāshati | I think reading a paper book is better than reading on a screen. | recording | tts |
+| `sentences/arg-par-g2.mp3` | أَوَّلًا، الْكِتَابُ الْوَرَقِيُّ لَا يُتْعِبُ الْعَيْنَيْنِ. | awwalan, al-kitābu l-waraqiyyu lā yutʿibu l-ʿaynayni | First, a paper book does not tire the eyes. | recording | tts |
+| `sentences/arg-par-g3.mp3` | ثَانِيًا، يَقُولُ كَثِيرٌ مِنَ الْقُرَّاءِ إِنَّهُمْ يَتَذَكَّرُونَ مَا يَقْرَؤُونَهُ فِي الْكِتَابِ أَكْثَرَ. | thāniyan, yaqūlu kathīrun mina l-qurrāʾi innahum yatadhakkarūna mā yaqraʾūnahu fī l-kitābi akthara. | Second, many readers say they remember what they read in a book better. | recording | tts |
+| `sentences/arg-par-g4.mp3` | صَحِيحٌ أَنَّ الشَّاشَةَ فِيهَا كُتُبٌ كَثِيرَةٌ، لٰكِنَّ الْكِتَابَ الْوَرَقِيَّ لَا يَحْتَاجُ إِلَى كَهْرَبَاءَ. | ṣaḥīḥun anna sh-shāshata fīhā kutubun kathīratun, lākinna l-kitāba l-waraqiyya lā yaḥtāju ilā kahrabāʾa | It is true that a screen holds many books, but a paper book needs no electricity. | recording | tts |
+| `sentences/arg-par-g5.mp3` | لِذَلِكَ أَنْصَحُ كُلَّ قَارِئٍ بِأَنْ يَقْرَأَ كِتَابًا وَرَقِيًّا كُلَّ أُسْبُوعٍ. | li-dhālika anṣaḥu kulla qāriʾin bi-an yaqraʾa kitāban waraqiyyan kulla usbūʿin. | So I advise every reader to read a paper book every week. | recording | tts |
+| `sentences/arg-par-q1.mp3` | أَرَى أَنَّ مَسْجِدَنَا يَحْتَاجُ إِلَى مَكْتَبَةٍ لِلْأَطْفَالِ. | arā anna masjidanā yaḥtāju ilā maktabatin li-l-aṭfāli | I think our mosque needs a library for children. | recording | tts |
+| `sentences/arg-par-q2.mp3` | أَوَّلًا، يَذْهَبُ الْأَطْفَالُ إِلَى الْمَسْجِدِ كُلَّ يَوْمٍ، وَلَا يَجِدُونَ فِيهِ كُتُبًا بِلُغَةٍ سَهْلَةٍ. | awwalan, yadhhabu l-aṭfālu ilā l-masjidi kulla yawmin, wa-lā yajidūna fīhi kutuban bi-lughatin sahlatin | First, children go to the mosque every day, and find no books there in easy language. | recording | tts |
+| `sentences/arg-par-q3.mp3` | ثَانِيًا، تُشَجِّعُ الْمَكْتَبَةُ الْأَطْفَالَ عَلَى قِرَاءَةِ قِصَصِ الْأَنْبِيَاءِ. | thāniyan, tushajjiʿu l-maktabatu l-aṭfāla ʿalā qirāʾati qiṣaṣi l-anbiyāʾi | Second, a library encourages children to read the stories of the prophets. | recording | tts |
+| `sentences/arg-par-q4.mp3` | صَحِيحٌ أَنَّ الْمَسْجِدَ صَغِيرٌ، لٰكِنَّ رَفًّا وَاحِدًا يَكْفِي فِي الْبِدَايَةِ. | ṣaḥīḥun anna l-masjida ṣaghīrun, lākinna raffan wāḥidan yakfī fī l-bidāyati | It is true that the mosque is small, but one shelf is enough to begin with. | recording | tts |
+| `sentences/arg-par-q5.mp3` | لِذَلِكَ أَقْتَرِحُ أَنْ نَبْدَأَ بِرَفٍّ صَغِيرٍ هَذَا الشَّهْرَ. | li-dhālika aqtariḥu an nabdaʾa bi-raffin ṣaghīrin hādhā sh-shahra | So I suggest we start with a small shelf this month. | recording | tts |
+| `sentences/arg-pos-1.mp3` | أَرَى أَنَّ الْمَشْيَ إِلَى الْعَمَلِ أَفْضَلُ مِنَ السَّيَّارَةِ. | arā anna l-mashya ilā l-ʿamali afḍalu mina s-sayyārati. | I think walking to work is better than going by car. | recording | tts |
+| `sentences/arg-pos-2.mp3` | مِنَ الْأَفْضَلِ أَنْ نَتَعَلَّمَ قَلِيلًا كُلَّ يَوْمٍ. | mina l-afḍali an nataʿallama qalīlan kulla yawmin | It is better to learn a little every day. | recording | tts |
+| `sentences/arg-pos-3.mp3` | أَرَى أَنَّ الْحِفْظَ الْقَلِيلَ كُلَّ يَوْمٍ أَفْضَلُ مِنَ الْحِفْظِ الْكَثِيرِ مَرَّةً فِي الْأُسْبُوعِ. | arā anna l-ḥifẓa l-qalīla kulla yawmin afḍalu mina l-ḥifẓi l-kathīri marratan fī l-usbūʿi | I think memorising a little every day is better than memorising a lot once a week. | recording | tts |
+| `sentences/arg-pos-4.mp3` | مِنَ الْأَفْضَلِ أَنْ يَقْرَأَ الطِّفْلُ مَعَ عَائِلَتِهِ فِي الْبَيْتِ. | mina l-afḍali an yaqraʾa ṭ-ṭiflu maʿa ʿāʾilatihi fī l-bayti | It is better for the child to read with his family at home. | recording | tts |
+| `sentences/arg-rsn-1.mp3` | أَوَّلًا، الْمَشْيُ مُفِيدٌ لِلصِّحَّةِ. | awwalan, al-mashyu mufīdun li-ṣ-ṣiḥḥati | First, walking is good for your health. | recording | tts |
+| `sentences/arg-rsn-2.mp3` | ثَانِيًا، يَتَكَلَّمُ النَّاسُ مَعَ جِيرَانِهِمْ فِي الشَّارِعِ. | thāniyan, yatakallamu n-nāsu maʿa jīrānihim fī sh-shāriʿi | Second, people talk with their neighbours in the street. | recording | tts |
+| `sentences/arg-rsn-3.mp3` | بِالْإِضَافَةِ إِلَى ذَلِكَ، الْمَشْيُ مَجَّانِيٌّ. | bi-l-iḍāfati ilā dhālika, al-mashyu majjāniyyun | In addition to that, walking is free. | recording | tts |
+| `sentences/arg-rsn-4.mp3` | أَوَّلًا، الْحِفْظُ الْقَلِيلُ سَهْلٌ عَلَى الْأَطْفَالِ. | awwalan, al-ḥifẓu l-qalīlu sahlun ʿalā l-aṭfāli | First, memorising a little is easy for children. | recording | tts |
+| `sentences/arg-rsn-5.mp3` | ثَانِيًا، يَقْرَأُ الطِّفْلُ مَا حَفِظَهُ فِي الصَّلَاةِ كُلَّ يَوْمٍ. | thāniyan, yaqraʾu ṭ-ṭiflu mā ḥafiẓahu fī ṣ-ṣalāti kulla yawmin | Second, the child recites what he has memorised in the prayer every day. | recording | tts |
+| `sentences/arg-rsn-6.mp3` | بِالْإِضَافَةِ إِلَى ذَلِكَ، تَقْرَأُ الْعَائِلَةُ مَعَ الطِّفْلِ فِي الْبَيْتِ. | bi-l-iḍāfati ilā dhālika, taqraʾu l-ʿāʾilatu maʿa ṭ-ṭifli fī l-bayti | In addition to that, the family reads with the child at home. | recording | tts |
+| `sentences/arg-sum-g-ex.mp3` | مَثَلًا، يَقْرَأُ أَخِي كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ. | mathalan, yaqraʾu akhī kulla masāʾin sāʿatayni fī kitābin waraqiyyin | For example, my brother reads a paper book for two hours every evening. | recording | tts |
+| `sentences/arg-sum-g1.mp3` | يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ مِنَ الشَّاشَةِ. | yarā l-kātibu anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati mina sh-shāshati | The writer thinks the paper book is better for study than the screen. | recording | tts |
+| `sentences/arg-sum-g2.mp3` | وَيَقُولُ إِنَّ الْقِرَاءَةَ عَلَى الْوَرَقِ لَا تُتْعِبُ الْعَيْنَيْنِ، وَإِنَّ الْكِتَابَ الْوَرَقِيَّ لَا يَحْتَاجُ إِلَى كَهْرَبَاءَ. | wa-yaqūlu inna l-qirāʾata ʿalā l-waraqi lā tutʿibu l-ʿaynayni, wa-inna l-kitāba l-waraqiyya lā yaḥtāju ilā kahrabāʾa | He says that reading on paper does not tire the eyes, and that a paper book needs no electricity. | recording | tts |
+| `sentences/news-class-example.mp3` | مَثَلًا، يَصِلُ ابْنِي إِلَى الْمَسْجِدِ كُلَّ يَوْمٍ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ. | mathalan, yaṣilu bnī ilā l-masjidi kulla yawmin baʿda an yabdaʾa d-darsu | For example, my son reaches the mosque every day after the class has begun. | alias | tts |
+| `sentences/arg-sum-q1.mp3` | يَرَى الْكَاتِبُ أَنَّ الْأَفْضَلَ أَنْ يَكُونَ دَرْسُ الْأَطْفَالِ بَعْدَ صَلَاةِ الْمَغْرِبِ. | yarā l-kātibu anna l-afḍala an yakūna darsu l-aṭfāli baʿda ṣalāti l-maghribi | The writer thinks it would be better to hold the children's class after the maghrib prayer. | recording | tts |
+| `sentences/arg-sum-q2.mp3` | وَيَقُولُ إِنَّ كَثِيرًا مِنَ الْأَطْفَالِ يَرْجِعُونَ مِنَ الْمَدْرَسَةِ مُتَأَخِّرِينَ، وَإِنَّ الْآبَاءَ يُصَلُّونَ الْمَغْرِبَ فِي الْمَسْجِدِ. | wa-yaqūlu inna kathīran mina l-aṭfāli yarjiʿūna mina l-madrasati mutaʾakhkhirīna, wa-inna l-ābāʾa yuṣallūna l-maghriba fī l-masjidi | He says that many children come back from school late, and that the fathers pray maghrib at the mosque. | recording | tts |
+| `sentences/arg-topic-1.mp3` | الْمَشْيُ إِلَى الْعَمَلِ. | al-mashyu ilā l-ʿamali. | Walking to work. | recording | tts |
+| `sentences/arg-topic-2.mp3` | حِفْظُ الْقُرْآنِ. | ḥifẓu l-qurʾāni | Memorising the Qur'an. | recording | tts |
+| `sentences/b1-read-general.mp3` | الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا. الْمَكْتَبَةُ كَبِيرَةٌ وَالْكُتُبُ كَثِيرَةٌ. هُوَ طَالِبٌ جَدِيدٌ فِي الْمَدِينَةِ. | aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan. al-maktabatu kabīratun wa-l-kutubu kathīratun. huwa ṭālibun jadīdun fī l-madīnati. | The student enters the library and reads a new book. The library is big, and there are many books. He is a new student in the city. | recording | tts |
+| `sentences/b1-read-quranic.mp3` | الذِّكْرُ عِبَادَةٌ وَالدُّعَاءُ عِبَادَةٌ. الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ. هُوَ عَابِدٌ ذَاكِرٌ. | adh-dhikru ʿibādatun wa-d-duʿāʾu ʿibādatun. al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna. huwa ʿābidun dhākirun. | Remembrance is worship, and supplication is worship. The believer enters the mosque and reads the Qur'an. He is a worshipper who remembers God. | recording | tts |
+| `sentences/bare-article-new-library.mp3` | مَكْتَبَةٌ جَدِيدَةٌ فِي الْمَدِينَةِ. الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْجَامِعَةِ، وَفِيهَا كُتُبٌ كَثِيرَةٌ بِالْعَرَبِيَّةِ. هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ إِلَّا يَوْمَ الْجُمُعَةِ. | maktabatun jadīdatun fī l-madīnati. al-maktabatu qarībatun mina l-jāmiʿati, wa-fīhā kutubun kathīratun bi-l-ʿarabiyyati. hiya maftūḥatun kulla yawmin illā yawma l-jumuʿati. | A new library in the city. The library is near the university, and it has many books in Arabic. It is open every day except Friday. | recording | tts |
+| `sentences/bare-book-in-library.mp3` | الْكِتَابُ فِي الْمَكْتَبَةِ | al-kitābu fī l-maktabati | The book is in the library. | recording | tts |
+| `sentences/bare-bought-book.mp3` | اشْتَرَيْتُ كِتَابًا | ishtaraytu kitāban | I bought a book. | recording | tts |
+| `sentences/bare-bought-used-car.mp3` | اشْتَرَيْتُ سَيَّارَةً مُسْتَعْمَلَةً | ishtaraytu sayyāratan mustaʿmalatan | I bought a used car. | recording | tts |
+| `sentences/bare-city-big-beautiful.mp3` | الْمَدِينَةُ كَبِيرَةٌ وَجَمِيلَةٌ | al-madīnatu kabīratun wa-jamīlatun | The city is big and beautiful. | recording | tts |
+| `sentences/bare-father-hospital.mp3` | أَبِي يَعْمَلُ فِي الْمُسْتَشْفَى | abī yaʿmalu fī l-mustashfā | My father works at the hospital. | recording | tts |
+| `sentences/bare-father-teacher.mp3` | أَبِي مُدَرِّسٌ فِي مَدْرَسَةٍ كَبِيرَةٍ | abī mudarrisun fī madrasatin kabīratin | My father is a teacher at a big school. | recording | tts |
+| `sentences/bare-hospital-school.mp3` | الْمُسْتَشْفَى قَرِيبٌ مِنَ الْمَدْرَسَةِ | al-mustashfā qarībun mina l-madrasati | The hospital is near the school. | recording | tts |
+| `sentences/bare-house-big.mp3` | الْبَيْتُ كَبِيرٌ | al-baytu kabīrun | The house is big. | recording | tts |
+| `sentences/bare-imam-front-mosque.mp3` | الْإِمَامُ أَمَامَ الْمَسْجِدِ | al-imāmu amāma l-masjidi | The imam is in front of the mosque. | recording | tts |
+| `sentences/bare-imam-prayed-front.mp3` | صَلَّى الْإِمَامُ أَمَامَ النَّاسِ | ṣallā l-imāmu amāma n-nāsi | The imam led the prayer in front of the people. | recording | tts |
+| `sentences/bare-lesson-long.mp3` | الدَّرْسُ طَوِيلٌ الْيَوْمَ | ad-darsu ṭawīlun l-yawma | The lesson is long today. | recording | tts |
+| `sentences/bare-lesson-long-easy.mp3` | الدَّرْسُ طَوِيلٌ لٰكِنَّهُ سَهْلٌ | ad-darsu ṭawīlun lākinnahu sahlun | The lesson is long, but it is easy. | recording | tts |
+| `sentences/bare-mentioned-name.mp3` | ذَكَرَ الْمُعَلِّمُ اسْمَكَ | dhakara l-muʿallimu smaka | The teacher mentioned your name. | recording | tts |
+| `sentences/bare-much-work.mp3` | الْعَمَلُ كَثِيرٌ الْيَوْمَ | al-ʿamalu kathīrun l-yawma | There is a lot of work today. | recording | tts |
+| `sentences/bare-notice-hifz-circle.mp3` | إِعْلَانٌ: حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ | iʿlānun: ḥalqatu taḥfīẓi l-qurʾāni baʿda ṣalāti l-ʿaṣri | Notice: Qur'an memorisation circle after the ʿAṣr prayer. | recording | tts |
+| `sentences/bare-notice-khutba.mp3` | خُطْبَةُ الْجُمُعَةِ بِالْعَرَبِيَّةِ | khuṭbatu l-jumuʿati bi-l-ʿarabiyyati | The Friday sermon is in Arabic. | recording | tts |
+| `sentences/bare-notice-library-friday.mp3` | إِعْلَانٌ: الْمَكْتَبَةُ مُغْلَقَةٌ يَوْمَ الْجُمُعَةِ | iʿlānun: al-maktabatu mughlaqatun yawma l-jumuʿati | Notice: the library is closed on Friday. | recording | tts |
+| `sentences/bare-notice-tajwid.mp3` | دَرْسُ التَّجْوِيدِ فِي الْمَسْجِدِ يَوْمَ السَّبْتِ | darsu t-tajwīdi fī l-masjidi yawma s-sabti | The tajwīd lesson is in the mosque on Saturday. | recording | tts |
+| `sentences/bare-pen-book-desk.mp3` | الْقَلَمُ وَالْكِتَابُ عَلَى الْمَكْتَبِ | al-qalamu wa-l-kitābu ʿalā l-maktabi | The pen and the book are on the desk. | recording | tts |
+| `sentences/bare-scholar-arabic.mp3` | هُوَ عَالِمٌ كَبِيرٌ فِي اللُّغَةِ الْعَرَبِيَّةِ | huwa ʿālimun kabīrun fī l-lughati l-ʿarabiyyati | He is a great scholar of the Arabic language. | recording | tts |
+| `sentences/bare-sign-entrance-exit.mp3` | الْمَدْخَلُ مِنْ هُنَا، وَالْمَخْرَجُ عَلَى الْيَسَارِ | al-madkhalu min hunā, wa-l-makhraju ʿalā l-yasāri | The entrance is this way, and the exit is on the left. | recording | tts |
+| `sentences/bare-sign-entry-door.mp3` | الدُّخُولُ مِنَ الْبَابِ الثَّانِي | ad-dukhūlu mina l-bābi th-thānī | Entry is through the second door. | recording | tts |
+| `sentences/bare-sign-no-smoking.mp3` | التَّدْخِينُ مَمْنُوعٌ | at-tadkhīnu mamnūʿun | Smoking is not allowed. | recording | tts |
+| `sentences/bare-sign-pharmacy-hours.mp3` | الصَّيْدَلِيَّةُ مَفْتُوحَةٌ مِنَ السَّاعَةِ الثَّامِنَةِ صَبَاحًا | aṣ-ṣaydaliyyatu maftūḥatun mina s-sāʿati th-thāminati ṣabāḥan | The pharmacy is open from eight in the morning. | recording | tts |
+| `sentences/bare-sign-wudu.mp3` | الْوُضُوءُ عَلَى الْيَمِينِ | al-wuḍūʾu ʿalā l-yamīni | Ablution is on the right. | recording | tts |
+| `sentences/bare-student-busy-exam.mp3` | الطَّالِبُ مَشْغُولٌ بِالِامْتِحَانِ | aṭ-ṭālibu mashghūlun bi-l-imtiḥāni | The student is busy with the exam. | recording | tts |
+| `sentences/bare-student-reads.mp3` | الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا | aṭ-ṭālibu yaqraʾu kitāban jadīdan | The student is reading a new book. | recording | tts |
+| `sentences/bare-studied-student.mp3` | دَرَسْتُ الْعَرَبِيَّةَ فِي الْجَامِعَةِ وَأَنَا طَالِبٌ | darastu l-ʿarabiyyata fī l-jāmiʿati wa-anā ṭālibun | I studied Arabic at university when I was a student. | recording | tts |
+| `sentences/bare-taught-arabic.mp3` | دَرَّسَ الْمُعَلِّمُ الْعَرَبِيَّةَ | darrasa l-muʿallimu l-ʿarabiyyata | The teacher taught Arabic. | recording | tts |
+| `sentences/bare-teacher-office.mp3` | الْمُعَلِّمُ فِي الْمَكْتَبِ | al-muʿallimu fī l-maktabi | The teacher is in the office. | recording | tts |
+| `sentences/bare-teacher-teaches-quran.mp3` | الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ الْقُرْآنَ | al-muʿallimu yuʿallimu ṭ-ṭullāba l-qurʾāna | The teacher teaches the students the Qur'an. | recording | tts |
+| `sentences/bare-teaching-arabic.mp3` | تَدْرِيسُ الْعَرَبِيَّةِ عَمَلٌ جَمِيلٌ | tadrīsu l-ʿarabiyyati ʿamalun jamīlun | Teaching Arabic is lovely work. | recording | tts |
+| `sentences/bare-this-book-that-notebook.mp3` | هٰذَا كِتَابٌ وَذٰلِكَ دَفْتَرٌ | hādhā kitābun wa-dhālika daftarun | This is a book, and that is a notebook. | recording | tts |
+| `sentences/bare-went-market.mp3` | ذَهَبْتُ إِلَى السُّوقِ | dhahabtu ilā s-sūqi | I went to the market. | recording | tts |
+| `sentences/bare-went-to-school.mp3` | ذَهَبْتُ إِلَى الْمَدْرَسَةِ | dhahabtu ilā l-madrasati | I went to school. | recording | tts |
+| `sentences/bare-world-languages.mp3` | فِي الْعَالَمِ لُغَاتٌ كَثِيرَةٌ | fī l-ʿālami lughātun kathīratun | There are many languages in the world. | recording | tts |
+| `sentences/brd-arabic-1.mp3` | أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ نُعَلِّمُ الْأَطْفَالَ فِي حَلْقَةِ الْقُرْآنِ بِالْعَرَبِيَّةِ فَقَطْ؟ مَعَنَا خَالِدٌ، وَهُوَ مُعَلِّمُ الْحَلْقَةِ، وَفَاطِمَةُ، وَهِيَ أُمٌّ لِطِفْلَيْنِ. | ahlan bikum fī niqāshi l-yawmi: hal nuʿallimu l-aṭfāla fī ḥalqati l-qurʾāni bi-l-ʿarabiyyati faqaṭ? maʿanā khālidun, wa-huwa muʿallimu l-ḥalqati, wa-fāṭimatu, wa-hiya ummun li-ṭiflayni | Welcome to today's discussion: should we teach the children in the Qur'an circle in Arabic only? With us are Khalid, the circle's teacher, and Fatima, the mother of two children. | recording | tts |
+| `sentences/brd-arabic-2.mp3` | يَا خَالِدُ، مَا رَأْيُكَ؟ أَنَا مَعَ الْعَرَبِيَّةِ فَقَطْ. لَا شَكَّ أَنَّ الْأَطْفَالَ يَتَعَلَّمُونَ اللُّغَةَ إِذَا سَمِعُوهَا كُلَّ يَوْمٍ. | yā khālidu, mā raʾyuka? anā maʿa l-ʿarabiyyati faqaṭ. lā shakka anna l-aṭfāla yataʿallamūna l-lughata idhā samiʿūhā kulla yawmin | Khalid, what do you think? I am for Arabic only. There is no doubt that children learn a language if they hear it every day. | recording | tts |
+| `sentences/brd-arabic-3.mp3` | وَأَنْتِ يَا فَاطِمَةُ، هَلْ تُوَافِقِينَ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْعَرَبِيَّةَ مُهِمَّةٌ، لَكِنْ يَجِبُ أَنْ يَفْهَمَ الْأَطْفَالُ مَا يَقْرَؤُونَ. | wa-anti yā fāṭimatu, hal tuwāfiqīna? lā uwāfiqu. ṣaḥīḥun anna l-ʿarabiyyata muhimmatun, lākin yajibu an yafhama l-aṭfālu mā yaqraʾūna | And you, Fatima, do you agree? I don't agree. It is true that Arabic is important, but the children must understand what they read. | recording | tts |
+| `sentences/brd-arabic-4.mp3` | يَا خَالِدُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ نَشْرَحُ الْكَلِمَاتِ الصَّعْبَةَ بِلُغَةِ الْأَطْفَالِ، وَالدَّرْسُ كُلُّهُ بِالْعَرَبِيَّةِ. | yā khālidu, hal hunāka ḥallun? rubbamā. qad nashraḥu l-kalimāti ṣ-ṣaʿbata bi-lughati l-aṭfāli, wa-d-darsu kulluhu bi-l-ʿarabiyyati | Khalid, is there a solution? Perhaps. We may explain the difficult words in the children's language, with the whole lesson in Arabic. | recording | tts |
+| `sentences/brd-arabic-5.mp3` | يَا فَاطِمَةُ، هَلْ تُوَافِقِينَ الْآنَ؟ نَعَمْ، بِالتَّأْكِيدِ، هَذَا حَلٌّ جَيِّدٌ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ. | yā fāṭimatu, hal tuwāfiqīna l-āna? naʿam, bi-t-taʾkīdi, hādhā ḥallun jayyidun. shukran lakumā, wa-shukran li-stimāʿikum | Fatima, do you agree now? Yes, certainly, that is a good solution. Thank you both, and thank you for listening. | recording | tts |
+| `sentences/brd-city-1.mp3` | هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ. | hunā idhāʿatu l-madīnati, wa-hādhihi nashratu l-akhbāri | This is City Radio, and this is the news. | recording | tts |
+| `sentences/brd-city-2.mp3` | اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ. | iftataḥati l-baladiyyatu amsi maktabatan jadīdatan li-l-aṭfāli, wa-qāla mudīruhā inna d-dukhūla majjāniyyun | Yesterday the city council opened a new children's library, and its director said entry is free. | recording | tts |
+| `sentences/brd-city-3.mp3` | وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً. | wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan | In the weather, heavy rain is expected tomorrow, so the schools will be closed. | recording | tts |
+| `sentences/brd-city-4.mp3` | وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ. | wa-fī r-riyāḍati, fāza farīqu l-madīnati bi-thalāthati ahdāfin. wa-hādhihi nihāyatu n-nashrati | In sport, the city team won, with three goals. That is the end of the news. | recording | tts |
+| `sentences/brd-eve-1.mp3` | هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ. | hunā idhāʿatu l-madīnati, wa-hādhā barnāmaju l-masāʾi: nabdaʾu bi-l-akhbāri, wa-baʿdahā niqāshun qaṣīrun ʿani l-ḥadīqati l-jadīdati | This is City Radio, and this is the evening programme: we start with the news, and after that, a short discussion about the new park. | recording | tts |
+| `sentences/brd-eve-2.mp3` | فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ. | fī l-akhbāri, fāzat madrasatu l-ḥayyi amsi bi-musābaqati l-qirāʾati fī l-madīnati | In the news, the neighbourhood school won the city's reading competition yesterday. | recording | tts |
+| `sentences/brd-eve-3.mp3` | وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ. | wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu ṭaqsun jamīlun fī ʿuṭlati nihāyati l-usbūʿi, wa-lā maṭara | In the weather, fine weather is expected at the weekend, and no rain. | recording | tts |
+| `sentences/brd-eve-4.mp3` | وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ. | wa-l-āna ilā n-niqāshi: hali l-ḥadīqatu l-jadīdatu li-l-aṭfāli faqaṭ? maʿanā laylā, wa-hiya min sukkāni l-ḥayyi | And now to the discussion: is the new park for children only? With us is Layla, one of the neighbourhood's residents. | recording | tts |
+| `sentences/brd-eve-5.mp3` | يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ. | yā laylā, mā raʾyuki? ṣaḥīḥun anna l-aṭfāla yalʿabūna fīhā kathīran, lākinnahā li-kulli n-nāsi: al-kibāru yamshūna fīhā kulla ṣabāḥin | Layla, what do you think? It is true that children play there a lot, but it is for everyone: adults walk there every morning. | recording | tts |
+| `sentences/brd-eve-6.mp3` | شُكْرًا يَا لَيْلَى. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْمَسَاءِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ. | shukran yā laylā. hādhā kullu shayʾin fī barnāmaji l-masāʾi. shukran li-stimāʿikum, wa-ilā l-liqāʾi | Thank you, Layla. That's all for the evening programme. Thank you for listening, and until next time. | recording | tts |
+| `sentences/brd-fri-1.mp3` | هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْجُمُعَةِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنْ حَلْقَةِ التَّجْوِيدِ لِلْكِبَارِ. | hunā idhāʿatu l-madīnati, wa-hādhā barnāmaju l-jumuʿati: nabdaʾu bi-l-akhbāri, wa-baʿdahā niqāshun qaṣīrun ʿan ḥalqati t-tajwīdi li-l-kibāri | This is City Radio, and this is the Friday programme: we start with the news, and after that, a short discussion about the tajwīd circle for adults. | recording | tts |
+| `sentences/brd-fri-2.mp3` | فِي الْأَخْبَارِ، بَدَأَتْ أَمْسِ حَلْقَةٌ جَدِيدَةٌ لِحِفْظِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ. | fī l-akhbāri, badaʾat amsi ḥalqatun jadīdatun li-ḥifẓi l-qurʾāni li-l-aṭfāli fī masjidi l-ḥayyi | In the news, a new circle for children to memorise the Qur'an began yesterday at the neighbourhood mosque. | recording | tts |
+| `sentences/brd-fri-3.mp3` | وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ غَدًا، وَلَا مَطَرَ. | wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu ṭaqsun jamīlun ghadan, wa-lā maṭara | In the weather, fine weather is expected tomorrow, and no rain. | recording | tts |
+| `sentences/brd-fri-4.mp3` | وَالْآنَ إِلَى النِّقَاشِ: هَلْ حَلْقَةُ التَّجْوِيدِ صَعْبَةٌ؟ مَعَنَا عُمَرُ، وَهُوَ طَالِبٌ فِي الْحَلْقَةِ. | wa-l-āna ilā n-niqāshi: hal ḥalqatu t-tajwīdi ṣaʿbatun? maʿanā ʿumaru, wa-huwa ṭālibun fī l-ḥalqati | And now to the discussion: is the tajwīd circle hard? With us is Umar, a student in the circle. | recording | tts |
+| `sentences/brd-fri-5.mp3` | يَا عُمَرُ، مَا رَأْيُكَ؟ صَحِيحٌ أَنَّ التَّجْوِيدَ صَعْبٌ، لٰكِنَّ الْمُعَلِّمَ يَشْرَحُ كُلَّ شَيْءٍ، وَالْحَلْقَةُ رَائِعَةٌ. | yā ʿumaru, mā raʾyuka? ṣaḥīḥun anna t-tajwīda ṣaʿbun, lākinna l-muʿallima yashraḥu kulla shayʾin, wa-l-ḥalqatu rāʾiʿatun | Umar, what do you think? It is true that tajwīd is hard, but the teacher explains everything, and the circle is wonderful. | recording | tts |
+| `sentences/brd-fri-6.mp3` | شُكْرًا يَا عُمَرُ. هَذَا كُلُّ شَيْءٍ فِي بَرْنَامَجِ الْجُمُعَةِ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ. | shukran yā ʿumaru. hādhā kullu shayʾin fī barnāmaji l-jumuʿati. shukran li-stimāʿikum, wa-ilā l-liqāʾi | Thank you, Umar. That's all for the Friday programme. Thank you for listening, and until next time. | recording | tts |
+| `sentences/brd-hw-1.mp3` | أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ. | ahlan bikum fī niqāshi l-yawmi: hal yajibu an yakūna wājibun fī ʿuṭlati nihāyati l-usbūʿi? maʿanā maryamu, wa-hiya muʿallimatun, wa-sāmī, wa-huwa abun li-ṭālibayni | Welcome to today's discussion: should there be homework at the weekend? With us are Maryam, a teacher, and Sami, the father of two students. | recording | tts |
+| `sentences/brd-hw-2.mp3` | يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ. | yā maryamu, mā raʾyuki? anā maʿa l-wājibi. lā shakka anna l-wājiba l-qaṣīra yusāʿidu ṭ-ṭullāba ʿalā fahmi d-darsi | Maryam, what do you think? I am for homework. There is no doubt that short homework helps students understand the lesson. | recording | tts |
+| `sentences/brd-hw-3.mp3` | وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ. | wa-anta yā sāmī, hal tuwāfiqu? lā uwāfiqu. ṣaḥīḥun anna l-wājiba muhimmun, lākinna l-ʿuṭlata li-l-ʿāʾilati wa-li-l-laʿibi | And you, Sami, do you agree? I don't agree. It is true that homework is important, but the weekend is for the family and for play. | recording | tts |
+| `sentences/brd-hw-4.mp3` | يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ. | yā maryamu, hal hunāka ḥallun? rubbamā. qad yakūnu l-ḥallu wājiban qaṣīran jiddan, fī ʿishrīna daqīqatan faqaṭ | Maryam, is there a solution? Perhaps. The solution may be very short homework, done in twenty minutes only. | recording | tts |
+| `sentences/brd-hw-5.mp3` | يَا سَامِي، هَلْ تُوَافِقُ الْآنَ؟ نَعَمْ، أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ. | yā sāmī, hal tuwāfiqu l-āna? naʿam, uwāfiqu ʿalā ʿishrīna daqīqatan bi-t-taʾkīdi. shukran lakumā, wa-shukran li-stimāʿikum | Sami, do you agree now? Yes, to twenty minutes I certainly agree. Thank you both, and thank you for listening. | recording | tts |
+| `sentences/brd-lib-1.mp3` | أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا. | ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-maktabati l-jadīdati li-l-aṭfāli. ahlan bika, wa-shukran li-annaka maʿanā | Welcome. Our guest today is the director of the new children's library. Welcome, and thank you for being with us. | recording | tts |
+| `sentences/brd-lib-2.mp3` | مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً. | matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan | When is the library open? It is open every day from nine in the morning to five in the evening. | recording | tts |
+| `sentences/brd-lib-3.mp3` | لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً. | li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan | Why a library for children? Because there are many children in the neighbourhood, and the old library is far away, so the council opened one close by. | recording | tts |
+| `sentences/brd-lib-4.mp3` | كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ. | kam ṭiflan fī l-maktabati kulla yawmin? fīhā aktharu min khamsīna ṭiflan, wa-yawma s-sabti fīhā aṭfālun aktharu bi-sababi durūsi l-qirāʾati | How many children are in the library each day? More than fifty, and on Saturday there are more, because of the reading lessons. | recording | tts |
+| `sentences/brd-lib-5.mp3` | هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ. | hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum | Is entry free? Yes, entry is free for all children. Thank you, and thank you for listening. | recording | tts |
+| `sentences/brd-mosque-1.mp3` | أَهْلًا وَسَهْلًا. نَحْنُ الْيَوْمَ فِي مَسْجِدِ الْحَيِّ، وَنَتَكَلَّمُ عَنْ ثَلَاثَةِ أَشْيَاءَ فِيهِ: الْمِئْذَنَةِ، وَالْمِحْرَابِ، وَالْمِنْبَرِ. | ahlan wa-sahlan. naḥnu l-yawma fī masjidi l-ḥayyi, wa-natakallamu ʿan thalāthati ashyāʾa fīhi: al-miʾdhanati, wa-l-miḥrābi, wa-l-minbari | Welcome. Today we are at the neighbourhood mosque, and we talk about three things in it: the minaret, the miḥrāb and the minbar. | recording | tts |
+| `sentences/brd-mosque-2.mp3` | أَوَّلًا، الْمِئْذَنَةُ طَوِيلَةٌ، وَمِنْهَا نَسْمَعُ الْأَذَانَ لِكُلِّ صَلَاةٍ. | awwalan, al-miʾdhanatu ṭawīlatun, wa-minhā nasmaʿu l-adhāna li-kulli ṣalātin | First, the minaret is tall, and from it we hear the call to prayer for every prayer. | recording | tts |
+| `sentences/brd-mosque-3.mp3` | ثَانِيًا، الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ، وَفِيهِ يَقِفُ الْإِمَامُ فِي الصَّلَاةِ. | thāniyan, al-miḥrābu fī jidāri l-qiblati, wa-fīhi yaqifu l-imāmu fī ṣ-ṣalāti | Second, the miḥrāb is in the qiblah wall, and the imam stands in it during the prayer. | recording | tts |
+| `sentences/brd-mosque-4.mp3` | ثَالِثًا، الْمِنْبَرُ بِجَانِبِ الْمِحْرَابِ، وَعَلَيْهِ يَقِفُ الْإِمَامُ فِي خُطْبَةِ الْجُمُعَةِ. | thālithan, al-minbaru bi-jānibi l-miḥrābi, wa-ʿalayhi yaqifu l-imāmu fī khuṭbati l-jumuʿati | Third, the minbar is beside the miḥrāb, and the imam stands on it for the Friday sermon. | recording | tts |
+| `sentences/brd-mosque-5.mp3` | هَذَا كُلُّ شَيْءٍ عَنْ مَسْجِدِ الْحَيِّ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ. | hādhā kullu shayʾin ʿan masjidi l-ḥayyi l-yawma. shukran li-stimāʿikum, wa-ilā l-liqāʾi fī l-barnāmaji l-qādimi | That's all about the neighbourhood mosque today. Thank you for listening, and until the next programme. | recording | tts |
+| `sentences/brd-palm-1.mp3` | أَهْلًا وَسَهْلًا. بَرْنَامَجُنَا الْيَوْمَ عَنِ النَّخْلَةِ، وَفِيهِ ثَلَاثَةُ أَسْئِلَةٍ: أَيْنَ نَجِدُهَا؟ وَمَاذَا نَأْكُلُ مِنْهَا؟ وَمَاذَا نَصْنَعُ مِنْهَا؟ | ahlan wa-sahlan. barnāmajunā l-yawma ʿani n-nakhlati, wa-fīhi thalāthatu asʾilatin: ayna najiduhā? wa-mādhā naʾkulu minhā? wa-mādhā naṣnaʿu minhā? | Welcome. Our programme today is about the date palm, and it has three questions: where do we find it? What do we eat from it? And what do we make from it? | recording | tts |
+| `sentences/brd-palm-2.mp3` | أَوَّلًا، أَيْنَ نَجِدُ النَّخْلَةَ؟ نَجِدُهَا فِي الصَّحْرَاءِ بِجَانِبِ الْمَاءِ، وَالطَّقْسُ هُنَاكَ حَارٌّ وَالشَّمْسُ كَثِيرَةٌ. | awwalan, ayna najidu n-nakhlata? najiduhā fī ṣ-ṣaḥrāʾi bi-jānibi l-māʾi, wa-ṭ-ṭaqsu hunāka ḥārrun wa-sh-shamsu kathīratun | First, where do we find the date palm? We find it in the desert, by water, where the weather is hot and there is a lot of sun. | recording | tts |
+| `sentences/brd-palm-3.mp3` | ثَانِيًا، مَاذَا نَأْكُلُ مِنَ النَّخْلَةِ؟ نَأْكُلُ التَّمْرَ. التَّمْرُ حُلْوٌ، وَيَأْكُلُهُ النَّاسُ مَعَ الْحَلِيبِ أَوْ مَعَ الْقَهْوَةِ. | thāniyan, mādhā naʾkulu mina n-nakhlati? naʾkulu t-tamra. at-tamru ḥulwun, wa-yaʾkuluhu n-nāsu maʿa l-ḥalībi aw maʿa l-qahwati | Second, what do we eat from the date palm? We eat dates. Dates are sweet, and people eat them with milk or with coffee. | recording | tts |
+| `sentences/brd-palm-4.mp3` | ثَالِثًا، مَاذَا نَصْنَعُ مِنَ النَّخْلَةِ؟ مِنْ أَوْرَاقِهَا الطَّوِيلَةِ نَصْنَعُ أَشْيَاءَ كَثِيرَةً لِلْبَيْتِ. | thālithan, mādhā naṣnaʿu mina n-nakhlati? min awrāqihā ṭ-ṭawīlati naṣnaʿu ashyāʾa kathīratan li-l-bayti | Third, what do we make from the date palm? From its long leaves we make many things for the home. | recording | tts |
+| `sentences/brd-palm-5.mp3` | هَذَا كُلُّ شَيْءٍ عَنِ النَّخْلَةِ الْيَوْمَ. شُكْرًا لِاسْتِمَاعِكُمْ، وَإِلَى اللِّقَاءِ فِي الْبَرْنَامَجِ الْقَادِمِ. | hādhā kullu shayʾin ʿani n-nakhlati l-yawma. shukran li-stimāʿikum, wa-ilā l-liqāʾi fī l-barnāmaji l-qādimi | That's all about the date palm today. Thank you for listening, and until the next programme. | recording | tts |
+| `sentences/brd-park-1.mp3` | مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. جَاءَ كَثِيرٌ مِنَ السُّكَّانِ إِلَى الْحَدِيقَةِ صَبَاحَ الْيَوْمِ. | maʿakum yūsufu, murāsilu idhāʿati l-madīnati, mina l-ḥadīqati l-jadīdati. jāʾa kathīrun mina s-sukkāni ilā l-ḥadīqati ṣabāḥa l-yawmi | With you is Yusuf, City Radio's reporter, at the new park. Many residents came to the park this morning. | recording | tts |
+| `sentences/brd-park-2.mp3` | قَالَ أَحَدُ السُّكَّانِ إِنَّ الْحَدِيقَةَ كَبِيرَةٌ وَنَظِيفَةٌ، وَإِنَّ أَطْفَالَهُ سَيَلْعَبُونَ فِيهَا كُلَّ يَوْمٍ. | qāla aḥadu s-sukkāni inna l-ḥadīqata kabīratun wa-naẓīfatun, wa-inna aṭfālahu sa-yalʿabūna fīhā kulla yawmin | One of the residents said the park is big and clean, and that his children will play there every day. | recording | tts |
+| `sentences/brd-park-3.mp3` | وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ. | wa-taqūlu muʿallimatun min madrasati l-ḥayyi inna ṭ-ṭullāba sa-yadhhabūna ilā l-ḥadīqati yawma l-khamīsi | A teacher from the neighbourhood school says the students will go to the park on Thursday. | recording | tts |
+| `sentences/brd-park-4.mp3` | وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ. | wa-aḍāfat anna l-ḥadīqata qarībatun mina l-madrasati. li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati | She added that the park is close to the school. For City Radio, Yusuf, at the new park. | recording | tts |
+| `sentences/brd-ramadan-1.mp3` | هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ. | hunā idhāʿatu l-madīnati, wa-hādhihi nashratu l-masāʾi | This is City Radio, and this is the evening news. | recording | tts |
+| `sentences/brd-ramadan-2.mp3` | أَعْلَنَتْ لَجْنَةُ رُؤْيَةِ الْهِلَالِ مَسَاءَ الْيَوْمِ أَنَّ غَدًا هُوَ أَوَّلُ أَيَّامِ شَهْرِ رَمَضَانَ. | aʿlanat lajnatu ruʾyati l-hilāli masāʾa l-yawmi anna ghadan huwa awwalu ayyāmi shahri ramaḍāna | This evening the moon-sighting committee announced that tomorrow is the first day of the month of Ramadan. | recording | tts |
+| `sentences/brd-ramadan-3.mp3` | وَسَتُقَامُ صَلَاةُ التَّرَاوِيحِ فِي الْمَسَاجِدِ اللَّيْلَةَ. | wa-sa-tuqāmu ṣalātu t-tarāwīḥi fī l-masājidi l-laylata | The tarāwīḥ prayer will be held in the mosques tonight. | recording | tts |
+| `sentences/brd-ramadan-4.mp3` | وَفِي أَخْبَارِ الْحَيِّ، تَبْدَأُ حَلْقَةُ الْقُرْآنِ لِلْأَطْفَالِ يَوْمَ السَّبْتِ بَعْدَ صَلَاةِ الْعَصْرِ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ. | wa-fī akhbāri l-ḥayyi, tabdaʾu ḥalqatu l-qurʾāni li-l-aṭfāli yawma s-sabti baʿda ṣalāti l-ʿaṣri. wa-hādhihi nihāyatu n-nashrati | In local news, the children's Qur'an circle begins on Saturday after the ʿaṣr prayer. That is the end of the news. | recording | tts |
+| `sentences/brd-tajwid-1.mp3` | مَعَكُمْ يُوسُفُ، مُرَاسِلُ إِذَاعَةِ الْمَدِينَةِ، مِنْ مَسْجِدِ الْحَيِّ. بَدَأَتْ هُنَا الْيَوْمَ حَلْقَةٌ جَدِيدَةٌ لِلتَّجْوِيدِ. | maʿakum yūsufu, murāsilu idhāʿati l-madīnati, min masjidi l-ḥayyi. badaʾat hunā l-yawma ḥalqatun jadīdatun li-t-tajwīdi | With you is Yusuf, City Radio's reporter, at the neighbourhood mosque. A new tajwīd circle began here today. | recording | tts |
+| `sentences/brd-tajwid-2.mp3` | قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْحَلْقَةَ لِلْكِبَارِ، وَإِنَّهَا تُقَامُ كُلَّ يَوْمِ سَبْتٍ بَعْدَ صَلَاةِ الْعَصْرِ. | qāla imāmu l-masjidi inna l-ḥalqata li-l-kibāri, wa-innahā tuqāmu kulla yawmi sabtin baʿda ṣalāti l-ʿaṣri | The mosque's imam said the circle is for adults, and that it is held every Saturday after the ʿaṣr prayer. | recording | tts |
+| `sentences/brd-tajwid-3.mp3` | وَتَقُولُ إِحْدَى الطَّالِبَاتِ إِنَّهَا تَقْرَأُ الْقُرْآنَ كُلَّ يَوْمٍ، لٰكِنَّهَا تُرِيدُ أَنْ تَقْرَأَهُ بِالتَّجْوِيدِ. | wa-taqūlu iḥdā ṭ-ṭālibāti innahā taqraʾu l-qurʾāna kulla yawmin, lākinnahā turīdu an taqraʾahu bi-t-tajwīdi | One of the students says she reads the Qur'an every day, but she wants to read it with tajwīd. | recording | tts |
+| `sentences/brd-tajwid-4.mp3` | وَأَضَافَتْ أَنَّ الْحَلْقَةَ مَجَّانِيَّةٌ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنْ مَسْجِدِ الْحَيِّ. | wa-aḍāfat anna l-ḥalqata majjāniyyatun. li-idhāʿati l-madīnati, yūsufu, min masjidi l-ḥayyi | She added that the circle is free. For City Radio, Yusuf, at the neighbourhood mosque. | recording | tts |
+| `sentences/brd-teach-1.mp3` | أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُعَلِّمُ حَلْقَةِ الْقُرْآنِ لِلْأَطْفَالِ فِي مَسْجِدِ الْحَيِّ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا. | ahlan wa-sahlan. ḍayfunā l-yawma muʿallimu ḥalqati l-qurʾāni li-l-aṭfāli fī masjidi l-ḥayyi. ahlan bika, wa-shukran li-annaka maʿanā | Welcome. Our guest today is the teacher of the children's Qur'an circle at the neighbourhood mosque. Welcome, and thank you for being with us. | recording | tts |
+| `sentences/brd-teach-2.mp3` | مَتَى تَكُونُ الْحَلْقَةُ؟ تَكُونُ كُلَّ يَوْمٍ بَعْدَ صَلَاةِ الْعَصْرِ، وَهِيَ سَاعَةٌ وَاحِدَةٌ. | matā takūnu l-ḥalqatu? takūnu kulla yawmin baʿda ṣalāti l-ʿaṣri, wa-hiya sāʿatun wāḥidatun | When is the circle? It is every day after the ʿaṣr prayer, and it lasts one hour. | recording | tts |
+| `sentences/brd-teach-3.mp3` | كَيْفَ يَحْفَظُ الْأَطْفَالُ؟ يَسْمَعُ كُلُّ طِفْلٍ الْقِرَاءَةَ الصَّحِيحَةَ أَوَّلًا، ثُمَّ يَقْرَأُ مَعِي، ثُمَّ يَقْرَأُ فِي الْبَيْتِ مَعَ عَائِلَتِهِ. | kayfa yaḥfaẓu l-aṭfālu? yasmaʿu kullu ṭiflin al-qirāʾata ṣ-ṣaḥīḥata awwalan, thumma yaqraʾu maʿī, thumma yaqraʾu fī l-bayti maʿa ʿāʾilatihi | How do the children memorise? Each child first hears the correct reading, then reads with me, then reads at home with his family. | recording | tts |
+| `sentences/brd-teach-4.mp3` | لِمَاذَا تَبْدَأُ الْحَلْقَةُ بِالتَّجْوِيدِ؟ لِأَنَّ الْقِرَاءَةَ الصَّحِيحَةَ مُهِمَّةٌ قَبْلَ الْحِفْظِ، لِذَلِكَ نَبْدَأُ بِهِ. | li-mādhā tabdaʾu l-ḥalqatu bi-t-tajwīdi? li-anna l-qirāʾata ṣ-ṣaḥīḥata muhimmatun qabla l-ḥifẓi, li-dhālika nabdaʾu bihi | Why does the circle begin with tajwīd? Because reading correctly matters before memorising, so we begin with it. | recording | tts |
+| `sentences/brd-teach-5.mp3` | كَمْ طَالِبًا فِي الْحَلْقَةِ؟ فِيهَا عِشْرُونَ طَالِبًا، وَبِسَبَبِ هَذَا الْعَدَدِ نُرِيدُ حَلْقَةً ثَانِيَةً. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ. | kam ṭāliban fī l-ḥalqati? fīhā ʿishrūna ṭāliban, wa-bi-sababi hādhā l-ʿadadi nurīdu ḥalqatan thāniyatan. shukran laka, wa-shukran li-stimāʿikum | How many students are in the circle? Twenty, and because of that number we want a second circle. Thank you, and thank you for listening. | recording | tts |
+| `sentences/everyday-write-msg.mp3` | أَكْتُبُ رِسَالَةً إِلَى صَدِيقِي | aktubu risālatan ilā ṣadīqī | I write a message to my friend. | recording | tts |
+| `sentences/gram-ajwaf-child.mp3` | يَنَامُ الطِّفْلُ مُبَكِّرًا | yanāmu ṭ-ṭiflu mubakkiran | The child goes to sleep early. | recording | tts |
+| `sentences/gram-ajwaf-nothing.mp3` | لَمْ يَقُلْ شَيْئًا | lam yaqul shayʾan | He did not say anything. | recording | tts |
+| `sentences/gram-alike-letter-desk.mp3` | الرِّسَالَةُ الْمَكْتُوبَةُ عَلَى الْمَكْتَبِ | ar-risālatu l-maktūbatu ʿalā l-maktabi | The written letter is on the desk. | recording | tts |
+| `sentences/gram-alike-library-office.mp3` | الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَكْتَبِ | al-maktabatu qarībatun mina l-maktabi | The library is near the office. | recording | tts |
+| `sentences/gram-alike-scholar-knowledge.mp3` | الْعَالِمُ يَطْلُبُ الْعِلْمَ | al-ʿālimu yaṭlubu l-ʿilma | The scholar seeks knowledge. | recording | tts |
+| `sentences/gram-alike-sender-brother.mp3` | الْمُرْسِلُ أَخِي | al-mursilu akhī | The sender is my brother. | recording | tts |
+| `sentences/gram-alike-world-big.mp3` | الْعَالَمُ كَبِيرٌ | al-ʿālamu kabīrun | The world is big. | recording | tts |
+| `sentences/gram-anna-heard-airport.mp3` | سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ | samiʿtu anna l-maṭāra baʿīdun | I heard that the airport is far. | recording | tts |
+| `sentences/gram-anna-heard-imam.mp3` | سَمِعْتُ أَنَّ الْإِمَامَ فِي الْمَسْجِدِ | samiʿtu anna l-imāma fī l-masjidi | I heard that the imam is in the mosque. | recording | tts |
 | `sentences/gram-anna-heard-weather.mp3` | سَمِعْتُ أَنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ | samiʿtu anna aṭ-ṭaqsa jamīlun al-yawma | I heard that the weather is beautiful today. | recording | tts |
 | `sentences/gram-annaha-heard-happy.mp3` | سَمِعْتُ أَنَّهَا سَعِيدَةٌ | samiʿtu annahā saʿīdatun | I heard that she is happy. | recording | tts |
-| `sentences/gram-count-one.mp3` | عِنْدِي كِتَابٌ وَاحِدٌ | ʿindī kitābun wāḥidun | I have one book. | recording | tts |
-| `sentences/gram-count-three.mp3` | عِنْدِي ثَلَاثَةُ كُتُبٍ | ʿindī thalāthatu kutubin | I have three books. | recording | tts |
-| `sentences/gram-count-two.mp3` | عِنْدِي كِتَابَانِ | ʿindī kitābāni | I have two books. | recording | tts |
+| `sentences/gram-annahum-mosque.mp3` | سَمِعْتُ أَنَّهُمْ فِي الْمَسْجِدِ | samiʿtu annahum fī l-masjidi | I heard that they are in the mosque. | recording | tts |
+| `sentences/gram-annahum-train.mp3` | سَمِعْتُ أَنَّهُمْ فِي الْقِطَارِ | samiʿtu annahum fī l-qiṭāri | I heard that they are on the train. | recording | tts |
+| `sentences/gram-atf-book-lesson.mp3` | قَرَأْتُ الْكِتَابَ وَالدَّرْسَ | qaraʾtu al-kitāba wa-ad-darsa | I read the book and the lesson. | recording | tts |
+| `sentences/gram-atf-father-mother.mp3` | الْأَبُ وَالْأُمُّ سَعِيدَانِ | al-abu wa-al-ummu saʿīdāni | The father and the mother are happy. | recording | tts |
+| `sentences/gram-case-diptote-jarr-def.mp3` | هَذَا بَيْتُ الْأَصْدِقَاءِ | hādhā baytu al-aṣdiqāʾi | This is the friends' house. | recording | tts |
+| `sentences/gram-case-diptote-jarr-indef.mp3` | هَذَا بَيْتُ أَصْدِقَاءَ | hādhā baytu aṣdiqāʾa | This is a friends' house. | recording | tts |
+| `sentences/gram-case-diptote-nasb.mp3` | رَأَيْتُ مَكَاتِبَ جَدِيدَةً | raʾaytu makātiba jadīdatan | I saw new offices. | recording | tts |
+| `sentences/gram-case-diptote-raf.mp3` | هَذِهِ مَكَاتِبُ جَدِيدَةٌ | hādhihi makātibu jadīdatun | These are new offices. | recording | tts |
+| `sentences/gram-case-five-nouns-jarr.mp3` | كِتَابُ أَخِي الطَّالِبِ جَدِيدٌ | kitābu akhī aṭ-ṭālibi jadīdun | The student's brother's book is new. | recording | tts |
+| `sentences/gram-case-five-nouns-nasb.mp3` | رَأَيْتُ أَبَا الطَّالِبِ | raʾaytu abā aṭ-ṭālibi | I saw the student's father. | recording | tts |
+| `sentences/gram-case-five-nouns-raf.mp3` | أَخُو الطَّالِبِ مُعَلِّمٌ | akhū aṭ-ṭālibi muʿallimun | The student's brother is a teacher. | recording | tts |
+| `sentences/gram-case-sound-fpl-nasb.mp3` | رَأَيْتُ الْمُعَلِّمَاتِ فِي الْمَدْرَسَةِ | raʾaytu al-muʿallimāti fī al-madrasati | I saw the [female] teachers at school. | recording | tts |
+| `sentences/gram-case-sound-mpl-nasb.mp3` | رَأَيْتُ الْمُعَلِّمِينَ فِي الْمَدْرَسَةِ | raʾaytu al-muʿallimīna fī al-madrasati | I saw the teachers at school. | recording | tts |
+| `sentences/gram-conditional-read.mp3` | إِنْ تَقْرَأْ تَعْلَمْ | in taqraʾ taʿlam | If you read, you will know. | recording | tts |
+| `sentences/gram-conditional-travel.mp3` | إِذَا سَافَرْتَ فَاكْتُبْ لِي | idhā sāfarta fa-ktub lī | When you travel, write to me. | recording | tts |
+| `sentences/gram-count-one.mp3` | عِنْدِي طِفْلٌ وَاحِدٌ | ʿindī ṭiflun wāḥidun | I have one child. | recording | tts |
+| `sentences/gram-count-three.mp3` | عِنْدِي ثَلَاثَةُ أَطْفَالٍ | ʿindī thalāthatu aṭfālin | I have three children. | recording | tts |
+| `sentences/gram-count-two.mp3` | عِنْدِي طِفْلَانِ | ʿindī ṭiflāni | I have two children. | recording | tts |
 | `sentences/gram-date-first.mp3` | الْأَوَّلُ مِنْ يَنَايِر | al-awwalu min yanāyir | the first of January | recording | tts |
 | `sentences/gram-date-sentence.mp3` | الْيَوْمَ هُوَ الْخَامِسُ مِنْ مَارِس | al-yawma huwa al-khāmisu min māris | Today is the fifth of March. | recording | tts |
 | `sentences/gram-date-tenth.mp3` | الْعَاشِرُ مِنْ دِيسِمْبِر | al-ʿāshiru min dīsimbir | the tenth of December | recording | tts |
 | `sentences/gram-date-third.mp3` | الثَّالِثُ مِنْ سِبْتَمْبِر | ath-thālithu min sibtambir | the third of September | recording | tts |
 | `sentences/gram-def-def.mp3` | الْبَابُ | al-bābu | the door | recording | tts |
 | `sentences/gram-def-indef.mp3` | بَابٌ | bābun | a door | recording | tts |
-| `sentences/gram-def-sentence.mp3` | الْقَلَمُ جَدِيدٌ | al-qalamu jadīdun | The pen is new. | recording | tts |
-| `sentences/gram-dem-book.mp3` | هَذَا كِتَابٌ | hādhā kitābun | This is a book. | recording | tts |
-| `sentences/gram-dem-girl.mp3` | هَذِهِ بِنْتٌ | hādhihi bintun | This is a girl. | recording | tts |
-| `sentences/gram-dem-the-house.mp3` | هَذَا الْبَيْتُ كَبِيرٌ | hādhā al-baytu kabīrun | This house is big. | recording | tts |
+| `sentences/gram-def-sentence.mp3` | الْهَاتِفُ رَخِيصٌ | al-hātifu rakhīṣun | The phone is cheap. | recording | tts |
+| `sentences/gram-dem-key.mp3` | هَذَا مِفْتَاحٌ | hādhā miftāḥun | This is a key. | recording | tts |
+| `sentences/gram-dem-station.mp3` | هَذِهِ مَحَطَّةٌ | hādhihi maḥaṭṭatun | This is a station. | recording | tts |
+| `sentences/gram-dem-the-restaurant.mp3` | هَذَا الْمَطْعَمُ نَظِيفٌ | hādhā al-maṭʿamu naẓīfun | This restaurant is clean. | recording | tts |
+| `sentences/gram-dmasdar-cooperation.mp3` | التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ | at-taʿāwunu bayna ṭ-ṭullābi jamīlun | Cooperation between the students is beautiful. | recording | tts |
+| `sentences/gram-dmasdar-istighfar.mp3` | الِاسْتِغْفَارُ عِبَادَةٌ | al-istighfāru ʿibādatun | Asking forgiveness is worship. | recording | tts |
+| `sentences/gram-dmasdar-learning-arabic.mp3` | تَعَلُّمُ الْعَرَبِيَّةِ مُهِمٌّ | taʿallumu l-ʿarabiyyati muhimmun | Learning Arabic is important. | recording | tts |
+| `sentences/gram-dmasdar-patience-faith.mp3` | الصَّبْرُ مِنَ الْإِيمَانِ | aṣ-ṣabru mina l-īmāni | Patience is part of faith. | recording | tts |
+| `sentences/gram-dmasdar-reception-desk.mp3` | مَكْتَبُ الِاسْتِقْبَالِ قَرِيبٌ مِنَ الْبَابِ | maktabu l-istiqbāli qarībun mina l-bābi | The reception desk is near the door. | recording | tts |
+| `sentences/gram-dmasdar-teaching-quran.mp3` | تَعْلِيمُ الْقُرْآنِ عِبَادَةٌ | taʿlīmu l-qurʾāni ʿibādatun | Teaching the Qur'an is worship. | recording | tts |
+| `sentences/gram-dmasdar-thanks-help.mp3` | شُكْرًا عَلَى الْمُسَاعَدَةِ | shukran ʿalā l-musāʿadati | Thank you for the help. | recording | tts |
+| `sentences/gram-dmasdar-waiting-airport.mp3` | الِانْتِظَارُ فِي الْمَطَارِ طَوِيلٌ | al-intiẓāru fī l-maṭāri ṭawīlun | The wait at the airport is long. | recording | tts |
+| `sentences/gram-dpart-door-closed.mp3` | الْبَابُ مُغْلَقٌ لٰكِنَّ النَّافِذَةَ مَفْتُوحَةٌ | al-bābu mughlaqun lākinna n-nāfidhata maftūḥatun | The door is closed, but the window is open. | recording | tts |
+| `sentences/gram-dpart-friday-blessed.mp3` | يَوْمُ الْجُمُعَةِ يَوْمٌ مُبَارَكٌ | yawmu l-jumuʿati yawmun mubārakun | Friday is a blessed day. | recording | tts |
+| `sentences/gram-dpart-listeners-many.mp3` | الْمُسْتَمِعُونَ كَثِيرُونَ | al-mustamiʿūna kathīrūna | The listeners are many. | recording | tts |
+| `sentences/gram-dpart-messenger-sent.mp3` | الرَّسُولُ مُرْسَلٌ مِنَ اللَّهِ | ar-rasūlu mursalun mina llāhi | The messenger is sent by God. | recording | tts |
+| `sentences/gram-dpart-muslims-mosque.mp3` | الْمُسْلِمُونَ فِي الْمَسْجِدِ | al-muslimūna fī l-masjidi | The Muslims are in the mosque. | recording | tts |
+| `sentences/gram-dpart-new-learner.mp3` | أَنَا مُتَعَلِّمٌ جَدِيدٌ | anā mutaʿallimun jadīdun | I am a new learner. | recording | tts |
+| `sentences/gram-dpart-quran-blessed.mp3` | الْقُرْآنُ كِتَابٌ مُبَارَكٌ | al-qurʾānu kitābun mubārakun | The Qur'an is a blessed Book. | recording | tts |
+| `sentences/gram-dpart-student-tired.mp3` | الطَّالِبُ مُتْعَبٌ بَعْدَ الِامْتِحَانِ | aṭ-ṭālibu mutʿabun baʿda l-imtiḥāni | The student is tired after the exam. | recording | tts |
+| `sentences/gram-dpart-teacher-teaches.mp3` | الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ | al-muʿallimu yuʿallimu ṭ-ṭullāba | The teacher teaches the students. | recording | tts |
+| `sentences/gram-dpart-travellers-airport.mp3` | الْمُسَافِرُونَ فِي الْمَطَارِ | al-musāfirūna fī l-maṭāri | The travellers are at the airport. | recording | tts |
+| `sentences/gram-dpart-travellers-waiting.mp3` | الْمُسَافِرُونَ الَّذِينَ يَنْتَظِرُونَ فِي الْمَطَارِ مُتْعَبُونَ، لِأَنَّ الِانْتِظَارَ طَوِيلٌ | al-musāfirūna lladhīna yantaẓirūna fī l-maṭāri mutʿabūna, li-anna l-intiẓāra ṭawīlun | The travellers who are waiting at the airport are tired, because the wait is long. | recording | tts |
+| `sentences/gram-dpart-used-car.mp3` | هَذِهِ سَيَّارَةٌ مُسْتَعْمَلَةٌ | hādhihi sayyāratun mustaʿmalatun | This is a used car. | recording | tts |
+| `sentences/gram-form10-istaghfara.mp3` | أَسْتَغْفِرُ اللهَ | astaghfiru llāha | I ask God's forgiveness. | recording | tts |
+| `sentences/gram-form10-istamala.mp3` | أَسْتَعْمِلُ الْحَاسُوبَ كُلَّ يَوْمٍ | astaʿmilu l-ḥāsūba kulla yawmin | I use the computer every day. | recording | tts |
+| `sentences/gram-form10-istaqbala.mp3` | اِسْتَقْبَلْتُ أَخِي فِي الْمَطَارِ | istaqbaltu akhī fī l-maṭāri | I welcomed my brother at the airport. | recording | tts |
 | `sentences/gram-form10-istayqaza.mp3` | اِسْتَيْقَظَ الْوَلَدُ فِي الصَّبَاحِ | istayqaẓa al-waladu fī aṣ-ṣabāḥi | The boy woke up in the morning. | recording | tts |
+| `sentences/gram-form2-allama.mp3` | عَلَّمَتْنِي أُمِّي الْقِرَاءَةَ | ʿallamatnī ummī l-qirāʾata | My mother taught me to read. | recording | tts |
+| `sentences/gram-form2-darrasa.mp3` | الْمُعَلِّمُ يُدَرِّسُ الْعَرَبِيَّةَ | al-muʿallimu yudarrisu l-ʿarabiyyata | The teacher teaches Arabic. | recording | tts |
 | `sentences/gram-form2-jarraba.mp3` | جَرَّبَ الرَّجُلُ الطَّعَامَ | jarraba ar-rajulu aṭ-ṭaʿāma | The man tried the food. | recording | tts |
+| `sentences/gram-form2-kallama.mp3` | كَلَّمْتُ صَدِيقِي بِالْهَاتِفِ | kallamtu ṣadīqī bi-l-hātifi | I spoke to my friend on the phone. | recording | tts |
+| `sentences/gram-form2-nazzala.mp3` | نَزَّلَ اللهُ الْقُرْآنَ | nazzala llāhu l-qurʾāna | God sent down the Qur'an. | recording | tts |
+| `sentences/gram-form3-baraka.mp3` | بَارَكَ اللهُ فِيكَ | bāraka llāhu fīka | May God bless you. | recording | tts |
+| `sentences/gram-form3-hajara.mp3` | هَاجَرَتْ عَائِلَتُهُ إِلَى بَلَدٍ جَدِيدٍ | hājarat ʿāʾilatuhu ilā baladin jadīdin | His family emigrated to a new country. | recording | tts |
+| `sentences/gram-form3-saada.mp3` | سَاعَدْتُ أَخِي فِي الْوَاجِبِ | sāʿadtu akhī fī l-wājibi | I helped my brother with the homework. | recording | tts |
 | `sentences/gram-form3-safara.mp3` | سَافَرَ الرَّجُلُ إِلَى الْمَدِينَةِ | sāfara ar-rajulu ilā al-madīnati | The man traveled to the city. | recording | tts |
 | `sentences/gram-form4-aghlaqa.mp3` | أَغْلَقَ الرَّجُلُ الْبَابَ | aghlaqa ar-rajulu al-bāba | The man closed the door. | recording | tts |
+| `sentences/gram-form4-akhbara.mp3` | أَخْبَرَنِي صَدِيقِي بِالْخَبَرِ | akhbaranī ṣadīqī bi-l-khabari | My friend told me the news. | recording | tts |
+| `sentences/gram-form4-anzala.mp3` | أَنْزَلَ اللهُ الْقُرْآنَ فِي رَمَضَانَ | anzala llāhu l-qurʾāna fī ramaḍāna | God sent down the Qur'an in Ramadan. | recording | tts |
+| `sentences/gram-form4-arsala.mp3` | أَرْسَلْتُ رِسَالَةً إِلَى أُمِّي | arsaltu risālatan ilā ummī | I sent a letter to my mother. | recording | tts |
+| `sentences/gram-form5-taallama.mp3` | تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ | taʿallamtu l-ʿarabiyyata fī l-madrasati | I learned Arabic at school. | recording | tts |
+| `sentences/gram-form5-tadhakkara.mp3` | تَذَكَّرْتُ اسْمَهُ | tadhakkartu smahu | I remembered his name. | recording | tts |
 | `sentences/gram-form5-takallama.mp3` | تَكَلَّمَتِ الْمَرْأَةُ بِالْعَرَبِيَّةِ | takallamati al-marʾatu bi-al-ʿarabiyyati | The woman spoke in Arabic. | recording | tts |
+| `sentences/gram-form5-tawakkala.mp3` | تَوَكَّلْتُ عَلَى اللهِ | tawakkaltu ʿalā llāhi | I put my trust in God. | recording | tts |
+| `sentences/gram-form6-taarafa.mp3` | تَعَارَفْنَا فِي الْمَسْجِدِ | taʿārafnā fī l-masjidi | We got to know each other at the mosque. | recording | tts |
+| `sentences/gram-form6-taawana.mp3` | تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ | taʿāwana ṭ-ṭullābu ʿalā l-wājibi | The students cooperated on the homework. | recording | tts |
+| `sentences/gram-form6-tabadala.mp3` | تَبَادَلْنَا الْكُتُبَ | tabādalnā l-kutuba | We exchanged books. | recording | tts |
 | `sentences/gram-form6-takataba.mp3` | تَكَاتَبَ الطَّالِبَانِ | takātaba aṭ-ṭālibāni | The two students wrote to each other. | recording | tts |
 | `sentences/gram-form7-infataha.mp3` | اِنْفَتَحَ الْبَابُ فَجْأَةً | infataḥa al-bābu fajʾatan | The door opened suddenly. | recording | tts |
+| `sentences/gram-form7-inkasara.mp3` | اِنْكَسَرَ الْقَلَمُ | inkasara l-qalamu | The pen broke. | recording | tts |
+| `sentences/gram-form7-insarafa.mp3` | اِنْصَرَفَ الطُّلَّابُ بَعْدَ الدَّرْسِ | inṣarafa ṭ-ṭullābu baʿda d-darsi | The students left after the lesson. | recording | tts |
+| `sentences/gram-form8-ihtada.mp3` | اِهْتَدَى بِالْقُرْآنِ | ihtadā bi-l-qurʾāni | He found guidance in the Qur'an. | recording | tts |
+| `sentences/gram-form8-intazara.mp3` | اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَدْرَسَةِ | intaẓartu ṣadīqī amāma l-madrasati | I waited for my friend in front of the school. | recording | tts |
 | `sentences/gram-form8-ishtara.mp3` | اِشْتَرَتِ الطَّالِبَةُ كِتَابًا | ishtarati aṭ-ṭālibatu kitāban | The student (f.) bought a book. | recording | tts |
-| `sentences/gram-gender-bint.mp3` | الْبِنْتُ كَبِيرَةٌ | al-bintu kabīratun | The girl is big. | recording | tts |
-| `sentences/gram-idafa-pen-student.mp3` | قَلَمُ الطَّالِبِ جَدِيدٌ | qalamu aṭ-ṭālibi jadīdun | The student's pen is new. | recording | tts |
-| `sentences/gram-idafa-phrase.mp3` | بَابُ الْبَيْتِ | bābu al-bayti | the door of the house | recording | tts |
-| `sentences/gram-idafa-sentence.mp3` | بَيْتُ الرَّجُلِ كَبِيرٌ | baytu ar-rajuli kabīrun | The man's house is big. | recording | tts |
+| `sentences/gram-form8-istamaa.mp3` | اِسْتَمَعْتُ إِلَى الْمُعَلِّمِ | istamaʿtu ilā l-muʿallimi | I listened to the teacher. | recording | tts |
+| `sentences/gram-gender-company.mp3` | الشَّرِكَةُ كَبِيرَةٌ | ash-sharikatu kabīratun | The company is big. | recording | tts |
+| `sentences/gram-hal-jaa-hazin.mp3` | جَاءَ الطَّالِبُ حَزِينًا | jāʾa aṭ-ṭālibu ḥazīnan | The student came sad. | recording | tts |
+| `sentences/gram-hal-rajaa-saeed.mp3` | رَجَعَ الرَّجُلُ سَعِيدًا | rajaʿa ar-rajulu saʿīdan | The man returned happy. | recording | tts |
+| `sentences/gram-idafa-doctor-phone.mp3` | هَاتِفُ الطَّبِيبِ جَدِيدٌ | hātifu aṭ-ṭabībi jadīdun | The doctor's phone is new. | recording | tts |
+| `sentences/gram-idafa-phrase.mp3` | مِفْتَاحُ السَّيَّارَةِ | miftāḥu as-sayyārati | the car key | recording | tts |
+| `sentences/gram-idafa-sentence.mp3` | مَكْتَبُ الرَّجُلِ كَبِيرٌ | maktabu ar-rajuli kabīrun | The man's office is big. | recording | tts |
+| `sentences/gram-inna-arabic-language.mp3` | إِنَّ الْعَرَبِيَّةَ لُغَةٌ جَمِيلَةٌ | inna l-ʿarabiyyata lughatun jamīlatun | Arabic is truly a beautiful language. | recording | tts |
+| `sentences/gram-inna-our-mosque.mp3` | إِنَّ مَسْجِدَنَا جَمِيلٌ | inna masjidanā jamīlun | Our mosque is truly beautiful. | recording | tts |
+| `sentences/gram-inna-said-exam.mp3` | قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ | qāla l-muʿallimu inna l-imtiḥāna sahlun | The teacher said that the exam is easy. | recording | tts |
+| `sentences/gram-inna-said-imam-lesson.mp3` | قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ | qāla l-imāmu inna d-darsa baʿda ṣ-ṣalāti | The imam said that the lesson is after the prayer. | recording | tts |
 | `sentences/gram-inna-weather.mp3` | إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ | inna aṭ-ṭaqsa jamīlun al-yawma | Indeed the weather is beautiful today. | recording | tts |
 | `sentences/gram-innahu-happy.mp3` | إِنَّهُ سَعِيدٌ | innahu saʿīdun | Indeed he is happy. | recording | tts |
+| `sentences/gram-innana-airport.mp3` | إِنَّنَا فِي الْمَطَارِ | innanā fī l-maṭāri | We are at the airport. | recording | tts |
+| `sentences/gram-inni-told-doctor.mp3` | قُلْتُ لِلطَّبِيبِ إِنِّي مُتْعَبٌ | qultu li-ṭ-ṭabībi innī mutʿabun | I told the doctor that I'm tired. | recording | tts |
+| `sentences/gram-kaanna-city-village.mp3` | كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ | ka-anna l-madīnata qaryatun ṣaghīratun | It's as if the city were a small village. | recording | tts |
 | `sentences/gram-kaanna-cold-weather.mp3` | كَأَنَّ الطَّقْسَ بَارِدٌ الْيَوْمَ | kaʾanna aṭ-ṭaqsa bāridun al-yawma | It's as if the weather is cold today. | recording | tts |
-| `sentences/gram-kana-1sg.mp3` | كُنْتُ فِي الْبَيْتِ | kuntu fī al-bayti | I was at home. | recording | tts |
-| `sentences/gram-kana-fem.mp3` | كَانَتِ الْمَرْأَةُ كَبِيرَةً | kānati al-marʾatu kabīratan | The woman was old. | recording | tts |
-| `sentences/gram-kana-house.mp3` | كَانَ الْبَيْتُ كَبِيرًا | kāna al-baytu kabīran | The house was big. | recording | tts |
+| `sentences/gram-kaanna-mosque-home.mp3` | كَأَنَّ الْمَسْجِدَ بَيْتُنَا | ka-anna l-masjida baytunā | It's as if the mosque were our home. | recording | tts |
+| `sentences/gram-kaannaka-home.mp3` | كَأَنَّكَ فِي بَيْتِكَ | ka-annaka fī baytika | Make yourself at home. (literally: as if you were in your own house) | recording | tts |
+| `sentences/gram-kana-1sg.mp3` | كُنْتُ فِي الْمَطَارِ | kuntu fī al-maṭāri | I was at the airport. | recording | tts |
+| `sentences/gram-kana-fem.mp3` | كَانَتِ الْقَهْوَةُ لَذِيذَةً | kānati al-qahwatu ladhīdhatan | The coffee was delicious. | recording | tts |
+| `sentences/gram-kana-train.mp3` | كَانَ الْقِطَارُ مُتَأَخِّرًا | kāna al-qiṭāru mutaʾakhkhiran | The train was late. | recording | tts |
 | `sentences/gram-laalla-beautiful-tomorrow.mp3` | لَعَلَّ الطَّقْسَ جَمِيلٌ غَدًا | laʿalla aṭ-ṭaqsa jamīlun ghadan | Perhaps the weather will be beautiful tomorrow. | recording | tts |
+| `sentences/gram-laalla-imam-mosque.mp3` | لَعَلَّ الْإِمَامَ فِي الْمَسْجِدِ | laʿalla l-imāma fī l-masjidi | Perhaps the imam is in the mosque. | recording | tts |
+| `sentences/gram-laalla-most-students.mp3` | لَعَلَّ أَكْثَرَ الطُّلَّابِ فِي الْمَكْتَبَةِ | laʿalla akthara ṭ-ṭullābi fī l-maktabati | Perhaps most of the students are in the library. | recording | tts |
+| `sentences/gram-laalla-train-near.mp3` | لَعَلَّ الْقِطَارَ قَرِيبٌ | laʿalla l-qiṭāra qarībun | Perhaps the train is near. | recording | tts |
+| `sentences/gram-laallahum-mosque.mp3` | لَعَلَّهُمْ فِي الْمَسْجِدِ | laʿallahum fī l-masjidi | Perhaps they are in the mosque. | recording | tts |
+| `sentences/gram-laallakum-tired.mp3` | لَعَلَّكُمْ مُتْعَبُونَ | laʿallakum mutʿabūna | Perhaps you are tired. (to several people) | recording | tts |
 | `sentences/gram-lakinna-house-garden.mp3` | الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ | al-baytu kabīrun lākinna al-ḥadīqata ṣaghīratun | The house is big, but the garden is small. | recording | tts |
+| `sentences/gram-lakinna-house-kitchen.mp3` | الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ | al-baytu qadīmun lākinna l-maṭbakha jadīdun | The house is old, but the kitchen is new. | recording | tts |
+| `sentences/gram-lakinna-mosque-niche.mp3` | الْمَسْجِدُ قَدِيمٌ لٰكِنَّ الْمِحْرَابَ جَدِيدٌ | al-masjidu qadīmun lākinna l-miḥrāba jadīdun | The mosque is old, but the prayer niche is new. | recording | tts |
+| `sentences/gram-layta-exam-easy.mp3` | لَيْتَ الِامْتِحَانَ سَهْلٌ | layta l-imtiḥāna sahlun | If only the exam were easy. | recording | tts |
+| `sentences/gram-layta-imam-with-us.mp3` | لَيْتَ الْإِمَامَ مَعَنَا | layta l-imāma maʿanā | If only the imam were with us. | recording | tts |
+| `sentences/gram-layta-mosque-near.mp3` | لَيْتَ الْمَسْجِدَ قَرِيبٌ | layta l-masjida qarībun | If only the mosque were near. | recording | tts |
 | `sentences/gram-layta-warm-weather.mp3` | لَيْتَ الطَّقْسَ دَافِئٌ | layta aṭ-ṭaqsa dāfiʾun | Would that the weather were warm. | recording | tts |
+| `sentences/gram-laytani-home.mp3` | لَيْتَنِي فِي الْبَيْتِ الْآنَ | laytanī fī l-bayti l-āna | If only I were at home now. | recording | tts |
+| `sentences/gram-lianna-believer-mosque.mp3` | الْمُؤْمِنُ سَعِيدٌ لِأَنَّ الْمَسْجِدَ قَرِيبٌ | al-muʾminu saʿīdun li-anna l-masjida qarībun | The believer is happy because the mosque is near. | recording | tts |
+| `sentences/gram-lianna-family-home.mp3` | أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ | abī saʿīdun li-anna l-ʿāʾilata fī l-bayti | My father is happy because the family is at home. | recording | tts |
 | `sentences/gram-lianna-happy-warm.mp3` | هِيَ سَعِيدَةٌ لِأَنَّ الطَّقْسَ دَافِئٌ | hiya saʿīdatun liʾanna aṭ-ṭaqsa dāfiʾun | She is happy because the weather is warm. | recording | tts |
 | `sentences/gram-liannahu-happy-home.mp3` | هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ | huwa saʿīdun liʾannahu fī al-bayti | He is happy because he is at home. | recording | tts |
+| `sentences/gram-lookalike-heard-lesson-prayer.mp3` | سَمِعْتُ أَنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ | samiʿtu anna d-darsa baʿda ṣ-ṣalāti | I heard that the lesson is after the prayer. | recording | tts |
+| `sentences/gram-lookalike-inna-lesson.mp3` | إِنَّ الدَّرْسَ سَهْلٌ | inna d-darsa sahlun | The lesson is truly easy. | recording | tts |
+| `sentences/gram-lookalike-kana-lesson.mp3` | كَانَ الدَّرْسُ سَهْلًا | kāna d-darsu sahlan | The lesson was easy. | recording | tts |
+| `sentences/gram-lookalike-lakin-light.mp3` | الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخُهُ جَدِيدٌ | al-baytu qadīmun lākin maṭbakhuhu jadīdun | The house is old, but its kitchen is new. | recording | tts |
+| `sentences/gram-lookalike-lakinna-heavy.mp3` | الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ | al-baytu qadīmun lākinna maṭbakhahu jadīdun | The house is old, but its kitchen is new. | recording | tts |
+| `sentences/gram-lookalike-said-food.mp3` | قَالَتْ أُمِّي إِنَّ الطَّعَامَ لَذِيذٌ | qālat ummī inna ṭ-ṭaʿāma ladhīdhun | My mother said that the food is delicious. | recording | tts |
+| `sentences/gram-lookalike-understood-lesson.mp3` | فَهِمْتُ أَنَّ الدَّرْسَ سَهْلٌ | fahimtu anna d-darsa sahlun | I understood that the lesson is easy. | recording | tts |
+| `sentences/gram-maful-fihi-laylan.mp3` | دَرَسَ الطَّالِبُ لَيْلًا | darasa aṭ-ṭālibu laylan | The student studied at night. | recording | tts |
+| `sentences/gram-maful-fihi-sabahan.mp3` | سَافَرْتُ صَبَاحًا | sāfartu ṣabāḥan | I traveled in the morning. | recording | tts |
+| `sentences/gram-maful-lahu-door.mp3` | أَغْلَقَتِ الْمَرْأَةُ الْبَابَ خَوْفًا مِنَ الرِّيحِ | aghlaqati al-marʾatu al-bāba khawfan mina ar-rīḥi | The woman closed the door out of fear of the wind. | recording | tts |
+| `sentences/gram-maful-lahu-window.mp3` | أَغْلَقَ الرَّجُلُ النَّافِذَةَ خَوْفًا مِنَ الرِّيحِ | aghlaqa ar-rajulu an-nāfidhata khawfan mina ar-rīḥi | The man closed the window out of fear of the wind. | recording | tts |
+| `sentences/gram-maful-maahu-ibnahu.mp3` | جَلَسَ الرَّجُلُ وَابْنَهُ | jalasa ar-rajulu wa-ibnahu | The man sat along with his son. | recording | tts |
+| `sentences/gram-maful-maahu-sadiqan.mp3` | سَافَرْتُ وَصَدِيقًا | sāfartu wa-ṣadīqan | I traveled along with a friend. | recording | tts |
+| `sentences/gram-maful-mutlaq-good-work.mp3` | عَمِلَ الرَّجُلُ عَمَلًا جَيِّدًا | ʿamila ar-rajulu ʿamalan jayyidan | The man did good work. | recording | tts |
+| `sentences/gram-maful-mutlaq-important-work.mp3` | عَمِلَتِ الْمُعَلِّمَةُ عَمَلًا مُهِمًّا | ʿamilati al-muʿallimatu ʿamalan muhimman | The teacher did important work. | recording | tts |
+| `sentences/gram-masdar-dhikr-worship.mp3` | ذِكْرُ اللَّهِ عِبَادَةٌ | dhikru llāhi ʿibādatun | The remembrance of God is worship. | recording | tts |
+| `sentences/gram-masdar-go-village.mp3` | أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ | urīdu dh-dhahāba ilā l-qaryati | I want to go to the village. | recording | tts |
+| `sentences/gram-masdar-praise-gratitude.mp3` | الْحَمْدُ وَالشُّكْرُ لِلَّهِ | al-ḥamdu wa-sh-shukru li-llāhi | Praise and gratitude belong to God. | recording | tts |
+| `sentences/gram-masdar-reading-quran.mp3` | قِرَاءَةُ الْقُرْآنِ عِبَادَةٌ | qirāʾatu l-qurʾāni ʿibādatun | Reading the Qur'an is worship. | recording | tts |
+| `sentences/gram-masdar-seeking-knowledge.mp3` | طَلَبُ الْعِلْمِ مُهِمٌّ | ṭalabu l-ʿilmi muhimmun | Seeking knowledge is important. | recording | tts |
+| `sentences/gram-masdar-sleep-exam.mp3` | النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ | an-nawmu qabla l-imtiḥāni muhimmun | Sleep before the exam is important. | recording | tts |
+| `sentences/gram-masdar-study-arabic.mp3` | دِرَاسَةُ الْعَرَبِيَّةِ جَمِيلَةٌ | dirāsatu l-ʿarabiyyati jamīlatun | Studying Arabic is beautiful. | recording | tts |
+| `sentences/gram-mithal-book.mp3` | لَمْ يَجِدْ كِتَابَهُ | lam yajid kitābahu | He did not find his book. | recording | tts |
+| `sentences/gram-mithal-train.mp3` | يَصِلُ الْقِطَارُ صَبَاحًا | yaṣilu l-qiṭāru ṣabāḥan | The train arrives in the morning. | recording | tts |
+| `sentences/gram-mood-juss-lam.mp3` | هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ | huwa lam yadhhab ilā al-madrasati | He did not go to school. | recording | tts |
+| `sentences/gram-mood-subj-an.mp3` | هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ | huwa yurīdu an yadhhaba ilā al-madrasati | He wants to go to school. | recording | tts |
+| `sentences/gram-mood-subj-lan.mp3` | هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ | huwa lan yadhhaba ilā al-madrasati | He will never go to school. | recording | tts |
+| `sentences/gram-naat-big-house.mp3` | الْبَيْتُ الْكَبِيرُ جَمِيلٌ | al-baytu al-kabīru jamīlun | The big house is beautiful. | recording | tts |
+| `sentences/gram-naat-tall-man.mp3` | رَأَيْتُ الرَّجُلَ الطَّوِيلَ | raʾaytu ar-rajula aṭ-ṭawīla | I saw the tall man. | recording | tts |
+| `sentences/gram-naqis-school.mp3` | لَمْ يَمْشِ إِلَى الْمَدْرَسَةِ | lam yamshi ilā l-madrasati | He did not walk to school. | recording | tts |
+| `sentences/gram-naqis-work.mp3` | يَمْشِي إِلَى الْعَمَلِ كُلَّ يَوْمٍ | yamshī ilā l-ʿamali kulla yawmin | He walks to work every day. | recording | tts |
 | `sentences/gram-neg-no-water.mp3` | لَا مَاءَ فِي الْحَقِيبَةِ | lā māʾa fī al-ḥaqībati | There is no water in the bag. | recording | tts |
-| `sentences/gram-neg-not-big.mp3` | لَيْسَ الْبَيْتُ كَبِيرًا | laysa al-baytu kabīran | The house is not big. | recording | tts |
-| `sentences/gram-neg-not-book.mp3` | هَذَا لَيْسَ كِتَابًا | hādhā laysa kitāban | This is not a book. | recording | tts |
+| `sentences/gram-neg-not-bank.mp3` | هَذَا لَيْسَ بَنْكًا | hādhā laysa bankan | This is not a bank. | recording | tts |
+| `sentences/gram-neg-not-far.mp3` | لَيْسَ الْمَطَارُ بَعِيدًا | laysa al-maṭāru baʿīdan | The airport is not far. | recording | tts |
+| `sentences/gram-nominal-employee.mp3` | الْمُوَظَّفُ فِي الْمَكْتَبِ | al-muwaẓẓafu fī al-maktabi | The employee is in the office. | recording | tts |
 | `sentences/gram-nominal-father.mp3` | الْأَبُ سَعِيدٌ | al-abu saʿīdun | The father is happy. | recording | tts |
 | `sentences/gram-nominal-mother.mp3` | الْأُمُّ سَعِيدَةٌ | al-ummu saʿīdatun | The mother is happy. | recording | tts |
-| `sentences/gram-nominal-teacher.mp3` | الْمُعَلِّمُ فِي الْمَدْرَسَةِ | al-muʿallimu fī al-madrasati | The teacher is in the school. | recording | tts |
-| `sentences/gram-num-100.mp3` | عِنْدِي مِائَةُ كِتَابٍ | ʿindī miʾatu kitābin | I have a hundred books. | recording | tts |
-| `sentences/gram-num-11f.mp3` | عِنْدِي إِحْدَى عَشْرَةَ طَالِبَةً | ʿindī iḥdā ʿashrata ṭālibatan | I have eleven female students. | recording | tts |
-| `sentences/gram-num-11m.mp3` | عِنْدِي أَحَدَ عَشَرَ كِتَابًا | ʿindī aḥada ʿashara kitāban | I have eleven books. | recording | tts |
-| `sentences/gram-num-15f.mp3` | عِنْدِي خَمْسَ عَشْرَةَ طَالِبَةً | ʿindī khamsa ʿashrata ṭālibatan | I have fifteen female students. | recording | tts |
-| `sentences/gram-num-15m.mp3` | عِنْدِي خَمْسَةَ عَشَرَ كِتَابًا | ʿindī khamsata ʿashara kitāban | I have fifteen books. | recording | tts |
-| `sentences/gram-num-20.mp3` | عِنْدِي عِشْرُونَ كِتَابًا | ʿindī ʿishrūna kitāban | I have twenty books. | recording | tts |
-| `sentences/gram-num-21.mp3` | عِنْدِي وَاحِدٌ وَعِشْرُونَ كِتَابًا | ʿindī wāḥidun wa-ʿishrūna kitāban | I have twenty-one books. | recording | tts |
-| `sentences/gram-number-broken-pl.mp3` | الْكُتُبُ جَمِيلَةٌ | al-kutubu jamīlatun | The books are beautiful. | recording | tts |
-| `sentences/gram-number-dual.mp3` | الْكِتَابَانِ جَدِيدَانِ | al-kitābāni jadīdāni | The two books are new. | recording | tts |
-| `sentences/gram-number-sound-pl.mp3` | هُمْ مُعَلِّمُونَ | hum muʿallimūna | They are teachers. | recording | tts |
-| `sentences/gram-past-1sg.mp3` | أَنَا قَرَأْتُ الْكِتَابَ | anā qaraʾtu al-kitāba | I read the book. | recording | tts |
-| `sentences/gram-past-2sg-f.mp3` | أَنْتِ ذَهَبْتِ إِلَى الْبَيْتِ | anti dhahabti ilā al-bayti | You (f.) went home. | recording | tts |
-| `sentences/gram-past-vso.mp3` | ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ | dhahaba ar-rajulu ilā al-madrasati | The man went to school. | recording | tts |
+| `sentences/gram-num-100.mp3` | عِنْدِي مِائَةُ رِسَالَةٍ | ʿindī miʾatu risālatin | I have a hundred messages. | recording | tts |
+| `sentences/gram-num-11f.mp3` | عِنْدِي إِحْدَى عَشْرَةَ رِسَالَةً | ʿindī iḥdā ʿashrata risālatan | I have eleven messages. | recording | tts |
+| `sentences/gram-num-11m.mp3` | عِنْدِي أَحَدَ عَشَرَ زَمِيلًا | ʿindī aḥada ʿashara zamīlan | I have eleven colleagues. | recording | tts |
+| `sentences/gram-num-15f.mp3` | عِنْدِي خَمْسَ عَشْرَةَ رِسَالَةً | ʿindī khamsa ʿashrata risālatan | I have fifteen messages. | recording | tts |
+| `sentences/gram-num-15m.mp3` | عِنْدِي خَمْسَةَ عَشَرَ زَمِيلًا | ʿindī khamsata ʿashara zamīlan | I have fifteen colleagues. | recording | tts |
+| `sentences/gram-num-20.mp3` | عِنْدِي عِشْرُونَ زَمِيلًا | ʿindī ʿishrūna zamīlan | I have twenty colleagues. | recording | tts |
+| `sentences/gram-num-21.mp3` | عِنْدِي وَاحِدٌ وَعِشْرُونَ زَمِيلًا | ʿindī wāḥidun wa-ʿishrūna zamīlan | I have twenty-one colleagues. | recording | tts |
+| `sentences/gram-number-broken-pl.mp3` | الْأَسْوَاقُ قَرِيبَةٌ | al-aswāqu qarībatun | The markets are near. | recording | tts |
+| `sentences/gram-number-dual.mp3` | الْقِطَارَانِ جَدِيدَانِ | al-qiṭārāni jadīdāni | The two trains are new. | recording | tts |
+| `sentences/gram-number-sound-pl.mp3` | هُمْ مُهَنْدِسُونَ | hum muhandisūna | They are engineers. | recording | tts |
+| `sentences/gram-participle-brother-hafiz.mp3` | أَخِي حَافِظٌ لِلْقُرْآنِ | akhī ḥāfiẓun li-l-qurʾāni | My brother knows the Qur'an by heart. | recording | tts |
+| `sentences/gram-participle-letter-written.mp3` | الرِّسَالَةُ مَكْتُوبَةٌ بِالْعَرَبِيَّةِ | ar-risālatu maktūbatun bi-l-ʿarabiyyati | The letter is written in Arabic. | recording | tts |
+| `sentences/gram-participle-library-open.mp3` | الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ | al-maktabatu maftūḥatun l-yawma | The library is open today. | recording | tts |
+| `sentences/gram-participle-mother-patient.mp3` | أُمِّي صَابِرَةٌ | ummī ṣābiratun | My mother is patient. | recording | tts |
+| `sentences/gram-participle-reciter-sitting.mp3` | الْقَارِئُ جَالِسٌ فِي الْمَسْجِدِ | al-qāriʾu jālisun fī l-masjidi | The reciter is sitting in the mosque. | recording | tts |
+| `sentences/gram-participle-resident-doctor.mp3` | السَّاكِنُ فِي هَذَا الْبَيْتِ طَبِيبٌ | as-sākinu fī hādhā l-bayti ṭabībun | The one living in this house is a doctor. | recording | tts |
+| `sentences/gram-participle-students-going.mp3` | الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ | aṭ-ṭullābu dhāhibūna ilā l-madrasati | The students are going to school. | recording | tts |
+| `sentences/gram-participle-writer-known.mp3` | هَذَا الْكَاتِبُ مَعْرُوفٌ | hādhā l-kātibu maʿrūfun | This writer is well known. | recording | tts |
+| `sentences/gram-passive-door.mp3` | فُتِحَ الْبَابُ | futiḥa l-bābu | The door was opened. | recording | tts |
+| `sentences/gram-passive-letter.mp3` | كُتِبَتِ الرِّسَالَةُ | kutibati r-risālatu | The letter was written. | recording | tts |
+| `sentences/gram-past-1sg.mp3` | أَنَا قَرَأْتُ الرِّسَالَةَ | anā qaraʾtu ar-risālata | I read the message. | recording | tts |
+| `sentences/gram-past-2sg-f.mp3` | أَنْتِ ذَهَبْتِ إِلَى السُّوقِ | anti dhahabti ilā as-sūqi | You (f.) went to the market. | recording | tts |
+| `sentences/gram-past-vso.mp3` | ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ | dhahaba ar-rajulu ilā al-ʿamali | The man went to work. | recording | tts |
 | `sentences/gram-poss-her-bag.mp3` | حَقِيبَتُهَا جَمِيلَةٌ | ḥaqībatuhā jamīlatun | Her bag is beautiful. | recording | tts |
-| `sentences/gram-poss-my-book.mp3` | كِتَابِي جَدِيدٌ | kitābī jadīdun | My book is new. | recording | tts |
-| `sentences/gram-poss-our-house.mp3` | بَيْتُنَا كَبِيرٌ | baytunā kabīrun | Our house is big. | recording | tts |
-| `sentences/gram-poss-their-school.mp3` | مَدْرَسَتُهُمْ قَرِيبَةٌ | madrasatuhum qarībatun | Their school is near. | recording | tts |
-| `sentences/gram-poss-your-book-pl.mp3` | أَيْنَ كِتَابُكُمْ؟ | ayna kitābukum? | Where is your book? | recording | tts |
-| `sentences/gram-poss-your-house.mp3` | بَيْتُكَ كَبِيرٌ | baytuka kabīrun | Your house is big. | recording | tts |
+| `sentences/gram-poss-my-computer.mp3` | حَاسُوبِي قَدِيمٌ | ḥāsūbī qadīmun | My computer is old. | recording | tts |
+| `sentences/gram-poss-our-car.mp3` | سَيَّارَتُنَا جَدِيدَةٌ | sayyāratunā jadīdatun | Our car is new. | recording | tts |
+| `sentences/gram-poss-our-company.mp3` | شَرِكَتُنَا صَغِيرَةٌ | sharikatunā ṣaghīratun | Our company is small. | recording | tts |
+| `sentences/gram-poss-our-mosque.mp3` | مَسْجِدُنَا قَرِيبٌ | masjidunā qarībun | Our mosque is near. | recording | tts |
+| `sentences/gram-poss-our-religion.mp3` | دِينُنَا الْإِسْلَامُ | dīnunā l-islāmu | Our religion is Islam. | recording | tts |
+| `sentences/gram-poss-their-doctor.mp3` | طَبِيبُهُمْ فِي الْمُسْتَشْفَى | ṭabībuhum fī l-mustashfā | Their doctor is at the hospital. | recording | tts |
+| `sentences/gram-poss-their-imam.mp3` | إِمَامُهُمْ فِي الْمِحْرَابِ | imāmuhum fī l-miḥrābi | Their imam is in the prayer niche. | recording | tts |
+| `sentences/gram-poss-their-office.mp3` | مَكْتَبُهُمْ قَرِيبٌ | maktabuhum qarībun | Their office is near. | recording | tts |
+| `sentences/gram-poss-your-hotel-pl.mp3` | أَيْنَ فُنْدُقُكُمْ؟ | ayna funduqukum? | Where is your hotel? | recording | tts |
+| `sentences/gram-poss-your-mushaf.mp3` | أَيْنَ مُصْحَفُكُمْ؟ | ayna muṣḥafukum? | Where is your copy of the Qur'an? (to several people) | recording | tts |
+| `sentences/gram-poss-your-office.mp3` | مَكْتَبُكَ قَرِيبٌ | maktabuka qarībun | Your office is near. | recording | tts |
 | `sentences/gram-prep-from-city.mp3` | هُوَ مِنَ الْمَدِينَةِ | huwa mina al-madīnati | He is from the city. | recording | tts |
-| `sentences/gram-prep-in-bag.mp3` | الْكِتَابُ فِي الْحَقِيبَةِ | al-kitābu fī al-ḥaqībati | The book is in the bag. | recording | tts |
-| `sentences/gram-prep-on-table.mp3` | الْقَلَمُ عَلَى الطَّاوِلَةِ | al-qalamu ʿalā aṭ-ṭāwilati | The pen is on the table. | recording | tts |
-| `sentences/gram-price-hundred.mp3` | هَذِهِ السَّاعَةُ بِمِائَةِ رِيَالٍ | hādhihi as-sāʿatu bi-miʾati riyālin | This watch is for a hundred riyals. | recording | tts |
-| `sentences/gram-price-ten.mp3` | هَذَا الْكِتَابُ بِعَشَرَةِ دُولَارَاتٍ | hādhā al-kitābu bi-ʿasharati dūlārātin | This book is for ten dollars. | recording | tts |
-| `sentences/gram-price-twenty.mp3` | هَذَا الْقَلَمُ بِعِشْرِينَ دِينَارًا | hādhā al-qalamu bi-ʿishrīna dīnāran | This pen is for twenty dinars. | recording | tts |
+| `sentences/gram-prep-in-bag.mp3` | التَّذْكِرَةُ فِي الْحَقِيبَةِ | at-tadhkiratu fī al-ḥaqībati | The ticket is in the bag. | recording | tts |
+| `sentences/gram-prep-on-table.mp3` | الدَّوَاءُ عَلَى الطَّاوِلَةِ | ad-dawāʾu ʿalā aṭ-ṭāwilati | The medicine is on the table. | recording | tts |
+| `sentences/gram-price-hundred.mp3` | هَذِهِ السَّاعَةُ بِمِائَةِ رِيَالٍ | hādhihi as-sāʿatu bi-miʾati riyālin | This watch costs a hundred riyals. | recording | tts |
+| `sentences/gram-price-ten.mp3` | هَذَا الدَّوَاءُ بِعَشَرَةِ دُولَارَاتٍ | hādhā ad-dawāʾu bi-ʿasharati dūlārātin | This medicine costs ten dollars. | recording | tts |
+| `sentences/gram-price-twenty.mp3` | هَذِهِ التَّذْكِرَةُ بِعِشْرِينَ دِينَارًا | hādhihi at-tadhkiratu bi-ʿishrīna dīnāran | This ticket costs twenty dinars. | recording | tts |
+| `sentences/gram-relclause-alone-sister.mp3` | الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي | allatī tatakallamu l-āna ukhtī | The one who is speaking now is my sister. | recording | tts |
+| `sentences/gram-relclause-believer.mp3` | الْمُؤْمِنُ الَّذِي يُصَلِّي فِي الْمَسْجِدِ سَعِيدٌ | al-muʾminu alladhī yuṣallī fī l-masjidi saʿīdun | The believer who prays in the mosque is happy. | recording | tts |
+| `sentences/gram-relclause-indef-friend.mp3` | عِنْدِي صَدِيقٌ يَسْكُنُ فِي الْمَدِينَةِ | ʿindī ṣadīqun yaskunu fī l-madīnati | I have a friend who lives in the city. | recording | tts |
 | `sentences/gram-relclause-indefinite.mp3` | رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ | raʾaytu ṭāliban yadrusu al-ʿarabiyyata | I saw a student who studies Arabic. | recording | tts |
 | `sentences/gram-relclause-istayqaza.mp3` | هَذَا هُوَ الْوَلَدُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ | hādhā huwa al-waladu alladhī istayqaẓa fī aṣ-ṣabāḥi | This is the boy who woke up in the morning. | recording | tts |
+| `sentences/gram-relclause-mosque.mp3` | الْمَسْجِدُ الَّذِي فِي قَرْيَتِنَا قَدِيمٌ | al-masjidu alladhī fī qaryatinā qadīmun | The mosque in our village is old. | recording | tts |
+| `sentences/gram-relclause-neighbour.mp3` | الْجَارَةُ الَّتِي تَسْكُنُ فِي شَارِعِنَا طَبِيبَةٌ | al-jāratu allatī taskunu fī shāriʿinā ṭabībatun | The neighbour who lives on our street is a doctor. | recording | tts |
 | `sentences/gram-relclause-obj-book.mp3` | الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ | al-kitābu alladhī qaraʾtuhu jamīlun | The book that I read is beautiful. | recording | tts |
+| `sentences/gram-relclause-obj-books.mp3` | الْكُتُبُ الَّتِي قَرَأْتُهَا جَمِيلَةٌ | al-kutubu allatī qaraʾtuhā jamīlatun | The books I read are beautiful. | recording | tts |
+| `sentences/gram-relclause-obj-car.mp3` | السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي كَبِيرَةٌ | as-sayyāratu allatī shtarāhā abī kabīratun | The car my father bought is big. | recording | tts |
+| `sentences/gram-relclause-obj-verse.mp3` | الْآيَةُ الَّتِي قَرَأْتُهَا جَمِيلَةٌ | al-āyatu allatī qaraʾtuhā jamīlatun | The verse I read is beautiful. | recording | tts |
 | `sentences/gram-relclause-obj-woman.mp3` | الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ | al-marʾatu allatī raʾaytuhā saʿīdatun | The woman that I saw is happy. | recording | tts |
+| `sentences/gram-relclause-pl-believers.mp3` | الْمُؤْمِنُونَ الَّذِينَ فِي الْمَسْجِدِ يُصَلُّونَ | al-muʾminūna alladhīna fī l-masjidi yuṣallūna | The believers who are in the mosque are praying. | recording | tts |
+| `sentences/gram-relclause-pl-mothers.mp3` | الْأُمَّهَاتُ اللَّاتِي فِي الْحَدِيقَةِ سَعِيدَاتٌ | al-ummahātu allātī fī l-ḥadīqati saʿīdātun | The mothers in the garden are happy. | recording | tts |
+| `sentences/gram-relclause-pl-students.mp3` | الطُّلَّابُ الَّذِينَ رَجَعُوا مِنَ الْمَدْرَسَةِ مُتْعَبُونَ | aṭ-ṭullābu alladhīna rajaʿū mina l-madrasati mutʿabūna | The students who came back from school are tired. | recording | tts |
 | `sentences/gram-relclause-pl-teachers-f.mp3` | الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ | al-muʿallimātu allātī fī al-madrasati mashghūlātun | The [female] teachers who are at school are busy. | recording | tts |
 | `sentences/gram-relclause-pl-teachers-m.mp3` | الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ | al-muʿallimūna alladhīna fī al-madrasati mashghūlūna | The teachers who are at school are busy. | recording | tts |
+| `sentences/gram-relclause-restaurant.mp3` | الْمَطْعَمُ الَّذِي فِي شَارِعِنَا جَدِيدٌ | al-maṭʿamu alladhī fī shāriʿinā jadīdun | The restaurant on our street is new. | recording | tts |
 | `sentences/gram-relclause-safara.mp3` | هَذَا هُوَ الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ | hādhā huwa ar-rajulu alladhī sāfara ilā al-madīnati | This is the man who traveled to the city. | recording | tts |
 | `sentences/gram-relclause-takallamat.mp3` | هَذِهِ هِيَ الْمَرْأَةُ الَّتِي تَتَكَلَّمُ الْعَرَبِيَّةَ | hādhihi hiya al-marʾatu allatī tatakallamu al-ʿarabiyyata | This is the woman who speaks Arabic. | recording | tts |
-| `sentences/gram-root-jadid.mp3` | بَيْتُ جَدِّي جَدِيدٌ | baytu jaddī jadīdun | My grandfather's house is new. | recording | tts |
-| `sentences/gram-root-katab.mp3` | هَذَا كِتَابٌ مِنَ الْمَكْتَبَةِ | hādhā kitābun mina al-maktabati | This is a book from the library. | recording | tts |
+| `sentences/gram-relclause-train.mp3` | الْقِطَارُ الَّذِي يَذْهَبُ إِلَى الْقَرْيَةِ قَدِيمٌ | al-qiṭāru alladhī yadhhabu ilā l-qaryati qadīmun | The train that goes to the village is old. | recording | tts |
+| `sentences/gram-root-jadid.mp3` | سَيَّارَةُ جَدِّي جَدِيدَةٌ | sayyāratu jaddī jadīdatun | My grandfather's car is new. | recording | tts |
+| `sentences/gram-root-katab.mp3` | كَتَبَ رِسَالَةً فِي الْمَكْتَبِ | kataba risālatan fī al-maktabi | He wrote a message in the office. | recording | tts |
 | `sentences/gram-root-khamis.mp3` | الْخَمِيسُ هُوَ الْيَوْمُ الْخَامِسُ | al-khamīsu huwa al-yawmu al-khāmisu | Thursday is the fifth day. | recording | tts |
 | `sentences/gram-root-taam.mp3` | الطَّعَامُ فِي الْمَطْعَمِ لَذِيذٌ | aṭ-ṭaʿāmu fī al-maṭʿami ladhīdhun | The food in the restaurant is delicious. | recording | tts |
 | `sentences/gram-sunletter-shams.mp3` | الشَّمْسُ كَبِيرَةٌ | ash-shamsu kabīratun | The sun is big. | recording | tts |
@@ -178,41 +480,307 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `sentences/gram-time-quarter-to.mp3` | السَّاعَةُ الرَّابِعَةُ إِلَّا رُبْعًا | as-sāʿatu ar-rābiʿatu illā rubʿan | It's quarter to four. | recording | tts |
 | `sentences/gram-time-twelve.mp3` | السَّاعَةُ الثَّانِيَةَ عَشْرَةَ | as-sāʿatu ath-thāniyata ʿashrata | It's twelve o'clock. | recording | tts |
 | `sentences/gram-time-two.mp3` | السَّاعَةُ الثَّانِيَةُ | as-sāʿatu ath-thāniyatu | It's two o'clock. | recording | tts |
-| `sentences/gram-verb-ana.mp3` | أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ | anā adhhabu ilā al-madrasati | I go to school. | recording | tts |
-| `sentences/gram-verb-anta.mp3` | أَنْتَ تَذْهَبُ إِلَى الْمَدْرَسَةِ | anta tadhhabu ilā al-madrasati | You (m.) go to school. | recording | tts |
-| `sentences/gram-verb-anti.mp3` | أَنْتِ تَذْهَبِينَ إِلَى الْمَدْرَسَةِ | anti tadhhabīna ilā al-madrasati | You (f.) go to school. | recording | tts |
-| `sentences/gram-verb-he.mp3` | هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ | huwa yadhhabu ilā al-madrasati | He goes to school. | recording | tts |
-| `sentences/gram-verb-nahnu.mp3` | نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ | naḥnu nadhhabu ilā al-madrasati | We go to school. | recording | tts |
-| `sentences/gram-verb-she.mp3` | هِيَ تَذْهَبُ إِلَى الْمَدْرَسَةِ | hiya tadhhabu ilā al-madrasati | She goes to school. | recording | tts |
-| `sentences/gram-verb-they.mp3` | هُمْ يَذْهَبُونَ إِلَى الْمَدْرَسَةِ | hum yadhhabūna ilā al-madrasati | They go to school. | recording | tts |
+| `sentences/gram-verb-ana.mp3` | أَنَا أَذْهَبُ إِلَى الْعَمَلِ | anā adhhabu ilā al-ʿamali | I go to work. | recording | tts |
+| `sentences/gram-verb-anta.mp3` | أَنْتَ تَذْهَبُ إِلَى الْعَمَلِ | anta tadhhabu ilā al-ʿamali | You (m.) go to work. | recording | tts |
+| `sentences/gram-verb-anti.mp3` | أَنْتِ تَذْهَبِينَ إِلَى الْعَمَلِ | anti tadhhabīna ilā al-ʿamali | You (f.) go to work. | recording | tts |
+| `sentences/gram-verb-he.mp3` | هُوَ يَذْهَبُ إِلَى الْعَمَلِ | huwa yadhhabu ilā al-ʿamali | He goes to work. | recording | tts |
+| `sentences/gram-verb-nahnu.mp3` | نَحْنُ نَذْهَبُ إِلَى الْعَمَلِ | naḥnu nadhhabu ilā al-ʿamali | We go to work. | recording | tts |
+| `sentences/gram-verb-she.mp3` | هِيَ تَذْهَبُ إِلَى الْعَمَلِ | hiya tadhhabu ilā al-ʿamali | She goes to work. | recording | tts |
+| `sentences/gram-verb-they.mp3` | هُمْ يَذْهَبُونَ إِلَى الْعَمَلِ | hum yadhhabūna ilā al-ʿamali | They go to work. | recording | tts |
+| `sentences/hear-believer-enters-mosque.mp3` | الْمُؤْمِنُ يَدْخُلُ الْمَسْجِدَ وَيَقْرَأُ الْقُرْآنَ | al-muʾminu yadkhulu l-masjida wa-yaqraʾu l-qurʾāna | The believer enters the mosque and reads the Qur'an. | recording | tts |
+| `sentences/hear-boy-went-school.mp3` | ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ | dhahaba l-waladu ilā l-madrasati | The boy went to school. | recording | tts |
+| `sentences/hear-brother-mosque-1.mp3` | ذَهَبَ أَخِي إِلَى الْمَسْجِدِ قَبْلَ الْفَجْرِ. أَوَّلًا صَلَّى، ثُمَّ جَلَسَ فِي الْحَلْقَةِ وَقَرَأَ الْقُرْآنَ. | dhahaba akhī ilā l-masjidi qabla l-fajri. awwalan ṣallā, thumma jalasa fī l-ḥalqati wa-qaraʾa l-qurʾāna | My brother went to the mosque before dawn. First he prayed, then he sat in the circle and read the Qur'an. | recording | tts |
+| `sentences/hear-brother-mosque-2.mp3` | بَعْدَ ذَلِكَ رَجَعَ إِلَى الْبَيْتِ. | baʿda dhālika rajaʿa ilā l-bayti | After that he went back home. | recording | tts |
+| `sentences/hear-didnt-go-market.mp3` | مَا ذَهَبْتُ إِلَى السُّوقِ | mā dhahabtu ilā s-sūqi | I didn't go to the market. | recording | tts |
+| `sentences/hear-didnt-go-school-ill.mp3` | مَا ذَهَبْتُ إِلَى الْمَدْرَسَةِ أَمْسِ لِأَنِّي كُنْتُ مَرِيضًا | mā dhahabtu ilā l-madrasati amsi li-annī kuntu marīḍan | I didn't go to school yesterday because I was ill. | recording | tts |
+| `sentences/hear-didnt-understand-lesson.mp3` | مَا فَهِمْتُ الدَّرْسَ | mā fahimtu d-darsa | I didn't understand the lesson. | recording | tts |
+| `sentences/hear-dont-understand-question.mp3` | لَا أَفْهَمُ السُّؤَالَ | lā afhamu s-suʾāla | I don't understand the question. | recording | tts |
+| `sentences/hear-entered-mosque-after-adhan.mp3` | دَخَلْنَا الْمَسْجِدَ بَعْدَ الْأَذَانِ | dakhalnā l-masjida baʿda l-adhāni | We entered the mosque after the call to prayer. | recording | tts |
+| `sentences/hear-father-no-work-friday.mp3` | لَا يَعْمَلُ أَبِي يَوْمَ الْجُمُعَةِ | lā yaʿmalu abī yawma l-jumuʿati | My father doesn't work on Friday. | recording | tts |
+| `sentences/hear-father-will-go-market.mp3` | سَيَذْهَبُ أَبِي إِلَى السُّوقِ | sa-yadhhabu abī ilā s-sūqi | My father will go to the market. | recording | tts |
+| `sentences/hear-go-market-now.mp3` | أَذْهَبُ إِلَى السُّوقِ الْآنَ | adhhabu ilā s-sūqi l-āna | I'm going to the market now. | recording | tts |
+| `sentences/hear-imam-study-circle.mp3` | هَلْ تَدْرُسُ فِي الْحَلْقَةِ؟ — نَعَمْ، أَدْرُسُ فِيهَا كُلَّ يَوْمٍ. | hal tadrusu fī l-ḥalqati? — naʿam, adrusu fīhā kulla yawmin | Do you study in the circle? — Yes, I study in it every day. | recording | tts |
+| `sentences/hear-imam-what-read.mp3` | مَاذَا تَقْرَأُ فِي الْحَلْقَةِ؟ — أَقْرَأُ الْقُرْآنَ، ثُمَّ أَدْرُسُ التَّجْوِيدَ. | mādhā taqraʾu fī l-ḥalqati? — aqraʾu l-qurʾāna, thumma adrusu t-tajwīda | What do you read in the circle? — I read the Qur'an, then I study tajwīd. | recording | tts |
+| `sentences/hear-imam-when-circle.mp3` | مَتَى تَبْدَأُ الْحَلْقَةُ؟ — تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ. | matā tabdaʾu l-ḥalqatu? — tabdaʾu baʿda ṣalāti l-ʿaṣri | When does the circle begin? — It begins after the ʿAṣr prayer. | recording | tts |
+| `sentences/hear-imam-where-circle.mp3` | أَيْنَ الْحَلْقَةُ؟ — فِي الْمَسْجِدِ الْكَبِيرِ. | ayna l-ḥalqatu? — fī l-masjidi l-kabīri | Where is the circle? — In the big mosque. | recording | tts |
+| `sentences/hear-interview-name.mp3` | مَا اسْمُكَ؟ — اسْمِي يُوسُفُ، وَأَنَا مُدَرِّسٌ جَدِيدٌ. | mā smuka? — ismī yūsufu, wa-anā mudarrisun jadīdun | What is your name? — My name is Yusuf, and I'm a new teacher. | recording | tts |
+| `sentences/hear-interview-subject.mp3` | مَاذَا تُدَرِّسُ؟ — أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ. | mādhā tudarrisu? — udarrisu l-lughata l-ʿarabiyyata | What do you teach? — I teach Arabic. | recording | tts |
+| `sentences/hear-interview-when-lesson.mp3` | مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ. | matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati | When does your lesson begin? — It begins at eight o'clock. | recording | tts |
+| `sentences/hear-interview-where-live.mp3` | أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ. | ayna taskunu? — askunu qarīban mina l-madrasati | Where do you live? — I live near the school. | recording | tts |
+| `sentences/hear-interview-work-hard.mp3` | هَلْ عَمَلُكَ صَعْبٌ؟ — لَا، عَمَلِي سَهْلٌ، لٰكِنَّهُ كَثِيرٌ. | hal ʿamaluka ṣaʿbun? — lā, ʿamalī sahlun, lākinnahu kathīrun | Is your work hard? — No, my work is easy, but there is a lot of it. | recording | tts |
+| `sentences/hear-lesson-will-begin-asr.mp3` | سَيَبْدَأُ الدَّرْسُ بَعْدَ صَلَاةِ الْعَصْرِ | sa-yabdaʾu d-darsu baʿda ṣalāti l-ʿaṣri | The lesson will begin after the ʿAṣr prayer. | recording | tts |
+| `sentences/hear-live-in-big-house.mp3` | أَسْكُنُ فِي بَيْتٍ كَبِيرٍ | askunu fī baytin kabīrin | I live in a big house. | recording | tts |
+| `sentences/hear-our-house-near-mosque.mp3` | بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ | baytunā qarībun mina l-masjidi | Our house is near the mosque. | recording | tts |
+| `sentences/hear-prayer-begins-after-adhan.mp3` | تَبْدَأُ الصَّلَاةُ بَعْدَ الْأَذَانِ | tabdaʾu ṣ-ṣalātu baʿda l-adhāni | The prayer begins after the call to prayer. | recording | tts |
+| `sentences/hear-school-announced-exam.mp3` | أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ. | aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima | The school announced yesterday that the exam will begin next week. | recording | tts |
+| `sentences/hear-sister-studies.mp3` | تَدْرُسُ أُخْتِي فِي الْجَامِعَةِ | tadrusu ukhtī fī l-jāmiʿati | My sister studies at the university. | recording | tts |
+| `sentences/hear-sister-went-market.mp3` | ذَهَبَتْ أُخْتِي إِلَى السُّوقِ | dhahabat ukhtī ilā s-sūqi | My sister went to the market. | recording | tts |
+| `sentences/hear-sister-will-study.mp3` | سَوْفَ تَدْرُسُ أُخْتِي فِي الْجَامِعَةِ | sawfa tadrusu ukhtī fī l-jāmiʿati | My sister will study at the university. | recording | tts |
+| `sentences/hear-student-enters-library.mp3` | الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا | aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan | The student enters the library and reads a new book. | recording | tts |
+| `sentences/hear-sun-hot-summer.mp3` | الشَّمْسُ حَارَّةٌ فِي الصَّيْفِ | ash-shamsu ḥārratun fī ṣ-ṣayfi | The sun is hot in the summer. | recording | tts |
+| `sentences/hear-tajwid-lesson-friday.mp3` | سَيَبْدَأُ دَرْسُ التَّجْوِيدِ يَوْمَ الْجُمُعَةِ بَعْدَ الصَّلَاةِ. | sa-yabdaʾu darsu t-tajwīdi yawma l-jumuʿati baʿda ṣ-ṣalāti | The tajwīd lesson will begin on Friday after the prayer. | recording | tts |
+| `sentences/hear-their-book-new.mp3` | كِتَابُهُمْ جَدِيدٌ | kitābuhum jadīdun | Their book is new. | recording | tts |
+| `sentences/hear-they-went-market.mp3` | ذَهَبُوا إِلَى السُّوقِ صَبَاحًا | dhahabū ilā s-sūqi ṣabāḥan | They went to the market in the morning. | recording | tts |
+| `sentences/hear-village-trip-1.mp3` | فِي الصَّيْفِ سَافَرْتُ مَعَ عَائِلَتِي إِلَى الْقَرْيَةِ. أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ. | fī ṣ-ṣayfi sāfartu maʿa ʿāʾilatī ilā l-qaryati. awwalan dhahabnā bi-l-qiṭāri, thumma bi-l-ḥāfilati | In the summer I travelled with my family to the village. First we went by train, then by bus. | recording | tts |
+| `sentences/hear-village-trip-2.mp3` | بَعْدَ ذَلِكَ وَصَلْنَا إِلَى بَيْتِ جَدِّي. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ. | baʿda dhālika waṣalnā ilā bayti jaddī. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati | After that we arrived at my grandfather's house. The weather was hot, so we sat in the garden. | recording | tts |
+| `sentences/hear-village-trip-3.mp3` | أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ. | akhīran rajaʿnā ilā l-madīnati baʿda usbūʿin | Finally we returned to the city after a week. | recording | tts |
+| `sentences/hear-we-go-school.mp3` | نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ | nadhhabu ilā l-madrasati kulla yawmin | We go to school every day. | recording | tts |
+| `sentences/hear-we-pray-fajr.mp3` | نُصَلِّي الْفَجْرَ فِي الْمَسْجِدِ | nuṣallī l-fajra fī l-masjidi | We pray Fajr in the mosque. | recording | tts |
+| `sentences/hear-weather-report.mp3` | نَشْرَةُ الطَّقْسِ: الطَّقْسُ الْيَوْمَ حَارٌّ فِي الْجَنُوبِ، وَدَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ. وَفِي الشَّمَالِ الطَّقْسُ بَارِدٌ. وَغَدًا مَطَرٌ فِي الشَّمَالِ. | nashratu ṭ-ṭaqsi: aṭ-ṭaqsu l-yawma ḥārrun fī l-janūbi, wa-darajatu l-ḥarārati arbaʿūna. wa-fī sh-shamāli ṭ-ṭaqsu bāridun. wa-ghadan maṭarun fī sh-shamāli | The weather report: today it is hot in the south, and the temperature is forty. In the north it is cold. Tomorrow, rain in the north. | recording | tts |
+| `sentences/hear-went-market-yesterday.mp3` | ذَهَبْتُ إِلَى السُّوقِ أَمْسِ | dhahabtu ilā s-sūqi amsi | I went to the market yesterday. | recording | tts |
+| `sentences/hear-will-go-market-tomorrow.mp3` | سَأَذْهَبُ إِلَى السُّوقِ غَدًا | sa-adhhabu ilā s-sūqi ghadan | I will go to the market tomorrow. | recording | tts |
+| `sentences/hear-will-read-quran.mp3` | سَنَقْرَأُ الْقُرْآنَ فِي الْمَسْجِدِ غَدًا | sa-naqraʾu l-qurʾāna fī l-masjidi ghadan | We will read the Qur'an in the mosque tomorrow. | recording | tts |
+| `sentences/hear-will-travel-village.mp3` | سَنُسَافِرُ إِلَى الْقَرْيَةِ الْأُسْبُوعَ الْقَادِمَ | sa-nusāfiru ilā l-qaryati l-usbūʿa l-qādima | We will travel to the village next week. | recording | tts |
+| `sentences/hear-will-wait-library.mp3` | سَأَنْتَظِرُكَ أَمَامَ الْمَكْتَبَةِ | sa-antaẓiruka amāma l-maktabati | I will wait for you in front of the library. | recording | tts |
+| `sentences/hear-worship-none-but-god.mp3` | لَا نَعْبُدُ إِلَّا اللَّهَ | lā naʿbudu illā llāha | We worship none but God. | recording | tts |
+| `sentences/link-article-i-read.mp3` | الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ | al-maqālu lladhī qaraʾtuhu amsi mufīdun | The article I read yesterday is useful. | recording | tts |
+| `sentences/link-books-bought-them.mp3` | هَذِهِ الْكُتُبُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ | hādhihi l-kutubu jadīdatun, ishtaraytuhā amsi | These books are new; I bought them yesterday. | recording | tts |
+| `sentences/link-bought-book-read.mp3` | اشْتَرَيْتُ كِتَابًا جَدِيدًا وَقَرَأْتُهُ فِي الْقِطَارِ | ishtaraytu kitāban jadīdan wa-qaraʾtuhu fī l-qiṭāri | I bought a new book and read it on the train. | recording | tts |
+| `sentences/link-bread-milk-tea.mp3` | اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا | ishtaraytu khubzan wa-ḥalīban wa-shāyan | I bought bread, milk and tea. | recording | tts |
+| `sentences/link-brother-studied.mp3` | دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ | darasa akhī fī l-madrasati thumma fī l-jāmiʿati | My brother studied at school, then at university. | recording | tts |
+| `sentences/link-cold-but-garden.mp3` | كَانَ الطَّقْسُ بَارِدًا، لَكِنْ ذَهَبْنَا إِلَى الْحَدِيقَةِ | kāna ṭ-ṭaqsu bāridan, lākin dhahabnā ilā l-ḥadīqati | The weather was cold, but we went to the garden. | recording | tts |
+| `sentences/link-heard-adhan.mp3` | سَمِعَ الْأَذَانَ فَذَهَبَ إِلَى الْمَسْجِدِ | samiʿa l-adhāna fa-dhahaba ilā l-masjidi | He heard the call to prayer and went to the mosque. | recording | tts |
+| `sentences/link-home-because-ill.mp3` | أَنَا فِي الْبَيْتِ الْيَوْمَ لِأَنِّي مَرِيضٌ | anā fī l-bayti l-yawma li-annī marīḍun | I'm at home today because I'm ill. | recording | tts |
+| `sentences/link-hot-drank.mp3` | كَانَ الطَّقْسُ حَارًّا فَشَرِبْنَا مَاءً كَثِيرًا | kāna ṭ-ṭaqsu ḥārran fa-sharibnā māʾan kathīran | The weather was hot, so we drank a lot of water. | recording | tts |
+| `sentences/link-house-small-but.mp3` | الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ | al-baytu ṣaghīrun lākinnahu jamīlun | The house is small, but it is beautiful. | recording | tts |
+| `sentences/link-ill-so-home.mp3` | أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ الْيَوْمَ | anā marīḍun, li-dhālika anā fī l-bayti l-yawma | I'm ill, so I'm at home today. | recording | tts |
+| `sentences/link-library-or-home.mp3` | أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ | aqraʾu fī l-maktabati aw fī l-bayti | I read in the library or at home. | recording | tts |
+| `sentences/link-lunch-garden.mp3` | أَكَلْنَا الْغَدَاءَ ثُمَّ ذَهَبْنَا إِلَى الْحَدِيقَةِ | akalnā l-ghadāʾa thumma dhahabnā ilā l-ḥadīqati | We ate lunch, then went to the garden. | recording | tts |
+| `sentences/link-market-bread.mp3` | ذَهَبْتُ إِلَى السُّوقِ وَاشْتَرَيْتُ خُبْزًا | dhahabtu ilā s-sūqi wa-shtaraytu khubzan | I went to the market and bought bread. | recording | tts |
+| `sentences/link-mosque-far-but.mp3` | الْمَسْجِدُ بَعِيدٌ، لَكِنْ نَذْهَبُ إِلَيْهِ كُلَّ جُمُعَةٍ | al-masjidu baʿīdun, lākin nadhhabu ilayhi kulla jumuʿatin | The mosque is far, but we go to it every Friday. | recording | tts |
+| `sentences/link-mosque-we-pray.mp3` | الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ | al-masjidu lladhī nuṣallī fīhi qarībun | The mosque we pray in is near. | recording | tts |
+| `sentences/link-prayed-mosque-near.mp3` | صَلَّيْتُ فِي الْمَسْجِدِ لِأَنَّهُ قَرِيبٌ مِنْ بَيْتِي | ṣallaytu fī l-masjidi li-annahu qarībun min baytī | I prayed in the mosque because it is near my house. | recording | tts |
+| `sentences/link-quran-read-it.mp3` | الْقُرْآنُ كِتَابٌ مُبَارَكٌ، نَقْرَؤُهُ كُلَّ يَوْمٍ | al-qurʾānu kitābun mubārakun, naqraʾuhu kulla yawmin | The Qur'an is a blessed book; we read it every day. | recording | tts |
+| `sentences/link-quran-remember.mp3` | نَقْرَأُ الْقُرْآنَ وَنَذْكُرُ اللَّهَ فِي الْمَسْجِدِ | naqraʾu l-qurʾāna wa-nadhkuru llāha fī l-masjidi | We read the Qur'an and remember God in the mosque. | recording | tts |
+| `sentences/link-sister-teacher.mp3` | عِنْدِي أُخْتٌ، وَهِيَ مُعَلِّمَةٌ فِي مَدْرَسَةٍ قَرِيبَةٍ | ʿindī ukhtun, wa-hiya muʿallimatun fī madrasatin qarībatin | I have a sister, and she is a teacher at a nearby school. | recording | tts |
+| `sentences/link-student-reads-writes.mp3` | الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ | aṭ-ṭālibu yaqraʾu d-darsa wa-yaktubu l-wājiba | The student reads the lesson and writes the homework. | recording | tts |
+| `sentences/link-students-sat.mp3` | دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا | dakhala ṭ-ṭullābu thumma jalasū | The students came in, then sat down. | recording | tts |
+| `sentences/link-teacher-sat.mp3` | دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ | dakhala l-muʿallimu fa-jalasa ṭ-ṭullābu | The teacher came in, and the students sat down. | recording | tts |
+| `sentences/link-weather-so-garden.mp3` | الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ | aṭ-ṭaqsu jamīlun l-yawma, li-dhālika nadhhabu ilā l-ḥadīqati | The weather is lovely today, so we're going to the garden. | recording | tts |
+| `sentences/model-desc-friend.mp3` | صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا. | ṣadīqī ṭālibun fī l-jāmiʿati. huwa ṭawīlun wa-saʿīdun dāʾiman, wa-yadrusu l-ʿarabiyyata. yaskunu fī baytin qarībin min baytī, li-dhālika nadhhabu ilā l-jāmiʿati maʿan. | My friend is a student at the university. He is tall and always happy, and he studies Arabic. He lives in a house near mine, so we go to the university together. | recording | tts |
+| `sentences/model-desc-mosque.mp3` | مَسْجِدُنَا قَرِيبٌ مِنْ بَيْتِنَا. هُوَ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ جِدًّا، وَفِيهِ مَكْتَبَةٌ وَمِحْرَابٌ جَدِيدٌ. إِمَامُ الْمَسْجِدِ مُعَلِّمٌ فِي مَدْرَسَةٍ أَيْضًا. | masjidunā qarībun min baytinā. huwa ṣaghīrun lākinnahu jamīlun jiddan, wa-fīhi maktabatun wa-miḥrābun jadīdun. imāmu l-masjidi muʿallimun fī madrasatin ayḍan. | Our mosque is near our house. It is small but very beautiful, and it has a library and a new prayer niche. The mosque's imam is also a teacher at a school. | recording | tts |
+| `sentences/model-msg-mosque.mp3` | أَخِي الْعَزِيزُ، السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ. ذَهَبْتُ إِلَى الْمَسْجِدِ يَوْمَ الْجُمُعَةِ، فَصَلَّيْتُ مَعَ النَّاسِ، ثُمَّ جَلَسْتُ فِي دَرْسِ الْقُرْآنِ. كَانَ الدَّرْسُ جَمِيلًا، لِذَلِكَ أَذْهَبُ إِلَيْهِ كُلَّ جُمُعَةٍ. جَزَاكَ اللَّهُ خَيْرًا عَلَى الْكِتَابِ الَّذِي أَرْسَلْتَهُ. وَالسَّلَامُ عَلَيْكُمْ. | akhī l-ʿazīzu, as-salāmu ʿalaykum wa-raḥmatu llāhi. dhahabtu ilā l-masjidi yawma l-jumuʿati, fa-ṣallaytu maʿa n-nāsi, thumma jalastu fī darsi l-qurʾāni. kāna d-darsu jamīlan, li-dhālika adhhabu ilayhi kulla jumuʿatin. jazāka llāhu khayran ʿalā l-kitābi lladhī arsaltahu. wa-s-salāmu ʿalaykum. | My dear brother, peace and God's mercy be upon you. I went to the mosque on Friday, prayed with the people, then sat in the Qur'an lesson. The lesson was beautiful, so I go to it every Friday. May God reward you for the book you sent. And peace be upon you. | recording | tts |
+| `sentences/model-msg-village.mp3` | صَدِيقِي الْعَزِيزُ، السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟ سَافَرْتُ إِلَى الْقَرْيَةِ يَوْمَ الْجُمُعَةِ مَعَ عَائِلَتِي. عِنْدَمَا وَصَلْنَا، ذَهَبْنَا إِلَى بَيْتِ جَدِّي، ثُمَّ أَكَلْنَا الْغَدَاءَ فِي حَدِيقَتِهِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ شَرِبْنَا مَاءً كَثِيرًا. إِلَى اللِّقَاءِ. | ṣadīqī l-ʿazīzu, as-salāmu ʿalaykum. kayfa ḥāluka? sāfartu ilā l-qaryati yawma l-jumuʿati maʿa ʿāʾilatī. ʿindamā waṣalnā, dhahabnā ilā bayti jaddī, thumma akalnā l-ghadāʾa fī ḥadīqatihi. kāna ṭ-ṭaqsu ḥārran, li-dhālika sharibnā māʾan kathīran. ilā l-liqāʾi. | My dear friend, peace be upon you. How are you? I travelled to the village on Friday with my family. When we arrived, we went to my grandfather's house, then we ate lunch in his garden. The weather was hot, so we drank a lot of water. See you soon. | recording | tts |
+| `sentences/news-according-council.mp3` | وَفْقًا لِلْبَلَدِيَّةِ، الْحَدِيقَةُ مَفْتُوحَةٌ مِنَ الصَّبَاحِ إِلَى الْمَسَاءِ. | wafqan li-l-baladiyyati, al-ḥadīqatu maftūḥatun mina ṣ-ṣabāḥi ilā l-masāʾi. | According to the city council, the park is open from morning to evening. | recording | tts |
+| `sentences/news-according-paper-team.mp3` | وَفْقًا لِلصَّحِيفَةِ، فَازَ فَرِيقُ الْمَدِينَةِ يَوْمَ السَّبْتِ. | wafqan li-ṣ-ṣaḥīfati, fāza farīqu l-madīnati yawma s-sabti. | According to the newspaper, the city team won on Saturday. | recording | tts |
+| `sentences/news-added-circle-asr.mp3` | وَأَضَافَ أَنَّ الْحَلْقَةَ الْجَدِيدَةَ تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ. | wa-aḍāfa anna l-ḥalqata l-jadīdata tabdaʾu baʿda ṣalāti l-ʿaṣri. | He added that the new circle starts after the ʿaṣr prayer. | recording | tts |
+| `sentences/news-added-saturday-lessons.mp3` | وَأَضَافَ الْمُدِيرُ أَنَّ الْمَكْتَبَةَ تُقَدِّمُ دُرُوسًا يَوْمَ السَّبْتِ. | wa-aḍāfa l-mudīru anna l-maktabata tuqaddimu durūsan yawma s-sabti. | The director added that the library gives lessons on Saturdays. | recording | tts |
+| `sentences/news-book-market-lead.mp3` | نَظَّمَتِ الْبَلَدِيَّةُ يَوْمَ الْجُمُعَةِ سُوقًا لِلْكُتُبِ الْقَدِيمَةِ فِي حَدِيقَةِ الْمَدِينَةِ. | naẓẓamati l-baladiyyatu yawma l-jumuʿati sūqan li-l-kutubi l-qadīmati fī ḥadīqati l-madīnati. | On Friday the city council held a market for old books in the city park. | recording | tts |
+| `sentences/news-book-market-quote.mp3` | وَقَالَ مُدِيرُ السُّوقِ إِنَّ الْكُتُبَ رَخِيصَةٌ، وَأَضَافَ أَنَّ السُّوقَ سَتُقَامُ كُلَّ شَهْرٍ. | wa-qāla mudīru s-sūqi inna l-kutuba rakhīṣatun, wa-aḍāfa anna s-sūqa sa-tuqāmu kulla shahrin. | The market's manager said the books are cheap, and added that the market will be held every month. | recording | tts |
+| `sentences/news-circle-detail.mp3` | وَيَتَعَلَّمُ الْمُشَارِكُونَ قَوَاعِدَ التَّجْوِيدِ، ثُمَّ يَقْرَؤُونَ عَلَى الْمُعَلِّمِ مَا حَفِظُوهُ. | wa-yataʿallamu l-mushārikūna qawāʿida t-tajwīdi, thumma yaqraʾūna ʿalā l-muʿallimi mā ḥafiẓūhu. | Those taking part learn the rules of tajwīd, then recite what they have memorised to the teacher. | recording | tts |
+| `sentences/news-circle-lead.mp3` | اِفْتَتَحَ مَسْجِدُ الْحَيِّ يَوْمَ السَّبْتِ حَلْقَةً جَدِيدَةً لِلتَّجْوِيدِ، حَضَرَهَا عِشْرُونَ طَالِبًا وَطَالِبَةً. | iftataḥa masjidu l-ḥayyi yawma s-sabti ḥalqatan jadīdatan li-t-tajwīdi, ḥaḍarahā ʿishrūna ṭāliban wa-ṭālibatan. | On Saturday the neighbourhood mosque opened a new tajwīd circle, which twenty boys and girls attended. | recording | tts |
+| `sentences/news-circle-quote.mp3` | وَقَالَ مُعَلِّمُ الْحَلْقَةِ إِنَّ الدُّرُوسَ تَبْدَأُ بَعْدَ صَلَاةِ الْعَصْرِ، وَأَكَّدَ أَنَّ الْحَلْقَةَ مَفْتُوحَةٌ لِلْجَمِيعِ. | wa-qāla muʿallimu l-ḥalqati inna d-durūsa tabdaʾu baʿda ṣalāti l-ʿaṣri, wa-akkada anna l-ḥalqata maftūḥatun li-l-jamīʿi. | The circle's teacher said the lessons start after the ʿaṣr prayer, and stressed that the circle is open to everyone. | recording | tts |
+| `sentences/news-class-conclusion.mp3` | لِذَلِكَ أَقْتَرِحُ أَنْ نُجَرِّبَ الْوَقْتَ الْجَدِيدَ شَهْرًا وَاحِدًا. | li-dhālika aqtariḥu an nujarriba l-waqta l-jadīda shahran wāḥidan. | So I suggest we try the new time for one month. | recording | tts |
+| `sentences/news-class-example.mp3` | مَثَلًا، يَصِلُ ابْنِي إِلَى الْمَسْجِدِ كُلَّ يَوْمٍ بَعْدَ أَنْ يَبْدَأَ الدَّرْسُ. | mathalan, yaṣilu bnī ilā l-masjidi kulla yawmin baʿda an yabdaʾa d-darsu. | For example, my son reaches the mosque every day after the class has begun. | recording | tts |
+| `sentences/news-class-other-side.mp3` | صَحِيحٌ أَنَّ الْوَقْتَ بَعْدَ الْمَغْرِبِ قَصِيرٌ فِي الشِّتَاءِ، لٰكِنَّ سَاعَةً وَاحِدَةً تَكْفِي لِلدَّرْسِ. | ṣaḥīḥun anna l-waqta baʿda l-maghribi qaṣīrun fī sh-shitāʾi, lākinna sāʿatan wāḥidatan takfī li-d-darsi. | It is true that the time after maghrib is short in winter, but one hour is enough for the class. | recording | tts |
+| `sentences/news-class-position.mp3` | يُقَامُ دَرْسُ الْقُرْآنِ لِلْأَطْفَالِ الْآنَ بَعْدَ صَلَاةِ الْعَصْرِ، وَأَرَى أَنَّ الْأَفْضَلَ أَنْ نَنْقُلَهُ إِلَى مَا بَعْدَ صَلَاةِ الْمَغْرِبِ. | yuqāmu darsu l-qurʾāni li-l-aṭfāli l-āna baʿda ṣalāti l-ʿaṣri, wa-arā anna l-afḍala an nanqulahu ilā mā baʿda ṣalāti l-maghribi. | The children's Qur'an class is now held after the ʿaṣr prayer, and I think it would be better to move it to after the maghrib prayer. | recording | tts |
+| `sentences/news-class-reason1.mp3` | أَوَّلًا، يَرْجِعُ كَثِيرٌ مِنَ الْأَطْفَالِ مِنَ الْمَدْرَسَةِ مُتَأَخِّرِينَ. | awwalan, yarjiʿu kathīrun mina l-aṭfāli mina l-madrasati mutaʾakhkhirīna. | First, many children come back from school late. | recording | tts |
+| `sentences/news-class-reason2.mp3` | ثَانِيًا، يُصَلِّي كَثِيرٌ مِنَ الْآبَاءِ الْمَغْرِبَ فِي الْمَسْجِدِ، فَيُحْضِرُونَ أَوْلَادَهُمْ مَعَهُمْ. | thāniyan, yuṣallī kathīrun mina l-ābāʾi l-maghriba fī l-masjidi, fa-yuḥḍirūna awlādahum maʿahum. | Second, many fathers pray maghrib at the mosque, so they bring their children with them. | recording | tts |
+| `sentences/news-contest-detail.mp3` | وَحَصَلَ الْفَائِزُونَ عَلَى جَوَائِزَ وَكُتُبٍ، وَسَيَبْدَأُ الْمَسْجِدُ حَلْقَةً جَدِيدَةً لِلتَّجْوِيدِ الْأُسْبُوعَ الْقَادِمَ. | wa-ḥaṣala l-fāʾizūna ʿalā jawāʾiza wa-kutubin, wa-sa-yabdaʾu l-masjidu ḥalqatan jadīdatan li-t-tajwīdi l-usbūʿa l-qādima. | The winners received prizes and books, and next week the mosque will start a new tajwīd circle. | recording | tts |
+| `sentences/news-contest-lead.mp3` | نَظَّمَ مَسْجِدُ الْحَيِّ يَوْمَ الْجُمُعَةِ الْمَاضِيَ مُسَابَقَةً لِحِفْظِ الْقُرْآنِ الْكَرِيمِ، شَارَكَ فِيهَا أَرْبَعُونَ طَالِبًا وَطَالِبَةً. | naẓẓama masjidu l-ḥayyi yawma l-jumuʿati l-māḍiya musābaqatan li-ḥifẓi l-qurʾāni l-karīmi, shāraka fīhā arbaʿūna ṭāliban wa-ṭālibatan. | Last Friday the neighbourhood mosque held a competition in memorising the Noble Qur'an, in which forty boys and girls took part. | recording | tts |
+| `sentences/news-contest-quote.mp3` | وَقَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ فِي شَهْرِ رَمَضَانَ، وَأَشَارَ إِلَى أَنَّ عَدَدَ الْمُشَارِكِينَ يَزِيدُ كُلَّ سَنَةٍ. | wa-qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin fī shahri ramaḍāna, wa-ashāra ilā anna ʿadada l-mushārikīna yazīdu kulla sanatin. | The mosque's imam said the competition is held every year in Ramadan, and pointed out that the number taking part grows every year. | recording | tts |
+| `sentences/news-director-students-read.mp3` | قَالَ الْمُدِيرُ إِنَّ الطُّلَّابَ قَرَؤُوا كُتُبًا كَثِيرَةً. | qāla l-mudīru inna ṭ-ṭullāba qaraʾū kutuban kathīratan. | The director said the students read many books. | recording | tts |
+| `sentences/news-hl-city-park.mp3` | الْمَدِينَةُ تَفْتَتِحُ حَدِيقَةً جَدِيدَةً | al-madīnatu taftatiḥu ḥadīqatan jadīdatan | The city opens a new park. | recording | tts |
+| `sentences/news-hl-class-maghrib.mp3` | دَرْسُ الْأَطْفَالِ بَعْدَ الْمَغْرِبِ؟ | darsu l-aṭfāli baʿda l-maghribi? | The children's class after maghrib? | recording | tts |
+| `sentences/news-hl-library-children.mp3` | اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ لِلْأَطْفَالِ فِي الْمَدِينَةِ | iftitāḥu maktabatin jadīdatin li-l-aṭfāli fī l-madīnati | A new children's library opens in the city. | recording | tts |
+| `sentences/news-hl-morning-news.mp3` | أَخْبَارُ الصَّبَاحِ: الْبَلَدِيَّةُ تَفْتَتِحُ حَدِيقَةً جَدِيدَةً | akhbāru ṣ-ṣabāḥi: al-baladiyyatu taftatiḥu ḥadīqatan jadīdatan | The morning news: the city council opens a new park. | recording | tts |
+| `sentences/news-hl-mosque-library.mp3` | اِفْتِتَاحُ مَكْتَبَةٍ إِسْلَامِيَّةٍ فِي مَسْجِدِ الْحَيِّ | iftitāḥu maktabatin islāmiyyatin fī masjidi l-ḥayyi | An Islamic library opens at the neighbourhood mosque. | recording | tts |
+| `sentences/news-hl-new-school.mp3` | اِفْتِتَاحُ مَدْرَسَةٍ جَدِيدَةٍ فِي الْحَيِّ | iftitāḥu madrasatin jadīdatin fī l-ḥayyi | A new school opens in the neighbourhood. | recording | tts |
+| `sentences/news-hl-paper-or-screen.mp3` | الْكِتَابُ الْوَرَقِيُّ أَمِ الشَّاشَةُ؟ | al-kitābu l-waraqiyyu ami sh-shāshatu? | The paper book or the screen? | recording | tts |
+| `sentences/news-hl-quran-contest.mp3` | مُسَابَقَةٌ لِحِفْظِ الْقُرْآنِ الْكَرِيمِ فِي مَسْجِدِ الْحَيِّ | musābaqatun li-ḥifẓi l-qurʾāni l-karīmi fī masjidi l-ḥayyi | A competition in memorising the Noble Qur'an at the neighbourhood mosque. | recording | tts |
+| `sentences/news-hl-rain-schools.mp3` | أَمْطَارٌ غَزِيرَةٌ غَدًا: الْمَدَارِسُ مُغْلَقَةٌ | amṭārun ghazīratun ghadan: al-madārisu mughlaqatun | Heavy rain tomorrow: schools closed. | recording | tts |
+| `sentences/news-hl-rain-today.mp3` | أَمْطَارٌ غَزِيرَةٌ الْيَوْمَ: الْمَدَارِسُ مُغْلَقَةٌ | amṭārun ghazīratun al-yawma: al-madārisu mughlaqatun | Heavy rain today: schools closed. | recording | tts |
+| `sentences/news-hl-ramadan-tomorrow.mp3` | رَمَضَانُ يَبْدَأُ غَدًا: صَلَاةُ التَّرَاوِيحِ اللَّيْلَةَ | ramaḍānu yabdaʾu ghadan: ṣalātu t-tarāwīḥi l-laylata | Ramadan begins tomorrow: the tarāwīḥ prayer tonight. | recording | tts |
+| `sentences/news-hl-reading-contest.mp3` | مُسَابَقَةٌ لِلْقِرَاءَةِ فِي مَدَارِسِ الْمَدِينَةِ | musābaqatun li-l-qirāʾati fī madārisi l-madīnati | A reading competition in the city's schools. | recording | tts |
+| `sentences/news-hl-school-team.mp3` | فَرِيقُ الْمَدْرَسَةِ يَفُوزُ بِالْمُسَابَقَةِ | farīqu l-madrasati yafūzu bi-l-musābaqati | The school team wins the competition. | recording | tts |
+| `sentences/news-hl-tajwid-circle.mp3` | الْمَسْجِدُ يَفْتَتِحُ حَلْقَةً جَدِيدَةً لِلتَّجْوِيدِ | al-masjidu yaftatiḥu ḥalqatan jadīdatan li-t-tajwīdi | The mosque opens a new tajwīd circle. | recording | tts |
+| `sentences/news-hl-team-wins.mp3` | فَرِيقُ الْمَدِينَةِ يَفُوزُ بِثَلَاثَةِ أَهْدَافٍ | farīqu l-madīnati yafūzu bi-thalāthati ahdāfin | The city team wins by three goals. | recording | tts |
+| `sentences/news-hl-university-library.mp3` | اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ فِي الْجَامِعَةِ | iftitāḥu maktabatin jadīdatin fī l-jāmiʿati | A new library opens at the university. | recording | tts |
+| `sentences/news-hl-young-reader-wins.mp3` | طَالِبَةٌ صَغِيرَةٌ تَفُوزُ بِمُسَابَقَةِ الْقِرَاءَةِ | ṭālibatun ṣaghīratun tafūzu bi-musābaqati l-qirāʾati | A young pupil wins the reading competition. | recording | tts |
+| `sentences/news-imam-circle-asr.mp3` | قَالَ الْإِمَامُ إِنَّ الْحَلْقَةَ تَبْدَأُ بَعْدَ الْعَصْرِ. | qāla l-imāmu inna l-ḥalqata tabdaʾu baʿda l-ʿaṣri. | The imam said the circle starts after ʿaṣr. | recording | tts |
+| `sentences/news-imam-said-yearly.mp3` | قَالَ إِمَامُ الْمَسْجِدِ إِنَّ الْمُسَابَقَةَ تُقَامُ كُلَّ عَامٍ. | qāla imāmu l-masjidi inna l-musābaqata tuqāmu kulla ʿāmin. | The mosque's imam said the competition is held every year. | recording | tts |
+| `sentences/news-library-detail.mp3` | وَتُقَدِّمُ الْمَكْتَبَةُ دُرُوسًا فِي الْقِرَاءَةِ يَوْمَ السَّبْتِ، وَهَذِهِ الدُّرُوسُ جُزْءٌ مِنْ مَشْرُوعٍ لِتَشْجِيعِ الْأَطْفَالِ عَلَى الْقِرَاءَةِ. | wa-tuqaddimu l-maktabatu durūsan fī l-qirāʾati yawma s-sabti, wa-hādhihi d-durūsu juzʾun min mashrūʿin li-tashjīʿi l-aṭfāli ʿalā l-qirāʾati. | The library gives reading lessons on Saturdays; these lessons are part of a project to encourage children to read. | recording | tts |
+| `sentences/news-library-lead.mp3` | اِفْتَتَحَتِ الْبَلَدِيَّةُ صَبَاحَ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ فِي وَسَطِ الْمَدِينَةِ، فِيهَا أَكْثَرُ مِنْ أَلْفِ كِتَابٍ. | iftataḥati l-baladiyyatu ṣabāḥa amsi maktabatan jadīdatan li-l-aṭfāli fī wasaṭi l-madīnati, fīhā aktharu min alfi kitābin. | Yesterday morning the city council opened a new children's library in the city centre, with more than a thousand books. | recording | tts |
+| `sentences/news-library-quote.mp3` | وَقَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً، وَأَضَافَ أَنَّ الدُّخُولَ مَجَّانِيٌّ. | wa-qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan, wa-aḍāfa anna d-dukhūla majjāniyyun. | The library's director said the library is open every day from nine in the morning to five in the evening, and added that entry is free. | recording | tts |
+| `sentences/news-opinion-book-market.mp3` | يَبْدُو أَنَّ النَّاسَ يُحِبُّونَ الْكُتُبَ الْقَدِيمَةَ. | yabdū anna n-nāsa yuḥibbūna l-kutuba l-qadīmata. | It seems that people love old books. | recording | tts |
+| `sentences/news-opinion-children-love.mp3` | يَبْدُو أَنَّ الْأَطْفَالَ يُحِبُّونَ الْمَكْتَبَةَ الْجَدِيدَةَ كَثِيرًا. | yabdū anna l-aṭfāla yuḥibbūna l-maktabata l-jadīdata kathīran. | It seems that the children love the new library very much. | recording | tts |
+| `sentences/news-opinion-circle-adults.mp3` | يَجِبُ أَنْ يَفْتَتِحَ الْمَسْجِدُ حَلْقَةً لِلْكِبَارِ أَيْضًا. | yajibu an yaftatiḥa l-masjidu ḥalqatan li-l-kibāri ayḍan. | The mosque should open a circle for adults too. | recording | tts |
+| `sentences/news-opinion-circle-wonderful.mp3` | فِي رَأْيِي، حَلْقَةُ التَّجْوِيدِ الْجَدِيدَةُ مَشْرُوعٌ رَائِعٌ لِلْحَيِّ. | fī raʾyī, ḥalqatu t-tajwīdi l-jadīdatu mashrūʿun rāʾiʿun li-l-ḥayyi. | In my opinion, the new tajwīd circle is a wonderful project for the neighbourhood. | recording | tts |
+| `sentences/news-opinion-contest-every-child.mp3` | مِنَ الْمُهِمِّ أَنْ يُشَارِكَ كُلُّ أَطْفَالِ الْحَيِّ فِي الْمُسَابَقَةِ. | mina l-muhimmi an yushārika kullu aṭfāli l-ḥayyi fī l-musābaqati. | It is important that all the neighbourhood's children take part in the competition. | recording | tts |
+| `sentences/news-opinion-every-neighbourhood.mp3` | يَجِبُ أَنْ تَفْتَتِحَ الْبَلَدِيَّةُ مَكْتَبَةً مِثْلَهَا فِي كُلِّ حَيٍّ. | yajibu an taftatiḥa l-baladiyyatu maktabatan mithlahā fī kulli ḥayyin. | The city council should open a library like it in every neighbourhood. | recording | tts |
+| `sentences/news-opinion-library-wonderful.mp3` | فِي رَأْيِي، الْمَكْتَبَةُ الْجَدِيدَةُ مَشْرُوعٌ رَائِعٌ لِلْمَدِينَةِ. | fī raʾyī, al-maktabatu l-jadīdatu mashrūʿun rāʾiʿun li-l-madīnati. | In my opinion, the new library is a wonderful project for the city. | recording | tts |
+| `sentences/news-opinion-park-important.mp3` | أَعْتَقِدُ أَنَّ الْحَدِيقَةَ الْجَدِيدَةَ مُهِمَّةٌ لِلْأَطْفَالِ وَالْكِبَارِ. | aʿtaqidu anna l-ḥadīqata l-jadīdata muhimmatun li-l-aṭfāli wa-l-kibāri. | I think the new park is important for children and adults. | recording | tts |
+| `sentences/news-paper-conclusion.mp3` | لِذَلِكَ أَنْصَحُ كُلَّ قَارِئٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ. | li-dhālika anṣaḥu kulla qāriʾin bi-an yadrusa min kitābin waraqiyyin. | So I advise every reader to study from a paper book. | recording | tts |
+| `sentences/news-paper-example.mp3` | مَثَلًا، يَقْرَأُ أَخِي كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، وَلَا تَتْعَبُ عَيْنَاهُ. | mathalan, yaqraʾu akhī kulla masāʾin sāʿatayni fī kitābin waraqiyyin, wa-lā tatʿabu ʿaynāhu. | For example, my brother reads a paper book for two hours every evening, and his eyes do not get tired. | recording | tts |
+| `sentences/news-paper-other-side.mp3` | صَحِيحٌ أَنَّ الشَّاشَةَ أَخَفُّ فِي الْحَقِيبَةِ، لٰكِنَّ الْعَيْنَيْنِ أَهَمُّ مِنَ الْحَقِيبَةِ. | ṣaḥīḥun anna sh-shāshata akhaffu fī l-ḥaqībati, lākinna l-ʿaynayni ahammu mina l-ḥaqībati. | It is true that a screen is lighter in the bag, but the eyes matter more than the bag. | recording | tts |
+| `sentences/news-paper-position.mp3` | يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ. | yaqraʾu kathīrun mina n-nāsi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati. | Many people today read on screens, but I think the paper book is better for study. | recording | tts |
+| `sentences/news-paper-reason1.mp3` | أَوَّلًا، الْقِرَاءَةُ عَلَى الْوَرَقِ لَا تُتْعِبُ الْعَيْنَيْنِ. | awwalan, al-qirāʾatu ʿalā l-waraqi lā tutʿibu l-ʿaynayni. | First, reading on paper does not tire the eyes. | recording | tts |
+| `sentences/news-paper-reason2.mp3` | ثَانِيًا، لَا يَحْتَاجُ الْكِتَابُ الْوَرَقِيُّ إِلَى كَهْرَبَاءَ. | thāniyan, lā yaḥtāju l-kitābu l-waraqiyyu ilā kahrabāʾa. | Second, a paper book needs no electricity. | recording | tts |
+| `sentences/news-park-detail.mp3` | وَالْحَدِيقَةُ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ الصَّبَاحِ إِلَى الْمَسَاءِ. | wa-l-ḥadīqatu maftūḥatun kulla yawmin mina ṣ-ṣabāḥi ilā l-masāʾi. | The park is open every day from morning to evening. | recording | tts |
+| `sentences/news-park-far-sadly.mp3` | لِلْأَسَفِ، الْحَدِيقَةُ بَعِيدَةٌ عَنْ وَسَطِ الْمَدِينَةِ. | li-l-asafi, al-ḥadīqatu baʿīdatun ʿan wasaṭi l-madīnati. | Unfortunately, the park is far from the city centre. | recording | tts |
+| `sentences/news-park-lead.mp3` | اِفْتَتَحَتِ الْبَلَدِيَّةُ يَوْمَ الْخَمِيسِ حَدِيقَةً جَدِيدَةً قَرِيبَةً مِنَ الْجَامِعَةِ. | iftataḥati l-baladiyyatu yawma l-khamīsi ḥadīqatan jadīdatan qarībatan mina l-jāmiʿati. | On Thursday the city council opened a new park close to the university. | recording | tts |
+| `sentences/news-park-quote.mp3` | وَقَالَ مُدِيرُ الْحَدِيقَةِ إِنَّ الْحَدِيقَةَ مَفْتُوحَةٌ لِكُلِّ النَّاسِ، وَأَكَّدَ أَنَّ الدُّخُولَ مَجَّانِيٌّ. | wa-qāla mudīru l-ḥadīqati inna l-ḥadīqata maftūḥatun li-kulli n-nāsi, wa-akkada anna d-dukhūla majjāniyyun. | The park's director said the park is open to everyone, and stressed that entry is free. | recording | tts |
+| `sentences/news-pointed-park-open.mp3` | أَشَارَ الْمُدِيرُ إِلَى أَنَّ الْحَدِيقَةَ مَفْتُوحَةٌ لِكُلِّ النَّاسِ. | ashāra l-mudīru ilā anna l-ḥadīqata maftūḥatun li-kulli n-nāsi. | The director pointed out that the park is open to everyone. | recording | tts |
+| `sentences/news-rain-detail.mp3` | وَتَفْتَحُ الْمَدَارِسُ أَبْوَابَهَا مِنْ جَدِيدٍ يَوْمَ الْأَحَدِ. | wa-taftaḥu l-madārisu abwābahā min jadīdin yawma l-aḥadi. | The schools open their doors again on Sunday. | recording | tts |
+| `sentences/news-rain-lead.mp3` | أَعْلَنَتِ الْبَلَدِيَّةُ مَسَاءَ الْيَوْمِ أَنَّ مَدَارِسَ الْمَدِينَةِ سَتَكُونُ مُغْلَقَةً غَدًا بِسَبَبِ الْأَمْطَارِ الْغَزِيرَةِ. | aʿlanati l-baladiyyatu masāʾa l-yawmi anna madārisa l-madīnati sa-takūnu mughlaqatan ghadan bi-sababi l-amṭāri l-ghazīrati. | This evening the city council announced that the city's schools will be closed tomorrow because of the heavy rain. | recording | tts |
+| `sentences/news-rain-quote.mp3` | وَقَالَ مُدِيرُ الْبَلَدِيَّةِ إِنَّ الطُّرُقَ خَطِيرَةٌ فِي الْمَطَرِ، وَنَصَحَ النَّاسَ بِالْبَقَاءِ فِي بُيُوتِهِمْ. | wa-qāla mudīru l-baladiyyati inna ṭ-ṭuruqa khaṭīratun fī l-maṭari, wa-naṣaḥa n-nāsa bi-l-baqāʾi fī buyūtihim. | The head of the city council said the roads are dangerous in the rain, and advised people to stay at home. | recording | tts |
+| `sentences/news-said-contest-success.mp3` | قَالَ مُدِيرُ الْمَدْرَسَةِ إِنَّ الْمُسَابَقَةَ كَانَتْ نَاجِحَةً. | qāla mudīru l-madrasati inna l-musābaqata kānat nājiḥatan. | The school's head said the competition was a success. | recording | tts |
+| `sentences/news-said-library-open.mp3` | قَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ. | qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin. | The library's director said the library is open every day. | recording | tts |
+| `sentences/news-school-contest-lead.mp3` | نَظَّمَتِ الْمَدْرَسَةُ يَوْمَ الْأَحَدِ مُسَابَقَةً لِلْقِرَاءَةِ، شَارَكَ فِيهَا ثَلَاثُونَ طَالِبًا. | naẓẓamati l-madrasatu yawma l-aḥadi musābaqatan li-l-qirāʾati, shāraka fīhā thalāthūna ṭāliban. | On Sunday the school held a reading competition, in which thirty students took part. | recording | tts |
+| `sentences/news-school-contest-quote.mp3` | وَقَالَ مُدِيرُ الْمَدْرَسَةِ إِنَّ عَدَدَ الْمُشَارِكِينَ أَكْبَرُ مِنْ عَدَدِهِمْ فِي الْعَامِ الْمَاضِي، وَأَضَافَ أَنَّ الْمَدْرَسَةَ سَتُنَظِّمُ مُسَابَقَةً لِلْكِتَابَةِ فِي الرَّبِيعِ. | wa-qāla mudīru l-madrasati inna ʿadada l-mushārikīna akbaru min ʿadadihim fī l-ʿāmi l-māḍī, wa-aḍāfa anna l-madrasata sa-tunaẓẓimu musābaqatan li-l-kitābati fī r-rabīʿi. | The school's head said more pupils took part than last year, and added that the school will hold a writing competition in the spring. | recording | tts |
+| `sentences/news-school-contest-winner.mp3` | وَفَازَتْ بِالْمُسَابَقَةِ طَالِبَةٌ عُمْرُهَا عَشْرُ سَنَوَاتٍ، قَرَأَتْ أَرْبَعِينَ كِتَابًا فِي سَنَةٍ وَاحِدَةٍ. | wa-fāzat bi-l-musābaqati ṭālibatun ʿumruhā ʿashru sanawātin, qaraʾat arbaʿīna kitāban fī sanatin wāḥidatin. | The competition was won by a ten-year-old pupil, who read forty books in one year. | recording | tts |
+| `sentences/news-stressed-free.mp3` | أَكَّدَ الْمُدِيرُ أَنَّ الدُّخُولَ مَجَّانِيٌّ. | akkada l-mudīru anna d-dukhūla majjāniyyun. | The director stressed that entry is free. | recording | tts |
+| `sentences/news-university-contest-lead.mp3` | نَظَّمَتِ الْجَامِعَةُ يَوْمَ الِاثْنَيْنِ مُسَابَقَةً لِلْكِتَابَةِ، شَارَكَ فِيهَا أَرْبَعُونَ طَالِبًا. | naẓẓamati l-jāmiʿatu yawma l-ithnayni musābaqatan li-l-kitābati, shāraka fīhā arbaʿūna ṭāliban. | On Monday the university held a writing competition, in which forty students took part. | recording | tts |
+| `sentences/para-general.mp3` | الْمُوَظَّفُ يَدْخُلُ الْمَكْتَبَ. يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ عَلَى الْحَاسُوبِ. هُوَ مُوَظَّفٌ جَدِيدٌ. | al-muwaẓẓafu yadkhulu al-maktaba. yaqraʾu ar-risālata wa-yaktubu ʿalā al-ḥāsūbi. huwa muwaẓẓafun jadīdun. | The employee enters the office. He reads the letter and writes on the computer. He is a new employee. | recording | tts |
+| `sentences/para-quranic.mp3` | الْمُسْلِمُ يَدْخُلُ الْمَسْجِدَ. يَقْرَأُ الْقُرْآنَ وَيَذْكُرُ اللهَ. يَطْلُبُ الْمَغْفِرَةَ. | al-muslimu yadkhulu al-masjida. yaqraʾu al-qurʾāna wa-yadhkuru llāha. yaṭlubu al-maghfirata. | The Muslim enters the mosque. He reads the Quran and remembers God. He seeks forgiveness. | recording | tts |
+| `sentences/quran-abasa-21-thumma.mp3` | ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ | thumma amātahu fa-aqbarahu | Then He causes his death and provides a grave for him. | recording | tts |
+| `sentences/quran-ahqaf-29-listen.mp3` | وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنْصِتُوا فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ | wa-idh ṣarafnā ilayka nafaran mina l-jinni yastamiʿūna l-qurʾāna fa-lammā ḥaḍarūhu qālū anṣitū fa-lammā quḍiya wallaw ilā qawmihim mundhirīna | And [mention, O Muḥammad], when We directed to you a few of the jinn, listening to the Qur’ān. And when they attended it, they said, "Listen attentively." And when it was concluded, they went back to their people as warners. | recording | tts |
+| `sentences/quran-ahzab-35-dpart.mp3` | إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ | inna l-muslimīna wa-l-muslimāti wa-l-muʾminīna wa-l-muʾmināti | Indeed, the Muslim men and Muslim women, the believing men and believing women… | recording | tts |
+| `sentences/quran-ahzab-70-argue.mp3` | يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا | yā ayyuhā lladhīna āmanū ttaqū llāha wa-qūlū qawlan sadīdan | O you who have believed, fear Allāh and speak words of appropriate justice. | recording | tts |
+| `sentences/quran-ala-2-3-fa.mp3` | الَّذِي خَلَقَ فَسَوَّى ۝ وَالَّذِي قَدَّرَ فَهَدَى | alladhī khalaqa fa-sawwā · wa-lladhī qaddara fa-hadā | Who created and proportioned · And who destined and [then] guided | recording | tts |
+| `sentences/quran-alaq-1-relative.mp3` | اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ | iqraʾ bi-smi rabbika lladhī khalaqa | Recite in the name of your Lord who created | recording | tts |
+| `sentences/quran-araf-157-participle.mp3` | الَّذِي يَجِدُونَهُ مَكْتُوبًا عِنْدَهُمْ فِي التَّوْرَاةِ وَالْإِنْجِيلِ | alladhī yajidūnahu maktūban ʿindahum fī t-tawrāti wa-l-injīli | …whom they find written [i.e., described] in what they have of the Torah and the Gospel… | recording | tts |
+| `sentences/quran-araf-204-form8.mp3` | وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ | wa-idhā quriʾa l-qurʾānu fa-stamiʿū lahu wa-anṣitū laʿallakum turḥamūna | So when the Qur’ān is recited, then listen to it and pay attention that you may receive mercy. | recording | tts |
+| `sentences/quran-asr-1-3.mp3` | وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ | wa-l-ʿaṣri · inna l-insāna la-fī khusrin · illā lladhīna āmanū wa-ʿamilū ṣ-ṣāliḥāti wa-tawāṣaw bi-l-ḥaqqi wa-tawāṣaw bi-ṣ-ṣabri | By time · Indeed, mankind is in loss · Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience. | recording | tts |
+| `sentences/quran-baqarah-106-anna.mp3` | أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ | a-lam taʿlam anna llāha ʿalā kulli shayʾin qadīrun | …Do you not know that Allāh is over all things competent? | recording | tts |
+| `sentences/quran-baqarah-153-inna.mp3` | إِنَّ اللَّهَ مَعَ الصَّابِرِينَ | inna llāha maʿa ṣ-ṣābirīna | …Indeed, Allāh is with the patient. | recording | tts |
+| `sentences/quran-baqarah-156-inna.mp3` | الَّذِينَ إِذَا أَصَابَتْهُمْ مُصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ | alladhīna idhā aṣābathum muṣībatun qālū innā li-llāhi wa-innā ilayhi rājiʿūna | Who, when disaster strikes them, say, "Indeed we belong to Allāh, and indeed to Him we will return." | recording | tts |
+| `sentences/quran-baqarah-173-inna.mp3` | إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ | inna llāha ghafūrun raḥīmun | …Indeed, Allāh is Forgiving and Merciful. | recording | tts |
+| `sentences/quran-baqarah-183-passive.mp3` | كُتِبَ عَلَيْكُمُ الصِّيَامُ | kutiba ʿalaykumu ṣ-ṣiyāmu | …decreed upon you is fasting… | recording | tts |
+| `sentences/quran-baqarah-184-alike.mp3` | أَيَّامًا مَعْدُودَاتٍ | ayyāman maʿdūdātin | [Fasting for] a limited number of days… | recording | tts |
+| `sentences/quran-baqarah-195-dpart.mp3` | إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ | inna llāha yuḥibbu l-muḥsinīna | …indeed, Allāh loves the doers of good. | recording | tts |
+| `sentences/quran-baqarah-197-conditional.mp3` | وَمَا تَفْعَلُوا مِنْ خَيْرٍ يَعْلَمْهُ اللهُ | wa-mā tafʿalū min khayrin yaʿlamhu llāhu | …And whatever good you do - Allāh knows it… | recording | tts |
+| `sentences/quran-baqarah-2-opening.mp3` | ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ | dhālika l-kitābu lā rayba fīhi | This is the Book about which there is no doubt… | recording | tts |
+| `sentences/quran-baqarah-255-opening.mp3` | اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ | allāhu lā ilāha illā huwa l-ḥayyu l-qayyūmu | Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining… | recording | tts |
+| `sentences/quran-baqarah-282-scribe.mp3` | وَلْيَكْتُبْ بَيْنَكُمْ كَاتِبٌ بِالْعَدْلِ | wa-l-yaktub baynakum kātibun bi-l-ʿadli | …And let a scribe write [it] between you in justice… | recording | tts |
+| `sentences/quran-baqarah-286-opening.mp3` | لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا | lā yukallifu llāhu nafsan illā wusʿahā | Allāh does not charge a soul except [with that within] its capacity… | recording | tts |
+| `sentences/quran-baqarah-30-inna.mp3` | وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً | wa-idh qāla rabbuka li-l-malāʾikati innī jāʿilun fī l-arḍi khalīfatan | And [mention, O Muḥammad], when your Lord said to the angels, "Indeed, I will make upon the earth a successive authority."… | recording | tts |
+| `sentences/quran-baqarah-32.mp3` | قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ | qālū subḥānaka lā ʿilma lanā illā mā ʿallamtanā innaka anta l-ʿalīmu l-ḥakīmu | They said, "Exalted are You; we have no knowledge except what You have taught us. Indeed, it is You who is the Knowing, the Wise." | recording | tts |
+| `sentences/quran-baqarah-37-inna.mp3` | إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ | innahu huwa t-tawwābu r-raḥīmu | …Indeed, it is He who is the Accepting of Repentance, the Merciful. | recording | tts |
+| `sentences/quran-buruj-21-22.mp3` | بَلْ هُوَ قُرْآنٌ مَجِيدٌ ۝ فِي لَوْحٍ مَحْفُوظٍ | bal huwa qurʾānun majīdun · fī lawḥin maḥfūẓin | But this is an honored Qur’ān · [Inscribed] in a Preserved Slate. | recording | tts |
+| `sentences/quran-fatiha-1-7.mp3` | بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ | bismi llāhi r-raḥmāni r-raḥīmi · al-ḥamdu li-llāhi rabbi l-ʿālamīna · ar-raḥmāni r-raḥīmi · māliki yawmi d-dīni · iyyāka naʿbudu wa-iyyāka nastaʿīnu · ihdinā ṣ-ṣirāṭa l-mustaqīma · ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīna | In the name of Allāh, the Entirely Merciful, the Especially Merciful. · [All] praise is [due] to Allāh, Lord of the worlds · The Entirely Merciful, the Especially Merciful · Sovereign of the Day of Recompense. · It is You we worship and You we ask for help. · Guide us to the straight path · The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray. | recording | tts |
+| `sentences/quran-fatiha-2.mp3` | الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ | al-ḥamdu lillāhi rabbi l-ʿālamīna | [All] praise is [due] to Allāh, Lord of the worlds | recording | tts |
+| `sentences/quran-fatiha-5-form10.mp3` | إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ | iyyāka naʿbudu wa-iyyāka nastaʿīnu | It is You we worship and You we ask for help. | recording | tts |
+| `sentences/quran-fatiha-6-naqis.mp3` | اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ | ihdinā ṣ-ṣirāṭa l-mustaqīm | Guide us to the straight path | recording | tts |
+| `sentences/quran-fatihah-7-relative.mp3` | صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ | ṣirāṭa lladhīna anʿamta ʿalayhim | The path of those upon whom You have bestowed favor… | recording | tts |
+| `sentences/quran-fatir-1-participle.mp3` | الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ | al-ḥamdu li-llāhi fāṭiri s-samāwāti wa-l-arḍi | [All] praise is [due] to Allāh, Creator of the heavens and the earth… | recording | tts |
+| `sentences/quran-fussilat-30-inna.mp3` | إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا | inna lladhīna qālū rabbunā llāhu thumma staqāmū | Indeed, those who have said, "Our Lord is Allāh" and then remained on a right course… | recording | tts |
+| `sentences/quran-hadid-3-joining.mp3` | هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ | huwa l-awwalu wa-l-ākhiru wa-ẓ-ẓāhiru wa-l-bāṭinu wa-huwa bi-kulli shayʾin ʿalīmun | He is the First and the Last, the Ascendant and the Intimate, and He is, of all things, Knowing. | recording | tts |
+| `sentences/quran-hashr-24-participle.mp3` | هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ | huwa llāhu l-khāliqu l-bāriʾu l-muṣawwiru | He is Allāh, the Creator, the Producer, the Fashioner… | recording | tts |
+| `sentences/quran-hijr-9-form2.mp3` | إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ | innā naḥnu nazzalnā dh-dhikra wa-innā lahu la-ḥāfiẓūna | Indeed, it is We who sent down the message [i.e., the Qur’ān], and indeed, We will be its guardian. | recording | tts |
+| `sentences/quran-hujurat-13-form6.mp3` | وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا | wa-jaʿalnākum shuʿūban wa-qabāʾila li-taʿārafū | …and made you peoples and tribes that you may know one another… | recording | tts |
+| `sentences/quran-hujurat-6-check.mp3` | يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ | yā ayyuhā lladhīna āmanū in jāʾakum fāsiqun bi-nabaʾin fa-tabayyanū an tuṣībū qawman bi-jahālatin fa-tuṣbiḥū ʿalā mā faʿaltum nādimīna | O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful. | recording | tts |
+| `sentences/quran-ikhlas-1-4.mp3` | قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ | qul huwa llāhu aḥadun · allāhu ṣ-ṣamadu · lam yalid wa-lam yūlad · wa-lam yakun lahu kufuwan aḥadun | Say, "He is Allāh, [who is] One · Allāh, the Eternal Refuge. · He neither begets nor is born · Nor is there to Him any equivalent." | recording | tts |
+| `sentences/quran-ikhlas-1-ajwaf.mp3` | قُلْ هُوَ اللهُ أَحَدٌ | qul huwa llāhu aḥad | Say, "He is Allāh, [who is] One… | recording | tts |
+| `sentences/quran-ikhlas-3-mithal.mp3` | لَمْ يَلِدْ وَلَمْ يُولَدْ | lam yalid wa-lam yūlad | He neither begets nor is born | recording | tts |
+| `sentences/quran-imran-159-dpart.mp3` | إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ | inna llāha yuḥibbu l-mutawakkilīna | …Indeed, Allāh loves those who rely [upon Him]. | recording | tts |
+| `sentences/quran-imran-160-form5.mp3` | وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ | wa-ʿalā llāhi fa-l-yatawakkali l-muʾminūna | …And upon Allāh let the believers rely. | recording | tts |
+| `sentences/quran-imran-17-dpart.mp3` | وَالْمُسْتَغْفِرِينَ بِالْأَسْحَارِ | wa-l-mustaghfirīna bi-l-asḥāri | …and those who seek forgiveness before dawn. | recording | tts |
+| `sentences/quran-imran-19-dmasdar.mp3` | إِنَّ الدِّينَ عِنْدَ اللَّهِ الْإِسْلَامُ | inna d-dīna ʿinda llāhi l-islāmu | Indeed, the religion in the sight of Allāh is Islām… | recording | tts |
+| `sentences/quran-infitar-1-form7.mp3` | إِذَا السَّمَاءُ انْفَطَرَتْ | idhā s-samāʾu nfaṭarat | When the sky breaks apart | recording | tts |
+| `sentences/quran-isra-1-form3.mp3` | الَّذِي بَارَكْنَا حَوْلَهُ | alladhī bāraknā ḥawlahu | …whose surroundings We have blessed… | recording | tts |
+| `sentences/quran-isra-36-listen.mp3` | وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَئِكَ كَانَ عَنْهُ مَسْئُولًا | wa-lā taqfu mā laysa laka bihi ʿilmun inna s-samʿa wa-l-baṣara wa-l-fuʾāda kullu ulāʾika kāna ʿanhu masʾūlan | And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart - about all those [one] will be questioned. | recording | tts |
+| `sentences/quran-isra-53-formal.mp3` | وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ إِنَّ الشَّيْطَانَ كَانَ لِلْإِنْسَانِ عَدُوًّا مُبِينًا | wa-qul li-ʿibādī yaqūlū llatī hiya aḥsanu inna sh-shayṭāna yanzaghu baynahum inna sh-shayṭāna kāna li-l-insāni ʿaduwwan mubīnan | And tell My servants to say that which is best. Indeed, Satan induces [dissension] among them. Indeed Satan is ever, to mankind, a clear enemy. | recording | tts |
+| `sentences/quran-kafirun-2.mp3` | لَا أَعْبُدُ مَا تَعْبُدُونَ | lā aʿbudu mā taʿbudūna | I do not worship what you worship. | recording | tts |
+| `sentences/quran-kafirun-3-participle.mp3` | وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa-lā antum ʿābidūna mā aʿbudu | Nor are you worshippers of what I worship. | recording | tts |
+| `sentences/quran-kafirun-6-possessive.mp3` | لَكُمْ دِينُكُمْ وَلِيَ دِينِ | lakum dīnukum wa-liya dīni | For you is your religion, and for me is my religion. | recording | tts |
+| `sentences/quran-kahf-1-relative.mp3` | الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ | al-ḥamdu li-llāhi lladhī anzala ʿalā ʿabdihi l-kitāba | [All] praise is [due] to Allāh, who has sent down upon His Servant [Muḥammad (ﷺ)] the Book… | recording | tts |
+| `sentences/quran-kahf-13-news.mp3` | نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى | naḥnu naquṣṣu ʿalayka nabaʾahum bi-l-ḥaqqi innahum fityatun āmanū bi-rabbihim wa-zidnāhum hudan | It is We who relate to you, [O Muḥammad], their story in truth. Indeed, they were youths who believed in their Lord, and We increased them in guidance. | recording | tts |
+| `sentences/quran-kahf-19-labith.mp3` | قَالَ قَائِلٌ مِنْهُمْ كَمْ لَبِثْتُمْ قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ | qāla qāʾilun minhum kam labithtum qālū labithnā yawman aw baʿḍa yawmin | …Said a speaker from among them, "How long have you remained [here]?" They said, "We have remained a day or part of a day."… | recording | tts |
+| `sentences/quran-kawthar-1-3.mp3` | إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ | innā aʿṭaynāka l-kawthara · fa-ṣalli li-rabbika wa-nḥar · inna shāniʾaka huwa l-abtaru | Indeed, We have granted you, [O Muḥammad], al-Kawthar. · So pray to your Lord and offer sacrifice [to Him alone]. · Indeed, your enemy is the one cut off. | recording | tts |
+| `sentences/quran-mulk-1-form6.mp3` | تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ | tabāraka lladhī bi-yadihi l-mulku wa-huwa ʿalā kulli shayʾin qadīrun | Blessed is He in whose hand is dominion, and He is over all things competent | recording | tts |
+| `sentences/quran-naba-1-5.mp3` | عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ ۝ الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ ۝ كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ | ʿamma yatasāʾalūna · ʿani n-nabaʾi l-ʿaẓīmi · alladhī hum fīhi mukhtalifūna · kallā sa-yaʿlamūna · thumma kallā sa-yaʿlamūna | About what are they asking one another? · About the great news · That over which they are in disagreement. · No! They are going to know. · Then, no! They are going to know. | recording | tts |
+| `sentences/quran-naba-4-5.mp3` | كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ | kallā sa-yaʿlamūna · thumma kallā sa-yaʿlamūna | No! They are going to know. · Then, no! They are going to know. | recording | tts |
+| `sentences/quran-naba-40-layta.mp3` | وَيَقُولُ الْكَافِرُ يَا لَيْتَنِي كُنْتُ تُرَابًا | wa-yaqūlu l-kāfiru yā laytanī kuntu turāban | …and the disbeliever will say, "Oh, I wish that I were dust!" | recording | tts |
+| `sentences/quran-nahl-125-argue.mp3` | ادْعُ إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُمْ بِالَّتِي هِيَ أَحْسَنُ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَنْ ضَلَّ عَنْ سَبِيلِهِ وَهُوَ أَعْلَمُ بِالْمُهْتَدِينَ | udʿu ilā sabīli rabbika bi-l-ḥikmati wa-l-mawʿiẓati l-ḥasanati wa-jādilhum bi-llatī hiya aḥsanu inna rabbaka huwa aʿlamu bi-man ḍalla ʿan sabīlihi wa-huwa aʿlamu bi-l-muhtadīna | Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best. Indeed, your Lord is most knowing of who has strayed from His way, and He is most knowing of who is [rightly] guided. | recording | tts |
+| `sentences/quran-naml-22-news.mp3` | فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطْتُ بِمَا لَمْ تُحِطْ بِهِ وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ | fa-makatha ghayra baʿīdin fa-qāla aḥaṭtu bi-mā lam tuḥiṭ bihi wa-jiʾtuka min sabaʾin bi-nabaʾin yaqīnin | But he [i.e., the hoopoe] stayed not long and said, "I have encompassed [in knowledge] that which you have not encompassed, and I have come to you from Sheba with certain news. | recording | tts |
+| `sentences/quran-naml-27-check.mp3` | قَالَ سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ | qāla sa-nanẓuru a-ṣadaqta am kunta mina l-kādhibīna | [Solomon] said, "We will see whether you were truthful or were of the liars. | recording | tts |
+| `sentences/quran-nas-1-3.mp3` | قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ | qul aʿūdhu bi-rabbi n-nāsi · maliki n-nāsi · ilāhi n-nāsi | Say, "I seek refuge in the Lord of mankind · The Sovereign of mankind · The God of mankind… | recording | tts |
+| `sentences/quran-nisa-164-dmasdar.mp3` | وَكَلَّمَ اللَّهُ مُوسَى تَكْلِيمًا | wa-kallama llāhu mūsā taklīman | …And Allāh spoke to Moses with [direct] speech. | recording | tts |
+| `sentences/quran-nisa-17-kana.mp3` | وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا | wa-kāna llāhu ʿalīman ḥakīman | …and Allāh is ever Knowing and Wise. | recording | tts |
+| `sentences/quran-nisa-28-passive.mp3` | وَخُلِقَ الْإِنْسَانُ ضَعِيفًا | wa-khuliqa l-insānu ḍaʿīfan | …and mankind was created weak. | recording | tts |
+| `sentences/quran-nuh-10-form10.mp3` | فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا | fa-qultu staghfirū rabbakum innahu kāna ghaffāran | And said, 'Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver. | recording | tts |
+| `sentences/quran-qadr-1-form4.mp3` | إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ | innā anzalnāhu fī laylati l-qadri | Indeed, We sent it [i.e., the Qur’ān] down during the Night of Decree. | recording | tts |
+| `sentences/quran-qaf-37-listen.mp3` | إِنَّ فِي ذَلِكَ لَذِكْرَى لِمَنْ كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ | inna fī dhālika la-dhikrā li-man kāna lahu qalbun aw alqā s-samʿa wa-huwa shahīdun | Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind]. | recording | tts |
+| `sentences/quran-qariah-1-3.mp3` | الْقَارِعَةُ ۝ مَا الْقَارِعَةُ ۝ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ | al-qāriʿatu · mā l-qāriʿatu · wa-mā adrāka mā l-qāriʿatu | The Striking Calamity · What is the Striking Calamity? · And what can make you know what is the Striking Calamity? | recording | tts |
+| `sentences/quran-qiyamah-17-masdar.mp3` | إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ | inna ʿalaynā jamʿahu wa-qurʾānahu | Indeed, upon Us is its collection [in your heart] and [to make possible] its recitation. | recording | tts |
+| `sentences/quran-quraysh-1-4.mp3` | لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | li-īlāfi qurayshin · īlāfihim riḥlata sh-shitāʾi wa-ṣ-ṣayfi · fa-l-yaʿbudū rabba hādhā l-bayti · alladhī aṭʿamahum min jūʿin wa-āmanahum min khawfin | For the accustomed security of the Quraysh · Their accustomed security [in] the caravan of winter and summer · Let them worship the Lord of this House · Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear. | recording | tts |
+| `sentences/quran-quraysh-4-possessive.mp3` | الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhī aṭʿamahum min jūʿin wa-āmanahum min khawfin | Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear. | recording | tts |
+| `sentences/quran-raad-28-masdar.mp3` | أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ | a-lā bi-dhikri llāhi taṭmaʾinnu l-qulūbu | …Unquestionably, by the remembrance of Allāh hearts are assured. | recording | tts |
+| `sentences/quran-rahman-1-4.mp3` | الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ | ar-raḥmānu · ʿallama l-qurʾāna · khalaqa l-insāna · ʿallamahu l-bayāna | The Most Merciful · Taught the Qur’ān · Created man · [And] taught him eloquence. | recording | tts |
+| `sentences/quran-rum-30-relative.mp3` | فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا | fiṭrata llāhi llatī faṭara n-nāsa ʿalayhā | …[Adhere to] the fiṭrah of Allāh upon which He has created [all] people… | recording | tts |
+| `sentences/quran-rum-6-lakinna.mp3` | وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ | wa-lākinna akthara n-nāsi lā yaʿlamūna | …but most of the people do not know. | recording | tts |
+| `sentences/quran-sad-29-dpart.mp3` | كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ | kitābun anzalnāhu ilayka mubārakun | [This is] a blessed Book which We have revealed to you, [O Muḥammad]… | recording | tts |
+| `sentences/quran-saff-4-kaanna.mp3` | كَأَنَّهُمْ بُنْيَانٌ مَرْصُوصٌ | ka-annahum bunyānun marṣūṣun | …as though they are a [single] structure joined firmly. | recording | tts |
+| `sentences/quran-sharh-5-fa.mp3` | فَإِنَّ مَعَ الْعُسْرِ يُسْرًا | fa-inna maʿa l-ʿusri yusran | For indeed, with hardship [will be] ease [i.e., relief]. | recording | tts |
+| `sentences/quran-sharh-6-inna.mp3` | إِنَّ مَعَ الْعُسْرِ يُسْرًا | inna maʿa l-ʿusri yusran | Indeed, with hardship [will be] ease. | recording | tts |
+| `sentences/quran-taha-114-masdar.mp3` | وَقُلْ رَبِّ زِدْنِي عِلْمًا | wa-qul rabbi zidnī ʿilman | …and say, "My Lord, increase me in knowledge." | recording | tts |
+| `sentences/quran-taha-13-listen.mp3` | وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَى | wa-ana khtartuka fa-stamiʿ li-mā yūḥā | And I have chosen you, so listen to what is revealed [to you]. | recording | tts |
+| `sentences/quran-taha-14-inna.mp3` | إِنَّنِي أَنَا اللَّهُ لَا إِلَهَ إِلَّا أَنَا | innanī anā llāhu lā ilāha illā anā | Indeed, I am Allāh. There is no deity except Me… | recording | tts |
+| `sentences/quran-takathur-3-4.mp3` | كَلَّا سَوْفَ تَعْلَمُونَ ۝ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ | kallā sawfa taʿlamūna · thumma kallā sawfa taʿlamūna | No! You are going to know. · Then, no! You are going to know. | recording | tts |
+| `sentences/quran-tur-1-2-participle.mp3` | وَالطُّورِ ۝ وَكِتَابٍ مَسْطُورٍ | wa-ṭ-ṭūri · wa-kitābin masṭūrin | By the mount · And [by] a Book inscribed | recording | tts |
+| `sentences/quran-waqiah-77-78-participle.mp3` | إِنَّهُ لَقُرْآنٌ كَرِيمٌ ۝ فِي كِتَابٍ مَكْنُونٍ | innahu la-qurʾānun karīmun · fī kitābin maknūnin | Indeed, it is a noble Qur’ān. · In a Register well-protected | recording | tts |
+| `sentences/quran-waqiah-80-dmasdar.mp3` | تَنْزِيلٌ مِنْ رَبِّ الْعَالَمِينَ | tanzīlun min rabbi l-ʿālamīna | [It is] a revelation from the Lord of the worlds. | recording | tts |
+| `sentences/quran-yasin-3-alike.mp3` | إِنَّكَ لَمِنَ الْمُرْسَلِينَ | innaka la-mina l-mursalīna | Indeed you, [O Muḥammad], are from among the messengers | recording | tts |
+| `sentences/quran-yusuf-2-inna.mp3` | إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ | innā anzalnāhu qurʾānan ʿarabiyyan laʿallakum taʿqilūna | Indeed, We have sent it down as an Arabic Qur’ān that you might understand. | recording | tts |
+| `sentences/quran-zalzalah-7-conditional.mp3` | فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ | fa-man yaʿmal mithqāla dharratin khayran yarah | So whoever does an atom's weight of good will see it | recording | tts |
+| `sentences/quran-zumar-18-listen.mp3` | الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ | alladhīna yastamiʿūna l-qawla fa-yattabiʿūna aḥsanahu | Who listen to speech and follow the best of it… | recording | tts |
 | `sentences/read-bag-new.mp3` | الْحَقِيبَةُ جَدِيدَةٌ | al-ḥaqībatu jadīdatun | The bag is new. | recording | tts |
 | `sentences/read-bag-under-chair.mp3` | الْحَقِيبَةُ تَحْتَ الْكُرْسِيِّ | al-ḥaqībatu taḥta al-kursiyyi | The bag is under the chair. | recording | tts |
-| `sentences/read-book-on-table.mp3` | الْكِتَابُ عَلَى الطَّاوِلَةِ | al-kitābu ʿalā aṭ-ṭāwilati | The book is on the table. | recording | tts |
 | `sentences/read-coffee-delicious.mp3` | الْقَهْوَةُ لَذِيذَةٌ | al-qahwatu ladhīdhatun | The coffee is delicious. | recording | tts |
 | `sentences/read-friend-university.mp3` | صَدِيقِي فِي الْجَامِعَةِ | ṣadīqī fī al-jāmiʿati | My friend is at the university. | recording | tts |
 | `sentences/read-he-engineer.mp3` | هُوَ مُهَنْدِسٌ | huwa muhandisun | He is an engineer. | recording | tts |
-| `sentences/read-i-student.mp3` | أَنَا طَالِبٌ | anā ṭālibun | I am a student. | recording | tts |
+| `sentences/read-i-busy.mp3` | أَنَا مَشْغُولٌ | anā mashghūlun | I am busy. | recording | tts |
 | `sentences/read-not-cold-today.mp3` | لَيْسَ الطَّقْسُ بَارِدًا الْيَوْمَ | laysa aṭ-ṭaqsu bāridan al-yawma | The weather is not cold today. | recording | tts |
+| `sentences/read-para-friday-mosque.mp3` | نَحْنُ فِي مَسْجِدِنَا يَوْمَ الْجُمُعَةِ. النَّاسُ الَّذِينَ مَعَنَا كَثِيرُونَ، لِأَنَّ الْيَوْمَ يَوْمُ الْجُمُعَةِ. مَسْجِدُنَا قَدِيمٌ، لٰكِنَّ الْمِحْرَابَ جَدِيدٌ. قَالَ الْإِمَامُ إِنَّ الدَّرْسَ بَعْدَ الصَّلَاةِ. | naḥnu fī masjidinā yawma l-jumuʿati. an-nāsu lladhīna maʿanā kathīrūna, li-anna l-yawma yawmu l-jumuʿati. masjidunā qadīmun, lākinna l-miḥrāba jadīdun. qāla l-imāmu inna d-darsa baʿda ṣ-ṣalāti. | We are in our mosque on Friday. The people who are with us are many, because today is Friday. Our mosque is old, but the prayer niche is new. The imam said that the lesson is after the prayer. | recording | tts |
 | `sentences/read-para-garden.mp3` | ذَاتَ يَوْمٍ، كَانَ الطَّقْسُ جَمِيلًا. بَيْنَمَا كَانَ الرَّجُلُ فِي الْحَدِيقَةِ، رَأَى طَائِرَةً فِي السَّمَاءِ فَجْأَةً. طَبْعًا، كَانَ سَعِيدًا. | dhāta yawmin, kāna aṭ-ṭaqsu jamīlan. baynamā kāna ar-rajulu fī al-ḥadīqati, raʾā ṭāʾiratan fī as-samāʾi fajʾatan. ṭabʿan, kāna saʿīdan. | One day, the weather was beautiful. While the man was in the garden, he suddenly saw a plane in the sky. Of course, he was happy. | recording | tts |
+| `sentences/read-para-library-learner.mp3` | الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ، لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ. أَنَا مُتَعَلِّمٌ جَدِيدٌ، وَأُرِيدُ قِرَاءَةَ كِتَابٍ مَعْرُوفٍ. الْمُعَلِّمُ الَّذِي يُعَلِّمُنَا كَاتِبٌ مَعْرُوفٌ أَيْضًا. الِانْتِظَارُ طَوِيلٌ، لٰكِنَّ الْقِرَاءَةَ جَمِيلَةٌ. | al-maktabatu maftūḥatun al-yawma, lākinna maktaba l-istiqbāli mughlaqun. anā mutaʿallimun jadīdun, wa-urīdu qirāʾata kitābin maʿrūfin. al-muʿallimu lladhī yuʿallimunā kātibun maʿrūfun ayḍan. al-intiẓāru ṭawīlun, lākinna l-qirāʾata jamīlatun. | The library is open today, but the reception desk is closed. I am a new learner, and I want to read a well-known book. The teacher who teaches us is a well-known writer too. The wait is long, but reading is beautiful. | recording | tts |
+| `sentences/read-para-mosque-lesson.mp3` | بَعْدَ الصَّلَاةِ دَرْسٌ فِي الْمَسْجِدِ. الْمُعَلِّمُ عَالِمٌ مَعْرُوفٌ، وَالْمُسْتَمِعُونَ كَثِيرُونَ. الدَّرْسُ عَنْ طَلَبِ الْعِلْمِ وَذِكْرِ اللَّهِ. أَنَا جَالِسٌ مَعَ أَخِي، وَهُوَ حَافِظٌ لِلْقُرْآنِ. | baʿda ṣ-ṣalāti darsun fī l-masjidi. al-muʿallimu ʿālimun maʿrūfun, wa-l-mustamiʿūna kathīrūna. ad-darsu ʿan ṭalabi l-ʿilmi wa-dhikri llāhi. anā jālisun maʿa akhī, wa-huwa ḥāfiẓun li-l-qurʾāni. | After the prayer there is a lesson in the mosque. The teacher is a well-known scholar, and the listeners are many. The lesson is about seeking knowledge and the remembrance of God. I am sitting with my brother, and he knows the Qur'an by heart. | recording | tts |
+| `sentences/read-para-new-student.mp3` | أَخِي طَالِبٌ جَدِيدٌ فِي الْمَدْرَسَةِ. دِرَاسَةُ الْعَرَبِيَّةِ صَعْبَةٌ، لٰكِنَّ الْمُعَلِّمَ صَابِرٌ. الطُّلَّابُ يَتَعَاوَنُونَ، وَالتَّعَاوُنُ بَيْنَهُمْ جَمِيلٌ. بَعْدَ الدَّرْسِ هُوَ مُتْعَبٌ، لٰكِنَّهُ سَعِيدٌ. | akhī ṭālibun jadīdun fī l-madrasati. dirāsatu l-ʿarabiyyati ṣaʿbatun, lākinna l-muʿallima ṣābirun. aṭ-ṭullābu yataʿāwanūna, wa-t-taʿāwunu baynahum jamīlun. baʿda d-darsi huwa mutʿabun, lākinnahu saʿīdun. | My brother is a new student at the school. Studying Arabic is difficult, but the teacher is patient. The students cooperate, and the cooperation between them is beautiful. After the lesson he is tired, but he is happy. | recording | tts |
 | `sentences/read-para-teacher-trip.mp3` | ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ. سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ. | dhāta yawmin sāfara ar-rajulu alladhī huwa muʿallimun ilā madīnatin baʿīdatin. kāna aṭ-ṭaqsu bāridan fī aṣ-ṣabāḥi, lākinnahu dāfiʾun fī al-masāʾi. samiʿa ar-rajulu anna al-ḥadīqata jamīlatun, thumma dhahaba ilā al-ḥadīqati. akhīran, laʿallahu saʿīdun al-āna. | One day, the man who is a teacher traveled to a distant city. The weather was cold in the morning, but it's warm in the evening. The man heard that the garden was beautiful, then he went to the garden. Finally, perhaps he is happy now. | recording | tts |
-| `sentences/read-para-trip.mp3` | أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، قَرَأَ كِتَابًا. أَخِيرًا، وَصَلَ الْقِطَارُ، وَرَجَعَ الطَّالِبُ إِلَى الْبَيْتِ. كَانَ سَعِيدًا. | awwalan, ishtarā aṭ-ṭālibu tadhkiratan. thumma sāfara bi-al-qiṭāri ilā al-madīnati. athnāʾa ar-riḥlati, qaraʾa kitāban. akhīran, waṣala al-qiṭāru, wa-rajaʿa aṭ-ṭālibu ilā al-bayti. kāna saʿīdan. | First, the student bought a ticket. Then he traveled by train to the city. During the trip, he read a book. Finally, the train arrived, and the student returned home. He was happy. | recording | tts |
-| `sentences/read-parents-office-home.mp3` | الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ | al-abu fī al-maktabi wa-al-ummu fī al-bayti | The father is in the office and the mother is at home. | recording | tts |
+| `sentences/read-para-trip.mp3` | أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، كَتَبَ رِسَالَةً إِلَى زَمِيلِهِ. أَخِيرًا، وَصَلَ الْقِطَارُ، وَذَهَبَ الْمُوَظَّفُ إِلَى الْفُنْدُقِ. كَانَ سَعِيدًا. | awwalan, ishtarā al-muwaẓẓafu tadhkiratan. thumma sāfara bi-al-qiṭāri ilā al-madīnati. athnāʾa ar-riḥlati, kataba risālatan ilā zamīlihi. akhīran, waṣala al-qiṭāru, wa-dhahaba al-muwaẓẓafu ilā al-funduqi. kāna saʿīdan. | First, the employee bought a ticket. Then he traveled by train to the city. During the trip, he wrote a message to his colleague. Finally, the train arrived, and the employee went to the hotel. He was happy. | recording | tts |
+| `sentences/read-para-village-trip.mp3` | سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا. | sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. baytunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan. | We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our house in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow. | recording | tts |
+| `sentences/read-parents-office-bank.mp3` | الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَنْكِ | al-abu fī al-maktabi wa-al-ummu fī al-banki | The father is in the office and the mother is at the bank. | recording | tts |
 | `sentences/read-room-clean.mp3` | الْغُرْفَةُ نَظِيفَةٌ | al-ghurfatu naẓīfatun | The room is clean. | recording | tts |
 | `sentences/read-that-man-doctor.mp3` | ذَلِكَ الرَّجُلُ طَبِيبٌ | dhālika ar-rajulu ṭabībun | That man is a doctor. | recording | tts |
 | `sentences/read-this-my-bag.mp3` | هَذِهِ حَقِيبَتِي | hādhihi ḥaqībatī | This is my bag. | recording | tts |
-| `sentences/read-this-my-house.mp3` | هَذَا بَيْتِي | hādhā baytī | This is my house. | recording | tts |
-| `sentences/read-this-not-my-pen.mp3` | هَذَا لَيْسَ قَلَمِي | hādhā laysa qalamī | This is not my pen. | recording | tts |
+| `sentences/read-this-my-office.mp3` | هَذَا مَكْتَبِي | hādhā maktabī | This is my office. | recording | tts |
+| `sentences/read-this-not-my-phone.mp3` | هَذَا لَيْسَ هَاتِفِي | hādhā laysa hātifī | This is not my phone. | recording | tts |
 | `sentences/read-tired-but-happy.mp3` | أَنَا مُتْعَبٌ لَكِنْ سَعِيدٌ | anā mutʿabun lākin saʿīdun | I am tired but happy. | recording | tts |
+| `sentences/read-watch-on-table.mp3` | السَّاعَةُ عَلَى الطَّاوِلَةِ | as-sāʿatu ʿalā aṭ-ṭāwilati | The watch is on the table. | recording | tts |
 | `sentences/read-weather-hot.mp3` | الطَّقْسُ حَارٌّ | aṭ-ṭaqsu ḥārrun | The weather is hot. | recording | tts |
-| `sentences/sent-book-beautiful.mp3` | الْكِتَابُ جَمِيلٌ | al-kitābu jamīlun | The book is beautiful. | recording | tts |
-| `sentences/sent-book-beautiful.mp3` | الْكتاب جميل | al-kitābu jamīlun | The book is beautiful. | alias | tts |
-| `sentences/sent-book-beautiful.mp3` | الكتاب جميل | al-kitābu jamīlun | The book is beautiful. | alias | tts |
-| `sentences/sent-girl-happy.mp3` | الْبِنْتُ سَعِيدَةٌ | al-bintu saʿīdatun | The girl is happy. | recording | tts |
-| `sentences/sent-girl-happy.mp3` | الْبنْت سعيدة | al-bintu saʿīdatun | The girl is happy. | alias | tts |
-| `sentences/sent-girl-happy.mp3` | البنت سعيدة | al-bintu saʿīdatun | The girl is happy. | alias | tts |
-| `sentences/sent-house-big.mp3` | الْبَيْتُ كَبِيرٌ | al-baytu kabīrun | The house is big. | recording | tts |
-| `sentences/sent-house-big.mp3` | الْبيْت كبير | al-baytu kabīrun | The house is big. | alias | tts |
-| `sentences/sent-house-big.mp3` | البيت كبير | al-baytu kabīrun | The house is big. | alias | tts |
+| `sentences/role-boy-was-happy.mp3` | كَانَ الْوَلَدُ سَعِيدًا | kāna l-waladu saʿīdan | The boy was happy. | recording | tts |
+| `sentences/role-boy-will-write.mp3` | سَيَكْتُبُ الْوَلَدُ الدَّرْسَ | sa-yaktubu l-waladu d-darsa | The boy will write the lesson. | recording | tts |
+| `sentences/role-colleagues-wrote-svo.mp3` | الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ | az-zumalāʾu katabū r-risālata | The colleagues wrote the message. | recording | tts |
+| `sentences/role-colleagues-wrote-vso.mp3` | كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ | kataba z-zumalāʾu r-risālata | The colleagues wrote the message. | recording | tts |
+| `sentences/role-doctor-in-hospital.mp3` | الطَّبِيبُ فِي الْمُسْتَشْفَى | aṭ-ṭabību fī l-mustashfā | The doctor is at the hospital. | recording | tts |
+| `sentences/role-employee-writes-message.mp3` | الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ | al-muwaẓẓafu yaktubu r-risālata | The employee is writing the message. | recording | tts |
+| `sentences/role-grandfathers-car-door.mp3` | بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ | bābu sayyārati jaddī jadīdun | The door of my grandfather's car is new. | recording | tts |
+| `sentences/role-he-at-home.mp3` | هُوَ فِي الْبَيْتِ | huwa fī l-bayti | He is at home. | recording | tts |
+| `sentences/role-his-phone-new.mp3` | هَاتِفُهُ جَدِيدٌ | hātifuhu jadīdun | His phone is new. | recording | tts |
+| `sentences/role-i-am-engineer.mp3` | أَنَا مُهَنْدِسٌ | anā muhandisun | I am an engineer. | recording | tts |
+| `sentences/role-i-have-question.mp3` | عِنْدِي سُؤَالٌ | ʿindī suʾālun | I have a question. | recording | tts |
+| `sentences/role-i-was-ill.mp3` | كُنْتُ مَرِيضًا | kuntu marīḍan | I was ill. | recording | tts |
+| `sentences/role-library-in-school.mp3` | إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً | inna fī l-madrasati maktabatan | The school truly has a library. | recording | tts |
+| `sentences/role-man-drinks-coffee.mp3` | يَشْرَبُ الرَّجُلُ الْقَهْوَةَ | yashrabu r-rajulu l-qahwata | The man drinks the coffee. | recording | tts |
+| `sentences/role-man-in-office.mp3` | فِي الْمَكْتَبِ رَجُلٌ | fī l-maktabi rajulun | There is a man in the office. | recording | tts |
+| `sentences/role-man-opened-office-door.mp3` | فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ | fataḥa r-rajulu bāba l-maktabi | The man opened the door of the office. | recording | tts |
+| `sentences/role-man-read-doctors-letter.mp3` | قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ | qaraʾa r-rajulu risālata ṭ-ṭabībi | The man read the doctor's letter. | recording | tts |
+| `sentences/role-mother-teaches-arabic.mp3` | تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ | tuʿallimu l-ummu l-aṭfāla l-ʿarabiyyata | The mother teaches the children Arabic. | recording | tts |
+| `sentences/role-read-it-yesterday.mp3` | قَرَأْتُهُ أَمْسِ | qaraʾtuhu amsi | I read it yesterday. | recording | tts |
+| `sentences/role-student-went-school.mp3` | ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ | dhahaba ṭ-ṭālibu ilā l-madrasati | The student went to school. | recording | tts |
+| `sentences/role-this-book-i-read.mp3` | هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ | hādhā l-kitābu lladhī qaraʾtuhu | This is the book I read. | recording | tts |
+| `sentences/role-we-read-quran-mosque.mp3` | نَقْرَأُ الْقُرْآنَ فِي الْمَسْجِدِ | naqraʾu l-qurʾāna fī l-masjidi | We read the Qur'an in the mosque. | recording | tts |
+| `sentences/role-weather-was-beautiful.mp3` | كَانَ الطَّقْسُ جَمِيلًا | kāna ṭ-ṭaqsu jamīlan | The weather was beautiful. | recording | tts |
+| `sentences/sent-city-beautiful.mp3` | الْمَدِينَةُ جَمِيلَةٌ | al-madīnatu jamīlatun | The city is beautiful. | recording | tts |
+| `sentences/sent-city-beautiful.mp3` | الْمدينة جميلة | al-madīnatu jamīlatun | The city is beautiful. | alias | tts |
+| `sentences/sent-city-beautiful.mp3` | المدينة جميلة | al-madīnatu jamīlatun | The city is beautiful. | alias | tts |
+| `sentences/sent-hotel-near.mp3` | الْفُنْدُقُ قَرِيبٌ | al-funduqu qarībun | The hotel is near. | recording | tts |
+| `sentences/sent-hotel-near.mp3` | الْفنْدق قريب | al-funduqu qarībun | The hotel is near. | alias | tts |
+| `sentences/sent-hotel-near.mp3` | الفندق قريب | al-funduqu qarībun | The hotel is near. | alias | tts |
+| `sentences/sent-office-big.mp3` | الْمَكْتَبُ كَبِيرٌ | al-maktabu kabīrun | The office is big. | recording | tts |
+| `sentences/sent-office-big.mp3` | الْمكْتب كبير | al-maktabu kabīrun | The office is big. | alias | tts |
+| `sentences/sent-office-big.mp3` | المكتب كبير | al-maktabu kabīrun | The office is big. | alias | tts |
 | `syllables/cvc-ba.mp3` | بَحْ | baḥ- | opens "ba", closes on ح + sukūn (no vowel) | recording | tts |
 | `syllables/cvc-bi.mp3` | بِنْ | bin- | opens "bi", closes on ن + sukūn (no vowel) | recording | tts |
 | `syllables/cvc-bu.mp3` | بُرْ | bur- | opens "bu", closes on ر + sukūn (no vowel) | recording | tts |
@@ -240,15 +808,186 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 
 | file | Arabic | translit | English | role | playback |
 |---|---|---|---|---|---|
-| `sentences/adj-02-ex.mp3` | الْبَيْتُ صَغِير. |  | The house is small. | recording | tts |
+| `sentences/adj-02-ex.mp3` | الْغُرْفَةُ صَغِيرَة. |  | The room is small. | recording | tts |
 | `sentences/adj-08-ex.mp3` | أَنَا سَعِيد الْيَوْم. |  | I am happy today. | recording | tts |
 | `sentences/adj-11-ex.mp3` | هَذَا الدَّرْسُ صَعْب. |  | This lesson is difficult. | recording | tts |
+| `sentences/adj-16-ex.mp3` | رَجُلٌ كَرِيمٌ. |  | A generous man. | recording | tts |
+| `sentences/adj-17-ex.mp3` | صَدِيقٌ صَادِقٌ. |  | A truthful friend. | recording | tts |
+| `sentences/adj-18-ex.mp3` | يَوْمٌ مُبَارَكٌ. |  | A blessed day. | recording | tts |
+| `sentences/adj-19-ex.mp3` | هَذَا مَكْتُوبٌ. |  | This is written. | recording | tts |
+| `sentences/adj-20-ex.mp3` | هَذَا مَعْلُومٌ. |  | This is known. | recording | tts |
+| `sentences/adj-21-ex.mp3` | هَذَا مَعْمُولٌ. |  | This is done. | recording | tts |
+| `sentences/adj-22-ex.mp3` | خُلِقَ الْإِنْسَانُ ضَعِيفًا. |  | …and mankind was created weak. (Qur'an 4:28, Sahih International) | recording | tts |
+| `sentences/quran-baqarah-37-inna.mp3` | إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ |  | …Indeed, it is He who is the Accepting of Repentance, the Merciful. (Qur'an 2:37, Sahih International) | alias | tts |
+| `sentences/quran-baqarah-173-inna.mp3` | إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ |  | …Indeed, Allāh is Forgiving and Merciful. (Qur'an 2:173, Sahih International) | alias | tts |
+| `sentences/quran-baqarah-106-anna.mp3` | أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ |  | …Do you not know that Allāh is over all things competent? (Qur'an 2:106, Sahih International) | alias | tts |
+| `sentences/adj-26-ex.mp3` | أَكْثَرُ الطُّلَّابِ فِي الْمَكْتَبَةِ. |  | Most of the students are in the library. | recording | tts |
+| `sentences/adj-27-ex.mp3` | أَبِي جَالِسٌ فِي الْحَدِيقَةِ. |  | My father is sitting in the garden. | recording | tts |
+| `sentences/adj-28-ex.mp3` | الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ. |  | The library is open today. | recording | tts |
+| `sentences/adj-29-ex.mp3` | هَذَا الْكَاتِبُ مَعْرُوفٌ. |  | This writer is well known. | recording | tts |
+| `sentences/adj-30-ex.mp3` | أُمِّي صَابِرَةٌ. |  | My mother is patient. | recording | tts |
+| `sentences/adj-31-ex.mp3` | الْبَابُ مُغْلَقٌ. |  | The door is closed. | recording | tts |
+| `sentences/adj-32-ex.mp3` | هَذِهِ سَيَّارَةٌ مُسْتَعْمَلَةٌ. |  | This is a used car. | recording | tts |
+| `sentences/adj-33-ex.mp3` | التَّدْخِينُ مَمْنُوعٌ هُنَا. |  | Smoking is not allowed here. | recording | tts |
+| `sentences/adj-34-ex.mp3` | سَنُسَافِرُ إِلَى الْقَرْيَةِ الْأُسْبُوعَ الْقَادِمَ. |  | We will travel to the village next week. | recording | tts |
+| `sentences/arg-01-ex.mp3` | أَرَى أَنَّ الدَّرْسَ مُفِيدٌ. |  | I think the lesson is useful. | recording | tts |
+| `sentences/arg-02-ex.mp3` | الْمَشْيُ أَفْضَلُ مِنَ السَّيَّارَةِ. |  | Walking is better than the car. | recording | tts |
+| `sentences/arg-03-ex.mp3` | لِهَذَا الرَّأْيِ سَبَبَانِ. |  | There are two reasons for this view. | recording | tts |
+| `sentences/arg-04-ex.mp3` | هَذَا مِثَالٌ جَيِّدٌ. |  | This is a good example. | recording | tts |
+| `sentences/arg-rsn-3.mp3` | بِالْإِضَافَةِ إِلَى ذَلِكَ، الْمَشْيُ مَجَّانِيٌّ. |  | In addition to that, walking is free. | alias | tts |
+| `sentences/arg-06-ex.mp3` | الْكِتَابُ مُفِيدٌ لِلطُّلَّابِ. |  | The book is useful for the students. | recording | tts |
+| `sentences/arg-07-ex.mp3` | الْمَشْيُ مُفِيدٌ لِلصِّحَّةِ. |  | Walking is good for your health. | recording | tts |
+| `sentences/arg-08-ex.mp3` | عَلَى الرَّغْمِ مِنَ الْمَطَرِ، مَشَيْنَا إِلَى الْمَدْرَسَةِ. |  | Despite the rain, we walked to school. | recording | tts |
+| `sentences/arg-09-ex.mp3` | الْكِتَابُ غَالٍ، غَيْرَ أَنَّهُ مُفِيدٌ. |  | The book is expensive; however, it is useful. | recording | tts |
+| `sentences/arg-10-ex.mp3` | أَقْرَأُ هَذَا الْكِتَابَ مَرَّةً فِي الْأُسْبُوعِ. |  | I read this book once a week. | recording | tts |
+| `sentences/arg-11-ex.mp3` | الْمَشْيُ فِي الصَّبَاحِ جَمِيلٌ. |  | Walking in the morning is lovely. | recording | tts |
+| `sentences/arg-12-ex.mp3` | يَحْفَظُ الطِّفْلُ آيَةً كُلَّ يَوْمٍ. |  | The child memorises a verse every day. | recording | tts |
+| `sentences/arg-13-ex.mp3` | لِلْمَشْيِ فَوَائِدُ كَثِيرَةٌ. |  | Walking has many benefits. | recording | tts |
+| `sentences/arg-14-ex.mp3` | الْمُشْكِلَةُ أَنَّ الْوَقْتَ قَصِيرٌ. |  | The problem is that the time is short. | recording | tts |
+| `sentences/arg-15-ex.mp3` | أَقْتَرِحُ أَنْ نَقْرَأَ مَعًا. |  | I suggest we read together. | recording | tts |
+| `sentences/arg-16-ex.mp3` | أَنْصَحُكَ بِالنَّوْمِ مُبَكِّرًا. |  | I advise you to sleep early. | recording | tts |
+| `sentences/arg-17-ex.mp3` | فِي الْخِتَامِ، أَرَى أَنَّ الْمَشْيَ أَفْضَلُ. |  | In conclusion, I think walking is better. | recording | tts |
+| `sentences/arg-18-ex.mp3` | السَّيِّدُ أَحْمَدُ مُدِيرُ الْمَدْرَسَةِ. |  | Mr Ahmad is the school's director. | recording | tts |
+| `sentences/arg-msg-g1.mp3` | السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ، |  | Dear Director, | alias | tts |
+| `sentences/arg-msg-g2.mp3` | تَحِيَّةً طَيِّبَةً، وَبَعْدُ، |  | Kind greetings; and now to my subject: | alias | tts |
+| `sentences/arg-21-ex.mp3` | أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ الْحَلْقَةِ. |  | I am writing to you about the circle. | recording | tts |
+| `sentences/arg-msg-g5.mp3` | وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ. |  | Yours faithfully. | alias | tts |
+| `sentences/arg-23-ex.mp3` | الْكُتُبُ عَلَى الرَّفِّ. |  | The books are on the shelf. | recording | tts |
+| `sentences/arg-24-ex.mp3` | لَا يَحْتَاجُ الْكِتَابُ إِلَى كَهْرَبَاءَ. |  | A book needs no electricity. | recording | tts |
+| `sentences/arg-25-ex.mp3` | الْقِرَاءَةُ عَلَى الشَّاشَةِ تُتْعِبُ الْعَيْنَيْنِ. |  | Reading on a screen tires the eyes. | recording | tts |
+| `sentences/arg-26-ex.mp3` | سَاعَةٌ وَاحِدَةٌ تَكْفِي. |  | One hour is enough. | recording | tts |
+| `sentences/arg-27-ex.mp3` | فِي الْبِدَايَةِ، نَقْرَأُ قَلِيلًا. |  | To begin with, we read a little. | recording | tts |
+| `sentences/arg-28-ex.mp3` | تُشَجِّعُ الْمُعَلِّمَةُ الطُّلَّابَ عَلَى الْقِرَاءَةِ. |  | The teacher encourages the students to read. | recording | tts |
+| `sentences/arg-29-ex.mp3` | قَرَأْنَا قِصَّةَ نَبِيِّ اللَّهِ يُوسُفَ. |  | We read the story of Allah's prophet Yusuf. | recording | tts |
+| `sentences/arg-30-ex.mp3` | يَحْتَاجُ الطِّفْلُ إِلَى كُتُبٍ سَهْلَةٍ. |  | The child needs easy books. | recording | tts |
+| `sentences/arg-31-ex.mp3` | فِي الْجُمْلَةِ خَطَأٌ وَاحِدٌ. |  | There is one mistake in the sentence. | recording | tts |
+| `sentences/arg-32-ex.mp3` | كَتَبْتُ مُلَخَّصًا لِلْمَقَالِ. |  | I wrote a summary of the article. | recording | tts |
+| `sentences/bod-11-ex.mp3` | النَّوْمُ قَبْلَ الِامْتِحَانِ مُهِمٌّ. |  | Sleep before the exam is important. | recording | tts |
+| `sentences/brd-01-ex.mp3` | أَسْمَعُ الْأَخْبَارَ فِي الْإِذَاعَةِ كُلَّ صَبَاحٍ. |  | I hear the news on the radio every morning. | recording | tts |
+| `sentences/brd-02-ex.mp3` | قَرَأَ الْمُذِيعُ نَشْرَةَ الْأَخْبَارِ. |  | The newsreader read the news bulletin. | recording | tts |
+| `sentences/brd-03-ex.mp3` | الْمُرَاسِلُ فِي السُّوقِ الْآنَ. |  | The reporter is at the market now. | recording | tts |
+| `sentences/brd-04-ex.mp3` | هَذَا بَرْنَامَجٌ عَنِ الطَّقْسِ. |  | This is a programme about the weather. | recording | tts |
+| `sentences/brd-05-ex.mp3` | وَهَذِهِ نِهَايَةُ النَّشْرَةِ. |  | And that is the end of the news. | recording | tts |
+| `sentences/brd-06-ex.mp3` | فِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدْرَسَةِ. |  | In sport, the school team won. | recording | tts |
+| `sentences/brd-07-ex.mp3` | فَازَ الْفَرِيقُ بِثَلَاثَةِ أَهْدَافٍ. |  | The team won with three goals. | recording | tts |
+| `sentences/brd-08-ex.mp3` | يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا. |  | Heavy rain is expected tomorrow. | recording | tts |
+| `sentences/brd-09-ex.mp3` | اللَّجْنَةُ فِي الْبَلَدِيَّةِ. |  | The committee is at the town hall. | recording | tts |
+| `sentences/brd-10-ex.mp3` | رَأَيْنَا الْهِلَالَ مَسَاءَ الْيَوْمِ. |  | We saw the new moon this evening. | recording | tts |
+| `sentences/brd-11-ex.mp3` | يَبْدَأُ شَهْرُ رَمَضَانَ غَدًا. |  | The month of Ramadan begins tomorrow. | recording | tts |
+| `sentences/brd-12-ex.mp3` | صَلَّيْنَا التَّرَاوِيحَ فِي الْمَسْجِدِ. |  | We prayed tarāwīḥ at the mosque. | recording | tts |
+| `sentences/brd-13-ex.mp3` | صَلَاةُ الْعِيدِ فِي الصَّبَاحِ. |  | The Eid prayer is in the morning. | recording | tts |
+| `sentences/brd-14-ex.mp3` | قَالَ أَحَدُ الطُّلَّابِ إِنَّ الدَّرْسَ سَهْلٌ. |  | One of the students said the lesson is easy. | recording | tts |
+| `sentences/brd-15-ex.mp3` | هَذَا كُلُّ شَيْءٍ. شُكْرًا لِاسْتِمَاعِكُمْ. |  | That's all. Thank you for listening. | recording | tts |
+| `sentences/brd-16-ex.mp3` | فِي حَدِيقَتِنَا نَخْلَةٌ طَوِيلَةٌ. |  | There is a tall date palm in our garden. | recording | tts |
+| `sentences/brd-17-ex.mp3` | التَّمْرُ حُلْوٌ. |  | Dates are sweet. | recording | tts |
+| `sentences/brd-18-ex.mp3` | الطَّقْسُ حَارٌّ فِي الصَّحْرَاءِ. |  | The weather is hot in the desert. | recording | tts |
+| `sentences/brd-19-ex.mp3` | هَذِهِ الْقَهْوَةُ حُلْوَةٌ. |  | This coffee is sweet. | recording | tts |
+| `sentences/brd-20-ex.mp3` | الْمِئْذَنَةُ بِجَانِبِ الْمَسْجِدِ. |  | The minaret is beside the mosque. | recording | tts |
+| `sentences/brd-21-ex.mp3` | يَقِفُ الْإِمَامُ عَلَى الْمِنْبَرِ. |  | The imam stands on the minbar. | recording | tts |
+| `sentences/brd-22-ex.mp3` | الْمِحْرَابُ فِي جِدَارِ الْقِبْلَةِ. |  | The miḥrāb is in the qiblah wall. | recording | tts |
+| `sentences/brd-23-ex.mp3` | وَقَفَ الطُّلَّابُ أَمَامَ الْمَدْرَسَةِ. |  | The students stood in front of the school. | recording | tts |
+| `sentences/brd-24-ex.mp3` | صَنَعَتْ أُمِّي خُبْزًا. |  | My mother made bread. | recording | tts |
+| `sentences/brd-25-ex.mp3` | أَوَّلًا نَقْرَأُ، ثَانِيًا نَكْتُبُ، ثَالِثًا نَسْمَعُ. |  | First we read, second we write, third we listen. | recording | tts |
+| `sentences/brd-26-ex.mp3` | ضَيْفُنَا الْيَوْمَ مُعَلِّمٌ مِنْ مَدْرَسَةِ الْحَيِّ. |  | Our guest today is a teacher from the neighbourhood school. | recording | tts |
+| `sentences/brd-27-ex.mp3` | لَمْ نَذْهَبْ إِلَى الْحَدِيقَةِ بِسَبَبِ الْمَطَرِ. |  | We didn't go to the park because of the rain. | recording | tts |
+| `sentences/brd-28-ex.mp3` | حَفِظَ الطَّالِبُ الْكَلِمَاتِ الْجَدِيدَةَ. |  | The student memorised the new words. | recording | tts |
+| `sentences/brd-29-ex.mp3` | أُوَافِقُكَ: الدَّرْسُ سَهْلٌ. |  | I agree with you: the lesson is easy. | recording | tts |
+| `sentences/brd-30-ex.mp3` | أَنَا ضِدَّ الْوَاجِبِ الطَّوِيلِ. |  | I am against long homework. | recording | tts |
+| `sentences/brd-31-ex.mp3` | هَلْ أَنْتَ مَعَنَا؟ بِالتَّأْكِيدِ! |  | Are you with us? Certainly! | recording | tts |
+| `sentences/brd-32-ex.mp3` | لَا شَكَّ أَنَّ الْقِرَاءَةَ مُهِمَّةٌ. |  | There is no doubt that reading is important. | recording | tts |
+| `sentences/brd-33-ex.mp3` | رُبَّمَا نَذْهَبُ إِلَى السُّوقِ غَدًا. |  | Perhaps we'll go to the market tomorrow. | recording | tts |
+| `sentences/brd-34-ex.mp3` | قَدْ يَكُونُ الطَّقْسُ بَارِدًا غَدًا. |  | The weather may be cold tomorrow. | recording | tts |
+| `sentences/brd-35-ex.mp3` | كَانَ النِّقَاشُ فِي الْإِذَاعَةِ طَوِيلًا. |  | The discussion on the radio was long. | recording | tts |
+| `sentences/brd-36-ex.mp3` | عُطْلَةُ نِهَايَةِ الْأُسْبُوعِ يَوْمَانِ. |  | The weekend is two days. | recording | tts |
+| `sentences/brd-37-ex.mp3` | عِنْدِي سُؤَالٌ وَاحِدٌ فَقَطْ. |  | I have only one question. | recording | tts |
+| `sentences/brd-38-ex.mp3` | هَذَا حَلٌّ جَيِّدٌ. |  | That is a good solution. | recording | tts |
+| `sentences/brd-39-ex.mp3` | شَرَحَ الْمُعَلِّمُ الْكَلِمَاتِ الصَّعْبَةَ. |  | The teacher explained the difficult words. | recording | tts |
+| `sentences/brd-40-ex.mp3` | بَعْضُ الطُّلَّابِ فِي الْمَكْتَبَةِ. |  | Some of the students are in the library. | recording | tts |
+| `sentences/dir-05-ex.mp3` | الطَّقْسُ بَارِدٌ فِي الشَّمَالِ. |  | The weather is cold in the north. | recording | tts |
+| `sentences/dir-06-ex.mp3` | الطَّقْسُ حَارٌّ فِي الْجَنُوبِ. |  | The weather is hot in the south. | recording | tts |
+| `sentences/exp-23-ex.mp3` | طَلَبَ الْمُسَاعَدَةَ. |  | He asked for help. | recording | tts |
+| `sentences/exp-24-ex.mp3` | الصَّبْرُ جَمِيلٌ. |  | Patience is beautiful. | recording | tts |
+| `sentences/wor-12-ex.mp3` | الْحَمْدُ وَالشُّكْرُ لِلَّهِ. |  | Praise and gratitude belong to God. | alias | tts |
+| `sentences/exp-26-ex.mp3` | التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ. |  | Cooperation between the students is beautiful. | recording | tts |
+| `sentences/exp-27-ex.mp3` | التَّدْخِينُ مَمْنُوعٌ فِي الْمُسْتَشْفَى. |  | Smoking is not allowed in the hospital. | recording | tts |
+| `sentences/exp-28-ex.mp3` | الدُّخُولُ مِنَ الْبَابِ الثَّانِي. |  | Entry is through the second door. | recording | tts |
+| `sentences/exp-29-ex.mp3` | قَرَأْتُ الْإِعْلَانَ فِي الْمَكْتَبَةِ. |  | I read the notice in the library. | recording | tts |
+| `sentences/exp-30-ex.mp3` | سَمِعْتُ خَبَرًا جَمِيلًا. |  | I heard a nice piece of news. | recording | tts |
+| `sentences/exp-31-ex.mp3` | سَمِعْتُ نَشْرَةَ الطَّقْسِ صَبَاحًا. |  | I heard the weather report in the morning. | recording | tts |
 | `sentences/foo-06-ex.mp3` | أُحِبُّ الْفَاكِهَة. |  | I like fruit. | recording | tts |
 | `sentences/gre-01-ex.mp3` | مَرْحَبًا، كَيْفَ حَالُكَ؟ |  | Hello, how are you? | recording | tts |
+| `sentences/link-teacher-sat.mp3` | دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ |  | The teacher came in, and the students sat down. | alias | tts |
+| `sentences/link-ill-so-home.mp3` | أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ الْيَوْمَ |  | I'm ill, so I'm at home today. | alias | tts |
+| `sentences/lnk-03-ex.mp3` | بَعْدَ ذَلِكَ، أَذْهَبُ إِلَى الْعَمَلِ بِالْقِطَارِ |  | After that, I go to work by train. | recording | tts |
+| `sentences/lnk-04-ex.mp3` | عِنْدَمَا وَصَلْنَا، ذَهَبْنَا إِلَى بَيْتِ جَدِّي |  | When we arrived, we went to my grandfather's house. | recording | tts |
+| `sentences/lnk-05-ex.mp3` | مَسْجِدُنَا صَغِيرٌ لٰكِنَّهُ جَمِيلٌ جِدًّا |  | Our mosque is small, but it is very beautiful. | recording | tts |
+| `sentences/lnk-06-ex.mp3` | نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا |  | We go to the university together. | recording | tts |
+| `sentences/lnk-07-ex.mp3` | صَدِيقِي الْعَزِيزُ، كَيْفَ حَالُكَ؟ |  | My dear friend, how are you? | recording | tts |
+| `sentences/lnk-08-ex.mp3` | جَزَاكَ اللَّهُ خَيْرًا عَلَى الْكِتَابِ الَّذِي أَرْسَلْتَهُ |  | May God reward you for the book you sent. | recording | tts |
 | `sentences/num-03-ex.mp3` | عِنْدِي ثَلَاثَةُ كُتُب. |  | I have three books. | recording | tts |
 | `sentences/num-10-ex.mp3` | عَشَرَة أَيَّام فِي الْأُسْبُوعَيْن. |  | Ten days in two weeks. | recording | tts |
+| `sentences/nws-01-ex.mp3` | قَرَأْتُ الْخَبَرَ فِي الصَّحِيفَةِ. |  | I read the news item in the newspaper. | recording | tts |
+| `sentences/nws-02-ex.mp3` | قَرَأْتُ تَقْرِيرًا عَنِ الْمَكْتَبَةِ الْجَدِيدَةِ. |  | I read a report about the new library. | recording | tts |
+| `sentences/nws-03-ex.mp3` | كَانَ افْتِتَاحُ الْحَدِيقَةِ يَوْمَ الْخَمِيسِ. |  | The park's opening was on Thursday. | recording | tts |
+| `sentences/nws-04-ex.mp3` | اِفْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً جَدِيدَةً. |  | The city council opened a new library. | recording | tts |
+| `sentences/nws-05-ex.mp3` | شَارَكَ أَخِي فِي مُسَابَقَةٍ لِلْقِرَاءَةِ. |  | My brother took part in a reading competition. | recording | tts |
+| `sentences/nws-06-ex.mp3` | الْبَلَدِيَّةُ قَرِيبَةٌ مِنَ السُّوقِ. |  | The town hall is close to the market. | recording | tts |
+| `sentences/nws-07-ex.mp3` | مُدِيرُ الْمَدْرَسَةِ فِي مَكْتَبِهِ. |  | The head of the school is in his office. | recording | tts |
+| `sentences/nws-08-ex.mp3` | هَذَا مَشْرُوعٌ جَدِيدٌ لِلْمَدِينَةِ. |  | This is a new project for the city. | recording | tts |
+| `sentences/nws-09-ex.mp3` | أَكَّدَ الْمُعَلِّمُ أَنَّ الِامْتِحَانَ غَدًا. |  | The teacher stressed that the exam is tomorrow. | recording | tts |
+| `sentences/nws-10-ex.mp3` | أَشَارَ الْمُدِيرُ إِلَى أَنَّ الْمَكْتَبَةَ جَدِيدَةٌ. |  | The director pointed out that the library is new. | recording | tts |
+| `sentences/nws-11-ex.mp3` | وَأَضَافَ أَنَّ الدُّخُولَ مَجَّانِيٌّ. |  | And he added that entry is free. | recording | tts |
+| `sentences/nws-12-ex.mp3` | وَفْقًا لِلصَّحِيفَةِ، فَازَ الْفَرِيقُ. |  | According to the newspaper, the team won. | recording | tts |
+| `sentences/nws-13-ex.mp3` | نَظَّمَتِ الْمَدْرَسَةُ مُسَابَقَةً. |  | The school held a competition. | recording | tts |
+| `sentences/nws-14-ex.mp3` | شَارَكَ أَرْبَعُونَ طَالِبًا فِي الْمُسَابَقَةِ. |  | Forty students took part in the competition. | recording | tts |
+| `sentences/nws-15-ex.mp3` | مَسْجِدُ الْحَيِّ قَرِيبٌ مِنْ بَيْتِنَا. |  | The neighbourhood mosque is close to our house. | recording | tts |
+| `sentences/nws-16-ex.mp3` | فَرِيقُ الْمَدْرَسَةِ كَبِيرٌ. |  | The school team is big. | recording | tts |
+| `sentences/nws-17-ex.mp3` | فَازَ فَرِيقُنَا بِالْمُسَابَقَةِ. |  | Our team won the competition. | recording | tts |
+| `sentences/nws-18-ex.mp3` | الْمَطَرُ غَزِيرٌ الْيَوْمَ. |  | The rain is heavy today. | recording | tts |
+| `sentences/nws-19-ex.mp3` | الدُّخُولُ مَجَّانِيٌّ. |  | Entry is free. | recording | tts |
+| `sentences/nws-20-ex.mp3` | مَا رَأْيُكَ فِي الْمَكْتَبَةِ الْجَدِيدَةِ؟ |  | What do you think of the new library? | recording | tts |
+| `sentences/nws-21-ex.mp3` | كَتَبَتْ أُخْتِي مَقَالًا لِصَحِيفَةِ الْمَدْرَسَةِ. |  | My sister wrote an article for the school newspaper. | recording | tts |
+| `sentences/nws-22-ex.mp3` | مَا مَصْدَرُ هَذَا الْخَبَرِ؟ |  | What is the source of this news? | recording | tts |
+| `sentences/nws-23-ex.mp3` | عَدَدُ الطُّلَّابِ كَبِيرٌ هَذِهِ السَّنَةَ. |  | The number of students is large this year. | recording | tts |
+| `sentences/nws-24-ex.mp3` | حَصَلَ كُلُّ مُشَارِكٍ عَلَى كِتَابٍ. |  | Every participant received a book. | recording | tts |
+| `sentences/nws-25-ex.mp3` | فَازَتْ أُخْتِي بِجَائِزَةٍ. |  | My sister won a prize. | recording | tts |
+| `sentences/nws-26-ex.mp3` | حَصَلَ أَخِي عَلَى جَائِزَةٍ. |  | My brother received a prize. | recording | tts |
+| `sentences/nws-27-ex.mp3` | فِي رَأْيِي، هَذَا الْكِتَابُ جَمِيلٌ. |  | In my opinion, this book is beautiful. | recording | tts |
+| `sentences/nws-28-ex.mp3` | يَبْدُو أَنَّ الْمَطْعَمَ مُغْلَقٌ الْيَوْمَ. |  | It seems that the restaurant is closed today. | recording | tts |
+| `sentences/nws-29-ex.mp3` | يَجِبُ أَنْ نَصِلَ قَبْلَ التَّاسِعَةِ. |  | We must arrive before nine. | recording | tts |
+| `sentences/nws-30-ex.mp3` | لِلْأَسَفِ، الْمَكْتَبَةُ مُغْلَقَةٌ الْيَوْمَ. |  | Unfortunately, the library is closed today. | recording | tts |
+| `sentences/nws-31-ex.mp3` | هَذَا كِتَابٌ رَائِعٌ. |  | This is a wonderful book. | recording | tts |
+| `sentences/nws-32-ex.mp3` | أَعْتَقِدُ أَنَّ الِامْتِحَانَ سَهْلٌ. |  | I think the exam is easy. | recording | tts |
+| `sentences/nws-33-ex.mp3` | فِي الْمَدِينَةِ أَمَاكِنُ جَمِيلَةٌ، مَثَلًا الْحَدِيقَةُ الْجَدِيدَةُ. |  | There are beautiful places in the city, for example the new park. | recording | tts |
+| `sentences/nws-34-ex.mp3` | هَذَا الْجَوَابُ صَحِيحٌ. |  | This answer is correct. | recording | tts |
+| `sentences/nws-35-ex.mp3` | أَقْرَأُ الْأَخْبَارَ عَلَى الشَّاشَةِ. |  | I read the news on the screen. | recording | tts |
+| `sentences/nws-36-ex.mp3` | أُحِبُّ الْكُتُبَ الْوَرَقِيَّةَ. |  | I like paper books. | recording | tts |
+| `sentences/nws-37-ex.mp3` | أَوَّلًا نَقْرَأُ، ثَانِيًا نَكْتُبُ. |  | First we read; second, we write. | recording | tts |
+| `sentences/obj-10-ex.mp3` | قَرَأَ الرِّسَالَةَ. |  | He read the letter. | recording | tts |
+| `sentences/obj-11-ex.mp3` | سَمِعَ صَوْتًا. |  | He heard a sound. | recording | tts |
+| `sentences/obj-12-ex.mp3` | أَقْرَأُ الْجَرِيدَةَ كُلَّ صَبَاحٍ. |  | I read the newspaper every morning. | recording | tts |
 | `sentences/peo-11-ex.mp3` | هَذَا صَدِيقِي. |  | This is my friend. | recording | tts |
+| `sentences/peo-24-ex.mp3` | هَذَا وَالِدِي. |  | This is my father. | recording | tts |
+| `sentences/peo-25-ex.mp3` | هَذِهِ وَالِدَتِي. |  | This is my mother. | recording | tts |
+| `sentences/peo-26-ex.mp3` | الْمُؤْمِنُ صَادِقٌ. |  | The believer is truthful. | recording | tts |
+| `sentences/peo-27-ex.mp3` | الْمُؤْمِنَةُ صَادِقَةٌ. |  | The believer is truthful. | recording | tts |
+| `sentences/peo-28-ex.mp3` | هَذَا رَسُولٌ كَرِيمٌ. |  | This is a noble messenger. | recording | tts |
+| `sentences/peo-29-ex.mp3` | هُوَ كَاتِبٌ. |  | He is a writer. | recording | tts |
+| `sentences/peo-30-ex.mp3` | هُوَ دَارِسٌ جَدِيدٌ. |  | He is a new student. | recording | tts |
+| `sentences/peo-31-ex.mp3` | هُوَ عَالِمٌ كَبِيرٌ. |  | He is a great scholar. | recording | tts |
+| `sentences/peo-32-ex.mp3` | هُوَ عَامِلٌ. |  | He is a worker. | recording | tts |
+| `sentences/peo-33-ex.mp3` | النَّاسُ فِي الْمَسْجِدِ كَثِيرُونَ. |  | There are many people in the mosque. | recording | tts |
+| `sentences/peo-34-ex.mp3` | الْقَارِئُ جَالِسٌ فِي الْمَسْجِدِ. |  | The reciter is sitting in the mosque. | recording | tts |
+| `sentences/peo-35-ex.mp3` | السَّاكِنُ فِي هَذَا الْبَيْتِ طَبِيبٌ. |  | The one living in this house is a doctor. | recording | tts |
+| `sentences/peo-36-ex.mp3` | أَنَا مُسْلِمٌ. |  | I am a Muslim. | recording | tts |
+| `sentences/peo-37-ex.mp3` | الْمُسْتَمِعُونَ كَثِيرُونَ. |  | The listeners are many. | recording | tts |
 | `sentences/pla-06-ex.mp3` | نَذْهَبُ إِلَى الْمَطْعَم. |  | We are going to the restaurant. | recording | tts |
+| `sentences/pla-21-ex.mp3` | هَذِهِ جَنَّةٌ. |  | This is a garden. | recording | tts |
+| `sentences/pla-22-ex.mp3` | الْمِحْرَابُ فِي الْمَسْجِدِ. |  | The prayer niche is in the mosque. | recording | tts |
+| `sentences/pla-23-ex.mp3` | الْعَالَمُ كَبِيرٌ. |  | The world is big. | recording | tts |
+| `sentences/pla-24-ex.mp3` | الْمَدْخَلُ مِنْ هُنَا. |  | The entrance is this way. | recording | tts |
+| `sentences/pla-25-ex.mp3` | الْمَخْرَجُ عَلَى الْيَسَارِ. |  | The exit is on the left. | recording | tts |
+| `sentences/pla-26-ex.mp3` | الصَّيْدَلِيَّةُ قَرِيبَةٌ مِنَ الْمُسْتَشْفَى. |  | The pharmacy is near the hospital. | recording | tts |
 | `sentences/prt-30-ex.mp3` | هَذَا هُوَ الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ. |  | This is the man who traveled to the city. | recording | tts |
 | `sentences/prt-31-ex.mp3` | هَذِهِ هِيَ الْمَرْأَةُ الَّتِي تَتَكَلَّمُ الْعَرَبِيَّةَ. |  | This is the woman who speaks Arabic. | recording | tts |
 | `sentences/prt-32-ex.mp3` | إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ. |  | Indeed the weather is beautiful today. | recording | tts |
@@ -259,35 +998,132 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `sentences/prt-37-ex.mp3` | لَيْتَ الطَّقْسَ دَافِئٌ. |  | Would that the weather were warm. | recording | tts |
 | `sentences/prt-38-ex.mp3` | الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ. |  | The teachers who are at school are busy. | recording | tts |
 | `sentences/prt-39-ex.mp3` | الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ. |  | The [female] teachers who are at school are busy. | recording | tts |
-| `sentences/sch-04-ex.mp3` | أَنَا طَالِب فِي الْمَدْرَسَة. |  | I am a student at the school. | recording | tts |
+| `sentences/prt-40-ex.mp3` | هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ. |  | He wants to go to school. | recording | tts |
+| `sentences/prt-41-ex.mp3` | هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ. |  | He will never go to school. | recording | tts |
+| `sentences/prt-42-ex.mp3` | هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ. |  | He did not go to school. | recording | tts |
+| `sentences/prt-43-ex.mp3` | إِنْ تَقْرَأْ تَعْلَمْ. |  | If you read, you will know. | recording | tts |
+| `sentences/prt-44-ex.mp3` | إِذَا سَافَرْتَ فَاكْتُبْ لِي. |  | When you travel, write to me. | recording | tts |
+| `sentences/prt-45-ex.mp3` | سَوْفَ تَدْرُسُ أُخْتِي فِي الْجَامِعَةِ. |  | My sister will study at the university. | recording | tts |
+| `sentences/prt-46-ex.mp3` | هَلْ عَمَلُكَ صَعْبٌ؟ |  | Is your work hard? | recording | tts |
+| `sentences/prt-47-ex.mp3` | مَاذَا تُدَرِّسُ؟ |  | What do you teach? | recording | tts |
+| `sentences/sch-04-ex.mp3` | أَنَا طَالِب فِي الْجَامِعَة. |  | I am a student at the university. | recording | tts |
 | `sentences/sch-10-ex.mp3` | أَنْهَيْتُ وَاجِبِي. |  | I finished my homework. | recording | tts |
-| `sentences/ver-01-ex.mp3` | ذَهَبَ إِلَى الْمَدْرَسَة. |  | He went to school. | recording | tts |
+| `sentences/sch-23-ex.mp3` | الْكِتَابَةُ جَمِيلَةٌ. |  | Writing is beautiful. | recording | tts |
+| `sentences/sch-24-ex.mp3` | الْقِرَاءَةُ قَبْلَ النَّوْمِ جَمِيلَةٌ. |  | Reading before sleep is nice. | recording | tts |
+| `sentences/sch-25-ex.mp3` | الدِّرَاسَةُ عَمَلٌ. |  | Studying is work. | recording | tts |
+| `sentences/sch-26-ex.mp3` | هَذَا عِلْمٌ جَدِيدٌ. |  | This is new knowledge. | recording | tts |
+| `sentences/sch-27-ex.mp3` | تَعْلِيمُ الْعَرَبِيَّةِ عَمَلٌ جَمِيلٌ. |  | Teaching Arabic is beautiful work. | recording | tts |
+| `sentences/sch-28-ex.mp3` | أَنَا مُتَعَلِّمٌ جَدِيدٌ. |  | I am a new learner. | recording | tts |
+| `sentences/sch-29-ex.mp3` | مَا عُنْوَانُ الْكِتَابِ؟ |  | What is the book's title? | recording | tts |
+| `sentences/sch-30-ex.mp3` | أَبِي مُدَرِّسٌ فِي مَدْرَسَةٍ كَبِيرَةٍ. |  | My father is a teacher at a big school. | recording | tts |
+| `sentences/sch-31-ex.mp3` | قَرَأْنَا حِوَارًا قَصِيرًا فِي الدَّرْسِ. |  | We read a short conversation in the lesson. | recording | tts |
+| `sentences/tim-64-ex.mp3` | الْفَجْرُ قَرِيبٌ. |  | Dawn is near. | recording | tts |
+| `sentences/tim-65-ex.mp3` | مَا الْوَقْتُ؟ |  | What is the time? | recording | tts |
+| `sentences/tim-66-ex.mp3` | نَقْرَأُ الْقُرْآنَ بَعْدَ الْعَصْرِ. |  | We read the Qur'an after ʿAṣr. | recording | tts |
+| `sentences/trv-07-ex.mp3` | أُرِيدُ الذَّهَابَ إِلَى الْقَرْيَةِ. |  | I want to go to the village. (literally "I want the going") | recording | tts |
+| `sentences/trv-08-ex.mp3` | الِانْتِظَارُ فِي الْمَطَارِ طَوِيلٌ. |  | The wait at the airport is long. | recording | tts |
+| `sentences/trv-09-ex.mp3` | مَكْتَبُ الِاسْتِقْبَالِ قَرِيبٌ مِنَ الْبَابِ. |  | The reception desk is near the door. | recording | tts |
+| `sentences/trv-10-ex.mp3` | الْمُسَافِرُونَ فِي الْمَطَارِ. |  | The travellers are at the airport. | recording | tts |
+| `sentences/ver-01-ex.mp3` | ذَهَبَ إِلَى الْعَمَل. |  | He went to work. | recording | tts |
 | `sentences/ver-02-ex.mp3` | أَكَلْتُ التُّفَّاح. |  | I ate the apple. | recording | tts |
 | `sentences/ver-03-ex.mp3` | شَرِبَ الْمَاء. |  | He drank the water. | recording | tts |
-| `sentences/ver-05-ex.mp3` | قَرَأَتِ الْكِتَاب. |  | She read the book. | recording | tts |
-| `sentences/ver-09-ex.mp3` | هَلْ فَهِمْتَ الدَّرْس؟ |  | Did you understand the lesson? | recording | tts |
-| `sentences/ver-11-ex.mp3` | جَاءَ إِلَى الْبَيْت. |  | He came home. | recording | tts |
+| `sentences/ver-05-ex.mp3` | قَرَأَتِ الرِّسَالَة. |  | She read the message. | recording | tts |
+| `sentences/ver-09-ex.mp3` | هَلْ فَهِمْتَ السُّؤَال؟ |  | Did you understand the question? | recording | tts |
+| `sentences/ver-11-ex.mp3` | جَاءَ إِلَى الْمَكْتَب. |  | He came to the office. | recording | tts |
 | `sentences/ver-12-ex.mp3` | نَامَ الطِّفْل. |  | The child slept. | recording | tts |
 | `sentences/ver-13-ex.mp3` | اِسْتَيْقَظْتُ مُبَكِّرًا. |  | I woke up early. | recording | tts |
-| `sentences/ver-14-ex.mp3` | دَرَسَ الطَّالِبُ الدَّرْس. |  | The student studied the lesson. | recording | tts |
+| `sentences/ver-14-ex.mp3` | دَرَسَ اللُّغَةَ الْعَرَبِيَّة. |  | He studied Arabic. | recording | tts |
 | `sentences/ver-15-ex.mp3` | يَسْكُنُ فِي الْمَدِينَة. |  | He lives in the city. | recording | tts |
 | `sentences/ver-16-ex.mp3` | أُرِيدُ الْمَاء. |  | I want water. | recording | tts |
 | `sentences/ver-17-ex.mp3` | عِنْدِي أَخ. |  | I have a brother. | recording | tts |
-| `sentences/ver-18-ex.mp3` | لَعِبَ الْوَلَد. |  | The boy played. | recording | tts |
+| `sentences/ver-18-ex.mp3` | لَعِبَ مَعَ أَطْفَالِه. |  | He played with his children. | recording | tts |
 | `sentences/ver-19-ex.mp3` | فَتَحَ الْبَاب. |  | He opened the door. | recording | tts |
 | `sentences/ver-20-ex.mp3` | أَغْلَقْتُ النَّافِذَة. |  | I closed the window. | recording | tts |
 | `sentences/ver-21-ex.mp3` | جَلَسَ عَلَى الْكُرْسِيّ. |  | He sat on the chair. | recording | tts |
-| `sentences/ver-22-ex.mp3` | مَشَى إِلَى الْمَدْرَسَة. |  | He walked to school. | recording | tts |
-| `sentences/ver-23-ex.mp3` | اِشْتَرَى كِتَابًا. |  | He bought a book. | recording | tts |
+| `sentences/ver-22-ex.mp3` | مَشَى إِلَى الْمَحَطَّة. |  | He walked to the station. | recording | tts |
+| `sentences/ver-23-ex.mp3` | اِشْتَرَى تَذْكِرَة. |  | He bought a ticket. | recording | tts |
 | `sentences/ver-24-ex.mp3` | بَاعَ السَّيَّارَة. |  | He sold the car. | recording | tts |
 | `sentences/ver-25-ex.mp3` | دَفَعْتُ الْمَال. |  | I paid the money. | recording | tts |
 | `sentences/ver-26-ex.mp3` | سَافَرَ إِلَى مِصْر. |  | He travelled to Egypt. | recording | tts |
 | `sentences/ver-27-ex.mp3` | وَصَلَ الْقِطَار. |  | The train arrived. | recording | tts |
-| `sentences/ver-28-ex.mp3` | رَجَعَ إِلَى الْبَيْت. |  | He returned home. | recording | tts |
-| `sentences/ver-29-ex.mp3` | هُوَ يَفْعَلُ الْوَاجِب. |  | He is doing the homework. | recording | tts |
+| `sentences/ver-28-ex.mp3` | رَجَعَ مِنَ الْعَمَل. |  | He came back from work. | recording | tts |
+| `sentences/ver-29-ex.mp3` | فَعَلَ ذَلِكَ أَمْس. |  | He did that yesterday. | recording | tts |
 | `sentences/ver-31-ex.mp3` | اِنْفَتَحَ الْبَابُ. |  | The door opened (by itself). | recording | tts |
 | `sentences/ver-32-ex.mp3` | اِنْغَلَقَ الْبَابُ. |  | The door closed (by itself). | recording | tts |
 | `sentences/ver-33-ex.mp3` | تَكَاتَبَ الطَّالِبَانِ. |  | The two students wrote to each other. | recording | tts |
+| `sentences/ver-34-ex.mp3` | طَلَبَ قَهْوَة. |  | He asked for a coffee. | recording | tts |
+| `sentences/ver-35-ex.mp3` | دَخَلَ الْمَكْتَب. |  | He entered the office. | recording | tts |
+| `sentences/ver-36-ex.mp3` | صَلَّى فِي الْمَسْجِدِ. |  | He prayed in the mosque. | recording | tts |
+| `sentences/ver-37-ex.mp3` | ذَكَرَ اسْمَهُ. |  | He mentioned his name. | recording | tts |
+| `sentences/ver-38-ex.mp3` | دَعَا اللهَ. |  | He supplicated to God. | recording | tts |
+| `sentences/ver-39-ex.mp3` | وَعَدَ أَنْ يَكْتُبَ لِي. |  | He promised to write to me. | recording | tts |
+| `sentences/ver-40-ex.mp3` | وَجَدْتُ الْكِتَابَ. |  | I found the book. | recording | tts |
+| `sentences/ver-41-ex.mp3` | قَالَ الْمُعَلِّمُ: اِقْرَأْ. |  | The teacher said: “Read!” | recording | tts |
+| `sentences/ver-42-ex.mp3` | اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. |  | Guide us to the straight path (Qur'an 1:6, Sahih International) | recording | tts |
+| `sentences/ver-43-ex.mp3` | الْمُعَلِّمُ يُدَرِّسُ الْعَرَبِيَّةَ. |  | The teacher teaches Arabic. | recording | tts |
+| `sentences/ver-44-ex.mp3` | نَزَّلَ اللهُ الْقُرْآنَ. |  | God sent down the Qur'an. | recording | tts |
+| `sentences/ver-45-ex.mp3` | عَلَّمَتْنِي أُمِّي الْقِرَاءَةَ. |  | My mother taught me to read. | recording | tts |
+| `sentences/ver-46-ex.mp3` | كَلَّمْتُ صَدِيقِي بِالْهَاتِفِ. |  | I spoke to my friend on the phone. | recording | tts |
+| `sentences/ver-47-ex.mp3` | سَاعَدْتُ أَخِي فِي الْوَاجِبِ. |  | I helped my brother with the homework. | recording | tts |
+| `sentences/ver-48-ex.mp3` | بَارَكَ اللهُ فِيكَ. |  | May God bless you. | recording | tts |
+| `sentences/ver-49-ex.mp3` | هَاجَرَتْ عَائِلَتُهُ إِلَى بَلَدٍ جَدِيدٍ. |  | His family emigrated to a new country. | recording | tts |
+| `sentences/ver-50-ex.mp3` | أَخْبَرَنِي صَدِيقِي بِالْخَبَرِ. |  | My friend told me the news. | recording | tts |
+| `sentences/ver-51-ex.mp3` | أَنْزَلَ اللهُ الْقُرْآنَ فِي رَمَضَانَ. |  | God sent down the Qur'an in Ramadan. | recording | tts |
+| `sentences/ver-52-ex.mp3` | أَرْسَلْتُ رِسَالَةً إِلَى أُمِّي. |  | I sent a letter to my mother. | recording | tts |
+| `sentences/ver-53-ex.mp3` | تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ. |  | I learned Arabic at school. | recording | tts |
+| `sentences/ver-54-ex.mp3` | تَوَكَّلْتُ عَلَى اللهِ. |  | I put my trust in God. | recording | tts |
+| `sentences/ver-55-ex.mp3` | تَذَكَّرْتُ اسْمَهُ. |  | I remembered his name. | recording | tts |
+| `sentences/ver-56-ex.mp3` | تَبَادَلْنَا الْكُتُبَ. |  | We exchanged books. | recording | tts |
+| `sentences/ver-57-ex.mp3` | تَعَارَفْنَا فِي الْمَسْجِدِ. |  | We got to know each other at the mosque. | recording | tts |
+| `sentences/ver-58-ex.mp3` | تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ. |  | The students cooperated on the homework. | recording | tts |
+| `sentences/ver-59-ex.mp3` | اِنْكَسَرَ الْقَلَمُ. |  | The pen broke. | recording | tts |
+| `sentences/ver-60-ex.mp3` | اِنْصَرَفَ الطُّلَّابُ بَعْدَ الدَّرْسِ. |  | The students left after the lesson. | recording | tts |
+| `sentences/ver-61-ex.mp3` | اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَدْرَسَةِ. |  | I waited for my friend in front of the school. | recording | tts |
+| `sentences/ver-62-ex.mp3` | اِهْتَدَى بِالْقُرْآنِ. |  | He found guidance in the Qur'an. | recording | tts |
+| `sentences/ver-63-ex.mp3` | اِسْتَمَعْتُ إِلَى الْمُعَلِّمِ. |  | I listened to the teacher. | recording | tts |
+| `sentences/ver-64-ex.mp3` | أَسْتَعْمِلُ الْحَاسُوبَ كُلَّ يَوْمٍ. |  | I use the computer every day. | recording | tts |
+| `sentences/ver-65-ex.mp3` | أَسْتَغْفِرُ اللهَ. |  | I ask God's forgiveness. | recording | tts |
+| `sentences/ver-66-ex.mp3` | اِسْتَقْبَلْتُ أَخِي فِي الْمَطَارِ. |  | I welcomed my brother at the airport. | recording | tts |
+| `sentences/quran-infitar-1-form7.mp3` | إِذَا السَّمَاءُ انْفَطَرَتْ |  | When the sky breaks apart (Qur'an 82:1, Sahih International) | alias | tts |
+| `sentences/ver-68-ex.mp3` | يَبْدَأُ الدَّرْسُ فِي السَّاعَةِ الثَّامِنَةِ. |  | The lesson begins at eight o'clock. | recording | tts |
+| `sentences/ver-69-ex.mp3` | سَأَلَ الطَّالِبُ الْمُدَرِّسَ سُؤَالًا. |  | The student asked the teacher a question. | recording | tts |
+| `sentences/ver-70-ex.mp3` | أَعْلَنَتِ الْمَدْرَسَةُ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ. |  | The school announced that the exam will begin next week. | recording | tts |
+| `sentences/ver-71-ex.mp3` | قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ |  | …They said, "We have remained a day or part of a day."… (Qur'an 18:19, Sahih International) | recording | tts |
+| `sentences/wea-09-ex.mp3` | الشَّمْسُ حَارَّةٌ فِي الصَّيْفِ. |  | The sun is hot in the summer. | recording | tts |
+| `sentences/wea-10-ex.mp3` | الطَّقْسُ بَارِدٌ فِي الشِّتَاءِ. |  | The weather is cold in the winter. | recording | tts |
+| `sentences/wea-11-ex.mp3` | دَرَجَةُ الْحَرَارَةِ فِي الصَّيْفِ أَرْبَعُونَ. |  | The temperature in the summer is forty. | recording | tts |
+| `sentences/wea-12-ex.mp3` | الطَّقْسُ الْيَوْمَ عِشْرُونَ دَرَجَةً. |  | The weather today is twenty degrees. | recording | tts |
+| `sentences/wor-1-ex.mp3` | سَمِعَ الْأَذَانَ. |  | He heard the call to prayer. | recording | tts |
+| `sentences/wor-10-ex.mp3` | كُتِبَ عَلَيْكُمُ الصِّيَامُ. |  | …decreed upon you is fasting… (Qur'an 2:183, Sahih International) | recording | tts |
+| `sentences/quran-alaq-1-relative.mp3` | اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ |  | Recite in the name of your Lord who created (Qur'an 96:1, Sahih International) | alias | tts |
+| `sentences/wor-12-ex.mp3` | الْحَمْدُ وَالشُّكْرُ لِلَّهِ. |  | Praise and gratitude belong to God. | recording | tts |
+| `sentences/wor-13-ex.mp3` | أَخِي حَافِظٌ لِلْقُرْآنِ. |  | My brother knows the Qur'an by heart. | recording | tts |
+| `sentences/quran-hashr-24-participle.mp3` | هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ |  | He is Allāh, the Creator, the Producer, the Fashioner… (Qur'an 59:24, Sahih International) | alias | tts |
+| `sentences/quran-waqiah-80-dmasdar.mp3` | تَنْزِيلٌ مِنْ رَبِّ الْعَالَمِينَ |  | [It is] a revelation from the Lord of the worlds. (Qur'an 56:80, Sahih International) | alias | tts |
+| `sentences/wor-16-ex.mp3` | دِينُنَا الْإِسْلَامُ. |  | Our religion is Islam. | recording | tts |
+| `sentences/wor-17-ex.mp3` | الصَّبْرُ مِنَ الْإِيمَانِ. |  | Patience is part of faith. | recording | tts |
+| `sentences/wor-18-ex.mp3` | الِاسْتِغْفَارُ عِبَادَةٌ. |  | Asking forgiveness is worship. | recording | tts |
+| `sentences/quran-baqarah-195-dpart.mp3` | إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ |  | …indeed, Allāh loves the doers of good. (Qur'an 2:195, Sahih International) | alias | tts |
+| `sentences/wor-2-ex.mp3` | طَلَبَ الْمَغْفِرَةَ. |  | He sought forgiveness. | recording | tts |
+| `sentences/quran-yasin-3-alike.mp3` | إِنَّكَ لَمِنَ الْمُرْسَلِينَ |  | Indeed you, [O Muḥammad], are from among the messengers (Qur'an 36:3, Sahih International) | alias | tts |
+| `sentences/wor-21-ex.mp3` | مَلِكِ النَّاسِ |  | The Sovereign of mankind (Qur'an 114:2, Sahih International) | recording | tts |
+| `sentences/wor-22-ex.mp3` | تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ |  | Blessed is He in whose hand is dominion… (Qur'an 67:1, Sahih International) | recording | tts |
+| `sentences/wor-23-ex.mp3` | ذَهَبْتُ إِلَى الْمَسْجِدِ لِلصَّلَاةِ. |  | I went to the mosque for the prayer. | recording | tts |
+| `sentences/wor-24-ex.mp3` | حَلْقَةُ الْقُرْآنِ فِي الْمَسْجِدِ. |  | The Qur'an circle is in the mosque. | recording | tts |
+| `sentences/wor-25-ex.mp3` | حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ. |  | The Qur'an memorisation circle is after the ʿAṣr prayer. | recording | tts |
+| `sentences/wor-26-ex.mp3` | دَرْسُ التَّجْوِيدِ يَوْمَ السَّبْتِ. |  | The tajwīd lesson is on Saturday. | recording | tts |
+| `sentences/wor-27-ex.mp3` | خُطْبَةُ الْجُمُعَةِ بِالْعَرَبِيَّةِ. |  | The Friday sermon is in Arabic. | recording | tts |
+| `sentences/wor-28-ex.mp3` | الْوُضُوءُ قَبْلَ الصَّلَاةِ. |  | Ablution comes before the prayer. | recording | tts |
+| `sentences/wor-29-ex.mp3` | الْإِمَامُ فِي الْمَسْجِدِ. |  | The imam is in the mosque. | recording | tts |
+| `sentences/wor-3-ex.mp3` | الذِّكْرُ عِبَادَةٌ. |  | Remembrance is worship. | recording | tts |
+| `sentences/wor-30-ex.mp3` | عَنِ النَّبَإِ الْعَظِيمِ |  | About the great news (Qur'an 78:2, Sahih International) | recording | tts |
+| `sentences/wor-4-ex.mp3` | الدُّعَاءُ عِبَادَةٌ. |  | Supplication is worship. | recording | tts |
+| `sentences/wor-5-ex.mp3` | ذِكْرُ اللَّهِ عِبَادَةٌ. |  | The remembrance of God is worship. | recording | tts |
+| `sentences/wor-6-ex.mp3` | هُوَ عَابِدٌ. |  | He is a worshipper. | recording | tts |
+| `sentences/wor-7-ex.mp3` | الْمُؤْمِنُ ذَاكِرٌ. |  | The believer remembers God. | recording | tts |
+| `sentences/wor-8-ex.mp3` | هُوَ دَاعٍ إِلَى اللهِ. |  | He is a caller to God. | recording | tts |
+| `sentences/wor-9-ex.mp3` | اللَّهُ مَعْبُودٌ. |  | God is the One worshipped. | recording | tts |
+| `sentences/wrk-12-ex.mp3` | قَرَأْتُ مُقَابَلَةً مَعَ مُدَرِّسٍ جَدِيدٍ. |  | I read an interview with a new teacher. | recording | tts |
 | `words/adj-01.mp3` | كَبِير | kabīr | big | recording | tts |
 | `words/adj-01f.mp3` | كَبِيرَة | kabīrah | big (feminine) | recording | tts |
 | `words/adj-02.mp3` | صَغِير | ṣaghīr | small | recording | tts |
@@ -303,6 +1139,57 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/adj-11.mp3` | صَعْب | ṣaʿb | difficult | recording | tts |
 | `words/adj-14.mp3` | جَيِّد | jayyid | good | recording | tts |
 | `words/adj-15.mp3` | سَيِّئ | sayyiʾ | bad | recording | tts |
+| `words/adj-16.mp3` | كَرِيم | karīm | generous / noble | recording | tts |
+| `words/adj-17.mp3` | صَادِق | ṣādiq | truthful | recording | tts |
+| `words/adj-18.mp3` | مُبَارَك | mubārak | blessed | recording | tts |
+| `words/adj-19.mp3` | مَكْتُوب | maktūb | written | recording | tts |
+| `words/adj-20.mp3` | مَعْلُوم | maʿlūm | known | recording | tts |
+| `words/adj-21.mp3` | مَعْمُول | maʿmūl | made / done (acted upon) | recording | tts |
+| `words/adj-22.mp3` | ضَعِيف | ḍaʿīf | weak | recording | tts |
+| `words/adj-23.mp3` | رَحِيم | raḥīm | merciful | recording | tts |
+| `words/adj-24.mp3` | غَفُور | ghafūr | forgiving | recording | tts |
+| `words/adj-25.mp3` | قَدِير | qadīr | all-powerful, able | recording | tts |
+| `words/adj-26.mp3` | أَكْثَر | akthar | more; most (of) | recording | tts |
+| `words/adj-27.mp3` | جَالِس | jālis | sitting | recording | tts |
+| `words/adj-28.mp3` | مَفْتُوح | maftūḥ | open (opened) | recording | tts |
+| `words/adj-29.mp3` | مَعْرُوف | maʿrūf | well known | recording | tts |
+| `words/adj-30.mp3` | صَابِر | ṣābir | patient | recording | tts |
+| `words/adj-31.mp3` | مُغْلَق | mughlaq | closed | recording | tts |
+| `words/adj-32.mp3` | مُسْتَعْمَل | mustaʿmal | used, second-hand | recording | tts |
+| `words/adj-33.mp3` | مَمْنُوع | mamnūʿ | not allowed, forbidden | recording | tts |
+| `words/adj-34.mp3` | قَادِم | qādim | next, coming | recording | tts |
+| `words/arg-01.mp3` | أَرَى أَنَّ | arā anna | I think that, in my view | recording | tts |
+| `words/arg-02.mp3` | أَفْضَل | afḍal | better, best | recording | tts |
+| `words/arg-03.mp3` | سَبَب | sabab | reason, cause | recording | tts |
+| `words/arg-04.mp3` | مِثَال | mithāl | example | recording | tts |
+| `words/arg-05.mp3` | بِالْإِضَافَةِ إِلَى | bi-l-iḍāfati ilā | in addition to | recording | tts |
+| `words/arg-06.mp3` | مُفِيد | mufīd | useful, good (for) | recording | tts |
+| `words/arg-07.mp3` | صِحَّة | ṣiḥḥah | health | recording | tts |
+| `words/arg-08.mp3` | عَلَى الرَّغْمِ مِنْ | ʿalā r-raghmi min | despite, in spite of; (with أَنَّ) although | recording | tts |
+| `words/arg-09.mp3` | غَيْرَ أَنَّ | ghayra anna | however, but | recording | tts |
+| `words/arg-10.mp3` | مَرَّة | marrah | time (one occasion) | recording | tts |
+| `words/arg-11.mp3` | مَشْي | mashy | walking | recording | tts |
+| `words/arg-12.mp3` | آيَة | āyah | verse (of the Qur'an); sign | recording | tts |
+| `words/arg-13.mp3` | فَائِدَة | fāʾidah | benefit, use | recording | tts |
+| `words/arg-14.mp3` | مُشْكِلَة | mushkilah | problem | recording | tts |
+| `words/arg-15.mp3` | اقْتَرَحَ | iqtaraḥa | to suggest, to propose | recording | tts |
+| `words/arg-16.mp3` | نَصَحَ | naṣaḥa | to advise | recording | tts |
+| `words/arg-17.mp3` | فِي الْخِتَامِ | fī l-khitāmi | in conclusion | recording | tts |
+| `words/arg-18.mp3` | سَيِّد | sayyid | Mr; sir (a title) | recording | tts |
+| `words/arg-19.mp3` | مُحْتَرَم | muḥtaram | respected; (opening a letter) dear | recording | tts |
+| `words/arg-20.mp3` | تَحِيَّة | taḥiyyah | greeting | recording | tts |
+| `words/arg-21.mp3` | بِخُصُوصِ | bi-khuṣūṣi | about, regarding | recording | tts |
+| `words/arg-22.mp3` | وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ | wa-tafaḍḍalū bi-qabūli fāʾiqi l-iḥtirāmi | yours faithfully (a formal close) | recording | tts |
+| `words/arg-23.mp3` | رَفّ | raff | shelf | recording | tts |
+| `words/arg-24.mp3` | كَهْرَبَاء | kahrabāʾ | electricity | recording | tts |
+| `words/arg-25.mp3` | أَتْعَبَ | atʿaba | to tire (someone) | recording | tts |
+| `words/arg-26.mp3` | كَفَى | kafā | to be enough | recording | tts |
+| `words/arg-27.mp3` | بِدَايَة | bidāyah | beginning, start | recording | tts |
+| `words/arg-28.mp3` | شَجَّعَ | shajjaʿa | to encourage | recording | tts |
+| `words/arg-29.mp3` | نَبِيّ | nabiyy | prophet | recording | tts |
+| `words/arg-30.mp3` | احْتَاجَ إِلَى | iḥtāja ilā | to need | recording | tts |
+| `words/arg-31.mp3` | خَطَأ | khaṭaʾ | mistake, slip | recording | tts |
+| `words/arg-32.mp3` | مُلَخَّص | mulakhkhaṣ | summary | recording | tts |
 | `words/bod-01.mp3` | رَأْس | raʾs | head | recording | tts |
 | `words/bod-02.mp3` | يَد | yad | hand | recording | tts |
 | `names/ayn.mp3` | عَيْن | ʿayn | eye | alias | tts |
@@ -312,6 +1199,48 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/bod-07.mp3` | مُتْعَب | mutʿab | tired | recording | tts |
 | `words/bod-08.mp3` | أَلَم | alam | pain / ache | recording | tts |
 | `words/bod-09.mp3` | دَوَاء | dawāʾ | medicine | recording | tts |
+| `words/bod-10.mp3` | خَوْف | khawf | fear | recording | tts |
+| `words/bod-11.mp3` | نَوْم | nawm | sleep | recording | tts |
+| `words/brd-01.mp3` | إِذَاعَة | idhāʿah | radio station, radio | recording | tts |
+| `words/brd-02.mp3` | مُذِيع | mudhīʿ | newsreader, announcer | recording | tts |
+| `words/brd-03.mp3` | مُرَاسِل | murāsil | reporter, correspondent | recording | tts |
+| `words/brd-04.mp3` | بَرْنَامَج | barnāmaj | programme (on the radio or TV) | recording | tts |
+| `words/brd-05.mp3` | نِهَايَة | nihāyah | end | recording | tts |
+| `words/brd-06.mp3` | رِيَاضَة | riyāḍah | sport | recording | tts |
+| `words/brd-07.mp3` | هَدَف | hadaf | goal (in a match); aim | recording | tts |
+| `words/brd-08.mp3` | يُتَوَقَّعُ | yutawaqqaʿu | is expected | recording | tts |
+| `words/brd-09.mp3` | لَجْنَة | lajnah | committee | recording | tts |
+| `words/brd-10.mp3` | هِلَال | hilāl | crescent, new moon | recording | tts |
+| `words/brd-11.mp3` | رَمَضَان | ramaḍān | Ramadan (the month of fasting) | recording | tts |
+| `words/brd-12.mp3` | تَرَاوِيح | tarāwīḥ | tarāwīḥ (the night prayers of Ramadan) | recording | tts |
+| `words/brd-13.mp3` | عِيد | ʿīd | Eid, festival | recording | tts |
+| `words/brd-14.mp3` | أَحَد | aḥad | one (of) | recording | tts |
+| `words/brd-15.mp3` | شُكْرًا لِاسْتِمَاعِكُمْ | shukran li-stimāʿikum | thank you for listening | recording | tts |
+| `words/brd-16.mp3` | نَخْلَة | nakhlah | date palm | recording | tts |
+| `words/brd-17.mp3` | تَمْر | tamr | dates (the fruit) | recording | tts |
+| `words/brd-18.mp3` | صَحْرَاء | ṣaḥrāʾ | desert | recording | tts |
+| `words/brd-19.mp3` | حُلْو | ḥulw | sweet | recording | tts |
+| `words/brd-20.mp3` | مِئْذَنَة | miʾdhanah | minaret | recording | tts |
+| `words/brd-21.mp3` | مِنْبَر | minbar | minbar (the mosque's pulpit) | recording | tts |
+| `words/brd-22.mp3` | قِبْلَة | qiblah | the qiblah (the direction of prayer) | recording | tts |
+| `words/brd-23.mp3` | وَقَفَ | waqafa | to stand; to stop | recording | tts |
+| `words/brd-24.mp3` | صَنَعَ | ṣanaʿa | to make | recording | tts |
+| `words/brd-25.mp3` | ثَالِثًا | thālithan | third, thirdly | recording | tts |
+| `words/brd-26.mp3` | ضَيْف | ḍayf | guest | recording | tts |
+| `words/brd-27.mp3` | بِسَبَبِ | bi-sababi | because of | recording | tts |
+| `words/brd-28.mp3` | حَفِظَ | ḥafiẓa | to memorise, learn by heart; to keep | recording | tts |
+| `words/brd-29.mp3` | وَافَقَ | wāfaqa | to agree (with) | recording | tts |
+| `words/brd-30.mp3` | ضِدَّ | ḍidda | against | recording | tts |
+| `words/brd-31.mp3` | بِالتَّأْكِيدِ | bi-t-taʾkīdi | certainly, definitely | recording | tts |
+| `words/brd-32.mp3` | لَا شَكَّ أَنَّ | lā shakka anna | there is no doubt that | recording | tts |
+| `words/brd-33.mp3` | رُبَّمَا | rubbamā | perhaps, maybe | recording | tts |
+| `words/brd-34.mp3` | قَدْ | qad | may, might (before a present verb) | recording | tts |
+| `words/brd-35.mp3` | نِقَاش | niqāsh | discussion | recording | tts |
+| `words/brd-36.mp3` | عُطْلَة | ʿuṭlah | holiday, time off | recording | tts |
+| `words/brd-37.mp3` | فَقَطْ | faqaṭ | only | recording | tts |
+| `words/brd-38.mp3` | حَلّ | ḥall | solution | recording | tts |
+| `words/brd-39.mp3` | شَرَحَ | sharaḥa | to explain | recording | tts |
+| `words/brd-40.mp3` | بَعْض | baʿḍ | some (of) | recording | tts |
 | `words/col-01.mp3` | أَحْمَر | aḥmar | red | recording | tts |
 | `words/col-02.mp3` | أَزْرَق | azraq | blue | recording | tts |
 | `words/col-03.mp3` | أَخْضَر | akhḍar | green | recording | tts |
@@ -326,6 +1255,8 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/dir-02.mp3` | يَسَار | yasār | left (direction) | recording | tts |
 | `words/dir-03.mp3` | إِلَى الْأَمَام | ilā al-amām | straight ahead | recording | tts |
 | `words/dir-04.mp3` | فَوْقَ | fawqa | above / on | recording | tts |
+| `words/dir-05.mp3` | شَمَال | shamāl | north | recording | tts |
+| `words/dir-06.mp3` | جَنُوب | janūb | south | recording | tts |
 | `words/exp-01.mp3` | مِنْ فَضْلِك | min faḍlik | please | recording | tts |
 | `words/exp-02.mp3` | شُكْرًا | shukran | thank you | recording | tts |
 | `words/exp-03.mp3` | عَفْوًا | ʿafwan | you're welcome / excuse me | recording | tts |
@@ -348,6 +1279,15 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/exp-20.mp3` | هَلْ عِنْدَكَ...؟ | hal ʿindaka...? | do you have...? | recording | tts |
 | `words/exp-21.mp3` | مُمْكِن...؟ | mumkin...? | may I...? / is it possible...? | recording | tts |
 | `words/exp-22.mp3` | هَذَا كُلُّ شَيْءٍ | hādhā kullu shayʾin | that's all / nothing else | recording | tts |
+| `words/exp-23.mp3` | مُسَاعَدَة | musāʿadah | help / assistance | recording | tts |
+| `words/exp-24.mp3` | صَبْر | ṣabr | patience | recording | tts |
+| `words/exp-25.mp3` | شُكْر | shukr | gratitude | recording | tts |
+| `words/exp-26.mp3` | تَعَاوُن | taʿāwun | cooperation | recording | tts |
+| `words/exp-27.mp3` | تَدْخِين | tadkhīn | smoking | recording | tts |
+| `words/exp-28.mp3` | دُخُول | dukhūl | entry, going in | recording | tts |
+| `words/exp-29.mp3` | إِعْلَان | iʿlān | notice, announcement | recording | tts |
+| `words/exp-30.mp3` | خَبَر | khabar | news | recording | tts |
+| `words/exp-31.mp3` | نَشْرَة | nashra | bulletin | recording | tts |
 | `words/fc-14.mp3` | طَعَام | ṭaʿām | food | recording | tts |
 | `words/fc-27.mp3` | أَهْلًا وَسَهْلًا | ahlan wa sahlan | welcome | recording | tts |
 | `words/fc-28.mp3` | كَيْفَ حَالُك؟ | kayfa ḥāluk | how are you? | recording | tts |
@@ -409,6 +1349,14 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/hom-15.mp3` | حَدِيقَة | ḥadīqah | garden | recording | tts |
 | `words/hom-16.mp3` | نَظِيف | naẓīf | clean | recording | tts |
 | `words/adj-07.mp3` | قَدِيم | qadīm | old (thing) | alias | tts |
+| `marks/fatha.mp3` | فَ | fa | and then (straight after) | alias | tts |
+| `words/lnk-02.mp3` | لِذَلِكَ | li-dhālika | therefore, for that reason | recording | tts |
+| `words/lnk-03.mp3` | بَعْدَ ذَلِكَ | baʿda dhālika | after that | recording | tts |
+| `words/lnk-04.mp3` | عِنْدَمَا | ʿindamā | when (with a past verb) | recording | tts |
+| `words/lnk-05.mp3` | جِدًّا | jiddan | very | recording | tts |
+| `words/lnk-06.mp3` | مَعًا | maʿan | together | recording | tts |
+| `words/lnk-07.mp3` | عَزِيز | ʿazīz | dear (opening a message) | recording | tts |
+| `words/lnk-08.mp3` | جَزَاكَ اللَّهُ خَيْرًا | jazāka llāhu khayran | may God reward you (a thank-you) | recording | tts |
 | `words/num-00.mp3` | صِفْر | ṣifr | zero | recording | tts |
 | `words/num-01.mp3` | وَاحِد | wāḥid | one | recording | tts |
 | `words/num-01f.mp3` | وَاحِدَة | wāḥidah | one (feminine) | recording | tts |
@@ -441,6 +1389,43 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/num-90.mp3` | تِسْعُونَ | tisʿūn | ninety | recording | tts |
 | `words/num-half.mp3` | نِصْف | niṣf | half | recording | tts |
 | `words/num-quarter.mp3` | رُبْع | rubʿ | quarter | recording | tts |
+| `words/nws-01.mp3` | صَحِيفَة | ṣaḥīfah | newspaper (also: a sheet) | recording | tts |
+| `words/nws-02.mp3` | تَقْرِير | taqrīr | report | recording | tts |
+| `words/nws-03.mp3` | اِفْتِتَاح | iftitāḥ | opening (of a new place or event) | recording | tts |
+| `words/nws-04.mp3` | اِفْتَتَحَ | iftataḥa | to open (a new place), inaugurate | recording | tts |
+| `words/nws-05.mp3` | مُسَابَقَة | musābaqah | competition | recording | tts |
+| `words/nws-06.mp3` | بَلَدِيَّة | baladiyyah | city council, town hall | recording | tts |
+| `words/nws-07.mp3` | مُدِير | mudīr | director, manager, head | recording | tts |
+| `words/nws-08.mp3` | مَشْرُوع | mashrūʿ | project, plan | recording | tts |
+| `words/nws-09.mp3` | أَكَّدَ | akkada | to stress, confirm | recording | tts |
+| `words/nws-10.mp3` | أَشَارَ إِلَى | ashāra ilā | to point out, refer to | recording | tts |
+| `words/nws-11.mp3` | أَضَافَ | aḍāfa | to add | recording | tts |
+| `words/nws-12.mp3` | وَفْقًا لِـ | wafqan li- | according to | recording | tts |
+| `words/nws-13.mp3` | نَظَّمَ | naẓẓama | to organise, hold (an event) | recording | tts |
+| `words/nws-14.mp3` | شَارَكَ فِي | shāraka fī | to take part in | recording | tts |
+| `words/nws-15.mp3` | حَيّ | ḥayy | neighbourhood, quarter (of a town) | recording | tts |
+| `words/nws-16.mp3` | فَرِيق | farīq | team | recording | tts |
+| `words/nws-17.mp3` | فَازَ | fāza | to win | recording | tts |
+| `words/nws-18.mp3` | غَزِير | ghazīr | heavy (rain), plentiful | recording | tts |
+| `words/nws-19.mp3` | مَجَّانِيّ | majjāniyy | free (of charge) | recording | tts |
+| `words/nws-20.mp3` | رَأْي | raʾy | opinion, view | recording | tts |
+| `words/nws-21.mp3` | مَقَال | maqāl | article (in a newspaper) | recording | tts |
+| `words/nws-22.mp3` | مَصْدَر | maṣdar | source | recording | tts |
+| `words/nws-23.mp3` | عَدَد | ʿadad | number, count (of people or things) | recording | tts |
+| `words/nws-24.mp3` | مُشَارِك | mushārik | participant, someone taking part | recording | tts |
+| `words/nws-25.mp3` | جَائِزَة | jāʾizah | prize, award | recording | tts |
+| `words/nws-26.mp3` | حَصَلَ عَلَى | ḥaṣala ʿalā | to get, receive, obtain | recording | tts |
+| `words/nws-27.mp3` | فِي رَأْيِي | fī raʾyī | in my opinion | recording | tts |
+| `words/nws-28.mp3` | يَبْدُو أَنَّ | yabdū anna | it seems that | recording | tts |
+| `words/nws-29.mp3` | يَجِبُ أَنْ | yajibu an | must, should (it is necessary that) | recording | tts |
+| `words/nws-30.mp3` | لِلْأَسَفِ | li-l-asafi | unfortunately | recording | tts |
+| `words/nws-31.mp3` | رَائِع | rāʾiʿ | wonderful, great | recording | tts |
+| `words/nws-32.mp3` | أَعْتَقِدُ أَنَّ | aʿtaqidu anna | I believe that, I think that | recording | tts |
+| `words/nws-33.mp3` | مَثَلًا | mathalan | for example | recording | tts |
+| `words/nws-34.mp3` | صَحِيح | ṣaḥīḥ | true, correct | recording | tts |
+| `words/nws-35.mp3` | شَاشَة | shāshah | screen | recording | tts |
+| `words/nws-36.mp3` | وَرَقِيّ | waraqiyy | paper (made of paper), printed | recording | tts |
+| `words/nws-37.mp3` | ثَانِيًا | thāniyan | second, secondly | recording | tts |
 | `words/obj-01.mp3` | هَاتِف | hātif | phone | recording | tts |
 | `words/obj-02.mp3` | حَاسُوب | ḥāsūb | computer | recording | tts |
 | `words/obj-03.mp3` | سَاعَة | sāʿah | clock / watch | recording | tts |
@@ -450,6 +1435,9 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/obj-07.mp3` | مِرْآة | mirʾāh | mirror | recording | tts |
 | `words/obj-08.mp3` | مِظَلَّة | miẓallah | umbrella | recording | tts |
 | `words/obj-09.mp3` | شَيْء | shayʾ | thing | recording | tts |
+| `words/obj-10.mp3` | رِسَالَة | risālah | letter / message | recording | tts |
+| `words/obj-11.mp3` | صَوْت | ṣawt | sound / voice | recording | tts |
+| `words/obj-12.mp3` | جَرِيدَة | jarīda | newspaper | recording | tts |
 | `words/peo-01.mp3` | أُمّ | umm | mother | recording | tts |
 | `words/peo-02.mp3` | أَب | ab | father | recording | tts |
 | `words/peo-03.mp3` | أَخ | akh | brother | recording | tts |
@@ -473,6 +1461,20 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/peo-21.mp3` | جَار | jār | neighbour | recording | tts |
 | `words/adj-02.mp3` | صَغِير | ṣaghīr | young | alias | tts |
 | `words/adj-01.mp3` | كَبِير | kabīr | old (person) | alias | tts |
+| `words/peo-24.mp3` | وَالِد | wālid | father | recording | tts |
+| `words/peo-25.mp3` | وَالِدَة | wālidah | mother | recording | tts |
+| `words/peo-26.mp3` | مُؤْمِن | muʾmin | believer (m) | recording | tts |
+| `words/peo-27.mp3` | مُؤْمِنَة | muʾminah | believer (f) | recording | tts |
+| `words/peo-28.mp3` | رَسُول | rasūl | messenger | recording | tts |
+| `words/peo-29.mp3` | كَاتِب | kātib | writer (the doer) | recording | tts |
+| `words/peo-30.mp3` | دَارِس | dāris | student / one who studies | recording | tts |
+| `words/peo-31.mp3` | عَالِم | ʿālim | scholar / knower (the doer) | recording | tts |
+| `words/peo-32.mp3` | عَامِل | ʿāmil | worker / doer | recording | tts |
+| `words/peo-33.mp3` | نَاس | nās | people | recording | tts |
+| `words/peo-34.mp3` | قَارِئ | qāriʾ | reader; reciter (of the Qur'an) | recording | tts |
+| `words/peo-35.mp3` | سَاكِن | sākin | resident, inhabitant | recording | tts |
+| `words/peo-36.mp3` | مُسْلِم | muslim | Muslim | recording | tts |
+| `words/peo-37.mp3` | مُسْتَمِع | mustamiʿ | listener | recording | tts |
 | `words/pla-01.mp3` | مَدِينَة | madīnah | city | recording | tts |
 | `words/pla-02.mp3` | قَرْيَة | qaryah | village | recording | tts |
 | `words/pla-03.mp3` | شَارِع | shāriʿ | street | recording | tts |
@@ -493,6 +1495,12 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/pla-18.mp3` | قَرِيب | qarīb | near | recording | tts |
 | `words/pla-19.mp3` | بَعِيد | baʿīd | far | recording | tts |
 | `words/pla-20.mp3` | مُتَنَزَّه | mutanazzah | park | recording | tts |
+| `words/pla-21.mp3` | جَنَّة | jannah | paradise / garden | recording | tts |
+| `words/pla-22.mp3` | مِحْرَاب | miḥrāb | prayer niche | recording | tts |
+| `words/pla-23.mp3` | عَالَم | ʿālam | world | recording | tts |
+| `words/pla-24.mp3` | مَدْخَل | madkhal | entrance | recording | tts |
+| `words/pla-25.mp3` | مَخْرَج | makhraj | exit | recording | tts |
+| `words/pla-26.mp3` | صَيْدَلِيَّة | ṣaydaliyya | pharmacy | recording | tts |
 | `words/pro-01.mp3` | هُوَ | huwa | he | recording | tts |
 | `words/pro-02.mp3` | هِيَ | hiya | she | recording | tts |
 | `words/pro-03.mp3` | هُمْ | hum | they (masculine/mixed group) | recording | tts |
@@ -543,6 +1551,14 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/prt-37.mp3` | لَيْتَ | layta | would that / I wish | recording | tts |
 | `words/prt-38.mp3` | الَّذِينَ | alladhīna | who / which / that (masculine plural) | recording | tts |
 | `words/prt-39.mp3` | اللَّاتِي | allātī | who / which / that (feminine plural) | recording | tts |
+| `words/prt-40.mp3` | أَنْ | an | to (subjunctive) | recording | tts |
+| `words/prt-41.mp3` | لَنْ | lan | will never | recording | tts |
+| `words/prt-42.mp3` | لَمْ | lam | did not | recording | tts |
+| `words/prt-43.mp3` | إِنْ | in | if (conditional) | recording | tts |
+| `words/prt-44.mp3` | إِذَا | idhā | when / if | recording | tts |
+| `words/prt-45.mp3` | سَوْفَ | sawfa | will (before a present verb) | recording | tts |
+| `words/prt-46.mp3` | هَلْ | hal | (asks a yes-or-no question) | recording | tts |
+| `words/prt-47.mp3` | مَاذَا | mādhā | what? (before a verb) | recording | tts |
 | `words/sch-01.mp3` | مَدْرَسَة | madrasah | school | recording | tts |
 | `words/sch-02.mp3` | مُعَلِّم | muʿallim | teacher (male) | recording | tts |
 | `words/sch-03.mp3` | مُعَلِّمَة | muʿallimah | teacher (female) | recording | tts |
@@ -565,6 +1581,15 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/sch-20.mp3` | الْعَرَبِيَّة | al-ʿarabiyyah | Arabic (language) | recording | tts |
 | `words/sch-21.mp3` | الْإِنْجِلِيزِيَّة | al-injilīziyyah | English (language) | recording | tts |
 | `words/sch-22.mp3` | قِصَّة | qiṣṣah | story | recording | tts |
+| `words/sch-23.mp3` | كِتَابَة | kitābah | writing (the act of writing) | recording | tts |
+| `words/sch-24.mp3` | قِرَاءَة | qirāʾah | reading | recording | tts |
+| `words/sch-25.mp3` | دِرَاسَة | dirāsah | studying / study | recording | tts |
+| `words/sch-26.mp3` | عِلْم | ʿilm | knowledge | recording | tts |
+| `words/sch-27.mp3` | تَعْلِيم | taʿlīm | teaching, education | recording | tts |
+| `words/sch-28.mp3` | مُتَعَلِّم | mutaʿallim | learner | recording | tts |
+| `words/sch-29.mp3` | عُنْوَان | ʿunwān | title, headline; address | recording | tts |
+| `words/sch-30.mp3` | مُدَرِّس | mudarris | teacher (of a subject) | recording | tts |
+| `words/sch-31.mp3` | حِوَار | ḥiwār | conversation, dialogue | recording | tts |
 | `words/shp-01.mp3` | سِعْر | siʿr | price | recording | tts |
 | `words/shp-02.mp3` | رَخِيص | rakhīṣ | cheap | recording | tts |
 | `words/shp-03.mp3` | غَالٍ | ghālin | expensive | recording | tts |
@@ -642,19 +1667,26 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/tim-61.mp3` | نُوفِمْبِر | nūfimbir | November | recording | tts |
 | `words/tim-62.mp3` | دِيسِمْبِر | dīsimbir | December | recording | tts |
 | `words/tim-63.mp3` | تَارِيخ | tārīkh | date | recording | tts |
+| `words/tim-64.mp3` | فَجْر | fajr | dawn | recording | tts |
+| `words/tim-65.mp3` | وَقْت | waqt | time | recording | tts |
+| `words/tim-66.mp3` | عَصْر | ʿaṣr | afternoon; the ʿAṣr prayer | recording | tts |
 | `words/trv-01.mp3` | حَافِلَة | ḥāfilah | bus | recording | tts |
 | `words/trv-02.mp3` | قِطَار | qiṭār | train | recording | tts |
 | `words/trv-03.mp3` | طَائِرَة | ṭāʾirah | plane | recording | tts |
 | `words/trv-04.mp3` | سَيَّارَة أُجْرَة | sayyārat ujrah | taxi | recording | tts |
 | `words/trv-05.mp3` | تَذْكِرَة | tadhkirah | ticket | recording | tts |
 | `words/trv-06.mp3` | رِحْلَة | riḥlah | trip / journey | recording | tts |
+| `words/trv-07.mp3` | ذَهَاب | dhahāb | going | recording | tts |
+| `words/trv-08.mp3` | اِنْتِظَار | intiẓār | waiting, a wait | recording | tts |
+| `words/trv-09.mp3` | اِسْتِقْبَال | istiqbāl | reception, welcome | recording | tts |
+| `words/trv-10.mp3` | مُسَافِر | musāfir | traveller | recording | tts |
 | `words/ver-01.mp3` | ذَهَبَ | dhahaba | to go | recording | tts |
 | `words/ver-02.mp3` | أَكَلَ | akala | to eat | recording | tts |
 | `words/ver-03.mp3` | شَرِبَ | shariba | to drink | recording | tts |
 | `words/ver-04.mp3` | كَتَبَ | kataba | to write | recording | tts |
 | `words/ver-05.mp3` | قَرَأَ | qaraʾa | to read | recording | tts |
 | `words/ver-06.mp3` | تَكَلَّمَ | takallama | to speak | recording | tts |
-| `words/ver-07.mp3` | سَمِعَ | samiʿa | to hear / to listen | recording | tts |
+| `words/ver-07.mp3` | سَمِعَ | samiʿa | to hear | recording | tts |
 | `words/ver-08.mp3` | رَأَى | raʾā | to see | recording | tts |
 | `words/ver-09.mp3` | فَهِمَ | fahima | to understand | recording | tts |
 | `words/ver-10.mp3` | عَمِلَ | ʿamila | to work / to do | recording | tts |
@@ -681,6 +1713,44 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/ver-31.mp3` | اِنْفَتَحَ | infataḥa | to open (by itself) | recording | tts |
 | `words/ver-32.mp3` | اِنْغَلَقَ | inghalaqa | to close (by itself) | recording | tts |
 | `words/ver-33.mp3` | تَكَاتَبَ | takātaba | to correspond / to write to each other | recording | tts |
+| `words/ver-34.mp3` | طَلَبَ | ṭalaba | to seek / to ask for | recording | tts |
+| `words/ver-35.mp3` | دَخَلَ | dakhala | to enter | recording | tts |
+| `words/ver-36.mp3` | صَلَّى | ṣallā | to pray | recording | tts |
+| `words/ver-37.mp3` | ذَكَرَ | dhakara | to mention / to remember | recording | tts |
+| `words/ver-38.mp3` | دَعَا | daʿā | to supplicate / to call upon | recording | tts |
+| `words/ver-39.mp3` | وَعَدَ | waʿada | to promise | recording | tts |
+| `words/ver-40.mp3` | وَجَدَ | wajada | to find | recording | tts |
+| `words/ver-41.mp3` | قَالَ | qāla | to say | recording | tts |
+| `words/ver-42.mp3` | هَدَى | hadā | to guide | recording | tts |
+| `words/ver-43.mp3` | دَرَّسَ | darrasa | to teach (a subject) | recording | tts |
+| `words/ver-44.mp3` | نَزَّلَ | nazzala | to send down (Form II) | recording | tts |
+| `words/ver-45.mp3` | عَلَّمَ | ʿallama | to teach (someone) | recording | tts |
+| `words/ver-46.mp3` | كَلَّمَ | kallama | to speak to (someone) | recording | tts |
+| `words/ver-47.mp3` | سَاعَدَ | sāʿada | to help | recording | tts |
+| `words/ver-48.mp3` | بَارَكَ | bāraka | to bless | recording | tts |
+| `words/ver-49.mp3` | هَاجَرَ | hājara | to emigrate | recording | tts |
+| `words/ver-50.mp3` | أَخْبَرَ | akhbara | to inform, to tell | recording | tts |
+| `words/ver-51.mp3` | أَنْزَلَ | anzala | to send down, to reveal (Form IV) | recording | tts |
+| `words/ver-52.mp3` | أَرْسَلَ | arsala | to send | recording | tts |
+| `words/ver-53.mp3` | تَعَلَّمَ | taʿallama | to learn | recording | tts |
+| `words/ver-54.mp3` | تَوَكَّلَ | tawakkala | to put one's trust (in) | recording | tts |
+| `words/ver-55.mp3` | تَذَكَّرَ | tadhakkara | to remember, to recall | recording | tts |
+| `words/ver-56.mp3` | تَبَادَلَ | tabādala | to exchange | recording | tts |
+| `words/ver-57.mp3` | تَعَارَفَ | taʿārafa | to get to know one another | recording | tts |
+| `words/ver-58.mp3` | تَعَاوَنَ | taʿāwana | to cooperate | recording | tts |
+| `words/ver-59.mp3` | اِنْكَسَرَ | inkasara | to break, to get broken | recording | tts |
+| `words/ver-60.mp3` | اِنْصَرَفَ | inṣarafa | to leave, to go away | recording | tts |
+| `words/ver-61.mp3` | اِنْتَظَرَ | intaẓara | to wait (for) | recording | tts |
+| `words/ver-62.mp3` | اِهْتَدَى | ihtadā | to be guided, to find the right way | recording | tts |
+| `words/ver-63.mp3` | اِسْتَمَعَ | istamaʿa | to listen (to) | recording | tts |
+| `words/ver-64.mp3` | اِسْتَعْمَلَ | istaʿmala | to use | recording | tts |
+| `words/ver-65.mp3` | اِسْتَغْفَرَ | istaghfara | to ask forgiveness | recording | tts |
+| `words/ver-66.mp3` | اِسْتَقْبَلَ | istaqbala | to receive, to welcome | recording | tts |
+| `words/ver-67.mp3` | اِنْفَطَرَ | infaṭara | to split apart, to be cleft | recording | tts |
+| `words/ver-68.mp3` | بَدَأَ | badaʾa | to begin | recording | tts |
+| `words/ver-69.mp3` | سَأَلَ | saʾala | to ask | recording | tts |
+| `words/ver-70.mp3` | أَعْلَنَ | aʿlana | to announce | recording | tts |
+| `words/ver-71.mp3` | لَبِثَ | labitha | to stay, remain (for a time) | recording | tts |
 | `words/wea-01.mp3` | حَارّ | ḥārr | hot (weather) | recording | tts |
 | `words/wea-02.mp3` | بَارِد | bārid | cold (weather) | recording | tts |
 | `words/wea-03.mp3` | دَافِئ | dāfiʾ | warm | recording | tts |
@@ -689,6 +1759,40 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/wea-06.mp3` | طَقْس | ṭaqs | weather | recording | tts |
 | `words/wea-07.mp3` | سَمَاء | samāʾ | sky | recording | tts |
 | `words/wea-08.mp3` | فَصْل | faṣl | season | recording | tts |
+| `words/wea-09.mp3` | صَيْف | ṣayf | summer | recording | tts |
+| `words/wea-10.mp3` | شِتَاء | shitāʾ | winter | recording | tts |
+| `words/wea-11.mp3` | حَرَارَة | ḥarāra | heat | recording | tts |
+| `words/wea-12.mp3` | دَرَجَة | daraja | degree | recording | tts |
+| `words/wor-1.mp3` | أَذَان | adhān | call to prayer | recording | tts |
+| `words/wor-10.mp3` | صِيَام | ṣiyām | fasting | recording | tts |
+| `words/wor-11.mp3` | رَبّ | rabb | Lord | recording | tts |
+| `words/wor-12.mp3` | حَمْد | ḥamd | praise | recording | tts |
+| `words/wor-13.mp3` | حَافِظ | ḥāfiẓ | keeper, guardian; one who knows the Qur'an by heart | recording | tts |
+| `words/wor-14.mp3` | خَالِق | khāliq | Creator | recording | tts |
+| `words/wor-15.mp3` | تَنْزِيل | tanzīl | sending down, revelation | recording | tts |
+| `words/wor-16.mp3` | إِسْلَام | islām | Islam; submission (to God) | recording | tts |
+| `words/wor-17.mp3` | إِيمَان | īmān | faith | recording | tts |
+| `words/wor-18.mp3` | اِسْتِغْفَار | istighfār | asking forgiveness | recording | tts |
+| `words/wor-19.mp3` | مُحْسِن | muḥsin | one who does good | recording | tts |
+| `words/wor-2.mp3` | مَغْفِرَة | maghfirah | forgiveness | recording | tts |
+| `words/wor-20.mp3` | مُرْسَل | mursal | one sent; a messenger | recording | tts |
+| `words/wor-21.mp3` | مَلِك | malik | king | recording | tts |
+| `words/wor-22.mp3` | مُلْك | mulk | dominion, kingship | recording | tts |
+| `words/wor-23.mp3` | صَلَاة | ṣalāh | prayer | recording | tts |
+| `words/wor-24.mp3` | حَلْقَة | ḥalqa | circle, study circle | recording | tts |
+| `words/wor-25.mp3` | تَحْفِيظ | taḥfīẓ | teaching by heart | recording | tts |
+| `words/wor-26.mp3` | تَجْوِيد | tajwīd | tajwīd, the rules of recitation | recording | tts |
+| `words/wor-27.mp3` | خُطْبَة | khuṭba | sermon | recording | tts |
+| `words/wor-28.mp3` | وُضُوء | wuḍūʾ | ablution | recording | tts |
+| `words/wor-29.mp3` | إِمَام | imām | imam | recording | tts |
+| `words/wor-3.mp3` | عِبَادَة | ʿibādah | worship | recording | tts |
+| `words/wor-30.mp3` | نَبَأ | nabaʾ | news | recording | tts |
+| `words/wor-4.mp3` | دُعَاء | duʿāʾ | supplication / calling upon God | recording | tts |
+| `words/wor-5.mp3` | ذِكْر | dhikr | remembrance (of God) | recording | tts |
+| `words/wor-6.mp3` | عَابِد | ʿābid | worshipper (the doer) | recording | tts |
+| `words/wor-7.mp3` | ذَاكِر | dhākir | one who remembers God | recording | tts |
+| `words/wor-8.mp3` | دَاعٍ | dāʿin | caller (to God) | recording | tts |
+| `words/wor-9.mp3` | مَعْبُود | maʿbūd | worshipped (the One worshipped) | recording | tts |
 | `words/wrk-01.mp3` | مَكْتَب | maktab | office | recording | tts |
 | `words/wrk-02.mp3` | شَرِكَة | sharikah | company | recording | tts |
 | `words/wrk-03.mp3` | طَبِيب | ṭabīb | doctor (male) | recording | tts |
@@ -700,11 +1804,49 @@ This tool never creates audio. Today the app speaks **all** of these with browse
 | `words/wrk-09.mp3` | مَشْغُول | mashghūl | busy | recording | tts |
 | `words/wrk-10.mp3` | مُهِمّ | muhimm | important | recording | tts |
 | `words/wrk-11.mp3` | عَمَل | ʿamal | work / job | recording | tts |
+| `words/wrk-12.mp3` | مُقَابَلَة | muqābala | interview | recording | tts |
+| `words/arg-03-pl.mp3` | أَسْبَاب | asbāb | reason, cause (plural) | recording | tts |
+| `words/arg-04-pl.mp3` | أَمْثِلَة | amthilah | example (plural) | recording | tts |
+| `words/arg-10-pl.mp3` | مَرَّات | marrāt | time (one occasion) (plural) | recording | tts |
+| `words/arg-12-pl.mp3` | آيَات | āyāt | verse (of the Qur'an); sign (plural) | recording | tts |
+| `words/arg-13-pl.mp3` | فَوَائِد | fawāʾid | benefit, use (plural) | recording | tts |
+| `words/arg-14-pl.mp3` | مَشَاكِل | mashākil | problem (plural) | recording | tts |
+| `words/arg-18-pl.mp3` | سَادَة | sādah | Mr; sir (a title) (plural) | recording | tts |
+| `words/arg-20-pl.mp3` | تَحِيَّات | taḥiyyāt | greeting (plural) | recording | tts |
+| `words/arg-23-pl.mp3` | رُفُوف | rufūf | shelf (plural) | recording | tts |
+| `words/arg-29-pl.mp3` | أَنْبِيَاء | anbiyāʾ | prophet (plural) | recording | tts |
+| `words/arg-31-pl.mp3` | أَخْطَاء | akhṭāʾ | mistake, slip (plural) | recording | tts |
+| `words/brd-01-pl.mp3` | إِذَاعَات | idhāʿāt | radio station, radio (plural) | recording | tts |
+| `words/brd-04-pl.mp3` | بَرَامِج | barāmij | programme (on the radio or TV) (plural) | recording | tts |
+| `words/brd-07-pl.mp3` | أَهْدَاف | ahdāf | goal (in a match); aim (plural) | recording | tts |
+| `words/brd-09-pl.mp3` | لِجَان | lijān | committee (plural) | recording | tts |
+| `words/brd-13-pl.mp3` | أَعْيَاد | aʿyād | Eid, festival (plural) | recording | tts |
+| `words/brd-16-pl.mp3` | نَخِيل | nakhīl | date palm (plural) | recording | tts |
+| `words/brd-18-pl.mp3` | صَحَارَى | ṣaḥārā | desert (plural) | recording | tts |
+| `words/brd-20-pl.mp3` | مَآذِن | maʾādhin | minaret (plural) | recording | tts |
+| `words/brd-21-pl.mp3` | مَنَابِر | manābir | minbar (the mosque's pulpit) (plural) | recording | tts |
+| `words/brd-26-pl.mp3` | ضُيُوف | ḍuyūf | guest (plural) | recording | tts |
+| `words/brd-36-pl.mp3` | عُطَل | ʿuṭal | holiday, time off (plural) | recording | tts |
+| `words/brd-38-pl.mp3` | حُلُول | ḥulūl | solution (plural) | recording | tts |
+| `words/exp-30-pl.mp3` | أَخْبَار | akhbār | news (plural) | recording | tts |
+| `words/nws-01-pl.mp3` | صُحُف | ṣuḥuf | newspaper (also: a sheet) (plural) | recording | tts |
+| `words/nws-02-pl.mp3` | تَقَارِير | taqārīr | report (plural) | recording | tts |
+| `words/nws-08-pl.mp3` | مَشَارِيع | mashārīʿ | project, plan (plural) | recording | tts |
+| `words/nws-15-pl.mp3` | أَحْيَاء | aḥyāʾ | neighbourhood, quarter (of a town) (plural) | recording | tts |
+| `words/nws-16-pl.mp3` | فِرَق | firaq | team (plural) | recording | tts |
+| `words/nws-20-pl.mp3` | آرَاء | ārāʾ | opinion, view (plural) | recording | tts |
+| `words/nws-21-pl.mp3` | مَقَالَات | maqālāt | article (in a newspaper) (plural) | recording | tts |
+| `words/nws-22-pl.mp3` | مَصَادِر | maṣādir | source (plural) | recording | tts |
+| `words/nws-23-pl.mp3` | أَعْدَاد | aʿdād | number, count (of people or things) (plural) | recording | tts |
+| `words/nws-24-pl.mp3` | مُشَارِكُون | mushārikūn | participant, someone taking part (plural) | recording | tts |
+| `words/nws-25-pl.mp3` | جَوَائِز | jawāʾiz | prize, award (plural) | recording | tts |
+| `words/nws-35-pl.mp3` | شَاشَات | shāshāt | screen (plural) | recording | tts |
 | `words/peo-03-pl.mp3` | إِخْوَة | ikhwah | brother (plural) | recording | tts |
 | `words/peo-04-pl.mp3` | أَخَوَات | akhawāt | sister (plural) | recording | tts |
 | `words/peo-05-pl.mp3` | أَبْنَاء | abnāʾ | son (plural) | recording | tts |
 | `words/peo-06-pl.mp3` | بَنَات | banāt | daughter (plural) | recording | tts |
 | `words/peo-11-pl.mp3` | أَصْدِقَاء | aṣdiqāʾ | friend (male) (plural) | recording | tts |
+| `words/wor-30-pl.mp3` | أَنْبَاء | anbāʾ | news (plural) | recording | tts |
 
 ## Tier 3 — Consonant×harakah grid (stays TTS)
 

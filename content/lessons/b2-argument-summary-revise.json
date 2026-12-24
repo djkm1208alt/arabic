@@ -111,12 +111,12 @@
                 "correct": false
               },
               {
-                "label": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ.",
+                "label": "يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ.",
                 "correct": false
               }
             ],
-            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many students read on screens is only where the article starts.",
-            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ"
+            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many people read on screens is only where the article starts.",
+            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ"
           },
           "quranic": {
             "objectIds": [
@@ -155,12 +155,12 @@
                 "correct": false
               },
               {
-                "label": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ.",
+                "label": "يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ.",
                 "correct": false
               }
             ],
-            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many students read on screens is only where the article starts.",
-            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ"
+            "explanation": "The best summary keeps the position and the reasons. The brother's two hours are an example, and that many people read on screens is only where the article starts.",
+            "audioText": "يَرَى الْكَاتِبُ أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ، لِأَنَّهُ لَا يُتْعِبُ الْعَيْنَيْنِ وَلَا يَحْتَاجُ إِلَى كَهْرَبَاءَ، يَقْرَأُ أَخُو الْكَاتِبِ كُلَّ مَسَاءٍ سَاعَتَيْنِ فِي كِتَابٍ وَرَقِيٍّ، يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ"
           }
         }
       }
@@ -226,24 +226,24 @@
             "objectIds": [
               "gr:case-system"
             ],
-            "arabicPrompt": "قَرَأَ الطُّلَّابُ الْمَقَالُ أَمْسِ.",
+            "arabicPrompt": "قَرَأَ النَّاسُ الْمَقَالُ أَمْسِ.",
             "prompt": "This sentence has one slip. Which is the corrected form?",
             "options": [
               {
-                "label": "قَرَأَ الطُّلَّابُ الْمَقَالَ أَمْسِ.",
+                "label": "قَرَأَ النَّاسُ الْمَقَالَ أَمْسِ.",
                 "correct": true
               },
               {
-                "label": "قَرَأَ الطُّلَّابَ الْمَقَالَ أَمْسِ.",
+                "label": "قَرَأَ النَّاسَ الْمَقَالَ أَمْسِ.",
                 "correct": false
               },
               {
-                "label": "قَرَأَ الطُّلَّابِ الْمَقَالُ أَمْسِ.",
+                "label": "قَرَأَ النَّاسِ الْمَقَالُ أَمْسِ.",
                 "correct": false
               }
             ],
-            "explanation": "The verb's object is in the accusative: الْمَقَالَ. The doer, الطُّلَّابُ, stays in the nominative.",
-            "audioText": "قَرَأَ الطُّلَّابُ الْمَقَالُ أَمْسِ."
+            "explanation": "The verb's object is in the accusative: الْمَقَالَ. The doer, النَّاسُ, stays in the nominative.",
+            "audioText": "قَرَأَ النَّاسُ الْمَقَالُ أَمْسِ."
           }
         }
       }
@@ -377,11 +377,11 @@
           "audioText": "الْمَكْتَبَةُ الْجَدِيدَةُ مَفْتُوحَةٌ، الْمَكْتَبَةُ الْجَدِيدُ مَفْتُوحَةٌ، الْمَكْتَبَةُ جَدِيدَةُ مَفْتُوحَةٌ"
         },
         {
-          "arabicPrompt": "إِنَّ الطُّلَّابُ يَقْرَؤُونَ كَثِيرًا.",
+          "arabicPrompt": "إِنَّ النَّاسُ يَقْرَؤُونَ كَثِيرًا.",
           "prompt": "Where is the slip?",
           "options": [
             {
-              "label": "الطُّلَّابُ: after إِنَّ, it is الطُّلَّابَ",
+              "label": "النَّاسُ: after إِنَّ, it is النَّاسَ",
               "correct": true
             },
             {
@@ -393,10 +393,10 @@
               "correct": false
             }
           ],
-          "explanation": "After إِنَّ, the noun is in the accusative: إِنَّ الطُّلَّابَ يَقْرَؤُونَ كَثِيرًا. The verb agrees with الطُّلَّاب, and كَثِيرًا, \"a lot\", is right.",
+          "explanation": "After إِنَّ, the noun is in the accusative: إِنَّ النَّاسَ يَقْرَؤُونَ كَثِيرًا. The verb agrees with النَّاس, and كَثِيرًا, \"a lot\", is right.",
           "_objectId": "gr:inna-sisters",
           "_skill": "writing",
-          "audioText": "إِنَّ الطُّلَّابُ يَقْرَؤُونَ كَثِيرًا."
+          "audioText": "إِنَّ النَّاسُ يَقْرَؤُونَ كَثِيرًا."
         }
       ]
     },

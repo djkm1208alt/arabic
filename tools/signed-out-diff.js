@@ -80,7 +80,9 @@ async function runSession(browser, file) {
     // with empty sessionStorage and write the seed over the session's data
     // (fix_m22_qa_flakes_scope.md; tools/qa-harness.js seeds the same way).
     await page.goto(SEED_URL, { waitUntil: "load" });
-    await page.evaluate((seed) => localStorage.setItem("learnArabic_progress_v1", JSON.stringify(seed)), SEED_PROFILE);
+    // The progress key is the build's own STORAGE_KEY (v1 before M28-B17, v2 since).
+    const progressKey = (fs.readFileSync(file, "utf8").match(/const STORAGE_KEY = "([^"]+)"/) || [])[1] || "learnArabic_progress_v1";
+    await page.evaluate(([key, seed]) => localStorage.setItem(key, JSON.stringify(seed)), [progressKey, SEED_PROFILE]);
     const url = "file://" + file;
     await page.goto(url, { waitUntil: "load" });
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 10000 });
@@ -145,6 +147,8 @@ async function runSession(browser, file) {
         const rows = events.map(e => { const c = Object.assign({}, e); delete c.id; return JSON.stringify(c); }).sort();
         return { localStorage: ls, idbEvents: JSON.stringify(rows) };
     });
+    // Compare the progress profile under one name, whichever version holds it.
+    if (progressKey in dump.localStorage) { dump.localStorage["<progress>"] = dump.localStorage[progressKey]; delete dump.localStorage[progressKey]; }
     await context.close();
     return dump;
 }
@@ -202,10 +206,10 @@ async function main() {
                 problems.forEach(p => console.log("  " + p));
                 failed = true;
             } else {
-                const progressBytes = (base1.localStorage.learnArabic_progress_v1 || "").length;
+                const progressBytes = (base1.localStorage["<progress>"] || "").length;
                 console.log(`PASS  signed-out stored data is byte-identical to ${REF}`);
                 console.log(`      localStorage keys: ${keys.join(", ")}`);
-                console.log(`      learnArabic_progress_v1: ${progressBytes} bytes; IndexedDB events: ${JSON.parse(base1.idbEvents).length}`);
+                console.log(`      progress profile: ${progressBytes} bytes; IndexedDB events: ${JSON.parse(base1.idbEvents).length}`);
             }
         }
     } finally {

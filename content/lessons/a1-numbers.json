@@ -45,28 +45,28 @@
     {
       "type": "practice-choice",
       "title": "One, two, or three+?",
-      "arabicPrompt": "عِنْدِي كِتَابَانِ",
-      "audioText": "عِنْدِي كِتَابَانِ",
-      "prompt": "How many books, and how do you know?",
+      "arabicPrompt": "عِنْدِي طِفْلَانِ",
+      "audioText": "عِنْدِي طِفْلَانِ",
+      "prompt": "How many children, and how do you know?",
       "options": [
-        { "label": "Two — the dual ending on كِتَابَانِ says so, no number word needed", "correct": true },
-        { "label": "One — كِتَاب means \"book\"", "correct": false },
+        { "label": "Two — the dual ending on طِفْلَانِ says so, no number word needed", "correct": true },
+        { "label": "One — طِفْل means \"child\"", "correct": false },
         { "label": "Three — the sentence must be using a plural", "correct": false }
       ],
-      "explanation": "The ـَانِ ending is the dual (see the singular/dual/plural rule) — it already means \"two\", the way the plain singular كِتَابٌ already means \"one\"."
+      "explanation": "The ـَانِ ending is the dual (see the singular/dual/plural rule) — it already means \"two\", the way the plain singular طِفْلٌ already means \"one\"."
     },
     {
       "type": "practice-choice",
       "title": "Spot the plural",
-      "arabicPrompt": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
-      "audioText": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
-      "prompt": "What form is كُتُبٍ, and why?",
+      "arabicPrompt": "عِنْدِي ثَلَاثَةُ أَطْفَالٍ",
+      "audioText": "عِنْدِي ثَلَاثَةُ أَطْفَالٍ",
+      "prompt": "What form is أَطْفَالٍ, and why?",
       "options": [
-        { "label": "The plural of كِتَاب, because 3-10 are followed by a plural noun", "correct": true },
-        { "label": "The dual of كِتَاب, because ثَلَاثَة sounds like \"two\"", "correct": false },
-        { "label": "A different word for \"book\" that only appears after numbers", "correct": false }
+        { "label": "The plural of طِفْل, because 3-10 are followed by a plural noun", "correct": true },
+        { "label": "The dual of طِفْل, because ثَلَاثَة sounds like \"two\"", "correct": false },
+        { "label": "A different word for \"child\" that only appears after numbers", "correct": false }
       ],
-      "explanation": "كُتُبٍ is كِتَاب's own (broken) plural — the same one from the singular/dual/plural rule — now in the genitive because it follows a number 3-10."
+      "explanation": "أَطْفَالٍ is طِفْل's own (broken) plural — reshaped inside the word, like the broken plurals in the singular/dual/plural rule — now in the genitive because it follows a number 3-10."
     },
     {
       "type": "complete",

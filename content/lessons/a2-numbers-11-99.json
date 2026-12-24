@@ -35,15 +35,15 @@
     {
       "type": "practice-choice",
       "title": "Singular, not plural",
-      "arabicPrompt": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
-      "audioText": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
-      "prompt": "Why is كِتَابًا singular here, not a plural like كُتُب?",
+      "arabicPrompt": "عِنْدِي أَحَدَ عَشَرَ زَمِيلًا",
+      "audioText": "عِنْدِي أَحَدَ عَشَرَ زَمِيلًا",
+      "prompt": "Why is زَمِيلًا singular here, not a plural?",
       "options": [
         { "label": "11-99 take a singular accusative noun, unlike 3-10's plural", "correct": true },
-        { "label": "\"Book\" has no plural form in Arabic", "correct": false },
+        { "label": "\"Colleague\" has no plural form in Arabic", "correct": false },
         { "label": "It's a mistake — plurals are always used after a number", "correct": false }
       ],
-      "explanation": "From 11 up, the counted noun switches to singular accusative (تمييز) — كِتَابًا, not the plural genitive كُتُبٍ that 3-10 use."
+      "explanation": "From 11 up, the counted noun switches to singular accusative (تمييز) — زَمِيلًا, not the plural genitive that 3-10 use."
     },
     {
       "type": "practice-choice",
@@ -56,20 +56,20 @@
         { "label": "Yes, it takes a feminine ending", "correct": false },
         { "label": "Yes, it becomes a completely different word", "correct": false }
       ],
-      "explanation": "عِشْرُونَ counts طَالِبَة and كِتَاب alike — the tens words stopped caring about gender entirely, the first number words in the course to do so."
+      "explanation": "عِشْرُونَ counts رِسَالَة and زَمِيل alike — the tens words stopped caring about gender entirely, the first number words in the course to do so."
     },
     {
       "type": "practice-choice",
       "title": "Hundred breaks the pattern again",
-      "arabicPrompt": "عِنْدِي مِائَةُ كِتَابٍ",
-      "audioText": "عِنْدِي مِائَةُ كِتَابٍ",
-      "prompt": "What case is كِتَابٍ in, and why?",
+      "arabicPrompt": "عِنْدِي مِائَةُ رِسَالَةٍ",
+      "audioText": "عِنْدِي مِائَةُ رِسَالَةٍ",
+      "prompt": "What case is رِسَالَةٍ in, and why?",
       "options": [
         { "label": "Genitive — مِائَة governs a genitive noun through iḍāfa, the same government 3-10 use", "correct": true },
         { "label": "Accusative — every number from 11 up uses accusative", "correct": false },
-        { "label": "Nominative — كِتَابٍ is the subject of the sentence", "correct": false }
+        { "label": "Nominative — رِسَالَةٍ is the subject of the sentence", "correct": false }
       ],
-      "explanation": "مِائَة doesn't follow 11-99's own rule — it takes a singular genitive noun via iḍāfa (مِائَةُ كِتَابٍ), a third pattern alongside 3-10's plural genitive and 11-99's singular accusative."
+      "explanation": "مِائَة doesn't follow 11-99's own rule — it takes a singular genitive noun via iḍāfa (مِائَةُ رِسَالَةٍ), a third pattern alongside 3-10's plural genitive and 11-99's singular accusative."
     },
     {
       "type": "complete",

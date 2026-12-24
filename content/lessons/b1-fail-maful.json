@@ -11,11 +11,11 @@
   "objectives": [
     "gr:fail-maful",
     "gr:verbal-sentence",
-    "txt:role-students-wrote-vso",
-    "txt:role-students-wrote-svo",
-    "txt:role-boy-drinks-milk",
+    "txt:role-colleagues-wrote-vso",
+    "txt:role-colleagues-wrote-svo",
+    "txt:role-man-drinks-coffee",
     "txt:role-read-it-yesterday",
-    "txt:role-teacher-teaches-arabic",
+    "txt:role-mother-teaches-arabic",
     "txt:quran-rahman-1-4",
     "txt:quran-baqarah-282-scribe",
     "txt:quran-fatiha-5-form10"
@@ -29,10 +29,10 @@
       "type": "explain",
       "title": "Who does it, and to what",
       "body": [
-        "In a verbal sentence, the doer (فَاعِل) comes after its verb: كَتَبَ الطُّلَّابُ الدَّرْسَ, \"the students wrote the lesson\". The verb stays singular before a plural doer.",
+        "In a verbal sentence, the doer (فَاعِل) comes after its verb: كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ, \"the colleagues wrote the message\". The verb stays singular before a plural doer.",
         "The doer isn't always a separate word. It can be the verb's own ending: the ـتُ of كَتَبْتُ, \"I wrote\", the ـنَا of كَتَبْنَا, \"we wrote\", the ـوا of كَتَبُوا, \"they wrote\". Or it is hidden in the verb: كَتَبَ alone means \"he wrote\", and نَعْبُدُ means \"we worship\".",
-        "A noun before the verb is not its doer. In الطُّلَّابُ كَتَبُوا الدَّرْسَ, الطُّلَّابُ is the subject (مُبْتَدَأ) of a nominal sentence, and the doer is the ending ـوا. That's why the verb now agrees: كَتَبُوا, not كَتَبَ, as in دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا from b1-u6.",
-        "The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first for emphasis (إِيَّاكَ نَعْبُدُ, \"It is You we worship\", Qur'an 1:5, Sahih International), and some verbs take two: يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ, \"the teacher teaches the students Arabic\"."
+        "A noun before the verb is not its doer. In الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ, الزُّمَلَاءُ is the subject (مُبْتَدَأ) of a nominal sentence, and the doer is the ending ـوا. That's why the verb now agrees: كَتَبُوا, not كَتَبَ, as in دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا from b1-u6.",
+        "The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first for emphasis (إِيَّاكَ نَعْبُدُ, \"It is You we worship\", Qur'an 1:5, Sahih International), and some verbs take two: تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ, \"the mother teaches the children Arabic\"."
       ],
       "fr": {
         "title": "Qui fait l'action, et sur quoi",
@@ -61,21 +61,21 @@
       },
       "items": [
         {
-          "arabic": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
-          "translit": "kataba ṭ-ṭullābu d-darsa",
-          "english": "The students wrote the lesson. (الطُّلَّابُ, after the verb, is the doer)",
+          "arabic": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
+          "translit": "kataba z-zumalāʾu r-risālata",
+          "english": "The colleagues wrote the message. (الزُّمَلَاءُ, after the verb, is the doer)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
-          "translit": "aṭ-ṭullābu katabū d-darsa",
-          "english": "The students wrote the lesson. (الطُّلَّابُ is the subject; the doer is ـوا)",
+          "arabic": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
+          "translit": "az-zumalāʾu katabū r-risālata",
+          "english": "The colleagues wrote the message. (الزُّمَلَاءُ is the subject; the doer is ـوا)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
-          "translit": "yashrabu l-waladu l-ḥalība",
-          "english": "The boy drinks the milk. (الْحَلِيبَ is the object)",
+          "arabic": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
+          "translit": "yashrabu r-rajulu l-qahwata",
+          "english": "The man drinks the coffee. (الْقَهْوَةَ is the object)",
           "emphasisTag": "general"
         },
         {
@@ -85,9 +85,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
-          "translit": "yuʿallimu l-muʿallimu ṭ-ṭullāba l-ʿarabiyyata",
-          "english": "The teacher teaches the students Arabic. (two objects)",
+          "arabic": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ",
+          "translit": "tuʿallimu l-ummu l-aṭfāla l-ʿarabiyyata",
+          "english": "The mother teaches the children Arabic. (two objects)",
           "emphasisTag": "general"
         },
         {
@@ -159,8 +159,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الطُّلَّابُ</mark> الدَّرْسَ",
-            "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الزُّمَلَاءُ</mark> الرِّسَالَةَ",
+            "audioText": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -229,8 +229,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الطُّلَّابُ</mark> الدَّرْسَ",
-            "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+            "sentenceHtml": "كَتَبَ <mark class=\"label-target\">الزُّمَلَاءُ</mark> الرِّسَالَةَ",
+            "audioText": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -279,8 +279,8 @@
         "objectIds": [
           "gr:fail-maful"
         ],
-        "sentenceHtml": "<mark class=\"label-target\">الطُّلَّابُ</mark> كَتَبُوا الدَّرْسَ",
-        "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+        "sentenceHtml": "<mark class=\"label-target\">الزُّمَلَاءُ</mark> كَتَبُوا الرِّسَالَةَ",
+        "audioText": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
         "options": [
           {
             "key": "mubtada",
@@ -359,8 +359,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "يَشْرَبُ الْوَلَدُ <mark class=\"label-target\">الْحَلِيبَ</mark>",
-            "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+            "sentenceHtml": "يَشْرَبُ الرَّجُلُ <mark class=\"label-target\">الْقَهْوَةَ</mark>",
+            "audioText": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -511,8 +511,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ <mark class=\"label-target\">الْعَرَبِيَّةَ</mark>",
-            "audioText": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+            "sentenceHtml": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ <mark class=\"label-target\">الْعَرَبِيَّةَ</mark>",
+            "audioText": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -715,10 +715,10 @@
     {
       "type": "practice-choice",
       "title": "The noun before the verb",
-      "_objectId": "txt:role-students-wrote-svo",
+      "_objectId": "txt:role-colleagues-wrote-svo",
       "_skill": "grammar",
-      "arabicPrompt": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
-      "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+      "arabicPrompt": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
+      "audioText": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
       "prompt": "Who is the doer of كَتَبُوا?",
       "options": [
         {
@@ -726,15 +726,15 @@
           "correct": true
         },
         {
-          "label": "الطُّلَّابُ",
+          "label": "الزُّمَلَاءُ",
           "correct": false
         },
         {
-          "label": "الدَّرْسَ",
+          "label": "الرِّسَالَةَ",
           "correct": false
         }
       ],
-      "explanation": "Before the verb, الطُّلَّابُ is the subject of a nominal sentence. The doer of كَتَبُوا is its ending ـوا, \"they\", which points back to the students. الدَّرْسَ is the object.",
+      "explanation": "Before the verb, الزُّمَلَاءُ is the subject of a nominal sentence. The doer of كَتَبُوا is its ending ـوا, \"they\", which points back to the colleagues. الرِّسَالَةَ is the object.",
       "fr": {
         "title": "Le nom avant le verbe",
         "prompt": "Qui est l'auteur de كَتَبُوا ?",
@@ -790,15 +790,15 @@
       },
       "questions": [
         {
-          "arabicPrompt": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "arabicPrompt": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
           "prompt": "Which word is the object (مَفْعُول بِهِ)?",
           "options": [
             {
-              "label": "الدَّرْسَ",
+              "label": "الرِّسَالَةَ",
               "correct": true
             },
             {
-              "label": "الطُّلَّابُ",
+              "label": "الزُّمَلَاءُ",
               "correct": false
             },
             {
@@ -806,50 +806,50 @@
               "correct": false
             }
           ],
-          "explanation": "الدَّرْسَ, \"the lesson\", is what was written: the object. الطُّلَّابُ is the doer, and كَتَبَ the verb.",
-          "_objectId": "txt:role-students-wrote-vso",
+          "explanation": "الرِّسَالَةَ, \"the message\", is what was written: the object. الزُّمَلَاءُ is the doer, and كَتَبَ the verb.",
+          "_objectId": "txt:role-colleagues-wrote-vso",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot est le complément d'objet (مَفْعُول بِهِ) ?",
             "explanation": "الدَّرْسَ, « la leçon », est ce qui a été écrit : le complément d'objet. الطُّلَّابُ est l'auteur, et كَتَبَ le verbe."
           },
-          "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ"
+          "audioText": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ"
         },
         {
           "prompt": "From the last lesson: which sentence starts with a subject (مُبْتَدَأ)?",
           "options": [
             {
-              "label": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+              "label": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
               "correct": true
             },
             {
-              "label": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+              "label": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
               "correct": false
             },
             {
-              "label": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+              "label": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
               "correct": false
             }
           ],
-          "explanation": "الطُّلَّابُ comes before its verb, so it starts a nominal sentence as its subject, and كَتَبُوا الدَّرْسَ is said about it. The other two start with a verb.",
+          "explanation": "الزُّمَلَاءُ comes before its verb, so it starts a nominal sentence as its subject, and كَتَبُوا الرِّسَالَةَ is said about it. The other two start with a verb.",
           "_objectId": "gr:mubtada-khabar",
           "_skill": "grammar",
           "fr": {
             "prompt": "Rappel de la leçon précédente : quelle phrase commence par un sujet (مُبْتَدَأ) ?",
             "explanation": "الطُّلَّابُ vient avant son verbe : il ouvre donc une phrase nominale comme sujet, et كَتَبُوا الدَّرْسَ est dit de lui. Les deux autres commencent par un verbe."
           },
-          "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ، كَتَبَ الطُّلَّابُ الدَّرْسَ، يَشْرَبُ الْوَلَدُ الْحَلِيبَ"
+          "audioText": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ، كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ، يَشْرَبُ الرَّجُلُ الْقَهْوَةَ"
         },
         {
-          "arabicPrompt": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
+          "arabicPrompt": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ",
           "prompt": "How many objects does يُعَلِّمُ have here?",
           "options": [
             {
-              "label": "Two: الطُّلَّابَ and الْعَرَبِيَّةَ",
+              "label": "Two: الْأَطْفَالَ and الْعَرَبِيَّةَ",
               "correct": true
             },
             {
-              "label": "One: الطُّلَّابَ",
+              "label": "One: الْأَطْفَالَ",
               "correct": false
             },
             {
@@ -857,14 +857,14 @@
               "correct": false
             }
           ],
-          "explanation": "يُعَلِّمُ takes two objects: the people taught, الطُّلَّابَ, and what is taught, الْعَرَبِيَّةَ. الْمُعَلِّمُ is the doer.",
-          "_objectId": "txt:role-teacher-teaches-arabic",
+          "explanation": "تُعَلِّمُ takes two objects: the people taught, الْأَطْفَالَ, and what is taught, الْعَرَبِيَّةَ. الْأُمُّ is the doer.",
+          "_objectId": "txt:role-mother-teaches-arabic",
           "_skill": "grammar",
           "fr": {
             "prompt": "Combien de compléments d'objet يُعَلِّمُ a-t-il ici ?",
             "explanation": "يُعَلِّمُ prend deux compléments : ceux qu'on enseigne, الطُّلَّابَ, et ce qu'on enseigne, الْعَرَبِيَّةَ. الْمُعَلِّمُ est l'auteur."
           },
-          "audioText": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ"
+          "audioText": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ"
         }
       ]
     },

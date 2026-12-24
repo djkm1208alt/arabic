@@ -1044,6 +1044,9 @@ function extractBlock(html) {
 const { lint: linguisticLint } = require("./content-lint.js");
 // M24.1 — the search crosswalk's validator (pure; shared with lint-fixtures.js).
 const { validateSearchTerms } = require("./search-terms.js");
+// M28-B17 — the General Arabic register & domains linter
+// (general_arabic_register_and_domains.md; policy in tools/register-policy.json).
+const { registerLint, buildCorpus: registerCorpus } = require("./register-lint.js");
 
 function main() {
     const args = new Set(process.argv.slice(2));
@@ -1066,9 +1069,25 @@ function main() {
         process.exit(1);
     }
 
+    /* M28-B17 — register lint over every General Arabic string (texts, lexeme
+       examples, data lessons, the catalog lessons in index.html). HARD errors
+       (a level over its cluster/childish ratchet, a hard collocation rule)
+       block every run; its warnings surface under --lint. */
+    let reg = { errors: [], warnings: [] };
+    try {
+        const policy = readJSON(path.join(__dirname, "register-policy.json"));
+        reg = registerLint(registerCorpus(data, fs.readFileSync(INDEX_HTML, "utf8")), policy, data._lintAllow);
+    } catch (e) { reg.errors.push("register lint could not run: " + e.message); }
+    if (reg.errors.length) {
+        console.error("register lint FAILED (general_arabic_register_and_domains.md):");
+        reg.errors.forEach(e => console.error("  - " + e));
+        process.exit(1);
+    }
+
     if (args.has("--lint")) {
         const warnings = [
             ...ling.warnings.map(w => "linguistic — " + w),
+            ...reg.warnings.map(w => "register — " + w),
             ...lint(data, legacyMap),
             // M24.1 — the crosswalk's honest gaps, so they stay visible to authors.
             ...(data._searchTermGaps || []).map(g => `search known gap: ${g.id} ("${g.terms.join('", "')}") — not in the course yet`),

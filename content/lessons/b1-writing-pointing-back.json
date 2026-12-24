@@ -21,7 +21,7 @@
     "txt:link-books-bought-them",
     "txt:link-quran-read-it",
     "txt:link-students-sat",
-    "txt:link-book-i-read",
+    "txt:link-article-i-read",
     "txt:link-mosque-we-pray",
     "txt:link-weather-so-garden",
     "txt:quran-sad-29-dpart",
@@ -43,7 +43,7 @@
         "The pronoun agrees with its noun: عِنْدِي أُخْتٌ، وَهِيَ مُعَلِّمَةٌ. A plural of things takes the feminine singular: هَذِهِ الْكُتُبُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ, with ـهَا, not ـهُمْ, which is for people.",
         "A verb's ending points back too. A verb before a plural doer stays singular, but once the doer is named, the next verbs take the plural ending: دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا.",
         "ذَلِكَ points back to a whole idea: الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ.",
-        "From b1-u2: الَّذِي joins two sentences about one noun, with a pronoun pointing back to it. الْكِتَابُ جَمِيلٌ + قَرَأْتُ الْكِتَابَ أَمْسِ → الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ. After a preposition the pronoun must stay: الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ."
+        "From b1-u2: الَّذِي joins two sentences about one noun, with a pronoun pointing back to it. الْمَقَالُ مُفِيدٌ + قَرَأْتُ الْمَقَالَ أَمْسِ → الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ. After a preposition the pronoun must stay: الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ."
       ],
       "fr": {
         "title": "Le nommer une fois",
@@ -97,9 +97,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ",
-          "translit": "al-kitābu lladhī qaraʾtuhu amsi jamīlun",
-          "english": "The book I read yesterday is beautiful.",
+          "arabic": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
+          "translit": "al-maqālu lladhī qaraʾtuhu amsi mufīdun",
+          "english": "The article I read yesterday is useful.",
           "emphasisTag": "general"
         },
         {
@@ -376,13 +376,13 @@
         },
         "variants": {
           "general": {
-            "prompt": "Join with الَّذِي: “The book is beautiful. I read the book yesterday.”",
+            "prompt": "Join with الَّذِي: “The article is useful. I read the article yesterday.”",
             "target": [
-              "الْكِتَابُ",
+              "الْمَقَالُ",
               "الَّذِي",
               "قَرَأْتُهُ",
               "أَمْسِ",
-              "جَمِيلٌ"
+              "مُفِيدٌ"
             ],
             "fr": {
               "prompt": "Reliez avec الَّذِي : « Le livre est beau. J'ai lu le livre hier. »"
@@ -483,29 +483,29 @@
           "audioText": "عِنْدِي صَدِيقٌ، وَهُوَ يَسْكُنُ فِي الْقَرْيَةِ"
         },
         {
-          "prompt": "Which joins الْكِتَابُ جَمِيلٌ and قَرَأْتُ الْكِتَابَ correctly?",
+          "prompt": "Which joins الْمَقَالُ مُفِيدٌ and قَرَأْتُ الْمَقَالَ correctly?",
           "options": [
             {
-              "label": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
+              "label": "الْمَقَالُ الَّذِي قَرَأْتُهُ مُفِيدٌ",
               "correct": true
             },
             {
-              "label": "الْكِتَابُ الَّتِي قَرَأْتُهُ جَمِيلٌ",
+              "label": "الْمَقَالُ الَّتِي قَرَأْتُهُ مُفِيدٌ",
               "correct": false
             },
             {
-              "label": "الْكِتَابُ الَّذِي قَرَأْتُهَا جَمِيلٌ",
+              "label": "الْمَقَالُ الَّذِي قَرَأْتُهَا مُفِيدٌ",
               "correct": false
             }
           ],
-          "explanation": "الْكِتَاب is masculine, so الَّذِي, and the pronoun that points back to it is ـهُ: قَرَأْتُهُ.",
+          "explanation": "الْمَقَال is masculine, so الَّذِي, and the pronoun that points back to it is ـهُ: قَرَأْتُهُ.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "writing",
           "fr": {
             "prompt": "Laquelle relie correctement الْكِتَابُ جَمِيلٌ et قَرَأْتُ الْكِتَابَ ?",
             "explanation": "الْكِتَاب est masculin : donc الَّذِي, et le pronom qui y renvoie est ـهُ : قَرَأْتُهُ."
           },
-          "audioText": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ، الْكِتَابُ الَّتِي قَرَأْتُهُ جَمِيلٌ، الْكِتَابُ الَّذِي قَرَأْتُهَا جَمِيلٌ"
+          "audioText": "الْمَقَالُ الَّذِي قَرَأْتُهُ مُفِيدٌ، الْمَقَالُ الَّتِي قَرَأْتُهُ مُفِيدٌ، الْمَقَالُ الَّذِي قَرَأْتُهَا مُفِيدٌ"
         },
         {
           "arabicPrompt": "الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ",

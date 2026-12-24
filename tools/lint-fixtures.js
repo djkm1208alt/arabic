@@ -188,5 +188,54 @@ for (const [label, entries, expect] of stBroken) {
     ok(r.errors.some(e => e.indexOf("searchterm") === 0 && e.indexOf(expect) !== -1), `[searchterm] ${label} is a hard error`);
 }
 
+/* M28-B17: the General Arabic register linter (tools/register-lint.js).
+   Every collocation rule's `bad` example in register-policy.json must fire
+   and its `natural` forms must not; the cluster ratchet, the lexeme-example
+   exemption, the Quranic exclusion and the allow-list each get one fixture. */
+const RL = require("./register-lint.js");
+const RP = JSON.parse(JSON.stringify(require("./register-policy.json")));
+const rlRun = (data, policy, allow) => RL.registerLint(RL.buildCorpus(data, ""), policy || RP, allow || {});
+for (const rule of RP.collocations.rules) {
+    const rx = RL.compilePattern(rule.re);
+    const bad = rule.bad.replace(/\([^)]*\)/g, "").split(" / ");
+    for (const b of bad) ok(rx.test(RL.norm(b)), `[colloc ${rule.id}] "${b.trim()}" fires`);
+    const nat = rule.natural.replace(/\([^)]*\)/g, "").split(" / ");
+    for (const n of nat) ok(!rx.test(RL.norm(n)), `[colloc ${rule.id}] natural "${n.trim()}" is clean`);
+}
+const rlText = (id, vowelled, over) => Object.assign({ id, kind: "text", level: "A1", vowelled, en: "x" }, over);
+const tenAdult = ["الْقِطَارُ مُتَأَخِّرٌ الْيَوْمَ", "الصَّيْدَلِيَّةُ قَرِيبَةٌ مِنَ الْمَحَطَّةِ", "الْمَكْتَبُ فِي الطَّابَقِ الثَّانِي", "الْفَاتُورَةُ غَالِيَةٌ هَذَا الشَّهْرَ",
+    "الطَّبِيبُ مَشْغُولٌ الْيَوْمَ", "التَّذْكِرَةُ رَخِيصَةٌ", "الْفُنْدُقُ بَعِيدٌ عَنِ الْمَطَارِ", "الطَّقْسُ حَارٌّ الْيَوْمَ", "الْخَبَرُ مُهِمٌّ", "اللُّغَةُ الْعَرَبِيَّةُ جَمِيلَةٌ"];
+const adultTexts = tenAdult.map((v, i) => rlText(`txt:fx-${i}`, v));
+const rlClean = rlRun({ texts: adultTexts });
+ok(rlClean.errors.length === 0, "[register] ten adult A1 sentences are clean");
+const rlBusy = rlRun({ texts: adultTexts.slice(0, 8).concat([rlText("txt:fx-s1", "الطَّالِبُ فِي الْمَدْرَسَةِ"), rlText("txt:fx-s2", "الْبَيْتُ كَبِيرٌ")]) });
+ok(rlBusy.errors.some(e => e.indexOf("cluster  A1") === 0), "[register] 2 of 10 A1 sentences in the cluster (20%) is over the A1 ratchet");
+const rlQuran = rlRun({ texts: adultTexts.concat([rlText("txt:fx-q", "الطَّالِبُ فِي الْمَدْرَسَةِ", { emphasisTag: "quranic" })]) });
+ok(rlQuran.errors.length === 0, "[register] a quranic-tagged text is not measured");
+const rlSelf = rlRun({ texts: adultTexts, lexemes: [{ id: "lex:fx-sch", kind: "lexeme", ar: "مَدْرَسَة", level: "A1", example: { ar: "الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْمَحَطَّةِ", en: "x" } }] });
+ok(rlSelf.errors.length === 0, "[register] a lexeme's example may use the lexeme's own cluster word");
+const rlColl = rlRun({ texts: adultTexts.concat([rlText("txt:fx-c", "السَّيَّارَةُ سَهْلَةٌ فِي الْمَطَرِ")]) });
+ok(rlColl.errors.some(e => e.indexOf("colloc C2") === 0), "[register] a hard collocation in General content is an error");
+const rlRunsRows = RL.buildCorpus({ texts: [], lessons: [{ id: "fx-runs", level: "B1", steps: [{ exercise: { variants: { general: { prompt: "الرَّجُلِ and كَبِيرٌ each play a role here. Which pair is correct?" } } } }] }] }, "");
+RL.registerLint(rlRunsRows, RP, {});
+ok(rlRunsRows.length === 1 && rlRunsRows[0].colloc.length === 0, "[register] two Arabic words with English between them are not a collocation");
+const rlAllow = rlRun({ texts: adultTexts.concat([rlText("txt:fx-c", "السَّيَّارَةُ سَهْلَةٌ فِي الْمَطَرِ")]) }, null, { "txt:fx-c": ["colloc"] });
+ok(!rlAllow.errors.some(e => e.indexOf("colloc") === 0), "[register] an allow-listed collocation is not an error");
+const rlKid = rlRun({ texts: adultTexts.concat([rlText("txt:fx-k", "الْوَلَدُ يَلْعَبُ فِي الشَّارِعِ")]) });
+ok(rlKid.errors.some(e => e.indexOf("childish  A1") === 0) && rlKid.warnings.some(w => w.indexOf("childish") === 0), "[register] 'the boy plays' is a childish marker, over the A1 ratchet");
+
+const fxVerse = "الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ";
+const fxQuran = rlText("txt:quran-fx-1", fxVerse, { emphasisTag: "quranic", level: "B1" });
+const vRows = RL.buildCorpus({ texts: [fxQuran], lessons: [{ id: "fx-verse", level: "B1", steps: [
+    { items: [{ arabic: fxVerse, english: "x", emphasisTag: "both" }] },
+    { exercise: { variants: { both: { arabicPrompt: fxVerse, explanation: "The object of أَنْزَلَ is الْكِتَابَ." } } } },
+    { body: ["الطَّالِبُ يَقْرَأُ: " + fxVerse] }] }] }, "");
+ok(!vRows.some(r => r.id.indexOf("fx-verse[0]") === 0 || r.id.indexOf("fx-verse[1]") === 0),
+    "[register] a verse quoted in a 'both' lesson, and the exercise built on it, are not measured");
+RL.registerLint(vRows, RP, {});
+const vBody = vRows.find(r => r.id.indexOf("fx-verse[2]") === 0);
+ok(vBody && vBody.cliche.indexOf("student") !== -1 && vBody.cliche.indexOf("book") === -1,
+    "[register] the verse words in a mixed sentence are left out; the sentence's own cluster word still counts");
+
 console.log("\n" + (fails === 0 ? "✅ ALL LINT FIXTURES BEHAVE" : "❌ " + fails + " FAILURE(S)"));
 process.exit(fails ? 1 : 0);

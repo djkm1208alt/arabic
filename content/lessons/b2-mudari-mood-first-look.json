@@ -12,7 +12,7 @@
       "title": "A verb has its own case system — mood",
       "body": [
         "Nouns mark their role with case (رَفْع/نَصْب/جَرّ — gr:case-system). The present-tense VERB marks something different — mood — using two of the same three Arabic names, plus a third: مَرْفُوع, مَنْصُوب, مَجْزُوم. Same names, completely different system: this marks the verb's own ending, not a noun's role.",
-        "مَرْفُوع is the default — the plain present tense you already know, ending in ḍamma ـُ: هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ (\"he goes to school\"). Nothing before the verb triggers anything else.",
+        "مَرْفُوع is the default — the plain present tense you already know, ending in ḍamma ـُ: هُوَ يَذْهَبُ إِلَى الْعَمَلِ (\"he goes to work\"). Nothing before the verb triggers anything else.",
         "أَنْ (\"to\") and لَنْ (\"will never\") both trigger مَنْصُوب — replace the ḍamma with fatḥa ـَ: هُوَ يُرِيدُ أَنْ يَذْهَبَ... (\"he wants to go...\"), هُوَ لَنْ يَذْهَبَ... (\"he will never go...\").",
         "لَمْ (\"did not\") triggers مَجْزُوم — drop the ending vowel entirely (sukūn, no vowel at all): هُوَ لَمْ يَذْهَبْ... (\"he did not go...\"). This is the first way you've seen to negate a PAST-tense verbal sentence — gr:negation-a1's لَيْسَ/لَا/مَا only negate a nominal sentence."
       ],
@@ -28,8 +28,8 @@
     {
       "type": "practice-choice",
       "title": "The default mood",
-      "arabicPrompt": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
-      "audioText": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "هُوَ يَذْهَبُ إِلَى الْعَمَلِ",
+      "audioText": "هُوَ يَذْهَبُ إِلَى الْعَمَلِ",
       "prompt": "No mood-triggering particle appears here. What mood is يَذْهَبُ?",
       "options": [
         { "label": "مَرْفُوع — the default, since nothing before it triggers a different mood", "correct": true },
@@ -41,8 +41,8 @@
     {
       "type": "practice-choice",
       "title": "أَنْ triggers مَنْصُوب",
-      "arabicPrompt": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
-      "audioText": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْعَمَلِ",
+      "audioText": "هُوَ يُرِيدُ أَنْ يَذْهَبَ إِلَى الْعَمَلِ",
       "prompt": "يَذْهَبَ ends in fatḥa here, not the usual ḍamma. Why?",
       "options": [
         { "label": "أَنْ triggers مَنْصُوب on the verb right after it", "correct": true },
@@ -54,8 +54,8 @@
     {
       "type": "practice-choice",
       "title": "لَنْ also triggers مَنْصُوب",
-      "arabicPrompt": "هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
-      "audioText": "هُوَ لَنْ يَذْهَبَ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "هُوَ لَنْ يَذْهَبَ إِلَى الْعَمَلِ",
+      "audioText": "هُوَ لَنْ يَذْهَبَ إِلَى الْعَمَلِ",
       "prompt": "What mood is يَذْهَبَ in here, and why?",
       "options": [
         { "label": "مَنْصُوب — لَنْ triggers it, just like أَنْ", "correct": true },
@@ -67,12 +67,12 @@
     {
       "type": "practice-choice",
       "title": "لَمْ triggers مَجْزُوم — and negates the past",
-      "arabicPrompt": "هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ",
-      "audioText": "هُوَ لَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "هُوَ لَمْ يَذْهَبْ إِلَى الْعَمَلِ",
+      "audioText": "هُوَ لَمْ يَذْهَبْ إِلَى الْعَمَلِ",
       "prompt": "يَذْهَبْ has no ending vowel at all here. What mood is that, and what does the sentence mean?",
       "options": [
-        { "label": "مَجْزُوم, triggered by لَمْ — \"he did NOT go to school\" (past, despite the present-tense verb shape)", "correct": true },
-        { "label": "مَجْزُوم, triggered by لَمْ — \"he does not go to school\" (present)", "correct": false },
+        { "label": "مَجْزُوم, triggered by لَمْ — \"he did NOT go to work\" (past, despite the present-tense verb shape)", "correct": true },
+        { "label": "مَجْزُوم, triggered by لَمْ — \"he does not go to work\" (present)", "correct": false },
         { "label": "مَنْصُوب, triggered by لَمْ — the same mood as أَنْ/لَنْ", "correct": false }
       ],
       "explanation": "لَمْ triggers its own mood, مَجْزُوم — sukūn, no vowel at all, distinct from مَنْصُوب's fatḥa. لَمْ specifically negates the PAST, even though the verb after it keeps its present-tense shape."

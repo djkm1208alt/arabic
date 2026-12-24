@@ -11,11 +11,11 @@
   "objectives": [
     "gr:mubtada-khabar",
     "gr:nominal-sentence",
-    "txt:role-man-in-house",
+    "txt:role-man-in-office",
     "txt:role-i-have-question",
-    "txt:role-student-in-library",
-    "txt:role-teacher-writes-lesson",
-    "txt:role-i-am-student",
+    "txt:role-doctor-in-hospital",
+    "txt:role-employee-writes-message",
+    "txt:role-i-am-engineer",
     "txt:quran-kafirun-6-possessive",
     "txt:quran-hashr-24-participle",
     "txt:quran-buruj-21-22",
@@ -31,9 +31,9 @@
       "type": "explain",
       "title": "What it's about, and what's said about it",
       "body": [
-        "The subject (مُبْتَدَأ) is what a nominal sentence is about, and it is usually definite: a name, a word with ال, a pronoun (أَنَا طَالِبٌ, \"I am a student\") or an iḍāfa (بَيْتُ الرَّجُلِ كَبِيرٌ).",
-        "The predicate (خَبَر) is what is said about the subject. It can be one word (الطَّالِبُ سَعِيدٌ), a phrase (الطَّالِبُ فِي الْمَكْتَبَةِ, \"the student is in the library\") or a whole sentence (الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, \"the teacher is writing the lesson\", where يَكْتُبُ الدَّرْسَ is said about the teacher).",
-        "When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْبَيْتِ رَجُلٌ, \"there is a man in the house\"; عِنْدِي سُؤَالٌ, \"I have a question\". English says \"there is\" or \"I have\"; Arabic puts the phrase first.",
+        "The subject (مُبْتَدَأ) is what a nominal sentence is about, and it is usually definite: a name, a word with ال, a pronoun (أَنَا مُهَنْدِسٌ, \"I am an engineer\") or an iḍāfa (مَكْتَبُ الرَّجُلِ كَبِيرٌ).",
+        "The predicate (خَبَر) is what is said about the subject. It can be one word (الطَّبِيبُ مَشْغُولٌ), a phrase (الطَّبِيبُ فِي الْمُسْتَشْفَى, \"the doctor is at the hospital\") or a whole sentence (الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ, \"the employee is writing the message\", where يَكْتُبُ الرِّسَالَةَ is said about the teacher).",
+        "When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْمَكْتَبِ رَجُلٌ, \"there is a man in the office\"; عِنْدِي سُؤَالٌ, \"I have a question\". English says \"there is\" or \"I have\"; Arabic puts the phrase first.",
         "The predicate can also come first for emphasis. In لَكُمْ دِينُكُمْ وَلِيَ دِينِ (Qur'an 109:6), لَكُمْ, \"for you\", comes before دِينُكُمْ, \"your religion\": \"For you is your religion, and for me is my religion\" (Sahih International)."
       ],
       "fr": {
@@ -48,7 +48,7 @@
       "previewSymbols": [
         "مُبْتَدَأ",
         "خَبَر",
-        "فِي الْبَيْتِ رَجُلٌ",
+        "فِي الْمَكْتَبِ رَجُلٌ",
         "عِنْدِي سُؤَالٌ"
       ],
       "previewAudio": true
@@ -63,9 +63,9 @@
       },
       "items": [
         {
-          "arabic": "فِي الْبَيْتِ رَجُلٌ",
-          "translit": "fī l-bayti rajulun",
-          "english": "There is a man in the house. (the subject, رَجُلٌ, comes second)",
+          "arabic": "فِي الْمَكْتَبِ رَجُلٌ",
+          "translit": "fī l-maktabi rajulun",
+          "english": "There is a man in the office. (the subject, رَجُلٌ, comes second)",
           "emphasisTag": "both"
         },
         {
@@ -75,21 +75,21 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "الطَّالِبُ فِي الْمَكْتَبَةِ",
-          "translit": "aṭ-ṭālibu fī l-maktabati",
-          "english": "The student is in the library. (the predicate is a phrase)",
+          "arabic": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
+          "translit": "aṭ-ṭabību fī l-mustashfā",
+          "english": "The doctor is at the hospital. (the predicate is a phrase)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
-          "translit": "al-muʿallimu yaktubu d-darsa",
-          "english": "The teacher is writing the lesson. (the predicate is a sentence)",
+          "arabic": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
+          "translit": "al-muwaẓẓafu yaktubu r-risālata",
+          "english": "The employee is writing the message. (the predicate is a sentence)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَنَا طَالِبٌ",
-          "translit": "anā ṭālibun",
-          "english": "I am a student. (a pronoun as the subject)",
+          "arabic": "أَنَا مُهَنْدِسٌ",
+          "translit": "anā muhandisun",
+          "english": "I am an engineer. (a pronoun as the subject)",
           "emphasisTag": "general"
         },
         {
@@ -167,8 +167,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "فِي الْبَيْتِ <mark class=\"label-target\">رَجُلٌ</mark>",
-            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "sentenceHtml": "فِي الْمَكْتَبِ <mark class=\"label-target\">رَجُلٌ</mark>",
+            "audioText": "فِي الْمَكْتَبِ رَجُلٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -237,8 +237,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "فِي الْبَيْتِ <mark class=\"label-target\">رَجُلٌ</mark>",
-            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "sentenceHtml": "فِي الْمَكْتَبِ <mark class=\"label-target\">رَجُلٌ</mark>",
+            "audioText": "فِي الْمَكْتَبِ رَجُلٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -319,8 +319,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "الطَّالِبُ <mark class=\"label-target\">فِي الْمَكْتَبَةِ</mark>",
-            "audioText": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+            "sentenceHtml": "الطَّبِيبُ <mark class=\"label-target\">فِي الْمُسْتَشْفَى</mark>",
+            "audioText": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
             "options": [
               {
                 "key": "mubtada",
@@ -389,8 +389,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">فِي الْبَيْتِ</mark> رَجُلٌ",
-            "audioText": "فِي الْبَيْتِ رَجُلٌ",
+            "sentenceHtml": "<mark class=\"label-target\">فِي الْمَكْتَبِ</mark> رَجُلٌ",
+            "audioText": "فِي الْمَكْتَبِ رَجُلٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -471,8 +471,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">أَنَا</mark> طَالِبٌ",
-            "audioText": "أَنَا طَالِبٌ",
+            "sentenceHtml": "<mark class=\"label-target\">أَنَا</mark> مُهَنْدِسٌ",
+            "audioText": "أَنَا مُهَنْدِسٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -623,8 +623,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">الْمُعَلِّمُ</mark> يَكْتُبُ الدَّرْسَ",
-            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "sentenceHtml": "<mark class=\"label-target\">الْمُوَظَّفُ</mark> يَكْتُبُ الرِّسَالَةَ",
+            "audioText": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -693,8 +693,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">الْمُعَلِّمُ</mark> يَكْتُبُ الدَّرْسَ",
-            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "sentenceHtml": "<mark class=\"label-target\">الْمُوَظَّفُ</mark> يَكْتُبُ الرِّسَالَةَ",
+            "audioText": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -736,7 +736,7 @@
         "kind": "choice",
         "skill": "grammar",
         "objectIds": [
-          "txt:role-teacher-writes-lesson"
+          "txt:role-employee-writes-message"
         ],
         "prompt": "Choose the answer.",
         "fr": {
@@ -744,15 +744,15 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "arabicPrompt": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
             "prompt": "What is the predicate (خَبَر)?",
             "options": [
               {
-                "label": "The whole sentence يَكْتُبُ الدَّرْسَ",
+                "label": "The whole sentence يَكْتُبُ الرِّسَالَةَ",
                 "correct": true
               },
               {
-                "label": "الدَّرْسَ alone",
+                "label": "الرِّسَالَةَ alone",
                 "correct": false
               },
               {
@@ -760,12 +760,12 @@
                 "correct": false
               }
             ],
-            "explanation": "What is said about the teacher is that he is writing the lesson: the whole sentence يَكْتُبُ الدَّرْسَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
+            "explanation": "What is said about the employee is that he is writing the message: the whole sentence يَكْتُبُ الرِّسَالَةَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
             "fr": {
               "prompt": "Quel est le prédicat (خَبَر) ?",
               "explanation": "Ce qu'on dit de l'enseignant, c'est qu'il écrit la leçon : toute la phrase يَكْتُبُ الدَّرْسَ est le prédicat. À l'intérieur, l'auteur de يَكْتُبُ est sous-entendu, « il »."
             },
-            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ"
+            "audioText": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ"
           },
           "quranic": {
             "arabicPrompt": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
@@ -795,15 +795,15 @@
             ]
           },
           "both": {
-            "arabicPrompt": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "arabicPrompt": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
             "prompt": "What is the predicate (خَبَر)?",
             "options": [
               {
-                "label": "The whole sentence يَكْتُبُ الدَّرْسَ",
+                "label": "The whole sentence يَكْتُبُ الرِّسَالَةَ",
                 "correct": true
               },
               {
-                "label": "الدَّرْسَ alone",
+                "label": "الرِّسَالَةَ alone",
                 "correct": false
               },
               {
@@ -811,12 +811,12 @@
                 "correct": false
               }
             ],
-            "explanation": "What is said about the teacher is that he is writing the lesson: the whole sentence يَكْتُبُ الدَّرْسَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
+            "explanation": "What is said about the employee is that he is writing the message: the whole sentence يَكْتُبُ الرِّسَالَةَ is the predicate. Inside it, the doer of يَكْتُبُ is hidden, \"he\".",
             "fr": {
               "prompt": "Quel est le prédicat (خَبَر) ?",
               "explanation": "Ce qu'on dit de l'enseignant, c'est qu'il écrit la leçon : toute la phrase يَكْتُبُ الدَّرْسَ est le prédicat. À l'intérieur, l'auteur de يَكْتُبُ est sous-entendu, « il »."
             },
-            "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ"
+            "audioText": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ"
           }
         }
       }
@@ -824,18 +824,18 @@
     {
       "type": "practice-choice",
       "title": "Why the phrase comes first",
-      "_objectId": "txt:role-man-in-house",
+      "_objectId": "txt:role-man-in-office",
       "_skill": "grammar",
-      "arabicPrompt": "فِي الْبَيْتِ رَجُلٌ",
-      "audioText": "فِي الْبَيْتِ رَجُلٌ",
-      "prompt": "Why does فِي الْبَيْتِ come first?",
+      "arabicPrompt": "فِي الْمَكْتَبِ رَجُلٌ",
+      "audioText": "فِي الْمَكْتَبِ رَجُلٌ",
+      "prompt": "Why does فِي الْمَكْتَبِ come first?",
       "options": [
         {
           "label": "رَجُلٌ is indefinite, so the phrase goes first",
           "correct": true
         },
         {
-          "label": "فِي الْبَيْتِ is the subject",
+          "label": "فِي الْمَكْتَبِ is the subject",
           "correct": false
         },
         {
@@ -843,7 +843,7 @@
           "correct": false
         }
       ],
-      "explanation": "رَجُلٌ, \"a man\", is the subject, but it is indefinite, so the predicate, the phrase فِي الْبَيْتِ, goes first. There is no verb, so there is no doer.",
+      "explanation": "رَجُلٌ, \"a man\", is the subject, but it is indefinite, so the predicate, the phrase فِي الْمَكْتَبِ, goes first. There is no verb, so there is no doer.",
       "fr": {
         "title": "Pourquoi le groupe vient en premier",
         "prompt": "Pourquoi فِي الْبَيْتِ vient-il en premier ?",
@@ -861,8 +861,8 @@
         "skill": "grammar",
         "objectIds": [
           "gr:nominal-sentence",
-          "txt:role-student-in-library",
-          "txt:role-teacher-writes-lesson"
+          "txt:role-doctor-in-hospital",
+          "txt:role-employee-writes-message"
         ],
         "speakTiles": true,
         "prompt": "Match each sentence to the kind of predicate it has.",
@@ -871,19 +871,19 @@
         },
         "pairs": [
           {
-            "a": "الطَّالِبُ سَعِيدٌ",
+            "a": "الطَّبِيبُ مَشْغُولٌ",
             "b": "one word",
             "objectId": "gr:nominal-sentence"
           },
           {
-            "a": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+            "a": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
             "b": "a phrase",
-            "objectId": "txt:role-student-in-library"
+            "objectId": "txt:role-doctor-in-hospital"
           },
           {
-            "a": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+            "a": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
             "b": "a whole sentence",
-            "objectId": "txt:role-teacher-writes-lesson"
+            "objectId": "txt:role-employee-writes-message"
           }
         ]
       }
@@ -903,11 +903,11 @@
               "correct": true
             },
             {
-              "label": "أَنَا طَالِبٌ",
+              "label": "أَنَا مُهَنْدِسٌ",
               "correct": false
             },
             {
-              "label": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+              "label": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
               "correct": false
             }
           ],
@@ -918,10 +918,10 @@
             "prompt": "Quelle phrase met son prédicat en premier ?",
             "explanation": "Dans عِنْدِي سُؤَالٌ, le sujet, سُؤَالٌ, est indéfini : le prédicat عِنْدِي, « chez moi », vient donc en premier."
           },
-          "audioText": "عِنْدِي سُؤَالٌ، أَنَا طَالِبٌ، الطَّالِبُ فِي الْمَكْتَبَةِ"
+          "audioText": "عِنْدِي سُؤَالٌ، أَنَا مُهَنْدِسٌ، الطَّبِيبُ فِي الْمُسْتَشْفَى"
         },
         {
-          "arabicPrompt": "أَنَا طَالِبٌ",
+          "arabicPrompt": "أَنَا مُهَنْدِسٌ",
           "prompt": "What role does أَنَا play?",
           "options": [
             {
@@ -937,14 +937,14 @@
               "correct": false
             }
           ],
-          "explanation": "أَنَا, \"I\", is what the sentence is about, so it is the subject. طَالِبٌ is the predicate. There is no verb, so there is no doer.",
-          "_objectId": "txt:role-i-am-student",
+          "explanation": "أَنَا, \"I\", is what the sentence is about, so it is the subject. مُهَنْدِسٌ is the predicate. There is no verb, so there is no doer.",
+          "_objectId": "txt:role-i-am-engineer",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel rôle joue أَنَا ?",
             "explanation": "أَنَا, « je », est ce dont parle la phrase : c'est donc le sujet. طَالِبٌ est le prédicat. Il n'y a pas de verbe, donc pas d'auteur de l'action."
           },
-          "audioText": "أَنَا طَالِبٌ"
+          "audioText": "أَنَا مُهَنْدِسٌ"
         },
         {
           "arabicPrompt": "فِي",

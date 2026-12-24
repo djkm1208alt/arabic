@@ -13,8 +13,8 @@
       "type": "explain",
       "title": "Joining two words to show possession",
       "body": [
-        "To say “the X of Y”, put the two nouns side by side: كِتَابُ الطَّالِبِ = “the student's book”.",
-        "The first word drops الـ and any tanwīn; the second word takes a kasra at the end (الطَّالِبِ).",
+        "To say “the X of Y”, put the two nouns side by side: حَقِيبَةُ الْمُوَظَّفِ = “the employee's bag”.",
+        "The first word drops الـ and any tanwīn; the second word takes a kasra at the end (الْمُوَظَّفِ).",
         "Read the examples below — yours will match your focus."
       ],
       "fr": {
@@ -32,11 +32,11 @@
       "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself.",
       "fr": { "title": "Lisez ces associations", "intro": "Lisez chacune et appuyez sur 🔊. Affichez le sens pour vérifier." },
       "items": [
-        { "arabic": "بَيْتُ الْمُعَلِّمِ", "translit": "baytu al-muʿallimi", "english": "the teacher's house", "emphasisTag": "general" },
-        { "arabic": "كِتَابُ الطَّالِبِ", "translit": "kitābu aṭ-ṭālibi", "english": "the student's book", "emphasisTag": "general" },
+        { "arabic": "مَكْتَبُ الطَّبِيبِ", "translit": "maktabu aṭ-ṭabībi", "english": "the doctor's office", "emphasisTag": "general" },
+        { "arabic": "حَقِيبَةُ الْمُوَظَّفِ", "translit": "ḥaqībatu al-muwaẓẓafi", "english": "the employee's bag", "emphasisTag": "general" },
         { "arabic": "كِتَابُ اللهِ", "translit": "kitābu llāhi", "english": "the Book of God", "emphasisTag": "quranic" },
         { "arabic": "رَسُولُ اللهِ", "translit": "rasūlu llāhi", "english": "the Messenger of God", "emphasisTag": "quranic" },
-        { "arabic": "بَابُ الْبَيْتِ", "translit": "bābu al-bayti", "english": "the door of the house", "emphasisTag": "both" }
+        { "arabic": "مِفْتَاحُ السَّيَّارَةِ", "translit": "miftāḥu as-sayyārati", "english": "the car key", "emphasisTag": "both" }
       ]
     },
     {
@@ -51,10 +51,10 @@
         "objectId": "gr:idafa",
         "objectIds": ["gr:idafa"],
         "prompt": "The second word of the pair takes a kasra. Choose it.",
-        "before": "كِتَابُ ",
+        "before": "حَقِيبَةُ ",
         "after": "",
-        "options": ["الطَّالِبِ", "الطَّالِبُ"],
-        "answer": "الطَّالِبِ",
+        "options": ["الْمُوَظَّفِ", "الْمُوَظَّفُ"],
+        "answer": "الْمُوَظَّفِ",
         "fr": { "prompt": "Le second mot de la paire prend une kasra. Choisissez-le." }
       }
     },

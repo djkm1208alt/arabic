@@ -1,0 +1,198 @@
+# General Arabic register audit, A0–B2, and the rewrite plan
+
+**Milestone:** M28-B17 ([m28b17_general_arabic_register_scope.md](../m28b17_general_arabic_register_scope.md)).
+**Policy it measures against:** [general_arabic_register_and_domains.md](../general_arabic_register_and_domains.md), with `tools/register-policy.json`.
+**Measured:** 2026-12-24, with `node tools/register-lint.js --report`. The baseline is `main` at `fe0fe11`, measured with the same linter as the "now" columns, so the two compare like for like.
+
+---
+
+## 1. What is measured
+
+Every General Arabic string a learner meets: texts, lexeme examples, data lessons (`content/lessons/*.json`), the inline catalog lessons in `index.html`, and the `general` and `both` variants of every exercise. A sentence counts once per level, however many lessons quote it. Single words don't count toward the shares.
+
+Four things are left out:
+- the Quranic track: `emphasisTag: "quranic"`, `variants.quranic` and `txt:quran-*`;
+- Qur'an text quoted in a General or "both" lesson, and the exercises built on it;
+- the dead French `fr` fields;
+- a lexeme's example sentence when the only listed word in it is the lexeme's own.
+
+Each sentence gets four flags:
+
+| Flag | What it marks |
+|---|---|
+| Cluster | A word from the school/home/football list: مَدْرَسَة, طَالِب, مُعَلِّم, وَاجِب, اِمْتِحَان, كِتَاب, قَلَم, دَفْتَر, بَيْت/مَنْزِل, مَكْتَبَة, كُرَة, مَلْعَب, مُبَارَاة, لَاعِب. |
+| Childish | A children's-book marker: the boy/the girl as the narrator, toys, sweets, playing. |
+| Domain | Which of the ten adult domains the sentence touches. |
+| Collocation | Breaks one of rules C1–C16 (policy §6). |
+
+## 2. Baseline: `main` at fe0fe11
+
+| Level | General sentences | Cluster | Childish | No adult domain | Hard collocations |
+|---|---|---|---|---|---|
+| A0 | 22 | 13.6% | 0.0% | 68.2% | 0 |
+| A1 | 138 | **38.4%** | 2.2% | 52.2% | 0 |
+| A2 | 149 | **43.0%** | 4.0% | 42.3% | 0 |
+| B1 | 1346 | **30.8%** | 1.9% | 52.5% | 0 |
+| B2 | 915 | **31.3%** | 0.9% | 44.6% | **5** |
+
+The A1 and A2 sentences that did touch an adult domain clustered in two or three domains. A1 had 3 work sentences and none in tech, civic or culture. A2 had 2 in work and none in health or culture.
+
+### Findings
+
+1. **One cluster carries the early levels.** At A1 and A2 about two sentences in five are set in a school, a house or a library. Among A1 cluster words, كِتَاب ("book") was in 21 sentences and بَيْت ("house") in 17. The first grammar of the course was taught almost entirely through them:
+   - "this is a book";
+   - "my house is big";
+   - "the student's pen";
+   - "the girl is happy".
+2. **Sentences that are not natural MSA.** Collocation rule C12 says a person is not "big" or "small"; age takes كَبِير فِي السِّنِّ or مُسِنّ. It flagged seven places. Four of them were real:
+   - `txt:gram-gender-bint`: الْبِنْتُ كَبِيرَةٌ, glossed "the girl is big";
+   - `txt:gram-kana-fem`: كَانَتِ الْمَرْأَةُ كَبِيرَةً, glossed "the woman was old";
+   - the inline `grammar-intro` lesson, twice.
+
+   The other three were false positives:
+   - **b1-role-recognition and b2-case-system-first-look:** each prompt names الرَّجُلِ and كَبِيرٌ with English between them. The linter now matches collocations inside each Arabic run, not across English text, and a fixture covers it.
+   - **b1-relative-clauses-checkpoint:** a cloze fragment, "… أَبِي كَبِيرَةٌ", where كَبِيرَةٌ describes the car. It is allow-listed in `content/_lint-allow.json`, with the reason.
+
+   The five hard collocations at B2 were all in `b2-argument-other-side`. Its concession sentence was "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ" ("the car is easy in the rain"), and the lesson quoted it in five places.
+3. **The B1 anchor sentences.** `b1-u7` (Grammatical Roles) had 54% cluster sentences and 14 childish ones, more than any other unit: "the boy drinks the milk", "the student read the teacher's book", "the boy opened the house door". These are anchors: later lessons quote them ("From b1-u7: …"), and `b2-u1` reuses them with the cases added. Every one of their mistakes appeared again further on.
+4. **Repeated frames.** B1 has the same three-word openings in many sentences:
+   - ذَهَبْنَا إِلَى الْحَدِيقَةِ in 9;
+   - كَانَ الطَّقْسُ بَارِدًا in 8;
+   - قَالَ الْمُعَلِّمُ إِنَّ and إِنَّ الدَّرْسَ سَهْلٌ in 6 each.
+
+   B2 news repeats إِنَّ الدُّخُولَ مَجَّانِيٌّ (12) and وَفِي أَخْبَارِ الطَّقْسِ (11).
+5. **A bug found in passing.** In `a2-dual-daily-verbs`, the general variant's distractor يَكْتُبُ was also a correct answer. It is fixed in this batch (it is now كَتَبَ).
+
+   The Quranic variant of the same step offers يَسْمَعُ as a distractor in a way that may also be correct. It is reported here and left alone, because this batch does not touch the Quranic track.
+
+## 3. What M28-B17 rewrote
+
+Every rewrite keeps the unit's grammar target, so the exercise kinds, the answer positions, the cases and the word counts of tiled builds all stay as they were. Each one changes the sentence everywhere it is quoted:
+- the text and its `parse` words;
+- every lesson copy (`sentenceHtml` with its `<mark>`, `audioText`, options);
+- each copy's `translit` and `english`;
+- any explanation or grammar rule that names the old words.
+
+36 text ids were renamed because their names described the old sentence (`txt:role-i-am-student` → `txt:role-i-am-engineer`). Another 52 texts were reworded under their old ids, and 14 lexeme examples were rewritten.
+
+**Phase 1: A0–A2.** Each change below replaces school/home sentences with ones set in an office, a station, a bank, a hotel, a pharmacy, a phone or a train:
+- the A1 and A2 grammar texts: gender, the nominal sentence, demonstratives, possessives, negation, كَانَ, iḍāfa, numbers and prices;
+- the dual-track drill lessons;
+- the reading paragraphs and greetings dialogues;
+- the inline catalog lessons in `index.html` (`grammar-intro`, `a1-grammar-*`, `a1-daily-verbs`, `a2-*`);
+- the curriculum objective `sch-01` → `wrk-02`.
+
+The C12 sentences became natural ones:
+- الشَّرِكَةُ كَبِيرَةٌ for الْبِنْتُ كَبِيرَةٌ;
+- كَانَتِ الْقَهْوَةُ لَذِيذَةً for كَانَتِ الْمَرْأَةُ كَبِيرَةً.
+
+**Phase 2a: B2 `b2-u6` (Argumentative Writing), General track.**
+- The position is now walking to work.
+- The concession is now صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ مِنَ الْبَيْتِ, which also removes the five hard collocations.
+- The formal letter is now to the city library's director, about Saturday opening for people who work until the evening.
+- The summary lesson now argues about "people", not "students".
+- The paper-book debate stays. It is an adult culture/media topic.
+
+**Phase 2b: B1 `b1-u7` (Grammatical Roles), the anchors.** The 13 anchor sentences now read:
+
+| Was | Now |
+|---|---|
+| فِي الْبَيْتِ رَجُلٌ | فِي الْمَكْتَبِ رَجُلٌ |
+| الطَّالِبُ فِي الْمَكْتَبَةِ | الطَّبِيبُ فِي الْمُسْتَشْفَى |
+| الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ | الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ |
+| أَنَا طَالِبٌ | أَنَا مُهَنْدِسٌ |
+| كِتَابُهُ جَدِيدٌ | هَاتِفُهُ جَدِيدٌ |
+| الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ | الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ |
+| بَابُ بَيْتِ جَدِّي جَدِيدٌ | بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ |
+| فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ | فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ |
+| كَتَبَ الطُّلَّابُ الدَّرْسَ / الطُّلَّابُ كَتَبُوا الدَّرْسَ | كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ / الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ |
+| يَشْرَبُ الْوَلَدُ الْحَلِيبَ | يَشْرَبُ الرَّجُلُ الْقَهْوَةَ |
+| يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ | تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ |
+| قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ | قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ |
+
+The new nouns take the same endings as the old ones. الزُّمَلَاءُ is a definite broken plural, as الطُّلَّابُ was, so كَتَبُوا still agrees and the case labels are unchanged. Two things were kept on purpose:
+- the verse "…أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ";
+- دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا, a sequence sentence where the students are the natural subject.
+
+**Engine and tools**
+
+| Area | Change |
+|---|---|
+| Linter | `tools/register-lint.js` runs inside `content:check`, `content:write` and `npm run qa`, from `tools/register-policy.json`. |
+| Ratchets | Lowered: A0 and A1 to 5%, A2 to 6.5%, B1 to 24.7%, B2 to 25.9%. |
+| Storage | The progress key moves to `learnArabic_progress_v2`, because the text ids changed. A device still holding a v1 profile clears it once on load, with its IndexedDB events and its session, and starts fresh. No request is made. |
+| QA | Two new checks: the register lint, and the v1 reset. |
+
+## 4. Now
+
+| Level | General sentences | Cluster | Childish | No adult domain | Hard collocations |
+|---|---|---|---|---|---|
+| A0 | 22 | 0.0% | 0.0% | 77.3% | 0 |
+| A1 | 137 | **0.0%** | 0.0% | 60.6% | 0 |
+| A2 | 148 | **6.1%** | 0.0% | 43.2% | 0 |
+| B1 | 1352 | 24.6% | 1.2% | 52.8% | 0 |
+| B2 | 918 | 25.8% | 0.8% | 45.4% | 0 |
+
+Domain coverage changed as follows:
+- A1 went from 3 work sentences and none in tech to 18 in work, 5 in tech, 9 in transport and 7 in health.
+- A2 went from 2 in work to 37, and from none in health to 7.
+- B1 went from 49 to 84 in work, and from 23 to 51 in tech.
+
+A0's "no domain" share is high because A0 teaches sounds and first words, not situations (policy §4).
+
+A2's remaining 6.1% comes from two sources:
+- `a2-u3` (Root & Pattern): it teaches the root ك-ت-ب through كِتَاب, مَكْتَبَة and مَكْتَب. The root family is the grammar target, and later units build on that root (`b1-u3`'s مَكْتُوب / مَكْتَب, the 2:282 nudge).
+- Two library sentences in `a2-u6`.
+
+Warnings left at A1: كَبِير is in 6.6% and جَدِيد in 9.5% of sentences, against a 5% watch level. They are advisory, and the next A1 touch should vary its adjectives (قَرِيب, بَعِيد, مَشْغُول, رَخِيص, مُتَأَخِّر).
+
+### Per unit, B1 and B2 (cluster share of the unit's unique sentences)
+
+| Unit | Baseline | Now | Unit | Baseline | Now |
+|---|---|---|---|---|---|
+| b1-u1 Derived Forms | 19% | 19% | b2-u1 Case System | 26% | 18% |
+| b1-u2 Relative Clauses | 30% | 25% | b2-u2 Passive & Conditionals | 14% | 10% |
+| b1-u3 Verbal Nouns | 18% | 18% | b2-u3 Weak Verbs | 9% | 9% |
+| b1-u4 Unvowelled Reading | 34% | 34% | b2-u4 Reading the News | **43%** | **43%** |
+| b1-u5 Standard Speech | 24% | 24% | b2-u5 Broadcast | 25% | 25% |
+| b1-u6 Connected Writing | **41%** | **37%** | b2-u6 Argumentative Writing | 37% | 24% |
+| b1-u7 Grammatical Roles | **54%** | 16% | | | |
+
+Some units moved without being rewritten (b1-u2, b1-u6, b2-u1, b2-u2). They quote the rewritten anchors and grammar texts.
+
+## 5. The rewrite plan for what is left
+
+The order is by how much a unit's sentences are reused and how far they are over the cap. The cap is 10%, with 5% as the aim from B1 up. Each phase is one batch with its own AI check (policy §8), and each lowers its level's ratchet in the same PR.
+
+| Phase | Unit | Why this order | Worst lessons (cluster share now, from `--report`) | What changes |
+|---|---|---|---|---|
+| **3** | `b2-u4` Reading the News | The highest share left (43%). The news register is the most adult one in the course, and it is the furthest from it. | b2-news-whole-texts 65%, b2-news-unit-test 54%, b2-news-headlines 50%, b2-news-fact-comment 50%, b2-news-lead 48% | One story per domain: transport (a new bus line), health (a clinic's hours), money (prices), environment, civic, culture. Most stories now are a school opening or the city library. Breaks the إِنَّ الدُّخُولَ مَجَّانِيٌّ / وَفِي أَخْبَارِ الطَّقْسِ frames. The library story can stay as one of six. |
+| **4** | `b1-u6` Connected Writing | 37%, and its paragraphs are the model texts learners copy. | b1-writing-sequence 59%, b1-dual-writing 58%, b1-writing-pointing-back 45%, b1-writing-cause-contrast 43%, b1-writing-message 41%, b1-writing-checkpoint 36% | The sequence and message texts become a working day, a trip to the clinic, a delayed train. Breaks ذَهَبْنَا إِلَى الْحَدِيقَةِ. Keeps every linker (فَـ, ثُمَّ, لِأَنَّ, لِذَلِكَ, لٰكِنَّ) in its place. |
+| **5** | `b1-u4` Unvowelled Reading | 34%. Its real texts should be signs and notices an adult reads. | b1-unvowelled-aloud 83%, b1-dual-unvowelled-reading 50%, b1-unvowelled-one-spelling 45%, b1-unvowelled-patterns 42%, b1-unvowelled-unit-test 38% | Pattern words from the seed list (مُسْتَشْفَى, مَطَار, مَوْعِد, تَذْكِرَة). The ambiguous spellings stay as they are (درس, عالم, علم): they are the grammar target. Only the sentences around them change. |
+| **6** | `b2-u5` Broadcast, `b1-u2` Relative Clauses | 25% each. The broadcast interview (52%) and report (41%) are set at a school. | b2-broadcast-interview 52%, b2-broadcast-report 41%, b1-longer-sentences-unit-test 60%, b1-relative-clauses-2 50%, b1-inna-sisters 35% | The interview becomes a pharmacist, a bus driver or a council officer. Breaks قَالَ الْمُعَلِّمُ إِنَّ and إِنَّ الدَّرْسَ سَهْلٌ. |
+| **7** | `b1-u5` Standard Speech, `b1-u1` Derived Forms, `b1-u3` Verbal Nouns | 18–24%. Spread thinly over many lessons. | b1-listening-connected 69% (also 31% childish), b1-derived-forms-vii 67% (also 42% childish), b1-derived-forms-vi 63%, b1-verbal-nouns-reading 56% | Derived-form examples move to adult verbs: تَعَاوَنَ الزُّمَلَاءُ, اِنْقَطَعَ الْإِنْتِرْنِتُ, اِسْتَأْجَرَ شَقَّةً. Each form's pattern stays. |
+| **8** | `b2-u1` Case System, `b2-u2`, `b2-u3` | Already 9–18%. A polish to the 10% cap. | b2-case-system-second-look 50%, b2-naat-atf-nasaq 41%, b2-dual-passive 25% (also 25% childish) | The case-ending tables stay. The example nouns change. |
+
+After phase 5, B1 should be near 15% and B2 near 18%. After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`.
+
+### Rules for every remaining phase (learned in this batch)
+
+1. **Find every quote first.** An anchor sentence may be quoted in up to eight lessons and in `grammar.json`. `node tools/register-lint.js --review --lesson <id>` shows a lesson's sentences, but only a search for the old Arabic across `content/` and `index.html` finds every copy.
+2. **Keep the shape.** Keep the same number of words in a tiled build. Keep the same case endings: replace a definite broken plural with another one, not with a sound plural. Keep the same answer position in a choice. Keep one correct option: check that every distractor is still wrong.
+3. **English as a key** (policy §9). The new `en` is one clean sentence, and it is identical wherever the same Arabic appears.
+4. **The Quranic track is not touched.** A `both` step that quotes a verse keeps it.
+5. **Align the English that is already out of step.** Five lesson items on `main` gloss a text differently from the text's own `en`. All five are in `b1-u2` and are outside this batch, so phase 6 aligns them:
+   - "Truly he is happy." / "Indeed he is happy.";
+   - "If only…" / "Would that…";
+   - "The weather is truly beautiful today." / "Indeed the weather is…";
+   - "The woman I saw…" / "The woman that I saw…";
+   - "The (women) teachers…" / "The [female] teachers…".
+
+   Seven more items differ from their text only in transliteration style (al- written out or elided).
+
+## 6. Left as it is, on purpose
+
+- **The paper-book debate in `b2-u6`, and the city-library story in `b2-u4`.** They are adult topics (culture and media, civic services) that happen to use the word كِتَاب or مَكْتَبَة. They still count toward the share, and phase 3 keeps one library story among six.
+- **The ك-ت-ب root family in `a2-u3`.** That family is the grammar target there (see §4).
+- **Some single questions in `b1-roles-checkpoint` and `b1-roles-unit-test`** (q3, q4, q6, q8, step 6). Each is a stand-alone sentence, internally consistent, not an anchor. Phase 7's pass over B1 takes them.
+- **The French `fr` fields.** They are dead data (French was dropped on 2026-12-22). They are not rewritten, and they are not measured.

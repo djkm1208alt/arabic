@@ -13,7 +13,7 @@
       "body": [
         "b1-u7 named five roles that take رَفْع or جَرّ or نَصْب: مُبْتَدَأ، خَبَر، فَاعِل، مَفْعُول بِهِ، مُضَاف إِلَيْهِ. Two more accusative-taking roles exist, and you've already been producing both correctly.",
         "الْحَال describes a STATE at the exact moment of the verb — always accusative, always indefinite: رَجَعَ الرَّجُلُ سَعِيدًا (\"the man returned happy\") describes his state WHILE returning. Compare الرَّجُلُ سَعِيدٌ (a plain predicate, رَفْع, just a fact) — same word, different case, different meaning.",
-        "التَّمْيِيز specifies an ambiguous quantity — also always accusative, always indefinite: عِنْدِي عِشْرُونَ كِتَابًا (\"I have twenty books\") — عِشْرُونَ alone doesn't say twenty of what; كِتَابًا specifies it. This is the exact ending gr:numbers-11-99 already taught, just named now.",
+        "التَّمْيِيز specifies an ambiguous quantity — also always accusative, always indefinite: عِنْدِي عِشْرُونَ زَمِيلًا (\"I have twenty colleagues\") — عِشْرُونَ alone doesn't say twenty of what; زَمِيلًا specifies it. This is the exact ending gr:numbers-11-99 already taught, just named now.",
         "One look-alike, with an honest caveat: لَا النَّافِيَة لِلْجِنْس (\"لَا that negates a whole category\") also produces a word that LOOKS accusative — لَا مَاءَ فِي الْحَقِيبَةِ (\"there is absolutely no water in the bag\"). But a single-word اسم لا like مَاءَ is technically مَبْنِي (built), not truly مُعْرَب (declined) — it just happens to be written the same way. The full مُعْرَب/مَبْنِي distinction is its own future topic."
       ],
       "previewSymbols": ["الْحَال", "التَّمْيِيز", "لَا النَّافِيَة لِلْجِنْس"],
@@ -54,15 +54,15 @@
     {
       "type": "practice-choice",
       "title": "التَّمْيِيز — specifying a quantity",
-      "arabicPrompt": "عِنْدِي عِشْرُونَ كِتَابًا",
-      "audioText": "عِنْدِي عِشْرُونَ كِتَابًا",
-      "prompt": "What role does كِتَابًا play here?",
+      "arabicPrompt": "عِنْدِي عِشْرُونَ زَمِيلًا",
+      "audioText": "عِنْدِي عِشْرُونَ زَمِيلًا",
+      "prompt": "What role does زَمِيلًا play here?",
       "options": [
         { "label": "التَّمْيِيز — specifies what's being counted", "correct": true },
         { "label": "الْحَال — describes a state", "correct": false },
         { "label": "مُضَاف إِلَيْهِ — a possessor", "correct": false }
       ],
-      "explanation": "عِشْرُونَ alone doesn't say twenty of what — كِتَابًا (التَّمْيِيز) specifies it. You've been producing this exact ending correctly since gr:numbers-11-99."
+      "explanation": "عِشْرُونَ alone doesn't say twenty of what — زَمِيلًا (التَّمْيِيز) specifies it. You've been producing this exact ending since the A2 lesson “Counting 11-99”."
     },
     {
       "type": "practice-choice",
@@ -117,8 +117,8 @@
       "exercise": {
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-num-20", "objectIds": ["txt:gram-num-20"],
         "prompt": "What role AND case does the marked word have?",
-        "sentenceHtml": "عِنْدِي عِشْرُونَ <mark class=\"label-target\">كِتَابًا</mark>",
-        "audioText": "عِنْدِي عِشْرُونَ كِتَابًا",
+        "sentenceHtml": "عِنْدِي عِشْرُونَ <mark class=\"label-target\">زَمِيلًا</mark>",
+        "audioText": "عِنْدِي عِشْرُونَ زَمِيلًا",
         "options": [
           { "key": "tamyiz+nasb", "ar": "تَمْيِيز — مَنْصُوب", "en": "specifier (tamyīz), accusative (naṣb)" },
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },

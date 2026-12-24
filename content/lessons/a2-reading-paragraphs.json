@@ -29,13 +29,13 @@
     {
       "type": "practice-choice",
       "title": "The main idea",
-      "arabicPrompt": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً...",
-      "audioText": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً",
+      "arabicPrompt": "أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً...",
+      "audioText": "أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً",
       "prompt": "What is the first paragraph mainly about?",
       "options": [
-        { "label": "A student's train trip", "correct": true },
-        { "label": "A student buying a house", "correct": false },
-        { "label": "A student learning to read", "correct": false }
+        { "label": "An employee's train trip", "correct": true },
+        { "label": "An employee buying a car", "correct": false },
+        { "label": "An employee learning a language", "correct": false }
       ],
       "explanation": "The paragraph follows one connected event — buying a ticket, traveling, reading on the way, arriving, and returning home — all part of one trip."
     },
@@ -44,13 +44,13 @@
       "title": "Tracking the details",
       "arabicPrompt": "أَثْنَاءَ الرِّحْلَةِ...",
       "audioText": "أَثْنَاءَ الرِّحْلَةِ",
-      "prompt": "According to the paragraph, what did the student do أَثْنَاءَ (during) the trip?",
+      "prompt": "According to the paragraph, what did the employee do أَثْنَاءَ (during) the trip?",
       "options": [
-        { "label": "He read a book", "correct": true },
+        { "label": "He wrote a message", "correct": true },
         { "label": "He bought a ticket", "correct": false },
-        { "label": "He returned home", "correct": false }
+        { "label": "He went to the hotel", "correct": false }
       ],
-      "explanation": "Buying the ticket happened first (أَوَّلًا) and returning home happened last (أَخِيرًا) — reading the book is specifically what أَثْنَاءَ الرِّحْلَة (during the trip) describes."
+      "explanation": "Buying the ticket happened first (أَوَّلًا) and going to the hotel happened last (أَخِيرًا) — writing the message is specifically what أَثْنَاءَ الرِّحْلَة (during the trip) describes."
     },
     {
       "type": "practice-choice",

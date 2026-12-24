@@ -1,19 +1,19 @@
 [
   {
-    "id": "txt:sent-house-big",
+    "id": "txt:sent-office-big",
     "kind": "text",
     "textType": "sentence",
     "source": "m8",
-    "vowelled": "الْبَيْتُ كَبِيرٌ",
-    "reduced": "الْبيْت كبير",
-    "unvowelled": "البيت كبير",
-    "translit": "al-baytu kabīrun",
-    "en": "The house is big.",
+    "vowelled": "الْمَكْتَبُ كَبِيرٌ",
+    "reduced": "الْمكْتب كبير",
+    "unvowelled": "المكتب كبير",
+    "translit": "al-maktabu kabīrun",
+    "en": "The office is big.",
     "words": [
       {
-        "surface": "الْبَيْتُ",
-        "translit": "al-baytu",
-        "gloss": "house",
+        "surface": "الْمَكْتَبُ",
+        "translit": "al-maktabu",
+        "gloss": "office",
         "gender": "masculine"
       },
       {
@@ -23,95 +23,98 @@
         "gender": "masculine"
       }
     ],
-    "audio": "الْبَيْتُ كَبِيرٌ",
+    "audio": "الْمَكْتَبُ كَبِيرٌ",
     "level": "A1",
     "skills": [
       "reading",
       "comprehension",
       "listening"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:sent-book-beautiful",
+    "id": "txt:sent-hotel-near",
     "kind": "text",
     "textType": "sentence",
     "source": "m8",
-    "vowelled": "الْكِتَابُ جَمِيلٌ",
-    "reduced": "الْكتاب جميل",
-    "unvowelled": "الكتاب جميل",
-    "translit": "al-kitābu jamīlun",
-    "en": "The book is beautiful.",
+    "vowelled": "الْفُنْدُقُ قَرِيبٌ",
+    "reduced": "الْفنْدق قريب",
+    "unvowelled": "الفندق قريب",
+    "translit": "al-funduqu qarībun",
+    "en": "The hotel is near.",
     "words": [
       {
-        "surface": "الْكِتَابُ",
-        "translit": "al-kitābu",
-        "gloss": "book",
+        "surface": "الْفُنْدُقُ",
+        "translit": "al-funduqu",
+        "gloss": "hotel",
         "gender": "masculine"
       },
       {
-        "surface": "جَمِيلٌ",
-        "translit": "jamīlun",
-        "gloss": "beautiful",
+        "surface": "قَرِيبٌ",
+        "translit": "qarībun",
+        "gloss": "near",
         "gender": "masculine"
       }
     ],
-    "audio": "الْكِتَابُ جَمِيلٌ",
+    "audio": "الْفُنْدُقُ قَرِيبٌ",
     "level": "A1",
     "skills": [
       "reading",
       "comprehension",
       "listening"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:sent-girl-happy",
+    "id": "txt:sent-city-beautiful",
     "kind": "text",
     "textType": "sentence",
     "source": "m8",
-    "vowelled": "الْبِنْتُ سَعِيدَةٌ",
-    "reduced": "الْبنْت سعيدة",
-    "unvowelled": "البنت سعيدة",
-    "translit": "al-bintu saʿīdatun",
-    "en": "The girl is happy.",
+    "vowelled": "الْمَدِينَةُ جَمِيلَةٌ",
+    "reduced": "الْمدينة جميلة",
+    "unvowelled": "المدينة جميلة",
+    "translit": "al-madīnatu jamīlatun",
+    "en": "The city is beautiful.",
     "words": [
       {
-        "surface": "الْبِنْتُ",
-        "translit": "al-bintu",
-        "gloss": "girl",
+        "surface": "الْمَدِينَةُ",
+        "translit": "al-madīnatu",
+        "gloss": "city",
         "gender": "feminine"
       },
       {
-        "surface": "سَعِيدَةٌ",
-        "translit": "saʿīdatun",
-        "gloss": "happy (feminine)",
+        "surface": "جَمِيلَةٌ",
+        "translit": "jamīlatun",
+        "gloss": "beautiful (feminine)",
         "gender": "feminine"
       }
     ],
-    "audio": "الْبِنْتُ سَعِيدَةٌ",
+    "audio": "الْمَدِينَةُ جَمِيلَةٌ",
     "level": "A1",
     "skills": [
       "reading",
       "comprehension",
       "listening"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-gender-bint",
+    "id": "txt:gram-gender-company",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "gender-agreement",
-    "vowelled": "الْبِنْتُ كَبِيرَةٌ",
-    "translit": "al-bintu kabīratun",
-    "en": "The girl is big.",
+    "vowelled": "الشَّرِكَةُ كَبِيرَةٌ",
+    "translit": "ash-sharikatu kabīratun",
+    "en": "The company is big.",
     "words": [
       {
-        "surface": "الْبِنْتُ",
-        "translit": "al-bintu",
-        "gloss": "girl",
+        "surface": "الشَّرِكَةُ",
+        "translit": "ash-sharikatu",
+        "gloss": "company",
         "gender": "feminine"
       },
       {
@@ -121,7 +124,7 @@
         "gender": "feminine"
       }
     ],
-    "audio": "الْبِنْتُ كَبِيرَةٌ",
+    "audio": "الشَّرِكَةُ كَبِيرَةٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -131,7 +134,8 @@
     ],
     "prereqs": [
       "gr:gender-agreement"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-he",
@@ -139,9 +143,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "huwa yadhhabu ilā al-madrasati",
-    "en": "He goes to school.",
+    "vowelled": "هُوَ يَذْهَبُ إِلَى الْعَمَلِ",
+    "translit": "huwa yadhhabu ilā al-ʿamali",
+    "en": "He goes to work.",
     "words": [
       {
         "surface": "هُوَ",
@@ -156,13 +160,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "work",
         "gender": null
       }
     ],
-    "audio": "هُوَ يَذْهَبُ إِلَى الْمَدْرَسَةِ",
+    "audio": "هُوَ يَذْهَبُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -172,7 +176,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-she",
@@ -180,9 +185,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "هِيَ تَذْهَبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "hiya tadhhabu ilā al-madrasati",
-    "en": "She goes to school.",
+    "vowelled": "هِيَ تَذْهَبُ إِلَى الْعَمَلِ",
+    "translit": "hiya tadhhabu ilā al-ʿamali",
+    "en": "She goes to work.",
     "words": [
       {
         "surface": "هِيَ",
@@ -197,13 +202,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "work",
         "gender": null
       }
     ],
-    "audio": "هِيَ تَذْهَبُ إِلَى الْمَدْرَسَةِ",
+    "audio": "هِيَ تَذْهَبُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -213,7 +218,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-they",
@@ -221,9 +227,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "هُمْ يَذْهَبُونَ إِلَى الْمَدْرَسَةِ",
-    "translit": "hum yadhhabūna ilā al-madrasati",
-    "en": "They go to school.",
+    "vowelled": "هُمْ يَذْهَبُونَ إِلَى الْعَمَلِ",
+    "translit": "hum yadhhabūna ilā al-ʿamali",
+    "en": "They go to work.",
     "words": [
       {
         "surface": "هُمْ",
@@ -238,13 +244,13 @@
         "gender": null
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "work",
         "gender": null
       }
     ],
-    "audio": "هُمْ يَذْهَبُونَ إِلَى الْمَدْرَسَةِ",
+    "audio": "هُمْ يَذْهَبُونَ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -254,7 +260,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-sunletter-shams",
@@ -297,14 +304,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "noun-number",
-    "vowelled": "الْكِتَابَانِ جَدِيدَانِ",
-    "translit": "al-kitābāni jadīdāni",
-    "en": "The two books are new.",
+    "vowelled": "الْقِطَارَانِ جَدِيدَانِ",
+    "translit": "al-qiṭārāni jadīdāni",
+    "en": "The two trains are new.",
     "words": [
       {
-        "surface": "الْكِتَابَانِ",
-        "translit": "al-kitābāni",
-        "gloss": "the two books (dual)",
+        "surface": "الْقِطَارَانِ",
+        "translit": "al-qiṭārāni",
+        "gloss": "the two trains (dual)",
         "gender": "masculine"
       },
       {
@@ -314,7 +321,7 @@
         "gender": "masculine"
       }
     ],
-    "audio": "الْكِتَابَانِ جَدِيدَانِ",
+    "audio": "الْقِطَارَانِ جَدِيدَانِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -324,7 +331,8 @@
     ],
     "prereqs": [
       "gr:noun-number"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-number-sound-pl",
@@ -332,9 +340,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "noun-number",
-    "vowelled": "هُمْ مُعَلِّمُونَ",
-    "translit": "hum muʿallimūna",
-    "en": "They are teachers.",
+    "vowelled": "هُمْ مُهَنْدِسُونَ",
+    "translit": "hum muhandisūna",
+    "en": "They are engineers.",
     "words": [
       {
         "surface": "هُمْ",
@@ -343,13 +351,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "مُعَلِّمُونَ",
-        "translit": "muʿallimūna",
-        "gloss": "teachers (sound masculine plural)",
+        "surface": "مُهَنْدِسُونَ",
+        "translit": "muhandisūna",
+        "gloss": "engineers (sound masculine plural)",
         "gender": "masculine"
       }
     ],
-    "audio": "هُمْ مُعَلِّمُونَ",
+    "audio": "هُمْ مُهَنْدِسُونَ",
     "level": "A1",
     "skills": [
       "reading",
@@ -359,7 +367,8 @@
     ],
     "prereqs": [
       "gr:noun-number"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-number-broken-pl",
@@ -367,24 +376,24 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "noun-number",
-    "vowelled": "الْكُتُبُ جَمِيلَةٌ",
-    "translit": "al-kutubu jamīlatun",
-    "en": "The books are beautiful.",
+    "vowelled": "الْأَسْوَاقُ قَرِيبَةٌ",
+    "translit": "al-aswāqu qarībatun",
+    "en": "The markets are near.",
     "words": [
       {
-        "surface": "الْكُتُبُ",
-        "translit": "al-kutubu",
-        "gloss": "the books (broken plural)",
+        "surface": "الْأَسْوَاقُ",
+        "translit": "al-aswāqu",
+        "gloss": "the markets (broken plural of سُوق)",
         "gender": "feminine"
       },
       {
-        "surface": "جَمِيلَةٌ",
-        "translit": "jamīlatun",
-        "gloss": "beautiful (feminine singular — non-human plural agreement)",
+        "surface": "قَرِيبَةٌ",
+        "translit": "qarībatun",
+        "gloss": "near (feminine singular — non-human plural agreement)",
         "gender": "feminine"
       }
     ],
-    "audio": "الْكُتُبُ جَمِيلَةٌ",
+    "audio": "الْأَسْوَاقُ قَرِيبَةٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -394,7 +403,8 @@
     ],
     "prereqs": [
       "gr:noun-number"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-def-indef",
@@ -460,24 +470,24 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "definiteness",
-    "vowelled": "الْقَلَمُ جَدِيدٌ",
-    "translit": "al-qalamu jadīdun",
-    "en": "The pen is new.",
+    "vowelled": "الْهَاتِفُ رَخِيصٌ",
+    "translit": "al-hātifu rakhīṣun",
+    "en": "The phone is cheap.",
     "words": [
       {
-        "surface": "الْقَلَمُ",
-        "translit": "al-qalamu",
-        "gloss": "the pen (definite)",
+        "surface": "الْهَاتِفُ",
+        "translit": "al-hātifu",
+        "gloss": "the phone (definite)",
         "gender": "masculine"
       },
       {
-        "surface": "جَدِيدٌ",
-        "translit": "jadīdun",
-        "gloss": "new (indefinite)",
+        "surface": "رَخِيصٌ",
+        "translit": "rakhīṣun",
+        "gloss": "cheap (indefinite)",
         "gender": "masculine"
       }
     ],
-    "audio": "الْقَلَمُ جَدِيدٌ",
+    "audio": "الْهَاتِفُ رَخِيصٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -487,7 +497,8 @@
     ],
     "prereqs": [
       "gr:definiteness"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-nominal-father",
@@ -574,29 +585,29 @@
     ]
   },
   {
-    "id": "txt:gram-nominal-teacher",
+    "id": "txt:gram-nominal-employee",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "nominal-sentence",
-    "vowelled": "الْمُعَلِّمُ فِي الْمَدْرَسَةِ",
-    "translit": "al-muʿallimu fī al-madrasati",
-    "en": "The teacher is in the school.",
+    "vowelled": "الْمُوَظَّفُ فِي الْمَكْتَبِ",
+    "translit": "al-muwaẓẓafu fī al-maktabi",
+    "en": "The employee is in the office.",
     "words": [
       {
-        "surface": "الْمُعَلِّمُ",
-        "translit": "al-muʿallimu",
-        "gloss": "the teacher (topic)",
+        "surface": "الْمُوَظَّفُ",
+        "translit": "al-muwaẓẓafu",
+        "gloss": "the employee (topic)",
         "gender": "masculine"
       },
       {
-        "surface": "فِي الْمَدْرَسَةِ",
-        "translit": "fī al-madrasati",
-        "gloss": "in the school (prepositional comment)",
+        "surface": "فِي الْمَكْتَبِ",
+        "translit": "fī al-maktabi",
+        "gloss": "in the office (prepositional comment)",
         "gender": null
       }
     ],
-    "audio": "الْمُعَلِّمُ فِي الْمَدْرَسَةِ",
+    "audio": "الْمُوَظَّفُ فِي الْمَكْتَبِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -606,17 +617,18 @@
     ],
     "prereqs": [
       "gr:nominal-sentence"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-dem-book",
+    "id": "txt:gram-dem-key",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "demonstratives",
-    "vowelled": "هَذَا كِتَابٌ",
-    "translit": "hādhā kitābun",
-    "en": "This is a book.",
+    "vowelled": "هَذَا مِفْتَاحٌ",
+    "translit": "hādhā miftāḥun",
+    "en": "This is a key.",
     "words": [
       {
         "surface": "هَذَا",
@@ -625,13 +637,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "كِتَابٌ",
-        "translit": "kitābun",
-        "gloss": "a book",
+        "surface": "مِفْتَاحٌ",
+        "translit": "miftāḥun",
+        "gloss": "a key",
         "gender": "masculine"
       }
     ],
-    "audio": "هَذَا كِتَابٌ",
+    "audio": "هَذَا مِفْتَاحٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -641,17 +653,18 @@
     ],
     "prereqs": [
       "gr:demonstratives"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-dem-girl",
+    "id": "txt:gram-dem-station",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "demonstratives",
-    "vowelled": "هَذِهِ بِنْتٌ",
-    "translit": "hādhihi bintun",
-    "en": "This is a girl.",
+    "vowelled": "هَذِهِ مَحَطَّةٌ",
+    "translit": "hādhihi maḥaṭṭatun",
+    "en": "This is a station.",
     "words": [
       {
         "surface": "هَذِهِ",
@@ -660,13 +673,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "بِنْتٌ",
-        "translit": "bintun",
-        "gloss": "a girl",
+        "surface": "مَحَطَّةٌ",
+        "translit": "maḥaṭṭatun",
+        "gloss": "a station",
         "gender": "feminine"
       }
     ],
-    "audio": "هَذِهِ بِنْتٌ",
+    "audio": "هَذِهِ مَحَطَّةٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -676,17 +689,18 @@
     ],
     "prereqs": [
       "gr:demonstratives"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-dem-the-house",
+    "id": "txt:gram-dem-the-restaurant",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "demonstratives",
-    "vowelled": "هَذَا الْبَيْتُ كَبِيرٌ",
-    "translit": "hādhā al-baytu kabīrun",
-    "en": "This house is big.",
+    "vowelled": "هَذَا الْمَطْعَمُ نَظِيفٌ",
+    "translit": "hādhā al-maṭʿamu naẓīfun",
+    "en": "This restaurant is clean.",
     "words": [
       {
         "surface": "هَذَا",
@@ -695,19 +709,19 @@
         "gender": "masculine"
       },
       {
-        "surface": "الْبَيْتُ",
-        "translit": "al-baytu",
-        "gloss": "the house",
+        "surface": "الْمَطْعَمُ",
+        "translit": "al-maṭʿamu",
+        "gloss": "the restaurant",
         "gender": "masculine"
       },
       {
-        "surface": "كَبِيرٌ",
-        "translit": "kabīrun",
-        "gloss": "big",
+        "surface": "نَظِيفٌ",
+        "translit": "naẓīfun",
+        "gloss": "clean",
         "gender": "masculine"
       }
     ],
-    "audio": "هَذَا الْبَيْتُ كَبِيرٌ",
+    "audio": "هَذَا الْمَطْعَمُ نَظِيفٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -718,32 +732,33 @@
     ],
     "prereqs": [
       "gr:demonstratives"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-poss-my-book",
+    "id": "txt:gram-poss-my-computer",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "attached-possessive",
-    "vowelled": "كِتَابِي جَدِيدٌ",
-    "translit": "kitābī jadīdun",
-    "en": "My book is new.",
+    "vowelled": "حَاسُوبِي قَدِيمٌ",
+    "translit": "ḥāsūbī qadīmun",
+    "en": "My computer is old.",
     "words": [
       {
-        "surface": "كِتَابِي",
-        "translit": "kitābī",
-        "gloss": "my book",
+        "surface": "حَاسُوبِي",
+        "translit": "ḥāsūbī",
+        "gloss": "my computer",
         "gender": "masculine"
       },
       {
-        "surface": "جَدِيدٌ",
-        "translit": "jadīdun",
-        "gloss": "new",
+        "surface": "قَدِيمٌ",
+        "translit": "qadīmun",
+        "gloss": "old",
         "gender": "masculine"
       }
     ],
-    "audio": "كِتَابِي جَدِيدٌ",
+    "audio": "حَاسُوبِي قَدِيمٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -753,32 +768,33 @@
     ],
     "prereqs": [
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-poss-your-house",
+    "id": "txt:gram-poss-your-office",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "attached-possessive",
-    "vowelled": "بَيْتُكَ كَبِيرٌ",
-    "translit": "baytuka kabīrun",
-    "en": "Your house is big.",
+    "vowelled": "مَكْتَبُكَ قَرِيبٌ",
+    "translit": "maktabuka qarībun",
+    "en": "Your office is near.",
     "words": [
       {
-        "surface": "بَيْتُكَ",
-        "translit": "baytuka",
-        "gloss": "your house (to a man)",
+        "surface": "مَكْتَبُكَ",
+        "translit": "maktabuka",
+        "gloss": "your office (to a man)",
         "gender": "masculine"
       },
       {
-        "surface": "كَبِيرٌ",
-        "translit": "kabīrun",
-        "gloss": "big",
+        "surface": "قَرِيبٌ",
+        "translit": "qarībun",
+        "gloss": "near",
         "gender": "masculine"
       }
     ],
-    "audio": "بَيْتُكَ كَبِيرٌ",
+    "audio": "مَكْتَبُكَ قَرِيبٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -788,7 +804,8 @@
     ],
     "prereqs": [
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-poss-her-bag",
@@ -831,15 +848,15 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "core-prepositions",
-    "vowelled": "الْكِتَابُ فِي الْحَقِيبَةِ",
-    "translit": "al-kitābu fī al-ḥaqībati",
-    "en": "The book is in the bag.",
+    "vowelled": "التَّذْكِرَةُ فِي الْحَقِيبَةِ",
+    "translit": "at-tadhkiratu fī al-ḥaqībati",
+    "en": "The ticket is in the bag.",
     "words": [
       {
-        "surface": "الْكِتَابُ",
-        "translit": "al-kitābu",
-        "gloss": "the book",
-        "gender": "masculine"
+        "surface": "التَّذْكِرَةُ",
+        "translit": "at-tadhkiratu",
+        "gloss": "the ticket",
+        "gender": "feminine"
       },
       {
         "surface": "فِي الْحَقِيبَةِ",
@@ -848,7 +865,7 @@
         "gender": null
       }
     ],
-    "audio": "الْكِتَابُ فِي الْحَقِيبَةِ",
+    "audio": "التَّذْكِرَةُ فِي الْحَقِيبَةِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -858,7 +875,8 @@
     ],
     "prereqs": [
       "gr:core-prepositions"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-prep-on-table",
@@ -866,14 +884,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "core-prepositions",
-    "vowelled": "الْقَلَمُ عَلَى الطَّاوِلَةِ",
-    "translit": "al-qalamu ʿalā aṭ-ṭāwilati",
-    "en": "The pen is on the table.",
+    "vowelled": "الدَّوَاءُ عَلَى الطَّاوِلَةِ",
+    "translit": "ad-dawāʾu ʿalā aṭ-ṭāwilati",
+    "en": "The medicine is on the table.",
     "words": [
       {
-        "surface": "الْقَلَمُ",
-        "translit": "al-qalamu",
-        "gloss": "the pen",
+        "surface": "الدَّوَاءُ",
+        "translit": "ad-dawāʾu",
+        "gloss": "the medicine",
         "gender": "masculine"
       },
       {
@@ -883,7 +901,7 @@
         "gender": null
       }
     ],
-    "audio": "الْقَلَمُ عَلَى الطَّاوِلَةِ",
+    "audio": "الدَّوَاءُ عَلَى الطَّاوِلَةِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -893,7 +911,8 @@
     ],
     "prereqs": [
       "gr:core-prepositions"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-prep-from-city",
@@ -931,14 +950,14 @@
     ]
   },
   {
-    "id": "txt:gram-neg-not-big",
+    "id": "txt:gram-neg-not-far",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "negation-a1",
-    "vowelled": "لَيْسَ الْبَيْتُ كَبِيرًا",
-    "translit": "laysa al-baytu kabīran",
-    "en": "The house is not big.",
+    "vowelled": "لَيْسَ الْمَطَارُ بَعِيدًا",
+    "translit": "laysa al-maṭāru baʿīdan",
+    "en": "The airport is not far.",
     "words": [
       {
         "surface": "لَيْسَ",
@@ -947,19 +966,19 @@
         "gender": null
       },
       {
-        "surface": "الْبَيْتُ",
-        "translit": "al-baytu",
-        "gloss": "the house",
+        "surface": "الْمَطَارُ",
+        "translit": "al-maṭāru",
+        "gloss": "the airport",
         "gender": "masculine"
       },
       {
-        "surface": "كَبِيرًا",
-        "translit": "kabīran",
-        "gloss": "big (takes ـً after لَيْسَ)",
+        "surface": "بَعِيدًا",
+        "translit": "baʿīdan",
+        "gloss": "far (takes ـً after لَيْسَ)",
         "gender": "masculine"
       }
     ],
-    "audio": "لَيْسَ الْبَيْتُ كَبِيرًا",
+    "audio": "لَيْسَ الْمَطَارُ بَعِيدًا",
     "level": "A1",
     "skills": [
       "reading",
@@ -969,17 +988,18 @@
     ],
     "prereqs": [
       "gr:negation-a1"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-neg-not-book",
+    "id": "txt:gram-neg-not-bank",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "negation-a1",
-    "vowelled": "هَذَا لَيْسَ كِتَابًا",
-    "translit": "hādhā laysa kitāban",
-    "en": "This is not a book.",
+    "vowelled": "هَذَا لَيْسَ بَنْكًا",
+    "translit": "hādhā laysa bankan",
+    "en": "This is not a bank.",
     "words": [
       {
         "surface": "هَذَا",
@@ -994,13 +1014,13 @@
         "gender": null
       },
       {
-        "surface": "كِتَابًا",
-        "translit": "kitāban",
-        "gloss": "a book (takes ـً after لَيْسَ)",
+        "surface": "بَنْكًا",
+        "translit": "bankan",
+        "gloss": "a bank (takes ـً after لَيْسَ)",
         "gender": "masculine"
       }
     ],
-    "audio": "هَذَا لَيْسَ كِتَابًا",
+    "audio": "هَذَا لَيْسَ بَنْكًا",
     "level": "A1",
     "skills": [
       "reading",
@@ -1010,7 +1030,8 @@
     ],
     "prereqs": [
       "gr:negation-a1"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-neg-no-water",
@@ -1095,13 +1116,13 @@
     ]
   },
   {
-    "id": "txt:read-i-student",
+    "id": "txt:read-i-busy",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
-    "vowelled": "أَنَا طَالِبٌ",
-    "translit": "anā ṭālibun",
-    "en": "I am a student.",
+    "vowelled": "أَنَا مَشْغُولٌ",
+    "translit": "anā mashghūlun",
+    "en": "I am busy.",
     "words": [
       {
         "surface": "أَنَا",
@@ -1110,13 +1131,13 @@
         "gender": null
       },
       {
-        "surface": "طَالِبٌ",
-        "translit": "ṭālibun",
-        "gloss": "a student",
+        "surface": "مَشْغُولٌ",
+        "translit": "mashghūlun",
+        "gloss": "busy",
         "gender": "masculine"
       }
     ],
-    "audio": "أَنَا طَالِبٌ",
+    "audio": "أَنَا مَشْغُولٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1125,7 +1146,8 @@
     ],
     "prereqs": [
       "gr:nominal-sentence"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-room-clean",
@@ -1264,19 +1286,19 @@
     ]
   },
   {
-    "id": "txt:read-book-on-table",
+    "id": "txt:read-watch-on-table",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
-    "vowelled": "الْكِتَابُ عَلَى الطَّاوِلَةِ",
-    "translit": "al-kitābu ʿalā aṭ-ṭāwilati",
-    "en": "The book is on the table.",
+    "vowelled": "السَّاعَةُ عَلَى الطَّاوِلَةِ",
+    "translit": "as-sāʿatu ʿalā aṭ-ṭāwilati",
+    "en": "The watch is on the table.",
     "words": [
       {
-        "surface": "الْكِتَابُ",
-        "translit": "al-kitābu",
-        "gloss": "the book",
-        "gender": "masculine"
+        "surface": "السَّاعَةُ",
+        "translit": "as-sāʿatu",
+        "gloss": "the watch",
+        "gender": "feminine"
       },
       {
         "surface": "عَلَى الطَّاوِلَةِ",
@@ -1285,7 +1307,7 @@
         "gender": null
       }
     ],
-    "audio": "الْكِتَابُ عَلَى الطَّاوِلَةِ",
+    "audio": "السَّاعَةُ عَلَى الطَّاوِلَةِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1295,16 +1317,17 @@
     ],
     "prereqs": [
       "gr:core-prepositions"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:read-this-my-house",
+    "id": "txt:read-this-my-office",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
-    "vowelled": "هَذَا بَيْتِي",
-    "translit": "hādhā baytī",
-    "en": "This is my house.",
+    "vowelled": "هَذَا مَكْتَبِي",
+    "translit": "hādhā maktabī",
+    "en": "This is my office.",
     "words": [
       {
         "surface": "هَذَا",
@@ -1313,13 +1336,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "بَيْتِي",
-        "translit": "baytī",
-        "gloss": "my house",
+        "surface": "مَكْتَبِي",
+        "translit": "maktabī",
+        "gloss": "my office",
         "gender": "masculine"
       }
     ],
-    "audio": "هَذَا بَيْتِي",
+    "audio": "هَذَا مَكْتَبِي",
     "level": "A1",
     "skills": [
       "reading",
@@ -1330,7 +1353,8 @@
     "prereqs": [
       "gr:demonstratives",
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-friend-university",
@@ -1476,13 +1500,13 @@
     ]
   },
   {
-    "id": "txt:read-parents-office-home",
+    "id": "txt:read-parents-office-bank",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
-    "vowelled": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
-    "translit": "al-abu fī al-maktabi wa-al-ummu fī al-bayti",
-    "en": "The father is in the office and the mother is at home.",
+    "vowelled": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَنْكِ",
+    "translit": "al-abu fī al-maktabi wa-al-ummu fī al-banki",
+    "en": "The father is in the office and the mother is at the bank.",
     "words": [
       {
         "surface": "الْأَبُ",
@@ -1503,13 +1527,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "فِي الْبَيْتِ",
-        "translit": "fī al-bayti",
-        "gloss": "at home",
+        "surface": "فِي الْبَنْكِ",
+        "translit": "fī al-banki",
+        "gloss": "at the bank",
         "gender": null
       }
     ],
-    "audio": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
+    "audio": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَنْكِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1519,7 +1543,8 @@
     "prereqs": [
       "gr:core-prepositions",
       "gr:nominal-sentence"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-tired-but-happy",
@@ -1614,13 +1639,13 @@
     ]
   },
   {
-    "id": "txt:read-this-not-my-pen",
+    "id": "txt:read-this-not-my-phone",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
-    "vowelled": "هَذَا لَيْسَ قَلَمِي",
-    "translit": "hādhā laysa qalamī",
-    "en": "This is not my pen.",
+    "vowelled": "هَذَا لَيْسَ هَاتِفِي",
+    "translit": "hādhā laysa hātifī",
+    "en": "This is not my phone.",
     "words": [
       {
         "surface": "هَذَا",
@@ -1635,13 +1660,13 @@
         "gender": null
       },
       {
-        "surface": "قَلَمِي",
-        "translit": "qalamī",
-        "gloss": "my pen",
+        "surface": "هَاتِفِي",
+        "translit": "hātifī",
+        "gloss": "my phone",
         "gender": "masculine"
       }
     ],
-    "audio": "هَذَا لَيْسَ قَلَمِي",
+    "audio": "هَذَا لَيْسَ هَاتِفِي",
     "level": "A1",
     "skills": [
       "reading",
@@ -1652,7 +1677,8 @@
       "gr:demonstratives",
       "gr:negation-a1",
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-dlg-greeting",
@@ -1805,9 +1831,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "counted-noun-intro",
-    "vowelled": "عِنْدِي كِتَابٌ وَاحِدٌ",
-    "translit": "ʿindī kitābun wāḥidun",
-    "en": "I have one book.",
+    "vowelled": "عِنْدِي طِفْلٌ وَاحِدٌ",
+    "translit": "ʿindī ṭiflun wāḥidun",
+    "en": "I have one child.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -1816,9 +1842,9 @@
         "gender": null
       },
       {
-        "surface": "كِتَابٌ",
-        "translit": "kitābun",
-        "gloss": "a book",
+        "surface": "طِفْلٌ",
+        "translit": "ṭiflun",
+        "gloss": "a child",
         "gender": "masculine"
       },
       {
@@ -1828,7 +1854,7 @@
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي كِتَابٌ وَاحِدٌ",
+    "audio": "عِنْدِي طِفْلٌ وَاحِدٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1837,7 +1863,8 @@
     ],
     "prereqs": [
       "gr:counted-noun-intro"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-count-two",
@@ -1845,9 +1872,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "counted-noun-intro",
-    "vowelled": "عِنْدِي كِتَابَانِ",
-    "translit": "ʿindī kitābāni",
-    "en": "I have two books.",
+    "vowelled": "عِنْدِي طِفْلَانِ",
+    "translit": "ʿindī ṭiflāni",
+    "en": "I have two children.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -1856,13 +1883,13 @@
         "gender": null
       },
       {
-        "surface": "كِتَابَانِ",
-        "translit": "kitābāni",
-        "gloss": "two books — the dual ending alone says \"two\", no separate number word needed",
+        "surface": "طِفْلَانِ",
+        "translit": "ṭiflāni",
+        "gloss": "two children — the dual ending alone says \"two\", no separate number word needed",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي كِتَابَانِ",
+    "audio": "عِنْدِي طِفْلَانِ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1871,7 +1898,8 @@
     ],
     "prereqs": [
       "gr:counted-noun-intro"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-count-three",
@@ -1879,9 +1907,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "counted-noun-intro",
-    "vowelled": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
-    "translit": "ʿindī thalāthatu kutubin",
-    "en": "I have three books.",
+    "vowelled": "عِنْدِي ثَلَاثَةُ أَطْفَالٍ",
+    "translit": "ʿindī thalāthatu aṭfālin",
+    "en": "I have three children.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -1896,13 +1924,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "كُتُبٍ",
-        "translit": "kutubin",
-        "gloss": "books (plural, genitive after the number)",
+        "surface": "أَطْفَالٍ",
+        "translit": "aṭfālin",
+        "gloss": "children (plural of طِفْل, genitive after the number)",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي ثَلَاثَةُ كُتُبٍ",
+    "audio": "عِنْدِي ثَلَاثَةُ أَطْفَالٍ",
     "level": "A1",
     "skills": [
       "reading",
@@ -1911,7 +1939,8 @@
     ],
     "prereqs": [
       "gr:counted-noun-intro"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-past-vso",
@@ -1919,9 +1948,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "verbal-sentence",
-    "vowelled": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
-    "translit": "dhahaba ar-rajulu ilā al-madrasati",
-    "en": "The man went to school.",
+    "vowelled": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
+    "translit": "dhahaba ar-rajulu ilā al-ʿamali",
+    "en": "The man went to work.",
     "words": [
       {
         "surface": "ذَهَبَ",
@@ -1936,13 +1965,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "to school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "to work",
         "gender": null
       }
     ],
-    "audio": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+    "audio": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -1959,7 +1988,8 @@
         "role": "fail",
         "case": "raf"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-past-1sg",
@@ -1967,9 +1997,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "verbal-sentence",
-    "vowelled": "أَنَا قَرَأْتُ الْكِتَابَ",
-    "translit": "anā qaraʾtu al-kitāba",
-    "en": "I read the book.",
+    "vowelled": "أَنَا قَرَأْتُ الرِّسَالَةَ",
+    "translit": "anā qaraʾtu ar-risālata",
+    "en": "I read the message.",
     "words": [
       {
         "surface": "أَنَا",
@@ -1984,13 +2014,13 @@
         "gender": null
       },
       {
-        "surface": "الْكِتَابَ",
-        "translit": "al-kitāba",
-        "gloss": "the book (object, accusative)",
-        "gender": "masculine"
+        "surface": "الرِّسَالَةَ",
+        "translit": "ar-risālata",
+        "gloss": "the message (object, accusative)",
+        "gender": "feminine"
       }
     ],
-    "audio": "أَنَا قَرَأْتُ الْكِتَابَ",
+    "audio": "أَنَا قَرَأْتُ الرِّسَالَةَ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2003,11 +2033,12 @@
     ],
     "parse": [
       {
-        "word": "الْكِتَابَ",
+        "word": "الرِّسَالَةَ",
         "role": "mafulbih",
         "case": "nasb"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-past-2sg-f",
@@ -2015,9 +2046,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "verbal-sentence",
-    "vowelled": "أَنْتِ ذَهَبْتِ إِلَى الْبَيْتِ",
-    "translit": "anti dhahabti ilā al-bayti",
-    "en": "You (f.) went home.",
+    "vowelled": "أَنْتِ ذَهَبْتِ إِلَى السُّوقِ",
+    "translit": "anti dhahabti ilā as-sūqi",
+    "en": "You (f.) went to the market.",
     "words": [
       {
         "surface": "أَنْتِ",
@@ -2032,13 +2063,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "إِلَى الْبَيْتِ",
-        "translit": "ilā al-bayti",
-        "gloss": "home (lit. \"to the house\")",
+        "surface": "إِلَى السُّوقِ",
+        "translit": "ilā as-sūqi",
+        "gloss": "to the market",
         "gender": null
       }
     ],
-    "audio": "أَنْتِ ذَهَبْتِ إِلَى الْبَيْتِ",
+    "audio": "أَنْتِ ذَهَبْتِ إِلَى السُّوقِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2048,17 +2079,18 @@
     ],
     "prereqs": [
       "gr:verbal-sentence"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-kana-house",
+    "id": "txt:gram-kana-train",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "kana",
-    "vowelled": "كَانَ الْبَيْتُ كَبِيرًا",
-    "translit": "kāna al-baytu kabīran",
-    "en": "The house was big.",
+    "vowelled": "كَانَ الْقِطَارُ مُتَأَخِّرًا",
+    "translit": "kāna al-qiṭāru mutaʾakhkhiran",
+    "en": "The train was late.",
     "words": [
       {
         "surface": "كَانَ",
@@ -2067,19 +2099,19 @@
         "gender": "masculine"
       },
       {
-        "surface": "الْبَيْتُ",
-        "translit": "al-baytu",
-        "gloss": "the house (اسم كان, nominative)",
+        "surface": "الْقِطَارُ",
+        "translit": "al-qiṭāru",
+        "gloss": "the train (اسم كان, nominative)",
         "gender": "masculine"
       },
       {
-        "surface": "كَبِيرًا",
-        "translit": "kabīran",
-        "gloss": "big (خبر كان, accusative — not the nominative ٌ a nominal sentence would use)",
+        "surface": "مُتَأَخِّرًا",
+        "translit": "mutaʾakhkhiran",
+        "gloss": "late (خبر كان, accusative — not the nominative ٌ a nominal sentence would use)",
         "gender": "masculine"
       }
     ],
-    "audio": "كَانَ الْبَيْتُ كَبِيرًا",
+    "audio": "كَانَ الْقِطَارُ مُتَأَخِّرًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -2089,7 +2121,8 @@
     ],
     "prereqs": [
       "gr:kana"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-kana-fem",
@@ -2097,9 +2130,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "kana",
-    "vowelled": "كَانَتِ الْمَرْأَةُ كَبِيرَةً",
-    "translit": "kānati al-marʾatu kabīratan",
-    "en": "The woman was old.",
+    "vowelled": "كَانَتِ الْقَهْوَةُ لَذِيذَةً",
+    "translit": "kānati al-qahwatu ladhīdhatan",
+    "en": "The coffee was delicious.",
     "words": [
       {
         "surface": "كَانَتِ",
@@ -2108,19 +2141,19 @@
         "gender": "feminine"
       },
       {
-        "surface": "الْمَرْأَةُ",
-        "translit": "al-marʾatu",
-        "gloss": "the woman (اسم كان, nominative)",
+        "surface": "الْقَهْوَةُ",
+        "translit": "al-qahwatu",
+        "gloss": "the coffee (اسم كان, nominative)",
         "gender": "feminine"
       },
       {
-        "surface": "كَبِيرَةً",
-        "translit": "kabīratan",
-        "gloss": "old (خبر كان, accusative, feminine)",
+        "surface": "لَذِيذَةً",
+        "translit": "ladhīdhatan",
+        "gloss": "delicious (خبر كان, accusative, feminine)",
         "gender": "feminine"
       }
     ],
-    "audio": "كَانَتِ الْمَرْأَةُ كَبِيرَةً",
+    "audio": "كَانَتِ الْقَهْوَةُ لَذِيذَةً",
     "level": "A2",
     "skills": [
       "reading",
@@ -2130,7 +2163,8 @@
     ],
     "prereqs": [
       "gr:kana"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-kana-1sg",
@@ -2138,9 +2172,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "kana",
-    "vowelled": "كُنْتُ فِي الْبَيْتِ",
-    "translit": "kuntu fī al-bayti",
-    "en": "I was at home.",
+    "vowelled": "كُنْتُ فِي الْمَطَارِ",
+    "translit": "kuntu fī al-maṭāri",
+    "en": "I was at the airport.",
     "words": [
       {
         "surface": "كُنْتُ",
@@ -2149,13 +2183,13 @@
         "gender": null
       },
       {
-        "surface": "فِي الْبَيْتِ",
-        "translit": "fī al-bayti",
-        "gloss": "at home (lit. \"in the house\")",
+        "surface": "فِي الْمَطَارِ",
+        "translit": "fī al-maṭāri",
+        "gloss": "at the airport",
         "gender": null
       }
     ],
-    "audio": "كُنْتُ فِي الْبَيْتِ",
+    "audio": "كُنْتُ فِي الْمَطَارِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2165,7 +2199,8 @@
     ],
     "prereqs": [
       "gr:kana"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-idafa-phrase",
@@ -2173,24 +2208,24 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "idafa",
-    "vowelled": "بَابُ الْبَيْتِ",
-    "translit": "bābu al-bayti",
-    "en": "the door of the house",
+    "vowelled": "مِفْتَاحُ السَّيَّارَةِ",
+    "translit": "miftāḥu as-sayyārati",
+    "en": "the car key",
     "words": [
       {
-        "surface": "بَابُ",
-        "translit": "bābu",
-        "gloss": "door (of — مُضَاف, no الـ or tanwīn of its own)",
+        "surface": "مِفْتَاحُ",
+        "translit": "miftāḥu",
+        "gloss": "key (of — مُضَاف, no الـ or tanwīn of its own)",
         "gender": "masculine"
       },
       {
-        "surface": "الْبَيْتِ",
-        "translit": "al-bayti",
-        "gloss": "the house (مُضَاف إِلَيْهِ — genitive, carries the phrase's definiteness)",
-        "gender": "masculine"
+        "surface": "السَّيَّارَةِ",
+        "translit": "as-sayyārati",
+        "gloss": "the car (مُضَاف إِلَيْهِ — genitive, carries the phrase's definiteness)",
+        "gender": "feminine"
       }
     ],
-    "audio": "بَابُ الْبَيْتِ",
+    "audio": "مِفْتَاحُ السَّيَّارَةِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2203,11 +2238,12 @@
     ],
     "parse": [
       {
-        "word": "الْبَيْتِ",
+        "word": "السَّيَّارَةِ",
         "role": "mudafilayhi",
         "case": "jarr"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-idafa-sentence",
@@ -2215,14 +2251,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "idafa",
-    "vowelled": "بَيْتُ الرَّجُلِ كَبِيرٌ",
-    "translit": "baytu ar-rajuli kabīrun",
-    "en": "The man's house is big.",
+    "vowelled": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
+    "translit": "maktabu ar-rajuli kabīrun",
+    "en": "The man's office is big.",
     "words": [
       {
-        "surface": "بَيْتُ",
-        "translit": "baytu",
-        "gloss": "house (of — مُضَاف, here the nominative topic of the sentence)",
+        "surface": "مَكْتَبُ",
+        "translit": "maktabu",
+        "gloss": "office (of — مُضَاف, here the nominative topic of the sentence)",
         "gender": "masculine"
       },
       {
@@ -2238,7 +2274,7 @@
         "gender": "masculine"
       }
     ],
-    "audio": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+    "audio": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2260,28 +2296,29 @@
         "role": "khabar",
         "case": "raf"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-idafa-pen-student",
+    "id": "txt:gram-idafa-doctor-phone",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "idafa",
-    "vowelled": "قَلَمُ الطَّالِبِ جَدِيدٌ",
-    "translit": "qalamu aṭ-ṭālibi jadīdun",
-    "en": "The student's pen is new.",
+    "vowelled": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
+    "translit": "hātifu aṭ-ṭabībi jadīdun",
+    "en": "The doctor's phone is new.",
     "words": [
       {
-        "surface": "قَلَمُ",
-        "translit": "qalamu",
-        "gloss": "pen (of — مُضَاف, nominative topic)",
+        "surface": "هَاتِفُ",
+        "translit": "hātifu",
+        "gloss": "phone (of — مُضَاف, nominative topic)",
         "gender": "masculine"
       },
       {
-        "surface": "الطَّالِبِ",
-        "translit": "aṭ-ṭālibi",
-        "gloss": "the student (مُضَاف إِلَيْهِ — genitive)",
+        "surface": "الطَّبِيبِ",
+        "translit": "aṭ-ṭabībi",
+        "gloss": "the doctor (مُضَاف إِلَيْهِ — genitive)",
         "gender": "masculine"
       },
       {
@@ -2291,7 +2328,7 @@
         "gender": "masculine"
       }
     ],
-    "audio": "قَلَمُ الطَّالِبِ جَدِيدٌ",
+    "audio": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2304,7 +2341,7 @@
     ],
     "parse": [
       {
-        "word": "الطَّالِبِ",
+        "word": "الطَّبِيبِ",
         "role": "mudafilayhi",
         "case": "jarr"
       },
@@ -2313,7 +2350,8 @@
         "role": "khabar",
         "case": "raf"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-ana",
@@ -2321,9 +2359,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "anā adhhabu ilā al-madrasati",
-    "en": "I go to school.",
+    "vowelled": "أَنَا أَذْهَبُ إِلَى الْعَمَلِ",
+    "translit": "anā adhhabu ilā al-ʿamali",
+    "en": "I go to work.",
     "words": [
       {
         "surface": "أَنَا",
@@ -2338,13 +2376,13 @@
         "gender": null
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "to school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "to work",
         "gender": null
       }
     ],
-    "audio": "أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ",
+    "audio": "أَنَا أَذْهَبُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2354,7 +2392,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-anta",
@@ -2362,9 +2401,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "أَنْتَ تَذْهَبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "anta tadhhabu ilā al-madrasati",
-    "en": "You (m.) go to school.",
+    "vowelled": "أَنْتَ تَذْهَبُ إِلَى الْعَمَلِ",
+    "translit": "anta tadhhabu ilā al-ʿamali",
+    "en": "You (m.) go to work.",
     "words": [
       {
         "surface": "أَنْتَ",
@@ -2379,13 +2418,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "to school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "to work",
         "gender": null
       }
     ],
-    "audio": "أَنْتَ تَذْهَبُ إِلَى الْمَدْرَسَةِ",
+    "audio": "أَنْتَ تَذْهَبُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2395,7 +2434,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-anti",
@@ -2403,9 +2443,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "أَنْتِ تَذْهَبِينَ إِلَى الْمَدْرَسَةِ",
-    "translit": "anti tadhhabīna ilā al-madrasati",
-    "en": "You (f.) go to school.",
+    "vowelled": "أَنْتِ تَذْهَبِينَ إِلَى الْعَمَلِ",
+    "translit": "anti tadhhabīna ilā al-ʿamali",
+    "en": "You (f.) go to work.",
     "words": [
       {
         "surface": "أَنْتِ",
@@ -2420,13 +2460,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "to school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "to work",
         "gender": null
       }
     ],
-    "audio": "أَنْتِ تَذْهَبِينَ إِلَى الْمَدْرَسَةِ",
+    "audio": "أَنْتِ تَذْهَبِينَ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2436,7 +2476,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-verb-nahnu",
@@ -2444,9 +2485,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "present-tense",
-    "vowelled": "نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "naḥnu nadhhabu ilā al-madrasati",
-    "en": "We go to school.",
+    "vowelled": "نَحْنُ نَذْهَبُ إِلَى الْعَمَلِ",
+    "translit": "naḥnu nadhhabu ilā al-ʿamali",
+    "en": "We go to work.",
     "words": [
       {
         "surface": "نَحْنُ",
@@ -2461,13 +2502,13 @@
         "gender": null
       },
       {
-        "surface": "إِلَى الْمَدْرَسَةِ",
-        "translit": "ilā al-madrasati",
-        "gloss": "to school",
+        "surface": "إِلَى الْعَمَلِ",
+        "translit": "ilā al-ʿamali",
+        "gloss": "to work",
         "gender": null
       }
     ],
-    "audio": "نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ",
+    "audio": "نَحْنُ نَذْهَبُ إِلَى الْعَمَلِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2477,7 +2518,8 @@
     ],
     "prereqs": [
       "gr:present-tense"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-11m",
@@ -2485,9 +2527,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
-    "translit": "ʿindī aḥada ʿashara kitāban",
-    "en": "I have eleven books.",
+    "vowelled": "عِنْدِي أَحَدَ عَشَرَ زَمِيلًا",
+    "translit": "ʿindī aḥada ʿashara zamīlan",
+    "en": "I have eleven colleagues.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2502,13 +2544,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "كِتَابًا",
-        "translit": "kitāban",
-        "gloss": "book (singular, accusative — not a plural)",
+        "surface": "زَمِيلًا",
+        "translit": "zamīlan",
+        "gloss": "colleague (singular, accusative — not a plural)",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي أَحَدَ عَشَرَ كِتَابًا",
+    "audio": "عِنْدِي أَحَدَ عَشَرَ زَمِيلًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -2518,7 +2560,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-11f",
@@ -2526,9 +2569,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي إِحْدَى عَشْرَةَ طَالِبَةً",
-    "translit": "ʿindī iḥdā ʿashrata ṭālibatan",
-    "en": "I have eleven female students.",
+    "vowelled": "عِنْدِي إِحْدَى عَشْرَةَ رِسَالَةً",
+    "translit": "ʿindī iḥdā ʿashrata risālatan",
+    "en": "I have eleven messages.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2543,13 +2586,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "طَالِبَةً",
-        "translit": "ṭālibatan",
-        "gloss": "student (singular feminine, accusative)",
+        "surface": "رِسَالَةً",
+        "translit": "risālatan",
+        "gloss": "message (singular feminine, accusative)",
         "gender": "feminine"
       }
     ],
-    "audio": "عِنْدِي إِحْدَى عَشْرَةَ طَالِبَةً",
+    "audio": "عِنْدِي إِحْدَى عَشْرَةَ رِسَالَةً",
     "level": "A2",
     "skills": [
       "reading",
@@ -2559,7 +2602,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-15m",
@@ -2567,9 +2611,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي خَمْسَةَ عَشَرَ كِتَابًا",
-    "translit": "ʿindī khamsata ʿashara kitāban",
-    "en": "I have fifteen books.",
+    "vowelled": "عِنْدِي خَمْسَةَ عَشَرَ زَمِيلًا",
+    "translit": "ʿindī khamsata ʿashara zamīlan",
+    "en": "I have fifteen colleagues.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2584,13 +2628,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "كِتَابًا",
-        "translit": "kitāban",
-        "gloss": "book (singular, accusative)",
+        "surface": "زَمِيلًا",
+        "translit": "zamīlan",
+        "gloss": "colleague (singular, accusative)",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي خَمْسَةَ عَشَرَ كِتَابًا",
+    "audio": "عِنْدِي خَمْسَةَ عَشَرَ زَمِيلًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -2600,7 +2644,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-15f",
@@ -2608,9 +2653,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي خَمْسَ عَشْرَةَ طَالِبَةً",
-    "translit": "ʿindī khamsa ʿashrata ṭālibatan",
-    "en": "I have fifteen female students.",
+    "vowelled": "عِنْدِي خَمْسَ عَشْرَةَ رِسَالَةً",
+    "translit": "ʿindī khamsa ʿashrata risālatan",
+    "en": "I have fifteen messages.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2625,13 +2670,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "طَالِبَةً",
-        "translit": "ṭālibatan",
-        "gloss": "student (singular feminine, accusative)",
+        "surface": "رِسَالَةً",
+        "translit": "risālatan",
+        "gloss": "message (singular feminine, accusative)",
         "gender": "feminine"
       }
     ],
-    "audio": "عِنْدِي خَمْسَ عَشْرَةَ طَالِبَةً",
+    "audio": "عِنْدِي خَمْسَ عَشْرَةَ رِسَالَةً",
     "level": "A2",
     "skills": [
       "reading",
@@ -2641,7 +2686,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-20",
@@ -2649,9 +2695,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي عِشْرُونَ كِتَابًا",
-    "translit": "ʿindī ʿishrūna kitāban",
-    "en": "I have twenty books.",
+    "vowelled": "عِنْدِي عِشْرُونَ زَمِيلًا",
+    "translit": "ʿindī ʿishrūna zamīlan",
+    "en": "I have twenty colleagues.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2666,13 +2712,13 @@
         "gender": null
       },
       {
-        "surface": "كِتَابًا",
-        "translit": "kitāban",
-        "gloss": "book (singular, accusative)",
+        "surface": "زَمِيلًا",
+        "translit": "zamīlan",
+        "gloss": "colleague (singular, accusative)",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي عِشْرُونَ كِتَابًا",
+    "audio": "عِنْدِي عِشْرُونَ زَمِيلًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -2685,11 +2731,12 @@
     ],
     "parse": [
       {
-        "word": "كِتَابًا",
+        "word": "زَمِيلًا",
         "role": "tamyiz",
         "case": "nasb"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-21",
@@ -2697,9 +2744,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي وَاحِدٌ وَعِشْرُونَ كِتَابًا",
-    "translit": "ʿindī wāḥidun wa-ʿishrūna kitāban",
-    "en": "I have twenty-one books.",
+    "vowelled": "عِنْدِي وَاحِدٌ وَعِشْرُونَ زَمِيلًا",
+    "translit": "ʿindī wāḥidun wa-ʿishrūna zamīlan",
+    "en": "I have twenty-one colleagues.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2714,13 +2761,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "كِتَابًا",
-        "translit": "kitāban",
-        "gloss": "book (singular, accusative)",
+        "surface": "زَمِيلًا",
+        "translit": "zamīlan",
+        "gloss": "colleague (singular, accusative)",
         "gender": "masculine"
       }
     ],
-    "audio": "عِنْدِي وَاحِدٌ وَعِشْرُونَ كِتَابًا",
+    "audio": "عِنْدِي وَاحِدٌ وَعِشْرُونَ زَمِيلًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -2730,7 +2777,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-num-100",
@@ -2738,9 +2786,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "numbers-11-99",
-    "vowelled": "عِنْدِي مِائَةُ كِتَابٍ",
-    "translit": "ʿindī miʾatu kitābin",
-    "en": "I have a hundred books.",
+    "vowelled": "عِنْدِي مِائَةُ رِسَالَةٍ",
+    "translit": "ʿindī miʾatu risālatin",
+    "en": "I have a hundred messages.",
     "words": [
       {
         "surface": "عِنْدِي",
@@ -2755,13 +2803,13 @@
         "gender": "feminine"
       },
       {
-        "surface": "كِتَابٍ",
-        "translit": "kitābin",
-        "gloss": "book (singular, genitive — not accusative)",
-        "gender": "masculine"
+        "surface": "رِسَالَةٍ",
+        "translit": "risālatin",
+        "gloss": "message (singular, genitive — not accusative)",
+        "gender": "feminine"
       }
     ],
-    "audio": "عِنْدِي مِائَةُ كِتَابٍ",
+    "audio": "عِنْدِي مِائَةُ رِسَالَةٍ",
     "level": "A2",
     "skills": [
       "reading",
@@ -2771,7 +2819,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-time-one",
@@ -3007,14 +3056,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "prices",
-    "vowelled": "هَذَا الْكِتَابُ بِعَشَرَةِ دُولَارَاتٍ",
-    "translit": "hādhā al-kitābu bi-ʿasharati dūlārātin",
-    "en": "This book is for ten dollars.",
+    "vowelled": "هَذَا الدَّوَاءُ بِعَشَرَةِ دُولَارَاتٍ",
+    "translit": "hādhā ad-dawāʾu bi-ʿasharati dūlārātin",
+    "en": "This medicine costs ten dollars.",
     "words": [
       {
-        "surface": "هَذَا الْكِتَابُ",
-        "translit": "hādhā al-kitābu",
-        "gloss": "this book",
+        "surface": "هَذَا الدَّوَاءُ",
+        "translit": "hādhā ad-dawāʾu",
+        "gloss": "this medicine",
         "gender": "masculine"
       },
       {
@@ -3030,7 +3079,7 @@
         "gender": null
       }
     ],
-    "audio": "هَذَا الْكِتَابُ بِعَشَرَةِ دُولَارَاتٍ",
+    "audio": "هَذَا الدَّوَاءُ بِعَشَرَةِ دُولَارَاتٍ",
     "level": "A2",
     "skills": [
       "reading",
@@ -3040,7 +3089,8 @@
     ],
     "prereqs": [
       "gr:counted-noun-intro"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-price-twenty",
@@ -3048,15 +3098,15 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "prices",
-    "vowelled": "هَذَا الْقَلَمُ بِعِشْرِينَ دِينَارًا",
-    "translit": "hādhā al-qalamu bi-ʿishrīna dīnāran",
-    "en": "This pen is for twenty dinars.",
+    "vowelled": "هَذِهِ التَّذْكِرَةُ بِعِشْرِينَ دِينَارًا",
+    "translit": "hādhihi at-tadhkiratu bi-ʿishrīna dīnāran",
+    "en": "This ticket costs twenty dinars.",
     "words": [
       {
-        "surface": "هَذَا الْقَلَمُ",
-        "translit": "hādhā al-qalamu",
-        "gloss": "this pen",
-        "gender": "masculine"
+        "surface": "هَذِهِ التَّذْكِرَةُ",
+        "translit": "hādhihi at-tadhkiratu",
+        "gloss": "this ticket",
+        "gender": "feminine"
       },
       {
         "surface": "بِعِشْرِينَ",
@@ -3071,7 +3121,7 @@
         "gender": null
       }
     ],
-    "audio": "هَذَا الْقَلَمُ بِعِشْرِينَ دِينَارًا",
+    "audio": "هَذِهِ التَّذْكِرَةُ بِعِشْرِينَ دِينَارًا",
     "level": "A2",
     "skills": [
       "reading",
@@ -3081,7 +3131,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-price-hundred",
@@ -3091,7 +3142,7 @@
     "concept": "prices",
     "vowelled": "هَذِهِ السَّاعَةُ بِمِائَةِ رِيَالٍ",
     "translit": "hādhihi as-sāʿatu bi-miʾati riyālin",
-    "en": "This watch is for a hundred riyals.",
+    "en": "This watch costs a hundred riyals.",
     "words": [
       {
         "surface": "هَذِهِ السَّاعَةُ",
@@ -3122,7 +3173,8 @@
     ],
     "prereqs": [
       "gr:numbers-11-99"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-date-first",
@@ -3300,30 +3352,30 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "root-pattern",
-    "vowelled": "هَذَا كِتَابٌ مِنَ الْمَكْتَبَةِ",
-    "translit": "hādhā kitābun mina al-maktabati",
-    "en": "This is a book from the library.",
+    "vowelled": "كَتَبَ رِسَالَةً فِي الْمَكْتَبِ",
+    "translit": "kataba risālatan fī al-maktabi",
+    "en": "He wrote a message in the office.",
     "words": [
       {
-        "surface": "هَذَا",
-        "translit": "hādhā",
-        "gloss": "this (masculine)",
+        "surface": "كَتَبَ",
+        "translit": "kataba",
+        "gloss": "he wrote — root ك-ت-ب",
         "gender": "masculine"
       },
       {
-        "surface": "كِتَابٌ",
-        "translit": "kitābun",
-        "gloss": "a book (predicate, indefinite) — root ك-ت-ب",
-        "gender": "masculine"
+        "surface": "رِسَالَةً",
+        "translit": "risālatan",
+        "gloss": "a message (object, accusative)",
+        "gender": "feminine"
       },
       {
-        "surface": "مِنَ الْمَكْتَبَةِ",
-        "translit": "mina al-maktabati",
-        "gloss": "from the library (مِنْ + الـ → مِنَ) — same root ك-ت-ب",
+        "surface": "فِي الْمَكْتَبِ",
+        "translit": "fī al-maktabi",
+        "gloss": "in the office (مَكْتَب, the place where writing is done) — same root ك-ت-ب",
         "gender": null
       }
     ],
-    "audio": "هَذَا كِتَابٌ مِنَ الْمَكْتَبَةِ",
+    "audio": "كَتَبَ رِسَالَةً فِي الْمَكْتَبِ",
     "level": "A2",
     "skills": [
       "reading",
@@ -3333,7 +3385,8 @@
     ],
     "prereqs": [
       "gr:root-pattern"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-root-taam",
@@ -3382,15 +3435,15 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "root-pattern",
-    "vowelled": "بَيْتُ جَدِّي جَدِيدٌ",
-    "translit": "baytu jaddī jadīdun",
-    "en": "My grandfather's house is new.",
+    "vowelled": "سَيَّارَةُ جَدِّي جَدِيدَةٌ",
+    "translit": "sayyāratu jaddī jadīdatun",
+    "en": "My grandfather's car is new.",
     "words": [
       {
-        "surface": "بَيْتُ",
-        "translit": "baytu",
-        "gloss": "house (of — مُضَاف, nominative topic)",
-        "gender": "masculine"
+        "surface": "سَيَّارَةُ",
+        "translit": "sayyāratu",
+        "gloss": "car (of — مُضَاف, nominative topic)",
+        "gender": "feminine"
       },
       {
         "surface": "جَدِّي",
@@ -3399,13 +3452,13 @@
         "gender": "masculine"
       },
       {
-        "surface": "جَدِيدٌ",
-        "translit": "jadīdun",
-        "gloss": "new (comment, indefinite) — same root ج-د-د, though unrelated in translation",
-        "gender": "masculine"
+        "surface": "جَدِيدَةٌ",
+        "translit": "jadīdatun",
+        "gloss": "new (comment, indefinite, feminine to match سَيَّارَة) — same root ج-د-د, though unrelated in translation",
+        "gender": "feminine"
       }
     ],
-    "audio": "بَيْتُ جَدِّي جَدِيدٌ",
+    "audio": "سَيَّارَةُ جَدِّي جَدِيدَةٌ",
     "level": "A2",
     "skills": [
       "reading",
@@ -3415,7 +3468,8 @@
     ],
     "prereqs": [
       "gr:root-pattern"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-root-khamis",
@@ -3470,14 +3524,14 @@
     "textType": "paragraph",
     "source": "m11",
     "concept": "narrative",
-    "vowelled": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، قَرَأَ كِتَابًا. أَخِيرًا، وَصَلَ الْقِطَارُ، وَرَجَعَ الطَّالِبُ إِلَى الْبَيْتِ. كَانَ سَعِيدًا.",
-    "translit": "awwalan, ishtarā aṭ-ṭālibu tadhkiratan. thumma sāfara bi-al-qiṭāri ilā al-madīnati. athnāʾa ar-riḥlati, qaraʾa kitāban. akhīran, waṣala al-qiṭāru, wa-rajaʿa aṭ-ṭālibu ilā al-bayti. kāna saʿīdan.",
-    "en": "First, the student bought a ticket. Then he traveled by train to the city. During the trip, he read a book. Finally, the train arrived, and the student returned home. He was happy.",
+    "vowelled": "أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، كَتَبَ رِسَالَةً إِلَى زَمِيلِهِ. أَخِيرًا، وَصَلَ الْقِطَارُ، وَذَهَبَ الْمُوَظَّفُ إِلَى الْفُنْدُقِ. كَانَ سَعِيدًا.",
+    "translit": "awwalan, ishtarā al-muwaẓẓafu tadhkiratan. thumma sāfara bi-al-qiṭāri ilā al-madīnati. athnāʾa ar-riḥlati, kataba risālatan ilā zamīlihi. akhīran, waṣala al-qiṭāru, wa-dhahaba al-muwaẓẓafu ilā al-funduqi. kāna saʿīdan.",
+    "en": "First, the employee bought a ticket. Then he traveled by train to the city. During the trip, he wrote a message to his colleague. Finally, the train arrived, and the employee went to the hotel. He was happy.",
     "sentences": [
       {
-        "ar": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً.",
-        "translit": "awwalan, ishtarā aṭ-ṭālibu tadhkiratan.",
-        "en": "First, the student bought a ticket."
+        "ar": "أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً.",
+        "translit": "awwalan, ishtarā al-muwaẓẓafu tadhkiratan.",
+        "en": "First, the employee bought a ticket."
       },
       {
         "ar": "ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ.",
@@ -3485,14 +3539,14 @@
         "en": "Then he traveled by train to the city."
       },
       {
-        "ar": "أَثْنَاءَ الرِّحْلَةِ، قَرَأَ كِتَابًا.",
-        "translit": "athnāʾa ar-riḥlati, qaraʾa kitāban.",
-        "en": "During the trip, he read a book."
+        "ar": "أَثْنَاءَ الرِّحْلَةِ، كَتَبَ رِسَالَةً إِلَى زَمِيلِهِ.",
+        "translit": "athnāʾa ar-riḥlati, kataba risālatan ilā zamīlihi.",
+        "en": "During the trip, he wrote a message to his colleague."
       },
       {
-        "ar": "أَخِيرًا، وَصَلَ الْقِطَارُ، وَرَجَعَ الطَّالِبُ إِلَى الْبَيْتِ.",
-        "translit": "akhīran, waṣala al-qiṭāru, wa-rajaʿa aṭ-ṭālibu ilā al-bayti.",
-        "en": "Finally, the train arrived, and the student returned home."
+        "ar": "أَخِيرًا، وَصَلَ الْقِطَارُ، وَذَهَبَ الْمُوَظَّفُ إِلَى الْفُنْدُقِ.",
+        "translit": "akhīran, waṣala al-qiṭāru, wa-dhahaba al-muwaẓẓafu ilā al-funduqi.",
+        "en": "Finally, the train arrived, and the employee went to the hotel."
       },
       {
         "ar": "كَانَ سَعِيدًا.",
@@ -3500,7 +3554,7 @@
         "en": "He was happy."
       }
     ],
-    "audio": "أَوَّلًا، اشْتَرَى الطَّالِبُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، قَرَأَ كِتَابًا. أَخِيرًا، وَصَلَ الْقِطَارُ، وَرَجَعَ الطَّالِبُ إِلَى الْبَيْتِ. كَانَ سَعِيدًا.",
+    "audio": "أَوَّلًا، اشْتَرَى الْمُوَظَّفُ تَذْكِرَةً. ثُمَّ سَافَرَ بِالْقِطَارِ إِلَى الْمَدِينَةِ. أَثْنَاءَ الرِّحْلَةِ، كَتَبَ رِسَالَةً إِلَى زَمِيلِهِ. أَخِيرًا، وَصَلَ الْقِطَارُ، وَذَهَبَ الْمُوَظَّفُ إِلَى الْفُنْدُقِ. كَانَ سَعِيدًا.",
     "level": "A2",
     "skills": [
       "reading",
@@ -3510,7 +3564,8 @@
     "prereqs": [
       "gr:verbal-sentence",
       "gr:kana"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-para-garden",
@@ -3611,9 +3666,9 @@
     "kind": "text",
     "textType": "dialogue",
     "source": "m20",
-    "vowelled": "عَفْوًا، أَيْنَ الْبَنْكُ؟ — الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. — هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ — لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْمَكْتَبَةِ. — شُكْرًا! — عَفْوًا!",
-    "translit": "ʿafwan, ayna al-banku? — al-banku qarībun, bijānibi al-maṭʿami. — hal huwa baʿīdun min hunā? — lā, huwa qarībun. al-banku amāma al-maktabati. — shukran! — ʿafwan!",
-    "en": "— Excuse me, where is the bank? — The bank is near, next to the restaurant. — Is it far from here? — No, it's near. The bank is in front of the library. — Thank you! — You're welcome!",
+    "vowelled": "عَفْوًا، أَيْنَ الْبَنْكُ؟ — الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. — هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ — لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْفُنْدُقِ. — شُكْرًا! — عَفْوًا!",
+    "translit": "ʿafwan, ayna al-banku? — al-banku qarībun, bijānibi al-maṭʿami. — hal huwa baʿīdun min hunā? — lā, huwa qarībun. al-banku amāma al-funduqi. — shukran! — ʿafwan!",
+    "en": "— Excuse me, where is the bank? — The bank is near, next to the restaurant. — Is it far from here? — No, it's near. The bank is in front of the hotel. — Thank you! — You're welcome!",
     "turns": [
       {
         "ar": "عَفْوًا، أَيْنَ الْبَنْكُ؟",
@@ -3631,9 +3686,9 @@
         "en": "Is it far from here?"
       },
       {
-        "ar": "لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْمَكْتَبَةِ.",
-        "translit": "lā, huwa qarībun. al-banku amāma al-maktabati.",
-        "en": "No, it's near. The bank is in front of the library."
+        "ar": "لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْفُنْدُقِ.",
+        "translit": "lā, huwa qarībun. al-banku amāma al-funduqi.",
+        "en": "No, it's near. The bank is in front of the hotel."
       },
       {
         "ar": "شُكْرًا!",
@@ -3646,7 +3701,7 @@
         "en": "You're welcome!"
       }
     ],
-    "audio": "عَفْوًا، أَيْنَ الْبَنْكُ؟ الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْمَكْتَبَةِ. شُكْرًا! عَفْوًا!",
+    "audio": "عَفْوًا، أَيْنَ الْبَنْكُ؟ الْبَنْكُ قَرِيبٌ، بِجَانِبِ الْمَطْعَمِ. هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟ لَا، هُوَ قَرِيبٌ. الْبَنْكُ أَمَامَ الْفُنْدُقِ. شُكْرًا! عَفْوًا!",
     "level": "A2",
     "skills": [
       "listening",
@@ -3655,7 +3710,8 @@
     ],
     "prereqs": [
       "gr:core-prepositions"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-dlg-permission",
@@ -6748,27 +6804,27 @@
     ]
   },
   {
-    "id": "txt:gram-poss-our-house",
+    "id": "txt:gram-poss-our-company",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "attached-possessive",
-    "vowelled": "بَيْتُنَا كَبِيرٌ",
-    "translit": "baytunā kabīrun",
-    "en": "Our house is big.",
+    "vowelled": "شَرِكَتُنَا صَغِيرَةٌ",
+    "translit": "sharikatunā ṣaghīratun",
+    "en": "Our company is small.",
     "words": [
       {
-        "surface": "بَيْتُنَا",
-        "translit": "baytunā",
-        "gloss": "our house (بَيْت + the attached pronoun ـنَا)"
+        "surface": "شَرِكَتُنَا",
+        "translit": "sharikatunā",
+        "gloss": "our company (شَرِكَة + the attached pronoun ـنَا; the ة opens into ت)"
       },
       {
-        "surface": "كَبِيرٌ",
-        "translit": "kabīrun",
-        "gloss": "big (predicate)"
+        "surface": "صَغِيرَةٌ",
+        "translit": "ṣaghīratun",
+        "gloss": "small (predicate, feminine agreement)"
       }
     ],
-    "audio": "بَيْتُنَا كَبِيرٌ",
+    "audio": "شَرِكَتُنَا صَغِيرَةٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -6777,17 +6833,18 @@
     ],
     "prereqs": [
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-poss-your-book-pl",
+    "id": "txt:gram-poss-your-hotel-pl",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "attached-possessive",
-    "vowelled": "أَيْنَ كِتَابُكُمْ؟",
-    "translit": "ayna kitābukum?",
-    "en": "Where is your book?",
+    "vowelled": "أَيْنَ فُنْدُقُكُمْ؟",
+    "translit": "ayna funduqukum?",
+    "en": "Where is your hotel?",
     "words": [
       {
         "surface": "أَيْنَ",
@@ -6795,12 +6852,12 @@
         "gloss": "where"
       },
       {
-        "surface": "كِتَابُكُمْ",
-        "translit": "kitābukum",
-        "gloss": "your book (كِتَاب + the attached pronoun ـكُمْ, plural addressee)"
+        "surface": "فُنْدُقُكُمْ",
+        "translit": "funduqukum",
+        "gloss": "your hotel (فُنْدُق + the attached pronoun ـكُمْ, plural addressee)"
       }
     ],
-    "audio": "أَيْنَ كِتَابُكُمْ؟",
+    "audio": "أَيْنَ فُنْدُقُكُمْ؟",
     "level": "A1",
     "skills": [
       "reading",
@@ -6809,30 +6866,31 @@
     ],
     "prereqs": [
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
-    "id": "txt:gram-poss-their-school",
+    "id": "txt:gram-poss-their-office",
     "kind": "text",
     "textType": "sentence",
     "source": "m11",
     "concept": "attached-possessive",
-    "vowelled": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
-    "translit": "madrasatuhum qarībatun",
-    "en": "Their school is near.",
+    "vowelled": "مَكْتَبُهُمْ قَرِيبٌ",
+    "translit": "maktabuhum qarībun",
+    "en": "Their office is near.",
     "words": [
       {
-        "surface": "مَدْرَسَتُهُمْ",
-        "translit": "madrasatuhum",
-        "gloss": "their school (مَدْرَسَة + the attached pronoun ـهُمْ)"
+        "surface": "مَكْتَبُهُمْ",
+        "translit": "maktabuhum",
+        "gloss": "their office (مَكْتَب + the attached pronoun ـهُمْ)"
       },
       {
-        "surface": "قَرِيبَةٌ",
-        "translit": "qarībatun",
-        "gloss": "near (predicate, feminine agreement)"
+        "surface": "قَرِيبٌ",
+        "translit": "qarībun",
+        "gloss": "near (predicate)"
       }
     ],
-    "audio": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
+    "audio": "مَكْتَبُهُمْ قَرِيبٌ",
     "level": "A1",
     "skills": [
       "reading",
@@ -6841,7 +6899,8 @@
     ],
     "prereqs": [
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-poss-our-car",
@@ -6865,16 +6924,16 @@
     ]
   },
   {
-    "id": "txt:gram-poss-their-teacher",
+    "id": "txt:gram-poss-their-doctor",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "attached-possessive",
     "emphasisTag": "general",
-    "vowelled": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
-    "translit": "muʿallimuhum fī l-maktabati",
-    "en": "Their teacher is in the library.",
-    "notes": "ـهُمْ (their) on مُعَلِّم. Original example sentence.",
+    "vowelled": "طَبِيبُهُمْ فِي الْمُسْتَشْفَى",
+    "translit": "ṭabībuhum fī l-mustashfā",
+    "en": "Their doctor is at the hospital.",
+    "notes": "ـهُمْ (their) on طَبِيب. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -8237,9 +8296,9 @@
     "textType": "dialogue",
     "source": "m20",
     "emphasisTag": "general",
-    "vowelled": "السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ — مَا اسْمُكَ؟ — اسْمِي سَمِيرٌ، وَأَنَا مُعَلِّمٌ. وَأَنْتَ؟ — أَنَا دَانِيَال، وَأَنَا طَالِبٌ.",
-    "translit": "as-salāmu ʿalaykum — wa-ʿalaykumu s-salāmu wa-raḥmatu llāhi — mā smuka? — ismī samīrun, wa-anā muʿallimun. wa-anta? — anā dāniyāl, wa-anā ṭālibun.",
-    "en": "— Peace be upon you. — And upon you be peace and Allah's mercy. — What is your name? — My name is Samir, and I am a teacher. And you? — I am Daniel, and I am a student.",
+    "vowelled": "السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ — مَا اسْمُكَ؟ — اسْمِي سَمِيرٌ، وَأَنَا مُهَنْدِسٌ. وَأَنْتَ؟ — أَنَا دَانِيَال، وَأَنَا طَبِيبٌ.",
+    "translit": "as-salāmu ʿalaykum — wa-ʿalaykumu s-salāmu wa-raḥmatu llāhi — mā smuka? — ismī samīrun, wa-anā muhandisun. wa-anta? — anā dāniyāl, wa-anā ṭabībun.",
+    "en": "— Peace be upon you. — And upon you be peace and Allah's mercy. — What is your name? — My name is Samir, and I am an engineer. And you? — I am Daniel, and I am a doctor.",
     "turns": [
       {
         "ar": "السَّلَامُ عَلَيْكُمْ",
@@ -8257,14 +8316,14 @@
         "en": "What is your name?"
       },
       {
-        "ar": "اسْمِي سَمِيرٌ، وَأَنَا مُعَلِّمٌ. وَأَنْتَ؟",
-        "translit": "ismī samīrun, wa-anā muʿallimun. wa-anta?",
-        "en": "My name is Samir, and I am a teacher. And you?"
+        "ar": "اسْمِي سَمِيرٌ، وَأَنَا مُهَنْدِسٌ. وَأَنْتَ؟",
+        "translit": "ismī samīrun, wa-anā muhandisun. wa-anta?",
+        "en": "My name is Samir, and I am an engineer. And you?"
       },
       {
-        "ar": "أَنَا دَانِيَال، وَأَنَا طَالِبٌ.",
-        "translit": "anā dāniyāl, wa-anā ṭālibun.",
-        "en": "I am Daniel, and I am a student."
+        "ar": "أَنَا دَانِيَال، وَأَنَا طَبِيبٌ.",
+        "translit": "anā dāniyāl, wa-anā ṭabībun.",
+        "en": "I am Daniel, and I am a doctor."
       }
     ],
     "level": "A1",
@@ -8273,7 +8332,8 @@
       "listening",
       "comprehension"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:dlg-greet-quranic",
@@ -8372,15 +8432,16 @@
     "textType": "paragraph",
     "source": "m20",
     "emphasisTag": "general",
-    "vowelled": "الطَّالِبُ يَدْخُلُ الْمَدْرَسَةَ. يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ فِي الْمَكْتَبِ. هُوَ طَالِبٌ جَدِيدٌ.",
-    "translit": "aṭ-ṭālibu yadkhulu al-madrasata. yaqraʾu ar-risālata wa-yaktubu fī al-maktabi. huwa ṭālibun jadīdun.",
-    "en": "The student enters the school. He reads the letter and writes at the desk. He is a new student.",
+    "vowelled": "الْمُوَظَّفُ يَدْخُلُ الْمَكْتَبَ. يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ عَلَى الْحَاسُوبِ. هُوَ مُوَظَّفٌ جَدِيدٌ.",
+    "translit": "al-muwaẓẓafu yadkhulu al-maktaba. yaqraʾu ar-risālata wa-yaktubu ʿalā al-ḥāsūbi. huwa muwaẓẓafun jadīdun.",
+    "en": "The employee enters the office. He reads the letter and writes on the computer. He is a new employee.",
     "level": "A2",
     "skills": [
       "reading",
       "comprehension"
     ],
-    "prereqs": []
+    "prereqs": [],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:para-quranic",
@@ -12898,16 +12959,16 @@
     ]
   },
   {
-    "id": "txt:link-book-i-read",
+    "id": "txt:link-article-i-read",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "pointing-back",
     "emphasisTag": "general",
-    "vowelled": "الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ",
-    "translit": "al-kitābu lladhī qaraʾtuhu amsi jamīlun",
-    "en": "The book I read yesterday is beautiful.",
-    "notes": "Original example sentence (M28-B15).",
+    "vowelled": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
+    "translit": "al-maqālu lladhī qaraʾtuhu amsi mufīdun",
+    "en": "The article I read yesterday is useful.",
+    "notes": "Original example sentence (M28-B15). Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13187,26 +13248,26 @@
     ]
   },
   {
-    "id": "txt:role-man-in-house",
+    "id": "txt:role-man-in-office",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mubtada-khabar",
     "emphasisTag": "both",
-    "vowelled": "فِي الْبَيْتِ رَجُلٌ",
-    "translit": "fī l-bayti rajulun",
-    "en": "There is a man in the house.",
+    "vowelled": "فِي الْمَكْتَبِ رَجُلٌ",
+    "translit": "fī l-maktabi rajulun",
+    "en": "There is a man in the office.",
     "parse": [
       {
         "word": "رَجُلٌ",
         "role": "mubtada"
       },
       {
-        "word": "فِي الْبَيْتِ",
+        "word": "فِي الْمَكْتَبِ",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The subject is indefinite, so the predicate, a phrase, comes first.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The subject is indefinite, so the predicate, a phrase, comes first. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13247,26 +13308,26 @@
     ]
   },
   {
-    "id": "txt:role-student-in-library",
+    "id": "txt:role-doctor-in-hospital",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mubtada-khabar",
     "emphasisTag": "general",
-    "vowelled": "الطَّالِبُ فِي الْمَكْتَبَةِ",
-    "translit": "aṭ-ṭālibu fī l-maktabati",
-    "en": "The student is in the library.",
+    "vowelled": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
+    "translit": "aṭ-ṭabību fī l-mustashfā",
+    "en": "The doctor is at the hospital.",
     "parse": [
       {
-        "word": "الطَّالِبُ",
+        "word": "الطَّبِيبُ",
         "role": "mubtada"
       },
       {
-        "word": "فِي الْمَكْتَبَةِ",
+        "word": "فِي الْمُسْتَشْفَى",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a phrase.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a phrase. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13277,26 +13338,26 @@
     ]
   },
   {
-    "id": "txt:role-teacher-writes-lesson",
+    "id": "txt:role-employee-writes-message",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mubtada-khabar",
     "emphasisTag": "general",
-    "vowelled": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
-    "translit": "al-muʿallimu yaktubu d-darsa",
-    "en": "The teacher is writing the lesson.",
+    "vowelled": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
+    "translit": "al-muwaẓẓafu yaktubu r-risālata",
+    "en": "The employee is writing the message.",
     "parse": [
       {
-        "word": "الْمُعَلِّمُ",
+        "word": "الْمُوَظَّفُ",
         "role": "mubtada"
       },
       {
-        "word": "الدَّرْسَ",
+        "word": "الرِّسَالَةَ",
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a whole sentence, يَكْتُبُ الدَّرْسَ, whose doer is hidden in the verb.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a whole sentence, يَكْتُبُ الدَّرْسَ, whose doer is hidden in the verb. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13307,26 +13368,26 @@
     ]
   },
   {
-    "id": "txt:role-i-am-student",
+    "id": "txt:role-i-am-engineer",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mubtada-khabar",
     "emphasisTag": "general",
-    "vowelled": "أَنَا طَالِبٌ",
-    "translit": "anā ṭālibun",
-    "en": "I am a student.",
+    "vowelled": "أَنَا مُهَنْدِسٌ",
+    "translit": "anā muhandisun",
+    "en": "I am an engineer.",
     "parse": [
       {
         "word": "أَنَا",
         "role": "mubtada"
       },
       {
-        "word": "طَالِبٌ",
+        "word": "مُهَنْدِسٌ",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A pronoun as the subject.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A pronoun as the subject. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13337,26 +13398,26 @@
     ]
   },
   {
-    "id": "txt:role-students-wrote-vso",
+    "id": "txt:role-colleagues-wrote-vso",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "fail-maful",
     "emphasisTag": "both",
-    "vowelled": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
-    "translit": "kataba ṭ-ṭullābu d-darsa",
-    "en": "The students wrote the lesson.",
+    "vowelled": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
+    "translit": "kataba z-zumalāʾu r-risālata",
+    "en": "The colleagues wrote the message.",
     "parse": [
       {
-        "word": "الطُّلَّابُ",
+        "word": "الزُّمَلَاءُ",
         "role": "fail"
       },
       {
-        "word": "الدَّرْسَ",
+        "word": "الرِّسَالَةَ",
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The verb stays singular before its plural doer.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The verb stays singular before its plural doer. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13367,26 +13428,26 @@
     ]
   },
   {
-    "id": "txt:role-students-wrote-svo",
+    "id": "txt:role-colleagues-wrote-svo",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "fail-maful",
     "emphasisTag": "both",
-    "vowelled": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
-    "translit": "aṭ-ṭullābu katabū d-darsa",
-    "en": "The students wrote the lesson.",
+    "vowelled": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
+    "translit": "az-zumalāʾu katabū r-risālata",
+    "en": "The colleagues wrote the message.",
     "parse": [
       {
-        "word": "الطُّلَّابُ",
+        "word": "الزُّمَلَاءُ",
         "role": "mubtada"
       },
       {
-        "word": "الدَّرْسَ",
+        "word": "الرِّسَالَةَ",
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Before the verb, الطُّلَّابُ is the subject of a nominal sentence; the doer is the ending ـوا.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Before the verb, الطُّلَّابُ is the subject of a nominal sentence; the doer is the ending ـوا. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13397,26 +13458,26 @@
     ]
   },
   {
-    "id": "txt:role-boy-drinks-milk",
+    "id": "txt:role-man-drinks-coffee",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "fail-maful",
     "emphasisTag": "general",
-    "vowelled": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
-    "translit": "yashrabu l-waladu l-ḥalība",
-    "en": "The boy drinks the milk.",
+    "vowelled": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
+    "translit": "yashrabu r-rajulu l-qahwata",
+    "en": "The man drinks the coffee.",
     "parse": [
       {
-        "word": "الْوَلَدُ",
+        "word": "الرَّجُلُ",
         "role": "fail"
       },
       {
-        "word": "الْحَلِيبَ",
+        "word": "الْقَهْوَةَ",
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13447,22 +13508,22 @@
     ]
   },
   {
-    "id": "txt:role-teacher-teaches-arabic",
+    "id": "txt:role-mother-teaches-arabic",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "fail-maful",
     "emphasisTag": "general",
-    "vowelled": "يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ",
-    "translit": "yuʿallimu l-muʿallimu ṭ-ṭullāba l-ʿarabiyyata",
-    "en": "The teacher teaches the students Arabic.",
+    "vowelled": "تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ",
+    "translit": "tuʿallimu l-ummu l-aṭfāla l-ʿarabiyyata",
+    "en": "The mother teaches the children Arabic.",
     "parse": [
       {
-        "word": "الْمُعَلِّمُ",
+        "word": "الْأُمُّ",
         "role": "fail"
       },
       {
-        "word": "الطُّلَّابَ",
+        "word": "الْأَطْفَالَ",
         "role": "mafulbih"
       },
       {
@@ -13470,7 +13531,7 @@
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. يُعَلِّمُ takes two objects: the person taught and what is taught.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. يُعَلِّمُ takes two objects: the person taught and what is taught. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13597,30 +13658,30 @@
     ]
   },
   {
-    "id": "txt:role-student-read-teachers-book",
+    "id": "txt:role-man-read-doctors-letter",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mabni-murab",
     "emphasisTag": "both",
-    "vowelled": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
-    "translit": "qaraʾa ṭ-ṭālibu kitāba l-muʿallimi",
-    "en": "The student read the teacher's book.",
+    "vowelled": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
+    "translit": "qaraʾa r-rajulu risālata ṭ-ṭabībi",
+    "en": "The man read the doctor's letter.",
     "parse": [
       {
-        "word": "الطَّالِبُ",
+        "word": "الرَّجُلُ",
         "role": "fail"
       },
       {
-        "word": "كِتَابَ",
+        "word": "رِسَالَةَ",
         "role": "mafulbih"
       },
       {
-        "word": "الْمُعَلِّمِ",
+        "word": "الطَّبِيبِ",
         "role": "mudafilayhi"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Every word has a role: a verb, its doer, its object, and the object's possessor.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Every word has a role: a verb, its doer, its object, and the object's possessor. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13631,18 +13692,18 @@
     ]
   },
   {
-    "id": "txt:role-boy-opened-house-door",
+    "id": "txt:role-man-opened-office-door",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "mabni-murab",
     "emphasisTag": "both",
-    "vowelled": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
-    "translit": "fataḥa l-waladu bāba l-bayti",
-    "en": "The boy opened the door of the house.",
+    "vowelled": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
+    "translit": "fataḥa r-rajulu bāba l-maktabi",
+    "en": "The man opened the door of the office.",
     "parse": [
       {
-        "word": "الْوَلَدُ",
+        "word": "الرَّجُلُ",
         "role": "fail"
       },
       {
@@ -13650,11 +13711,11 @@
         "role": "mafulbih"
       },
       {
-        "word": "الْبَيْتِ",
+        "word": "الْمَكْتَبِ",
         "role": "mudafilayhi"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. بَابَ is the object of فَتَحَ and also the first noun of an iḍāfa.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. بَابَ is the object of فَتَحَ and also the first noun of an iḍāfa. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13665,22 +13726,22 @@
     ]
   },
   {
-    "id": "txt:role-grandfathers-door-new",
+    "id": "txt:role-grandfathers-car-door",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "idafa",
     "emphasisTag": "both",
-    "vowelled": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
-    "translit": "bābu bayti jaddī jadīdun",
-    "en": "The door of my grandfather's house is new.",
+    "vowelled": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
+    "translit": "bābu sayyārati jaddī jadīdun",
+    "en": "The door of my grandfather's car is new.",
     "parse": [
       {
         "word": "بَابُ",
         "role": "mubtada"
       },
       {
-        "word": "بَيْتِ",
+        "word": "سَيَّارَةِ",
         "role": "mudafilayhi"
       },
       {
@@ -13688,7 +13749,7 @@
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A chain of three possessors: بَيْتِ, جَدِّ and the ending ـي, \"my\", each the possessor of the word before it.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A chain of three possessors: بَيْتِ, جَدِّ and the ending ـي, \"my\", each the possessor of the word before it. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13699,22 +13760,22 @@
     ]
   },
   {
-    "id": "txt:role-his-book-new",
+    "id": "txt:role-his-phone-new",
     "kind": "text",
     "textType": "sentence",
     "source": "m20",
     "concept": "idafa",
     "emphasisTag": "general",
-    "vowelled": "كِتَابُهُ جَدِيدٌ",
-    "translit": "kitābuhu jadīdun",
-    "en": "His book is new.",
+    "vowelled": "هَاتِفُهُ جَدِيدٌ",
+    "translit": "hātifuhu jadīdun",
+    "en": "His phone is new.",
     "parse": [
       {
         "word": "جَدِيدٌ",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. On a noun, the pronoun ـهُ, \"his\", is a possessor.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. On a noun, the pronoun ـهُ, \"his\", is a possessor. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -14736,11 +14797,11 @@
     "source": "m20",
     "concept": "fact-comment",
     "emphasisTag": "general",
-    "vowelled": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ.",
-    "unvowelled": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
-    "translit": "yaqraʾu kathīrun mina ṭ-ṭullābi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati.",
-    "en": "Many students today read on screens, but I think the paper book is better for study.",
-    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. The position: أَرَى أَنَّ, \"I think that\".",
+    "vowelled": "يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ.",
+    "unvowelled": "يقرأ كثير من الناس اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
+    "translit": "yaqraʾu kathīrun mina n-nāsi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati.",
+    "en": "Many people today read on screens, but I think the paper book is better for study.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. The position: أَرَى أَنَّ, \"I think that\". Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -14841,11 +14902,11 @@
     "source": "m20",
     "concept": "fact-comment",
     "emphasisTag": "general",
-    "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ طَالِبٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ.",
-    "unvowelled": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
-    "translit": "li-dhālika anṣaḥu kulla ṭālibin bi-an yadrusa min kitābin waraqiyyin.",
-    "en": "So I advise every student to study from a paper book.",
-    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. The conclusion: لِذَلِكَ.",
+    "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ قَارِئٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ.",
+    "unvowelled": "لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
+    "translit": "li-dhālika anṣaḥu kulla qāriʾin bi-an yadrusa min kitābin waraqiyyin.",
+    "en": "So I advise every reader to study from a paper book.",
+    "notes": "Original news-style text written for the course (M28-B8): no real place, person or report. The conclusion: لِذَلِكَ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16542,10 +16603,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "أَرَى أَنَّ الْمَشْيَ إِلَى الْمَدْرَسَةِ أَفْضَلُ مِنَ السَّيَّارَةِ.",
-    "translit": "arā anna l-mashya ilā l-madrasati afḍalu mina s-sayyārati",
-    "en": "I think walking to school is better than going by car.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A position: a reader could disagree with it.",
+    "vowelled": "أَرَى أَنَّ الْمَشْيَ إِلَى الْعَمَلِ أَفْضَلُ مِنَ السَّيَّارَةِ.",
+    "translit": "arā anna l-mashya ilā l-ʿamali afḍalu mina s-sayyārati.",
+    "en": "I think walking to work is better than going by car.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A position: a reader could disagree with it. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16582,10 +16643,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْبَيْتِ.",
-    "translit": "al-madrasatu qarībatun mina l-bayti",
-    "en": "The school is close to home.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A fact: it can be checked.",
+    "vowelled": "الْمَكْتَبُ قَرِيبٌ مِنَ الْبَيْتِ.",
+    "translit": "al-maktabu qarībun mina l-bayti.",
+    "en": "The office is close to home.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A fact: it can be checked. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16602,10 +16663,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "الْمَشْيُ إِلَى الْمَدْرَسَةِ.",
-    "translit": "al-mashyu ilā l-madrasati",
-    "en": "Walking to school.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A topic: it names what a paragraph is about, and says nothing about it.",
+    "vowelled": "الْمَشْيُ إِلَى الْعَمَلِ.",
+    "translit": "al-mashyu ilā l-ʿamali.",
+    "en": "Walking to work.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A topic: it names what a paragraph is about, and says nothing about it. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16722,10 +16783,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "ثَانِيًا، يَتَكَلَّمُ الطُّلَّابُ مَعَ أَصْدِقَائِهِمْ فِي الشَّارِعِ.",
-    "translit": "thāniyan, yatakallamu ṭ-ṭullābu maʿa aṣdiqāʾihim fī sh-shāriʿi",
-    "en": "Second, the students talk with their friends in the street.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A second reason, counted with ثَانِيًا.",
+    "vowelled": "ثَانِيًا، يَتَكَلَّمُ النَّاسُ مَعَ جِيرَانِهِمْ فِي الشَّارِعِ.",
+    "translit": "thāniyan, yatakallamu n-nāsu maʿa jīrānihim fī sh-shāriʿi",
+    "en": "Second, people talk with their neighbours in the street.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. A second reason, counted with ثَانِيًا. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16862,10 +16923,10 @@
     "source": "m20",
     "concept": "concession",
     "emphasisTag": "general",
-    "vowelled": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ مِنَ الْبَيْتِ.",
-    "translit": "ṣaḥīḥun anna s-sayyārata sahlatun fī l-maṭari, lākinna l-madrasata qarībatun mina l-bayti",
-    "en": "It is true that the car is handy in the rain, but the school is close to home.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. صَحِيحٌ أَنَّ grants a point; the writer's view comes after لٰكِنَّ.",
+    "vowelled": "صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ مِنَ الْبَيْتِ.",
+    "translit": "ṣaḥīḥun anna s-sayyārata afḍalu fī l-maṭari, lākinna l-maktaba qarībun mina l-bayti.",
+    "en": "It is true that the car is better in the rain, but the office is close to home.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. صَحِيحٌ أَنَّ grants a point; the writer's view comes after لٰكِنَّ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -16902,10 +16963,10 @@
     "source": "m20",
     "concept": "concession",
     "emphasisTag": "general",
-    "vowelled": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَشْيَ صَعْبٌ فِي الْمَطَرِ، غَيْرَ أَنَّ الْمَدْرَسَةَ قَرِيبَةٌ.",
-    "translit": "qad yaqūlu baʿḍuhum inna l-mashya ṣaʿbun fī l-maṭari, ghayra anna l-madrasata qarībatun",
-    "en": "Some may say that walking is hard in the rain; however, the school is close.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. The other side is reported, then answered with غَيْرَ أَنَّ.",
+    "vowelled": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَشْيَ صَعْبٌ فِي الْمَطَرِ، غَيْرَ أَنَّ الْمَكْتَبَ قَرِيبٌ.",
+    "translit": "qad yaqūlu baʿḍuhum inna l-mashya ṣaʿbun fī l-maṭari, ghayra anna l-maktaba qarībun.",
+    "en": "Some may say that walking is hard in the rain; however, the office is close.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the argument is built, not which side is right. The other side is reported, then answered with غَيْرَ أَنَّ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -17062,10 +17123,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "ثَانِيًا، يَقُولُ كَثِيرٌ مِنَ الطُّلَّابِ إِنَّهُمْ يَتَذَكَّرُونَ مَا يَقْرَؤُونَهُ فِي الْكِتَابِ أَكْثَرَ.",
-    "translit": "thāniyan, yaqūlu kathīrun mina ṭ-ṭullābi innahum yatadhakkarūna mā yaqraʾūnahu fī l-kitābi akthara",
-    "en": "Second, many students say they remember what they read in a book better.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The second reason.",
+    "vowelled": "ثَانِيًا، يَقُولُ كَثِيرٌ مِنَ الْقُرَّاءِ إِنَّهُمْ يَتَذَكَّرُونَ مَا يَقْرَؤُونَهُ فِي الْكِتَابِ أَكْثَرَ.",
+    "translit": "thāniyan, yaqūlu kathīrun mina l-qurrāʾi innahum yatadhakkarūna mā yaqraʾūnahu fī l-kitābi akthara.",
+    "en": "Second, many readers say they remember what they read in a book better.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The second reason. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -17102,10 +17163,10 @@
     "source": "m20",
     "concept": "argument-paragraph",
     "emphasisTag": "general",
-    "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ طَالِبٍ بِأَنْ يَقْرَأَ كِتَابًا وَرَقِيًّا كُلَّ أُسْبُوعٍ.",
-    "translit": "li-dhālika anṣaḥu kulla ṭālibin bi-an yaqraʾa kitāban waraqiyyan kulla usbūʿin",
-    "en": "So I advise every student to read a paper book every week.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The conclusion.",
+    "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ قَارِئٍ بِأَنْ يَقْرَأَ كِتَابًا وَرَقِيًّا كُلَّ أُسْبُوعٍ.",
+    "translit": "li-dhālika anṣaḥu kulla qāriʾin bi-an yaqraʾa kitāban waraqiyyan kulla usbūʿin.",
+    "en": "So I advise every reader to read a paper book every week.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The conclusion. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -17262,10 +17323,10 @@
     "source": "m20",
     "concept": "formal-message",
     "emphasisTag": "general",
-    "vowelled": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ.",
-    "translit": "aktubu ilaykum bi-khuṣūṣi maktabati l-madrasati",
-    "en": "I am writing to you about the school library.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The purpose.",
+    "vowelled": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ.",
+    "translit": "aktubu ilaykum bi-khuṣūṣi maktabati l-madīnati",
+    "en": "I am writing to you about the city library.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The purpose. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -17282,10 +17343,10 @@
     "source": "m20",
     "concept": "formal-message",
     "emphasisTag": "general",
-    "vowelled": "الْمُشْكِلَةُ أَنَّ بَعْضَ الطُّلَّابِ لَا يَجِدُونَ فِي الْبَيْتِ غُرْفَةً لِلدِّرَاسَةِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ بَعْدَ الدُّرُوسِ.",
-    "translit": "al-mushkilatu anna baʿḍa ṭ-ṭullābi lā yajidūna fī l-bayti ghurfatan li-d-dirāsati, li-dhālika aṭlubu minkum an taftaḥū l-maktabata baʿda d-durūsi",
-    "en": "The problem is that some students have no room at home to study in, so I ask you to open the library after lessons.",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The request and its reason, to أَنْتُمْ for respect.",
+    "vowelled": "الْمُشْكِلَةُ أَنَّ كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ يَوْمَ السَّبْتِ.",
+    "translit": "al-mushkilatu anna kathīran mina n-nāsi yaʿmalūna ḥattā l-masāʾi, li-dhālika aṭlubu minkum an taftaḥū l-maktabata yawma s-sabti",
+    "en": "The problem is that many people work until the evening, so I ask you to open the library on Saturdays.",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The request and its reason, to أَنْتُمْ for respect. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",
@@ -17322,10 +17383,10 @@
     "source": "m20",
     "concept": "formal-message",
     "emphasisTag": "general",
-    "vowelled": "سَارَةُ خَالِد، طَالِبَةٌ فِي الْمَدْرَسَةِ",
-    "translit": "sāratu khālid, ṭālibatun fī l-madrasati",
-    "en": "Sara Khalid, a student at the school",
-    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The name: the whole name, read in pause.",
+    "vowelled": "سَارَةُ خَالِد، مِنْ قُرَّاءِ الْمَكْتَبَةِ",
+    "translit": "sāratu khālid, min qurrāʾi l-maktabati",
+    "en": "Sara Khalid, one of the library's readers",
+    "notes": "Original sentence written for the course (M28-B8): an everyday topic, and the point is how the writing is built, not which side is right. The name: the whole name, read in pause. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "reading",

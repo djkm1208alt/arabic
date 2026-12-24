@@ -31,7 +31,7 @@
       "title": "Grant it, then answer it",
       "body": [
         "A fair argument gives the other side, then answers it. That is الِاسْتِدْرَاكُ: granting a point, then answering it.",
-        "صَحِيحٌ أَنَّ…، لٰكِنَّ… (\"it is true that…, but…\"): the point after صَحِيحٌ أَنَّ is granted, and the writer's own view comes after لٰكِنَّ. لٰكِنَّ takes a noun in the accusative: لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ. Before a verb, use the light لَكِنْ: لَكِنْ يَحْفَظُ فِيهَا الْأَطْفَالُ.",
+        "صَحِيحٌ أَنَّ…، لٰكِنَّ… (\"it is true that…, but…\"): the point after صَحِيحٌ أَنَّ is granted, and the writer's own view comes after لٰكِنَّ. لٰكِنَّ takes a noun in the accusative: لٰكِنَّ الْمَكْتَبَ قَرِيبٌ. Before a verb, use the light لَكِنْ: لَكِنْ يَحْفَظُ فِيهَا الْأَطْفَالُ.",
         "عَلَى الرَّغْمِ مِنْ أَنَّ…، فَإِنَّ… (\"although…, …\"): the answer opens with فَإِنَّ, and its noun is in the accusative too: عَلَى الرَّغْمِ مِنْ أَنَّ الْمَسْجِدَ بَعِيدٌ، فَإِنَّ الْأَطْفَالَ فِي الْحَلْقَةِ كُلَّ يَوْمٍ.",
         "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ…، غَيْرَ أَنَّ… (\"some may say that…; however…\") reports the other side, then answers it. غَيْرَ أَنَّ is a more formal لٰكِنَّ.",
         "Grant what is true in the other side: don't deny it. Then show why your position still stands.",
@@ -51,9 +51,9 @@
       "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself. Which part is granted, and which is the writer's view?",
       "items": [
         {
-          "arabic": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ مِنَ الْبَيْتِ.",
-          "translit": "ṣaḥīḥun anna s-sayyārata sahlatun fī l-maṭari, lākinna l-madrasata qarībatun mina l-bayti",
-          "english": "It is true that the car is handy in the rain, but the school is close to home.",
+          "arabic": "صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ مِنَ الْبَيْتِ.",
+          "translit": "ṣaḥīḥun anna s-sayyārata afḍalu fī l-maṭari, lākinna l-maktaba qarībun mina l-bayti.",
+          "english": "It is true that the car is better in the rain, but the office is close to home.",
           "emphasisTag": "general"
         },
         {
@@ -63,9 +63,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَشْيَ صَعْبٌ فِي الْمَطَرِ، غَيْرَ أَنَّ الْمَدْرَسَةَ قَرِيبَةٌ.",
-          "translit": "qad yaqūlu baʿḍuhum inna l-mashya ṣaʿbun fī l-maṭari, ghayra anna l-madrasata qarībatun",
-          "english": "Some may say that walking is hard in the rain; however, the school is close.",
+          "arabic": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَشْيَ صَعْبٌ فِي الْمَطَرِ، غَيْرَ أَنَّ الْمَكْتَبَ قَرِيبٌ.",
+          "translit": "qad yaqūlu baʿḍuhum inna l-mashya ṣaʿbun fī l-maṭari, ghayra anna l-maktaba qarībun.",
+          "english": "Some may say that walking is hard in the rain; however, the office is close.",
           "emphasisTag": "general"
         },
         {
@@ -109,16 +109,16 @@
         "variants": {
           "general": {
             "objectId": "lex:prt-35",
-            "prompt": "“It is true that the car is handy in the rain, but the school is close.” Choose the word.",
-            "before": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، ",
-            "after": " الْمَدْرَسَةَ قَرِيبَةٌ.",
+            "prompt": "“It is true that the car is better in the rain, but the office is close.” Choose the word.",
+            "before": "صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، ",
+            "after": " الْمَكْتَبَ قَرِيبٌ.",
             "options": [
               "لٰكِنَّ",
               "لَكِنْ",
               "أَنْ"
             ],
             "answer": "لٰكِنَّ",
-            "explanation": "A noun in the accusative follows, الْمَدْرَسَةَ, so it is لٰكِنَّ. The light لَكِنْ comes before a verb."
+            "explanation": "A noun in the accusative follows, الْمَكْتَبَ, so it is لٰكِنَّ. The light لَكِنْ comes before a verb."
           },
           "quranic": {
             "objectId": "lex:arg-08",
@@ -164,14 +164,14 @@
             "objectIds": [
               "gr:concession"
             ],
-            "prompt": "Someone says: “The car is handy in the rain.” Which answer grants the point, then answers it?",
+            "prompt": "Someone says: “The car is better in the rain.” Which answer grants the point, then answers it?",
             "options": [
               {
-                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ.",
+                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ.",
                 "correct": true
               },
               {
-                "label": "السَّيَّارَةُ لَيْسَتْ سَهْلَةً فِي الْمَطَرِ.",
+                "label": "السَّيَّارَةُ لَيْسَتْ أَفْضَلَ فِي الْمَطَرِ.",
                 "correct": false
               },
               {
@@ -179,8 +179,8 @@
                 "correct": false
               }
             ],
-            "explanation": "صَحِيحٌ أَنَّ… grants what is true, and لٰكِنَّ… answers it: the school is close. Saying the car isn't handy denies something true, and لَا أُوَافِقُ alone gives no answer.",
-            "audioText": "السَّيَّارَةُ لَيْسَتْ سَهْلَةً فِي الْمَطَرِ، صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ، لَا أُوَافِقُ، وَهَذَا كُلُّ شَيْءٍ"
+            "explanation": "صَحِيحٌ أَنَّ… grants what is true, and لٰكِنَّ… answers it: the office is close. Saying the car isn't better denies something true, and لَا أُوَافِقُ alone gives no answer.",
+            "audioText": "السَّيَّارَةُ لَيْسَتْ أَفْضَلَ فِي الْمَطَرِ، صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ، لَا أُوَافِقُ، وَهَذَا كُلُّ شَيْءٍ"
           },
           "quranic": {
             "objectIds": [
@@ -208,14 +208,14 @@
             "objectIds": [
               "gr:concession"
             ],
-            "prompt": "Someone says: “The car is handy in the rain.” Which answer grants the point, then answers it?",
+            "prompt": "Someone says: “The car is better in the rain.” Which answer grants the point, then answers it?",
             "options": [
               {
-                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ.",
+                "label": "صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ.",
                 "correct": true
               },
               {
-                "label": "السَّيَّارَةُ لَيْسَتْ سَهْلَةً فِي الْمَطَرِ.",
+                "label": "السَّيَّارَةُ لَيْسَتْ أَفْضَلَ فِي الْمَطَرِ.",
                 "correct": false
               },
               {
@@ -223,8 +223,8 @@
                 "correct": false
               }
             ],
-            "explanation": "صَحِيحٌ أَنَّ… grants what is true, and لٰكِنَّ… answers it: the school is close. Saying the car isn't handy denies something true, and لَا أُوَافِقُ alone gives no answer.",
-            "audioText": "السَّيَّارَةُ لَيْسَتْ سَهْلَةً فِي الْمَطَرِ، صَحِيحٌ أَنَّ السَّيَّارَةَ سَهْلَةٌ فِي الْمَطَرِ، لٰكِنَّ الْمَدْرَسَةَ قَرِيبَةٌ، لَا أُوَافِقُ، وَهَذَا كُلُّ شَيْءٍ"
+            "explanation": "صَحِيحٌ أَنَّ… grants what is true, and لٰكِنَّ… answers it: the office is close. Saying the car isn't better denies something true, and لَا أُوَافِقُ alone gives no answer.",
+            "audioText": "السَّيَّارَةُ لَيْسَتْ أَفْضَلَ فِي الْمَطَرِ، صَحِيحٌ أَنَّ السَّيَّارَةَ أَفْضَلُ فِي الْمَطَرِ، لٰكِنَّ الْمَكْتَبَ قَرِيبٌ، لَا أُوَافِقُ، وَهَذَا كُلُّ شَيْءٍ"
           }
         }
       }
@@ -247,12 +247,12 @@
         "variants": {
           "general": {
             "objectId": "gr:concession",
-            "prompt": "Build: “It is true that the car is handy, but walking is good for you.”",
+            "prompt": "Build: “It is true that the rain is heavy, but walking is good for you.”",
             "target": [
               "صَحِيحٌ",
               "أَنَّ",
-              "السَّيَّارَةَ",
-              "سَهْلَةٌ،",
+              "الْمَطَرَ",
+              "غَزِيرٌ،",
               "لٰكِنَّ",
               "الْمَشْيَ",
               "مُفِيدٌ"
@@ -275,12 +275,12 @@
           },
           "both": {
             "objectId": "gr:concession",
-            "prompt": "Build: “It is true that the car is handy, but walking is good for you.”",
+            "prompt": "Build: “It is true that the rain is heavy, but walking is good for you.”",
             "target": [
               "صَحِيحٌ",
               "أَنَّ",
-              "السَّيَّارَةَ",
-              "سَهْلَةٌ،",
+              "الْمَطَرَ",
+              "غَزِيرٌ،",
               "لٰكِنَّ",
               "الْمَشْيَ",
               "مُفِيدٌ"

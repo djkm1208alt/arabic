@@ -93,6 +93,12 @@ scope doc already exists or is expected first.
   (translation 20) for English, Hamidullah for French, al-Tafsīr
   al-Muyassar for Arabic.
 - Canonical Quran text is fetched through quran.ai, not written from memory.
+- General Arabic examples follow `general_arabic_register_and_domains.md`
+  (M28-B17): adult situations across ten domains, the school/home/football
+  cluster capped per level, natural MSA collocations, and English written to
+  be an M29 key. `tools/register-lint.js` enforces it inside
+  `npm run content:check` and `npm run qa`; a level's ratchet in
+  `tools/register-policy.json` only goes down.
 - Verses go through the same AI-check pass, which replaces the user's
   sign-off before a verse is built; there is no separate approval gate.
   The pass checks that each verse's Arabic and meaning match their source

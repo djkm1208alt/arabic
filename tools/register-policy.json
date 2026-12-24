@@ -1,0 +1,2063 @@
+{
+  "_comment": "M28-B17 — the machine-readable half of general_arabic_register_and_domains.md. Read by tools/register-lint.js (and through it by tools/build-content.js and tools/qa-harness.js). Arabic patterns are written bare (no ḥarakāt); the linter normalises alif forms (أ إ آ ٱ → ا) and ى → ي on both sides before matching. Edit this file, then run `node tools/register-lint.js --seed-table` and paste its output over the seed table in the doc (a QA check fails while they differ).",
+  "caps": {
+    "_comment": "Share of a level's unique General Arabic sentences (≥ 2 words). clusterMax: sentences with any `cliche` lemma. lemmaMax: sentences with one given cliche lemma. childishMax: sentences with a `childish` marker. Targets the doc §4 sets; the ratchet below is what blocks.",
+    "clusterMax": 0.1,
+    "clusterAspire": 0.05,
+    "lemmaMax": 0.03,
+    "childishMax": 0.02,
+    "watchLemmaMax": 0.05
+  },
+  "ratchet": {
+    "_comment": "Hard ceiling per level for the cliche-cluster share, the childish share and the hard collocation count. A level that has been rewritten sits at or under the caps; a level that has not yet been rewritten sits at its measured share on the day the policy landed, and may only go down. Lower a number when a batch lands (never raise one). `tolerance` absorbs rounding from small edits. Lowered after M28-B17 phases 1–2 (A0–A2 sit under the 5–10% band; B1/B2 at their measured share after the first B1/B2 batch).",
+    "tolerance": 0.005,
+    "levels": {
+      "A0": {
+        "cluster": 0.05,
+        "childish": 0.01,
+        "rewritten": true
+      },
+      "A1": {
+        "cluster": 0.05,
+        "childish": 0.01,
+        "rewritten": true
+      },
+      "A2": {
+        "cluster": 0.065,
+        "childish": 0.01,
+        "rewritten": true
+      },
+      "B1": {
+        "cluster": 0.247,
+        "childish": 0.012,
+        "rewritten": false
+      },
+      "B2": {
+        "cluster": 0.259,
+        "childish": 0.008,
+        "rewritten": false
+      }
+    }
+  },
+  "cliche": {
+    "_comment": "The school / home / football cluster. Each `re` is matched against a whole word after its proclitics (و ف ب ل ك ال) are stripped. `article: true` counts the form only when it carried الـ (so كتب 'he wrote' is not counted as الكتب 'the books').",
+    "lemmas": [
+      {
+        "key": "school",
+        "ar": "مَدْرَسَة",
+        "en": "school",
+        "re": "مدرس(ة|ت\\S+|ه|ي|ية|يا|ون|ين)?|مدارس\\S*"
+      },
+      {
+        "key": "student",
+        "ar": "طَالِب",
+        "en": "student",
+        "re": "طالب(ة|ت\\S+|ه|ي|ا|ان|ين|ون|ات)?|طلاب\\S*|طلبة|طلبت\\S+"
+      },
+      {
+        "key": "teacher",
+        "ar": "مُعَلِّم",
+        "en": "teacher",
+        "re": "معلم(ة|ت\\S+|ه|ي|ا|ان|ين|ون|ات|نا|ها|هم)?"
+      },
+      {
+        "key": "homework",
+        "ar": "وَاجِب",
+        "en": "homework",
+        "re": "واجب(ات|ا|ي|ه|ها|نا|ك|كم|هم)?"
+      },
+      {
+        "key": "exam",
+        "ar": "اِمْتِحَان",
+        "en": "exam",
+        "re": "امتحان(ا|ات|ي|ه|ها|نا|ك|كم|هم)?"
+      },
+      {
+        "key": "book",
+        "ar": "كِتَاب",
+        "en": "book",
+        "re": "كتاب(ا|ان|ين|ي|ه|ها|نا|ك|كم|هم)?"
+      },
+      {
+        "key": "books",
+        "ar": "كُتُب",
+        "en": "books",
+        "re": "كتب(ي|ه|ها|نا|ك|كم|هم)?",
+        "article": true
+      },
+      {
+        "key": "pen",
+        "ar": "قَلَم",
+        "en": "pen, pencil",
+        "re": "قلم(ا|ان|ي|ه|ها|ك)?|اقلام\\S*"
+      },
+      {
+        "key": "notebook",
+        "ar": "دَفْتَر",
+        "en": "notebook",
+        "re": "دفتر(ا|ي|ه|ها|ك)?|دفاتر\\S*"
+      },
+      {
+        "key": "house",
+        "ar": "بَيْت",
+        "en": "house, home",
+        "re": "بيت(ا|ان|ين|ي|ه|ها|نا|ك|كم|هم)?|بيوت\\S*|منزل(ا|ي|ه|ها|نا|ك|كم|هم|ية)?|منازل\\S*"
+      },
+      {
+        "key": "library",
+        "ar": "مَكْتَبَة",
+        "en": "library",
+        "re": "مكتب(ة|ت\\S+)|مكتبات\\S*"
+      },
+      {
+        "key": "ball",
+        "ar": "كُرَة",
+        "en": "ball, football",
+        "re": "كر(ة|ت(ه|ها|ي|نا|هم))"
+      },
+      {
+        "key": "stadium",
+        "ar": "مَلْعَب",
+        "en": "pitch, stadium",
+        "re": "ملعب(ا|ي|ه|ها)?|ملاعب\\S*"
+      },
+      {
+        "key": "match",
+        "ar": "مُبَارَاة",
+        "en": "match",
+        "re": "مبارا(ة|ت\\S*)|مباريات\\S*"
+      },
+      {
+        "key": "player",
+        "ar": "لَاعِب",
+        "en": "player",
+        "re": "لاعب(ا|ان|ين|ون|ة|و)?"
+      }
+    ]
+  },
+  "childish": {
+    "_comment": "Markers of a children's-book register in adult content: the boy / the girl as the topic, toys and sweets, playing. A warning per sentence; the level share is ratcheted like the cluster. Children may appear when the sentence is about adults' lives (a parent books a vaccination), so the AI check reads each hit in context.",
+    "markers": [
+      {
+        "key": "the-boy",
+        "re": "ولد|اولاد",
+        "article": true
+      },
+      {
+        "key": "the-girl",
+        "re": "بنت|بنات",
+        "article": true
+      },
+      {
+        "key": "play",
+        "re": "(ي|ت|ن|ا)?لعب(ت|نا|وا|ون|ان|ين)?"
+      },
+      {
+        "key": "toy",
+        "re": "لعب(ة|ت\\S*)|العاب\\S*|دمي(ة|ت\\S*)"
+      },
+      {
+        "key": "sweets",
+        "re": "حلو(ي|يات)"
+      },
+      {
+        "key": "cat",
+        "re": "قط(ة|ت\\S*)"
+      },
+      {
+        "key": "mummy",
+        "re": "ماما|بابا"
+      }
+    ]
+  },
+  "watch": {
+    "_comment": "Not cliches, but textbook defaults that crowd out everything else when over-used: warned when one of them is in more than caps.watchLemmaMax of a level.",
+    "lemmas": [
+      {
+        "key": "lesson",
+        "ar": "دَرْس",
+        "re": "درس(ا|ان|ي|ه|ها|نا|ك)?|دروس\\S*",
+        "article": true
+      },
+      {
+        "key": "weather",
+        "ar": "طَقْس",
+        "re": "طقس"
+      },
+      {
+        "key": "garden",
+        "ar": "حَدِيقَة",
+        "re": "حديق(ة|ت\\S+)|حدائق\\S*"
+      },
+      {
+        "key": "door",
+        "ar": "بَاب",
+        "re": "باب(ا|ي|ه|ها)?|ابواب\\S*"
+      },
+      {
+        "key": "big",
+        "ar": "كَبِير",
+        "re": "كبير(ة|ا|ان|ين|ون|ات)?"
+      },
+      {
+        "key": "new",
+        "ar": "جَدِيد",
+        "re": "جديد(ة|ا|ان|ين|ون|ات)?"
+      },
+      {
+        "key": "beautiful",
+        "ar": "جَمِيل",
+        "re": "جميل(ة|ا|ان|ين|ون|ات)?"
+      }
+    ]
+  },
+  "collocations": {
+    "_comment": "Unnatural MSA collocations and English calques. `re` is matched against the whole normalised sentence (bare, alif-normalised, punctuation as spaces). severity hard = a build error in General Arabic content (allow-list rule `colloc` in content/_lint-allow.json for a reviewed exception); soft = a warning the AI check must read. `bad` and `natural` are the doc's examples.",
+    "rules": [
+      {
+        "id": "C1",
+        "severity": "hard",
+        "name": "inanimate thing with a human emotion",
+        "re": "(السيار(ة|ات)|البيت|الكتاب|المدين(ة)|القهو(ة)|الشاي|الغرف(ة)|الحديق(ة)|المكتب(ة)?|الباب|القلم|الهاتف|الشارع)( ليس(ت)?)? (سعيد|سعيد(ة|ا)|حزين|حزين(ة|ا)|غاضب|غاضب(ة|ا)|فرحان)\\b",
+        "bad": "الْبَيْتُ سَعِيدٌ",
+        "natural": "الْبَيْتُ هَادِئٌ / نَحْنُ سُعَدَاءُ فِي الْبَيْتِ",
+        "why": "سَعِيد, حَزِين and غَاضِب describe people. A place is هَادِئ, مُرِيح or مُزْدَحِم."
+      },
+      {
+        "id": "C2",
+        "severity": "hard",
+        "name": "a vehicle or place that is 'easy' or 'hard'",
+        "re": "(السيار(ة|ات)|الحافل(ة)|القطار|البيت|المدين(ة)|الشارع|الطريق|الغرف(ة)|الحديق(ة)|الباب)( ليس(ت)?)? (سهل|سهل(ة|ا)|صعب|صعب(ة|ا))\\b",
+        "bad": "السَّيَّارَةُ سَهْلَةٌ فِي الْمَطَرِ",
+        "natural": "السَّيَّارَةُ أَنْسَبُ فِي الْمَطَرِ / التَّنَقُّلُ بِالسَّيَّارَةِ أَسْهَلُ فِي الْمَطَرِ",
+        "why": "سَهْل and صَعْب describe a task, not an object. Name the task (التَّنَقُّل, الْقِيَادَة, الْوُصُول) or use مُرِيح / مُنَاسِب / عَمَلِيّ."
+      },
+      {
+        "id": "C3",
+        "severity": "hard",
+        "name": "'make a mistake' with فَعَلَ / عَمِلَ",
+        "re": "\\b(فعل|عمل|يفعل|يعمل|تفعل|تعمل|نفعل|نعمل|فعلت|عملت)( \\S+)? خطا\\b",
+        "bad": "عَمِلْتُ خَطَأً",
+        "natural": "اِرْتَكَبْتُ خَطَأً / أَخْطَأْتُ",
+        "why": "English 'make a mistake' calqued. MSA says اِرْتَكَبَ خَطَأً or the verb أَخْطَأَ."
+      },
+      {
+        "id": "C4",
+        "severity": "hard",
+        "name": "'give a lecture' with أَعْطَى",
+        "re": "\\b(اعطي|يعطي|تعطي|اعطت|اعطوا)( \\S+)? (محاضر(ة)|كلم(ة)|خطاب(ا)?)\\b",
+        "bad": "أَعْطَى الْأُسْتَاذُ مُحَاضَرَةً",
+        "natural": "أَلْقَى الْأُسْتَاذُ مُحَاضَرَةً",
+        "why": "A lecture, a speech or a talk is أَلْقَى (cast), not أَعْطَى (handed over)."
+      },
+      {
+        "id": "C5",
+        "severity": "hard",
+        "name": "'pay attention' with دَفَعَ",
+        "re": "\\b(دفع|يدفع|تدفع|ادفع|ندفع|دفعت)( \\S+)? (انتباه|انتباها|الانتباه)\\b",
+        "bad": "اِدْفَعِ انْتِبَاهًا",
+        "natural": "اِنْتَبِهْ إِلَى… / أَوْلِ الْأَمْرَ اهْتِمَامًا",
+        "why": "Money is paid (دَفَعَ); attention is not. Use اِنْتَبَهَ إِلَى or أَوْلَى اهْتِمَامًا."
+      },
+      {
+        "id": "C6",
+        "severity": "hard",
+        "name": "'take place' with أَخَذَ مَكَانًا",
+        "re": "\\b(اخذ|ياخذ|تاخذ|اخذت)( \\S+)? مكانا\\b",
+        "bad": "أَخَذَ الِاجْتِمَاعُ مَكَانًا أَمْسِ",
+        "natural": "عُقِدَ الِاجْتِمَاعُ أَمْسِ / جَرَى الْحَفْلُ أَمْسِ",
+        "why": "An event is عُقِدَ (a meeting), أُقِيمَ (a ceremony) or جَرَى (anything that happens)."
+      },
+      {
+        "id": "C7",
+        "severity": "hard",
+        "name": "'catch the train' with أَمْسَكَ",
+        "re": "\\b(امسك|يمسك|تمسك|امسكت|نمسك)( \\S+)? (ال)?(قطار|حافل(ة)|طائر(ة))\\b",
+        "bad": "أَمْسَكْتُ الْقِطَارَ",
+        "natural": "لَحِقْتُ بِالْقِطَارِ / فَاتَنِي الْقِطَارُ (I missed the train)",
+        "why": "أَمْسَكَ is to hold something in the hand. A train is لَحِقَ بِـ (caught) or فَاتَ (missed)."
+      },
+      {
+        "id": "C8",
+        "severity": "hard",
+        "name": "'make friends' with صَنَعَ",
+        "re": "\\b(صنع|يصنع|تصنع|صنعت|نصنع)( \\S+)? (اصدقاء|صداق(ة|ات))\\b",
+        "bad": "صَنَعْتُ أَصْدِقَاءَ فِي الْعَمَلِ",
+        "natural": "تَعَرَّفْتُ إِلَى زُمَلَاءَ فِي الْعَمَلِ / كَوَّنْتُ صَدَاقَاتٍ",
+        "why": "Friendships are formed (كَوَّنَ) or you get to know someone (تَعَرَّفَ إِلَى)."
+      },
+      {
+        "id": "C9",
+        "severity": "hard",
+        "name": "rain that 'falls' with وَقَعَ",
+        "re": "\\b(وقع|يقع|تقع|وقعت)( ال)?(مطر|امطار)\\b|\\b(ال)?(مطر|امطار) (وقع|يقع|تقع|وقعت)\\b",
+        "bad": "يَقَعُ الْمَطَرُ",
+        "natural": "يَنْزِلُ الْمَطَرُ / تَهْطِلُ الْأَمْطَارُ",
+        "why": "Rain نَزَلَ or هَطَلَ; وَقَعَ is for an accident or a thing dropped."
+      },
+      {
+        "id": "C10",
+        "severity": "hard",
+        "name": "a temperature that is 'hot'",
+        "re": "درج(ة) الحرار(ة)( ليست)? (حار(ة)|بارد(ة))\\b",
+        "bad": "دَرَجَةُ الْحَرَارَةِ حَارَّةٌ",
+        "natural": "دَرَجَةُ الْحَرَارَةِ مُرْتَفِعَةٌ / مُنْخَفِضَةٌ",
+        "why": "A temperature is high or low (مُرْتَفِعَة / مُنْخَفِضَة); the weather is hot."
+      },
+      {
+        "id": "C11",
+        "severity": "hard",
+        "name": "'heavy traffic' with ثَقِيل",
+        "re": "(المرور|مرور|حرك(ة) المرور|السير) (ثقيل(ة)?)\\b",
+        "bad": "الْمُرُورُ ثَقِيلٌ",
+        "natural": "الطَّرِيقُ مُزْدَحِمٌ / هُنَاكَ ازْدِحَامٌ مُرُورِيٌّ",
+        "why": "Traffic is a crowd: اِزْدِحَام, or a road that is مُزْدَحِم."
+      },
+      {
+        "id": "C12",
+        "severity": "soft",
+        "name": "a person who is 'big' or 'small'",
+        "re": "(^|كان(ت)? |ان |اصبح(ت)? )(المرا(ة)|الرجل|المعلم(ة)?|الام|الاب|امي|ابي|جدي|جدتي|اخي|اختي|البنت|الولد|الطالب(ة)?|المدير(ة)?|الموظف(ة)?)( ليس(ت)?)? (كبير|كبير(ة|ا)|صغير|صغير(ة|ا))(?! في السن)( |$)",
+        "bad": "الْمَرْأَةُ كَبِيرَةٌ (meant: old)",
+        "natural": "الْمَرْأَةُ كَبِيرَةٌ فِي السِّنِّ / الْمَرْأَةُ مُسِنَّةٌ",
+        "why": "With a person, bare كَبِير reads as 'important' or, loosely, 'old'. Say كَبِير فِي السِّنِّ for age; for a child صَغِير is fine but adult content rarely needs it.",
+        "_note": "Only a person as the topic (sentence-initial, or after كان / إن / أصبح) — بَيْتُ الرَّجُلِ كَبِيرٌ describes the house."
+      },
+      {
+        "id": "C13",
+        "severity": "soft",
+        "name": "'take a photo / a decision' with أَخَذَ",
+        "re": "\\b(اخذ|ياخذ|تاخذ|اخذت|ناخذ)( \\S+)? (صور(ة)|صورا|قرار(ا)?)\\b",
+        "bad": "أَخَذَ صُورَةً / أَخَذَ قَرَارًا",
+        "natural": "اِلْتَقَطَ صُورَةً / اِتَّخَذَ قَرَارًا",
+        "why": "Common in speech and the press, but the written standard prefers اِلْتَقَطَ (a photo) and اِتَّخَذَ (a decision)."
+      },
+      {
+        "id": "C14",
+        "severity": "soft",
+        "name": "a device 'opened' or a light 'closed'",
+        "re": "\\b(فتح|يفتح|تفتح|افتح|فتحت)( ال)?(تلفاز|تلفزيون|راديو|مذياع|حاسوب)\\b|\\b(اغلق|يغلق|تغلق|اغلقت)( ال)?(ضوء|نور|مصباح)\\b",
+        "bad": "فَتَحْتُ التِّلْفَازَ / أَغْلَقْتُ الضَّوْءَ",
+        "natural": "شَغَّلْتُ التِّلْفَازَ / أَطْفَأْتُ الضَّوْءَ",
+        "why": "Spoken-Arabic calques. A device is شَغَّلَ / أَطْفَأَ (or أَغْلَقَ for an app); a light is أَطْفَأَ."
+      },
+      {
+        "id": "C15",
+        "severity": "soft",
+        "name": "a price that is 'big' or 'small'",
+        "re": "(السعر|الاسعار|سعر|اسعار)( \\S+)? (كبير|صغير|كبير(ة)|صغير(ة))\\b",
+        "bad": "السِّعْرُ كَبِيرٌ",
+        "natural": "السِّعْرُ مُرْتَفِعٌ / الْأَسْعَارُ مُنْخَفِضَةٌ",
+        "why": "Prices are high or low (مُرْتَفِع / مُنْخَفِض), or a thing is غَالٍ / رَخِيص."
+      },
+      {
+        "id": "C16",
+        "severity": "soft",
+        "name": "'strong rain'",
+        "re": "(مطر|امطار) (قوي|قوي(ة))\\b",
+        "bad": "مَطَرٌ قَوِيٌّ",
+        "natural": "أَمْطَارٌ غَزِيرَةٌ (wind is قَوِيّ: رِيَاحٌ قَوِيَّةٌ)",
+        "why": "Rain is غَزِير (heavy); قَوِيّ goes with wind."
+      }
+    ]
+  },
+  "domains": [
+    {
+      "key": "work",
+      "ar": "الْعَمَل وَالْمِهْنَة",
+      "en": "Work and careers",
+      "seed": [
+        [
+          "عَمَل",
+          "ʿamal",
+          "work, job",
+          "A1"
+        ],
+        [
+          "وَظِيفَة",
+          "waẓīfah",
+          "job, post",
+          "A2",
+          "وظائف\\S*"
+        ],
+        [
+          "مُوَظَّف",
+          "muwaẓẓaf",
+          "employee",
+          "A1"
+        ],
+        [
+          "شَرِكَة",
+          "sharikah",
+          "company",
+          "A1",
+          "شركات\\S*"
+        ],
+        [
+          "مَكْتَب",
+          "maktab",
+          "office",
+          "A1",
+          "مكاتب\\S*"
+        ],
+        [
+          "مُدِير",
+          "mudīr",
+          "manager, director",
+          "A1",
+          "مدراء|مديرو\\S*"
+        ],
+        [
+          "زَمِيل",
+          "zamīl",
+          "colleague",
+          "A1",
+          "زملاء\\S*"
+        ],
+        [
+          "اِجْتِمَاع",
+          "ijtimāʿ",
+          "meeting",
+          "A2"
+        ],
+        [
+          "دَوَام",
+          "dawām",
+          "working hours, shift",
+          "A2"
+        ],
+        [
+          "رَاتِب",
+          "rātib",
+          "salary",
+          "A2",
+          "رواتب\\S*"
+        ],
+        [
+          "مَشْرُوع",
+          "mashrūʿ",
+          "project",
+          "A2",
+          "مشاريع\\S*"
+        ],
+        [
+          "إِجَازَة",
+          "ijāzah",
+          "leave, holiday",
+          "A2"
+        ],
+        [
+          "تَقْرِير",
+          "taqrīr",
+          "report",
+          "B1",
+          "تقارير\\S*"
+        ],
+        [
+          "عَقْد",
+          "ʿaqd",
+          "contract",
+          "B1",
+          "عقود\\S*"
+        ],
+        [
+          "خِبْرَة",
+          "khibrah",
+          "experience",
+          "B1"
+        ],
+        [
+          "عَمِيل",
+          "ʿamīl",
+          "client, customer",
+          "B1",
+          "عملاء\\S*"
+        ],
+        [
+          "مُقَابَلَة عَمَل",
+          "muqābalat ʿamal",
+          "job interview",
+          "B1"
+        ],
+        [
+          "مَوْعِد نِهَائِيّ",
+          "mawʿid nihāʾī",
+          "deadline",
+          "B1"
+        ],
+        [
+          "تَرْقِيَة",
+          "tarqiyah",
+          "promotion",
+          "B2"
+        ],
+        [
+          "اِسْتَقَالَ",
+          "istaqāla",
+          "to resign",
+          "B2",
+          "(ي|ت|ن|ا)?ستقيل\\S*|استقال\\S*"
+        ]
+      ]
+    },
+    {
+      "key": "tech",
+      "ar": "التِّقْنِيَة وَالِاتِّصَال",
+      "en": "Technology and communication",
+      "seed": [
+        [
+          "هَاتِف",
+          "hātif",
+          "phone",
+          "A0",
+          "هواتف\\S*"
+        ],
+        [
+          "حَاسُوب",
+          "ḥāsūb",
+          "computer",
+          "A0"
+        ],
+        [
+          "رِسَالَة",
+          "risālah",
+          "message, letter",
+          "A2",
+          "رسائل\\S*"
+        ],
+        [
+          "شَاشَة",
+          "shāshah",
+          "screen",
+          "A2"
+        ],
+        [
+          "مَلَفّ",
+          "malaff",
+          "file",
+          "A2",
+          "ملفات\\S*"
+        ],
+        [
+          "طَابِعَة",
+          "ṭābiʿah",
+          "printer",
+          "A2"
+        ],
+        [
+          "إِنْتَرْنِت",
+          "intarnit",
+          "internet",
+          "A2",
+          "انترنيت"
+        ],
+        [
+          "بَرِيد إِلِكْتُرُونِيّ",
+          "barīd iliktrūnī",
+          "email",
+          "A2"
+        ],
+        [
+          "كَلِمَة السِّرّ",
+          "kalimat as-sirr",
+          "password",
+          "A2"
+        ],
+        [
+          "اِتَّصَلَ",
+          "ittaṣala",
+          "to call, to get in touch",
+          "A2",
+          "(ي|ت|ن|ا)?تصل\\S*|اتصال\\S*"
+        ],
+        [
+          "تَطْبِيق",
+          "taṭbīq",
+          "app, application",
+          "B1",
+          "تطبيقات\\S*"
+        ],
+        [
+          "مَوْقِع",
+          "mawqiʿ",
+          "website, site",
+          "B1",
+          "مواقع\\S*"
+        ],
+        [
+          "حِسَاب",
+          "ḥisāb",
+          "account",
+          "B1",
+          "حسابات\\S*"
+        ],
+        [
+          "شَبَكَة",
+          "shabakah",
+          "network",
+          "B1"
+        ],
+        [
+          "بَطَّارِيَّة",
+          "baṭṭāriyyah",
+          "battery",
+          "B1"
+        ],
+        [
+          "شَحَنَ",
+          "shaḥana",
+          "to charge (a battery)",
+          "B1",
+          "(ي|ت|ن|ا)?شحن\\S*"
+        ],
+        [
+          "تَحْدِيث",
+          "taḥdīth",
+          "update",
+          "B1"
+        ],
+        [
+          "حَمَّلَ",
+          "ḥammala",
+          "to download",
+          "B1",
+          "(ي|ت|ن|ا)?حمل(ت|نا|وا|ون)?|تحميل\\S*"
+        ],
+        [
+          "بَيَانَات",
+          "bayānāt",
+          "data",
+          "B2"
+        ],
+        [
+          "ذَكَاء اصْطِنَاعِيّ",
+          "dhakāʾ iṣṭināʿī",
+          "artificial intelligence",
+          "B2"
+        ]
+      ]
+    },
+    {
+      "key": "transport",
+      "ar": "النَّقْل وَالْمُوَاصَلَات",
+      "en": "Transport and getting around",
+      "seed": [
+        [
+          "قِطَار",
+          "qiṭār",
+          "train",
+          "A1",
+          "قطارات\\S*"
+        ],
+        [
+          "حَافِلَة",
+          "ḥāfilah",
+          "bus",
+          "A1",
+          "حافلات\\S*"
+        ],
+        [
+          "سَيَّارَة أُجْرَة",
+          "sayyārat ujrah",
+          "taxi",
+          "A1"
+        ],
+        [
+          "مَحَطَّة",
+          "maḥaṭṭah",
+          "station",
+          "A1",
+          "محطات\\S*"
+        ],
+        [
+          "تَذْكِرَة",
+          "tadhkirah",
+          "ticket",
+          "A1",
+          "تذاكر\\S*"
+        ],
+        [
+          "طَرِيق",
+          "ṭarīq",
+          "road, way",
+          "A1",
+          "طرق"
+        ],
+        [
+          "مِتْرُو",
+          "mitrū",
+          "metro",
+          "A2"
+        ],
+        [
+          "مَوْقِف",
+          "mawqif",
+          "stop; car park",
+          "A2",
+          "مواقف\\S*"
+        ],
+        [
+          "قِيَادَة",
+          "qiyādah",
+          "driving",
+          "A2"
+        ],
+        [
+          "تَأَخَّرَ",
+          "taʾakhkhara",
+          "to be late, delayed",
+          "A2",
+          "(ي|ت|ن|ا)?تاخر\\S*|تاخير\\S*"
+        ],
+        [
+          "غَادَرَ",
+          "ghādara",
+          "to leave, to depart",
+          "A2",
+          "(ي|ت|ن|ا)?غادر\\S*|مغادر\\S*"
+        ],
+        [
+          "رَكِبَ",
+          "rakiba",
+          "to ride, to get on",
+          "A2",
+          "(ي|ت|ن|ا)?ركب(ت|نا|وا|ون)?"
+        ],
+        [
+          "رَصِيف",
+          "raṣīf",
+          "platform; pavement",
+          "B1"
+        ],
+        [
+          "اِزْدِحَام",
+          "izdiḥām",
+          "congestion",
+          "B1",
+          "مزدحم\\S*"
+        ],
+        [
+          "رُكَّاب",
+          "rukkāb",
+          "passengers",
+          "B1",
+          "راكب\\S*"
+        ],
+        [
+          "جَدْوَل الْمَوَاعِيد",
+          "jadwal al-mawāʿīd",
+          "timetable",
+          "B1"
+        ],
+        [
+          "إِشَارَة الْمُرُور",
+          "ishārat al-murūr",
+          "traffic light",
+          "B1",
+          "مرور\\S*"
+        ],
+        [
+          "رُخْصَة قِيَادَة",
+          "rukhṣat qiyādah",
+          "driving licence",
+          "B1"
+        ],
+        [
+          "وَقُود",
+          "waqūd",
+          "fuel",
+          "B1"
+        ],
+        [
+          "رِحْلَة جَوِّيَّة",
+          "riḥlah jawwiyyah",
+          "flight",
+          "B1"
+        ]
+      ]
+    },
+    {
+      "key": "services",
+      "ar": "الْمَدِينَة وَالْخَدَمَات",
+      "en": "City services",
+      "seed": [
+        [
+          "بَنْك",
+          "bank",
+          "bank",
+          "A1",
+          "بنوك\\S*"
+        ],
+        [
+          "مُسْتَشْفَى",
+          "mustashfā",
+          "hospital",
+          "A1",
+          "مستشفيات\\S*"
+        ],
+        [
+          "صَيْدَلِيَّة",
+          "ṣaydaliyyah",
+          "pharmacy",
+          "A2",
+          "صيدلي\\S*"
+        ],
+        [
+          "مَكْتَب الْبَرِيد",
+          "maktab al-barīd",
+          "post office",
+          "A2",
+          "بريد"
+        ],
+        [
+          "شُرْطَة",
+          "shurṭah",
+          "police",
+          "A2",
+          "شرطي\\S*"
+        ],
+        [
+          "حَيّ",
+          "ḥayy",
+          "neighbourhood",
+          "A2",
+          "احياء"
+        ],
+        [
+          "كَهْرَبَاء",
+          "kahrabāʾ",
+          "electricity",
+          "A2"
+        ],
+        [
+          "فَاتُورَة",
+          "fātūrah",
+          "bill, invoice",
+          "A2",
+          "فواتير\\S*"
+        ],
+        [
+          "خِدْمَة",
+          "khidmah",
+          "service",
+          "A2",
+          "خدمات\\S*"
+        ],
+        [
+          "بَلَدِيَّة",
+          "baladiyyah",
+          "municipality, city council",
+          "B1"
+        ],
+        [
+          "مَرْكَز صِحِّيّ",
+          "markaz ṣiḥḥī",
+          "health centre",
+          "B1"
+        ],
+        [
+          "اِسْتِمَارَة",
+          "istimārah",
+          "form (to fill in)",
+          "B1"
+        ],
+        [
+          "طَلَب",
+          "ṭalab",
+          "application, request",
+          "B1",
+          "طلبات\\S*"
+        ],
+        [
+          "مُوَاطِن",
+          "muwāṭin",
+          "citizen",
+          "B1",
+          "مواطنو\\S*"
+        ],
+        [
+          "سُكَّان",
+          "sukkān",
+          "residents",
+          "B1",
+          "ساكن\\S*"
+        ],
+        [
+          "بِطَاقَة هُوِيَّة",
+          "biṭāqat huwiyyah",
+          "ID card",
+          "B1",
+          "هوي(ة|ت\\S+)"
+        ],
+        [
+          "إِصْلَاح",
+          "iṣlāḥ",
+          "repair",
+          "B1"
+        ],
+        [
+          "طَوَارِئ",
+          "ṭawāriʾ",
+          "emergency",
+          "B1"
+        ],
+        [
+          "مَاء الشُّرْب",
+          "māʾ ash-shurb",
+          "drinking water",
+          "B1"
+        ],
+        [
+          "نَقْل عَامّ",
+          "naql ʿāmm",
+          "public transport",
+          "B1"
+        ]
+      ]
+    },
+    {
+      "key": "health",
+      "ar": "الصِّحَّة",
+      "en": "Health",
+      "seed": [
+        [
+          "طَبِيب",
+          "ṭabīb",
+          "doctor",
+          "A1",
+          "اطباء\\S*"
+        ],
+        [
+          "مَرِيض",
+          "marīḍ",
+          "ill; patient",
+          "A1",
+          "مرضي|مرضى"
+        ],
+        [
+          "دَوَاء",
+          "dawāʾ",
+          "medicine",
+          "A1",
+          "ادوي(ة|ت\\S+)"
+        ],
+        [
+          "أَلَم",
+          "alam",
+          "pain",
+          "A1",
+          "الام"
+        ],
+        [
+          "نَوْم",
+          "nawm",
+          "sleep",
+          "A1"
+        ],
+        [
+          "صِحَّة",
+          "ṣiḥḥah",
+          "health",
+          "A2",
+          "صحي\\S*"
+        ],
+        [
+          "عِيَادَة",
+          "ʿiyādah",
+          "clinic",
+          "A2"
+        ],
+        [
+          "مُمَرِّض",
+          "mumarriḍ",
+          "nurse",
+          "A2"
+        ],
+        [
+          "حَرَارَة",
+          "ḥarārah",
+          "temperature, fever",
+          "A2"
+        ],
+        [
+          "صُدَاع",
+          "ṣudāʿ",
+          "headache",
+          "A2"
+        ],
+        [
+          "رِيَاضَة",
+          "riyāḍah",
+          "exercise, sport",
+          "A2",
+          "رياضي\\S*"
+        ],
+        [
+          "فَحْص",
+          "faḥṣ",
+          "examination, check-up",
+          "B1",
+          "فحوص\\S*"
+        ],
+        [
+          "وَصْفَة طِبِّيَّة",
+          "waṣfah ṭibbiyyah",
+          "prescription",
+          "B1"
+        ],
+        [
+          "عِلَاج",
+          "ʿilāj",
+          "treatment",
+          "B1"
+        ],
+        [
+          "غِذَاء",
+          "ghidhāʾ",
+          "diet, nutrition",
+          "B1"
+        ],
+        [
+          "ضَغْط الدَّم",
+          "ḍaghṭ ad-dam",
+          "blood pressure",
+          "B1"
+        ],
+        [
+          "زُكَام",
+          "zukām",
+          "a cold",
+          "B1"
+        ],
+        [
+          "تَعَافَى",
+          "taʿāfā",
+          "to recover",
+          "B2",
+          "(ي|ت|ن|ا)?تعافي\\S*"
+        ],
+        [
+          "وِقَايَة",
+          "wiqāyah",
+          "prevention",
+          "B2"
+        ],
+        [
+          "تَأْمِين صِحِّيّ",
+          "taʾmīn ṣiḥḥī",
+          "health insurance",
+          "B2"
+        ]
+      ]
+    },
+    {
+      "key": "money",
+      "ar": "الْمَال",
+      "en": "Money and shopping",
+      "seed": [
+        [
+          "مَال",
+          "māl",
+          "money",
+          "A1",
+          "اموال\\S*"
+        ],
+        [
+          "سِعْر",
+          "siʿr",
+          "price",
+          "A1",
+          "اسعار\\S*"
+        ],
+        [
+          "دَفَعَ",
+          "dafaʿa",
+          "to pay",
+          "A1",
+          "(ي|ت|ن|ا)?دفع\\S*"
+        ],
+        [
+          "غَالٍ",
+          "ghālin",
+          "expensive",
+          "A1",
+          "غالي(ة)?|غاليا"
+        ],
+        [
+          "رَخِيص",
+          "rakhīṣ",
+          "cheap",
+          "A1"
+        ],
+        [
+          "نَقْد",
+          "naqd",
+          "cash",
+          "A2",
+          "نقدا"
+        ],
+        [
+          "بِطَاقَة ائْتِمَان",
+          "biṭāqat iʾtimān",
+          "credit card",
+          "A2"
+        ],
+        [
+          "خَصْم",
+          "khaṣm",
+          "discount",
+          "A2"
+        ],
+        [
+          "إِيجَار",
+          "ījār",
+          "rent",
+          "A2"
+        ],
+        [
+          "رِيَال",
+          "riyāl",
+          "riyal",
+          "A2",
+          "ريالات|دولار\\S*|دينار\\S*|جنيه\\S*|درهم\\S*"
+        ],
+        [
+          "حِسَاب مَصْرِفِيّ",
+          "ḥisāb maṣrifī",
+          "bank account",
+          "B1",
+          "مصرف\\S*"
+        ],
+        [
+          "مِيزَانِيَّة",
+          "mīzāniyyah",
+          "budget",
+          "B1"
+        ],
+        [
+          "تَكْلِفَة",
+          "taklifah",
+          "cost",
+          "B1",
+          "تكاليف\\S*"
+        ],
+        [
+          "رُسُوم",
+          "rusūm",
+          "fees",
+          "B1"
+        ],
+        [
+          "ضَرِيبَة",
+          "ḍarībah",
+          "tax",
+          "B1",
+          "ضرائب\\S*"
+        ],
+        [
+          "قَرْض",
+          "qarḍ",
+          "loan",
+          "B1",
+          "قروض\\S*"
+        ],
+        [
+          "اِدَّخَرَ",
+          "iddakhara",
+          "to save (money)",
+          "B1",
+          "(ي|ت|ن|ا)?دخر\\S*|ادخار\\S*"
+        ],
+        [
+          "صَرَّاف آلِيّ",
+          "ṣarrāf ālī",
+          "cash machine",
+          "B1"
+        ],
+        [
+          "عُمْلَة",
+          "ʿumlah",
+          "currency",
+          "B1"
+        ],
+        [
+          "دَخْل",
+          "dakhl",
+          "income",
+          "B2"
+        ]
+      ]
+    },
+    {
+      "key": "travel",
+      "ar": "السَّفَر",
+      "en": "Travel",
+      "seed": [
+        [
+          "سَفَر",
+          "safar",
+          "travel",
+          "A1",
+          "(ي|ت|ن|ا)?سافر\\S*"
+        ],
+        [
+          "فُنْدُق",
+          "funduq",
+          "hotel",
+          "A1",
+          "فنادق\\S*"
+        ],
+        [
+          "مَطَار",
+          "maṭār",
+          "airport",
+          "A1",
+          "مطارات\\S*"
+        ],
+        [
+          "رِحْلَة",
+          "riḥlah",
+          "trip, journey",
+          "A1",
+          "رحلات\\S*"
+        ],
+        [
+          "بَلَد",
+          "balad",
+          "country",
+          "A1",
+          "بلاد|بلدان\\S*"
+        ],
+        [
+          "طَائِرَة",
+          "ṭāʾirah",
+          "plane",
+          "A1",
+          "طائرات\\S*"
+        ],
+        [
+          "حَجَزَ",
+          "ḥajaza",
+          "to book, to reserve",
+          "A2",
+          "(ي|ت|ن|ا)?حجز\\S*"
+        ],
+        [
+          "جَوَاز سَفَر",
+          "jawāz safar",
+          "passport",
+          "A2"
+        ],
+        [
+          "حَقِيبَة سَفَر",
+          "ḥaqībat safar",
+          "suitcase",
+          "A2"
+        ],
+        [
+          "سَائِح",
+          "sāʾiḥ",
+          "tourist",
+          "A2",
+          "سياح\\S*|سياحي\\S*"
+        ],
+        [
+          "خَرِيطَة",
+          "kharīṭah",
+          "map",
+          "A2"
+        ],
+        [
+          "مُتْحَف",
+          "mutḥaf",
+          "museum",
+          "A2",
+          "متاحف\\S*"
+        ],
+        [
+          "عَاصِمَة",
+          "ʿāṣimah",
+          "capital (city)",
+          "A2"
+        ],
+        [
+          "تَأْشِيرَة",
+          "taʾshīrah",
+          "visa",
+          "B1"
+        ],
+        [
+          "جَمَارِك",
+          "jamārik",
+          "customs",
+          "B1"
+        ],
+        [
+          "وُصُول",
+          "wuṣūl",
+          "arrival",
+          "B1"
+        ],
+        [
+          "أَقْلَعَ",
+          "aqlaʿa",
+          "to take off",
+          "B1",
+          "(ي|ت)قلع\\S*|اقلع\\S*"
+        ],
+        [
+          "مُرْشِد سِيَاحِيّ",
+          "murshid siyāḥī",
+          "tour guide",
+          "B1"
+        ],
+        [
+          "إِقَامَة",
+          "iqāmah",
+          "stay; residence",
+          "B1"
+        ],
+        [
+          "حَدُود",
+          "ḥudūd",
+          "border(s)",
+          "B2"
+        ]
+      ]
+    },
+    {
+      "key": "environment",
+      "ar": "الْبِيئَة وَالطَّقْس",
+      "en": "Environment and weather",
+      "seed": [
+        [
+          "طَقْس",
+          "ṭaqs",
+          "weather",
+          "A1"
+        ],
+        [
+          "مَطَر",
+          "maṭar",
+          "rain",
+          "A1",
+          "امطار\\S*"
+        ],
+        [
+          "رِيح",
+          "rīḥ",
+          "wind",
+          "A1",
+          "رياح"
+        ],
+        [
+          "هَوَاء",
+          "hawāʾ",
+          "air",
+          "A2"
+        ],
+        [
+          "شَجَرَة",
+          "shajarah",
+          "tree",
+          "A2",
+          "اشجار\\S*"
+        ],
+        [
+          "نَهْر",
+          "nahr",
+          "river",
+          "A2",
+          "انهار\\S*"
+        ],
+        [
+          "دَرَجَة الْحَرَارَة",
+          "darajat al-ḥarārah",
+          "temperature",
+          "A2"
+        ],
+        [
+          "بِيئَة",
+          "bīʾah",
+          "environment",
+          "B1",
+          "بيئي\\S*"
+        ],
+        [
+          "مُنَاخ",
+          "munākh",
+          "climate",
+          "B1"
+        ],
+        [
+          "تَلَوُّث",
+          "talawwuth",
+          "pollution",
+          "B1",
+          "ملوث\\S*"
+        ],
+        [
+          "نُفَايَات",
+          "nufāyāt",
+          "waste, rubbish",
+          "B1"
+        ],
+        [
+          "إِعَادَة التَّدْوِير",
+          "iʿādat at-tadwīr",
+          "recycling",
+          "B1",
+          "تدوير"
+        ],
+        [
+          "طَاقَة",
+          "ṭāqah",
+          "energy",
+          "B1"
+        ],
+        [
+          "مِيَاه",
+          "miyāh",
+          "water (supply)",
+          "B1"
+        ],
+        [
+          "حِمَايَة",
+          "ḥimāyah",
+          "protection",
+          "B1"
+        ],
+        [
+          "غَابَة",
+          "ghābah",
+          "forest",
+          "B1",
+          "غابات\\S*"
+        ],
+        [
+          "جَفَاف",
+          "jafāf",
+          "drought",
+          "B2"
+        ],
+        [
+          "فَيَضَان",
+          "fayaḍān",
+          "flood",
+          "B2",
+          "فيضانات\\S*|سيول"
+        ],
+        [
+          "اِسْتِهْلَاك",
+          "istihlāk",
+          "consumption",
+          "B2"
+        ],
+        [
+          "حَرَارَة مُرْتَفِعَة",
+          "ḥarārah murtafiʿah",
+          "high temperatures",
+          "B1",
+          "مرتفع\\S*|منخفض\\S*"
+        ]
+      ]
+    },
+    {
+      "key": "civic",
+      "ar": "الْإِعْلَام وَالشَّأْن الْعَامّ",
+      "en": "Media and civic life",
+      "seed": [
+        [
+          "خَبَر",
+          "khabar",
+          "news item",
+          "A2",
+          "اخبار\\S*"
+        ],
+        [
+          "صَحِيفَة",
+          "ṣaḥīfah",
+          "newspaper",
+          "A2",
+          "صحف\\S*|جريد(ة|ت\\S+)"
+        ],
+        [
+          "تِلْفَاز",
+          "tilfāz",
+          "television",
+          "A2",
+          "تلفزيون\\S*"
+        ],
+        [
+          "رَأْي",
+          "raʾy",
+          "opinion",
+          "A2",
+          "اراء\\S*"
+        ],
+        [
+          "مَقَال",
+          "maqāl",
+          "article",
+          "B1",
+          "مقال(ة|ات)\\S*"
+        ],
+        [
+          "إِذَاعَة",
+          "idhāʿah",
+          "radio, broadcasting",
+          "B1",
+          "راديو|مذياع"
+        ],
+        [
+          "حُكُومَة",
+          "ḥukūmah",
+          "government",
+          "B1",
+          "حكومي\\S*"
+        ],
+        [
+          "وِزَارَة",
+          "wizārah",
+          "ministry",
+          "B1",
+          "وزير\\S*|وزراء"
+        ],
+        [
+          "قَانُون",
+          "qānūn",
+          "law",
+          "B1",
+          "قوانين\\S*"
+        ],
+        [
+          "قَرَار",
+          "qarār",
+          "decision",
+          "B1",
+          "قرارات\\S*"
+        ],
+        [
+          "أَعْلَنَ",
+          "aʿlana",
+          "to announce",
+          "B1",
+          "(ي|ت|ن|ا)?علن\\S*|اعلان\\S*"
+        ],
+        [
+          "مُجْتَمَع",
+          "mujtamaʿ",
+          "society, community",
+          "B1"
+        ],
+        [
+          "مَسْؤُول",
+          "masʾūl",
+          "official; responsible",
+          "B1",
+          "مسؤول\\S*"
+        ],
+        [
+          "تَطَوُّع",
+          "taṭawwuʿ",
+          "volunteering",
+          "B1",
+          "متطوع\\S*|تطوع\\S*"
+        ],
+        [
+          "حَقّ",
+          "ḥaqq",
+          "right",
+          "B1",
+          "حقوق\\S*"
+        ],
+        [
+          "مُرَاسِل",
+          "murāsil",
+          "correspondent",
+          "B2"
+        ],
+        [
+          "بَيَان",
+          "bayān",
+          "statement",
+          "B2"
+        ],
+        [
+          "اِنْتِخَابَات",
+          "intikhābāt",
+          "elections",
+          "B2",
+          "انتخاب\\S*"
+        ],
+        [
+          "مُؤْتَمَر صَحَفِيّ",
+          "muʾtamar ṣaḥafī",
+          "press conference",
+          "B2",
+          "مؤتمر\\S*"
+        ],
+        [
+          "اِسْتِطْلَاع رَأْي",
+          "istiṭlāʿ raʾy",
+          "opinion poll",
+          "B2"
+        ]
+      ]
+    },
+    {
+      "key": "culture",
+      "ar": "الثَّقَافَة وَالتَّعَلُّم الذَّاتِيّ",
+      "en": "Culture and self-learning",
+      "seed": [
+        [
+          "لُغَة",
+          "lughah",
+          "language",
+          "A1",
+          "لغات\\S*"
+        ],
+        [
+          "تَعَلَّمَ",
+          "taʿallama",
+          "to learn",
+          "A2",
+          "(ي|ت|ن|ا)?تعلم\\S*|تعلم\\S*"
+        ],
+        [
+          "فِيلْم",
+          "film",
+          "film",
+          "A2",
+          "افلام\\S*|فيلم\\S*"
+        ],
+        [
+          "مُوسِيقَى",
+          "mūsīqā",
+          "music",
+          "A2",
+          "موسيقي\\S*"
+        ],
+        [
+          "تَارِيخ",
+          "tārīkh",
+          "history",
+          "A2",
+          "تاريخي\\S*"
+        ],
+        [
+          "فَنّ",
+          "fann",
+          "art",
+          "A2",
+          "فنون\\S*|فني\\S*"
+        ],
+        [
+          "قَامُوس",
+          "qāmūs",
+          "dictionary",
+          "A2"
+        ],
+        [
+          "هِوَايَة",
+          "hiwāyah",
+          "hobby",
+          "A2",
+          "هوايات\\S*"
+        ],
+        [
+          "ثَقَافَة",
+          "thaqāfah",
+          "culture",
+          "B1",
+          "ثقافي\\S*"
+        ],
+        [
+          "دَوْرَة",
+          "dawrah",
+          "course",
+          "B1",
+          "دورات\\S*"
+        ],
+        [
+          "مُحَاضَرَة",
+          "muḥāḍarah",
+          "lecture, talk",
+          "B1",
+          "محاضرات\\S*"
+        ],
+        [
+          "رِوَايَة",
+          "riwāyah",
+          "novel",
+          "B1",
+          "روايات\\S*"
+        ],
+        [
+          "مَعْرِض",
+          "maʿriḍ",
+          "exhibition, fair",
+          "B1",
+          "معارض\\S*"
+        ],
+        [
+          "مَسْرَح",
+          "masraḥ",
+          "theatre",
+          "B1",
+          "مسرحي\\S*"
+        ],
+        [
+          "مَهَارَة",
+          "mahārah",
+          "skill",
+          "B1",
+          "مهارات\\S*"
+        ],
+        [
+          "تَرْجَمَة",
+          "tarjamah",
+          "translation",
+          "B1",
+          "(ي|ت|ن|ا)?ترجم\\S*"
+        ],
+        [
+          "تَدَرَّبَ",
+          "tadarraba",
+          "to practise, to train",
+          "B1",
+          "(ي|ت|ن|ا)?تدرب\\S*|تدريب\\S*"
+        ],
+        [
+          "مِهْرَجَان",
+          "mihrajān",
+          "festival",
+          "B1"
+        ],
+        [
+          "حَلْقَة",
+          "ḥalqah",
+          "episode; study circle",
+          "B1"
+        ],
+        [
+          "تُرَاث",
+          "turāth",
+          "heritage",
+          "B2"
+        ]
+      ]
+    }
+  ],
+  "collocationSeed": [
+    [
+      "work",
+      "عَقَدَ اجْتِمَاعًا",
+      "to hold a meeting",
+      "B1"
+    ],
+    [
+      "work",
+      "قَدَّمَ طَلَبَ عَمَلٍ",
+      "to apply for a job",
+      "B1"
+    ],
+    [
+      "work",
+      "يَعْمَلُ عَنْ بُعْدٍ",
+      "to work remotely",
+      "B1"
+    ],
+    [
+      "work",
+      "أَنْهَى الْمَشْرُوعَ فِي مَوْعِدِهِ",
+      "to finish the project on time",
+      "B1"
+    ],
+    [
+      "work",
+      "حَصَلَ عَلَى تَرْقِيَةٍ",
+      "to get a promotion",
+      "B2"
+    ],
+    [
+      "tech",
+      "أَرْسَلَ رِسَالَةً إِلِكْتُرُونِيَّةً",
+      "to send an email",
+      "A2"
+    ],
+    [
+      "tech",
+      "شَحَنَ الْهَاتِفَ",
+      "to charge the phone",
+      "B1"
+    ],
+    [
+      "tech",
+      "غَيَّرَ كَلِمَةَ السِّرِّ",
+      "to change the password",
+      "B1"
+    ],
+    [
+      "tech",
+      "حَمَّلَ تَطْبِيقًا",
+      "to download an app",
+      "B1"
+    ],
+    [
+      "tech",
+      "اِنْقَطَعَ الْإِنْتَرْنِتُ",
+      "the internet went down",
+      "B1"
+    ],
+    [
+      "transport",
+      "رَكِبَ الْحَافِلَةَ",
+      "to take the bus",
+      "A2"
+    ],
+    [
+      "transport",
+      "تَأَخَّرَ الْقِطَارُ",
+      "the train was late",
+      "A2"
+    ],
+    [
+      "transport",
+      "نَزَلَ فِي الْمَحَطَّةِ الْقَادِمَةِ",
+      "to get off at the next station",
+      "A2"
+    ],
+    [
+      "transport",
+      "فَاتَهُ الْقِطَارُ",
+      "he missed the train",
+      "B1"
+    ],
+    [
+      "transport",
+      "الطَّرِيقُ مُزْدَحِمٌ",
+      "the road is busy",
+      "B1"
+    ],
+    [
+      "services",
+      "دَفَعَ الْفَاتُورَةَ",
+      "to pay the bill",
+      "A2"
+    ],
+    [
+      "services",
+      "مَلَأَ الِاسْتِمَارَةَ",
+      "to fill in the form",
+      "B1"
+    ],
+    [
+      "services",
+      "قَدَّمَ طَلَبًا إِلَى الْبَلَدِيَّةِ",
+      "to submit a request to the city council",
+      "B1"
+    ],
+    [
+      "services",
+      "اِنْقَطَعَتِ الْكَهْرَبَاءُ",
+      "the power went out",
+      "B1"
+    ],
+    [
+      "services",
+      "جَدَّدَ جَوَازَ السَّفَرِ",
+      "to renew a passport",
+      "B1"
+    ],
+    [
+      "health",
+      "حَجَزَ مَوْعِدًا عِنْدَ الطَّبِيبِ",
+      "to book a doctor's appointment",
+      "A2"
+    ],
+    [
+      "health",
+      "أَشْعُرُ بِصُدَاعٍ",
+      "I have a headache",
+      "A2"
+    ],
+    [
+      "health",
+      "تَنَاوَلَ الدَّوَاءَ",
+      "to take medicine",
+      "B1"
+    ],
+    [
+      "health",
+      "أُصِيبَ بِالزُّكَامِ",
+      "to catch a cold",
+      "B1"
+    ],
+    [
+      "health",
+      "أَجْرَى فَحْصًا",
+      "to have a check-up",
+      "B1"
+    ],
+    [
+      "money",
+      "دَفَعَ نَقْدًا",
+      "to pay in cash",
+      "A2"
+    ],
+    [
+      "money",
+      "دَفَعَ بِالْبِطَاقَةِ",
+      "to pay by card",
+      "A2"
+    ],
+    [
+      "money",
+      "اِرْتَفَعَتِ الْأَسْعَارُ",
+      "prices went up",
+      "B1"
+    ],
+    [
+      "money",
+      "سَحَبَ مَالًا مِنَ الصَّرَّافِ",
+      "to withdraw money from the cash machine",
+      "B1"
+    ],
+    [
+      "money",
+      "اِدَّخَرَ جُزْءًا مِنْ رَاتِبِهِ",
+      "to save part of one's salary",
+      "B1"
+    ],
+    [
+      "travel",
+      "حَجَزَ غُرْفَةً فِي فُنْدُقٍ",
+      "to book a hotel room",
+      "A2"
+    ],
+    [
+      "travel",
+      "أَقْلَعَتِ الطَّائِرَةُ",
+      "the plane took off",
+      "B1"
+    ],
+    [
+      "travel",
+      "هَبَطَتِ الطَّائِرَةُ",
+      "the plane landed",
+      "B1"
+    ],
+    [
+      "travel",
+      "حَصَلَ عَلَى تَأْشِيرَةٍ",
+      "to get a visa",
+      "B1"
+    ],
+    [
+      "travel",
+      "مَرَّ بِالْجَمَارِكِ",
+      "to go through customs",
+      "B1"
+    ],
+    [
+      "environment",
+      "اِرْتَفَعَتْ دَرَجَةُ الْحَرَارَةِ",
+      "the temperature rose",
+      "A2"
+    ],
+    [
+      "environment",
+      "هَطَلَتِ الْأَمْطَارُ",
+      "rain fell",
+      "B1"
+    ],
+    [
+      "environment",
+      "فَرَزَ النُّفَايَاتِ",
+      "to sort the rubbish",
+      "B1"
+    ],
+    [
+      "environment",
+      "حَافَظَ عَلَى الْبِيئَةِ",
+      "to look after the environment",
+      "B1"
+    ],
+    [
+      "environment",
+      "وَفَّرَ الطَّاقَةَ",
+      "to save energy",
+      "B2"
+    ],
+    [
+      "civic",
+      "نَشَرَتِ الصَّحِيفَةُ مَقَالًا",
+      "the newspaper published an article",
+      "B1"
+    ],
+    [
+      "civic",
+      "أَعْلَنَتِ الْوِزَارَةُ",
+      "the ministry announced",
+      "B1"
+    ],
+    [
+      "civic",
+      "أَبْدَى رَأْيَهُ",
+      "to give one's opinion",
+      "B2"
+    ],
+    [
+      "civic",
+      "عَقَدَ مُؤْتَمَرًا صَحَفِيًّا",
+      "to hold a press conference",
+      "B2"
+    ],
+    [
+      "civic",
+      "أَدْلَى بِصَوْتِهِ",
+      "to cast one's vote",
+      "B2"
+    ],
+    [
+      "culture",
+      "تَعَلَّمَ لُغَةً جَدِيدَةً",
+      "to learn a new language",
+      "A2"
+    ],
+    [
+      "culture",
+      "اِلْتَحَقَ بِدَوْرَةٍ",
+      "to enrol in a course",
+      "B1"
+    ],
+    [
+      "culture",
+      "حَضَرَ مُحَاضَرَةً",
+      "to attend a talk",
+      "B1"
+    ],
+    [
+      "culture",
+      "أَلْقَى مُحَاضَرَةً",
+      "to give a talk",
+      "B1"
+    ],
+    [
+      "culture",
+      "زَارَ مَعْرِضَ الْكِتَابِ",
+      "to visit the book fair",
+      "B1"
+    ]
+  ],
+  "rotation": {
+    "_comment": "Topic-concentration thresholds. A lesson is measured only when it has at least lessonMinSentences General sentences of 3+ words; a unit when it has at least unitMinSentences.",
+    "lessonMinSentences": 8,
+    "lessonMaxOneDomain": 0.5,
+    "lessonMinDomains": 2,
+    "unitMinSentences": 24,
+    "unitMinDomains": 4,
+    "templateMinRepeats": 5
+  }
+}

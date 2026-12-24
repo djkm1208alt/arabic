@@ -18,7 +18,7 @@
     "txt:gram-past-1sg",
     "txt:gram-idafa-phrase",
     "txt:gram-idafa-sentence",
-    "txt:gram-idafa-pen-student",
+    "txt:gram-idafa-doctor-phone",
     "txt:quran-ikhlas-1-4",
     "txt:quran-buruj-21-22",
     "txt:quran-raad-28-masdar",
@@ -35,7 +35,7 @@
       "title": "Five roles you already use, now with names",
       "body": [
         "Since A1 you've built sentences like الْأَبُ سَعِيدٌ, \"the father is happy\", without naming their two halves. الْأَبُ is the subject (مُبْتَدَأ, mubtadaʾ): what the sentence is about. سَعِيدٌ is the predicate (خَبَر, khabar): what is said about it.",
-        "A2 added verb-first sentences and iḍāfa. In ذَهَبَ الرَّجُلُ, \"the man went\", الرَّجُلُ is the doer (فَاعِل, fāʿil): who does the verb. In قَرَأْتُ الْكِتَابَ, \"I read the book\", الْكِتَابَ is the object (مَفْعُول بِهِ, mafʿūl bih): what the verb is done to. In بَابُ الْبَيْتِ, \"the door of the house\", الْبَيْتِ is the possessor (مُضَاف إِلَيْهِ, muḍāf ilayhi): the second noun of an iḍāfa.",
+        "A2 added verb-first sentences and iḍāfa. In ذَهَبَ الرَّجُلُ, \"the man went\", الرَّجُلُ is the doer (فَاعِل, fāʿil): who does the verb. In قَرَأْتُ الرِّسَالَةَ, \"I read the message\", الرِّسَالَةَ is the object (مَفْعُول بِهِ, mafʿūl bih): what the verb is done to. In مِفْتَاحُ السَّيَّارَةِ, \"the car key\", السَّيَّارَةِ is the possessor (مُضَاف إِلَيْهِ, muḍāf ilayhi): the second noun of an iḍāfa.",
         "English calls both the مُبْتَدَأ and the فَاعِل a \"subject\". Arabic keeps them apart: a مُبْتَدَأ starts a nominal sentence, and a فَاعِل comes after its verb. That's why every tile gives the Arabic name too.",
         "Nothing here is new about how Arabic works: you've been building these roles correctly all along. Naming the ending each role takes (رَفْع, نَصْب, جَرّ) is B2's job."
       ],
@@ -73,21 +73,21 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
-          "translit": "dhahaba ar-rajulu ilā al-madrasati",
-          "english": "The man went to school.",
+          "arabic": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
+          "translit": "dhahaba ar-rajulu ilā al-ʿamali",
+          "english": "The man went to work.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "بَيْتُ الرَّجُلِ كَبِيرٌ",
-          "translit": "baytu ar-rajuli kabīrun",
-          "english": "The man's house is big.",
+          "arabic": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
+          "translit": "maktabu ar-rajuli kabīrun",
+          "english": "The man's office is big.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "قَلَمُ الطَّالِبِ جَدِيدٌ",
-          "translit": "qalamu aṭ-ṭālibi jadīdun",
-          "english": "The student's pen is new.",
+          "arabic": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
+          "translit": "hātifu aṭ-ṭabībi jadīdun",
+          "english": "The doctor's phone is new.",
           "emphasisTag": "both"
         },
         {
@@ -97,15 +97,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَنَا قَرَأْتُ الْكِتَابَ",
-          "translit": "anā qaraʾtu al-kitāba",
-          "english": "I read the book.",
+          "arabic": "أَنَا قَرَأْتُ الرِّسَالَةَ",
+          "translit": "anā qaraʾtu ar-risālata",
+          "english": "I read the message.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "بَابُ الْبَيْتِ",
-          "translit": "bābu al-bayti",
-          "english": "the door of the house",
+          "arabic": "مِفْتَاحُ السَّيَّارَةِ",
+          "translit": "miftāḥu as-sayyārati",
+          "english": "the car key",
           "emphasisTag": "general"
         },
         {
@@ -547,8 +547,8 @@
             "objectIds": [
               "txt:gram-past-vso"
             ],
-            "sentenceHtml": "ذَهَبَ <mark class=\"label-target\">الرَّجُلُ</mark> إِلَى الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "ذَهَبَ <mark class=\"label-target\">الرَّجُلُ</mark> إِلَى الْعَمَلِ",
+            "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
             "options": [
               {
                 "key": "mubtada",
@@ -629,8 +629,8 @@
             "objectIds": [
               "txt:gram-past-vso"
             ],
-            "sentenceHtml": "ذَهَبَ <mark class=\"label-target\">الرَّجُلُ</mark> إِلَى الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "ذَهَبَ <mark class=\"label-target\">الرَّجُلُ</mark> إِلَى الْعَمَلِ",
+            "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
             "options": [
               {
                 "key": "mubtada",
@@ -723,8 +723,8 @@
             "objectIds": [
               "txt:gram-past-1sg"
             ],
-            "sentenceHtml": "أَنَا قَرَأْتُ <mark class=\"label-target\">الْكِتَابَ</mark>",
-            "audioText": "أَنَا قَرَأْتُ الْكِتَابَ",
+            "sentenceHtml": "أَنَا قَرَأْتُ <mark class=\"label-target\">الرِّسَالَةَ</mark>",
+            "audioText": "أَنَا قَرَأْتُ الرِّسَالَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -899,8 +899,8 @@
             "objectIds": [
               "txt:gram-idafa-phrase"
             ],
-            "sentenceHtml": "بَابُ <mark class=\"label-target\">الْبَيْتِ</mark>",
-            "audioText": "بَابُ الْبَيْتِ",
+            "sentenceHtml": "مِفْتَاحُ <mark class=\"label-target\">السَّيَّارَةِ</mark>",
+            "audioText": "مِفْتَاحُ السَّيَّارَةِ",
             "options": [
               {
                 "key": "mubtada",
@@ -981,8 +981,8 @@
             "objectIds": [
               "txt:gram-idafa-phrase"
             ],
-            "sentenceHtml": "بَابُ <mark class=\"label-target\">الْبَيْتِ</mark>",
-            "audioText": "بَابُ الْبَيْتِ",
+            "sentenceHtml": "مِفْتَاحُ <mark class=\"label-target\">السَّيَّارَةِ</mark>",
+            "audioText": "مِفْتَاحُ السَّيَّارَةِ",
             "options": [
               {
                 "key": "mubtada",
@@ -1025,8 +1025,8 @@
       "title": "Two roles in one sentence",
       "_objectId": "txt:gram-idafa-sentence",
       "_skill": "grammar",
-      "arabicPrompt": "بَيْتُ الرَّجُلِ كَبِيرٌ",
-      "audioText": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+      "arabicPrompt": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
+      "audioText": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
       "prompt": "الرَّجُلِ and كَبِيرٌ each play a role here. Which pair is correct?",
       "options": [
         {
@@ -1042,7 +1042,7 @@
           "correct": false
         }
       ],
-      "explanation": "بَيْتُ الرَّجُلِ, \"the man's house\", is an iḍāfa, so الرَّجُلِ is the possessor, the مُضَاف إِلَيْهِ. The whole phrase is the sentence's subject, its مُبْتَدَأ, and كَبِيرٌ, said about it, is the predicate, the خَبَر.",
+      "explanation": "مَكْتَبُ الرَّجُلِ, \"the man's office\", is an iḍāfa, so الرَّجُلِ is the possessor, the مُضَاف إِلَيْهِ. The whole phrase is the sentence's subject, its مُبْتَدَأ, and كَبِيرٌ, said about it, is the predicate, the خَبَر.",
       "fr": {
         "title": "Deux rôles dans une phrase",
         "prompt": "الرَّجُلِ et كَبِيرٌ jouent chacun un rôle ici. Quelle paire est correcte ?",
@@ -1052,26 +1052,26 @@
     {
       "type": "practice-choice",
       "title": "Two roles in one sentence",
-      "_objectId": "txt:gram-idafa-pen-student",
+      "_objectId": "txt:gram-idafa-doctor-phone",
       "_skill": "grammar",
-      "arabicPrompt": "قَلَمُ الطَّالِبِ جَدِيدٌ",
-      "audioText": "قَلَمُ الطَّالِبِ جَدِيدٌ",
-      "prompt": "الطَّالِبِ and جَدِيدٌ each play a role here. Which pair is correct?",
+      "arabicPrompt": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
+      "audioText": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
+      "prompt": "الطَّبِيبِ and جَدِيدٌ each play a role here. Which pair is correct?",
       "options": [
         {
-          "label": "الطَّالِبِ = مُضَاف إِلَيْهِ, جَدِيدٌ = خَبَر",
+          "label": "الطَّبِيبِ = مُضَاف إِلَيْهِ, جَدِيدٌ = خَبَر",
           "correct": true
         },
         {
-          "label": "الطَّالِبِ = مَفْعُول بِهِ, جَدِيدٌ = فَاعِل",
+          "label": "الطَّبِيبِ = مَفْعُول بِهِ, جَدِيدٌ = فَاعِل",
           "correct": false
         },
         {
-          "label": "الطَّالِبِ = خَبَر, جَدِيدٌ = مُضَاف إِلَيْهِ",
+          "label": "الطَّبِيبِ = خَبَر, جَدِيدٌ = مُضَاف إِلَيْهِ",
           "correct": false
         }
       ],
-      "explanation": "قَلَمُ الطَّالِبِ, \"the student's pen\", is an iḍāfa, so الطَّالِبِ is the possessor, the مُضَاف إِلَيْهِ. The whole phrase is the مُبْتَدَأ, and جَدِيدٌ, said about it, is the predicate, the خَبَر.",
+      "explanation": "هَاتِفُ الطَّبِيبِ, \"the doctor's phone\", is an iḍāfa, so الطَّبِيبِ is the possessor, the مُضَاف إِلَيْهِ. The whole phrase is the مُبْتَدَأ, and جَدِيدٌ, said about it, is the predicate, the خَبَر.",
       "fr": {
         "title": "Deux rôles dans une phrase",
         "prompt": "الطَّالِبِ et جَدِيدٌ jouent chacun un rôle ici. Quelle paire est correcte ?",
@@ -1160,7 +1160,7 @@
           "audioText": "الْأُمُّ سَعِيدَةٌ"
         },
         {
-          "arabicPrompt": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+          "arabicPrompt": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
           "prompt": "What role does الرَّجُلُ play?",
           "options": [
             {
@@ -1183,18 +1183,18 @@
             "prompt": "Quel rôle joue الرَّجُلُ ?",
             "explanation": "الرَّجُلُ vient après le verbe ذَهَبَ, et c'est lui qui est parti : l'auteur de l'action, فَاعِل."
           },
-          "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ"
+          "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ"
         },
         {
-          "arabicPrompt": "بَابُ الْبَيْتِ",
+          "arabicPrompt": "مِفْتَاحُ السَّيَّارَةِ",
           "prompt": "Which word is the possessor (مُضَاف إِلَيْهِ)?",
           "options": [
             {
-              "label": "الْبَيْتِ",
+              "label": "السَّيَّارَةِ",
               "correct": true
             },
             {
-              "label": "بَابُ",
+              "label": "مِفْتَاحُ",
               "correct": false
             },
             {
@@ -1202,14 +1202,14 @@
               "correct": false
             }
           ],
-          "explanation": "In an iḍāfa, the possessor is the second noun: الْبَيْتِ, \"of the house\". بَابُ is what is possessed.",
+          "explanation": "In an iḍāfa, the possessor is the second noun: السَّيَّارَةِ, \"of the car\". مِفْتَاحُ is what is possessed.",
           "_objectId": "gr:idafa",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot est le complément du nom (مُضَاف إِلَيْهِ) ?",
             "explanation": "Dans une iḍāfa, le complément du nom est le second nom : الْبَيْتِ, « de la maison ». بَابُ est ce qui est possédé."
           },
-          "audioText": "بَابُ الْبَيْتِ"
+          "audioText": "مِفْتَاحُ السَّيَّارَةِ"
         }
       ]
     },

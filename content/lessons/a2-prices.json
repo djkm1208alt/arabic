@@ -15,7 +15,7 @@
       "title": "No new rules — just new nouns",
       "body": [
         "بِكَمْ هَذَا؟ (\"how much is this?\") is already something you can ask. Answering it just applies the counting rules you already know to a new kind of noun: money.",
-        "دُولَار (dollar), رِيَال (riyal), دِينَار (dinar), and جُنَيْه (pound) — four of the currencies you'll actually see across the Arab world — all count exactly like كِتَاب or أَخ or any other noun: 3-10 takes the plural, genitive (عَشَرَةُ دُولَارَاتٍ), 11-99 takes the singular, accusative (عِشْرُونَ دِينَارًا), and مِائَة takes a singular genitive noun the same way it always has."
+        "دُولَار (dollar), رِيَال (riyal), دِينَار (dinar), and جُنَيْه (pound) — four of the currencies you'll actually see across the Arab world — all count exactly like زَمِيل or أَخ or any other noun: 3-10 takes the plural, genitive (عَشَرَةُ دُولَارَاتٍ), 11-99 takes the singular, accusative (عِشْرُونَ دِينَارًا), and مِائَة takes a singular genitive noun the same way it always has."
       ],
       "previewSymbols": ["$", "﷼", "١٠٠"]
     },
@@ -28,28 +28,28 @@
     {
       "type": "practice-choice",
       "title": "Plural, or singular?",
-      "arabicPrompt": "هَذَا الْكِتَابُ بِعَشَرَةِ دُولَارَاتٍ",
-      "audioText": "هَذَا الْكِتَابُ بِعَشَرَةِ دُولَارَاتٍ",
+      "arabicPrompt": "هَذَا الدَّوَاءُ بِعَشَرَةِ دُولَارَاتٍ",
+      "audioText": "هَذَا الدَّوَاءُ بِعَشَرَةِ دُولَارَاتٍ",
       "prompt": "Why دُولَارَاتٍ (plural) here, not a singular?",
       "options": [
         { "label": "Ten follows the same 3-10 rule as any counted noun — plural, genitive", "correct": true },
         { "label": "Prices always use plurals, no matter the number", "correct": false },
         { "label": "دُولَار has no singular form", "correct": false }
       ],
-      "explanation": "Nothing new here — عَشَرَةُ دُولَارَاتٍ follows the exact same 3-10 rule as عَشَرَةُ كُتُبٍ."
+      "explanation": "Nothing new here — عَشَرَةُ دُولَارَاتٍ follows the exact same 3-10 rule as ثَلَاثَةُ أَطْفَالٍ."
     },
     {
       "type": "practice-choice",
       "title": "Now singular?",
-      "arabicPrompt": "هَذَا الْقَلَمُ بِعِشْرِينَ دِينَارًا",
-      "audioText": "هَذَا الْقَلَمُ بِعِشْرِينَ دِينَارًا",
+      "arabicPrompt": "هَذِهِ التَّذْكِرَةُ بِعِشْرِينَ دِينَارًا",
+      "audioText": "هَذِهِ التَّذْكِرَةُ بِعِشْرِينَ دِينَارًا",
       "prompt": "Why دِينَارًا (singular) here, not plural?",
       "options": [
         { "label": "Twenty follows the 11-99 rule — singular, accusative, same as any counted noun", "correct": true },
         { "label": "دِينَار has no plural form", "correct": false },
         { "label": "Twenty is a special exception just for money", "correct": false }
       ],
-      "explanation": "Once the number passes ten, the counted noun switches to singular accusative — the same rule that already applies to عِشْرُونَ كِتَابًا."
+      "explanation": "Once the number passes ten, the counted noun switches to singular accusative — the same rule that already applies to عِشْرُونَ زَمِيلًا."
     },
     {
       "type": "practice-choice",
@@ -62,7 +62,7 @@
         { "label": "A special price-only rule that only applies to مِائَة", "correct": false },
         { "label": "رِيَال changes its spelling after مِائَة", "correct": false }
       ],
-      "explanation": "مِائَةُ رِيَالٍ works exactly like مِائَةُ كِتَابٍ — nothing about money changes the rule."
+      "explanation": "مِائَةُ رِيَالٍ works exactly like مِائَةُ رِسَالَةٍ — nothing about money changes the rule."
     },
     {
       "type": "complete",

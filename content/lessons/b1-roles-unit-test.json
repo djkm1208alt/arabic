@@ -152,29 +152,29 @@
           "prompt": "Which sentence has a whole sentence as its predicate?",
           "options": [
             {
-              "label": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+              "label": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
               "correct": true
             },
             {
-              "label": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+              "label": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
               "correct": false
             },
             {
-              "label": "أَنَا طَالِبٌ",
+              "label": "أَنَا مُهَنْدِسٌ",
               "correct": false
             }
           ],
-          "explanation": "In الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, what is said about the teacher is a sentence of its own, يَكْتُبُ الدَّرْسَ. The others have a phrase and a single word.",
+          "explanation": "In الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ, what is said about the employee is a sentence of its own, يَكْتُبُ الرِّسَالَةَ. The others have a phrase and a single word.",
           "_objectId": "gr:mubtada-khabar",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quelle phrase a toute une phrase comme prédicat ?",
             "explanation": "Dans الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ, ce qu'on dit de l'enseignant est une phrase à part entière, يَكْتُبُ الدَّرْسَ. Les autres ont un groupe de mots et un seul mot."
           },
-          "audioText": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ، الطَّالِبُ فِي الْمَكْتَبَةِ، أَنَا طَالِبٌ"
+          "audioText": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ، الطَّبِيبُ فِي الْمُسْتَشْفَى، أَنَا مُهَنْدِسٌ"
         },
         {
-          "arabicPrompt": "الطُّلَّابُ كَتَبُوا الدَّرْسَ",
+          "arabicPrompt": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ",
           "prompt": "Where is the doer of كَتَبُوا?",
           "options": [
             {
@@ -197,7 +197,7 @@
             "prompt": "Où est l'auteur de كَتَبُوا ?",
             "explanation": "الطُّلَّابُ vient avant le verbe : c'est donc le sujet ; l'auteur de كَتَبُوا est sa terminaison ـوا, « ils ». C'est pourquoi le verbe est ici au pluriel."
           },
-          "audioText": "الطُّلَّابُ كَتَبُوا الدَّرْسَ"
+          "audioText": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ"
         },
         {
           "arabicPrompt": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ",
@@ -226,7 +226,7 @@
           "audioText": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ"
         },
         {
-          "arabicPrompt": "كُنَّا فِي الْمَكْتَبَةِ",
+          "arabicPrompt": "كُنَّا فِي الْمَطَارِ",
           "prompt": "Where is the subject of كَانَ (اسْم كَانَ)?",
           "options": [
             {
@@ -234,7 +234,7 @@
               "correct": true
             },
             {
-              "label": "فِي الْمَكْتَبَةِ",
+              "label": "فِي الْمَطَارِ",
               "correct": false
             },
             {
@@ -242,14 +242,14 @@
               "correct": false
             }
           ],
-          "explanation": "In كُنَّا, \"we were\", the ending نَا is the subject of كَانَ, and the phrase فِي الْمَكْتَبَةِ, \"in the library\", is its predicate.",
+          "explanation": "In كُنَّا, \"we were\", the ending نَا is the subject of كَانَ, and the phrase فِي الْمَطَارِ, \"at the airport\", is its predicate.",
           "_objectId": "gr:kana-inna-roles",
           "_skill": "grammar",
           "fr": {
             "prompt": "Où est le sujet de كَانَ (اسْم كَانَ) ?",
             "explanation": "Dans كُنَّا, « nous étions », la terminaison نَا est le sujet de كَانَ, et le groupe فِي الْمَكْتَبَةِ, « à la bibliothèque », en est le prédicat."
           },
-          "audioText": "كُنَّا فِي الْمَكْتَبَةِ"
+          "audioText": "كُنَّا فِي الْمَطَارِ"
         },
         {
           "arabicPrompt": "قَلَمُ الْمُعَلِّمِ جَدِيدٌ",
@@ -329,7 +329,7 @@
           "audioText": "هَذَا"
         },
         {
-          "arabicPrompt": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "arabicPrompt": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
           "prompt": "Why is كَتَبَ singular, though الطُّلَّابُ is plural?",
           "options": [
             {
@@ -352,7 +352,7 @@
             "prompt": "Pourquoi كَتَبَ est-il au singulier, alors que الطُّلَّابُ est au pluriel ?",
             "explanation": "Un verbe placé avant son auteur reste au singulier : كَتَبَ الطُّلَّابُ. Mettez الطُّلَّابُ en premier et le verbe s'accorde, كَتَبُوا, car son auteur est alors la terminaison ـوا."
           },
-          "audioText": "كَتَبَ الطُّلَّابُ الدَّرْسَ"
+          "audioText": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ"
         }
       ]
     },
@@ -411,8 +411,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "يَشْرَبُ <mark class=\"label-target\">الْوَلَدُ</mark> الْحَلِيبَ",
-            "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+            "sentenceHtml": "يَشْرَبُ <mark class=\"label-target\">الرَّجُلُ</mark> الْقَهْوَةَ",
+            "audioText": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
             "options": [
               {
                 "key": "mubtada",
@@ -587,8 +587,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "أَنَا <mark class=\"label-target\">طَالِبٌ</mark>",
-            "audioText": "أَنَا طَالِبٌ",
+            "sentenceHtml": "أَنَا <mark class=\"label-target\">مُهَنْدِسٌ</mark>",
+            "audioText": "أَنَا مُهَنْدِسٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -669,8 +669,8 @@
             "objectIds": [
               "gr:mubtada-khabar"
             ],
-            "sentenceHtml": "أَنَا <mark class=\"label-target\">طَالِبٌ</mark>",
-            "audioText": "أَنَا طَالِبٌ",
+            "sentenceHtml": "أَنَا <mark class=\"label-target\">مُهَنْدِسٌ</mark>",
+            "audioText": "أَنَا مُهَنْدِسٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -939,8 +939,8 @@
             "objectIds": [
               "gr:idafa"
             ],
-            "sentenceHtml": "بَيْتُ <mark class=\"label-target\">الرَّجُلِ</mark> كَبِيرٌ",
-            "audioText": "بَيْتُ الرَّجُلِ كَبِيرٌ",
+            "sentenceHtml": "مَكْتَبُ <mark class=\"label-target\">الرَّجُلِ</mark> كَبِيرٌ",
+            "audioText": "مَكْتَبُ الرَّجُلِ كَبِيرٌ",
             "options": [
               {
                 "key": "mubtada",
@@ -1115,8 +1115,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "قَرَأَ <mark class=\"label-target\">الطَّالِبُ</mark> كِتَابَ الْمُعَلِّمِ",
-            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "sentenceHtml": "قَرَأَ <mark class=\"label-target\">الرَّجُلُ</mark> رِسَالَةَ الطَّبِيبِ",
+            "audioText": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -1246,7 +1246,7 @@
         "kind": "choice",
         "skill": "grammar",
         "objectIds": [
-          "txt:role-student-read-teachers-book"
+          "txt:role-man-read-doctors-letter"
         ],
         "prompt": "Choose the answer.",
         "fr": {
@@ -1254,8 +1254,8 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
-            "prompt": "What role does كِتَابَ play?",
+            "arabicPrompt": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
+            "prompt": "What role does رِسَالَةَ play?",
             "options": [
               {
                 "label": "مَفْعُول بِهِ, the object of قَرَأَ",
@@ -1270,14 +1270,14 @@
                 "correct": false
               }
             ],
-            "explanation": "كِتَابَ is what the student read: the object. It is also the first noun of an iḍāfa, whose possessor is الْمُعَلِّمِ.",
+            "explanation": "رِسَالَةَ is what the man read: the object. It is also the first noun of an iḍāfa, whose possessor is الطَّبِيبِ.",
             "fr": {
               "prompt": "Quel rôle joue كِتَابَ ?",
               "explanation": "كِتَابَ est ce que l'élève a lu : le complément d'objet. C'est aussi le premier nom d'une iḍāfa, dont le complément du nom est الْمُعَلِّمِ."
             },
-            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "audioText": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
             "objectIds": [
-              "txt:role-student-read-teachers-book"
+              "txt:role-man-read-doctors-letter"
             ]
           },
           "quranic": {
@@ -1347,7 +1347,7 @@
         "kind": "choice",
         "skill": "grammar",
         "objectIds": [
-          "txt:role-student-read-teachers-book"
+          "txt:role-man-read-doctors-letter"
         ],
         "prompt": "Choose the answer.",
         "fr": {
@@ -1355,11 +1355,11 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
-            "prompt": "And الْمُعَلِّمِ?",
+            "arabicPrompt": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
+            "prompt": "And الطَّبِيبِ?",
             "options": [
               {
-                "label": "مُضَاف إِلَيْهِ, the possessor of كِتَابَ",
+                "label": "مُضَاف إِلَيْهِ, the possessor of رِسَالَةَ",
                 "correct": true
               },
               {
@@ -1371,14 +1371,14 @@
                 "correct": false
               }
             ],
-            "explanation": "الْمُعَلِّمِ is the second noun of the iḍāfa كِتَابَ الْمُعَلِّمِ, \"the teacher's book\": the possessor. So the sentence is a verb, its doer, its object, and the object's possessor.",
+            "explanation": "الطَّبِيبِ is the second noun of the iḍāfa رِسَالَةَ الطَّبِيبِ, \"the doctor's letter\": the possessor. So the sentence is a verb, its doer, its object, and the object's possessor.",
             "fr": {
               "prompt": "Et الْمُعَلِّمِ ?",
               "explanation": "الْمُعَلِّمِ est le second nom de l'iḍāfa كِتَابَ الْمُعَلِّمِ, « le livre de l'enseignant » : le complément du nom. La phrase est donc un verbe, son auteur, son complément d'objet et le complément du nom de celui-ci."
             },
-            "audioText": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
+            "audioText": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
             "objectIds": [
-              "txt:role-student-read-teachers-book"
+              "txt:role-man-read-doctors-letter"
             ]
           },
           "quranic": {
@@ -1448,7 +1448,7 @@
         "kind": "choice",
         "skill": "grammar",
         "objectIds": [
-          "txt:role-grandfathers-door-new"
+          "txt:role-grandfathers-car-door"
         ],
         "prompt": "Choose the answer.",
         "fr": {
@@ -1456,7 +1456,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+            "arabicPrompt": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
             "prompt": "What is the subject (مُبْتَدَأ)?",
             "options": [
               {
@@ -1464,7 +1464,7 @@
                 "correct": true
               },
               {
-                "label": "بَيْتِ",
+                "label": "سَيَّارَةِ",
                 "correct": false
               },
               {
@@ -1477,9 +1477,9 @@
               "prompt": "Quel est le sujet (مُبْتَدَأ) ?",
               "explanation": "La phrase parle de la porte, بَابُ, avec sa chaîne de compléments du nom ; جَدِيدٌ, « neuve », est ce qu'on en dit, le prédicat."
             },
-            "audioText": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+            "audioText": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
             "objectIds": [
-              "txt:role-grandfathers-door-new"
+              "txt:role-grandfathers-car-door"
             ]
           },
           "quranic": {
@@ -1609,9 +1609,9 @@
     "gr:mabni-murab",
     "gr:idafa",
     "gr:verbal-sentence",
-    "txt:role-student-read-teachers-book",
+    "txt:role-man-read-doctors-letter",
     "txt:quran-qadr-1-form4",
-    "txt:role-grandfathers-door-new",
+    "txt:role-grandfathers-car-door",
     "txt:quran-nuh-10-form10",
     "gr:inna-sisters",
     "gr:kana"

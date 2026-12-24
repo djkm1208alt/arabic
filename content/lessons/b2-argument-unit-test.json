@@ -46,33 +46,33 @@
       "title": "Unit test: 12 questions",
       "questions": [
         {
-          "arabicPrompt": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
+          "arabicPrompt": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ لِلْمُوَظَّفِينَ. أَوَّلًا، يَنَامُ الْمُوَظَّفُونَ مُبَكِّرًا. ثَانِيًا، يَقْضُونَ وَقْتًا أَطْوَلَ مَعَ عَائِلَاتِهِمْ. صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
           "prompt": "A paragraph you have not seen: what is the writer's position?",
           "options": [
             {
-              "label": "Short homework is better for students",
+              "label": "A short working day is better for employees",
               "correct": true
             },
             {
-              "label": "Homework is not useful",
+              "label": "Work is not important",
               "correct": false
             },
             {
-              "label": "Students should play more than they sleep",
+              "label": "Employees should sleep more than they work",
               "correct": false
             }
           ],
-          "explanation": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ: short homework is better. The writer grants that homework is useful (صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ), and sleep and play are the reasons.",
+          "explanation": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ: a short working day is better. The writer grants that work matters (صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ), and sleep and family time are the reasons.",
           "_objectId": "gr:argument-paragraph",
           "_skill": "writing",
-          "audioText": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
+          "audioText": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ لِلْمُوَظَّفِينَ. أَوَّلًا، يَنَامُ الْمُوَظَّفُونَ مُبَكِّرًا. ثَانِيًا، يَقْضُونَ وَقْتًا أَطْوَلَ مَعَ عَائِلَاتِهِمْ. صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
         },
         {
-          "arabicPrompt": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
+          "arabicPrompt": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ لِلْمُوَظَّفِينَ. أَوَّلًا، يَنَامُ الْمُوَظَّفُونَ مُبَكِّرًا. ثَانِيًا، يَقْضُونَ وَقْتًا أَطْوَلَ مَعَ عَائِلَاتِهِمْ. صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا.",
           "prompt": "The same paragraph has no conclusion. Which sentence would end it best?",
           "options": [
             {
-              "label": "لِذَلِكَ مِنَ الْأَفْضَلِ أَنْ يَكُونَ الْوَاجِبُ قَصِيرًا.",
+              "label": "لِذَلِكَ مِنَ الْأَفْضَلِ أَنْ يَكُونَ يَوْمُ الْعَمَلِ قَصِيرًا.",
               "correct": true
             },
             {
@@ -80,14 +80,14 @@
               "correct": false
             },
             {
-              "label": "أَرَى أَنَّ الْوَاجِبَ الطَّوِيلَ أَفْضَلُ.",
+              "label": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الطَّوِيلَ أَفْضَلُ.",
               "correct": false
             }
           ],
           "explanation": "لِذَلِكَ opens the conclusion and says the position again. مَثَلًا brings in an example, and the third sentence argues for the other side.",
           "_objectId": "lex:lnk-02",
           "_skill": "writing",
-          "audioText": "أَرَى أَنَّ الْوَاجِبَ الْقَصِيرَ أَفْضَلُ لِلطُّلَّابِ. أَوَّلًا، يَنَامُ الطُّلَّابُ مُبَكِّرًا. ثَانِيًا، يَلْعَبُونَ مَعَ أَصْدِقَائِهِمْ. صَحِيحٌ أَنَّ الْوَاجِبَ مُفِيدٌ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
+          "audioText": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ لِلْمُوَظَّفِينَ. أَوَّلًا، يَنَامُ الْمُوَظَّفُونَ مُبَكِّرًا. ثَانِيًا، يَقْضُونَ وَقْتًا أَطْوَلَ مَعَ عَائِلَاتِهِمْ. صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
         },
         {
           "arabicPrompt": "أَرَى ___ الْمَكْتَبَةَ مُفِيدَةٌ.",
@@ -199,7 +199,7 @@
           "audioText": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ، مَرْحَبًا يَا صَدِيقِي، مَعَ السَّلَامَةِ"
         },
         {
-          "prompt": "Which close fits a message to the school's director?",
+          "prompt": "Which close fits a message to the library's director?",
           "options": [
             {
               "label": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ.",
@@ -403,16 +403,16 @@
         "variants": {
           "general": {
             "objectId": "lex:prt-33",
-            "prompt": "“The problem is that some students have no room to study in.” Choose the word.",
+            "prompt": "“The problem is that many people work until the evening.” Choose the word.",
             "before": "الْمُشْكِلَةُ ",
-            "after": " بَعْضَ الطُّلَّابِ لَا يَجِدُونَ غُرْفَةً لِلدِّرَاسَةِ.",
+            "after": " كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ.",
             "options": [
               "أَنَّ",
               "إِنَّ",
               "لِذَلِكَ"
             ],
             "answer": "أَنَّ",
-            "explanation": "What follows says what the problem is, with its noun in the accusative (بَعْضَ), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
+            "explanation": "What follows says what the problem is, with its noun in the accusative (كَثِيرًا), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
           },
           "quranic": {
             "objectId": "lex:prt-35",
@@ -429,16 +429,16 @@
           },
           "both": {
             "objectId": "lex:prt-33",
-            "prompt": "“The problem is that some students have no room to study in.” Choose the word.",
+            "prompt": "“The problem is that many people work until the evening.” Choose the word.",
             "before": "الْمُشْكِلَةُ ",
-            "after": " بَعْضَ الطُّلَّابِ لَا يَجِدُونَ غُرْفَةً لِلدِّرَاسَةِ.",
+            "after": " كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ.",
             "options": [
               "أَنَّ",
               "إِنَّ",
               "لِذَلِكَ"
             ],
             "answer": "أَنَّ",
-            "explanation": "What follows says what the problem is, with its noun in the accusative (بَعْضَ), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
+            "explanation": "What follows says what the problem is, with its noun in the accusative (كَثِيرًا), so it is أَنَّ: الْمُشْكِلَةُ أَنَّ…. إِنَّ opens a sentence or follows قَالَ, and لِذَلِكَ opens a conclusion."
           }
         }
       }
@@ -461,13 +461,13 @@
         "variants": {
           "general": {
             "objectId": "lex:arg-21",
-            "prompt": "Build: “I am writing to you about the school library.”",
+            "prompt": "Build: “I am writing to you about the city library.”",
             "target": [
               "أَكْتُبُ",
               "إِلَيْكُمْ",
               "بِخُصُوصِ",
               "مَكْتَبَةِ",
-              "الْمَدْرَسَةِ"
+              "الْمَدِينَةِ"
             ]
           },
           "quranic": {
@@ -483,13 +483,13 @@
           },
           "both": {
             "objectId": "lex:arg-21",
-            "prompt": "Build: “I am writing to you about the school library.”",
+            "prompt": "Build: “I am writing to you about the city library.”",
             "target": [
               "أَكْتُبُ",
               "إِلَيْكُمْ",
               "بِخُصُوصِ",
               "مَكْتَبَةِ",
-              "الْمَدْرَسَةِ"
+              "الْمَدِينَةِ"
             ]
           }
         }
