@@ -993,9 +993,9 @@
         "comprehension"
       ],
       "objectives": [
-        "txt:sent-house-big",
-        "txt:sent-book-beautiful",
-        "txt:sent-girl-happy"
+        "txt:sent-office-big",
+        "txt:sent-hotel-near",
+        "txt:sent-city-beautiful"
       ],
       "status": "available",
       "source": "steps:sentence-reading"
@@ -1015,7 +1015,7 @@
         "gr:gender-agreement",
         "gr:sun-moon",
         "gr:present-tense",
-        "txt:gram-gender-bint",
+        "txt:gram-gender-company",
         "txt:gram-sunletter-shams",
         "txt:gram-verb-he",
         "txt:gram-verb-she",
@@ -1048,9 +1048,9 @@
         "txt:gram-def-sentence",
         "txt:gram-nominal-father",
         "txt:gram-nominal-mother",
-        "txt:gram-nominal-teacher",
-        "txt:gram-neg-not-big",
-        "txt:gram-neg-not-book",
+        "txt:gram-nominal-employee",
+        "txt:gram-neg-not-far",
+        "txt:gram-neg-not-bank",
         "txt:gram-neg-no-water"
       ],
       "status": "available",
@@ -1071,11 +1071,11 @@
         "gr:demonstratives",
         "gr:attached-possessive",
         "gr:core-prepositions",
-        "txt:gram-dem-book",
-        "txt:gram-dem-girl",
-        "txt:gram-dem-the-house",
-        "txt:gram-poss-my-book",
-        "txt:gram-poss-your-house",
+        "txt:gram-dem-key",
+        "txt:gram-dem-station",
+        "txt:gram-dem-the-restaurant",
+        "txt:gram-poss-my-computer",
+        "txt:gram-poss-your-office",
         "txt:gram-poss-her-bag",
         "txt:gram-prep-in-bag",
         "txt:gram-prep-on-table",
@@ -1102,13 +1102,13 @@
         "gr:demonstratives",
         "gr:attached-possessive",
         "txt:read-weather-hot",
-        "txt:read-i-student",
+        "txt:read-i-busy",
         "txt:read-room-clean",
         "txt:read-he-engineer",
         "txt:read-coffee-delicious",
         "txt:read-bag-new",
-        "txt:read-book-on-table",
-        "txt:read-this-my-house",
+        "txt:read-watch-on-table",
+        "txt:read-this-my-office",
         "txt:read-friend-university",
         "txt:read-that-man-doctor",
         "txt:read-bag-under-chair",
@@ -1132,10 +1132,10 @@
         "gr:nominal-sentence",
         "gr:core-prepositions",
         "gr:negation-a1",
-        "txt:read-parents-office-home",
+        "txt:read-parents-office-bank",
         "txt:read-tired-but-happy",
         "txt:read-not-cold-today",
-        "txt:read-this-not-my-pen"
+        "txt:read-this-not-my-phone"
       ],
       "status": "available",
       "source": "steps:a1-reading-connected"
@@ -1181,10 +1181,10 @@
         "gr:core-prepositions",
         "txt:read-weather-hot",
         "txt:read-room-clean",
-        "txt:read-this-my-house",
-        "txt:gram-dem-the-house",
+        "txt:read-this-my-office",
+        "txt:gram-dem-the-restaurant",
         "txt:read-that-man-doctor",
-        "txt:read-book-on-table",
+        "txt:read-watch-on-table",
         "txt:read-tired-but-happy"
       ],
       "status": "available",
@@ -1201,9 +1201,9 @@
         "reading"
       ],
       "objectives": [
-        "txt:sent-house-big",
-        "txt:sent-book-beautiful",
-        "txt:sent-girl-happy"
+        "txt:sent-office-big",
+        "txt:sent-hotel-near",
+        "txt:sent-city-beautiful"
       ],
       "status": "available",
       "source": "steps:unvowelled-reading"
@@ -1786,7 +1786,7 @@
         "txt:gram-past-vso",
         "txt:gram-past-1sg",
         "txt:gram-past-2sg-f",
-        "txt:gram-kana-house",
+        "txt:gram-kana-train",
         "txt:gram-kana-fem",
         "txt:gram-kana-1sg"
       ],
@@ -1810,11 +1810,11 @@
         "gr:idafa",
         "txt:gram-past-vso",
         "txt:gram-past-1sg",
-        "txt:gram-kana-house",
+        "txt:gram-kana-train",
         "txt:gram-kana-fem",
         "txt:gram-idafa-phrase",
         "txt:gram-idafa-sentence",
-        "txt:gram-idafa-pen-student"
+        "txt:gram-idafa-doctor-phone"
       ],
       "status": "available",
       "source": "steps:a2-writing-sentences"
@@ -1834,7 +1834,7 @@
         "gr:idafa",
         "txt:gram-idafa-phrase",
         "txt:gram-idafa-sentence",
-        "txt:gram-idafa-pen-student"
+        "txt:gram-idafa-doctor-phone"
       ],
       "status": "available",
       "source": "steps:a2-idafa"
@@ -2819,11 +2819,11 @@
       "objectives": [
         "gr:attached-possessive",
         "gr:noun-number",
-        "txt:gram-poss-our-house",
-        "txt:gram-poss-your-book-pl",
-        "txt:gram-poss-their-school",
+        "txt:gram-poss-our-company",
+        "txt:gram-poss-your-hotel-pl",
+        "txt:gram-poss-their-office",
         "txt:gram-poss-our-car",
-        "txt:gram-poss-their-teacher",
+        "txt:gram-poss-their-doctor",
         "txt:gram-poss-our-mosque",
         "txt:gram-poss-our-religion",
         "txt:gram-poss-your-mushaf",
@@ -2859,7 +2859,7 @@
         "txt:gram-past-1sg",
         "txt:gram-idafa-phrase",
         "txt:gram-idafa-sentence",
-        "txt:gram-idafa-pen-student",
+        "txt:gram-idafa-doctor-phone",
         "txt:quran-ikhlas-1-4",
         "txt:quran-buruj-21-22",
         "txt:quran-raad-28-masdar",
@@ -2922,11 +2922,11 @@
       "objectives": [
         "gr:mubtada-khabar",
         "gr:nominal-sentence",
-        "txt:role-man-in-house",
+        "txt:role-man-in-office",
         "txt:role-i-have-question",
-        "txt:role-student-in-library",
-        "txt:role-teacher-writes-lesson",
-        "txt:role-i-am-student",
+        "txt:role-doctor-in-hospital",
+        "txt:role-employee-writes-message",
+        "txt:role-i-am-engineer",
         "txt:quran-kafirun-6-possessive",
         "txt:quran-hashr-24-participle",
         "txt:quran-buruj-21-22",
@@ -2954,11 +2954,11 @@
       "objectives": [
         "gr:fail-maful",
         "gr:verbal-sentence",
-        "txt:role-students-wrote-vso",
-        "txt:role-students-wrote-svo",
-        "txt:role-boy-drinks-milk",
+        "txt:role-colleagues-wrote-vso",
+        "txt:role-colleagues-wrote-svo",
+        "txt:role-man-drinks-coffee",
         "txt:role-read-it-yesterday",
-        "txt:role-teacher-teaches-arabic",
+        "txt:role-mother-teaches-arabic",
         "txt:quran-rahman-1-4",
         "txt:quran-baqarah-282-scribe",
         "txt:quran-fatiha-5-form10"
@@ -3044,11 +3044,11 @@
         "gr:idafa",
         "txt:role-read-it-yesterday",
         "txt:quran-rahman-1-4",
-        "txt:role-his-book-new",
-        "txt:link-book-i-read",
+        "txt:role-his-phone-new",
+        "txt:link-article-i-read",
         "txt:quran-kahf-1-relative",
-        "txt:role-grandfathers-door-new",
-        "txt:role-boy-opened-house-door",
+        "txt:role-grandfathers-car-door",
+        "txt:role-man-opened-office-door",
         "gr:kana-inna-roles"
       ],
       "status": "available",
@@ -3077,9 +3077,9 @@
         "gr:mabni-murab",
         "gr:idafa",
         "gr:verbal-sentence",
-        "txt:role-student-read-teachers-book",
+        "txt:role-man-read-doctors-letter",
         "txt:quran-qadr-1-form4",
-        "txt:role-grandfathers-door-new",
+        "txt:role-grandfathers-car-door",
         "txt:quran-nuh-10-form10",
         "gr:inna-sisters",
         "gr:kana"
@@ -3110,7 +3110,7 @@
         "txt:gram-past-1sg",
         "txt:gram-idafa-phrase",
         "txt:gram-idafa-sentence",
-        "txt:gram-idafa-pen-student"
+        "txt:gram-idafa-doctor-phone"
       ],
       "status": "available",
       "source": "steps:b2-case-system-first-look"
@@ -3433,7 +3433,7 @@
         "gr:demonstratives",
         "gr:gender-agreement",
         "lex:wrk-01",
-        "lex:sch-01",
+        "lex:wrk-02",
         "lex:pla-04",
         "lex:pla-21"
       ],
@@ -4623,7 +4623,7 @@
         "txt:link-books-bought-them",
         "txt:link-quran-read-it",
         "txt:link-students-sat",
-        "txt:link-book-i-read",
+        "txt:link-article-i-read",
         "txt:link-mosque-we-pray",
         "txt:link-weather-so-garden",
         "txt:quran-sad-29-dpart",

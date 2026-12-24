@@ -8,9 +8,9 @@
   "objectives": [
     "gr:nominal-sentence", "gr:gender-agreement", "gr:core-prepositions",
     "gr:demonstratives", "gr:attached-possessive",
-    "txt:read-weather-hot", "txt:read-i-student", "txt:read-room-clean",
+    "txt:read-weather-hot", "txt:read-i-busy", "txt:read-room-clean",
     "txt:read-he-engineer", "txt:read-coffee-delicious", "txt:read-bag-new",
-    "txt:read-book-on-table", "txt:read-this-my-house", "txt:read-friend-university",
+    "txt:read-watch-on-table", "txt:read-this-my-office", "txt:read-friend-university",
     "txt:read-that-man-doctor", "txt:read-bag-under-chair", "txt:read-this-my-bag"
   ],
   "steps": [
@@ -20,7 +20,7 @@
       "body": [
         "Every short Arabic sentence here has the same shape: a topic, then a comment about it. There is no verb — Arabic has no present-tense \"is\".",
         "So read in two moves: first find the topic (usually the word with الـ), then read the comment. الطَّقْسُ حَارٌّ — \"the-weather / hot\" = \"the weather is hot.\"",
-        "The comment can be a describing word (حَارٌّ), a place (فِي الْبَيْتِ), or a pointed-at thing (هَذَا بَيْتِي)."
+        "The comment can be a describing word (حَارٌّ), a place (فِي الْمَكْتَبِ), or a pointed-at thing (هَذَا مَكْتَبِي)."
       ],
       "previewSymbols": ["الطَّقْسُ حَارٌّ"],
       "previewAudio": true
@@ -35,10 +35,10 @@
       "type": "practice-choice",
       "title": "Comprehension",
       "prompt": "Which sentence tells you about the weather?",
-      "audioText": "الطَّقْسُ حَارٌّ، أَنَا طَالِبٌ، هَذِهِ حَقِيبَتِي",
+      "audioText": "الطَّقْسُ حَارٌّ، أَنَا مَشْغُولٌ، هَذِهِ حَقِيبَتِي",
       "options": [
         { "label": "الطَّقْسُ حَارٌّ", "correct": true },
-        { "label": "أَنَا طَالِبٌ", "correct": false },
+        { "label": "أَنَا مَشْغُولٌ", "correct": false },
         { "label": "هَذِهِ حَقِيبَتِي", "correct": false }
       ],
       "explanation": "الطَّقْسُ means \"the weather\"; حَارٌّ means \"hot\"."

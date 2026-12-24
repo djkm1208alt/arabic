@@ -279,7 +279,7 @@ async function main() {
     // seeds the same way). Each load below starts from the profile the app
     // saved, which keeps `onboarded: true`.
     await page.goto(SEED_URL, { waitUntil: "load" });
-    await page.evaluate(() => localStorage.setItem("learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })));
+    await page.evaluate(() => localStorage.setItem("learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })));
 
     const findings = { touchTargets: [], contrast: [] };
     let checkedTargets = 0, checkedText = 0;

@@ -64,10 +64,10 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
-          "vowelled": "يَقْرَأُ كَثِيرٌ مِنَ الطُّلَّابِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ.",
-          "translit": "yaqraʾu kathīrun mina ṭ-ṭullābi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati.",
-          "english": "The position: Many students today read on screens, but I think the paper book is better for study.",
+          "arabic": "يقرأ كثير من الناس اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
+          "vowelled": "يَقْرَأُ كَثِيرٌ مِنَ النَّاسِ الْيَوْمَ عَلَى الشَّاشَةِ، لٰكِنَّنِي أَرَى أَنَّ الْكِتَابَ الْوَرَقِيَّ أَفْضَلُ لِلدِّرَاسَةِ.",
+          "translit": "yaqraʾu kathīrun mina n-nāsi l-yawma ʿalā sh-shāshati, lākinnanī arā anna l-kitāba l-waraqiyya afḍalu li-d-dirāsati.",
+          "english": "The position: Many people today read on screens, but I think the paper book is better for study.",
           "emphasisTag": "general"
         },
         {
@@ -99,10 +99,10 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
-          "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ طَالِبٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ.",
-          "translit": "li-dhālika anṣaḥu kulla ṭālibin bi-an yadrusa min kitābin waraqiyyin.",
-          "english": "The conclusion: So I advise every student to study from a paper book.",
+          "arabic": "لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
+          "vowelled": "لِذَلِكَ أَنْصَحُ كُلَّ قَارِئٍ بِأَنْ يَدْرُسَ مِنْ كِتَابٍ وَرَقِيٍّ.",
+          "translit": "li-dhālika anṣaḥu kulla qāriʾin bi-an yadrusa min kitābin waraqiyyin.",
+          "english": "The conclusion: So I advise every reader to study from a paper book.",
           "emphasisTag": "general"
         },
         {
@@ -172,7 +172,7 @@
             "prompt": "Which sentence gives the writer's position?",
             "options": [
               {
-                "label": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
+                "label": "يقرأ كثير من الناس اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة.",
                 "correct": true
               },
               {
@@ -336,7 +336,7 @@
                 "correct": false
               },
               {
-                "label": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+                "label": "لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
                 "correct": false
               }
             ],
@@ -403,7 +403,7 @@
         "prompt": "Read the article's last sentence. What does it do?",
         "variants": {
           "general": {
-            "arabicPrompt": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "arabicPrompt": "لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
             "prompt": "What does this sentence do in the article?",
             "options": [
               {
@@ -419,7 +419,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل طالب, \"I advise every student\". A reason would open with أولا or ثانيا.",
+            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل قارئ, \"I advise every reader\". A reason would open with أولا or ثانيا.",
             "objectIds": [
               "lex:lnk-02"
             ]
@@ -447,7 +447,7 @@
             ]
           },
           "both": {
-            "arabicPrompt": "لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "arabicPrompt": "لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
             "prompt": "What does this sentence do in the article?",
             "options": [
               {
@@ -463,7 +463,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل طالب, \"I advise every student\". A reason would open with أولا or ثانيا.",
+            "explanation": "لذلك, li-dhālika, \"so, for that reason\", draws the conclusion from what came before: أنصح كل قارئ, \"I advise every reader\". A reason would open with أولا or ثانيا.",
             "objectIds": [
               "lex:lnk-02"
             ]

@@ -156,7 +156,7 @@ async function gotoApp(page) {
     // same-tab goto loads storage as the app left it, and the app keeps
     // `onboarded: true`, so onboarding stays away. The onboarding flow
     // itself is covered by its own dedicated check.
-    await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
+    await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
     await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
 }
 
@@ -385,7 +385,7 @@ async function main() {
         await page.waitForSelector("#emphasisModal .emphasis-option", { timeout: 5000 });
         // switch to General (index 0)
         await page.evaluate(() => document.querySelectorAll("#emphasisModal .emphasis-option")[0].click());
-        const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem("learnArabic_progress_v1")).emphasis);
+        const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem("learnArabic_progress_v2")).emphasis);
         assert(persisted === "general", `emphasis did not persist (${persisted})`);
         await page.evaluate(() => closeEmphasisModal());
         const closed = await page.evaluate(() => !document.getElementById("emphasisModal"));
@@ -568,9 +568,9 @@ async function main() {
         await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
         // The reload is a returning learner's: it starts from the profile the
         // app saved, so that save has to be in the browser's storage.
-        const saved = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v1"));
+        const saved = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v2"));
         assert(saved && JSON.parse(saved).onboarded === true, `the app saved no onboarded profile before the reload: ${saved}`);
-        await assertStored(context, { learnArabic_progress_v1: saved }, "the profile the app saved before the reload");
+        await assertStored(context, { learnArabic_progress_v2: saved }, "the profile the app saved before the reload");
         await page.reload({ waitUntil: "load" });
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         const st = await page.evaluate(() => ({ onboarded: progress.onboarded, onboarding: !!document.getElementById("emphasisModal") }));
@@ -624,7 +624,7 @@ async function main() {
             const { context, page, pageErrors } = await freshPage(browser);
             // Seeded once, as gotoApp() does; each later reload keeps the
             // emphasis because the app saves it with the rest of progress.
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const open = async () => {
                 await page.goto(APP_URL, { waitUntil: "load" });
@@ -663,7 +663,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B11 — every b1-u2 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u2" && l.status === "available")
@@ -716,7 +716,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B12 — every b1-u3 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u3" && l.status === "available")
@@ -769,7 +769,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B13 — every b1-u4 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u4" && l.status === "available")
@@ -881,7 +881,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B15 — every b1-u6 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u6" && l.status === "available")
@@ -937,7 +937,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B16 — every b1-u7 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u7" && l.status === "available")
@@ -1004,7 +1004,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B8.1 — every b2-u4 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u4" && l.status === "available")
@@ -1074,7 +1074,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B8.2 — every b2-u5 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u5" && l.status === "available")
@@ -1160,7 +1160,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B8.3 — every b2-u6 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b2-u6" && l.status === "available")
@@ -1220,7 +1220,7 @@ async function main() {
     // still gets the plain control: the M28-B15 check above.
     await check("M28-B8.3 — the checkpoint's long paragraph is heard sentence by sentence, in the right order, once checked", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
-        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "general" })]]);
+        await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "general" })]]);
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         await page.evaluate(() => {
             window.__said = [];
@@ -1263,7 +1263,7 @@ async function main() {
     // shows every part, and the step can be left.
     await check("M28-B8.2 — b2-u5's first bulletin is heard whole in the lesson, then shown part by part", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
-        await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "quranic" })]]);
+        await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "quranic" })]]);
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
         await page.evaluate(() => {
             window.__said = [];
@@ -1402,7 +1402,7 @@ async function main() {
     for (const pref of ["general", "quranic", "both"]) {
         await check(`M28-B14 — every b1-u5 lesson walks to completion as a "${pref}" learner`, async () => {
             const { context, page, pageErrors } = await freshPage(browser);
-            await seedThenGoto(page, [["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: pref })]]);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: pref })]]);
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
             const info = await page.evaluate(() => {
                 const ids = CURRICULUM.lessons.filter(l => l.unitId === "b1-u5" && l.status === "available")
@@ -2157,6 +2157,55 @@ async function main() {
         assert(same(live.cases, LABEL_CASE_IDS), `LABEL_CASES ${JSON.stringify(live.cases)} != lint ${JSON.stringify(LABEL_CASE_IDS)}`);
     });
 
+    // M28-B17 — the General Arabic register policy holds: no level over its
+    // cluster/childish ratchet, no hard collocation, and the policy doc's seed
+    // table is the one generated from tools/register-policy.json
+    // (general_arabic_register_and_domains.md §4, §6, §10).
+    await check("M28-B17 — General Arabic register lint is clean and the policy doc's seed table matches register-policy.json", async () => {
+        const RL = require(path.join(ROOT, "tools", "register-lint.js"));
+        const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+        const data = { texts: read("content/texts.json"), lexemes: read("content/lexemes.json"), curriculum: read("content/curriculum.json"),
+            lessons: fs.readdirSync(path.join(ROOT, "content", "lessons")).filter(f => f.endsWith(".json")).sort().map(f => read("content/lessons/" + f)) };
+        let allow = {};
+        try { allow = read("content/_lint-allow.json"); } catch (e) { /* none */ }
+        const policy = read("tools/register-policy.json");
+        const res = RL.registerLint(RL.buildCorpus(data, fs.readFileSync(INDEX_HTML, "utf8")), policy, allow);
+        assert(res.errors.length === 0, `${res.errors.length} register error(s):\n${res.errors.slice(0, 8).join("\n")}`);
+        for (const L of ["A1", "A2"]) {
+            const s = res.stats.levels[L];
+            assert(s && s.cluster <= policy.caps.clusterMax, `${L} cluster share ${s && s.cluster} is over the ${policy.caps.clusterMax} cap`);
+        }
+        const doc = fs.readFileSync(path.join(ROOT, RL.DOC), "utf8");
+        assert(RL.docSeedTable(doc) === RL.seedTable(policy).trim(), `${RL.DOC}'s seed table differs from register-policy.json — run node tools/register-lint.js --write-seed-table`);
+    });
+
+    // M28-B17 — the progress key went to v2 when the register rewrite renamed
+    // text ids. A device that still holds a v1 profile starts fresh: the v1
+    // key and its session are cleared on load, locally, and the app opens on
+    // onboarding instead of the old profile.
+    await check("M28-B17 — a retired v1 progress profile is cleared on load and the app starts fresh", async () => {
+        const { context, page } = await freshPage(browser);
+        try {
+            await seedThenGoto(page, [
+                ["learnArabic_progress_v1", JSON.stringify({ onboarded: true, emphasis: "general", lessonsCompleted: ["alphabet-1"], objectsIntroduced: ["txt:role-i-am-student"] })],
+                ["learnArabic_session_v1", JSON.stringify({ access_token: "x", refresh_token: "y", expires_at: 1 })],
+            ]);
+            const st = await page.evaluate(() => ({
+                v1: localStorage.getItem("learnArabic_progress_v1"),
+                session: localStorage.getItem("learnArabic_session_v1"),
+                key: STORAGE_KEY,
+                onboarded: progress.onboarded === true,
+                completed: (progress.lessonsCompleted || []).length,
+            }));
+            assert(st.key === "learnArabic_progress_v2", `STORAGE_KEY is ${st.key}`);
+            assert(st.v1 === null, "the v1 profile is still in localStorage");
+            assert(st.session === null, "the session that went with the v1 profile is still there");
+            assert(!st.onboarded && st.completed === 0, `the app loaded the old profile: ${JSON.stringify(st)}`);
+        } finally {
+            await context.close();
+        }
+    });
+
     // M21.8 — every hand-authored `label` step in a data lesson must agree with
     // its text's `parse` entry and use LABEL_ROLES/LABEL_CASES strings verbatim
     // (so static steps can't drift from what exGenLabel would render).
@@ -2647,7 +2696,7 @@ async function main() {
             // M22.4's triggers are installed only for a signed-in learner.
             window.dispatchEvent(new Event("online"));
             document.dispatchEvent(new Event("visibilitychange"));
-            const saved = localStorage.getItem("learnArabic_progress_v1");
+            const saved = localStorage.getItem("learnArabic_progress_v2");
             return {
                 calls: window.__m22calls,
                 keys: Object.keys(localStorage).sort(),
@@ -2659,7 +2708,7 @@ async function main() {
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "signed-out flow");
         const called = Object.keys(r.calls).filter(k => r.calls[k] > 0);
         assert(called.length === 0, `sync code ran while signed out: ${called.map(k => `${k}×${r.calls[k]}`).join(", ")}`);
-        const PRE_M22_KEYS = ["learnArabic_idbBackfillDone_v1", "learnArabic_progress_v1", "learnArabic_theme"];
+        const PRE_M22_KEYS = ["learnArabic_idbBackfillDone_v1", "learnArabic_progress_v2", "learnArabic_theme"];
         const extra = r.keys.filter(k => !PRE_M22_KEYS.includes(k));
         assert(extra.length === 0, `new localStorage key(s) while signed out: ${extra.join(", ")}`);
         assert(!r.savedHasSync && !r.liveHasSync, "progress has a `sync` key while signed out");
@@ -2924,10 +2973,10 @@ async function main() {
             // loadProgress() passes `sync` through; a corrupt one is dropped.
             saveProgress();
             out.roundTrip = JSON.stringify(loadProgress().sync) === JSON.stringify(progress.sync);
-            const saved = localStorage.getItem("learnArabic_progress_v1");
-            localStorage.setItem("learnArabic_progress_v1", JSON.stringify(Object.assign(JSON.parse(saved), { sync: 5 })));
+            const saved = localStorage.getItem("learnArabic_progress_v2");
+            localStorage.setItem("learnArabic_progress_v2", JSON.stringify(Object.assign(JSON.parse(saved), { sync: 5 })));
             out.corruptDropped = !("sync" in loadProgress());
-            localStorage.setItem("learnArabic_progress_v1", saved);
+            localStorage.setItem("learnArabic_progress_v2", saved);
 
             // Cost: ~1,300 synced ids, as the plan estimates.
             for (let i = 0; i < 650; i++) { progress.mastered.push("qa-card-" + i); progress.objectsIntroduced.push("qa-obj-" + i); }
@@ -3134,7 +3183,7 @@ async function main() {
         const page = await context.newPage();
         const pageErrors = [];
         page.on("pageerror", (e) => pageErrors.push(e.message || String(e)));
-        const seed = [["learnArabic_progress_v1", JSON.stringify(progress)]];
+        const seed = [["learnArabic_progress_v2", JSON.stringify(progress)]];
         if (session && !sessionAfterLoad) seed.push([SESSION_KEY, JSON.stringify(session)]);
         await seedThenGoto(page, seed);
         await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
@@ -3360,8 +3409,8 @@ async function main() {
         assert(s && s.access_token === "at-1" && s.refresh_token === "rt-1" && typeof s.expires_at === "number" && issued
             && s.user.id === issued.user.id && s.user.email === "learner@example.invalid", `stored session: ${after[SESSION_KEY]}`);
         assert(UUID_RE.test(after[DEVICE_KEY] || ""), `device ID not created at sign-up: ${after[DEVICE_KEY]}`);
-        assert(learnerData(after["learnArabic_progress_v1"]) === learnerData(before["learnArabic_progress_v1"]), `sign-up (and the first merge with an empty account) changed the learner's progress: ${learnerDiff(before["learnArabic_progress_v1"], after["learnArabic_progress_v1"])}`);
-        const synced = JSON.parse(after["learnArabic_progress_v1"]).sync;
+        assert(learnerData(after["learnArabic_progress_v2"]) === learnerData(before["learnArabic_progress_v2"]), `sign-up (and the first merge with an empty account) changed the learner's progress: ${learnerDiff(before["learnArabic_progress_v2"], after["learnArabic_progress_v2"])}`);
+        const synced = JSON.parse(after["learnArabic_progress_v2"]).sync;
         assert(synced && synced.userId === issued.user.id && synced.lastSyncAt, `the first merge did not record the account: ${JSON.stringify(synced)}`);
         const added = Object.keys(after).filter(k => !(k in before)).sort();
         assert(JSON.stringify(added) === JSON.stringify([DEVICE_KEY, SESSION_KEY, "learnArabic_hlc_v1"].sort()), `sign-up created unexpected keys: ${added}`);
@@ -3412,7 +3461,7 @@ async function main() {
         delete mock.force["/auth/v1/token"];
         assert(fail.length === 0, fail.join("\n"));
         // Then the right password signs in.
-        const progressBefore = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v1"));
+        const progressBefore = await page.evaluate(() => localStorage.getItem("learnArabic_progress_v2"));
         await openAccountDialog(page, "signin");
         assert(await page.getAttribute("#accountPassword", "autocomplete") === "current-password", "sign-in password field should be current-password");
         assert(await page.locator("#accountPasswordNote").count() === 0, "the no-reset note belongs to sign-up only");
@@ -3421,7 +3470,7 @@ async function main() {
         const last = mock.calls.filter(x => x.path.startsWith("/auth/")).pop();
         assert(last.path === "/auth/v1/token?grant_type=password" && last.auth === null && last.apikey === APP_SUPABASE_KEY, `sign-in request: ${JSON.stringify(last)}`);
         await settle(page);
-        const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]), p: localStorage.getItem("learnArabic_progress_v1") }), [SESSION_KEY, DEVICE_KEY]);
+        const st = await page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k[0])), d: localStorage.getItem(k[1]), p: localStorage.getItem("learnArabic_progress_v2") }), [SESSION_KEY, DEVICE_KEY]);
         assert(st.s && st.s.user.email === "known@example.invalid" && UUID_RE.test(st.d || ""), `sign-in did not store the session and device ID: ${JSON.stringify(st)}`);
         assert(learnerData(st.p) === learnerData(progressBefore), `sign-in (and the first merge with an empty account) changed the learner's progress: ${learnerDiff(progressBefore, st.p)}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
@@ -3589,7 +3638,7 @@ async function main() {
     async function clearedState(page) {
         await page.waitForSelector("#emphasisModal .emphasis-option", { timeout: 5000 });   // onboarding
         const after = await storageSnapshot(page);
-        const prog = JSON.parse(after["learnArabic_progress_v1"] || "{}");
+        const prog = JSON.parse(after["learnArabic_progress_v2"] || "{}");
         return {
             after,
             leftovers: [
@@ -3929,7 +3978,7 @@ async function main() {
         const kept = await storageSnapshot(page);
         const back = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, disabled: [...document.querySelectorAll(".account-group button")].filter(b => b.disabled).map(b => b.id), pending: syncPendingCount() }));
         if (back.focus !== "accountSignOutBtn" || back.disabled.length) fail.push(`after Cancel: ${canon(back)}`);
-        if (kept[SESSION_KEY] !== before[SESSION_KEY] || learnerData(kept["learnArabic_progress_v1"]) !== learnerData(before["learnArabic_progress_v1"]) || back.pending !== 3) fail.push("Cancel did not keep the session and the unsynced changes");
+        if (kept[SESSION_KEY] !== before[SESSION_KEY] || learnerData(kept["learnArabic_progress_v2"]) !== learnerData(before["learnArabic_progress_v2"]) || back.pending !== 3) fail.push("Cancel did not keep the session and the unsynced changes");
         if (await idbEventCount(page) !== 1) fail.push("Cancel did not keep IndexedDB");
         // The same offline: the text says so.
         await context.setOffline(true);
@@ -3989,7 +4038,7 @@ async function main() {
         const errText = await page.textContent("#deleteError");
         if (!/Nothing was deleted/.test(errText)) fail.push(`error text: "${errText}"`);
         const mid = await storageSnapshot(page);
-        if (mid[SESSION_KEY] !== before[SESSION_KEY] || learnerData(mid["learnArabic_progress_v1"]) !== learnerData(before["learnArabic_progress_v1"]) || !mock.users.has("e@example.invalid")) fail.push("a failed deletion changed something");
+        if (mid[SESSION_KEY] !== before[SESSION_KEY] || learnerData(mid["learnArabic_progress_v2"]) !== learnerData(before["learnArabic_progress_v2"]) || !mock.users.has("e@example.invalid")) fail.push("a failed deletion changed something");
         delete mock.force["/rest/v1/rpc/delete_my_account"];
         mock.calls.length = 0;
         await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#deleteAccountConfirmBtn")]);
@@ -4019,7 +4068,7 @@ async function main() {
         await Promise.all([page.waitForEvent("load", { timeout: 10000 }), page.click("#accountSignOutBtn")]);
         await reloaded;
         await page2.waitForSelector("#view-home", { timeout: 5000 });
-        const left = await page2.evaluate(() => { const p = JSON.parse(localStorage.getItem("learnArabic_progress_v1") || "{}"); return { session: localStorage.getItem("learnArabic_session_v1"), sync: "sync" in p, lessons: (p.lessonsCompleted || []).length }; });
+        const left = await page2.evaluate(() => { const p = JSON.parse(localStorage.getItem("learnArabic_progress_v2") || "{}"); return { session: localStorage.getItem("learnArabic_session_v1"), sync: "sync" in p, lessons: (p.lessonsCompleted || []).length }; });
         assert(!left.session && !left.sync && left.lessons === 0, `the other tab wrote learner data back: ${canon(left)}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
@@ -4613,7 +4662,7 @@ async function main() {
        See m14.3_flashcards_deck_growth_scope.md §6.
        ====================================================================== */
     const M143_LEXEMES = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "lexemes.json"), "utf8"));
-    const m143Profile = (extra) => [["learnArabic_progress_v1", JSON.stringify(Object.assign({ onboarded: true, emphasis: "both" }, extra))]];
+    const m143Profile = (extra) => [["learnArabic_progress_v2", JSON.stringify(Object.assign({ onboarded: true, emphasis: "both" }, extra))]];
     const m143Chips = (page) => page.evaluate(() => [...document.querySelectorAll("#chipRow .chip")].map(c => c.textContent));
 
     await check("M14.3: a fresh profile's deck is the 46 starters in their 1..46 order, with today's 10 chips; every lexeme topic has a label", async () => {

@@ -11,11 +11,11 @@
   "objectives": [
     "gr:attached-possessive",
     "gr:noun-number",
-    "txt:gram-poss-our-house",
-    "txt:gram-poss-your-book-pl",
-    "txt:gram-poss-their-school",
+    "txt:gram-poss-our-company",
+    "txt:gram-poss-your-hotel-pl",
+    "txt:gram-poss-their-office",
     "txt:gram-poss-our-car",
-    "txt:gram-poss-their-teacher",
+    "txt:gram-poss-their-doctor",
     "txt:gram-poss-our-mosque",
     "txt:gram-poss-our-religion",
     "txt:gram-poss-your-mushaf",
@@ -33,8 +33,8 @@
       "title": "The same endings, for a group",
       "body": [
         "You already know ـِي (my), ـكَ / ـكِ (your), ـهُ (his) and ـهَا (her). Three more endings do the same job for a group: ـنَا (our), ـكُمْ (your, to several people) and ـهُمْ (their).",
-        "Attached pronouns (الضَّمَائِر الْمُتَّصِلَة) → whose it is. بَيْتُنَا is \"our house\", كِتَابُكُمْ \"your book\" (said to several people), مَدْرَسَتُهُمْ \"their school\". ـنَا is the same for men and women; ـكُمْ and ـهُمْ are the forms for men or a mixed group. A word ending in ـة opens it into ت first: سَيَّارَة → سَيَّارَتُنَا.",
-        "After an i-sound, ـهُ and ـهُمْ turn into ـهِ and ـهِمْ: فِي بَيْتِهِمْ, \"in their house\". You'll hear the same in prayer and in the Qur'an, where رَبَّنَا, \"our Lord\", opens many supplications.",
+        "Attached pronouns (الضَّمَائِر الْمُتَّصِلَة) → whose it is. شَرِكَتُنَا is \"our company\", فُنْدُقُكُمْ \"your hotel\" (said to several people), مَكْتَبُهُمْ \"their office\". ـنَا is the same for men and women; ـكُمْ and ـهُمْ are the forms for men or a mixed group. A word ending in ـة opens it into ت first: سَيَّارَة → سَيَّارَتُنَا.",
+        "After an i-sound, ـهُ and ـهُمْ turn into ـهِ and ـهِمْ: فِي مَكْتَبِهِمْ, \"in their office\". You'll hear the same in prayer and in the Qur'an, where رَبَّنَا, \"our Lord\", opens many supplications.",
         "These endings come first in this unit because every lesson after this puts them on verbs, prepositions and the sisters of إنّ: عَلَيْهِمْ \"on them\", إِنَّا \"indeed we\". Arabic also has endings for women only (ـكُنَّ, ـهُنَّ) and for two people (ـكُمَا, ـهُمَا); those come after B1."
       ],
       "fr": {
@@ -47,9 +47,9 @@
         ]
       },
       "previewSymbols": [
-        "بَيْتُنَا",
-        "كِتَابُكُمْ",
-        "مَدْرَسَتُهُمْ"
+        "شَرِكَتُنَا",
+        "فُنْدُقُكُمْ",
+        "مَكْتَبُهُمْ"
       ],
       "previewAudio": true
     },
@@ -63,21 +63,21 @@
       },
       "items": [
         {
-          "arabic": "بَيْتُنَا كَبِيرٌ",
-          "translit": "baytunā kabīrun",
-          "english": "Our house is big.",
+          "arabic": "شَرِكَتُنَا صَغِيرَةٌ",
+          "translit": "sharikatunā ṣaghīratun",
+          "english": "Our company is small.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "أَيْنَ كِتَابُكُمْ؟",
-          "translit": "ayna kitābukum?",
-          "english": "Where is your book? (to several people)",
+          "arabic": "أَيْنَ فُنْدُقُكُمْ؟",
+          "translit": "ayna funduqukum?",
+          "english": "Where is your hotel? (to several people)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
-          "translit": "madrasatuhum qarībatun",
-          "english": "Their school is near.",
+          "arabic": "مَكْتَبُهُمْ قَرِيبٌ",
+          "translit": "maktabuhum qarībun",
+          "english": "Their office is near.",
           "emphasisTag": "both"
         },
         {
@@ -93,9 +93,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
-          "translit": "muʿallimuhum fī l-maktabati",
-          "english": "Their teacher is in the library.",
+          "arabic": "طَبِيبُهُمْ فِي الْمُسْتَشْفَى",
+          "translit": "ṭabībuhum fī l-mustashfā",
+          "english": "Their doctor is at the hospital.",
           "emphasisTag": "general"
         },
         {
@@ -148,28 +148,28 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
-            "prompt": "Whose teacher is in the library?",
+            "arabicPrompt": "طَبِيبُهُمْ فِي الْمُسْتَشْفَى",
+            "prompt": "Whose doctor is at the hospital?",
             "options": [
               {
-                "label": "Their teacher",
+                "label": "Their doctor",
                 "correct": true
               },
               {
-                "label": "His teacher",
+                "label": "His doctor",
                 "correct": false
               },
               {
-                "label": "Our teacher",
+                "label": "Our doctor",
                 "correct": false
               }
             ],
-            "explanation": "ـهُمْ is \"their\": مُعَلِّمُهُمْ, \"their teacher\". \"His teacher\" would be مُعَلِّمُهُ, and \"our teacher\" مُعَلِّمُنَا.",
+            "explanation": "ـهُمْ is \"their\": طَبِيبُهُمْ, \"their doctor\". \"His doctor\" would be طَبِيبُهُ, and \"our doctor\" طَبِيبُنَا.",
             "fr": {
               "prompt": "Le professeur de qui est à la bibliothèque ?",
               "explanation": "ـهُمْ, c'est « leur » : مُعَلِّمُهُمْ, « leur professeur ». « Son professeur » serait مُعَلِّمُهُ, et « notre professeur » مُعَلِّمُنَا."
             },
-            "audioText": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ"
+            "audioText": "طَبِيبُهُمْ فِي الْمُسْتَشْفَى"
           },
           "quranic": {
             "arabicPrompt": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
@@ -335,14 +335,14 @@
         },
         "variants": {
           "general": {
-            "prompt": "The students are in their school. Choose the word.",
-            "before": "الطُّلَّابُ فِي ",
+            "prompt": "The employees are in their office. Choose the word.",
+            "before": "الْمُوَظَّفُونَ فِي ",
             "after": "",
             "options": [
-              "مَدْرَسَتِهِ",
-              "مَدْرَسَتِهِمْ"
+              "مَكْتَبِهِ",
+              "مَكْتَبِهِمْ"
             ],
-            "answer": "مَدْرَسَتِهِمْ",
+            "answer": "مَكْتَبِهِمْ",
             "fr": {
               "prompt": "Les élèves sont dans leur école. Choisissez le mot."
             }
@@ -361,14 +361,14 @@
             }
           },
           "both": {
-            "prompt": "Where is your house? (asking several people) Choose the word.",
+            "prompt": "Where is your hotel? (asking several people) Choose the word.",
             "before": "أَيْنَ ",
             "after": "؟",
             "options": [
-              "بَيْتُكَ",
-              "بَيْتُكُمْ"
+              "فُنْدُقُكَ",
+              "فُنْدُقُكُمْ"
             ],
-            "answer": "بَيْتُكُمْ",
+            "answer": "فُنْدُقُكُمْ",
             "fr": {
               "prompt": "Où est votre maison ? (à plusieurs personnes) Choisissez le mot."
             }
@@ -381,12 +381,12 @@
       "title": "A group's school",
       "_objectId": "gr:attached-possessive",
       "_skill": "grammar",
-      "arabicPrompt": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
-      "audioText": "مَدْرَسَتُهُمْ قَرِيبَةٌ",
+      "arabicPrompt": "مَكْتَبُهُمْ قَرِيبٌ",
+      "audioText": "مَكْتَبُهُمْ قَرِيبٌ",
       "prompt": "Why does this word end in ـهُمْ here, instead of ـهُ?",
       "options": [
         {
-          "label": "The school belongs to a group of people, not one person",
+          "label": "The office belongs to a group of people, not one person",
           "correct": true
         },
         {
@@ -394,7 +394,7 @@
           "correct": false
         },
         {
-          "label": "مَدْرَسَة requires a special ending no other noun uses",
+          "label": "مَكْتَب requires a special ending no other noun uses",
           "correct": false
         }
       ],
@@ -413,8 +413,8 @@
       },
       "questions": [
         {
-          "arabicPrompt": "بَيْتُنَا كَبِيرٌ",
-          "prompt": "Whose house is big?",
+          "arabicPrompt": "شَرِكَتُنَا صَغِيرَةٌ",
+          "prompt": "Whose company is small?",
           "options": [
             {
               "label": "His",
@@ -429,46 +429,46 @@
               "correct": false
             }
           ],
-          "explanation": "ـنَا is \"our\": بَيْتُنَا, \"our house\".",
+          "explanation": "ـنَا is \"our\": شَرِكَتُنَا, \"our company\".",
           "_objectId": "gr:attached-possessive",
           "_skill": "grammar",
           "fr": {
             "prompt": "La maison de qui est grande ?",
             "explanation": "ـنَا, c'est « notre » : بَيْتُنَا, « notre maison »."
           },
-          "audioText": "بَيْتُنَا كَبِيرٌ"
+          "audioText": "شَرِكَتُنَا صَغِيرَةٌ"
         },
         {
-          "prompt": "Which word means \"your book\", said to several people?",
+          "prompt": "Which word means \"your hotel\", said to several people?",
           "options": [
             {
-              "label": "كِتَابُكَ",
+              "label": "فُنْدُقُكَ",
               "correct": false
             },
             {
-              "label": "كِتَابُكُمْ",
+              "label": "فُنْدُقُكُمْ",
               "correct": true
             },
             {
-              "label": "كِتَابُهُمْ",
+              "label": "فُنْدُقُهُمْ",
               "correct": false
             }
           ],
-          "explanation": "ـكُمْ is \"your\" for several people: كِتَابُكُمْ. كِتَابُكَ is \"your book\" to one man, and كِتَابُهُمْ is \"their book\".",
+          "explanation": "ـكُمْ is \"your\" for several people: فُنْدُقُكُمْ. فُنْدُقُكَ is \"your hotel\" to one man, and فُنْدُقُهُمْ is \"their hotel\".",
           "_objectId": "gr:attached-possessive",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot signifie « votre livre », dit à plusieurs personnes ?",
             "explanation": "ـكُمْ, c'est « votre » pour plusieurs personnes : كِتَابُكُمْ. كِتَابُكَ est « ton livre » (à un homme), et كِتَابُهُمْ « leur livre »."
           },
-          "audioText": "كِتَابُكَ، كِتَابُكُمْ، كِتَابُهُمْ"
+          "audioText": "فُنْدُقُكَ، فُنْدُقُكُمْ، فُنْدُقُهُمْ"
         },
         {
-          "arabicPrompt": "فِي بَيْتِهِمْ",
+          "arabicPrompt": "فِي مَكْتَبِهِمْ",
           "prompt": "Why ـهِمْ here, and not ـهُمْ?",
           "options": [
             {
-              "label": "After the i-sound of بَيْتِ, ـهُمْ turns into ـهِمْ",
+              "label": "After the i-sound of مَكْتَبِ, ـهُمْ turns into ـهِمْ",
               "correct": true
             },
             {
@@ -480,14 +480,14 @@
               "correct": false
             }
           ],
-          "explanation": "After فِي the noun ends in an i-sound (بَيْتِ), and ـهُمْ follows it as ـهِمْ. The meaning is still \"their\": \"in their house\".",
+          "explanation": "After فِي the noun ends in an i-sound (مَكْتَبِ), and ـهُمْ follows it as ـهِمْ. The meaning is still \"their\": \"in their office\".",
           "_objectId": "gr:attached-possessive",
           "_skill": "grammar",
           "fr": {
             "prompt": "Pourquoi ـهِمْ ici, et non ـهُمْ ?",
             "explanation": "Après فِي, le nom se termine par un son i (بَيْتِ), et ـهُمْ le suit sous la forme ـهِمْ. Le sens reste « leur » : « dans leur maison »."
           },
-          "audioText": "فِي بَيْتِهِمْ"
+          "audioText": "فِي مَكْتَبِهِمْ"
         }
       ]
     },

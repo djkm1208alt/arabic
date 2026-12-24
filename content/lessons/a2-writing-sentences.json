@@ -8,8 +8,8 @@
   "objectives": [
     "gr:verbal-sentence", "gr:kana", "gr:idafa",
     "txt:gram-past-vso", "txt:gram-past-1sg",
-    "txt:gram-kana-house", "txt:gram-kana-fem",
-    "txt:gram-idafa-phrase", "txt:gram-idafa-sentence", "txt:gram-idafa-pen-student"
+    "txt:gram-kana-train", "txt:gram-kana-fem",
+    "txt:gram-idafa-phrase", "txt:gram-idafa-sentence", "txt:gram-idafa-doctor-phone"
   ],
   "steps": [
     {
@@ -17,10 +17,10 @@
       "title": "Three new ways to start a sentence",
       "body": [
         "A1 sentences always started with the topic — the thing you're talking about. A2 adds two more shapes: the verb can come first (ذَهَبَ الرَّجُلُ — literally \"went the man\"), and كَانَ can open a sentence to put it in the past.",
-        "Two nouns side by side, with no word for \"of\", also make a whole phrase on their own — بَابُ الْبَيْتِ (the door of the house). No linking word needed.",
+        "Two nouns side by side, with no word for \"of\", also make a whole phrase on their own — مِفْتَاحُ السَّيَّارَةِ (the key of the car). No linking word needed.",
         "The tiles below are whole words, matching sentences you've already read. Rebuild each one in the right order."
       ],
-      "previewSymbols": ["ذَهَبَ", "كَانَ", "بَابُ الْبَيْتِ"],
+      "previewSymbols": ["ذَهَبَ", "كَانَ", "مِفْتَاحُ السَّيَّارَةِ"],
       "previewAudio": true
     },
     {
@@ -38,8 +38,8 @@
     {
       "type": "practice-choice",
       "title": "Verb or subject first?",
-      "arabicPrompt": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
-      "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
+      "audioText": "ذَهَبَ الرَّجُلُ إِلَى الْعَمَلِ",
       "prompt": "Which word starts this sentence?",
       "options": [
         { "label": "ذَهَبَ — the verb", "correct": true },

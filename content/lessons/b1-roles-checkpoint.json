@@ -103,26 +103,26 @@
           "prompt": "Which sentence has a phrase as its predicate?",
           "options": [
             {
-              "label": "الطَّالِبُ فِي الْمَكْتَبَةِ",
+              "label": "الطَّبِيبُ فِي الْمُسْتَشْفَى",
               "correct": true
             },
             {
-              "label": "أَنَا طَالِبٌ",
+              "label": "أَنَا مُهَنْدِسٌ",
               "correct": false
             },
             {
-              "label": "الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ",
+              "label": "الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ",
               "correct": false
             }
           ],
-          "explanation": "In الطَّالِبُ فِي الْمَكْتَبَةِ, what is said about the student is the phrase فِي الْمَكْتَبَةِ, \"in the library\". أَنَا طَالِبٌ has a one-word predicate, and الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ a whole sentence.",
+          "explanation": "In الطَّبِيبُ فِي الْمُسْتَشْفَى, what is said about the doctor is the phrase فِي الْمُسْتَشْفَى, \"at the hospital\". أَنَا مُهَنْدِسٌ has a one-word predicate, and الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ a whole sentence.",
           "_objectId": "gr:mubtada-khabar",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quelle phrase a un groupe de mots comme prédicat ?",
             "explanation": "Dans الطَّالِبُ فِي الْمَكْتَبَةِ, ce qu'on dit de l'élève est le groupe فِي الْمَكْتَبَةِ, « à la bibliothèque ». أَنَا طَالِبٌ a un prédicat d'un seul mot, et الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ toute une phrase."
           },
-          "audioText": "الطَّالِبُ فِي الْمَكْتَبَةِ، أَنَا طَالِبٌ، الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ"
+          "audioText": "الطَّبِيبُ فِي الْمُسْتَشْفَى، أَنَا مُهَنْدِسٌ، الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ"
         },
         {
           "arabicPrompt": "عِنْدِي سُؤَالٌ",
@@ -177,7 +177,7 @@
           "audioText": "كَتَبْتُ الدَّرْسَ"
         },
         {
-          "arabicPrompt": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
+          "arabicPrompt": "سَيَكْتُبُ الرَّجُلُ الرِّسَالَةَ",
           "prompt": "Which word is the object (مَفْعُول بِهِ)?",
           "options": [
             {
@@ -185,7 +185,7 @@
               "correct": true
             },
             {
-              "label": "الْوَلَدُ",
+              "label": "الرَّجُلُ",
               "correct": false
             },
             {
@@ -193,14 +193,14 @@
               "correct": false
             }
           ],
-          "explanation": "الدَّرْسَ, \"the lesson\", is what will be written: the object. الْوَلَدُ, after the verb, is its doer.",
+          "explanation": "الرِّسَالَةَ, \"the message\", is what will be written: the object. الرَّجُلُ, after the verb, is its doer.",
           "_objectId": "gr:fail-maful",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot est le complément d'objet (مَفْعُول بِهِ) ?",
             "explanation": "الدَّرْسَ, « la leçon », est ce qui sera écrit : le complément d'objet. الْوَلَدُ, après le verbe, en est l'auteur."
           },
-          "audioText": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ"
+          "audioText": "سَيَكْتُبُ الرَّجُلُ الرِّسَالَةَ"
         },
         {
           "prompt": "Which of these is an iḍāfa?",
@@ -228,29 +228,29 @@
           "audioText": "كِتَابُ الْمُعَلِّمِ، الْكِتَابُ الْجَدِيدُ، فِي الْكِتَابِ"
         },
         {
-          "prompt": "In which sentence is الْوَلَدُ the doer (فَاعِل)?",
+          "prompt": "In which sentence is الرَّجُلُ the doer (فَاعِل)?",
           "options": [
             {
-              "label": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+              "label": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
               "correct": true
             },
             {
-              "label": "الْوَلَدُ يَشْرَبُ الْحَلِيبَ",
+              "label": "الرَّجُلُ يَشْرَبُ الْقَهْوَةَ",
               "correct": false
             },
             {
-              "label": "الْوَلَدُ فِي الْبَيْتِ",
+              "label": "الرَّجُلُ فِي الْمَكْتَبِ",
               "correct": false
             }
           ],
-          "explanation": "A doer comes after its verb, as in يَشْرَبُ الْوَلَدُ الْحَلِيبَ. Before the verb, الْوَلَدُ is the subject and the doer is hidden in يَشْرَبُ; with no verb at all, it is simply the subject.",
+          "explanation": "A doer comes after its verb, as in يَشْرَبُ الرَّجُلُ الْقَهْوَةَ. Before the verb, الرَّجُلُ is the subject and the doer is hidden in يَشْرَبُ; with no verb at all, it is simply the subject.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
           "fr": {
             "prompt": "Dans quelle phrase الْوَلَدُ est-il l'auteur de l'action (فَاعِل) ?",
             "explanation": "L'auteur vient après son verbe, comme dans يَشْرَبُ الْوَلَدُ الْحَلِيبَ. Avant le verbe, الْوَلَدُ est le sujet et l'auteur est sous-entendu dans يَشْرَبُ ; sans verbe du tout, c'est simplement le sujet."
           },
-          "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ، الْوَلَدُ يَشْرَبُ الْحَلِيبَ، الْوَلَدُ فِي الْبَيْتِ"
+          "audioText": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ، الرَّجُلُ يَشْرَبُ الْقَهْوَةَ، الرَّجُلُ فِي الْمَكْتَبِ"
         }
       ]
     },
@@ -309,8 +309,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "يَشْرَبُ الْوَلَدُ <mark class=\"label-target\">الْحَلِيبَ</mark>",
-            "audioText": "يَشْرَبُ الْوَلَدُ الْحَلِيبَ",
+            "sentenceHtml": "يَشْرَبُ الرَّجُلُ <mark class=\"label-target\">الْقَهْوَةَ</mark>",
+            "audioText": "يَشْرَبُ الرَّجُلُ الْقَهْوَةَ",
             "options": [
               {
                 "key": "mubtada",

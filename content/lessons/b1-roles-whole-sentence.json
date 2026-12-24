@@ -17,10 +17,10 @@
       "type": "explain",
       "title": "Word by word",
       "body": [
-        "An iʿrāb goes word by word: for each word, say what kind of word it is and what role it plays. Take فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ, \"the boy opened the door of the house\": فَتَحَ is a verb; الْوَلَدُ, after it, is its doer; بَابَ is its object; and الْبَيْتِ is the possessor of بَابَ.",
-        "A word can play two roles at once: بَابَ is the object of فَتَحَ and also the first noun of an iḍāfa. Iḍāfas can chain: in بَابُ بَيْتِ جَدِّي جَدِيدٌ, \"the door of my grandfather's house is new\", بَيْتِ, جَدِّ and the ending ـي, \"my\", are each the possessor of the word before. بَابُ is the subject, and جَدِيدٌ the predicate.",
-        "A pronoun ending takes its role from where it sits. On a noun it is a possessor: كِتَابُهُ, \"his book\". On a verb, ـهُ is an object, قَرَأْتُهُ, \"I read it\", and ـتُ is the doer, قَرَأْتُ, \"I read\".",
-        "Some words never change their ending, whatever their role: pronouns, هَذَا, الَّذِي and every particle. They are مَبْنِيّ, \"built\". A noun like الْكِتَابُ, whose ending moves with its role (الْكِتَابُ, الْكِتَابَ, الْكِتَابِ), is مُعْرَب. B2 names those endings; here you only sort the words."
+        "An iʿrāb goes word by word: for each word, say what kind of word it is and what role it plays. Take فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ, \"the man opened the door of the office\": فَتَحَ is a verb; الرَّجُلُ, after it, is its doer; بَابَ is its object; and الْمَكْتَبِ is the possessor of بَابَ.",
+        "A word can play two roles at once: بَابَ is the object of فَتَحَ and also the first noun of an iḍāfa. Iḍāfas can chain: in بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ, \"the door of my grandfather's car is new\", سَيَّارَةِ, جَدِّ and the ending ـي, \"my\", are each the possessor of the word before. بَابُ is the subject, and جَدِيدٌ the predicate.",
+        "A pronoun ending takes its role from where it sits. On a noun it is a possessor: هَاتِفُهُ, \"his phone\". On a verb, ـهُ is an object, قَرَأْتُهُ, \"I read it\", and ـتُ is the doer, قَرَأْتُ, \"I read\".",
+        "Some words never change their ending, whatever their role: pronouns, هَذَا, الَّذِي and every particle. They are مَبْنِيّ, \"built\". A noun like الْمَقَالُ, whose ending moves with its role (الْمَقَالُ, الْمَقَالَ, الْمَقَالِ), is مُعْرَب. B2 names those endings; here you only sort the words."
       ],
       "fr": {
         "title": "Mot à mot",
@@ -34,7 +34,7 @@
       "previewSymbols": [
         "مُعْرَب",
         "مَبْنِيّ",
-        "بَابُ بَيْتِ جَدِّي",
+        "بَابُ سَيَّارَةِ جَدِّي",
         "قَرَأْتُهُ"
       ],
       "previewAudio": true
@@ -49,27 +49,27 @@
       },
       "items": [
         {
-          "arabic": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
-          "translit": "fataḥa l-waladu bāba l-bayti",
-          "english": "The boy opened the door of the house. (verb, doer, object, possessor)",
+          "arabic": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
+          "translit": "fataḥa r-rajulu bāba l-maktabi",
+          "english": "The man opened the door of the office. (verb, doer, object, possessor)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
-          "translit": "bābu bayti jaddī jadīdun",
-          "english": "The door of my grandfather's house is new. (a chain of three possessors)",
+          "arabic": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
+          "translit": "bābu sayyārati jaddī jadīdun",
+          "english": "The door of my grandfather's car is new. (a chain of three possessors)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "قَرَأَ الطَّالِبُ كِتَابَ الْمُعَلِّمِ",
-          "translit": "qaraʾa ṭ-ṭālibu kitāba l-muʿallimi",
-          "english": "The student read the teacher's book. (verb, doer, object, possessor)",
+          "arabic": "قَرَأَ الرَّجُلُ رِسَالَةَ الطَّبِيبِ",
+          "translit": "qaraʾa r-rajulu risālata ṭ-ṭabībi",
+          "english": "The man read the doctor's letter. (verb, doer, object, possessor)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "كِتَابُهُ جَدِيدٌ",
-          "translit": "kitābuhu jadīdun",
-          "english": "His book is new. (on a noun, ـهُ is a possessor)",
+          "arabic": "هَاتِفُهُ جَدِيدٌ",
+          "translit": "hātifuhu jadīdun",
+          "english": "His phone is new. (on a noun, ـهُ is a possessor)",
           "emphasisTag": "general"
         },
         {
@@ -79,9 +79,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ",
-          "translit": "al-kitābu lladhī qaraʾtuhu amsi jamīlun",
-          "english": "The book I read yesterday is beautiful. (الْكِتَابُ is the subject, جَمِيلٌ the predicate)",
+          "arabic": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
+          "translit": "al-maqālu lladhī qaraʾtuhu amsi mufīdun",
+          "english": "The article I read yesterday is useful. (الْمَقَالُ is the subject, مُفِيدٌ the predicate)",
           "emphasisTag": "general"
         },
         {
@@ -147,8 +147,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">فَتَحَ</mark> الْوَلَدُ بَابَ الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "<mark class=\"label-target\">فَتَحَ</mark> الرَّجُلُ بَابَ الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "ism",
@@ -213,8 +213,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">فَتَحَ</mark> الْوَلَدُ بَابَ الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "<mark class=\"label-target\">فَتَحَ</mark> الرَّجُلُ بَابَ الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "ism",
@@ -299,8 +299,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "فَتَحَ <mark class=\"label-target\">الْوَلَدُ</mark> بَابَ الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ <mark class=\"label-target\">الرَّجُلُ</mark> بَابَ الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -381,8 +381,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "فَتَحَ <mark class=\"label-target\">الْوَلَدُ</mark> بَابَ الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ <mark class=\"label-target\">الرَّجُلُ</mark> بَابَ الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -475,8 +475,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "فَتَحَ الْوَلَدُ <mark class=\"label-target\">بَابَ</mark> الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ الرَّجُلُ <mark class=\"label-target\">بَابَ</mark> الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -557,8 +557,8 @@
             "objectIds": [
               "gr:fail-maful"
             ],
-            "sentenceHtml": "فَتَحَ الْوَلَدُ <mark class=\"label-target\">بَابَ</mark> الْبَيْتِ",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ الرَّجُلُ <mark class=\"label-target\">بَابَ</mark> الْمَكْتَبِ",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -651,8 +651,8 @@
             "objectIds": [
               "gr:idafa"
             ],
-            "sentenceHtml": "فَتَحَ الْوَلَدُ بَابَ <mark class=\"label-target\">الْبَيْتِ</mark>",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ الرَّجُلُ بَابَ <mark class=\"label-target\">الْمَكْتَبِ</mark>",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -733,8 +733,8 @@
             "objectIds": [
               "gr:idafa"
             ],
-            "sentenceHtml": "فَتَحَ الْوَلَدُ بَابَ <mark class=\"label-target\">الْبَيْتِ</mark>",
-            "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+            "sentenceHtml": "فَتَحَ الرَّجُلُ بَابَ <mark class=\"label-target\">الْمَكْتَبِ</mark>",
+            "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
             "options": [
               {
                 "key": "mubtada",
@@ -789,8 +789,8 @@
         "objectIds": [
           "gr:idafa"
         ],
-        "sentenceHtml": "بَابُ <mark class=\"label-target\">بَيْتِ</mark> جَدِّي جَدِيدٌ",
-        "audioText": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+        "sentenceHtml": "بَابُ <mark class=\"label-target\">سَيَّارَةِ</mark> جَدِّي جَدِيدٌ",
+        "audioText": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
         "options": [
           {
             "key": "mubtada",
@@ -930,11 +930,11 @@
     {
       "type": "practice-choice",
       "title": "A pronoun on a noun",
-      "_objectId": "txt:role-his-book-new",
+      "_objectId": "txt:role-his-phone-new",
       "_skill": "grammar",
-      "arabicPrompt": "كِتَابُهُ جَدِيدٌ",
-      "audioText": "كِتَابُهُ جَدِيدٌ",
-      "prompt": "In كِتَابُهُ, what is ـهُ?",
+      "arabicPrompt": "هَاتِفُهُ جَدِيدٌ",
+      "audioText": "هَاتِفُهُ جَدِيدٌ",
+      "prompt": "In هَاتِفُهُ, what is ـهُ?",
       "options": [
         {
           "label": "مُضَاف إِلَيْهِ, the possessor",
@@ -949,7 +949,7 @@
           "correct": false
         }
       ],
-      "explanation": "On a noun, ـهُ, \"his\", is a possessor: كِتَابُهُ, \"his book\", is an iḍāfa. The same ـهُ on a verb, as in قَرَأْتُهُ, would be an object.",
+      "explanation": "On a noun, ـهُ, \"his\", is a possessor: هَاتِفُهُ, \"his phone\", is an iḍāfa. The same ـهُ on a verb, as in قَرَأْتُهُ, would be an object.",
       "fr": {
         "title": "Un pronom sur un nom",
         "prompt": "Dans كِتَابُهُ, qu'est-ce que ـهُ ?",
@@ -966,7 +966,7 @@
         "kind": "choice",
         "skill": "grammar",
         "objectIds": [
-          "txt:link-book-i-read"
+          "txt:link-article-i-read"
         ],
         "prompt": "Choose the answer.",
         "fr": {
@@ -974,11 +974,11 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ",
-            "prompt": "What is the predicate (خَبَر) of الْكِتَابُ?",
+            "arabicPrompt": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
+            "prompt": "What is the predicate (خَبَر) of الْمَقَالُ?",
             "options": [
               {
-                "label": "جَمِيلٌ",
+                "label": "مُفِيدٌ",
                 "correct": true
               },
               {
@@ -990,14 +990,14 @@
                 "correct": false
               }
             ],
-            "explanation": "الَّذِي قَرَأْتُهُ أَمْسِ, \"that I read yesterday\", describes الْكِتَابُ; what is said about the book is جَمِيلٌ, \"beautiful\". Inside the clause, ـهُ points back to the book as the object of قَرَأْتُ.",
+            "explanation": "الَّذِي قَرَأْتُهُ أَمْسِ, \"that I read yesterday\", describes الْمَقَالُ; what is said about the article is مُفِيدٌ, \"useful\". Inside the clause, ـهُ points back to the article as the object of قَرَأْتُ.",
             "fr": {
               "prompt": "Quel est le prédicat (خَبَر) de الْكِتَابُ ?",
               "explanation": "الَّذِي قَرَأْتُهُ أَمْسِ, « que j'ai lu hier », décrit الْكِتَابُ ; ce qu'on dit du livre, c'est جَمِيلٌ, « beau ». Dans la relative, ـهُ renvoie au livre comme complément d'objet de قَرَأْتُ."
             },
-            "audioText": "الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ",
+            "audioText": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
             "objectIds": [
-              "txt:link-book-i-read"
+              "txt:link-article-i-read"
             ]
           },
           "quranic": {
@@ -1069,7 +1069,7 @@
         "objectIds": [
           "gr:mabni-murab"
         ],
-        "arabicPrompt": "الَّذِي، الْكِتَابُ، الطَّالِبُ",
+        "arabicPrompt": "الَّذِي، الْمَقَالُ، الطَّبِيبُ",
         "prompt": "Which word is مَبْنِيّ: its ending never changes?",
         "options": [
           {
@@ -1077,16 +1077,16 @@
             "correct": true
           },
           {
-            "label": "الْكِتَابُ",
+            "label": "الْمَقَالُ",
             "correct": false
           },
           {
-            "label": "الطَّالِبُ",
+            "label": "الطَّبِيبُ",
             "correct": false
           }
         ],
-        "explanation": "الَّذِي stays الَّذِي in every role, so it is مَبْنِيّ. الْكِتَابُ and الطَّالِبُ are nouns whose ending moves with their role (الْكِتَابَ, الْكِتَابِ): they are مُعْرَب.",
-        "audioText": "الَّذِي، الْكِتَابُ، الطَّالِبُ",
+        "explanation": "الَّذِي stays الَّذِي in every role, so it is مَبْنِيّ. الْمَقَالُ and الطَّبِيبُ are nouns whose ending moves with their role (الْمَقَالَ, الْمَقَالِ): they are مُعْرَب.",
+        "audioText": "الَّذِي، الْمَقَالُ، الطَّبِيبُ",
         "fr": {
           "prompt": "Quel mot est مَبْنِيّ : sa terminaison ne change jamais ?",
           "explanation": "الَّذِي reste الَّذِي dans tous ses rôles : il est donc مَبْنِيّ. الْكِتَابُ et الطَّالِبُ sont des noms dont la terminaison bouge avec leur rôle (الْكِتَابَ, الْكِتَابِ) : ils sont مُعْرَب."
@@ -1122,7 +1122,7 @@
             "objectId": "gr:mabni-murab"
           },
           {
-            "a": "الْكِتَابُ",
+            "a": "الْمَقَالُ",
             "b": "a noun whose ending moves: مُعْرَب",
             "objectId": "gr:mabni-murab"
           }
@@ -1137,33 +1137,33 @@
       },
       "questions": [
         {
-          "arabicPrompt": "بَابُ بَيْتِ جَدِّي جَدِيدٌ",
+          "arabicPrompt": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
           "prompt": "How many possessors (مُضَاف إِلَيْهِ) does it have?",
           "options": [
             {
-              "label": "Three: بَيْتِ, جَدِّ and ـي",
+              "label": "Three: سَيَّارَةِ, جَدِّ and ـي",
               "correct": true
             },
             {
-              "label": "One: بَيْتِ",
+              "label": "One: سَيَّارَةِ",
               "correct": false
             },
             {
-              "label": "Two: بَيْتِ and جَدِيدٌ",
+              "label": "Two: سَيَّارَةِ and جَدِيدٌ",
               "correct": false
             }
           ],
-          "explanation": "بَيْتِ is the possessor of بَابُ, جَدِّ of بَيْتِ, and the ending ـي, \"my\", of جَدِّ: a chain of three. بَابُ is the subject, and جَدِيدٌ, \"new\", the predicate.",
-          "_objectId": "txt:role-grandfathers-door-new",
+          "explanation": "سَيَّارَةِ is the possessor of بَابُ, جَدِّ of سَيَّارَةِ, and the ending ـي, \"my\", of جَدِّ: a chain of three. بَابُ is the subject, and جَدِيدٌ, \"new\", the predicate.",
+          "_objectId": "txt:role-grandfathers-car-door",
           "_skill": "grammar",
           "fr": {
             "prompt": "Combien de compléments du nom (مُضَاف إِلَيْهِ) a-t-elle ?",
             "explanation": "بَيْتِ est le complément du nom de بَابُ, جَدِّ celui de بَيْتِ, et la terminaison ـي, « mon », celui de جَدِّ : une chaîne de trois. بَابُ est le sujet, et جَدِيدٌ, « neuve », le prédicat."
           },
-          "audioText": "بَابُ بَيْتِ جَدِّي جَدِيدٌ"
+          "audioText": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ"
         },
         {
-          "arabicPrompt": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ",
+          "arabicPrompt": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
           "prompt": "بَابَ plays two roles here. Which two?",
           "options": [
             {
@@ -1179,14 +1179,14 @@
               "correct": false
             }
           ],
-          "explanation": "بَابَ is what the boy opened, the object, and it is also the first noun of the iḍāfa بَابَ الْبَيْتِ, whose possessor is الْبَيْتِ.",
-          "_objectId": "txt:role-boy-opened-house-door",
+          "explanation": "بَابَ is what the man opened, the object, and it is also the first noun of the iḍāfa بَابَ الْمَكْتَبِ, whose possessor is الْمَكْتَبِ.",
+          "_objectId": "txt:role-man-opened-office-door",
           "_skill": "grammar",
           "fr": {
             "prompt": "بَابَ joue deux rôles ici. Lesquels ?",
             "explanation": "بَابَ est ce que le garçon a ouvert, le complément d'objet, et c'est aussi le premier nom de l'iḍāfa بَابَ الْبَيْتِ, dont le complément du nom est الْبَيْتِ."
           },
-          "audioText": "فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ"
+          "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ"
         },
         {
           "arabicPrompt": "كُنْتُ مَرِيضًا",
@@ -1235,11 +1235,11 @@
     "gr:idafa",
     "txt:role-read-it-yesterday",
     "txt:quran-rahman-1-4",
-    "txt:role-his-book-new",
-    "txt:link-book-i-read",
+    "txt:role-his-phone-new",
+    "txt:link-article-i-read",
     "txt:quran-kahf-1-relative",
-    "txt:role-grandfathers-door-new",
-    "txt:role-boy-opened-house-door",
+    "txt:role-grandfathers-car-door",
+    "txt:role-man-opened-office-door",
     "gr:kana-inna-roles"
   ]
 }

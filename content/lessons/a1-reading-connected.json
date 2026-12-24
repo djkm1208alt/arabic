@@ -7,8 +7,8 @@
   "skills": ["reading", "comprehension"],
   "objectives": [
     "gr:nominal-sentence", "gr:core-prepositions", "gr:negation-a1",
-    "txt:read-parents-office-home", "txt:read-tired-but-happy",
-    "txt:read-not-cold-today", "txt:read-this-not-my-pen"
+    "txt:read-parents-office-bank", "txt:read-tired-but-happy",
+    "txt:read-not-cold-today", "txt:read-this-not-my-phone"
   ],
   "steps": [
     {
@@ -31,15 +31,15 @@
     {
       "type": "practice-choice",
       "title": "Comprehension",
-      "arabicPrompt": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
-      "audioText": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَيْتِ",
+      "arabicPrompt": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَنْكِ",
+      "audioText": "الْأَبُ فِي الْمَكْتَبِ وَالْأُمُّ فِي الْبَنْكِ",
       "prompt": "Where is the mother?",
       "options": [
-        { "label": "At home", "correct": true },
+        { "label": "At the bank", "correct": true },
         { "label": "In the office", "correct": false },
         { "label": "At the university", "correct": false }
       ],
-      "explanation": "The second half — وَالْأُمُّ فِي الْبَيْتِ — says the mother is فِي الْبَيْتِ, at home."
+      "explanation": "The second half — وَالْأُمُّ فِي الْبَنْكِ — says the mother is فِي الْبَنْكِ, at the bank."
     },
     {
       "type": "practice-choice",

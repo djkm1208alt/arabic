@@ -18,9 +18,9 @@
     "txt:gram-def-sentence",
     "txt:gram-nominal-father",
     "txt:gram-nominal-mother",
-    "txt:gram-nominal-teacher",
-    "txt:gram-neg-not-big",
-    "txt:gram-neg-not-book",
+    "txt:gram-nominal-employee",
+    "txt:gram-neg-not-far",
+    "txt:gram-neg-not-bank",
     "txt:gram-neg-no-water"
   ],
   "steps": [
@@ -37,19 +37,19 @@
       "title": "One, two, or many",
       "body": [
         "A noun is singular, dual (exactly two), or plural.",
-        "The dual just adds ـَانِ: كِتَابٌ (a book) → كِتَابَانِ (two books).",
-        "Plurals are either regular — ـُونَ for groups of people, ـَاتٌ for many feminine things — or \"broken\", reshaped inside the word: كِتَابٌ → كُتُبٌ. You learn broken plurals one at a time.",
-        "A plural of non-human things counts as feminine singular for its adjective: كُتُبٌ جَمِيلَةٌ."
+        "The dual just adds ـَانِ: قِطَارٌ (a train) → قِطَارَانِ (two trains).",
+        "Plurals are either regular — ـُونَ for groups of people, ـَاتٌ for many feminine things — or \"broken\", reshaped inside the word: سُوقٌ → أَسْوَاقٌ. You learn broken plurals one at a time.",
+        "A plural of non-human things counts as feminine singular for its adjective: أَسْوَاقٌ كَبِيرَةٌ."
       ],
-      "previewSymbols": ["كِتَابٌ", "كِتَابَانِ", "كُتُبٌ"],
+      "previewSymbols": ["قِطَارٌ", "قِطَارَانِ", "أَسْوَاقٌ"],
       "previewAudio": true
     },
     {
       "type": "explain",
       "title": "\"a\" and \"the\"",
       "body": [
-        "An indefinite noun (\"a book\") ends in tanwīn — a doubled vowel, usually ـٌ, pronounced \"-un\": كِتَابٌ.",
-        "A definite noun (\"the book\") takes الـ at the front and drops the tanwīn: الْكِتَابُ.",
+        "An indefinite noun (\"a phone\") ends in tanwīn — a doubled vowel, usually ـٌ, pronounced \"-un\": هَاتِفٌ.",
+        "A definite noun (\"the phone\") takes الـ at the front and drops the tanwīn: الْهَاتِفُ.",
         "A noun never carries الـ and tanwīn at the same time."
       ],
       "previewSymbols": ["بَابٌ", "الْبَابُ"],
@@ -60,10 +60,10 @@
       "title": "A sentence with no verb",
       "body": [
         "Arabic has no present-tense word for \"is\" or \"are\". A sentence can be just a definite noun followed by an indefinite describing word:",
-        "الْبَيْتُ كَبِيرٌ — literally \"the-house big\" — means \"The house is big.\"",
-        "If you make the second word definite too (الْبَيْتُ الْكَبِيرُ) it is no longer a sentence — it just means \"the big house\"."
+        "الْمَكْتَبُ كَبِيرٌ — literally \"the-office big\" — means \"The office is big.\"",
+        "If you make the second word definite too (الْمَكْتَبُ الْكَبِيرُ) it is no longer a sentence — it just means \"the big office\"."
       ],
-      "previewSymbols": ["الْبَيْتُ", "كَبِيرٌ"],
+      "previewSymbols": ["الْمَكْتَبُ", "كَبِيرٌ"],
       "previewAudio": true
     },
     {
@@ -71,10 +71,10 @@
       "title": "Saying \"not\"",
       "body": [
         "To negate this kind of sentence, put لَيْسَ (\"is not\") in front — and the describing word then takes ـً:",
-        "لَيْسَ الْبَيْتُ كَبِيرًا — \"The house is not big.\"",
+        "لَيْسَ الْمَطَارُ بَعِيدًا — \"The airport is not far.\"",
         "لَا before a noun means \"no …\" / \"there is no …\": لَا مَاءَ (no water)."
       ],
-      "previewSymbols": ["لَيْسَ", "كَبِيرًا"],
+      "previewSymbols": ["لَيْسَ", "بَعِيدًا"],
       "previewAudio": true
     },
     {
@@ -86,15 +86,15 @@
     {
       "type": "practice-choice",
       "title": "Quick check",
-      "arabicPrompt": "الْكِتَابُ جَدِيدٌ",
-      "audioText": "الْكِتَابُ جَدِيدٌ",
+      "arabicPrompt": "الْهَاتِفُ رَخِيصٌ",
+      "audioText": "الْهَاتِفُ رَخِيصٌ",
       "prompt": "Why is there no word for \"is\" in this sentence?",
       "options": [
         { "label": "Arabic has no present-tense \"is / are\" — the two words sit side by side", "correct": true },
         { "label": "It was left out to keep the sentence short", "correct": false },
         { "label": "The word for \"is\" comes only in questions", "correct": false }
       ],
-      "explanation": "A nominal sentence joins a definite topic (الْكِتَابُ) and an indefinite comment (جَدِيدٌ) with no verb between them."
+      "explanation": "A nominal sentence joins a definite topic (الْهَاتِفُ) and an indefinite comment (رَخِيصٌ) with no verb between them."
     },
     {
       "type": "practice-choice",

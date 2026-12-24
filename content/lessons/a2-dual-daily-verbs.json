@@ -40,7 +40,7 @@
         { "arabic": "يَقْرَأُ الْقُرْآنَ", "translit": "yaqraʾu al-qurʾāna", "english": "he reads the Quran", "emphasisTag": "quranic" },
         { "arabic": "يَسْمَعُ الْأَذَانَ", "translit": "yasmaʿu al-adhāna", "english": "he hears the call to prayer", "emphasisTag": "quranic" },
         { "arabic": "يَطْلُبُ الْمَغْفِرَةَ", "translit": "yaṭlubu al-maghfirata", "english": "he seeks forgiveness", "emphasisTag": "quranic" },
-        { "arabic": "يَدْخُلُ الْبَيْتَ", "translit": "yadkhulu al-bayta", "english": "he enters the house", "emphasisTag": "both" }
+        { "arabic": "يَدْخُلُ الْمَكْتَبَ", "translit": "yadkhulu al-maktaba", "english": "he enters the office", "emphasisTag": "both" }
       ]
     },
     {
@@ -57,12 +57,12 @@
         "fr": { "prompt": "Choisissez le verbe au présent (ce qu'il fait maintenant)." },
         "variants": {
           "general": {
-            "arabicPrompt": "الطَّالِبُ ___ الرِّسَالَةَ",
-            "audioText": "الطَّالِبُ، الرِّسَالَةَ",
+            "arabicPrompt": "الْمُوَظَّفُ ___ الرِّسَالَةَ",
+            "audioText": "الْمُوَظَّفُ، الرِّسَالَةَ",
             "options": [
               { "label": "يَقْرَأُ", "correct": true },
               { "label": "قَرَأَ", "correct": false },
-              { "label": "يَكْتُبُ", "correct": false }
+              { "label": "كَتَبَ", "correct": false }
             ],
             "explanation": "يَقْرَأُ is the present (“reads”); قَرَأَ is the past (“read”).",
             "fr": { "explanation": "يَقْرَأُ est le présent (« lit ») ; قَرَأَ est le passé (« a lu »)." }
@@ -79,8 +79,8 @@
             "fr": { "explanation": "يَقْرَأُ est le présent (« lit ») ; قَرَأَ est le passé (« a lu »)." }
           },
           "both": {
-            "arabicPrompt": "الْوَلَدُ ___ الْبَيْتَ",
-            "audioText": "الْوَلَدُ، الْبَيْتَ",
+            "arabicPrompt": "الطَّبِيبُ ___ الْمُسْتَشْفَى",
+            "audioText": "الطَّبِيبُ، الْمُسْتَشْفَى",
             "options": [
               { "label": "يَدْخُلُ", "correct": true },
               { "label": "دَخَلَ", "correct": false },

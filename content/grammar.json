@@ -6,7 +6,7 @@
     "level": "A1",
     "rule": "A feminine noun (usually ending ة) takes a feminine adjective, which adds ة.",
     "examples": [
-      "txt:gram-gender-bint"
+      "txt:gram-gender-company"
     ],
     "commonErrors": [],
     "skills": [
@@ -108,7 +108,7 @@
     "examples": [
       "txt:gram-nominal-father",
       "txt:gram-nominal-mother",
-      "txt:gram-nominal-teacher"
+      "txt:gram-nominal-employee"
     ],
     "commonErrors": [
       "Looking for a word that means \"is\" — there is none.",
@@ -129,9 +129,9 @@
     "level": "A1",
     "rule": "هَذَا (this, m.), هَذِهِ (this, f.) and هَؤُلَاءِ (these, pl.) point at something and agree with its gender. Before an indefinite noun they form a sentence: هَذَا كِتَابٌ (this is a book). Before a definite noun they mean \"this …\": هَذَا الْكِتَابُ (this book).",
     "examples": [
-      "txt:gram-dem-book",
-      "txt:gram-dem-girl",
-      "txt:gram-dem-the-house"
+      "txt:gram-dem-key",
+      "txt:gram-dem-station",
+      "txt:gram-dem-the-restaurant"
     ],
     "commonErrors": [
       "Using هَذَا with a feminine noun: هَذَا بِنْتٌ should be هَذِهِ بِنْتٌ.",
@@ -152,14 +152,14 @@
     "level": "A1",
     "rule": "Possession is shown by a suffix on the noun, not a separate word: ـِي (my), ـكَ (your, m.), ـكِ (your, f.), ـهُ (his), ـهَا (her). A noun with a possessive suffix is already definite, so it takes no الـ and no tanwīn: كِتَابِي (my book), بَيْتُهُ (his house). The same mechanic extends to plural antecedents with three more suffixes: ـنَا (our, no gender split — بَيْتُنَا, \"our house\"), ـكُمْ (your, plural — أَيْنَ كِتَابُكُمْ؟, \"where is your book?\"), and ـهُمْ (their — مَدْرَسَتُهُمْ, \"their school\"). ـكُمْ and ـهُمْ are the masculine/mixed-group forms — the same default convention already used for the independent pronoun هُمْ (\"they, masculine/mixed group\"). Arabic also has specifically-feminine-plural forms (ـكُنَّ \"your, f.pl.,\" ـهُنَّ \"their, f.pl.\") and dual forms (ـكُمَا \"your, dual,\" ـهُمَا \"their, dual\") — rare enough at this level to name here and leave for later, the same way dual relative pronouns and Form IX stayed past B1.",
     "examples": [
-      "txt:gram-poss-my-book",
-      "txt:gram-poss-your-house",
+      "txt:gram-poss-my-computer",
+      "txt:gram-poss-your-office",
       "txt:gram-poss-her-bag",
-      "txt:gram-poss-our-house",
-      "txt:gram-poss-your-book-pl",
-      "txt:gram-poss-their-school",
+      "txt:gram-poss-our-company",
+      "txt:gram-poss-your-hotel-pl",
+      "txt:gram-poss-their-office",
       "txt:gram-poss-our-car",
-      "txt:gram-poss-their-teacher",
+      "txt:gram-poss-their-doctor",
       "txt:gram-poss-our-mosque",
       "txt:gram-poss-our-religion",
       "txt:gram-poss-your-mushaf",
@@ -211,8 +211,8 @@
     "level": "A1",
     "rule": "To negate a nominal sentence use لَيْسَ (is / are not) before the comment: لَيْسَ الْبَيْتُ كَبِيرًا (the house is not big) — the comment takes ـً after لَيْسَ. لَا negates the noun that follows it (\"no …\", \"there is no …\"); مَا is a plainer \"not\" before the comment.",
     "examples": [
-      "txt:gram-neg-not-big",
-      "txt:gram-neg-not-book",
+      "txt:gram-neg-not-far",
+      "txt:gram-neg-not-bank",
       "txt:gram-neg-no-water"
     ],
     "commonErrors": [
@@ -281,7 +281,7 @@
     "level": "A2",
     "rule": "كَانَ (kāna, \"was / were\") moves a nominal sentence into the past. It works like the nominal sentence's own topic-comment pair, except the comment (خَبَر كَانَ) becomes accusative: الْبَيْتُ كَبِيرٌ (the house is big) → كَانَ الْبَيْتُ كَبِيرًا (the house was big) — بَيْتُ stays nominative as كان's own subject (اِسْم كَانَ), and كَبِيرٌ's tanwīn shifts from ـٌ to ـًا. كان's own conjugation is irregular (a hollow root, و, that disappears in some forms): كَانَ (he was), كَانَتْ (she was), كَانُوا (they were), كُنْتُ (I was).",
     "examples": [
-      "txt:gram-kana-house",
+      "txt:gram-kana-train",
       "txt:gram-kana-fem",
       "txt:gram-kana-1sg",
       "txt:gram-lookalike-kana-lesson"
@@ -304,15 +304,15 @@
     "kind": "grammar",
     "name": "The genitive construct (إِضَافَة / iḍāfa)",
     "level": "A2",
-    "rule": "Two nouns in sequence express possession — no word for \"of\" is needed: بَيْتُ الرَّجُلِ (the man's house, literally \"house-of the-man\"). The first noun (مُضَاف) takes whatever case its role in the sentence needs but drops its own الـ and tanwīn; the second noun (مُضَاف إِلَيْهِ) is always genitive and carries the definiteness for the whole phrase — the first noun is never written with الـ even though the phrase as a whole is definite.",
+    "rule": "Two nouns in sequence express possession — no word for \"of\" is needed: مَكْتَبُ الرَّجُلِ (the man's office, literally \"office-of the-man\"). The first noun (مُضَاف) takes whatever case its role in the sentence needs but drops its own الـ and tanwīn; the second noun (مُضَاف إِلَيْهِ) is always genitive and carries the definiteness for the whole phrase — the first noun is never written with الـ even though the phrase as a whole is definite.",
     "examples": [
       "txt:gram-idafa-phrase",
       "txt:gram-idafa-sentence",
-      "txt:gram-idafa-pen-student"
+      "txt:gram-idafa-doctor-phone"
     ],
     "commonErrors": [
-      "Adding الـ to the first noun: الْبَيْتُ الرَّجُلِ is wrong — only the second noun takes الـ.",
-      "Forgetting the genitive on the second noun — بَيْتُ الرَّجُلُ should be بَيْتُ الرَّجُلِ.",
+      "Adding الـ to the first noun: الْمَكْتَبُ الرَّجُلِ is wrong — only the second noun takes الـ.",
+      "Forgetting the genitive on the second noun — بَيْتُ الرَّجُلُ should be مَكْتَبُ الرَّجُلِ.",
       "Inserting an adjective between the two nouns — a describing word goes after the whole iḍāfa, not inside it."
     ],
     "skills": [
@@ -691,7 +691,7 @@
     "commonErrors": [
       "Using الَّذِي/الَّتِي after an indefinite antecedent — رَجُلٌ الَّذِي سَافَرَ is wrong; drop الَّذِي entirely once the antecedent loses its الـ.",
       "Matching الَّذِي/الَّتِي to the wrong gender — they agree with the antecedent noun (الرَّجُلُ → الَّذِي, الْمَرْأَةُ → الَّتِي), not with anything inside the clause that follows.",
-      "Leaving out the pointing-back pronoun when you write an object-relative clause — in MSA write الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ, with ـهُ pointing back at الْكِتَابُ. (Classical and Qurʾānic Arabic often drops it; that is for reading, not for your own sentences. See gr:relative-resumptive.)",
+      "Leaving out the pointing-back pronoun when you write an object-relative clause — in MSA write الْمَقَالُ الَّذِي قَرَأْتُهُ مُفِيدٌ, with ـهُ pointing back at الْمَقَالُ. (Classical and Qurʾānic Arabic often drops it; that is for reading, not for your own sentences. See gr:relative-resumptive.)",
       "Using singular الَّذِي/الَّتِي with a plural, human antecedent — a group of teachers needs الَّذِينَ/اللَّاتِي, not الَّذِي/الَّتِي repeated for each one.",
       "Thinking الَّذِي/الَّتِي always need a noun before them — they can stand alone as \"the one who\": الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي, and in the Qur'an تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ (67:1)."
     ],
@@ -1283,7 +1283,7 @@
       "txt:gram-past-1sg",
       "txt:gram-idafa-phrase",
       "txt:gram-idafa-sentence",
-      "txt:gram-idafa-pen-student",
+      "txt:gram-idafa-doctor-phone",
       "txt:gram-case-five-nouns-raf",
       "txt:gram-case-five-nouns-nasb",
       "txt:gram-case-five-nouns-jarr",
@@ -1731,14 +1731,14 @@
     "kind": "grammar",
     "level": "B1",
     "name": "Pointing back (الْإِحَالَةُ)",
-    "rule": "Pointing back → once a noun is named, a pronoun stands in for it, so the noun isn't repeated: هُوَ, هِيَ, هُمْ on their own; ـهُ, ـهَا, ـهُمْ on a verb, a noun or a preposition; and a verb's own ending (دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا). The pronoun agrees with the noun it points back to: هِيَ and ـهَا for a feminine noun (عِنْدِي أُخْتٌ، وَهِيَ مُعَلِّمَةٌ), and for a plural of things too (هَذِهِ الْكُتُبُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ). ذَلِكَ points back to a whole idea (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ). الَّذِي joins two sentences about one noun, and a pronoun inside the new part points back to it: الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ; الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ. A verb before a plural doer is singular, and the verbs after it take the plural ending.",
+    "rule": "Pointing back → once a noun is named, a pronoun stands in for it, so the noun isn't repeated: هُوَ, هِيَ, هُمْ on their own; ـهُ, ـهَا, ـهُمْ on a verb, a noun or a preposition; and a verb's own ending (دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا). The pronoun agrees with the noun it points back to: هِيَ and ـهَا for a feminine noun (عِنْدِي أُخْتٌ، وَهِيَ مُعَلِّمَةٌ), and for a plural of things too (هَذِهِ الْكُتُبُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ). ذَلِكَ points back to a whole idea (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ). الَّذِي joins two sentences about one noun, and a pronoun inside the new part points back to it: الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ; الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ. A verb before a plural doer is singular, and the verbs after it take the plural ending.",
     "examples": [
       "txt:link-sister-teacher",
       "txt:link-bought-book-read",
       "txt:link-books-bought-them",
       "txt:link-quran-read-it",
       "txt:link-students-sat",
-      "txt:link-book-i-read",
+      "txt:link-article-i-read",
       "txt:link-mosque-we-pray",
       "txt:link-weather-so-garden",
       "txt:quran-sad-29-dpart",
@@ -1824,22 +1824,22 @@
     "kind": "grammar",
     "level": "B1",
     "name": "Subject and predicate, deeper (الْمُبْتَدَأُ وَالْخَبَرُ)",
-    "rule": "Subject and predicate → in a nominal sentence, the subject (مُبْتَدَأ) is what the sentence is about, and the predicate (خَبَر) is what is said about it. The subject is usually definite: a name, a word with ال, a pronoun (أَنَا طَالِبٌ) or an iḍāfa. The predicate can be one word (الطَّالِبُ سَعِيدٌ), a phrase (الطَّالِبُ فِي الْمَكْتَبَةِ) or a whole sentence (الْمُعَلِّمُ يَكْتُبُ الدَّرْسَ). When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْبَيْتِ رَجُلٌ, \"there is a man in the house\"; عِنْدِي سُؤَالٌ, \"I have a question\". The predicate can also come first for emphasis: لَكُمْ دِينُكُمْ, \"For you is your religion\" (Qur'an 109:6, Sahih International).",
+    "rule": "Subject and predicate → in a nominal sentence, the subject (مُبْتَدَأ) is what the sentence is about, and the predicate (خَبَر) is what is said about it. The subject is usually definite: a name, a word with ال, a pronoun (أَنَا مُهَنْدِسٌ) or an iḍāfa. The predicate can be one word (الطَّالِبُ سَعِيدٌ), a phrase (الطَّبِيبُ فِي الْمُسْتَشْفَى) or a whole sentence (الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ). When the subject is indefinite and the predicate is a phrase, the predicate comes first: فِي الْمَكْتَبِ رَجُلٌ, \"there is a man in the office\"; عِنْدِي سُؤَالٌ, \"I have a question\". The predicate can also come first for emphasis: لَكُمْ دِينُكُمْ, \"For you is your religion\" (Qur'an 109:6, Sahih International).",
     "examples": [
-      "txt:role-man-in-house",
+      "txt:role-man-in-office",
       "txt:role-i-have-question",
-      "txt:role-student-in-library",
-      "txt:role-teacher-writes-lesson",
-      "txt:role-i-am-student",
+      "txt:role-doctor-in-hospital",
+      "txt:role-employee-writes-message",
+      "txt:role-i-am-engineer",
       "txt:quran-kafirun-6-possessive",
       "txt:quran-hashr-24-participle",
       "txt:quran-buruj-21-22",
       "txt:quran-ikhlas-1-4"
     ],
     "commonErrors": [
-      "Starting with an indefinite subject (رَجُلٌ فِي الْبَيْتِ): put the phrase first, فِي الْبَيْتِ رَجُلٌ.",
-      "Taking the first word to be the subject every time: in عِنْدِي سُؤَالٌ and فِي الْبَيْتِ رَجُلٌ, the subject comes second.",
-      "Marking one word of a phrase predicate: in الطَّالِبُ فِي الْمَكْتَبَةِ, the predicate is the whole phrase فِي الْمَكْتَبَةِ.",
+      "Starting with an indefinite subject (رَجُلٌ فِي الْمَكْتَبِ): put the phrase first, فِي الْمَكْتَبِ رَجُلٌ.",
+      "Taking the first word to be the subject every time: in عِنْدِي سُؤَالٌ and فِي الْمَكْتَبِ رَجُلٌ, the subject comes second.",
+      "Marking one word of a phrase predicate: in الطَّبِيبُ فِي الْمُسْتَشْفَى, the predicate is the whole phrase فِي الْمُسْتَشْفَى.",
       "Calling the subject of a nominal sentence a doer (فَاعِل): a فَاعِل belongs to a verb, and comes after it."
     ],
     "skills": [
@@ -1856,13 +1856,13 @@
     "kind": "grammar",
     "level": "B1",
     "name": "Doer and object, deeper (الْفَاعِلُ وَالْمَفْعُولُ بِهِ)",
-    "rule": "Doer and object → in a verbal sentence, the doer (فَاعِل) is who does the verb, and it comes after it. It can be a noun (كَتَبَ الطُّلَّابُ الدَّرْسَ), the verb's own ending (كَتَبْتُ, كَتَبْنَا, كَتَبُوا) or hidden in the verb (كَتَبَ, \"he wrote\"; نَعْبُدُ, \"we worship\"). A noun before the verb is not its doer: in الطُّلَّابُ كَتَبُوا الدَّرْسَ, الطُّلَّابُ is the subject of a nominal sentence and the doer is the ending ـوا, which is why the verb then agrees in number. The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first (إِيَّاكَ نَعْبُدُ, \"It is You we worship\", Qur'an 1:5, Sahih International), and some verbs take two (يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ).",
+    "rule": "Doer and object → in a verbal sentence, the doer (فَاعِل) is who does the verb, and it comes after it. It can be a noun (كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ), the verb's own ending (كَتَبْتُ, كَتَبْنَا, كَتَبُوا) or hidden in the verb (كَتَبَ, \"he wrote\"; نَعْبُدُ, \"we worship\"). A noun before the verb is not its doer: in الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ, الطُّلَّابُ is the subject of a nominal sentence and the doer is the ending ـوا, which is why the verb then agrees in number. The object (مَفْعُول بِهِ) is what the verb is done to. It can be a pronoun on the verb (قَرَأْتُهُ, \"I read it\"), it can come first (إِيَّاكَ نَعْبُدُ, \"It is You we worship\", Qur'an 1:5, Sahih International), and some verbs take two (تُعَلِّمُ الْأُمُّ الْأَطْفَالَ الْعَرَبِيَّةَ).",
     "examples": [
-      "txt:role-students-wrote-vso",
-      "txt:role-students-wrote-svo",
-      "txt:role-boy-drinks-milk",
+      "txt:role-colleagues-wrote-vso",
+      "txt:role-colleagues-wrote-svo",
+      "txt:role-man-drinks-coffee",
       "txt:role-read-it-yesterday",
-      "txt:role-teacher-teaches-arabic",
+      "txt:role-mother-teaches-arabic",
       "txt:quran-rahman-1-4",
       "txt:quran-baqarah-282-scribe",
       "txt:quran-fatiha-5-form10",
@@ -1870,7 +1870,7 @@
       "txt:quran-baqarah-286-opening"
     ],
     "commonErrors": [
-      "Calling الطُّلَّابُ the doer in الطُّلَّابُ كَتَبُوا الدَّرْسَ: before the verb it is the subject, and the doer is ـوا.",
+      "Calling الطُّلَّابُ the doer in الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ: before the verb it is the subject, and the doer is ـوا.",
       "Thinking a verb with no noun after it has no doer: in كَتَبَ الدَّرْسَ, the doer is hidden, \"he\".",
       "Taking the first word to be the doer: in إِيَّاكَ نَعْبُدُ the object comes first, and the doer, \"we\", is hidden in نَعْبُدُ.",
       "Looking for one object only: يُعَلِّمُ and عَلَّمَ can take two, the person taught and what is taught."
@@ -1927,11 +1927,11 @@
     "name": "Words whose ending moves, and words that never change (الْمُعْرَبُ وَالْمَبْنِيُّ)",
     "rule": "Words whose ending moves, and words that never change → a noun's last vowel moves with its role: الْكِتَابُ, الْكِتَابَ, الْكِتَابِ are one word in three roles. Such a word is مُعْرَب. Some words never change, whatever their role: pronouns (هُوَ, أَنَا), هَذَا, الَّذِي and every particle (فِي, مِنْ, إِنَّ). These are مَبْنِيّ, \"built\": هُوَ is هُوَ as a subject, and still هُوَ after إِنَّ. The past verb is مَبْنِيّ too: its ending changes only with its doer (كَتَبَ, كَتَبْتُ, كَتَبُوا), never with the sentence around it. B2 names the endings; B1 only sorts the words.",
     "examples": [
-      "txt:role-student-read-teachers-book",
-      "txt:role-boy-opened-house-door",
+      "txt:role-man-read-doctors-letter",
+      "txt:role-man-opened-office-door",
       "txt:role-he-at-home",
       "txt:role-this-book-i-read",
-      "txt:link-book-i-read"
+      "txt:link-article-i-read"
     ],
     "commonErrors": [
       "Thinking every word changes its ending with its role: هُوَ, هَذَا and الَّذِي stay the same wherever they stand.",

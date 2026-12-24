@@ -74,14 +74,14 @@
         "fr": { "prompt": "Quel mot est l'auteur — celui qui fait l'action ?" },
         "variants": {
           "general": {
-            "arabicPrompt": "الطَّالِبُ يَقْرَأُ الرِّسَالَةَ",
-            "audioText": "الطَّالِبُ يَقْرَأُ الرِّسَالَةَ",
+            "arabicPrompt": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ",
+            "audioText": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ",
             "options": [
-              { "label": "الطَّالِبُ", "correct": true },
+              { "label": "الْمُوَظَّفُ", "correct": true },
               { "label": "يَقْرَأُ", "correct": false },
               { "label": "الرِّسَالَةَ", "correct": false }
             ],
-            "explanation": "الطَّالِبُ is the Doer — the one reading. الرِّسَالَةَ is the Receiver.",
+            "explanation": "الْمُوَظَّفُ is the Doer — the one reading. الرِّسَالَةَ is the Receiver.",
             "fr": { "explanation": "الطَّالِبُ est l'auteur — celui qui lit. الرِّسَالَةَ est le complément." }
           },
           "quranic": {
@@ -96,14 +96,14 @@
             "fr": { "explanation": "الْمُسْلِمُ est l'auteur — celui qui lit. الْقُرْآنَ est le complément." }
           },
           "both": {
-            "arabicPrompt": "الْوَلَدُ يَكْتُبُ الرِّسَالَةَ",
-            "audioText": "الْوَلَدُ يَكْتُبُ الرِّسَالَةَ",
+            "arabicPrompt": "الطَّبِيبُ يَكْتُبُ الرِّسَالَةَ",
+            "audioText": "الطَّبِيبُ يَكْتُبُ الرِّسَالَةَ",
             "options": [
-              { "label": "الْوَلَدُ", "correct": true },
+              { "label": "الطَّبِيبُ", "correct": true },
               { "label": "يَكْتُبُ", "correct": false },
               { "label": "الرِّسَالَةَ", "correct": false }
             ],
-            "explanation": "الْوَلَدُ is the Doer — the one writing. الرِّسَالَةَ is the Receiver.",
+            "explanation": "الطَّبِيبُ is the Doer — the one writing. الرِّسَالَةَ is the Receiver.",
             "fr": { "explanation": "الْوَلَدُ est l'auteur — celui qui écrit. الرِّسَالَةَ est le complément." }
           }
         }

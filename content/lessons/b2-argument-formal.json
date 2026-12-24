@@ -41,7 +41,7 @@
       "type": "explain",
       "title": "A formal message (الرِّسَالَةُ الرَّسْمِيَّةُ)",
       "body": [
-        "A message to a school's director, or to the mosque committee, asks for something with respect. Its parts come in order.",
+        "A message to a library's director, or to the mosque committee, asks for something with respect. Its parts come in order.",
         "The greeting: السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ، (\"Dear Director,\") or إِلَى لَجْنَةِ الْمَسْجِدِ الْمُحْتَرَمَةِ، (\"To the respected mosque committee,\"). الْمُحْتَرَم agrees with its noun. Then the opening: تَحِيَّةً طَيِّبَةً، وَبَعْدُ، (\"kind greetings; and now to my subject\").",
         "The purpose: أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ… (\"I am writing to you about…\"). Then the request and its reason, as in a paragraph that argues: أَطْلُبُ مِنْكُمْ أَنْ… or أَقْتَرِحُ أَنْ…, with لِأَنَّ… or الْمُشْكِلَةُ أَنَّ….",
         "The close: وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ (\"yours faithfully\"), or وَجَزَاكُمُ اللَّهُ خَيْرًا, the plural of جَزَاكَ اللَّهُ خَيْرًا. Then the name.",
@@ -74,15 +74,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ.",
-          "translit": "aktubu ilaykum bi-khuṣūṣi maktabati l-madrasati",
-          "english": "I am writing to you about the school library. (the purpose)",
+          "arabic": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ.",
+          "translit": "aktubu ilaykum bi-khuṣūṣi maktabati l-madīnati",
+          "english": "I am writing to you about the city library. (the purpose)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْمُشْكِلَةُ أَنَّ بَعْضَ الطُّلَّابِ لَا يَجِدُونَ فِي الْبَيْتِ غُرْفَةً لِلدِّرَاسَةِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ بَعْدَ الدُّرُوسِ.",
-          "translit": "al-mushkilatu anna baʿḍa ṭ-ṭullābi lā yajidūna fī l-bayti ghurfatan li-d-dirāsati, li-dhālika aṭlubu minkum an taftaḥū l-maktabata baʿda d-durūsi",
-          "english": "The problem is that some students have no room at home to study in, so I ask you to open the library after lessons. (the request and its reason)",
+          "arabic": "الْمُشْكِلَةُ أَنَّ كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ يَوْمَ السَّبْتِ.",
+          "translit": "al-mushkilatu anna kathīran mina n-nāsi yaʿmalūna ḥattā l-masāʾi, li-dhālika aṭlubu minkum an taftaḥū l-maktabata yawma s-sabti",
+          "english": "The problem is that many people work until the evening, so I ask you to open the library on Saturdays. (the request and its reason)",
           "emphasisTag": "general"
         },
         {
@@ -92,9 +92,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "سَارَةُ خَالِد، طَالِبَةٌ فِي الْمَدْرَسَةِ",
-          "translit": "sāratu khālid, ṭālibatun fī l-madrasati",
-          "english": "Sara Khalid, a student at the school (the name)",
+          "arabic": "سَارَةُ خَالِد، مِنْ قُرَّاءِ الْمَكْتَبَةِ",
+          "translit": "sāratu khālid, min qurrāʾi l-maktabati",
+          "english": "Sara Khalid, one of the library's readers (the name)",
           "emphasisTag": "general"
         },
         {
@@ -227,7 +227,7 @@
             "objectIds": [
               "lex:arg-21"
             ],
-            "arabicPrompt": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ.",
+            "arabicPrompt": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ.",
             "prompt": "Which part of a formal message is this?",
             "options": [
               {
@@ -244,7 +244,7 @@
               }
             ],
             "explanation": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ… says what the message is about: its purpose. It comes after the opening, before the request.",
-            "audioText": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ."
+            "audioText": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ."
           },
           "quranic": {
             "objectIds": [
@@ -310,9 +310,9 @@
         "variants": {
           "general": {
             "objectId": "lex:arg-21",
-            "prompt": "“I am writing to you about the school library.” Choose the word.",
+            "prompt": "“I am writing to you about the city library.” Choose the word.",
             "before": "أَكْتُبُ إِلَيْكُمْ ",
-            "after": " مَكْتَبَةِ الْمَدْرَسَةِ.",
+            "after": " مَكْتَبَةِ الْمَدِينَةِ.",
             "options": [
               "بِخُصُوصِ",
               "لِأَنَّ",
@@ -364,7 +364,7 @@
         "prompt": "Put the message in order: the greeting, the opening, the purpose, the request, the close, then the name.",
         "variants": {
           "general": {
-            "prompt": "To the school's director: put the message in order.",
+            "prompt": "To the library's director: put the message in order.",
             "items": [
               {
                 "label": "السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ،"
@@ -373,16 +373,16 @@
                 "label": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ،"
               },
               {
-                "label": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ."
+                "label": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ."
               },
               {
-                "label": "الْمُشْكِلَةُ أَنَّ بَعْضَ الطُّلَّابِ لَا يَجِدُونَ فِي الْبَيْتِ غُرْفَةً لِلدِّرَاسَةِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ بَعْدَ الدُّرُوسِ."
+                "label": "الْمُشْكِلَةُ أَنَّ كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ يَوْمَ السَّبْتِ."
               },
               {
                 "label": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ."
               },
               {
-                "label": "سَارَةُ خَالِد، طَالِبَةٌ فِي الْمَدْرَسَةِ"
+                "label": "سَارَةُ خَالِد، مِنْ قُرَّاءِ الْمَكْتَبَةِ"
               }
             ]
           },
@@ -410,7 +410,7 @@
             ]
           },
           "both": {
-            "prompt": "To the school's director: put the message in order.",
+            "prompt": "To the library's director: put the message in order.",
             "items": [
               {
                 "label": "السَّيِّدُ الْمُدِيرُ الْمُحْتَرَمُ،"
@@ -419,16 +419,16 @@
                 "label": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ،"
               },
               {
-                "label": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدْرَسَةِ."
+                "label": "أَكْتُبُ إِلَيْكُمْ بِخُصُوصِ مَكْتَبَةِ الْمَدِينَةِ."
               },
               {
-                "label": "الْمُشْكِلَةُ أَنَّ بَعْضَ الطُّلَّابِ لَا يَجِدُونَ فِي الْبَيْتِ غُرْفَةً لِلدِّرَاسَةِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ بَعْدَ الدُّرُوسِ."
+                "label": "الْمُشْكِلَةُ أَنَّ كَثِيرًا مِنَ النَّاسِ يَعْمَلُونَ حَتَّى الْمَسَاءِ، لِذَلِكَ أَطْلُبُ مِنْكُمْ أَنْ تَفْتَحُوا الْمَكْتَبَةَ يَوْمَ السَّبْتِ."
               },
               {
                 "label": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ."
               },
               {
-                "label": "سَارَةُ خَالِد، طَالِبَةٌ فِي الْمَدْرَسَةِ"
+                "label": "سَارَةُ خَالِد، مِنْ قُرَّاءِ الْمَكْتَبَةِ"
               }
             ]
           }
