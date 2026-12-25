@@ -40,13 +40,15 @@
     {
       "type": "practice-choice",
       "title": "Flip it the right way",
-      "prompt": "Three days and three hours — which pairing flips the gender correctly? (يَوْم is masculine; سَاعَة is feminine.)",
+      "arabicPrompt": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثُ سَاعَاتٍ",
+      "audioText": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثُ سَاعَاتٍ",
+      "prompt": "يَوْم is masculine and سَاعَة is feminine. Why does the number take ة with أَيَّام but drop it with سَاعَات?",
       "options": [
-        { "label": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثُ سَاعَاتٍ", "correct": true },
-        { "label": "ثَلَاثُ أَيَّامٍ، ثَلَاثَةُ سَاعَاتٍ", "correct": false },
-        { "label": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثَةُ سَاعَاتٍ", "correct": false }
+        { "label": "3–10 take the opposite gender to their noun: ة for a masculine noun, no ة for a feminine one", "correct": true },
+        { "label": "The number agrees with its noun's gender, the way an adjective does", "correct": false },
+        { "label": "ة is kept or dropped to match the sound of the next word", "correct": false }
       ],
-      "explanation": "The number takes the opposite gender to its noun: masculine يَوْم → ثَلَاثَةُ (with ة), feminine سَاعَة → ثَلَاثُ (no ة). Only the first pairing flips both."
+      "explanation": "This is the reversed agreement from a2-u3: masculine يَوْم → ثَلَاثَةُ (with ة), feminine سَاعَة → ثَلَاثُ (no ة). Only 3–10 flip the gender this way."
     },
     {
       "type": "reading-practice",
