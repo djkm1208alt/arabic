@@ -958,7 +958,9 @@ function compile(data, legacyMap) {
                     // both pulled from the referenced objects, no Arabic inlined in the lesson
                     const txt = objs.filter(o => o.kind === "text");
                     out.items = lex.map(l => ({ arabic: l.ar, translit: l.translit, english: l.en }))
-                        .concat(txt.map(t => ({ arabic: t.vowelled, translit: t.translit, english: t.en })));
+                        .concat(txt.map(t => t.reduced
+                            ? { arabic: t.reduced, vowelled: t.vowelled, translit: t.translit, english: t.en }
+                            : { arabic: t.vowelled, translit: t.translit, english: t.en }));
                 }
                 return out;
             }
