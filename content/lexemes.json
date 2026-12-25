@@ -5923,6 +5923,336 @@
     "notes": "ج is a moon letter: fī l-janūbi, with the l heard. North is شَمَال."
   },
   {
+    "id": "lex:trn-01",
+    "kind": "lexeme",
+    "ar": "طَرِيق",
+    "translit": "ṭarīq",
+    "en": "road, way",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "A1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الطَّرِيقُ إِلَى الْمَطَارِ مُزْدَحِمٌ هٰذَا الصَّبَاحَ.",
+      "translit": "aṭ-ṭarīqu ilā al-maṭāri muzdaḥimun hādhā aṣ-ṣabāḥa.",
+      "en": "The road to the airport is crowded this morning."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural طُرُق ṭuruq."
+  },
+  {
+    "id": "lex:trn-02",
+    "kind": "lexeme",
+    "ar": "مِتْرُو",
+    "translit": "mitrū",
+    "en": "metro",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "نَأْخُذُ الْمِتْرُو كُلَّ يَوْمٍ إِلَى الْعَمَلِ.",
+      "translit": "naʾkhudhu al-mitrū kulla yawmin ilā al-ʿamali.",
+      "en": "We take the metro to work every day."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Invariable loanword; no case endings."
+  },
+  {
+    "id": "lex:trn-03",
+    "kind": "lexeme",
+    "ar": "مَوْقِف",
+    "translit": "mawqif",
+    "en": "stop; car park",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَنْتَظِرُ الرُّكَّابُ فِي مَوْقِفِ الْحَافِلَةِ.",
+      "translit": "yantaẓiru ar-rukkābu fī mawqifi al-ḥāfilati.",
+      "en": "The passengers are waiting at the bus stop."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَوَاقِف mawāqif; also a car park / parking space."
+  },
+  {
+    "id": "lex:trn-04",
+    "kind": "lexeme",
+    "ar": "قِيَادَة",
+    "translit": "qiyādah",
+    "en": "driving",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الْقِيَادَةُ فِي الْمَدِينَةِ تَحْتَاجُ إِلَى صَبْرٍ.",
+      "translit": "al-qiyādatu fī al-madīnati taḥtāju ilā ṣabrin.",
+      "en": "Driving in the city requires patience."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Verbal noun of قَادَ to drive / to lead."
+  },
+  {
+    "id": "lex:trn-05",
+    "kind": "lexeme",
+    "ar": "تَأَخَّرَ",
+    "translit": "taʾakhkhara",
+    "en": "to be late, delayed",
+    "pos": "verb",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَأَخَّرَ الْقِطَارُ عِشْرِينَ دَقِيقَةً بِسَبَبِ الْأَمْطَارِ.",
+      "translit": "taʾakhkhara al-qiṭāru ʿishrīna daqīqatan bisababi al-amṭāri.",
+      "en": "The train was twenty minutes late because of the rain."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form V; يَتَأَخَّر; تَأْخِير delay."
+  },
+  {
+    "id": "lex:trn-06",
+    "kind": "lexeme",
+    "ar": "غَادَرَ",
+    "translit": "ghādara",
+    "en": "to leave, to depart",
+    "pos": "verb",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "غَادَرَتِ الطَّائِرَةُ فِي مَوْعِدِهَا تَمَامًا.",
+      "translit": "ghādarati aṭ-ṭāʾiratu fī mawʿidihā tamāman.",
+      "en": "The plane departed exactly on time."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form III; يُغَادِر; مُغَادَرَة departure."
+  },
+  {
+    "id": "lex:trn-07",
+    "kind": "lexeme",
+    "ar": "رَكِبَ",
+    "translit": "rakiba",
+    "en": "to ride, to get on",
+    "pos": "verb",
+    "topic": "travel",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "رَكِبْنَا الْقِطَارَ مِنَ الْمَحَطَّةِ الرَّئِيسِيَّةِ.",
+      "translit": "rakibnā al-qiṭāra mina al-maḥaṭṭati ar-raʾīsiyyati.",
+      "en": "We got on the train at the main station."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "يَرْكَب; opposite نَزَلَ to get off."
+  },
+  {
+    "id": "lex:trn-08",
+    "kind": "lexeme",
+    "ar": "رَصِيف",
+    "translit": "raṣīf",
+    "en": "platform; pavement",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَقِفُ الْمُسَافِرُونَ عَلَى الرَّصِيفِ الثَّانِي.",
+      "translit": "yaqifu al-musāfirūna ʿalā ar-raṣīfi ath-thānī.",
+      "en": "The travellers are standing on platform two."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural أَرْصِفَة arṣifah; also pavement / sidewalk."
+  },
+  {
+    "id": "lex:trn-09",
+    "kind": "lexeme",
+    "ar": "اِزْدِحَام",
+    "translit": "izdiḥām",
+    "en": "congestion",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَكْثُرُ الِازْدِحَامُ فِي سَاعَاتِ الذُّرْوَةِ.",
+      "translit": "yakthuru al-izdiḥāmu fī sāʿāti adh-dhurwati.",
+      "en": "Congestion is heavy during rush hour."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Verbal noun of اِزْدَحَمَ; adjective مُزْدَحِم crowded."
+  },
+  {
+    "id": "lex:trn-10",
+    "kind": "lexeme",
+    "ar": "رُكَّاب",
+    "translit": "rukkāb",
+    "en": "passengers",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "طَلَبَ السَّائِقُ مِنَ الرُّكَّابِ إِبْرَازَ التَّذَاكِرِ.",
+      "translit": "ṭalaba as-sāʾiqu mina ar-rukkābi ibrāza at-tadhākiri.",
+      "en": "The driver asked the passengers to show their tickets."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural of رَاكِب rākib passenger."
+  },
+  {
+    "id": "lex:trn-11",
+    "kind": "lexeme",
+    "ar": "جَدْوَل الْمَوَاعِيد",
+    "translit": "jadwal al-mawāʿīd",
+    "en": "timetable",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَغَيَّرَ جَدْوَلُ الْمَوَاعِيدِ بَعْدَ تَوْقِيتِ الشِّتَاءِ.",
+      "translit": "taghayyara jadwalu al-mawāʿīdi baʿda tawqīti ash-shitāʾi.",
+      "en": "The timetable changed after the winter schedule."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Literally schedule of appointments; also جَدْوَل زَمَنِيّ."
+  },
+  {
+    "id": "lex:trn-12",
+    "kind": "lexeme",
+    "ar": "إِشَارَة الْمُرُور",
+    "translit": "ishārat al-murūr",
+    "en": "traffic light",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَوَقَّفَتِ السَّيَّارَاتُ عِنْدَ إِشَارَةِ الْمُرُورِ الْحَمْرَاءِ.",
+      "translit": "tawaqqafati as-sayyārātu ʿinda ishārati al-murūri al-ḥamrāʾi.",
+      "en": "The cars stopped at the red traffic light."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Literally traffic signal; plural إِشَارَات ishārāt."
+  },
+  {
+    "id": "lex:trn-13",
+    "kind": "lexeme",
+    "ar": "رُخْصَة قِيَادَة",
+    "translit": "rukhṣat qiyādah",
+    "en": "driving licence",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "جَدَّدَ رُخْصَةَ الْقِيَادَةِ قَبْلَ انْتِهَائِهَا.",
+      "translit": "jaddada rukhṣata al-qiyādati qabla intihāʾihā.",
+      "en": "He renewed his driving licence before it expired."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural رُخَص rukhaṣ licences."
+  },
+  {
+    "id": "lex:trn-14",
+    "kind": "lexeme",
+    "ar": "وَقُود",
+    "translit": "waqūd",
+    "en": "fuel",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَسْعَارُ الْوَقُودِ ارْتَفَعَتْ هٰذَا الْعَامَ.",
+      "translit": "asʿāru al-waqūdi irtafaʿat hādhā al-ʿāma.",
+      "en": "Fuel prices have risen this year."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Collective; مَحَطَّة وَقُود fuel / petrol station."
+  },
+  {
+    "id": "lex:trn-15",
+    "kind": "lexeme",
+    "ar": "رِحْلَة جَوِّيَّة",
+    "translit": "riḥlah jawwiyyah",
+    "en": "flight",
+    "pos": "noun",
+    "topic": "travel",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "حُجِزَتِ الرِّحْلَةُ الْجَوِّيَّةُ إِلَى تُونِسَ مَسَاءً.",
+      "translit": "ḥujizati ar-riḥlatu al-jawwiyyatu ilā tūnisa masāʾan.",
+      "en": "The flight to Tunis was booked for the evening."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Literally aerial trip; plural رِحْلَات riḥlāt."
+  },
+  {
     "id": "lex:bod-01",
     "kind": "lexeme",
     "ar": "رَأْس",
@@ -11639,6 +11969,314 @@
     ],
     "prereqs": [],
     "notes": "The screen of a phone, a computer or a television. عَلَى الشَّاشَةِ, on screen."
+  },
+  {
+    "id": "lex:tec-01",
+    "kind": "lexeme",
+    "ar": "مَلَفّ",
+    "translit": "malaff",
+    "en": "file",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَرْسَلْتُ الْمَلَفَّ إِلَى الْمُدِيرِ بِالْبَرِيدِ.",
+      "translit": "arsaltu al-malaffa ilā al-mudīri bil-barīdi.",
+      "en": "I sent the file to the manager by email."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَلَفَّات malaffāt; also a physical folder."
+  },
+  {
+    "id": "lex:tec-02",
+    "kind": "lexeme",
+    "ar": "طَابِعَة",
+    "translit": "ṭābiʿah",
+    "en": "printer",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الطَّابِعَةُ لَا تَعْمَلُ مُنْذُ الصَّبَاحِ.",
+      "translit": "aṭ-ṭābiʿatu lā taʿmalu mundhu aṣ-ṣabāḥi.",
+      "en": "The printer hasn't worked since the morning."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "From طَبَعَ to print; plural طَابِعَات ṭābiʿāt."
+  },
+  {
+    "id": "lex:tec-03",
+    "kind": "lexeme",
+    "ar": "إِنْتَرْنِت",
+    "translit": "intarnit",
+    "en": "internet",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِنْقَطَعَ الْإِنْتَرْنِتُ فِي الْحَيِّ لِسَاعَتَيْنِ.",
+      "translit": "inqaṭaʿa al-intarnitu fī al-ḥayyi lisāʿatayni.",
+      "en": "The internet went down in the neighbourhood for two hours."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Loanword; also الشَّبَكَة the net."
+  },
+  {
+    "id": "lex:tec-04",
+    "kind": "lexeme",
+    "ar": "بَرِيد إِلِكْتُرُونِيّ",
+    "translit": "barīd iliktrūnī",
+    "en": "email",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "وَصَلَنِي بَرِيدٌ إِلِكْتُرُونِيٌّ مِنَ الشَّرِكَةِ.",
+      "translit": "waṣalanī barīdun iliktrūniyyun mina ash-sharikati.",
+      "en": "I received an email from the company."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Literally electronic mail; colloquial short form إِيمِيل."
+  },
+  {
+    "id": "lex:tec-05",
+    "kind": "lexeme",
+    "ar": "كَلِمَة السِّرّ",
+    "translit": "kalimat as-sirr",
+    "en": "password",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "نَسِيتُ كَلِمَةَ السِّرِّ وَلَمْ أَسْتَطِعِ الدُّخُولَ.",
+      "translit": "nasītu kalimata as-sirri wa-lam astaṭiʿi ad-dukhūla.",
+      "en": "I forgot the password and couldn't log in."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Literally word of the secret; also كَلِمَة مُرُور."
+  },
+  {
+    "id": "lex:tec-06",
+    "kind": "lexeme",
+    "ar": "اِتَّصَلَ",
+    "translit": "ittaṣala",
+    "en": "to call, to get in touch",
+    "pos": "verb",
+    "topic": "objects",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِتَّصَلْتُ بِالطَّبِيبِ لِحَجْزِ مَوْعِدٍ.",
+      "translit": "ittaṣaltu biṭ-ṭabībi liḥajzi mawʿidin.",
+      "en": "I called the doctor to book an appointment."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form VIII; يَتَّصِل بـ; اِتِّصَال contact / call."
+  },
+  {
+    "id": "lex:tec-07",
+    "kind": "lexeme",
+    "ar": "تَطْبِيق",
+    "translit": "taṭbīq",
+    "en": "app, application",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "حَمَّلْتُ تَطْبِيقًا لِتَنْظِيمِ الْوَقْتِ.",
+      "translit": "ḥammaltu taṭbīqan litanẓīmi al-waqti.",
+      "en": "I downloaded an app to organise my time."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural تَطْبِيقَات taṭbīqāt; also application / implementation."
+  },
+  {
+    "id": "lex:tec-08",
+    "kind": "lexeme",
+    "ar": "مَوْقِع",
+    "translit": "mawqiʿ",
+    "en": "website, site",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "نَشَرَتِ الْجَرِيدَةُ الْخَبَرَ عَلَى مَوْقِعِهَا.",
+      "translit": "nasharati al-jarīdatu al-khabara ʿalā mawqiʿihā.",
+      "en": "The newspaper published the news on its website."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَوَاقِع mawāqiʿ; also location / position."
+  },
+  {
+    "id": "lex:tec-09",
+    "kind": "lexeme",
+    "ar": "حِسَاب",
+    "translit": "ḥisāb",
+    "en": "account",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَنْشَأَ حِسَابًا عَلَى الْمَوْقِعِ لِمُتَابَعَةِ الْأَخْبَارِ.",
+      "translit": "anshaʾa ḥisāban ʿalā al-mawqiʿi limutābaʿati al-akhbāri.",
+      "en": "He created an account on the site to follow the news."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural حِسَابَات ḥisābāt; also bill / arithmetic / bank account."
+  },
+  {
+    "id": "lex:tec-10",
+    "kind": "lexeme",
+    "ar": "شَبَكَة",
+    "translit": "shabakah",
+    "en": "network",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الشَّبَكَةُ ضَعِيفَةٌ فِي هٰذِهِ الْمِنْطَقَةِ.",
+      "translit": "ash-shabakatu ḍaʿīfatun fī hādhihi al-minṭaqati.",
+      "en": "The network is weak in this area."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural شَبَكَات shabakāt; also web / net."
+  },
+  {
+    "id": "lex:tec-11",
+    "kind": "lexeme",
+    "ar": "بَطَّارِيَّة",
+    "translit": "baṭṭāriyyah",
+    "en": "battery",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "فَرَغَتْ بَطَّارِيَّةُ الْهَاتِفِ قَبْلَ نِهَايَةِ الْيَوْمِ.",
+      "translit": "faraghat baṭṭāriyyatu al-hātifi qabla nihāyati al-yawmi.",
+      "en": "The phone's battery ran out before the end of the day."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Loanword; plural بَطَّارِيَّات baṭṭāriyyāt."
+  },
+  {
+    "id": "lex:tec-12",
+    "kind": "lexeme",
+    "ar": "شَحَنَ",
+    "translit": "shaḥana",
+    "en": "to charge (a battery)",
+    "pos": "verb",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَشْحَنُ الْهَاتِفَ كُلَّ لَيْلَةٍ قَبْلَ النَّوْمِ.",
+      "translit": "ashḥanu al-hātifa kulla laylatin qabla an-nawmi.",
+      "en": "I charge the phone every night before sleeping."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "يَشْحَن; شَحْن charging; also to ship / to freight."
+  },
+  {
+    "id": "lex:tec-13",
+    "kind": "lexeme",
+    "ar": "تَحْدِيث",
+    "translit": "taḥdīth",
+    "en": "update",
+    "pos": "noun",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَتَطَلَّبُ التَّطْبِيقُ تَحْدِيثًا لِيَعْمَلَ بِشَكْلٍ أَفْضَلَ.",
+      "translit": "yataṭallabu at-taṭbīqu taḥdīthan liyaʿmala bishaklin afḍala.",
+      "en": "The app requires an update to run better."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Verbal noun of حَدَّثَ to update; plural تَحْدِيثَات taḥdīthāt."
+  },
+  {
+    "id": "lex:tec-14",
+    "kind": "lexeme",
+    "ar": "حَمَّلَ",
+    "translit": "ḥammala",
+    "en": "to download",
+    "pos": "verb",
+    "topic": "objects",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "حَمَّلَ الْمَلَفَّ مِنَ الْمَوْقِعِ الرَّسْمِيِّ.",
+      "translit": "ḥammala al-malaffa mina al-mawqiʿi ar-rasmiyyi.",
+      "en": "He downloaded the file from the official site."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form II; يُحَمِّل; تَحْمِيل download; opposite رَفَعَ to upload."
   },
   {
     "id": "lex:nws-36",
