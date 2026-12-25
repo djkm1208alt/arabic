@@ -15365,5 +15365,643 @@
     ],
     "prereqs": [],
     "notes": "A مُلَخَّص keeps the position and the reasons, and leaves out the examples and the quotations."
+  },
+  {
+    "id": "lex:civ-01",
+    "kind": "lexeme",
+    "ar": "تِلْفَاز",
+    "translit": "tilfāz",
+    "en": "television",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تُذِيعُ الْقَنَاةُ الْأَخْبَارَ عَلَى التِّلْفَازِ مَسَاءً.",
+      "translit": "tudhīʿu al-qanātu al-akhbāra ʿalā at-tilfāzi masāʾan.",
+      "en": "The channel broadcasts the news on television in the evening."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Also تِلِفِزْيُون tilifizyūn; plural تِلْفَازَات tilfāzāt."
+  },
+  {
+    "id": "lex:civ-02",
+    "kind": "lexeme",
+    "ar": "حُكُومَة",
+    "translit": "ḥukūmah",
+    "en": "government",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَعْلَنَتِ الْحُكُومَةُ خُطَّةً لِتَطْوِيرِ النَّقْلِ.",
+      "translit": "aʿlanati al-ḥukūmatu khuṭṭatan litaṭwīri an-naqli.",
+      "en": "The government announced a plan to develop transport."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural حُكُومَات ḥukūmāt; adjective حُكُومِيّ governmental."
+  },
+  {
+    "id": "lex:civ-03",
+    "kind": "lexeme",
+    "ar": "وِزَارَة",
+    "translit": "wizārah",
+    "en": "ministry",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تُشْرِفُ وِزَارَةُ الصِّحَّةِ عَلَى الْمُسْتَشْفَيَاتِ.",
+      "translit": "tushrifu wizāratu aṣ-ṣiḥḥati ʿalā al-mustashfayāti.",
+      "en": "The ministry of health supervises the hospitals."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural وِزَارَات wizārāt; وَزِير minister."
+  },
+  {
+    "id": "lex:civ-04",
+    "kind": "lexeme",
+    "ar": "قَانُون",
+    "translit": "qānūn",
+    "en": "law",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَحْمِي الْقَانُونُ حُقُوقَ الْمُوَاطِنِينَ.",
+      "translit": "yaḥmī al-qānūnu ḥuqūqa al-muwāṭinīna.",
+      "en": "The law protects the citizens' rights."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural قَوَانِين qawānīn; adjective قَانُونِيّ legal."
+  },
+  {
+    "id": "lex:civ-05",
+    "kind": "lexeme",
+    "ar": "قَرَار",
+    "translit": "qarār",
+    "en": "decision",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِتَّخَذَ الْمَجْلِسُ قَرَارًا مُهِمًّا بِالْإِجْمَاعِ.",
+      "translit": "ittakhadha al-majlisu qarāran muhimman bil-ijmāʿi.",
+      "en": "The council took an important decision unanimously."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural قَرَارَات qarārāt; اِتَّخَذَ قَرَارًا to take a decision."
+  },
+  {
+    "id": "lex:civ-06",
+    "kind": "lexeme",
+    "ar": "مُجْتَمَع",
+    "translit": "mujtamaʿ",
+    "en": "society, community",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يُسَاعِدُ الْعَمَلُ التَّطَوُّعِيُّ فِي خِدْمَةِ الْمُجْتَمَعِ.",
+      "translit": "yusāʿidu al-ʿamalu at-taṭawwuʿiyyu fī khidmati al-mujtamaʿi.",
+      "en": "Volunteer work helps in serving the community."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مُجْتَمَعَات mujtamaʿāt; adjective مُجْتَمَعِيّ social."
+  },
+  {
+    "id": "lex:civ-07",
+    "kind": "lexeme",
+    "ar": "مَسْؤُول",
+    "translit": "masʾūl",
+    "en": "official; responsible",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "صَرَّحَ مَسْؤُولٌ كَبِيرٌ بِأَنَّ الْمَشْرُوعَ سَيَبْدَأُ قَرِيبًا.",
+      "translit": "ṣarraḥa masʾūlun kabīrun biʾanna al-mashrūʿa sayabdaʾu qarīban.",
+      "en": "A senior official stated that the project will begin soon."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَسْؤُولُون masʾūlūn; also adjective responsible."
+  },
+  {
+    "id": "lex:civ-08",
+    "kind": "lexeme",
+    "ar": "تَطَوُّع",
+    "translit": "taṭawwuʿ",
+    "en": "volunteering",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَزِيدُ التَّطَوُّعُ مِنْ خِبْرَةِ الشَّبَابِ الْعَمَلِيَّةِ.",
+      "translit": "yazīdu at-taṭawwuʿu min khibrati ash-shabābi al-ʿamaliyyati.",
+      "en": "Volunteering increases young people's practical experience."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Verbal noun of تَطَوَّعَ; مُتَطَوِّع volunteer."
+  },
+  {
+    "id": "lex:civ-09",
+    "kind": "lexeme",
+    "ar": "حَقّ",
+    "translit": "ḥaqq",
+    "en": "right",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "لِكُلِّ إِنْسَانٍ الْحَقُّ فِي التَّعْبِيرِ عَنْ رَأْيِهِ.",
+      "translit": "likulli insānin al-ḥaqqu fī at-taʿbīri ʿan raʾyihi.",
+      "en": "Every person has the right to express their opinion."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural حُقُوق ḥuqūq; حُقُوق الْإِنْسَان human rights."
+  },
+  {
+    "id": "lex:civ-10",
+    "kind": "lexeme",
+    "ar": "بَيَان",
+    "translit": "bayān",
+    "en": "statement",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَصْدَرَتِ الشَّرِكَةُ بَيَانًا رَسْمِيًّا لِتَوْضِيحِ مَوْقِفِهَا.",
+      "translit": "aṣdarati ash-sharikatu bayānan rasmiyyan litawḍīḥi mawqifihā.",
+      "en": "The company issued an official statement to clarify its position."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural بَيَانَات bayānāt (the plural also means 'data')."
+  },
+  {
+    "id": "lex:civ-11",
+    "kind": "lexeme",
+    "ar": "اِنْتِخَابَات",
+    "translit": "intikhābāt",
+    "en": "elections",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "شَارَكَ عَدَدٌ كَبِيرٌ مِنَ النَّاسِ فِي الِانْتِخَابَاتِ الْأَخِيرَةِ.",
+      "translit": "shāraka ʿadadun kabīrun mina an-nāsi fī al-intikhābāti al-akhīrati.",
+      "en": "A large number of people took part in the recent elections."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural-form noun; singular اِنْتِخَاب election, choosing."
+  },
+  {
+    "id": "lex:civ-12",
+    "kind": "lexeme",
+    "ar": "مُؤْتَمَر صَحَفِيّ",
+    "translit": "muʾtamar ṣaḥafī",
+    "en": "press conference",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "عَقَدَ الْوَزِيرُ مُؤْتَمَرًا صَحَفِيًّا لِلرَّدِّ عَلَى الْأَسْئِلَةِ.",
+      "translit": "ʿaqada al-wazīru muʾtamaran ṣaḥafiyyan lirraddi ʿalā al-asʾilati.",
+      "en": "The minister held a press conference to answer the questions."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مُؤْتَمَرَات صَحَفِيَّة; مُؤْتَمَر alone is a conference."
+  },
+  {
+    "id": "lex:civ-13",
+    "kind": "lexeme",
+    "ar": "اِسْتِطْلَاع رَأْي",
+    "translit": "istiṭlāʿ raʾy",
+    "en": "opinion poll",
+    "pos": "noun",
+    "topic": "civic",
+    "level": "B2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَظْهَرَ اسْتِطْلَاعُ الرَّأْيِ تَأْيِيدًا وَاسِعًا لِلْقَرَارِ.",
+      "translit": "aẓhara istiṭlāʿu ar-raʾyi taʾyīdan wāsiʿan lilqarāri.",
+      "en": "The opinion poll showed wide support for the decision."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural اِسْتِطْلَاعَات رَأْي; اِسْتِطْلَاع alone is a survey."
+  },
+  {
+    "id": "lex:cul-01",
+    "kind": "lexeme",
+    "ar": "فِيلْم",
+    "translit": "fīlm",
+    "en": "film",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "شَاهَدْنَا فِيلْمًا وَثَائِقِيًّا عَنْ تَارِيخِ الْمَدِينَةِ.",
+      "translit": "shāhadnā fīlman wathāʾiqiyyan ʿan tārīkhi al-madīnati.",
+      "en": "We watched a documentary film about the city's history."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural أَفْلَام aflām."
+  },
+  {
+    "id": "lex:cul-02",
+    "kind": "lexeme",
+    "ar": "مُوسِيقَى",
+    "translit": "mūsīqā",
+    "en": "music",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَمْلَأُ الْمُوسِيقَى الْهَادِئَةُ الْمَقْهَى كُلَّ مَسَاءٍ.",
+      "translit": "tamlaʾu al-mūsīqā al-hādiʾatu al-maqhā kulla masāʾin.",
+      "en": "Quiet music fills the café every evening."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Adjective and noun مُوسِيقِيّ musical, musician."
+  },
+  {
+    "id": "lex:cul-03",
+    "kind": "lexeme",
+    "ar": "فَنّ",
+    "translit": "fann",
+    "en": "art",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يُعَبِّرُ الْفَنُّ عَنْ مَشَاعِرِ النَّاسِ وَأَفْكَارِهِمْ.",
+      "translit": "yuʿabbiru al-fannu ʿan mashāʿiri an-nāsi wa-afkārihim.",
+      "en": "Art expresses people's feelings and ideas."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural فُنُون funūn; فَنَّان artist."
+  },
+  {
+    "id": "lex:cul-04",
+    "kind": "lexeme",
+    "ar": "قَامُوس",
+    "translit": "qāmūs",
+    "en": "dictionary",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "بَحَثْتُ عَنْ مَعْنَى الْكَلِمَةِ فِي الْقَامُوسِ.",
+      "translit": "baḥathtu ʿan maʿnā al-kalimati fī al-qāmūsi.",
+      "en": "I looked up the word's meaning in the dictionary."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural قَوَامِيس qawāmīs."
+  },
+  {
+    "id": "lex:cul-05",
+    "kind": "lexeme",
+    "ar": "هِوَايَة",
+    "translit": "hiwāyah",
+    "en": "hobby",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "A2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "الرَّسْمُ هِوَايَةٌ مُفِيدَةٌ تُرِيحُ الْأَعْصَابَ.",
+      "translit": "ar-rasmu hiwāyatun mufīdatun turīḥu al-aʿṣāba.",
+      "en": "Drawing is a useful hobby that relaxes the nerves."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural هِوَايَات hiwāyāt."
+  },
+  {
+    "id": "lex:cul-06",
+    "kind": "lexeme",
+    "ar": "ثَقَافَة",
+    "translit": "thaqāfah",
+    "en": "culture",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَعْكِسُ الْمَأْكُولَاتُ الشَّعْبِيَّةُ ثَقَافَةَ الْبَلَدِ.",
+      "translit": "taʿkisu al-maʾkūlātu ash-shaʿbiyyatu thaqāfata al-baladi.",
+      "en": "Popular dishes reflect the country's culture."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Adjective ثَقَافِيّ cultural; مُثَقَّف educated, cultured."
+  },
+  {
+    "id": "lex:cul-07",
+    "kind": "lexeme",
+    "ar": "دَوْرَة",
+    "translit": "dawrah",
+    "en": "course",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِلْتَحَقَ بِدَوْرَةٍ تَدْرِيبِيَّةٍ فِي إِدَارَةِ الْمَشَارِيعِ.",
+      "translit": "iltaḥaqa bidawratin tadrībiyyatin fī idārati al-mashārīʿi.",
+      "en": "He enrolled in a training course in project management."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural دَوْرَات dawrāt; also cycle, session."
+  },
+  {
+    "id": "lex:cul-08",
+    "kind": "lexeme",
+    "ar": "مُحَاضَرَة",
+    "translit": "muḥāḍarah",
+    "en": "lecture, talk",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "أَلْقَى الْبَاحِثُ مُحَاضَرَةً عَنِ الطَّاقَةِ الْمُتَجَدِّدَةِ.",
+      "translit": "alqā al-bāḥithu muḥāḍaratan ʿani aṭ-ṭāqati al-mutajaddidati.",
+      "en": "The researcher gave a lecture on renewable energy."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مُحَاضَرَات muḥāḍarāt; from حَاضَرَ to lecture."
+  },
+  {
+    "id": "lex:cul-09",
+    "kind": "lexeme",
+    "ar": "رِوَايَة",
+    "translit": "riwāyah",
+    "en": "novel",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَدُورُ أَحْدَاثُ الرِّوَايَةِ فِي مَدِينَةٍ سَاحِلِيَّةٍ.",
+      "translit": "tadūru aḥdāthu ar-riwāyati fī madīnatin sāḥiliyyatin.",
+      "en": "The novel's events take place in a coastal city."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural رِوَايَات riwāyāt; رِوَائِيّ novelist."
+  },
+  {
+    "id": "lex:cul-10",
+    "kind": "lexeme",
+    "ar": "مَعْرِض",
+    "translit": "maʿriḍ",
+    "en": "exhibition, fair",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "اِفْتُتِحَ مَعْرِضٌ لِلْفُنُونِ التَّشْكِيلِيَّةِ فِي الْعَاصِمَةِ.",
+      "translit": "iftutiḥa maʿriḍun lilfunūni at-tashkīliyyati fī al-ʿāṣimati.",
+      "en": "An exhibition of visual arts opened in the capital."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَعَارِض maʿāriḍ; also showroom."
+  },
+  {
+    "id": "lex:cul-11",
+    "kind": "lexeme",
+    "ar": "مَسْرَح",
+    "translit": "masraḥ",
+    "en": "theatre",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "عُرِضَتْ مَسْرَحِيَّةٌ كُومِيدِيَّةٌ عَلَى الْمَسْرَحِ الْوَطَنِيِّ.",
+      "translit": "ʿuriḍat masraḥiyyatun kūmīdiyyatun ʿalā al-masraḥi al-waṭaniyyi.",
+      "en": "A comedy play was performed at the national theatre."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَسَارِح masāriḥ; مَسْرَحِيَّة a stage play."
+  },
+  {
+    "id": "lex:cul-12",
+    "kind": "lexeme",
+    "ar": "مَهَارَة",
+    "translit": "mahārah",
+    "en": "skill",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَتَطَلَّبُ الْعَمَلُ مَهَارَةً عَالِيَةً فِي التَّوَاصُلِ.",
+      "translit": "yataṭallabu al-ʿamalu mahāratan ʿāliyatan fī at-tawāṣuli.",
+      "en": "The job requires a high skill in communication."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مَهَارَات mahārāt."
+  },
+  {
+    "id": "lex:cul-13",
+    "kind": "lexeme",
+    "ar": "تَرْجَمَة",
+    "translit": "tarjamah",
+    "en": "translation",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "صَدَرَتْ تَرْجَمَةٌ عَرَبِيَّةٌ لِهٰذِهِ الرِّوَايَةِ الشَّهِيرَةِ.",
+      "translit": "ṣadarat tarjamatun ʿarabiyyatun lihādhihi ar-riwāyati ash-shahīrati.",
+      "en": "An Arabic translation of this famous novel was released."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "From تَرْجَمَ to translate; مُتَرْجِم translator."
+  },
+  {
+    "id": "lex:cul-14",
+    "kind": "lexeme",
+    "ar": "تَدَرَّبَ",
+    "translit": "tadarraba",
+    "en": "to practise, to train",
+    "pos": "verb",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يَتَدَرَّبُ الْمُوَظَّفُ عَلَى بَرْنَامَجٍ حَاسُوبِيٍّ.",
+      "translit": "yatadarrabu al-muwaẓẓafu ʿalā barnāmajin ḥāsūbiyyin.",
+      "en": "The employee is training on a computer program."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Form V; يَتَدَرَّب; تَدْرِيب training."
+  },
+  {
+    "id": "lex:cul-15",
+    "kind": "lexeme",
+    "ar": "مِهْرَجَان",
+    "translit": "mihrajān",
+    "en": "festival",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B1",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "يُقَامُ مِهْرَجَانُ السِّينَمَا فِي الصَّيْفِ كُلَّ عَامٍ.",
+      "translit": "yuqāmu mihrajānu as-sīnamā fī aṣ-ṣayfi kulla ʿāmin.",
+      "en": "The cinema festival is held in the summer every year."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Plural مِهْرَجَانَات mihrajānāt."
+  },
+  {
+    "id": "lex:cul-16",
+    "kind": "lexeme",
+    "ar": "تُرَاث",
+    "translit": "turāth",
+    "en": "heritage",
+    "pos": "noun",
+    "topic": "culture",
+    "level": "B2",
+    "emphasisTag": "general",
+    "example": {
+      "ar": "تَحْرِصُ الدَّوْلَةُ عَلَى حِفْظِ التُّرَاثِ الْوَطَنِيِّ.",
+      "translit": "taḥriṣu ad-dawlatu ʿalā ḥifẓi at-turāthi al-waṭaniyyi.",
+      "en": "The state is keen to preserve the national heritage."
+    },
+    "tags": [],
+    "skills": [
+      "vocabulary"
+    ],
+    "prereqs": [],
+    "notes": "Collective; adjective تُرَاثِيّ traditional."
   }
 ]
