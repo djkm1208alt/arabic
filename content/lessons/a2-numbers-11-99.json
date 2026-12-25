@@ -27,6 +27,28 @@
       "previewAudio": true
     },
     {
+      "type": "explain",
+      "title": "First, the gender flip — again",
+      "body": [
+        "One callback before the new rules. For 3 to 10, the number takes the opposite gender to the noun it counts — the flip you met at A1.",
+        "A masculine noun keeps the ة on the number: ثَلَاثَةُ أَيَّامٍ (three days — يَوْم is masculine). A feminine noun drops it: ثَلَاثُ سَاعَاتٍ (three hours — سَاعَة is feminine).",
+        "Same number word, opposite ending, decided by the noun. 11 and 12 below still lean on this; 20 to 90 will drop gender altogether."
+      ],
+      "previewSymbols": ["ثَلَاثَةُ أَيَّامٍ", "ثَلَاثُ سَاعَاتٍ"],
+      "previewAudio": true
+    },
+    {
+      "type": "practice-choice",
+      "title": "Flip it the right way",
+      "prompt": "Three days and three hours — which pairing flips the gender correctly? (يَوْم is masculine; سَاعَة is feminine.)",
+      "options": [
+        { "label": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثُ سَاعَاتٍ", "correct": true },
+        { "label": "ثَلَاثُ أَيَّامٍ، ثَلَاثَةُ سَاعَاتٍ", "correct": false },
+        { "label": "ثَلَاثَةُ أَيَّامٍ، ثَلَاثَةُ سَاعَاتٍ", "correct": false }
+      ],
+      "explanation": "The number takes the opposite gender to its noun: masculine يَوْم → ثَلَاثَةُ (with ة), feminine سَاعَة → ثَلَاثُ (no ة). Only the first pairing flips both."
+    },
+    {
       "type": "reading-practice",
       "title": "Eleven to a hundred",
       "intro": "Read each number, then the seven example sentences. Tap 🔊 to hear any line.",
