@@ -9,7 +9,7 @@
     "watchLemmaMax": 0.05
   },
   "ratchet": {
-    "_comment": "Hard ceiling per level for the cliche-cluster share, the childish share and the hard collocation count. A level that has been rewritten sits at or under the caps; a level that has not yet been rewritten sits at its measured share on the day the policy landed, and may only go down. Lower a number when a batch lands (never raise one). `tolerance` absorbs rounding from small edits. Lowered after M28-B17 phases 1–2 (A0–A2 sit under the 5–10% band; B1/B2 at their measured share after the first B1/B2 batch).",
+    "_comment": "Hard ceiling per level for the cliche-cluster share, the childish share and the hard collocation count. A level that has been rewritten sits at or under the caps; a level that has not yet been rewritten sits at its measured share on the day the policy landed, and may only go down. Lower a number when a batch lands (never raise one). `tolerance` absorbs rounding from small edits. Lowered after M28-B17 phases 1–2 (A0–A2 sit under the 5–10% band; B1/B2 at their measured share after the first B1/B2 batch). B2 lowered again after phase 3 (b2-u4 Reading the News), to its measured 17.4%.",
     "tolerance": 0.005,
     "levels": {
       "A0": {
@@ -33,7 +33,7 @@
         "rewritten": false
       },
       "B2": {
-        "cluster": 0.259,
+        "cluster": 0.175,
         "childish": 0.008,
         "rewritten": false
       }
@@ -1087,7 +1087,8 @@
           "رَخِيص",
           "rakhīṣ",
           "cheap",
-          "A1"
+          "A1",
+          "رخيص(ة)?|رخيصا"
         ],
         [
           "نَقْد",

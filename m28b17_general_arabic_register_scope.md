@@ -103,4 +103,6 @@ This batch does four things:
 ## 6. Follow-ups
 
 - **Phases 3–8 of the audit plan** (§5 there): `b2-u4` first, then `b1-u6`, `b1-u4`, `b2-u5` with `b1-u2`, `b1-u5` with `b1-u1` and `b1-u3`, then a polish of `b2-u1`–`b2-u3`. Each phase is one batch that lowers its ratchet.
+  - **Phase 3 (`b2-u4`) is built** on `claude/m28b17-phase3-b2-u4`: B2 went from 25.8% to 17.4%, and its ratchet from 25.9% to 17.5%. Phases 4–8 are next.
+  - `b2-u6` is in no phase yet (audit §5).
 - **`a2-dual-daily-verbs`, Quranic variant:** its distractor يَسْمَعُ may also be a correct answer. It is reported and left alone here, because this batch does not touch the Quranic track.
