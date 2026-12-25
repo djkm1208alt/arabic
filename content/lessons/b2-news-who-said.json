@@ -36,7 +36,7 @@
       "title": "Who says so?",
       "body": [
         "A report keeps apart what happened and who says so. The source comes with a reporting verb: قال, qāla, said; أكد, akkada, stressed; أشار إلى, ashāra ilā, pointed out; أضاف, aḍāfa, added.",
-        "After قال comes إنّ; after the others comes أنّ: قال المدير إن المكتبة مفتوحة, but أكد المدير أن الدخول مجاني. In print both lose their shadda, so look at the hamza: under the alif (إن) after قال, on top (أن) after the others. Both belong to إنّ and its sisters (b1-u7): read aloud, the noun after them takes a fatḥa.",
+        "After قال comes إنّ; after the others comes أنّ: قال المدير إن العيادة مفتوحة, but أكد المدير أن الخضار رخيصة. In print both lose their shadda, so look at the hamza: under the alif (إن) after قال, on top (أن) after the others. Both belong to إنّ and its sisters (b1-u7): read aloud, the noun after them takes a fatḥa.",
         "وفقا لـ, wafqan li-, \"according to\", names a source without a verb: وفقا للبلدية، الحديقة مفتوحة. And و + the verb carries the report on: وأضاف, \"and he added\", is the same speaker again.",
         "What a source says is their claim. The report tells you that it was said, not that it is true.",
         "In Sūrat an-Naml the hoopoe comes back with a report and says where it comes from: \"I have come to you from Sheba with certain news\" (27:22, Sahih International). Sulaymān (Solomon) does not take it on trust: \"We will see whether you were truthful or were of the liars\" (27:27, Sahih International)."
@@ -53,17 +53,17 @@
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
       "items": [
         {
-          "arabic": "قال مدير المكتبة إن المكتبة مفتوحة كل يوم.",
-          "vowelled": "قَالَ مُدِيرُ الْمَكْتَبَةِ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ.",
-          "translit": "qāla mudīru l-maktabati inna l-maktabata maftūḥatun kulla yawmin.",
-          "english": "The library's director said the library is open every day. (قال, then إن)",
+          "arabic": "قال مدير العيادة إن العيادة مفتوحة كل يوم.",
+          "vowelled": "قَالَ مُدِيرُ الْعِيَادَةِ إِنَّ الْعِيَادَةَ مَفْتُوحَةٌ كُلَّ يَوْمٍ.",
+          "translit": "qāla mudīru l-ʿiyādati inna l-ʿiyādata maftūḥatun kulla yawmin.",
+          "english": "The clinic's director said the clinic is open every day. (قال, then إن)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "أكد المدير أن الدخول مجاني.",
-          "vowelled": "أَكَّدَ الْمُدِيرُ أَنَّ الدُّخُولَ مَجَّانِيٌّ.",
-          "translit": "akkada l-mudīru anna d-dukhūla majjāniyyun.",
-          "english": "The director stressed that entry is free. (أكد, then أن)",
+          "arabic": "أكد المدير أن الخضار رخيصة.",
+          "vowelled": "أَكَّدَ الْمُدِيرُ أَنَّ الْخُضَارَ رَخِيصَةٌ.",
+          "translit": "akkada l-mudīru anna l-khuḍāra rakhīṣatun.",
+          "english": "The director stressed that the vegetables are cheap. (أكد, then أن)",
           "emphasisTag": "both"
         },
         {
@@ -121,9 +121,9 @@
         "prompt": "Choose the word that follows the reporting verb.",
         "variants": {
           "general": {
-            "prompt": "“The director stressed that entry is free.” Choose the word after أكد.",
+            "prompt": "“The director stressed that the vegetables are cheap.” Choose the word after أكد.",
             "before": "أكد المدير ",
-            "after": " الدخول مجاني",
+            "after": " الخضار رخيصة",
             "options": [
               "أن",
               "إن",
@@ -143,9 +143,9 @@
             "answer": "إن"
           },
           "both": {
-            "prompt": "“The library's director said the library is open every day.” Choose the word after قال.",
-            "before": "قال مدير المكتبة ",
-            "after": " المكتبة مفتوحة كل يوم",
+            "prompt": "“The clinic's director said the clinic is open every day.” Choose the word after قال.",
+            "before": "قال مدير العيادة ",
+            "after": " العيادة مفتوحة كل يوم",
             "options": [
               "إن",
               "أن",
@@ -213,11 +213,11 @@
             ]
           },
           "both": {
-            "arabicPrompt": "وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
-            "prompt": "Who says that entry is free?",
+            "arabicPrompt": "وقال مدير العيادة إن العيادة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدواء مجاني للأطفال.",
+            "prompt": "Who says that medicine is free?",
             "options": [
               {
-                "label": "The library's director",
+                "label": "The clinic's director",
                 "correct": true
               },
               {
@@ -229,7 +229,7 @@
                 "correct": false
               }
             ],
-            "explanation": "وقال مدير المكتبة إن…, then وأضاف أن…: أضاف, \"he added\", keeps the same speaker, the director.",
+            "explanation": "وقال مدير العيادة إن…, then وأضاف أن…: أضاف, \"he added\", keeps the same speaker, the director.",
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -368,7 +368,7 @@
       "title": "Lesson check: 3 questions",
       "questions": [
         {
-          "arabicPrompt": "أكد المدير … الدخول مجاني",
+          "arabicPrompt": "أكد المدير … الخضار رخيصة",
           "prompt": "Which word goes in the gap, after أكد, \"he stressed\"?",
           "options": [
             {
@@ -389,7 +389,7 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "وأضاف المدير أن المكتبة تقدم دروسا يوم السبت.",
+          "arabicPrompt": "وأضاف المدير أن العيادة تقدم دروسا يوم السبت.",
           "prompt": "What does أضاف tell you here?",
           "options": [
             {

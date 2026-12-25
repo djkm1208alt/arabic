@@ -68,19 +68,19 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "فريق المدرسة يفوز بالمسابقة",
+          "arabicPrompt": "فريق الشركة يفوز بالمسابقة",
           "prompt": "What does the headline report?",
           "options": [
             {
-              "label": "The school team has won the competition.",
+              "label": "The company team has won the competition.",
               "correct": true
             },
             {
-              "label": "The school team will take part in the competition.",
+              "label": "The company team will take part in the competition.",
               "correct": false
             },
             {
-              "label": "The school team is losing the competition.",
+              "label": "The company team is losing the competition.",
               "correct": false
             }
           ],
@@ -89,36 +89,36 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "أمطار غزيرة اليوم: المدارس مغلقة",
+          "arabicPrompt": "أمطار غزيرة اليوم: المحطات مغلقة",
           "prompt": "What does the headline say?",
           "options": [
             {
-              "label": "Heavy rain today, and the schools are closed.",
+              "label": "Heavy rain today, and the stations are closed.",
               "correct": true
             },
             {
-              "label": "Heavy rain tomorrow, and the schools are open.",
+              "label": "Heavy rain tomorrow, and the stations are open.",
               "correct": false
             },
             {
-              "label": "The schools are closed for the holidays.",
+              "label": "The stations are closed for repairs.",
               "correct": false
             }
           ],
-          "explanation": "اليوم, al-yawma, today. After the colon, the second fact: المدارس مغلقة, the schools are closed.",
+          "explanation": "اليوم, al-yawma, today. After the colon, the second fact: المحطات مغلقة, the stations are closed.",
           "_objectId": "gr:news-headline",
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
-          "prompt": "Who held the writing competition?",
+          "arabicPrompt": "نظمت الشركة يوم الاثنين مسابقة للجري، شارك فيها أربعون موظفا.",
+          "prompt": "Who held the running race?",
           "options": [
             {
-              "label": "The university",
+              "label": "The company",
               "correct": true
             },
             {
-              "label": "Forty students",
+              "label": "Forty employees",
               "correct": false
             },
             {
@@ -126,12 +126,12 @@
               "correct": false
             }
           ],
-          "explanation": "نظمت, then its doer: الجامعة, the university. The forty students took part (شارك فيها).",
+          "explanation": "نظمت, then its doer: الشركة, the company. The forty employees took part (شارك فيها).",
           "_objectId": "gr:fail-maful",
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "نظمت الجامعة يوم الاثنين مسابقة للكتابة، شارك فيها أربعون طالبا.",
+          "arabicPrompt": "نظمت الشركة يوم الاثنين مسابقة للجري، شارك فيها أربعون موظفا.",
           "prompt": "When was it held?",
           "options": [
             {
@@ -152,15 +152,15 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "قال المدير إن الطلاب قرؤوا كتبا كثيرة.",
-          "prompt": "Who says the students read many books?",
+          "arabicPrompt": "قال المدير إن القراء كتبوا قصصا كثيرة.",
+          "prompt": "Who says the readers wrote many stories?",
           "options": [
             {
               "label": "The director",
               "correct": true
             },
             {
-              "label": "The students",
+              "label": "The readers",
               "correct": false
             },
             {
@@ -168,7 +168,7 @@
               "correct": false
             }
           ],
-          "explanation": "قال المدير إن…: the director says it. The students are what he talks about (إن الطلاب…).",
+          "explanation": "قال المدير إن…: the director says it. The readers are what he talks about (إن القراء…).",
           "_objectId": "gr:reported-speech",
           "_skill": "reading"
         },
@@ -176,19 +176,19 @@
           "prompt": "Which sentence is written correctly?",
           "options": [
             {
-              "label": "أكد المدير أن الدخول مجاني",
+              "label": "أكد المدير أن الخضار رخيصة",
               "correct": true
             },
             {
-              "label": "أكد المدير إن الدخول مجاني",
+              "label": "أكد المدير إن الخضار رخيصة",
               "correct": false
             },
             {
-              "label": "قال المدير أن الدخول مجاني",
+              "label": "قال المدير أن الخضار رخيصة",
               "correct": false
             }
           ],
-          "explanation": "أكد takes أنّ, with the hamza on top; قال takes إنّ, with the hamza under the alif. So أكد المدير أن الدخول مجاني, but قال المدير إن الدخول مجاني.",
+          "explanation": "أكد takes أنّ, with the hamza on top; قال takes إنّ, with the hamza under the alif. So أكد المدير أن الخضار رخيصة, but قال المدير إن الخضار رخيصة.",
           "_objectId": "gr:reported-speech",
           "_skill": "reading"
         },
@@ -236,7 +236,7 @@
                 "correct": true
               },
               {
-                "label": "A library, on Thursday",
+                "label": "A clinic, on Thursday",
                 "correct": false
               },
               {
@@ -273,23 +273,23 @@
             ]
           },
           "both": {
-            "arabicPrompt": "افتتحت البلدية صباح أمس مكتبة جديدة للأطفال في وسط المدينة، فيها أكثر من ألف كتاب. وقال مدير المكتبة إن المكتبة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدخول مجاني.",
-            "prompt": "Who opened the library, and who says entry is free?",
+            "arabicPrompt": "افتتحت البلدية صباح أمس عيادة جديدة للأطفال في وسط المدينة، يعمل فيها عشرون طبيبا. وقال مدير العيادة إن العيادة مفتوحة كل يوم من الساعة التاسعة صباحا إلى الساعة الخامسة مساء، وأضاف أن الدواء مجاني للأطفال.",
+            "prompt": "Who opened the clinic, and who says medicine is free?",
             "options": [
               {
-                "label": "The council opened it; its director says entry is free.",
+                "label": "The council opened it; its director says medicine is free.",
                 "correct": true
               },
               {
-                "label": "The director opened it; the council says entry is free.",
+                "label": "The director opened it; the council says medicine is free.",
                 "correct": false
               },
               {
-                "label": "The council opened it; the reporter says entry is free.",
+                "label": "The council opened it; the reporter says medicine is free.",
                 "correct": false
               }
             ],
-            "explanation": "The lead's doer is البلدية, the council. The quotation, وقال مدير المكتبة… وأضاف أن الدخول مجاني, is the director's.",
+            "explanation": "The lead's doer is البلدية, the council. The quotation, وقال مدير العيادة… وأضاف أن الدواء مجاني, is the director's.",
             "objectIds": [
               "gr:reported-speech"
             ]
@@ -375,9 +375,9 @@
             "answer": "إن"
           },
           "both": {
-            "prompt": "“The director added that the library gives lessons on Saturdays.”",
+            "prompt": "“The director added that the clinic gives lessons on Saturdays.”",
             "before": "أضاف المدير ",
-            "after": " المكتبة تقدم دروسا يوم السبت",
+            "after": " العيادة تقدم دروسا يوم السبت",
             "options": [
               "أن",
               "إن",

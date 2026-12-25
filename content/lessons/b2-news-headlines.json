@@ -17,6 +17,7 @@
     "lex:nws-16",
     "lex:nws-17",
     "lex:nws-18",
+    "lex:nws-38",
     "lex:exp-30",
     "lex:wor-30",
     "txt:news-hl-library-children",
@@ -38,9 +39,9 @@
       "title": "A headline in a few words",
       "body": [
         "A news headline (عنوان) is a sentence cut to its core: no verb \"to be\", usually no full stop and, like every text in this unit, no marks. Read it as print gives it, then check yourself.",
-        "Many headlines open with a maṣdar, the noun of an action (b1-u3), which names the event: افتتاح مكتبة جديدة, iftitāḥu maktabatin jadīdatin, \"opening of a new library\", reads as \"A new library has opened\".",
+        "Many headlines open with a maṣdar, the noun of an action (b1-u3), which names the event: افتتاح عيادة جديدة, iftitāḥu ʿiyādatin jadīdatin, \"opening of a new clinic\", reads as \"A new clinic has opened\".",
         "Others open with a noun and then a present verb, even for what has already happened: المدينة تفتتح حديقة جديدة, \"the city opens a new park\", reports a park that has opened.",
-        "A colon or a comma joins two facts in one headline: أمطار غزيرة غدا: المدارس مغلقة, \"heavy rain tomorrow: schools closed\".",
+        "A colon or a comma joins two facts in one headline: أمطار غزيرة غدا: المحطات مغلقة, \"heavy rain tomorrow: stations closed\".",
         "The Qur'an calls news نبأ. Sūrat an-Nabaʾ opens with a question and then the news it is about: \"About what are they asking one another? · About the great news\" (78:1–2, Sahih International). In this unit verses keep all their marks, as the muṣḥaf prints them."
       ],
       "previewSymbols": [
@@ -55,17 +56,17 @@
       "intro": "Read each line aloud as best you can, bare, as print gives it. Then tap Show vowels & meaning to check yourself. Only then can you hear it. Verses are shown with all their marks, as the muṣḥaf prints them.",
       "items": [
         {
-          "arabic": "افتتاح مكتبة جديدة للأطفال في المدينة",
-          "vowelled": "اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ لِلْأَطْفَالِ فِي الْمَدِينَةِ",
-          "translit": "iftitāḥu maktabatin jadīdatin li-l-aṭfāli fī l-madīnati",
-          "english": "A new children's library opens in the city. (a maṣdar, اِفْتِتَاح, names the event)",
+          "arabic": "افتتاح عيادة جديدة للأطفال في المدينة",
+          "vowelled": "اِفْتِتَاحُ عِيَادَةٍ جَدِيدَةٍ لِلْأَطْفَالِ فِي الْمَدِينَةِ",
+          "translit": "iftitāḥu ʿiyādatin jadīdatin li-l-aṭfāli fī l-madīnati",
+          "english": "A new children's clinic opens in the city. (a maṣdar, اِفْتِتَاح, names the event)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "مسابقة للقراءة في مدارس المدينة",
-          "vowelled": "مُسَابَقَةٌ لِلْقِرَاءَةِ فِي مَدَارِسِ الْمَدِينَةِ",
-          "translit": "musābaqatun li-l-qirāʾati fī madārisi l-madīnati",
-          "english": "A reading competition in the city's schools.",
+          "arabic": "مسابقة للكتابة في صحيفة المدينة",
+          "vowelled": "مُسَابَقَةٌ لِلْكِتَابَةِ فِي صَحِيفَةِ الْمَدِينَةِ",
+          "translit": "musābaqatun li-l-kitābati fī ṣaḥīfati l-madīnati",
+          "english": "A writing competition at the city newspaper.",
           "emphasisTag": "both"
         },
         {
@@ -76,10 +77,10 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "أمطار غزيرة غدا: المدارس مغلقة",
-          "vowelled": "أَمْطَارٌ غَزِيرَةٌ غَدًا: الْمَدَارِسُ مُغْلَقَةٌ",
-          "translit": "amṭārun ghazīratun ghadan: al-madārisu mughlaqatun",
-          "english": "Heavy rain tomorrow: schools closed. (a colon joins two facts)",
+          "arabic": "أمطار غزيرة غدا: المحطات مغلقة",
+          "vowelled": "أَمْطَارٌ غَزِيرَةٌ غَدًا: الْمَحَطَّاتُ مُغْلَقَةٌ",
+          "translit": "amṭārun ghazīratun ghadan: al-maḥaṭṭātu mughlaqatun",
+          "english": "Heavy rain tomorrow: stations closed. (a colon joins two facts)",
           "emphasisTag": "general"
         },
         {
@@ -155,8 +156,8 @@
                 "objectId": "lex:nws-04"
               },
               {
-                "a": "أمطار غزيرة غدا: المدارس مغلقة",
-                "b": "Heavy rain is expected tomorrow; schools will be closed.",
+                "a": "أمطار غزيرة غدا: المحطات مغلقة",
+                "b": "Heavy rain is expected tomorrow; the stations will be closed.",
                 "objectId": "lex:nws-18"
               },
               {
@@ -165,8 +166,8 @@
                 "objectId": "lex:nws-17"
               },
               {
-                "a": "مسابقة للقراءة في مدارس المدينة",
-                "b": "The city's schools are holding a reading competition.",
+                "a": "مسابقة للكتابة في صحيفة المدينة",
+                "b": "The city newspaper is holding a writing competition.",
                 "objectId": "lex:nws-05"
               }
             ]
@@ -198,13 +199,13 @@
           "both": {
             "pairs": [
               {
-                "a": "افتتاح مكتبة جديدة للأطفال في المدينة",
-                "b": "A new children's library has opened in the city.",
+                "a": "افتتاح عيادة جديدة للأطفال في المدينة",
+                "b": "A new children's clinic has opened in the city.",
                 "objectId": "lex:nws-03"
               },
               {
-                "a": "مسابقة للقراءة في مدارس المدينة",
-                "b": "The city's schools are holding a reading competition.",
+                "a": "مسابقة للكتابة في صحيفة المدينة",
+                "b": "The city newspaper is holding a writing competition.",
                 "objectId": "lex:nws-05"
               },
               {
@@ -279,23 +280,23 @@
             ]
           },
           "both": {
-            "arabicPrompt": "افتتاح مكتبة جديدة للأطفال في المدينة",
+            "arabicPrompt": "افتتاح عيادة جديدة للأطفال في المدينة",
             "prompt": "The headline opens with افتتاح. What does it name?",
             "options": [
               {
-                "label": "The event: the library's opening",
+                "label": "The event: the clinic's opening",
                 "correct": true
               },
               {
-                "label": "A building next to the library",
+                "label": "A building next to the clinic",
                 "correct": false
               },
               {
-                "label": "The person who opens the library",
+                "label": "The person who opens the clinic",
                 "correct": false
               }
             ],
-            "explanation": "افتتاح, iftitāḥ, is the maṣdar of افتتح, \"to open (a new place)\". It names the event, so the headline reads \"A new children's library has opened in the city\".",
+            "explanation": "افتتاح, iftitāḥ, is the maṣdar of افتتح, \"to open (a new place)\". It names the event, so the headline reads \"A new children's clinic has opened in the city\".",
             "objectIds": [
               "gr:news-headline"
             ]
@@ -316,23 +317,23 @@
         "prompt": "This headline joins two facts. Read it, then choose what it says.",
         "variants": {
           "general": {
-            "arabicPrompt": "أمطار غزيرة غدا: المدارس مغلقة",
+            "arabicPrompt": "أمطار غزيرة غدا: المحطات مغلقة",
             "prompt": "What does the headline say?",
             "options": [
               {
-                "label": "Heavy rain is expected tomorrow, and the schools will be closed.",
+                "label": "Heavy rain is expected tomorrow, and the stations will be closed.",
                 "correct": true
               },
               {
-                "label": "It rained heavily yesterday, and the schools stayed open.",
+                "label": "It rained heavily yesterday, and the stations stayed open.",
                 "correct": false
               },
               {
-                "label": "The schools are closed today because of the heat.",
+                "label": "The stations are closed today because of the heat.",
                 "correct": false
               }
             ],
-            "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المدارس مغلقة, the schools (will be) closed.",
+            "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المحطات مغلقة, the stations (will be) closed.",
             "objectIds": [
               "gr:news-headline"
             ]
@@ -360,23 +361,23 @@
             ]
           },
           "both": {
-            "arabicPrompt": "أمطار غزيرة غدا: المدارس مغلقة",
+            "arabicPrompt": "أمطار غزيرة غدا: المحطات مغلقة",
             "prompt": "What does the headline say?",
             "options": [
               {
-                "label": "Heavy rain is expected tomorrow, and the schools will be closed.",
+                "label": "Heavy rain is expected tomorrow, and the stations will be closed.",
                 "correct": true
               },
               {
-                "label": "It rained heavily yesterday, and the schools stayed open.",
+                "label": "It rained heavily yesterday, and the stations stayed open.",
                 "correct": false
               },
               {
-                "label": "The schools are closed today because of the heat.",
+                "label": "The stations are closed today because of the heat.",
                 "correct": false
               }
             ],
-            "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المدارس مغلقة, the schools (will be) closed.",
+            "explanation": "غدا, ghadan, is tomorrow, and غزيرة, ghazīra, heavy. After the colon comes the second fact: المحطات مغلقة, the stations (will be) closed.",
             "objectIds": [
               "gr:news-headline"
             ]
@@ -471,23 +472,23 @@
       "title": "Lesson check: 3 questions",
       "questions": [
         {
-          "arabicPrompt": "مسابقة للقراءة في مدارس المدينة",
+          "arabicPrompt": "مسابقة للكتابة في صحيفة المدينة",
           "prompt": "What does the headline announce?",
           "options": [
             {
-              "label": "A reading competition in the city's schools",
+              "label": "A writing competition at the city newspaper",
               "correct": true
             },
             {
-              "label": "A new school in the city",
+              "label": "A new newspaper in the city",
               "correct": false
             },
             {
-              "label": "A reading lesson at the library",
+              "label": "A writing lesson at the newspaper",
               "correct": false
             }
           ],
-          "explanation": "مسابقة, musābaqa, is a competition, and للقراءة, li-l-qirāʾa, \"in reading\". مدارس is the plural of مدرسة.",
+          "explanation": "مسابقة, musābaqa, is a competition, and للكتابة, li-l-kitāba, \"in writing\". صحيفة المدينة, ṣaḥīfatu l-madīna, is the city newspaper.",
           "_objectId": "gr:news-headline",
           "_skill": "reading"
         },
@@ -528,7 +529,7 @@
               "correct": false
             }
           ],
-          "explanation": "A maṣdar names the action, so a headline that opens with one reports that it happened: افتتاح مكتبة, a library has opened. An order would use the command form, and a plan would need سـ or سوف.",
+          "explanation": "A maṣdar names the action, so a headline that opens with one reports that it happened: افتتاح عيادة, a clinic has opened. An order would use the command form, and a plan would need سـ or سوف.",
           "_objectId": "gr:news-headline",
           "_skill": "reading"
         }

@@ -48,29 +48,29 @@
       "title": "Unit test: 12 questions",
       "questions": [
         {
-          "arabicPrompt": "افتتاح مدرسة جديدة في الحي",
+          "arabicPrompt": "افتتاح صيدلية جديدة في الحي",
           "prompt": "What does the headline report?",
           "options": [
             {
-              "label": "A new school has opened in the neighbourhood.",
+              "label": "A new pharmacy has opened in the neighbourhood.",
               "correct": true
             },
             {
-              "label": "The neighbourhood school is closing.",
+              "label": "The neighbourhood pharmacy is closing.",
               "correct": false
             },
             {
-              "label": "A new school will be built next year.",
+              "label": "A new pharmacy will open next year.",
               "correct": false
             }
           ],
-          "explanation": "افتتاح, the maṣdar, names the event: a new school (مدرسة جديدة) has opened in the neighbourhood (في الحي).",
+          "explanation": "افتتاح, the maṣdar, names the event: a new pharmacy (صيدلية جديدة) has opened in the neighbourhood (في الحي).",
           "_objectId": "gr:news-headline",
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
-          "prompt": "Who held the book market?",
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للخضار والفاكهة في حديقة المدينة.",
+          "prompt": "Who held the market?",
           "options": [
             {
               "label": "The city council",
@@ -90,7 +90,7 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للخضار والفاكهة في حديقة المدينة.",
           "prompt": "When was it held?",
           "options": [
             {
@@ -111,7 +111,7 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للكتب القديمة في حديقة المدينة.",
+          "arabicPrompt": "نظمت البلدية يوم الجمعة سوقا للخضار والفاكهة في حديقة المدينة.",
           "prompt": "Where was the market?",
           "options": [
             {
@@ -119,20 +119,20 @@
               "correct": true
             },
             {
-              "label": "In the library",
+              "label": "At the station",
               "correct": false
             },
             {
-              "label": "In a school",
+              "label": "In a hospital",
               "correct": false
             }
           ],
-          "explanation": "في حديقة المدينة, fī ḥadīqati l-madīnati, \"in the city park\". للكتب القديمة, for old books, says what was sold.",
+          "explanation": "في حديقة المدينة, fī ḥadīqati l-madīnati, \"in the city park\". للخضار والفاكهة, for fruit and vegetables, says what was sold.",
           "_objectId": "gr:news-headline",
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "وقال مدير السوق إن الكتب رخيصة، وأضاف أن السوق ستقام كل شهر.",
+          "arabicPrompt": "وقال مدير السوق إن الخضار رخيصة، وأضاف أن السوق ستقام كل شهر.",
           "prompt": "Who says the market will be held every month?",
           "options": [
             {
@@ -156,15 +156,15 @@
           "prompt": "Which sentence is written correctly?",
           "options": [
             {
-              "label": "أشار المدير إلى أن الكتب رخيصة",
+              "label": "أشار المدير إلى أن الخضار رخيصة",
               "correct": true
             },
             {
-              "label": "أشار المدير إلى إن الكتب رخيصة",
+              "label": "أشار المدير إلى إن الخضار رخيصة",
               "correct": false
             },
             {
-              "label": "قال المدير أن الكتب رخيصة",
+              "label": "قال المدير أن الخضار رخيصة",
               "correct": false
             }
           ],
@@ -173,7 +173,7 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "يبدو أن الناس يحبون الكتب القديمة.",
+          "arabicPrompt": "يبدو أن الناس يحبون السوق الجديدة.",
           "prompt": "Fact, claim or comment?",
           "options": [
             {
@@ -194,8 +194,8 @@
           "_skill": "reading"
         },
         {
-          "arabicPrompt": "وقال مدير السوق إن الكتب رخيصة، وأضاف أن السوق ستقام كل شهر.",
-          "prompt": "The manager says the books are cheap. In this report, is that a fact, a claim or a comment?",
+          "arabicPrompt": "وقال مدير السوق إن الخضار رخيصة، وأضاف أن السوق ستقام كل شهر.",
+          "prompt": "The manager says the vegetables are cheap. In this report, is that a fact, a claim or a comment?",
           "options": [
             {
               "label": "A fact: a reader could check it",
@@ -310,8 +310,8 @@
         "prompt": "Read the report, then answer from it.",
         "variants": {
           "general": {
-            "arabicPrompt": "أعلنت البلدية مساء اليوم أن مدارس المدينة ستكون مغلقة غدا بسبب الأمطار الغزيرة. وتفتح المدارس أبوابها من جديد يوم الأحد.",
-            "prompt": "Why are the schools closed tomorrow, and when do they open again?",
+            "arabicPrompt": "أعلنت البلدية مساء اليوم أن محطات القطار ستكون مغلقة غدا بسبب الأمطار الغزيرة. وتفتح المحطات أبوابها من جديد يوم الأحد.",
+            "prompt": "Why are the stations closed tomorrow, and when do they open again?",
             "options": [
               {
                 "label": "Because of the heavy rain; they open again on Sunday.",
@@ -392,7 +392,7 @@
         "prompt": "Read the whole article, then answer.",
         "variants": {
           "general": {
-            "arabicPrompt": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "arabicPrompt": "يقرأ كثير من الناس اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
             "prompt": "What is the writer's main point?",
             "options": [
               {
@@ -436,7 +436,7 @@
             ]
           },
           "both": {
-            "arabicPrompt": "يقرأ كثير من الطلاب اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل طالب بأن يدرس من كتاب ورقي.",
+            "arabicPrompt": "يقرأ كثير من الناس اليوم على الشاشة، لكنني أرى أن الكتاب الورقي أفضل للدراسة. أولا، القراءة على الورق لا تتعب العينين. مثلا، يقرأ أخي كل مساء ساعتين في كتاب ورقي، ولا تتعب عيناه. ثانيا، لا يحتاج الكتاب الورقي إلى كهرباء. صحيح أن الشاشة أخف في الحقيبة، لكن العينين أهم من الحقيبة. لذلك أنصح كل قارئ بأن يدرس من كتاب ورقي.",
             "prompt": "What is the writer's main point?",
             "options": [
               {
@@ -473,9 +473,9 @@
         "prompt": "Choose the word that follows the reporting verb.",
         "variants": {
           "general": {
-            "prompt": "“The market's manager stressed that the books are cheap.”",
+            "prompt": "“The market's manager stressed that the vegetables are cheap.”",
             "before": "أكد مدير السوق ",
-            "after": " الكتب رخيصة",
+            "after": " الخضار رخيصة",
             "options": [
               "أن",
               "إن",
@@ -495,8 +495,8 @@
             "answer": "إن"
           },
           "both": {
-            "prompt": "“The school's head said the competition was a success.”",
-            "before": "قال مدير المدرسة ",
+            "prompt": "“The newspaper's director said the competition was a success.”",
+            "before": "قال مدير الصحيفة ",
             "after": " المسابقة كانت ناجحة",
             "options": [
               "إن",
