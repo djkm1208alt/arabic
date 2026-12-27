@@ -21,9 +21,9 @@
       "type": "explain",
       "title": "Two facts, five ways",
       "body": [
-        "Before you go on, check that you can choose the right joining word. Two things that happened: أَكَلْنَا الْغَدَاءَ and ذَهَبْنَا إِلَى الْحَدِيقَةِ.",
-        "وَ says both happened: أَكَلْنَا الْغَدَاءَ وَذَهَبْنَا إِلَى الْحَدِيقَةِ. فَـ says the second came straight after: …فَذَهَبْنَا. ثُمَّ says some time passed: …ثُمَّ ذَهَبْنَا.",
-        "A fact and what it led to: لِذَلِكَ puts the result after the fact (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَذْهَبُ إِلَى الْحَدِيقَةِ), and لِأَنَّ puts the cause after the result (نَذْهَبُ إِلَى الْحَدِيقَةِ لِأَنَّ الطَّقْسَ جَمِيلٌ). For what you wouldn't expect: الطَّقْسُ بَارِدٌ، لَكِنْ نَذْهَبُ إِلَى الْحَدِيقَةِ.",
+        "Before you go on, check that you can choose the right joining word. Two things that happened: أَكَلْنَا الْغَدَاءَ and رَجَعْنَا إِلَى الْمَكْتَبِ.",
+        "وَ says both happened: أَكَلْنَا الْغَدَاءَ وَرَجَعْنَا إِلَى الْمَكْتَبِ. فَـ says the second came straight after: …فَرَجَعْنَا. ثُمَّ says some time passed: …ثُمَّ رَجَعْنَا.",
+        "A fact and what it led to: لِذَلِكَ puts the result after the fact (الطَّقْسُ جَمِيلٌ، لِذَلِكَ نَمْشِي إِلَى الْعَمَلِ), and لِأَنَّ puts the cause after the result (نَمْشِي إِلَى الْعَمَلِ لِأَنَّ الطَّقْسَ جَمِيلٌ). For what you wouldn't expect: الطَّقْسُ بَارِدٌ، لَكِنْ نَمْشِي إِلَى الْعَمَلِ.",
         "The checkpoint is 8 questions, then a matching round, a paragraph to put in order, and a sentence to complete. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
       ],
       "fr": {
@@ -76,19 +76,19 @@
           "audioText": "وَحَلِيبًا"
         },
         {
-          "arabicPrompt": "دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ",
-          "prompt": "When did the students sit down?",
+          "arabicPrompt": "دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ",
+          "prompt": "When did the staff sit down?",
           "options": [
             {
-              "label": "Straight after the teacher came in",
+              "label": "Straight after the manager came in",
               "correct": true
             },
             {
-              "label": "Long after the teacher came in",
+              "label": "Long after the manager came in",
               "correct": false
             },
             {
-              "label": "Before the teacher came in",
+              "label": "Before the manager came in",
               "correct": false
             }
           ],
@@ -99,10 +99,10 @@
             "prompt": "Quand les élèves se sont-ils assis ?",
             "explanation": "فَـ : aussitôt après."
           },
-          "audioText": "دَخَلَ الْمُعَلِّمُ فَجَلَسَ الطُّلَّابُ"
+          "audioText": "دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ"
         },
         {
-          "arabicPrompt": "دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ",
+          "arabicPrompt": "دَرَسَ أَخِي فِي الْجَامِعَةِ ثُمَّ عَمِلَ فِي الشَّرِكَةِ",
           "prompt": "What does ثُمَّ say here?",
           "options": [
             {
@@ -118,14 +118,14 @@
               "correct": false
             }
           ],
-          "explanation": "ثُمَّ: then, after a while. School came first, university years later.",
+          "explanation": "ثُمَّ: then, after a while. University came first, the job years later.",
           "_objectId": "lex:prt-26",
           "_skill": "comprehension",
           "fr": {
             "prompt": "Que dit ثُمَّ ici ?",
             "explanation": "ثُمَّ : puis, un peu plus tard. L'école d'abord, l'université des années après."
           },
-          "audioText": "دَرَسَ أَخِي فِي الْمَدْرَسَةِ ثُمَّ فِي الْجَامِعَةِ"
+          "audioText": "دَرَسَ أَخِي فِي الْجَامِعَةِ ثُمَّ عَمِلَ فِي الشَّرِكَةِ"
         },
         {
           "prompt": "Which word opens the last sentence of a paragraph?",
@@ -153,7 +153,7 @@
           "audioText": "أَخِيرًا، أَوَّلًا، ثُمَّ"
         },
         {
-          "arabicPrompt": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ",
+          "arabicPrompt": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْعِيَادَةِ",
           "prompt": "What comes after لِذَلِكَ?",
           "options": [
             {
@@ -176,7 +176,7 @@
             "prompt": "Qu'est-ce qui vient après لِذَلِكَ ?",
             "explanation": "لِذَلِكَ, « c'est pourquoi », se place devant le résultat. La cause, أَنَا مَرِيضٌ, vient d'abord."
           },
-          "audioText": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْبَيْتِ"
+          "audioText": "أَنَا مَرِيضٌ، لِذَلِكَ أَنَا فِي الْعِيَادَةِ"
         },
         {
           "prompt": "Which is correct?",
@@ -204,7 +204,7 @@
           "audioText": "لِأَنَّ"
         },
         {
-          "prompt": "“The weather was cold, but we went to the garden.” Which “but” fits before ذَهَبْنَا?",
+          "prompt": "“The train was late, but we got to work.” Which “but” fits before وَصَلْنَا?",
           "options": [
             {
               "label": "لَكِنْ",
@@ -219,21 +219,21 @@
               "correct": false
             }
           ],
-          "explanation": "A verb comes next, so light لَكِنْ: كَانَ الطَّقْسُ بَارِدًا، لَكِنْ ذَهَبْنَا إِلَى الْحَدِيقَةِ.",
+          "explanation": "A verb comes next, so light لَكِنْ: كَانَ الْقِطَارُ مُتَأَخِّرًا، لَكِنْ وَصَلْنَا إِلَى الْعَمَلِ.",
           "_objectId": "lex:prt-16",
           "_skill": "writing",
           "fr": {
             "prompt": "« Il faisait froid, mais nous sommes allés au jardin. » Quel « mais » convient devant ذَهَبْنَا ?",
-            "explanation": "Un verbe suit, donc le léger لَكِنْ : كَانَ الطَّقْسُ بَارِدًا، لَكِنْ ذَهَبْنَا إِلَى الْحَدِيقَةِ."
+            "explanation": "Un verbe suit, donc le léger لَكِنْ : كَانَ الْقِطَارُ مُتَأَخِّرًا، لَكِنْ وَصَلْنَا إِلَى الْعَمَلِ."
           },
           "audioText": "لَكِنْ، لٰكِنَّ، لِأَنَّ"
         },
         {
-          "arabicPrompt": "الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ",
+          "arabicPrompt": "الْمَكْتَبُ صَغِيرٌ لٰكِنَّهُ مُرِيحٌ",
           "prompt": "What does the ـهُ on لٰكِنَّهُ stand for?",
           "options": [
             {
-              "label": "الْبَيْتُ, the house",
+              "label": "الْمَكْتَبُ, the office",
               "correct": true
             },
             {
@@ -245,14 +245,14 @@
               "correct": false
             }
           ],
-          "explanation": "ـهُ points back to الْبَيْتُ: \"the house is small, but it is beautiful\".",
+          "explanation": "ـهُ points back to الْمَكْتَبُ: \"the office is small, but it is comfortable\".",
           "_objectId": "lex:prt-35",
           "_skill": "comprehension",
           "fr": {
             "prompt": "Que représente le ـهُ de لٰكِنَّهُ ?",
             "explanation": "ـهُ renvoie à الْبَيْتُ : « la maison est petite, mais elle est belle »."
           },
-          "audioText": "الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ"
+          "audioText": "الْمَكْتَبُ صَغِيرٌ لٰكِنَّهُ مُرِيحٌ"
         }
       ]
     },
@@ -370,19 +370,19 @@
         },
         "variants": {
           "general": {
-            "prompt": "A day out: put the sentences in order.",
+            "prompt": "A lunch break: put the sentences in order.",
             "items": [
               {
-                "label": "أَوَّلًا، ذَهَبْنَا إِلَى السُّوقِ وَاشْتَرَيْنَا خُبْزًا."
+                "label": "أَوَّلًا، ذَهَبْنَا إِلَى الْبَنْكِ وَسَحَبْنَا الْمَالَ."
               },
               {
-                "label": "ثُمَّ ذَهَبْنَا إِلَى الْحَدِيقَةِ لِأَنَّ الطَّقْسَ كَانَ جَمِيلًا."
+                "label": "ثُمَّ ذَهَبْنَا إِلَى الْمَطْعَمِ لِأَنَّنَا كُنَّا جَائِعِينَ."
               },
               {
-                "label": "بَعْدَ ذَلِكَ، أَكَلْنَا الْخُبْزَ فِيهَا."
+                "label": "بَعْدَ ذَلِكَ، أَكَلْنَا الْغَدَاءَ فِيهِ."
               },
               {
-                "label": "أَخِيرًا، رَجَعْنَا إِلَى الْبَيْتِ فِي الْمَسَاءِ."
+                "label": "أَخِيرًا، رَجَعْنَا إِلَى الْعَمَلِ فِي الْمَسَاءِ."
               }
             ],
             "fr": {
@@ -410,19 +410,19 @@
             }
           },
           "both": {
-            "prompt": "A student's afternoon: put the sentences in order.",
+            "prompt": "An employee's errands: put the sentences in order.",
             "items": [
               {
-                "label": "أَوَّلًا، ذَهَبَ الطَّالِبُ إِلَى السُّوقِ."
+                "label": "أَوَّلًا، ذَهَبَ الْمُوَظَّفُ إِلَى الْبَنْكِ."
               },
               {
-                "label": "ثُمَّ اشْتَرَى كِتَابًا جَدِيدًا."
+                "label": "ثُمَّ سَحَبَ بَعْضَ الْمَالِ."
               },
               {
-                "label": "بَعْدَ ذَلِكَ، قَرَأَ الْكِتَابَ فِي الْحَدِيقَةِ."
+                "label": "بَعْدَ ذَلِكَ، اشْتَرَى تَذْكِرَةَ الْقِطَارِ."
               },
               {
-                "label": "أَخِيرًا، رَجَعَ إِلَى الْبَيْتِ."
+                "label": "أَخِيرًا، رَجَعَ إِلَى الْعَمَلِ."
               }
             ],
             "fr": {
@@ -482,9 +482,9 @@
             }
           },
           "both": {
-            "prompt": "“The house is small, but it is beautiful.” Choose the word.",
-            "before": "الْبَيْتُ صَغِيرٌ ",
-            "after": " جَمِيلٌ",
+            "prompt": "“The office is small, but it is comfortable.” Choose the word.",
+            "before": "الْمَكْتَبُ صَغِيرٌ ",
+            "after": " مُرِيحٌ",
             "options": [
               "لٰكِنَّهُ",
               "لَكِنْ",

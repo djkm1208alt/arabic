@@ -130,7 +130,7 @@ The new nouns take the same endings as the old ones. الزُّمَلَاءُ is
 | A0 | 22 | 0.0% | 0.0% | 77.3% | 0 |
 | A1 | 137 | **0.0%** | 0.0% | 60.6% | 0 |
 | A2 | 148 | **6.1%** | 0.0% | 43.2% | 0 |
-| B1 | 1352 | 24.6% | 1.2% | 52.8% | 0 |
+| B1 | 1431 | **17.8%** | 1.1% | 50.6% | 0 |
 | B2 | 918 | **17.4%** | 0.8% | 45.9% | 0 |
 
 Domain coverage changed as follows:
@@ -138,6 +138,7 @@ Domain coverage changed as follows:
 - A2 went from 2 in work to 37, and from none in health to 7.
 - B1 went from 49 to 84 in work, and from 23 to 51 in tech.
 - B2, after phase 3, went from 3 to 14 in transport, from 79 to 117 in health, from 10 to 19 in money and from 87 to 99 in civic.
+- B1, after phase 4, went from 84 to 148 in work and from 51 to 74 in tech, and now also carries health (70), travel (65), civic (58), environment (56) and culture (50).
 
 A0's "no domain" share is high because A0 teaches sounds and first words, not situations (policy §4).
 
@@ -156,10 +157,10 @@ Warnings left at A1: كَبِير is in 6.6% and جَدِيد in 9.5% of sentenc
 | b1-u3 Verbal Nouns | 18% | 18% | b2-u3 Weak Verbs | 9% | 9% |
 | b1-u4 Unvowelled Reading | 34% | 34% | b2-u4 Reading the News | **43%** | 6% (phase 3) |
 | b1-u5 Standard Speech | 24% | 24% | b2-u5 Broadcast | 25% | 25% |
-| b1-u6 Connected Writing | **41%** | **37%** | b2-u6 Argumentative Writing | 37% | 24% |
+| b1-u6 Connected Writing | **41%** | 1% (phase 4) | b2-u6 Argumentative Writing | 37% | 24% |
 | b1-u7 Grammatical Roles | **54%** | 16% | | | |
 
-Some units moved without being rewritten (b1-u2, b1-u6, b2-u1, b2-u2). They quote the rewritten anchors and grammar texts.
+Some units moved without being rewritten (b1-u2, b2-u1, b2-u2). They quote the rewritten anchors and grammar texts.
 
 ## 5. The rewrite plan for what is left
 
@@ -168,13 +169,13 @@ The order is by how much a unit's sentences are reused and how far they are over
 | Phase | Unit | Why this order | Worst lessons (cluster share now, from `--report`) | What changes |
 |---|---|---|---|---|
 | **3** ✅ | `b2-u4` Reading the News | The highest share left (43%). The news register is the most adult one in the course, and it is the furthest from it. | b2-news-whole-texts 65%, b2-news-unit-test 54%, b2-news-headlines 50%, b2-news-fact-comment 50%, b2-news-lead 48% | **Done:** merged via PR #126 (2026-12-25, main b922415). The children's library became a children's clinic with opening hours (health); the school reading competition became the city newspaper's writing competition, won by a doctor (culture, health); the rain now closes the train stations, not the schools (environment, transport); the old-book market became a fruit and vegetable market (money); the university contest became a company's running race (work); the new-school headline became a new pharmacy (services). The park story stays. One library item stays: the headline اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ فِي الْجَامِعَةِ. The إِنَّ الدُّخُولَ مَجَّانِيٌّ frame is left once, in the park story; the short reported-speech example is now أَكَّدَ الْمُدِيرُ أَنَّ الْخُضَارَ رَخِيصَةٌ. The وَفِي أَخْبَارِ الطَّقْسِ frame is not in `b2-u4` but in `b2-u5`'s bulletins, so it moves to phase 6. Every text id is kept, so the storage key is unchanged. One new word: عِيَادَة (`lex:nws-38`). `b2-u4` went from 48% to 6% by the lint's own unit count (43% in the table above), and B2 from 25.8% to 17.4%; the ratchet is lowered to 17.5%. |
-| **4** | `b1-u6` Connected Writing | 37%, and its paragraphs are the model texts learners copy. | b1-writing-sequence 59%, b1-dual-writing 58%, b1-writing-pointing-back 45%, b1-writing-cause-contrast 43%, b1-writing-message 41%, b1-writing-checkpoint 36% | The sequence and message texts become a working day, a trip to the clinic, a delayed train. Breaks ذَهَبْنَا إِلَى الْحَدِيقَةِ. Keeps every linker (فَـ, ثُمَّ, لِأَنَّ, لِذَلِكَ, لٰكِنَّ) in its place. |
+| **4** ✅ | `b1-u6` Connected Writing | 37%, and its paragraphs are the model texts learners copy. | b1-writing-sequence 59%, b1-dual-writing 58%, b1-writing-pointing-back 45%, b1-writing-cause-contrast 43%, b1-writing-message 41%, b1-writing-checkpoint 36% | **Done:** the sequence, description, message, checkpoint and unit-test texts moved to adult settings — a message and the reply to it (قَرَأْتُ الرِّسَالَةَ … أَكْتُبُ الرَّدَّ), a friend who is an engineer at a company, a cold office, a lunch break (bank, restaurant), an employee's errands (bank, train ticket), a delayed train, a bag of groceries, old buildings, visitors arriving. The sister becomes a doctor, the new device a phone, and the general pronoun drill thanks someone for a parcel, not a book. Breaks ذَهَبْنَا إِلَى الْحَدِيقَةِ (now رَجَعْنَا إِلَى الْمَكْتَبِ / نَمْشِي إِلَى الْعَمَلِ) and كَانَ الطَّقْسُ بَارِدًا (now كَانَ الْمَكْتَبُ بَارِدًا). Every linker (فَـ, ثُمَّ, أَوَّلًا…أَخِيرًا, لِأَنَّ, لِذَلِكَ, لَكِنْ, لٰكِنَّ), every grammar target, tile count and answer key is kept, and the whole Quranic/mosque track is left as it is — the mosque message and its description, the قريش and verse passages, the جَزَاكَ اللَّهُ … الْكِتَابِ thank-you on the Quranic track. One sentence is kept on purpose: دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا, the canonical plural-verb example (so pointing-back reads 9.1%). Every other b1-u6 writing lesson is now 0.0% cluster. B1 went from 24.6% to 17.8% (childish 1.2% to 1.1%); the ratchet is lowered to 17.8% / 1.1%. No new words; English kept as an M29 key. |
 | **5** | `b1-u4` Unvowelled Reading | 34%. Its real texts should be signs and notices an adult reads. | b1-unvowelled-aloud 83%, b1-dual-unvowelled-reading 50%, b1-unvowelled-one-spelling 45%, b1-unvowelled-patterns 42%, b1-unvowelled-unit-test 38% | Pattern words from the seed list (مُسْتَشْفَى, مَطَار, مَوْعِد, تَذْكِرَة). The ambiguous spellings stay as they are (درس, عالم, علم): they are the grammar target. Only the sentences around them change. |
 | **6** | `b2-u5` Broadcast, `b1-u2` Relative Clauses | 25% each. The broadcast interview (52%) and report (41%) are set at a school. | b2-broadcast-interview 52%, b2-broadcast-report 41%, b1-longer-sentences-unit-test 60%, b1-relative-clauses-2 50%, b1-inna-sisters 35% | The interview becomes a pharmacist, a bus driver or a council officer. Breaks قَالَ الْمُعَلِّمُ إِنَّ and إِنَّ الدَّرْسَ سَهْلٌ. |
 | **7** | `b1-u5` Standard Speech, `b1-u1` Derived Forms, `b1-u3` Verbal Nouns | 18–24%. Spread thinly over many lessons. | b1-listening-connected 69% (also 31% childish), b1-derived-forms-vii 67% (also 42% childish), b1-derived-forms-vi 63%, b1-verbal-nouns-reading 56% | Derived-form examples move to adult verbs: تَعَاوَنَ الزُّمَلَاءُ, اِنْقَطَعَ الْإِنْتِرْنِتُ, اِسْتَأْجَرَ شَقَّةً. Each form's pattern stays. |
 | **8** | `b2-u1` Case System, `b2-u2`, `b2-u3` | Already 9–18%. A polish to the 10% cap. | b2-case-system-second-look 50%, b2-naat-atf-nasaq 41%, b2-dual-passive 25% (also 25% childish) | The case-ending tables stay. The example nouns change. |
 
-After phase 5, B1 should be near 15% and B2 near 18% (B2 is already at 17.4% after phase 3). After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`. One gap: `b2-u6` Argumentative Writing (24% above, 26% by the lint's unit count) is in no phase yet, and B2 cannot reach the cap without it.
+After phase 5, B1 should be near 15% and B2 near 18% (B2 is already at 17.4% after phase 3, and B1 at 17.8% after phase 4). After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`. One gap: `b2-u6` Argumentative Writing (24% above, 26% by the lint's unit count) is in no phase yet, and B2 cannot reach the cap without it.
 
 ### Rules for every remaining phase (learned in this batch)
 

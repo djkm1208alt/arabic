@@ -34,19 +34,19 @@
       "title": "Two sentences, one sentence",
       "body": [
         "So far, each sentence you've written has said one thing. A text joins its sentences, and the commonest joining word is وَ, \"and\". Joining words (حُرُوفُ الرَّبْطِ) → join two actions, two things, or two whole sentences into one.",
-        "وَ is written on the next word, never on its own: وَيَكْتُبُ. When both actions have the same doer, name the doer once: الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ, \"the student reads the lesson and writes the homework\".",
+        "وَ is written on the next word, never on its own: وَيَكْتُبُ. When both actions have the same doer, name the doer once: الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ, \"the employee reads the message and writes the reply\".",
         "In a list, وَ goes before every item after the first, where English uses commas: اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا, \"I bought bread, milk and tea\". Some modern writing copies the English commas; careful Arabic doesn't.",
-        "أَوْ, \"or\", is a word on its own: أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ.",
-        "First, a warm-up from A2: one doer, one verb, either order. With several doers the words change: a verb that comes first stays singular (يَقْرَأُ الطُّلَّابُ), but one that comes after takes the plural ending (الطُّلَّابُ يَقْرَؤُونَ)."
+        "أَوْ, \"or\", is a word on its own: أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ.",
+        "First, a warm-up from A2: one doer, one verb, either order. With several doers the words change: a verb that comes first stays singular (يَعْمَلُ الْمُوَظَّفُونَ), but one that comes after takes the plural ending (الْمُوَظَّفُونَ يَعْمَلُونَ)."
       ],
       "fr": {
         "title": "Deux phrases, une phrase",
         "body": [
           "Jusqu'ici, chaque phrase que vous avez écrite disait une seule chose. Un texte relie ses phrases, et le mot de liaison le plus courant est وَ, « et ». Les mots de liaison (حُرُوفُ الرَّبْطِ) → relient deux actions, deux choses ou deux phrases entières en une seule.",
-          "وَ s'écrit attaché au mot suivant, jamais seul : وَيَكْتُبُ. Quand les deux actions ont le même auteur, on le nomme une seule fois : الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ, « l'élève lit la leçon et écrit le devoir ».",
+          "وَ s'écrit attaché au mot suivant, jamais seul : وَيَكْتُبُ. Quand les deux actions ont le même auteur, on le nomme une seule fois : الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ, « l'élève lit la leçon et écrit le devoir ».",
           "Dans une liste, وَ se place devant chaque élément après le premier, là où le français met des virgules : اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا, « j'ai acheté du pain, du lait et du thé ». Certains textes modernes copient les virgules ; l'arabe soigné, non.",
-          "أَوْ, « ou », est un mot à part : أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ.",
-          "D'abord, un échauffement de niveau A2 : un auteur, un verbe, dans un ordre ou dans l'autre. Avec plusieurs auteurs, les mots changent : un verbe placé avant reste au singulier (يَقْرَأُ الطُّلَّابُ), mais placé après il prend la terminaison du pluriel (الطُّلَّابُ يَقْرَؤُونَ)."
+          "أَوْ, « ou », est un mot à part : أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ.",
+          "D'abord, un échauffement de niveau A2 : un auteur, un verbe, dans un ordre ou dans l'autre. Avec plusieurs auteurs, les mots changent : un verbe placé avant reste au singulier (يَعْمَلُ الْمُوَظَّفُونَ), mais placé après il prend la terminaison du pluriel (الْمُوَظَّفُونَ يَعْمَلُونَ)."
         ]
       },
       "previewSymbols": [
@@ -80,7 +80,7 @@
         },
         "variants": {
           "general": {
-            "prompt": "Build: “The student reads a new book.”",
+            "prompt": "Build: “The employee reads a long message.”",
             "target": [
               "الطَّالِبُ",
               "يَقْرَأُ",
@@ -170,21 +170,21 @@
       },
       "items": [
         {
-          "arabic": "الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ",
-          "translit": "aṭ-ṭālibu yaqraʾu d-darsa wa-yaktubu l-wājiba",
-          "english": "The student reads the lesson and writes the homework. (one doer, named once)",
+          "arabic": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ",
+          "translit": "al-muwaẓẓafu yaqraʾu r-risālata wa-yaktubu r-radda",
+          "english": "The employee reads the message and writes the reply. (one doer, named once)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ",
-          "translit": "aqraʾu fī l-maktabati aw fī l-bayti",
-          "english": "I read in the library or at home.",
+          "arabic": "أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ",
+          "translit": "aqraʾu fī l-maktabi aw fī l-qiṭāri",
+          "english": "I read at the office or on the train.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "ذَهَبْتُ إِلَى السُّوقِ وَاشْتَرَيْتُ خُبْزًا",
-          "translit": "dhahabtu ilā s-sūqi wa-shtaraytu khubzan",
-          "english": "I went to the market and bought bread.",
+          "arabic": "ذَهَبْتُ إِلَى الْبَنْكِ وَسَحَبْتُ مَالًا",
+          "translit": "dhahabtu ilā l-banki wa-saḥabtu mālan",
+          "english": "I went to the bank and withdrew money.",
           "emphasisTag": "general"
         },
         {
@@ -194,9 +194,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْبَيْتُ كَبِيرٌ وَالْحَدِيقَةُ صَغِيرَةٌ",
-          "translit": "al-baytu kabīrun wa-l-ḥadīqatu ṣaghīratun",
-          "english": "The house is big and the garden is small. (two whole sentences joined)",
+          "arabic": "الشَّرِكَةُ كَبِيرَةٌ وَالْمَكْتَبُ صَغِيرٌ",
+          "translit": "ash-sharikatu kabīratun wa-l-maktabu ṣaghīrun",
+          "english": "The company is big and the office is small. (two whole sentences joined)",
           "emphasisTag": "general"
         },
         {
@@ -296,11 +296,11 @@
             "audioText": "هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ"
           },
           "both": {
-            "arabicPrompt": "الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ",
-            "prompt": "Who writes the homework?",
+            "arabicPrompt": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ",
+            "prompt": "Who writes the reply?",
             "options": [
               {
-                "label": "The student: the doer is named once, and وَيَكْتُبُ shares it",
+                "label": "The employee: the doer is named once, and وَيَكْتُبُ shares it",
                 "correct": true
               },
               {
@@ -308,16 +308,16 @@
                 "correct": false
               },
               {
-                "label": "The teacher",
+                "label": "The manager",
                 "correct": false
               }
             ],
-            "explanation": "Both verbs have one doer, الطَّالِبُ, named once. وَيَكْتُبُ, \"and (he) writes\", shares it.",
+            "explanation": "Both verbs have one doer, الْمُوَظَّفُ, named once. وَيَكْتُبُ, \"and (he) writes\", shares it.",
             "fr": {
               "prompt": "Qui écrit le devoir ?",
               "explanation": "Les deux verbes ont un seul auteur, الطَّالِبُ, nommé une fois. وَيَكْتُبُ, « et (il) écrit », le partage."
             },
-            "audioText": "الطَّالِبُ يَقْرَأُ الدَّرْسَ وَيَكْتُبُ الْوَاجِبَ"
+            "audioText": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ"
           }
         }
       }
@@ -414,9 +414,9 @@
             }
           },
           "both": {
-            "prompt": "“I read in the library or at home.” Choose the word.",
-            "before": "أَقْرَأُ فِي الْمَكْتَبَةِ ",
-            "after": " فِي الْبَيْتِ",
+            "prompt": "“I read at the office or on the train.” Choose the word.",
+            "before": "أَقْرَأُ فِي الْمَكْتَبِ ",
+            "after": " فِي الْقِطَارِ",
             "options": [
               "أَوْ",
               "وَ",
@@ -455,7 +455,7 @@
         },
         "variants": {
           "general": {
-            "prompt": "Join: “I went to the market. I bought bread.” → “I went to the market and bought bread.”",
+            "prompt": "Join: “I went to the bank. I withdrew money.” → “I went to the bank and withdrew money.”",
             "target": [
               "ذَهَبْتُ",
               "إِلَى",
@@ -508,7 +508,7 @@
             }
           },
           "both": {
-            "prompt": "Join, naming the student once: “The student reads the lesson. The student writes the homework.”",
+            "prompt": "Join, naming the employee once: “The employee reads the message. The employee writes the reply.”",
             "target": [
               "الطَّالِبُ",
               "يَقْرَأُ",
@@ -576,19 +576,19 @@
       },
       "questions": [
         {
-          "arabicPrompt": "أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ",
+          "arabicPrompt": "أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ",
           "prompt": "Where do I read?",
           "options": [
             {
-              "label": "In the library or at home: one or the other",
+              "label": "At the office or on the train: one or the other",
               "correct": true
             },
             {
-              "label": "In the library and at home: both",
+              "label": "At the office and on the train: both",
               "correct": false
             },
             {
-              "label": "In the library, not at home",
+              "label": "At the office, not on the train",
               "correct": false
             }
           ],
@@ -599,7 +599,7 @@
             "prompt": "Où est-ce que je lis ?",
             "explanation": "أَوْ signifie « ou » : un lieu ou l'autre."
           },
-          "audioText": "أَقْرَأُ فِي الْمَكْتَبَةِ أَوْ فِي الْبَيْتِ"
+          "audioText": "أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ"
         },
         {
           "prompt": "Which is written correctly?",
@@ -627,30 +627,30 @@
           "audioText": "وَذَهَبَ"
         },
         {
-          "arabicPrompt": "الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا",
+          "arabicPrompt": "الْمُوَظَّفُ يَقْرَأُ رِسَالَةً طَوِيلَةً",
           "prompt": "Which other order is also correct?",
           "options": [
             {
-              "label": "يَقْرَأُ الطَّالِبُ كِتَابًا جَدِيدًا",
+              "label": "يَقْرَأُ الْمُوَظَّفُ رِسَالَةً طَوِيلَةً",
               "correct": true
             },
             {
-              "label": "الطَّالِبُ كِتَابًا يَقْرَأُ جَدِيدًا",
+              "label": "الْمُوَظَّفُ رِسَالَةً يَقْرَأُ طَوِيلَةً",
               "correct": false
             },
             {
-              "label": "الطَّالِبُ يَقْرَأُ جَدِيدًا كِتَابًا",
+              "label": "الْمُوَظَّفُ يَقْرَأُ طَوِيلَةً رِسَالَةً",
               "correct": false
             }
           ],
-          "explanation": "The verb may come before its doer: يَقْرَأُ الطَّالِبُ. The describing word still follows its noun: كِتَابًا جَدِيدًا.",
+          "explanation": "The verb may come before its doer: يَقْرَأُ الْمُوَظَّفُ. The describing word still follows its noun: رِسَالَةً طَوِيلَةً.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel autre ordre est aussi correct ?",
             "explanation": "Le verbe peut précéder son auteur : يَقْرَأُ الطَّالِبُ. Le qualificatif suit toujours son nom : كِتَابًا جَدِيدًا."
           },
-          "audioText": "الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا"
+          "audioText": "الْمُوَظَّفُ يَقْرَأُ رِسَالَةً طَوِيلَةً"
         }
       ]
     },
