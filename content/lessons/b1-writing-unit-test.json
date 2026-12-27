@@ -53,15 +53,15 @@
           "prompt": "Which is written the careful Arabic way?",
           "options": [
             {
-              "label": "فِي الْبَيْتِ خُبْزٌ وَحَلِيبٌ وَشَايٌ",
+              "label": "فِي الْحَقِيبَةِ خُبْزٌ وَحَلِيبٌ وَشَايٌ",
               "correct": true
             },
             {
-              "label": "فِي الْبَيْتِ خُبْزٌ وَ حَلِيبٌ وَ شَايٌ",
+              "label": "فِي الْحَقِيبَةِ خُبْزٌ وَ حَلِيبٌ وَ شَايٌ",
               "correct": false
             },
             {
-              "label": "فِي الْبَيْتِ خُبْزٌ أَوْ حَلِيبٌ وَشَايٌ",
+              "label": "فِي الْحَقِيبَةِ خُبْزٌ أَوْ حَلِيبٌ وَشَايٌ",
               "correct": false
             }
           ],
@@ -72,7 +72,7 @@
             "prompt": "Laquelle est écrite à l'arabe soigné ?",
             "explanation": "وَ se place devant chaque élément après le premier, attaché au mot suivant : وَحَلِيبٌ وَشَايٌ. أَوْ voudrait dire « ou »."
           },
-          "audioText": "فِي الْبَيْتِ خُبْزٌ وَحَلِيبٌ وَشَايٌ، فِي الْبَيْتِ خُبْزٌ وَ حَلِيبٌ وَ شَايٌ، فِي الْبَيْتِ خُبْزٌ أَوْ حَلِيبٌ وَشَايٌ"
+          "audioText": "فِي الْحَقِيبَةِ خُبْزٌ وَحَلِيبٌ وَشَايٌ، فِي الْحَقِيبَةِ خُبْزٌ وَ حَلِيبٌ وَ شَايٌ، فِي الْحَقِيبَةِ خُبْزٌ أَوْ حَلِيبٌ وَشَايٌ"
         },
         {
           "prompt": "I wrote to my friend straight after reading the message. Which sentence says so?",
@@ -100,7 +100,7 @@
           "audioText": "قَرَأْتُ الرِّسَالَةَ فَكَتَبْتُ إِلَى صَدِيقِي، قَرَأْتُ الرِّسَالَةَ ثُمَّ كَتَبْتُ إِلَى صَدِيقِي، قَرَأْتُ الرِّسَالَةَ أَوْ كَتَبْتُ إِلَى صَدِيقِي"
         },
         {
-          "arabicPrompt": "أَوَّلًا، أَكْتُبُ الْوَاجِبَ. ثَانِيًا، أَقْرَأُ الدَّرْسَ.",
+          "arabicPrompt": "أَوَّلًا، أَقْرَأُ الرِّسَالَةَ. ثَانِيًا، أَكْتُبُ الرَّدَّ.",
           "prompt": "ثَانِيًا is new. It comes from ثَانِي, \"second\", as أَوَّلًا comes from أَوَّل. What does it mean?",
           "options": [
             {
@@ -123,18 +123,18 @@
             "prompt": "ثَانِيًا est nouveau. Il vient de ثَانِي, « deuxième », comme أَوَّلًا vient de أَوَّل. Que signifie-t-il ?",
             "explanation": "ثَانِيًا est à ثَانِي ce que أَوَّلًا est à أَوَّل : « deuxièmement ». L'étape qui suit أَوَّلًا."
           },
-          "audioText": "أَوَّلًا، أَكْتُبُ الْوَاجِبَ. ثَانِيًا، أَقْرَأُ الدَّرْسَ."
+          "audioText": "أَوَّلًا، أَقْرَأُ الرِّسَالَةَ. ثَانِيًا، أَكْتُبُ الرَّدَّ."
         },
         {
-          "arabicPrompt": "قَرَأْتُ الدَّرْسَ. قَبْلَ ذَلِكَ، كَتَبْتُ الْوَاجِبَ.",
+          "arabicPrompt": "كَتَبْتُ الرَّدَّ. قَبْلَ ذَلِكَ، قَرَأْتُ الرِّسَالَةَ.",
           "prompt": "قَبْلَ ذَلِكَ is new: قَبْلَ is \"before\", and you know بَعْدَ ذَلِكَ. What did I do first?",
           "options": [
             {
-              "label": "I wrote the homework",
+              "label": "I read the message",
               "correct": true
             },
             {
-              "label": "I read the lesson",
+              "label": "I wrote the reply",
               "correct": false
             },
             {
@@ -142,18 +142,18 @@
               "correct": false
             }
           ],
-          "explanation": "قَبْلَ ذَلِكَ is \"before that\": the homework came before the reading, though it is told second.",
+          "explanation": "قَبْلَ ذَلِكَ is \"before that\": reading the message came before writing the reply, though it is told second.",
           "_objectId": "lex:tim-28",
           "_skill": "comprehension",
           "fr": {
             "prompt": "قَبْلَ ذَلِكَ est nouveau : قَبْلَ signifie « avant », et vous connaissez بَعْدَ ذَلِكَ. Qu'ai-je fait d'abord ?",
             "explanation": "قَبْلَ ذَلِكَ signifie « avant cela » : le devoir est venu avant la lecture, même s'il est raconté en second."
           },
-          "audioText": "قَرَأْتُ الدَّرْسَ. قَبْلَ ذَلِكَ، كَتَبْتُ الْوَاجِبَ."
+          "audioText": "كَتَبْتُ الرَّدَّ. قَبْلَ ذَلِكَ، قَرَأْتُ الرِّسَالَةَ."
         },
         {
-          "arabicPrompt": "كَانَ الطَّقْسُ بَارِدًا، … شَرِبْنَا الشَّايَ",
-          "prompt": "“The weather was cold, so we drank tea.” Which word fits the gap?",
+          "arabicPrompt": "كَانَ الْمَكْتَبُ بَارِدًا، … شَرِبْنَا الشَّايَ",
+          "prompt": "“The office was cold, so we drank tea.” Which word fits the gap?",
           "options": [
             {
               "label": "لِذَلِكَ",
@@ -175,7 +175,7 @@
             "prompt": "« Il faisait froid, donc nous avons bu du thé. » Quel mot convient ?",
             "explanation": "La cause vient d'abord : le trou prend donc le mot du résultat, لِذَلِكَ. لِأَنَّ se place devant une cause, et لٰكِنَّ demande un nom ou un pronom après lui."
           },
-          "audioText": "كَانَ الطَّقْسُ بَارِدًا، … شَرِبْنَا الشَّايَ"
+          "audioText": "كَانَ الْمَكْتَبُ بَارِدًا، … شَرِبْنَا الشَّايَ"
         },
         {
           "prompt": "Which is correct?",
@@ -232,26 +232,26 @@
           "prompt": "Which is correct?",
           "options": [
             {
-              "label": "هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهَا جَمِيلَةٌ",
+              "label": "هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهَا جَمِيلَةٌ",
               "correct": true
             },
             {
-              "label": "هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهُمْ جَمِيلَةٌ",
+              "label": "هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُمْ جَمِيلَةٌ",
               "correct": false
             },
             {
-              "label": "هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهُ جَمِيلَةٌ",
+              "label": "هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُ جَمِيلَةٌ",
               "correct": false
             }
           ],
-          "explanation": "الْبُيُوت, \"the houses\", is a plural of things, so the pronoun is ـهَا: لٰكِنَّهَا جَمِيلَةٌ.",
+          "explanation": "الْمَبَانِي, \"the buildings\", is a plural of things, so the pronoun is ـهَا: لٰكِنَّهَا جَمِيلَةٌ.",
           "_objectId": "gr:pointing-back",
           "_skill": "grammar",
           "fr": {
             "prompt": "Laquelle est correcte ?",
             "explanation": "الْبُيُوت, « les maisons », est un pluriel de choses : le pronom est donc ـهَا : لٰكِنَّهَا جَمِيلَةٌ."
           },
-          "audioText": "هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهَا جَمِيلَةٌ، هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهُمْ جَمِيلَةٌ، هَذِهِ الْبُيُوتُ قَدِيمَةٌ، لٰكِنَّهُ جَمِيلَةٌ"
+          "audioText": "هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهَا جَمِيلَةٌ، هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُمْ جَمِيلَةٌ، هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُ جَمِيلَةٌ"
         },
         {
           "arabicPrompt": "عِنْدِي سَيَّارَةٌ، … صَغِيرَةٌ",
@@ -280,8 +280,8 @@
           "audioText": "عِنْدِي سَيَّارَةٌ، … صَغِيرَةٌ"
         },
         {
-          "arabicPrompt": "وَصَلَ الطُّلَّابُ ثُمَّ …",
-          "prompt": "“The students arrived, then they ate.” Which verb finishes it?",
+          "arabicPrompt": "وَصَلَ الزُّوَّارُ ثُمَّ …",
+          "prompt": "“The visitors arrived, then they ate.” Which verb finishes it?",
           "options": [
             {
               "label": "أَكَلُوا",
@@ -296,14 +296,14 @@
               "correct": false
             }
           ],
-          "explanation": "وَصَلَ stays singular before its plural doer, but once the students are named, the next verb takes the plural ending: أَكَلُوا.",
+          "explanation": "وَصَلَ stays singular before its plural doer, but once the visitors are named, the next verb takes the plural ending: أَكَلُوا.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
           "fr": {
             "prompt": "« Les élèves sont arrivés, puis ils ont mangé. » Quel verbe termine la phrase ?",
             "explanation": "وَصَلَ reste au singulier devant son auteur pluriel, mais une fois les élèves nommés, le verbe suivant prend la terminaison du pluriel : أَكَلُوا."
           },
-          "audioText": "وَصَلَ الطُّلَّابُ ثُمَّ …"
+          "audioText": "وَصَلَ الزُّوَّارُ ثُمَّ …"
         },
         {
           "prompt": "Which joins الْمَسْجِدُ قَرِيبٌ and نُصَلِّي فِي الْمَسْجِدِ correctly?",
@@ -375,7 +375,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا.",
+            "arabicPrompt": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
             "prompt": "Who does هُوَ point back to?",
             "options": [
               {
@@ -383,7 +383,7 @@
                 "correct": true
               },
               {
-                "label": "الْجَامِعَة, the university",
+                "label": "الشَّرِكَة, the company",
                 "correct": false
               },
               {
@@ -391,12 +391,12 @@
                 "correct": false
               }
             ],
-            "explanation": "هُوَ is masculine and points back to the topic named first: صَدِيقِي. الْجَامِعَة is feminine.",
+            "explanation": "هُوَ is masculine and points back to the topic named first: صَدِيقِي. الشَّرِكَة is feminine.",
             "fr": {
               "prompt": "À qui renvoie هُوَ ?",
               "explanation": "هُوَ est masculin et renvoie au sujet nommé en premier : صَدِيقِي. الْجَامِعَة est féminin."
             },
-            "audioText": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا."
+            "audioText": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا."
           },
           "quranic": {
             "arabicPrompt": "ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ",
@@ -475,7 +475,7 @@
             "prompt": "My brother: put the sentences in order.",
             "items": [
               {
-                "label": "أَخِي طَالِبٌ فِي الْجَامِعَةِ."
+                "label": "أَخِي بَاحِثٌ فِي الْجَامِعَةِ."
               },
               {
                 "label": "يَدْرُسُ فِيهَا الْعَرَبِيَّةَ."
@@ -484,7 +484,7 @@
                 "label": "هِيَ لُغَةٌ جَمِيلَةٌ لٰكِنَّهَا صَعْبَةٌ."
               },
               {
-                "label": "لِذَلِكَ يَدْرُسُ كَثِيرًا فِي الْمَكْتَبَةِ."
+                "label": "لِذَلِكَ يَدْرُسُ كَثِيرًا فِي مَكْتَبِهِ."
               },
               {
                 "label": "أَذْهَبُ مَعَهُ إِلَيْهَا يَوْمَ الْجُمُعَةِ."
@@ -521,7 +521,7 @@
             "prompt": "My brother: put the sentences in order.",
             "items": [
               {
-                "label": "أَخِي طَالِبٌ فِي الْجَامِعَةِ."
+                "label": "أَخِي بَاحِثٌ فِي الْجَامِعَةِ."
               },
               {
                 "label": "يَدْرُسُ فِيهَا الْعَرَبِيَّةَ."
@@ -530,7 +530,7 @@
                 "label": "هِيَ لُغَةٌ جَمِيلَةٌ لٰكِنَّهَا صَعْبَةٌ."
               },
               {
-                "label": "لِذَلِكَ يَدْرُسُ كَثِيرًا فِي الْمَكْتَبَةِ."
+                "label": "لِذَلِكَ يَدْرُسُ كَثِيرًا فِي مَكْتَبِهِ."
               },
               {
                 "label": "أَذْهَبُ مَعَهُ إِلَيْهَا يَوْمَ الْجُمُعَةِ."
@@ -658,11 +658,11 @@
             }
           },
           "both": {
-            "prompt": "Join with الَّتِي: “The school is big. We study in the school.”",
+            "prompt": "Join with الَّتِي: “The company is big. We work in the company.”",
             "target": [
-              "الْمَدْرَسَةُ",
+              "الشَّرِكَةُ",
               "الَّتِي",
-              "نَدْرُسُ",
+              "نَعْمَلُ",
               "فِيهَا",
               "كَبِيرَةٌ"
             ],

@@ -59,15 +59,15 @@
       },
       "items": [
         {
-          "arabic": "نَدْرُسُ الْعَرَبِيَّةَ مَعًا فِي الْمَكْتَبَةِ",
-          "translit": "nadrusu l-ʿarabiyyata maʿan fī l-maktabati",
-          "english": "We study Arabic together in the library.",
+          "arabic": "نَتَكَلَّمُ الْعَرَبِيَّةَ مَعًا فِي الْعَمَلِ",
+          "translit": "natakallamu l-ʿarabiyyata maʿan fī l-ʿamali",
+          "english": "We speak Arabic together at work.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا.",
-          "translit": "ṣadīqī ṭālibun fī l-jāmiʿati. huwa ṭawīlun wa-saʿīdun dāʾiman, wa-yadrusu l-ʿarabiyyata. yaskunu fī baytin qarībin min baytī, li-dhālika nadhhabu ilā l-jāmiʿati maʿan.",
-          "english": "My friend is a student at the university. He is tall and always happy, and he studies Arabic. He lives in a house near mine, so we go to the university together.",
+          "arabic": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
+          "translit": "ṣadīqī muhandisun fī sharikatin kabīratin. huwa ṭawīlun wa-nashīṭun dāʾiman, wa-yatakallamu l-ʿarabiyyata. yaskunu fī ḥayyin qarībin min maktabī, li-dhālika nadhhabu ilā l-ʿamali maʿan.",
+          "english": "My friend is an engineer at a big company. He is tall and always energetic, and he speaks Arabic. He lives in a neighbourhood near my office, so we go to work together.",
           "emphasisTag": "general"
         },
         {
@@ -120,15 +120,15 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا.",
+            "arabicPrompt": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
             "prompt": "What is this description about?",
             "options": [
               {
-                "label": "My friend, a student",
+                "label": "My friend, an engineer",
                 "correct": true
               },
               {
-                "label": "The university",
+                "label": "The company",
                 "correct": false
               },
               {
@@ -136,12 +136,12 @@
                 "correct": false
               }
             ],
-            "explanation": "It names its topic first, صَدِيقِي, and every sentence after it says more about him: هُوَ, يَدْرُسُ, يَسْكُنُ.",
+            "explanation": "It names its topic first, صَدِيقِي, and every sentence after it says more about him: هُوَ, يَتَكَلَّمُ, يَسْكُنُ.",
             "fr": {
               "prompt": "De quoi parle cette description ?",
               "explanation": "Elle nomme d'abord son sujet, صَدِيقِي, et chaque phrase suivante en dit plus sur lui : هُوَ, يَدْرُسُ, يَسْكُنُ."
             },
-            "audioText": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا."
+            "audioText": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا."
           },
           "quranic": {
             "arabicPrompt": "مَسْجِدُنَا قَرِيبٌ مِنْ بَيْتِنَا. هُوَ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ جِدًّا، وَفِيهِ مَكْتَبَةٌ وَمِحْرَابٌ جَدِيدٌ. إِمَامُ الْمَسْجِدِ مُعَلِّمٌ فِي مَدْرَسَةٍ أَيْضًا.",
@@ -168,8 +168,8 @@
             "audioText": "مَسْجِدُنَا قَرِيبٌ مِنْ بَيْتِنَا. هُوَ صَغِيرٌ لٰكِنَّهُ جَمِيلٌ جِدًّا، وَفِيهِ مَكْتَبَةٌ وَمِحْرَابٌ جَدِيدٌ. إِمَامُ الْمَسْجِدِ مُعَلِّمٌ فِي مَدْرَسَةٍ أَيْضًا."
           },
           "both": {
-            "arabicPrompt": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا.",
-            "prompt": "Why do we go to the university together?",
+            "arabicPrompt": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
+            "prompt": "Why do we go to work together?",
             "options": [
               {
                 "label": "He lives near me",
@@ -180,16 +180,16 @@
                 "correct": false
               },
               {
-                "label": "He studies Arabic",
+                "label": "He speaks Arabic",
                 "correct": false
               }
             ],
-            "explanation": "لِذَلِكَ gives the result of the fact before it: he lives in a house near mine, so we go together.",
+            "explanation": "لِذَلِكَ gives the result of the fact before it: he lives near my office, so we go together.",
             "fr": {
               "prompt": "Pourquoi allons-nous ensemble à l'université ?",
               "explanation": "لِذَلِكَ donne le résultat du fait qui le précède : il habite près de chez moi, donc nous y allons ensemble."
             },
-            "audioText": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ. هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، وَيَدْرُسُ الْعَرَبِيَّةَ. يَسْكُنُ فِي بَيْتٍ قَرِيبٍ مِنْ بَيْتِي، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا."
+            "audioText": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا."
           }
         }
       }
@@ -258,8 +258,8 @@
         },
         "variants": {
           "general": {
-            "prompt": "“My friend is a student, and he works in a restaurant too.” Choose the last word.",
-            "before": "صَدِيقِي طَالِبٌ، وَهُوَ يَعْمَلُ فِي مَطْعَمٍ ",
+            "prompt": "“My friend is an engineer, and he works in a restaurant too.” Choose the last word.",
+            "before": "صَدِيقِي مُهَنْدِسٌ، وَهُوَ يَعْمَلُ فِي مَطْعَمٍ ",
             "after": "",
             "options": [
               "أَيْضًا",
@@ -286,8 +286,8 @@
             }
           },
           "both": {
-            "prompt": "“The house is very beautiful.” Choose the last word.",
-            "before": "الْبَيْتُ جَمِيلٌ ",
+            "prompt": "“The office is very beautiful.” Choose the last word.",
+            "before": "الْمَكْتَبُ جَمِيلٌ ",
             "after": "",
             "options": [
               "جِدًّا",
@@ -323,9 +323,9 @@
         },
         "variants": {
           "general": {
-            "prompt": "“I have a brother, and he is a student at the university.” Choose the word.",
+            "prompt": "“I have a brother, and he is an engineer at a company.” Choose the word.",
             "before": "عِنْدِي أَخٌ، ",
-            "after": " طَالِبٌ فِي الْجَامِعَةِ",
+            "after": " مُهَنْدِسٌ فِي شَرِكَةٍ",
             "options": [
               "وَهُوَ",
               "وَهِيَ",
@@ -351,8 +351,8 @@
             }
           },
           "both": {
-            "prompt": "“The school is near, so we go to it together.” Choose the word.",
-            "before": "الْمَدْرَسَةُ قَرِيبَةٌ، لِذَلِكَ نَذْهَبُ ",
+            "prompt": "“The company is near, so we go to it together.” Choose the word.",
+            "before": "الشَّرِكَةُ قَرِيبَةٌ، لِذَلِكَ نَذْهَبُ ",
             "after": " مَعًا",
             "options": [
               "إِلَيْهَا",
@@ -433,9 +433,9 @@
             }
           },
           "both": {
-            "prompt": "Build: “The house is very beautiful, and it has a garden.”",
+            "prompt": "Build: “The building is very beautiful, and it has a garden.”",
             "target": [
-              "الْبَيْتُ",
+              "الْمَبْنَى",
               "جَمِيلٌ",
               "جِدًّا،",
               "وَفِيهِ",
@@ -488,15 +488,15 @@
           "prompt": "Which sentence should open a description of a friend?",
           "options": [
             {
-              "label": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ.",
+              "label": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ.",
               "correct": true
             },
             {
-              "label": "هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا.",
+              "label": "هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا.",
               "correct": false
             },
             {
-              "label": "لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا.",
+              "label": "لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
               "correct": false
             }
           ],
@@ -507,11 +507,11 @@
             "prompt": "Quelle phrase doit ouvrir la description d'un ami ?",
             "explanation": "Une description nomme d'abord son sujet. هُوَ et لِذَلِكَ renvoient à ce qui a déjà été dit : ils ne peuvent pas l'ouvrir."
           },
-          "audioText": "صَدِيقِي طَالِبٌ فِي الْجَامِعَةِ، هُوَ طَوِيلٌ وَسَعِيدٌ دَائِمًا، لِذَلِكَ نَذْهَبُ إِلَى الْجَامِعَةِ مَعًا"
+          "audioText": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ، هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا"
         },
         {
-          "arabicPrompt": "نَدْرُسُ الْعَرَبِيَّةَ مَعًا فِي الْمَكْتَبَةِ",
-          "prompt": "How do we study Arabic?",
+          "arabicPrompt": "نَتَكَلَّمُ الْعَرَبِيَّةَ مَعًا فِي الْعَمَلِ",
+          "prompt": "How do we speak Arabic?",
           "options": [
             {
               "label": "Together",
@@ -533,21 +533,21 @@
             "prompt": "Comment étudions-nous l'arabe ?",
             "explanation": "مَعًا signifie « ensemble »."
           },
-          "audioText": "نَدْرُسُ الْعَرَبِيَّةَ مَعًا فِي الْمَكْتَبَةِ"
+          "audioText": "نَتَكَلَّمُ الْعَرَبِيَّةَ مَعًا فِي الْعَمَلِ"
         },
         {
-          "prompt": "We went to the garden straight after lunch. Which sentence says so?",
+          "prompt": "We went back to the office straight after lunch. Which sentence says so?",
           "options": [
             {
-              "label": "أَكَلْنَا الْغَدَاءَ فَذَهَبْنَا إِلَى الْحَدِيقَةِ",
+              "label": "أَكَلْنَا الْغَدَاءَ فَرَجَعْنَا إِلَى الْمَكْتَبِ",
               "correct": true
             },
             {
-              "label": "أَكَلْنَا الْغَدَاءَ ثُمَّ ذَهَبْنَا إِلَى الْحَدِيقَةِ",
+              "label": "أَكَلْنَا الْغَدَاءَ ثُمَّ رَجَعْنَا إِلَى الْمَكْتَبِ",
               "correct": false
             },
             {
-              "label": "أَكَلْنَا الْغَدَاءَ أَوْ ذَهَبْنَا إِلَى الْحَدِيقَةِ",
+              "label": "أَكَلْنَا الْغَدَاءَ أَوْ رَجَعْنَا إِلَى الْمَكْتَبِ",
               "correct": false
             }
           ],
@@ -558,7 +558,7 @@
             "prompt": "Nous sommes allés au jardin aussitôt après le déjeuner. Quelle phrase le dit ?",
             "explanation": "فَـ dit « aussitôt après » ; ثُمَّ dit que du temps a passé, et أَوْ signifie « ou »."
           },
-          "audioText": "أَكَلْنَا الْغَدَاءَ فَذَهَبْنَا إِلَى الْحَدِيقَةِ، أَكَلْنَا الْغَدَاءَ ثُمَّ ذَهَبْنَا إِلَى الْحَدِيقَةِ، أَكَلْنَا الْغَدَاءَ أَوْ ذَهَبْنَا إِلَى الْحَدِيقَةِ"
+          "audioText": "أَكَلْنَا الْغَدَاءَ فَرَجَعْنَا إِلَى الْمَكْتَبِ، أَكَلْنَا الْغَدَاءَ ثُمَّ رَجَعْنَا إِلَى الْمَكْتَبِ، أَكَلْنَا الْغَدَاءَ أَوْ رَجَعْنَا إِلَى الْمَكْتَبِ"
         }
       ]
     },
