@@ -12,3 +12,8 @@ __pycache__/
 # the app, and never committed — may be copyrighted.
 # (First added in 7966b2e; lost in the 67e8e3c restore; put back here.)
 reference/
+
+# M15.6 AI-voice generation output (tools/generate-ai-audio.py). Local,
+# dev-time experiments only — a batch is committed deliberately, by adding
+# its specific files, only once it passes the listening-QA gate (AUDIO.md).
+audio-ai/
