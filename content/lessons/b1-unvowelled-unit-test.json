@@ -44,7 +44,7 @@
       "previewSymbols": [
         "درس",
         "امام",
-        "كتابا"
+        "موعدا"
       ]
     },
     {
@@ -86,7 +86,7 @@
           }
         },
         {
-          "arabicPrompt": "درّس المعلم العربية",
+          "arabicPrompt": "درّس زميلي العربية",
           "prompt": "Why is درّس read darrasa?",
           "options": [
             {
@@ -156,7 +156,7 @@
           }
         },
         {
-          "arabicPrompt": "هذا كتاب وذلك دفتر",
+          "arabicPrompt": "هذا بنك وذلك فندق",
           "prompt": "How is ذلك read?",
           "options": [
             {
@@ -187,7 +187,7 @@
           }
         },
         {
-          "arabicPrompt": "الطالب مشغول بالامتحان",
+          "arabicPrompt": "المدير مشغول بالاجتماع",
           "prompt": "How is مشغول read?",
           "options": [
             {
@@ -296,23 +296,23 @@
           }
         },
         {
-          "arabicPrompt": "اشتريت كتابا",
-          "prompt": "You stop after كتابا. How does it sound?",
+          "arabicPrompt": "حجزت موعدا",
+          "prompt": "You stop after موعدا. How does it sound?",
           "options": [
             {
-              "label": "kitābā",
+              "label": "mawʿidā",
               "correct": true
             },
             {
-              "label": "kitāban",
+              "label": "mawʿidan",
               "correct": false
             },
             {
-              "label": "kitāb",
+              "label": "mawʿid",
               "correct": false
             }
           ],
-          "explanation": "At a stop, -an becomes a long ā: kitābā, the ا that print writes.",
+          "explanation": "At a stop, -an becomes a long ā: mawʿidā, the ا that print writes.",
           "_objectId": "gr:pause-form",
           "_skill": "reading",
           "fr": {
@@ -321,23 +321,23 @@
           }
         },
         {
-          "arabicPrompt": "ذهبت إلى المدرسة",
-          "prompt": "You stop at the end. How does المدرسة sound?",
+          "arabicPrompt": "وصلت إلى المدينة",
+          "prompt": "You stop at the end. How does المدينة sound?",
           "options": [
             {
-              "label": "al-madrasah",
+              "label": "al-madīnah",
               "correct": true
             },
             {
-              "label": "al-madrasati",
+              "label": "al-madīnati",
               "correct": false
             },
             {
-              "label": "al-madrasat",
+              "label": "al-madīnat",
               "correct": false
             }
           ],
-          "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madrasah.",
+          "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madīnah.",
           "_objectId": "gr:pause-form",
           "_skill": "reading",
           "fr": {
@@ -346,7 +346,7 @@
           }
         },
         {
-          "arabicPrompt": "البيت كبير",
+          "arabicPrompt": "المطار كبير",
           "prompt": "You stop at the end. How does كبير sound?",
           "options": [
             {
@@ -362,7 +362,7 @@
               "correct": false
             }
           ],
-          "explanation": "At a stop, -un drops: al-baytu kabīr. Only -an becomes a long ā, and كبير has no ا at its end.",
+          "explanation": "At a stop, -un drops: al-maṭāru kabīr. Only -an becomes a long ā, and كبير has no ا at its end.",
           "_objectId": "gr:pause-form",
           "_skill": "reading",
           "fr": {
@@ -371,7 +371,7 @@
           }
         },
         {
-          "arabicPrompt": "أبي مدرس في مدرسة كبيرة",
+          "arabicPrompt": "أبي مدرس في جامعة كبيرة",
           "prompt": "A new word: how is مدرس read? (Think of درّس, to teach.)",
           "options": [
             {
@@ -383,7 +383,7 @@
               "correct": false
             }
           ],
-          "explanation": "مـ on a Form II verb gives the doer, with a kasra before the last root letter: مُدَرِّس, mudarris, like مُعَلِّم. A father at a school is the one teaching.",
+          "explanation": "مـ on a Form II verb gives the doer, with a kasra before the last root letter: مُدَرِّس, mudarris, like مُمَرِّض. A father who works at a university is the one teaching.",
           "_objectId": "gr:active-participle",
           "_skill": "reading",
           "fr": {
@@ -461,7 +461,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "إعلان: المكتبة مغلقة يوم الجمعة",
+            "arabicPrompt": "إعلان: المحطة مغلقة يوم الجمعة",
             "prompt": "How is مغلقة read here?",
             "options": [
               {
@@ -473,7 +473,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The same letters spell the doer, مُغْلِقَة (one who closes), and the done-to, مُغْلَقَة (closed). A library doesn't close anything; it is closed: mughlaqa.",
+            "explanation": "The same letters spell the doer, مُغْلِقَة (one who closes), and the done-to, مُغْلَقَة (closed). A station doesn't close anything; it is closed: mughlaqa.",
             "fr": {
               "prompt": "Comment lit-on مغلقة ici ?",
               "explanation": "Les mêmes lettres écrivent celle qui agit, مُغْلِقَة (qui ferme), et ce qui subit, مُغْلَقَة (fermée). Une bibliothèque ne ferme rien : elle est fermée, mughlaqa.",

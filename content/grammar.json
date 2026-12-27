@@ -1049,7 +1049,7 @@
     "kind": "grammar",
     "level": "B1",
     "name": "Reading without marks (الْقِرَاءَةُ بِلَا تَشْكِيلٍ)",
-    "rule": "Print → bare text. Outside textbooks and the muṣḥaf, Arabic is printed without its marks. Print keeps every letter — the long vowels ا و ي, ة, ى, the hamza on its seat, and the ا of an -an ending (كتابا, kitāban) — and leaves out the short vowels, the sukūn, the shadda and the tanwīn marks: الطالب يقرأ كتابا جديدا for الْمُوَظَّفُ يَقْرَأُ رِسَالَةً طَوِيلَةً. The reader supplies the vowels from three cues: the word's pattern (a long-vowel letter or a telltale start: تعليم can only be تَعْلِيم, مكتوب only مَكْتُوب, and يقرأ, with its يـ, is a present verb), its place in the sentence (after الـ, a noun), and the meaning of the whole. Read first, then check.",
+    "rule": "Print → bare text. Outside textbooks and the muṣḥaf, Arabic is printed without its marks. Print keeps every letter — the long vowels ا و ي, ة, ى, the hamza on its seat, and the ا of an -an ending (تقريرا, taqrīran) — and leaves out the short vowels, the sukūn, the shadda and the tanwīn marks: الموظف يقرأ تقريرا جديدا for الْمُوَظَّفُ يَقْرَأُ تَقْرِيرًا جَدِيدًا. The reader supplies the vowels from three cues: the word's pattern (a long-vowel letter or a telltale start: تعليم can only be تَعْلِيم, مكتوب only مَكْتُوب, and يقرأ, with its يـ, is a present verb), its place in the sentence (after الـ, a noun), and the meaning of the whole. Read first, then check.",
     "examples": [
       "txt:b1-read-general",
       "txt:b1-read-quranic",
@@ -1060,8 +1060,8 @@
       "txt:bare-student-busy-exam"
     ],
     "commonErrors": [
-      "Reading a bare word as consonants alone: every letter still carries its vowel, and you supply it. كتابا is kitāban.",
-      "Taking the final ا of كتابا for part of the word: it carries the -an ending, kitāban.",
+      "Reading a bare word as consonants alone: every letter still carries its vowel, and you supply it. تقريرا is taqrīran.",
+      "Taking the final ا of تقريرا for part of the word: it carries the -an ending, taqrīran.",
       "Ignoring a long-vowel letter: مكتوب, with its و, can only be مَكْتُوب (written), never مَكْتَب (office).",
       "Reading a word on its own when the sentence would settle it: after الـ it is a noun, so الدرس is ad-dars."
     ],
@@ -1077,7 +1077,7 @@
     "kind": "grammar",
     "level": "B1",
     "name": "One spelling, several words (رَسْمٌ وَاحِدٌ وَكَلِمَاتٌ عِدَّةٌ)",
-    "rule": "Bare → one spelling can be several words, because the marks that tell them apart aren't printed. درس is دَرْس (a lesson), دَرَسَ (he studied) or دَرَّسَ (he taught: Form II, whose shadda isn't printed); علم is عِلْم or عَلَّمَ; عمل is عَمَل or عَمِلَ; ملك is مَلِك (a king) or مُلْك (dominion); معلم is مُعَلِّم (the doer) or مُعَلَّم (the done-to); عالم is عَالِم (a scholar) or عَالَم (a world), since the ا fits both. Four cues settle it: الـ (only a noun takes it: الدرس is ad-dars); a verb's prefix or ending (درست, يعلم); a printed mark (print adds a shadda only where a word would be misread: درّس); and the meaning (a car is مُسْتَعْمَلَة, used, not using). When a sentence still allows two readings, the text around it decides.",
+    "rule": "Bare → one spelling can be several words, because the marks that tell them apart aren't printed. درس is دَرْس (a lesson), دَرَسَ (he studied) or دَرَّسَ (he taught: Form II, whose shadda isn't printed); علم is عِلْم or عَلَّمَ; عمل is عَمَل or عَمِلَ; ملك is مَلِك (a king) or مُلْك (dominion); موظف is مُوَظَّف (the done-to: an employee) or مُوَظِّف (the doer: one who hires); عالم is عَالِم (a scholar) or عَالَم (a world), since the ا fits both. Four cues settle it: الـ (only a noun takes it: الدرس is ad-dars); a verb's prefix or ending (درست, يعلم); a printed mark (print adds a shadda only where a word would be misread: درّس); and the meaning (a car is مُسْتَعْمَلَة, used, not using). When a sentence still allows two readings, the text around it decides.",
     "examples": [
       "txt:bare-lesson-long",
       "txt:bare-taught-arabic",
@@ -1146,7 +1146,7 @@
     "kind": "grammar",
     "level": "B1",
     "name": "Reading aloud at a stop (الْوَقْفُ)",
-    "rule": "Stop → drop the ending. Read aloud at a stop (the end of a sentence, a sign, a line or a verse), a word loses its last short vowel and any tanwīn: كَبِيرٌ → kabīr, الصَّمَدُ → aṣ-ṣamad. Two endings change instead: -an becomes a long ā, which is why print writes its ا (كِتَابًا → kitābā), and ة is read -ah (مَدْرَسَةٌ → madrasah, الْقَارِعَةُ → al-qāriʿah). When you don't know a word's case ending, read it as at a stop; Arab readers say سَكِّنْ تَسْلَمْ, \"put a sukūn and stay safe\". Inside a phrase, the article joins the word before it: after a vowel, the a of al- isn't said (وَالْكِتَابُ → wa-l-kitābu; بِسْمِ اللَّهِ → bismi llāhi), and before a sun letter its l becomes that letter (الشَّمْسُ → ash-shams). After a stop, you start the article fresh: al-. These are the rules for stopping at the end of a verse.",
+    "rule": "Stop → drop the ending. Read aloud at a stop (the end of a sentence, a sign, a line or a verse), a word loses its last short vowel and any tanwīn: كَبِيرٌ → kabīr, الصَّمَدُ → aṣ-ṣamad. Two endings change instead: -an becomes a long ā, which is why print writes its ا (مَوْعِدًا → mawʿidā), and ة is read -ah (مَدِينَةٌ → madīnah, الْقَارِعَةُ → al-qāriʿah). When you don't know a word's case ending, read it as at a stop; Arab readers say سَكِّنْ تَسْلَمْ, \"put a sukūn and stay safe\". Inside a phrase, the article joins the word before it: after a vowel, the a of al- isn't said (وَالْحَاسُوبُ → wa-l-ḥāsūbu; بِسْمِ اللَّهِ → bismi llāhi), and before a sun letter its l becomes that letter (الشَّمْسُ → ash-shams). After a stop, you start the article fresh: al-. These are the rules for stopping at the end of a verse.",
     "examples": [
       "txt:bare-went-to-school",
       "txt:bare-bought-book",
@@ -1161,9 +1161,9 @@
     ],
     "commonErrors": [
       "Keeping the ending at a stop: كبير at the end is kabīr, not kabīrun.",
-      "Dropping -an altogether: كتابا at a stop is kitābā, with the long ā print writes, not kitāb.",
-      "Reading ة at a stop as -at or -atun: it is -ah, madrasah.",
-      "Saying the a of al- after a vowel: والكتاب is wa-l-kitābu, not wa al-kitābu."
+      "Dropping -an altogether: موعدا at a stop is mawʿidā, with the long ā print writes, not mawʿid.",
+      "Reading ة at a stop as -at or -atun: it is -ah, madīnah.",
+      "Saying the a of al- after a vowel: والحاسوب is wa-l-ḥāsūbu, not wa al-ḥāsūbu."
     ],
     "skills": [
       "reading",

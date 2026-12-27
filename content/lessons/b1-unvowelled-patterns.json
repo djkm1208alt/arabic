@@ -31,8 +31,8 @@
       "title": "The pattern gives the vowels",
       "body": [
         "You already know most of the patterns: root and pattern, the derived forms, the maṣdar and the participles. Bare, a pattern is often all you need.",
-        "A long-vowel letter shows where the long vowel is, and the pattern fills in the rest. تعليم can only be تَعْلِيم (taʿlīm, تَفْعِيل); استقبال only اِسْتِقْبَال (istiqbāl, اِسْتِفْعَال); مكتوب only مَكْتُوب (maktūb, مَفْعُول); طالب only طَالِب (ṭālib, فَاعِل).",
-        "Some patterns have no long vowel but a telltale start: مـ for a participle or a place (المعلم, al-muʿallim; المكتب, al-maktab), and يـ, تـ, نـ or أ for a verb in the present (يقرأ, yaqraʾu).",
+        "A long-vowel letter shows where the long vowel is, and the pattern fills in the rest. تعليم can only be تَعْلِيم (taʿlīm, تَفْعِيل); استقبال only اِسْتِقْبَال (istiqbāl, اِسْتِفْعَال); مكتوب only مَكْتُوب (maktūb, مَفْعُول); شارع only شَارِع (shāriʿ, فَاعِل).",
+        "Some patterns have no long vowel but a telltale start: مـ for a participle or a place (الممرض, al-mumarriḍ; المطعم, al-maṭʿam), and يـ, تـ, نـ or أ for a verb in the present (يقرأ, yaqraʾu).",
         "A missing letter tells you something too: مكتب has no و, so it is not مَكْتُوب but مَكْتَب, a desk or an office."
       ],
       "fr": {
@@ -60,24 +60,24 @@
       },
       "items": [
         {
-          "arabic": "المعلم في المكتب",
-          "vowelled": "الْمُعَلِّمُ فِي الْمَكْتَبِ",
-          "translit": "al-muʿallimu fī l-maktabi",
-          "english": "The teacher is in the office. (مُعَلِّم, a participle; مَكْتَب, a place)",
+          "arabic": "الممرض في المكتب",
+          "vowelled": "الْمُمَرِّضُ فِي الْمَكْتَبِ",
+          "translit": "al-mumarriḍu fī l-maktabi",
+          "english": "The nurse is in the office. (مُمَرِّض, a participle; مَكْتَب, a place)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "الطالب مشغول بالامتحان",
-          "vowelled": "الطَّالِبُ مَشْغُولٌ بِالِامْتِحَانِ",
-          "translit": "aṭ-ṭālibu mashghūlun bi-l-imtiḥāni",
-          "english": "The student is busy with the exam. (فَاعِل, مَفْعُول, اِفْتِعَال)",
+          "arabic": "المدير مشغول بالاجتماع",
+          "vowelled": "الْمُدِيرُ مَشْغُولٌ بِالِاجْتِمَاعِ",
+          "translit": "al-mudīru mashghūlun bi-l-ijtimāʿi",
+          "english": "The manager is busy with the meeting. (مَشْغُول is مَفْعُول; اِجْتِمَاع is اِفْتِعَال)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "المستشفى قريب من المدرسة",
-          "vowelled": "الْمُسْتَشْفَى قَرِيبٌ مِنَ الْمَدْرَسَةِ",
-          "translit": "al-mustashfā qarībun mina l-madrasati",
-          "english": "The hospital is near the school.",
+          "arabic": "المستشفى قريب من المطار",
+          "vowelled": "الْمُسْتَشْفَى قَرِيبٌ مِنَ الْمَطَارِ",
+          "translit": "al-mustashfā qarībun mina l-maṭāri",
+          "english": "The hospital is near the airport.",
           "emphasisTag": "general"
         },
         {
@@ -264,7 +264,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "الطالب مشغول بالامتحان",
+            "arabicPrompt": "المدير مشغول بالاجتماع",
             "prompt": "How is مشغول read?",
             "options": [
               {
@@ -338,7 +338,7 @@
             }
           },
           "both": {
-            "arabicPrompt": "المعلم في المكتب",
+            "arabicPrompt": "الممرض في المكتب",
             "prompt": "How is المكتب read?",
             "options": [
               {
@@ -415,8 +415,8 @@
                 "objectId": "gr:passive-participle"
               },
               {
-                "a": "طالب",
-                "b": "ṭālib — student",
+                "a": "شارع",
+                "b": "shāriʿ — street",
                 "objectId": "gr:active-participle"
               }
             ]
@@ -463,8 +463,8 @@
                 "objectId": "gr:unvowelled-reading"
               },
               {
-                "a": "طالب",
-                "b": "ṭālib — student",
+                "a": "شارع",
+                "b": "shāriʿ — street",
                 "objectId": "gr:active-participle"
               }
             ]
@@ -544,7 +544,7 @@
           }
         },
         {
-          "arabicPrompt": "المستشفى قريب من المدرسة",
+          "arabicPrompt": "المستشفى قريب من المطار",
           "prompt": "How is المستشفى read?",
           "options": [
             {
@@ -598,7 +598,7 @@
               "correct": false
             }
           ],
-          "explanation": "The shadda is a mark, so print leaves it out: المعلم is الْمُعَلِّم. ة and و are letters, so they stay.",
+          "explanation": "The shadda is a mark, so print leaves it out: الممرض is الْمُمَرِّض. ة and و are letters, so they stay.",
           "_objectId": "gr:unvowelled-reading",
           "_skill": "reading",
           "fr": {

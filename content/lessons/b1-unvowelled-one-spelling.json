@@ -46,9 +46,9 @@
       "title": "One spelling, several words",
       "body": [
         "Without its marks, one spelling can be several words. درس can be دَرْس (a lesson), دَرَسَ (he studied) or دَرَّسَ (he taught): print doesn't write the shadda that makes Form II.",
-        "The same happens with علم (عِلْم, knowledge, or عَلَّمَ, he taught), عمل (عَمَل, work, or عَمِلَ, he worked), ملك (مَلِك, a king, or مُلْك, dominion), and the doer and done-to of a derived form: معلم is مُعَلِّم or مُعَلَّم, مستعمل is مُسْتَعْمِل or مُسْتَعْمَل. And عالم is عَالِم (a scholar) or عَالَم (a world): the ا fits both.",
+        "The same happens with علم (عِلْم, knowledge, or عَلَّمَ, he taught), عمل (عَمَل, work, or عَمِلَ, he worked), ملك (مَلِك, a king, or مُلْك, dominion), and the doer and done-to of a derived form: موظف is مُوَظِّف or مُوَظَّف, مستعمل is مُسْتَعْمِل or مُسْتَعْمَل. And عالم is عَالِم (a scholar) or عَالَم (a world): the ا fits both.",
         "Four cues settle it. الـ: only a noun takes it, so الدرس is ad-dars. A verb's prefix or ending: درست is a verb. A printed mark: print adds a shadda just where a word would be misread, درّس. And the meaning: a car is مُسْتَعْمَلَة (used), not مُسْتَعْمِلَة (using).",
-        "Sometimes a sentence still allows two readings: درس المعلم الدرس can be \"the teacher taught the lesson\" or \"the teacher studied the lesson\". Then the text around it decides, as it does for every reader of Arabic."
+        "Sometimes a sentence still allows two readings: درس زميلي العربية can be \"my colleague taught Arabic\" or \"my colleague studied Arabic\". Then the text around it decides, as it does for every reader of Arabic."
       ],
       "fr": {
         "title": "Une graphie, plusieurs mots",
@@ -82,10 +82,10 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "درّس المعلم العربية",
-          "vowelled": "دَرَّسَ الْمُعَلِّمُ الْعَرَبِيَّةَ",
-          "translit": "darrasa l-muʿallimu l-ʿarabiyyata",
-          "english": "The teacher taught Arabic. (the printed shadda: darrasa)",
+          "arabic": "درّس زميلي العربية",
+          "vowelled": "دَرَّسَ زَمِيلِي الْعَرَبِيَّةَ",
+          "translit": "darrasa zamīlī l-ʿarabiyyata",
+          "english": "My colleague taught Arabic. (the printed shadda: darrasa)",
           "emphasisTag": "both"
         },
         {
@@ -96,17 +96,17 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "ذكر المعلم اسمك",
-          "vowelled": "ذَكَرَ الْمُعَلِّمُ اسْمَكَ",
-          "translit": "dhakara l-muʿallimu smaka",
-          "english": "The teacher mentioned your name. (a doer and an object: the verb dhakara)",
+          "arabic": "ذكر المدير اسمك",
+          "vowelled": "ذَكَرَ الْمُدِيرُ اسْمَكَ",
+          "translit": "dhakara l-mudīru smaka",
+          "english": "The manager mentioned your name. (a doer and an object: the verb dhakara)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "درست العربية في الجامعة وأنا طالب",
-          "vowelled": "دَرَسْتُ الْعَرَبِيَّةَ فِي الْجَامِعَةِ وَأَنَا طَالِبٌ",
-          "translit": "darastu l-ʿarabiyyata fī l-jāmiʿati wa-anā muhandisun",
-          "english": "I studied Arabic at university when I was a student. (ـتُ makes a verb; a student studies: darastu)",
+          "arabic": "درست العربية لفهم الأخبار",
+          "vowelled": "دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْأَخْبَارِ",
+          "translit": "darastu l-ʿarabiyyata li-fahmi l-akhbāri",
+          "english": "I studied Arabic to understand the news. (ـتُ makes a verb; you study to understand: darastu)",
           "emphasisTag": "general"
         },
         {
@@ -253,7 +253,7 @@
             }
           },
           "both": {
-            "arabicPrompt": "درّس المعلم العربية",
+            "arabicPrompt": "درّس زميلي العربية",
             "prompt": "How is درّس read?",
             "options": [
               {
@@ -269,7 +269,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Print adds a shadda only where a word would be misread. درّس is دَرَّسَ, darrasa, Form II: \"the teacher taught Arabic\". Without the shadda, \"studied\" would fit too.",
+            "explanation": "Print adds a shadda only where a word would be misread. درّس is دَرَّسَ, darrasa, Form II: \"my colleague taught Arabic\". Without the shadda, \"studied\" would fit too.",
             "fr": {
               "prompt": "Comment lit-on درّس ?",
               "explanation": "L'imprimé n'ajoute une shadda que là où le mot serait mal lu. درّس, c'est دَرَّسَ, darrasa, forme II : « le professeur a enseigné l'arabe ». Sans la shadda, « a étudié » conviendrait aussi.",
@@ -369,7 +369,7 @@
             }
           },
           "both": {
-            "arabicPrompt": "درست العربية في الجامعة وأنا طالب",
+            "arabicPrompt": "درست العربية لفهم الأخبار",
             "prompt": "How is درست read here?",
             "options": [
               {
@@ -385,7 +385,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ـت ending makes it a verb, so it isn't دَرْس. And when you were a student, you studied: دَرَسْتُ, darastu. دَرَّسْتُ would be \"I taught\".",
+            "explanation": "The ـت ending makes it a verb, so it isn't دَرْس. And studying, not teaching, is what helps you understand the news: دَرَسْتُ, darastu. دَرَّسْتُ would be \"I taught\".",
             "fr": {
               "prompt": "Comment lit-on درست ici ?",
               "explanation": "La terminaison ـت en fait un verbe : ce n'est donc pas دَرْس. Et quand on était étudiant, on étudiait : دَرَسْتُ, darastu. دَرَّسْتُ serait « j'ai enseigné ».",
@@ -433,8 +433,8 @@
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "درّس المعلم",
-                "b": "The teacher taught.",
+                "a": "درّس زميلي",
+                "b": "My colleague taught.",
                 "objectId": "gr:one-spelling"
               },
               {
@@ -481,8 +481,8 @@
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "درّس المعلم",
-                "b": "The teacher taught.",
+                "a": "درّس زميلي",
+                "b": "My colleague taught.",
                 "objectId": "gr:one-spelling"
               },
               {
@@ -491,8 +491,8 @@
                 "objectId": "gr:one-spelling"
               },
               {
-                "a": "المعلم يعلم الطلاب",
-                "b": "The teacher teaches the students.",
+                "a": "صديقي يعلم الناس العربية",
+                "b": "My friend teaches people Arabic.",
                 "objectId": "gr:one-spelling"
               }
             ]
@@ -548,7 +548,7 @@
       },
       "questions": [
         {
-          "arabicPrompt": "ذكر المعلم اسمك",
+          "arabicPrompt": "ذكر المدير اسمك",
           "prompt": "How is ذكر read here?",
           "options": [
             {
@@ -564,7 +564,7 @@
               "correct": false
             }
           ],
-          "explanation": "Here ذكر starts a full sentence with its doer, المعلم, and its object, اسمك: it is the verb ذَكَرَ, dhakara, \"the teacher mentioned your name\". ذَاكِر would have an ا.",
+          "explanation": "Here ذكر starts a full sentence with its doer, المدير, and its object, اسمك: it is the verb ذَكَرَ, dhakara, \"the manager mentioned your name\". ذَاكِر would have an ا.",
           "_objectId": "gr:one-spelling",
           "_skill": "reading",
           "fr": {
@@ -587,18 +587,18 @@
           }
         },
         {
-          "prompt": "Bare, معلم can be مُعَلِّم or مُعَلَّم. Which one teaches?",
+          "prompt": "Bare, موظف can be مُوَظَّف or مُوَظِّف. Which one is the employee?",
           "options": [
             {
-              "label": "مُعَلِّم, with a kasra",
+              "label": "مُوَظَّف, with a fatḥa",
               "correct": true
             },
             {
-              "label": "مُعَلَّم, with a fatḥa",
+              "label": "مُوَظِّف, with a kasra",
               "correct": false
             }
           ],
-          "explanation": "مُعَلِّم, with a kasra before the last root letter, is the doer: the teacher. مُعَلَّم, with a fatḥa, is the one taught. Bare, only the sentence can tell them apart.",
+          "explanation": "مُوَظَّف, with a fatḥa before the last root letter, is the done-to: someone who has been given a job, an employee. مُوَظِّف, with a kasra, is the doer: the one who hires. Bare, only the sentence can tell them apart.",
           "_objectId": "gr:one-spelling",
           "_skill": "reading",
           "fr": {
@@ -645,7 +645,7 @@
     {
       "type": "complete",
       "title": "One spelling, settled",
-      "message": "درس, علم, عالم, معلم: the letters stay the same, and the sentence decides. Next: a checkpoint on all three lessons.",
+      "message": "درس, علم, عالم, موظف: the letters stay the same, and the sentence decides. Next: a checkpoint on all three lessons.",
       "finishLabel": "Finish",
       "fr": {
         "title": "Une graphie, tranchée",

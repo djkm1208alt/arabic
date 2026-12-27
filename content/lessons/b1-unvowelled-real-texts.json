@@ -105,17 +105,17 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "إعلان: المكتبة مغلقة يوم الجمعة",
-          "vowelled": "إِعْلَانٌ: الْمَكْتَبَةُ مُغْلَقَةٌ يَوْمَ الْجُمُعَةِ",
-          "translit": "iʿlānun: al-maktabatu mughlaqatun yawma l-jumuʿati",
-          "english": "Notice: the library is closed on Friday. (إعلان, a notice, is a Form IV maṣdar)",
+          "arabic": "إعلان: المحطة مغلقة يوم الجمعة",
+          "vowelled": "إِعْلَانٌ: الْمَحَطَّةُ مُغْلَقَةٌ يَوْمَ الْجُمُعَةِ",
+          "translit": "iʿlānun: al-maḥaṭṭatu mughlaqatun yawma l-jumuʿati",
+          "english": "Notice: the station is closed on Friday. (إعلان, a notice, is a Form IV maṣdar)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "مكتبة جديدة في المدينة. المكتبة قريبة من الجامعة، وفيها كتب كثيرة بالعربية. هي مفتوحة كل يوم إلا يوم الجمعة.",
-          "vowelled": "مَكْتَبَةٌ جَدِيدَةٌ فِي الْمَدِينَةِ. الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْجَامِعَةِ، وَفِيهَا كُتُبٌ كَثِيرَةٌ بِالْعَرَبِيَّةِ. هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ إِلَّا يَوْمَ الْجُمُعَةِ.",
-          "translit": "maktabatun jadīdatun fī l-madīnati. al-maktabatu qarībatun mina l-jāmiʿati, wa-fīhā kutubun kathīratun bi-l-ʿarabiyyati. hiya maftūḥatun kulla yawmin illā yawma l-jumuʿati.",
-          "english": "A new library in the city. The library is near the university, and it has many books in Arabic. It is open every day except Friday. (a newspaper item: the headline, then the article)",
+          "arabic": "متحف جديد في المدينة. المتحف قريب من الجامعة، والتذكرة رخيصة. هو مفتوح كل يوم إلا يوم الجمعة.",
+          "vowelled": "مُتْحَفٌ جَدِيدٌ فِي الْمَدِينَةِ. الْمُتْحَفُ قَرِيبٌ مِنَ الْجَامِعَةِ، وَالتَّذْكِرَةُ رَخِيصَةٌ. هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ إِلَّا يَوْمَ الْجُمُعَةِ.",
+          "translit": "mutḥafun jadīdun fī l-madīnati. al-mutḥafu qarībun mina l-jāmiʿati, wa-t-tadhkiratu rakhīṣatun. huwa maftūḥun kulla yawmin illā yawma l-jumuʿati.",
+          "english": "A new museum in the city. The museum is near the university, and the ticket is cheap. It is open every day except Friday. (a newspaper item: the headline, then the article)",
           "emphasisTag": "general"
         },
         {
@@ -181,8 +181,8 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "مكتبة جديدة في المدينة. المكتبة قريبة من الجامعة، وفيها كتب كثيرة بالعربية. هي مفتوحة كل يوم إلا يوم الجمعة.",
-            "prompt": "When is the library closed?",
+            "arabicPrompt": "متحف جديد في المدينة. المتحف قريب من الجامعة، والتذكرة رخيصة. هو مفتوح كل يوم إلا يوم الجمعة.",
+            "prompt": "When is the museum closed?",
             "options": [
               {
                 "label": "On Friday",
@@ -197,7 +197,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The last sentence says مفتوحة كل يوم إلا يوم الجمعة: maftūḥatun kulla yawmin illā yawma l-jumuʿah, \"open every day except Friday\". So it is closed on Friday.",
+            "explanation": "The last sentence says مفتوح كل يوم إلا يوم الجمعة: maftūḥun kulla yawmin illā yawma l-jumuʿah, \"open every day except Friday\". So it is closed on Friday.",
             "fr": {
               "prompt": "Quand la bibliothèque est-elle fermée ?",
               "explanation": "La dernière phrase dit مفتوحة كل يوم إلا يوم الجمعة : maftūḥatun kulla yawmin illā yawma l-jumuʿah, « ouverte tous les jours sauf le vendredi ». Elle est donc fermée le vendredi.",
@@ -379,7 +379,7 @@
             }
           },
           "both": {
-            "arabicPrompt": "إعلان: المكتبة مغلقة يوم الجمعة",
+            "arabicPrompt": "إعلان: المحطة مغلقة يوم الجمعة",
             "prompt": "Which word is a Form IV maṣdar (إِفْعَال)?",
             "options": [
               {
@@ -391,11 +391,11 @@
                 "correct": false
               },
               {
-                "label": "المكتبة — al-maktaba, the library",
+                "label": "المحطة — al-maḥaṭṭa, the station",
                 "correct": false
               }
             ],
-            "explanation": "إعلان has the ا of إِفْعَال before its last root letter: iʿlān, the maṣdar of أَعْلَنَ, to announce. مغلقة is the passive participle of أَغْلَقَ (Form IV too), and المكتبة is a place.",
+            "explanation": "إعلان has the ا of إِفْعَال before its last root letter: iʿlān, the maṣdar of أَعْلَنَ, to announce. مغلقة is the passive participle of أَغْلَقَ (Form IV too), and المحطة is a place.",
             "fr": {
               "prompt": "Quel mot est un maṣdar de forme IV (إِفْعَال) ?",
               "explanation": "إعلان a le ا de إِفْعَال avant la dernière lettre de la racine : iʿlān, le maṣdar de أَعْلَنَ, annoncer. مغلقة est le participe passif de أَغْلَقَ (forme IV aussi), et المكتبة est un lieu.",
