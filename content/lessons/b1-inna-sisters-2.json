@@ -42,8 +42,8 @@
       "title": "Four more sisters",
       "body": [
         "إِنَّ, أَنَّ and لِأَنَّ give the next noun a fatḥa. Four more words do the same, each with its own meaning. With إِنَّ and أَنَّ they make the six sisters of إنّ.",
-        "كَأَنَّ (\"as if\") compares: كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ, \"it's as if the city were a small village\". لٰكِنَّ (\"but\") is the heavy \"but\", with a shadda: الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. The light لَكِنْ you already know has no shadda and changes nothing.",
-        "لَعَلَّ (\"perhaps\") hopes for something that may well happen: لَعَلَّ الْقِطَارَ قَرِيبٌ. لَيْتَ (\"if only\") wishes for something that probably isn't so: لَيْتَ الِامْتِحَانَ سَهْلٌ.",
+        "كَأَنَّ (\"as if\") compares: كَأَنَّ الْمَدِينَةَ قَرْيَةٌ صَغِيرَةٌ, \"it's as if the city were a small village\". لٰكِنَّ (\"but\") is the heavy \"but\", with a shadda: الْمَطْعَمُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. The light لَكِنْ you already know has no shadda and changes nothing.",
+        "لَعَلَّ (\"perhaps\") hopes for something that may well happen: لَعَلَّ الْقِطَارَ قَرِيبٌ. لَيْتَ (\"if only\") wishes for something that probably isn't so: لَيْتَ الِاجْتِمَاعَ قَصِيرٌ.",
         "In the Qur'an you will often hear وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ, \"but most of the people do not know\" (30:6, Sahih International). After لٰكِنَّ, أَكْثَرَ takes a fatḥa."
       ],
       "fr": {
@@ -91,9 +91,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
-          "translit": "al-baytu qadīmun lākinna l-maṭbakha jadīdun",
-          "english": "The house is old, but the kitchen is new.",
+          "arabic": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+          "translit": "al-maṭʿamu qadīmun lākinna l-maṭbakha jadīdun",
+          "english": "The restaurant is old, but the kitchen is new.",
           "emphasisTag": "general"
         },
         {
@@ -103,15 +103,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
-          "translit": "layta l-imtiḥāna sahlun",
-          "english": "If only the exam were easy.",
+          "arabic": "لَيْتَ الِاجْتِمَاعَ قَصِيرٌ",
+          "translit": "layta l-ijtimāʿa qaṣīrun",
+          "english": "If only the meeting were short.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "لَعَلَّ أَكْثَرَ الطُّلَّابِ فِي الْمَكْتَبَةِ",
-          "translit": "laʿalla akthara ṭ-ṭullābi fī l-maktabati",
-          "english": "Perhaps most of the students are in the library.",
+          "arabic": "لَعَلَّ أَكْثَرَ الرُّكَّابِ فِي الْقِطَارِ",
+          "translit": "laʿalla akthara r-rukkābi fī l-qiṭāri",
+          "english": "Perhaps most of the passengers are on the train.",
           "emphasisTag": "general"
         },
         {
@@ -121,9 +121,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
-          "translit": "al-baytu kabīrun lākinna l-ḥadīqata ṣaghīratun",
-          "english": "The house is big, but the garden is small.",
+          "arabic": "الْفُنْدُقُ كَبِيرٌ لٰكِنَّ الْغُرْفَةَ صَغِيرَةٌ",
+          "translit": "al-funduqu kabīrun lākinna l-ghurfata ṣaghīratun",
+          "english": "The hotel is big, but the room is small.",
           "emphasisTag": "general"
         },
         {
@@ -182,7 +182,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
+            "arabicPrompt": "لَيْتَ الِاجْتِمَاعَ قَصِيرٌ",
             "prompt": "What does لَيْتَ add?",
             "options": [
               {
@@ -198,12 +198,12 @@
                 "correct": false
               }
             ],
-            "explanation": "لَيْتَ wishes for what probably isn't so: \"if only the exam were easy\", said because it probably isn't. A realistic hope is لَعَلَّ, and a comparison is كَأَنَّ.",
+            "explanation": "لَيْتَ wishes for what probably isn't so: \"if only the meeting were short\", said because it probably isn't. A realistic hope is لَعَلَّ, and a comparison is كَأَنَّ.",
             "fr": {
               "prompt": "Qu'apporte لَيْتَ ?",
               "explanation": "لَيْتَ souhaite ce qui n'est probablement pas : « si seulement l'examen était facile », parce qu'il ne l'est sans doute pas. Un espoir réaliste, c'est لَعَلَّ, et une comparaison, كَأَنَّ."
             },
-            "audioText": "لَيْتَ الِامْتِحَانَ سَهْلٌ"
+            "audioText": "لَيْتَ الِاجْتِمَاعَ قَصِيرٌ"
           },
           "quranic": {
             "arabicPrompt": "وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ",
@@ -282,8 +282,8 @@
                 "objectId": "gr:inna-sisters"
               },
               {
-                "a": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
-                "b": "if only the exam were easy",
+                "a": "لَيْتَ الِاجْتِمَاعَ قَصِيرٌ",
+                "b": "if only the meeting were short",
                 "objectId": "gr:inna-sisters"
               },
               {
@@ -369,8 +369,8 @@
         },
         "variants": {
           "general": {
-            "prompt": "The house is old, but the kitchen is new. Look at the ending on الْمَطْبَخَ.",
-            "before": "الْبَيْتُ قَدِيمٌ ",
+            "prompt": "The restaurant is old, but the kitchen is new. Look at the ending on الْمَطْبَخَ.",
+            "before": "الْمَطْعَمُ قَدِيمٌ ",
             "after": " الْمَطْبَخَ جَدِيدٌ",
             "options": [
               "لَكِنْ",
@@ -415,9 +415,9 @@
       "title": "Heavy and light \"but\"",
       "_objectId": "gr:inna-sisters",
       "_skill": "grammar",
-      "arabicPrompt": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
-      "audioText": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
-      "prompt": "Why is it الْحَدِيقَةَ, with a fatḥa? After لَكِنْ it would be الْحَدِيقَةُ.",
+      "arabicPrompt": "الْفُنْدُقُ كَبِيرٌ لٰكِنَّ الْغُرْفَةَ صَغِيرَةٌ",
+      "audioText": "الْفُنْدُقُ كَبِيرٌ لٰكِنَّ الْغُرْفَةَ صَغِيرَةٌ",
+      "prompt": "Why is it الْغُرْفَةَ, with a fatḥa? After لَكِنْ it would be الْغُرْفَةُ.",
       "options": [
         {
           "label": "لٰكِنَّ, with a shadda, is a sister of إنّ; the light لَكِنْ changes nothing",
@@ -428,7 +428,7 @@
           "correct": false
         },
         {
-          "label": "الْحَدِيقَةَ is the object of كَبِيرٌ",
+          "label": "الْغُرْفَةَ is the object of كَبِيرٌ",
           "correct": false
         }
       ],
@@ -497,18 +497,18 @@
           "audioText": "لَعَلَّ الْقِطَارُ قَرِيبٌ، لَعَلَّ الْقِطَارَ قَرِيبًا، لَعَلَّ الْقِطَارَ قَرِيبٌ"
         },
         {
-          "prompt": "Which says \"the teacher said that the exam is easy\"?",
+          "prompt": "Which says \"the manager said that the meeting is short\"?",
           "options": [
             {
-              "label": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
+              "label": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ",
               "correct": true
             },
             {
-              "label": "قَالَ الْمُعَلِّمُ أَنَّ الِامْتِحَانَ سَهْلٌ",
+              "label": "قَالَ الْمُدِيرُ أَنَّ الِاجْتِمَاعَ قَصِيرٌ",
               "correct": false
             },
             {
-              "label": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانُ سَهْلٌ",
+              "label": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعُ قَصِيرٌ",
               "correct": false
             }
           ],
@@ -519,7 +519,7 @@
             "prompt": "Laquelle dit « le professeur a dit que l'examen est facile » ?",
             "explanation": "Après قَالَ, les paroles rapportées s'ouvrent par إِنَّ, et le nom qui suit prend une fatḥa."
           },
-          "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ، قَالَ الْمُعَلِّمُ أَنَّ الِامْتِحَانَ سَهْلٌ، قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانُ سَهْلٌ"
+          "audioText": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ، قَالَ الْمُدِيرُ أَنَّ الِاجْتِمَاعَ قَصِيرٌ، قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعُ قَصِيرٌ"
         }
       ]
     },

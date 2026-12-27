@@ -105,8 +105,8 @@
           "_skill": "listening"
         },
         {
-          "audioText": "قَالَ أَحَدُ الطُّلَّابِ إِنَّ الْمُسَابَقَةَ صَعْبَةٌ، وَأَضَافَ أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ.",
-          "translit": "qāla aḥadu ṭ-ṭullābi inna l-musābaqata ṣaʿbatun, wa-aḍāfa annahu sa-yushāriku fīhā s-sanata l-qādimata",
+          "audioText": "قَالَ أَحَدُ السُّكَّانِ إِنَّ الْمُسَابَقَةَ صَعْبَةٌ، وَأَضَافَ أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ.",
+          "translit": "qāla aḥadu s-sukkāni inna l-musābaqata ṣaʿbatun, wa-aḍāfa annahu sa-yushāriku fīhā s-sanata l-qādimata",
           "transcript": true,
           "prompt": "Who will take part next year?",
           "options": [
@@ -115,7 +115,7 @@
               "correct": false
             },
             {
-              "label": "The student who said the competition is hard",
+              "label": "The resident who said the competition is hard",
               "correct": true
             },
             {
@@ -123,7 +123,7 @@
               "correct": false
             }
           ],
-          "explanation": "أَضَافَ, with no new name, is the same student going on: أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ, \"that he will take part in it next year\".",
+          "explanation": "أَضَافَ, with no new name, is the same resident going on: أَنَّهُ سَيُشَارِكُ فِيهَا السَّنَةَ الْقَادِمَةَ, \"that he will take part in it next year\".",
           "_objectId": "lex:nws-11",
           "_skill": "listening"
         },
@@ -174,10 +174,10 @@
           "_skill": "listening"
         },
         {
-          "audioText": "لَا نَلْعَبُ فِي الْحَدِيقَةِ الْيَوْمَ بِسَبَبِ الْمَطَرِ.",
-          "translit": "lā nalʿabu fī l-ḥadīqati l-yawma bi-sababi l-maṭari",
+          "audioText": "لَا نَمْشِي فِي الْحَدِيقَةِ الْيَوْمَ بِسَبَبِ الْمَطَرِ.",
+          "translit": "lā namshī fī l-ḥadīqati l-yawma bi-sababi l-maṭari",
           "transcript": true,
-          "prompt": "Why aren't they playing in the park today?",
+          "prompt": "Why aren't they walking in the park today?",
           "options": [
             {
               "label": "Because the park is closed",
@@ -188,7 +188,7 @@
               "correct": true
             },
             {
-              "label": "Because of their homework",
+              "label": "Because of a meeting",
               "correct": false
             }
           ],
@@ -197,13 +197,13 @@
           "_skill": "listening"
         },
         {
-          "audioText": "أَنَا ضِدَّ الْوَاجِبِ الطَّوِيلِ فِي الْعُطْلَةِ.",
-          "translit": "anā ḍidda l-wājibi ṭ-ṭawīli fī l-ʿuṭlati",
+          "audioText": "أَنَا ضِدَّ الِاجْتِمَاعِ الطَّوِيلِ فِي الْعُطْلَةِ.",
+          "translit": "anā ḍidda l-ijtimāʿi ṭ-ṭawīli fī l-ʿuṭlati",
           "transcript": true,
           "prompt": "What is the speaker against?",
           "options": [
             {
-              "label": "All homework",
+              "label": "All meetings",
               "correct": false
             },
             {
@@ -211,11 +211,11 @@
               "correct": false
             },
             {
-              "label": "Long homework in the holidays",
+              "label": "A long meeting in the holidays",
               "correct": true
             }
           ],
-          "explanation": "أَنَا ضِدَّ الْوَاجِبِ الطَّوِيلِ فِي الْعُطْلَةِ: \"I am against long homework in the holidays\". Only long homework, and only in the holidays.",
+          "explanation": "أَنَا ضِدَّ الِاجْتِمَاعِ الطَّوِيلِ فِي الْعُطْلَةِ: \"I am against a long meeting in the holidays\". Only a long one, and only in the holidays.",
           "_objectId": "lex:brd-30",
           "_skill": "listening"
         },
@@ -243,17 +243,17 @@
           "_skill": "listening"
         },
         {
-          "audioText": "لَا شَكَّ أَنَّ هَذَا الْبَرْنَامَجَ مُهِمٌّ لِلطُّلَّابِ.",
-          "translit": "lā shakka anna hādhā l-barnāmaja muhimmun li-ṭ-ṭullābi",
+          "audioText": "لَا شَكَّ أَنَّ هَذَا الْبَرْنَامَجَ مُهِمٌّ لِلسُّكَّانِ.",
+          "translit": "lā shakka anna hādhā l-barnāmaja muhimmun li-s-sukkāni",
           "transcript": true,
           "prompt": "What does the speaker say about the programme?",
           "options": [
             {
-              "label": "It may be important for students",
+              "label": "It may be important for the residents",
               "correct": false
             },
             {
-              "label": "It is certainly important for students",
+              "label": "It is certainly important for the residents",
               "correct": true
             },
             {
@@ -266,25 +266,25 @@
           "_skill": "listening"
         },
         {
-          "audioText": "صَحِيحٌ أَنَّ الشَّاشَةَ سَهْلَةٌ، لٰكِنِّي أَقْرَأُ فِي كِتَابٍ وَرَقِيٍّ.",
-          "translit": "ṣaḥīḥun anna sh-shāshata sahlatun, lākinnī aqraʾu fī kitābin waraqiyyin",
+          "audioText": "صَحِيحٌ أَنَّ الْحَافِلَةَ رَخِيصَةٌ، لٰكِنِّي أَذْهَبُ إِلَى الْعَمَلِ بِالْقِطَارِ.",
+          "translit": "ṣaḥīḥun anna l-ḥāfilata rakhīṣatun, lākinnī adhhabu ilā l-ʿamali bi-l-qiṭāri",
           "transcript": true,
           "prompt": "What does the speaker do?",
           "options": [
             {
-              "label": "Reads on a screen, because it is easy",
+              "label": "Goes to work by bus, because it is cheap",
               "correct": false
             },
             {
-              "label": "Finds a paper book hard",
+              "label": "Finds the train expensive",
               "correct": false
             },
             {
-              "label": "Reads a paper book, while granting that a screen is easy",
+              "label": "Goes to work by train, while granting that the bus is cheap",
               "correct": true
             }
           ],
-          "explanation": "صَحِيحٌ أَنَّ الشَّاشَةَ سَهْلَةٌ grants a point. The speaker's own choice comes after لٰكِنِّي: أَقْرَأُ فِي كِتَابٍ وَرَقِيٍّ, \"I read a paper book\".",
+          "explanation": "صَحِيحٌ أَنَّ الْحَافِلَةَ رَخِيصَةٌ grants a point. The speaker's own choice comes after لٰكِنِّي: أَذْهَبُ إِلَى الْعَمَلِ بِالْقِطَارِ, \"I go to work by train\".",
           "_objectId": "gr:speaker-stance",
           "_skill": "listening"
         },
@@ -355,11 +355,11 @@
               "lex:nws-19"
             ],
             "audioParts": [
-              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "What does the director say about entry?",
@@ -369,15 +369,15 @@
                 "correct": false
               },
               {
-                "label": "It is free, for all children",
+                "label": "It is free, for everyone",
                 "correct": true
               },
               {
-                "label": "Children pay a little",
+                "label": "Tourists pay a little",
                 "correct": false
               }
             ],
-            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ: \"is entry free? Yes, entry is free for all children\". Saturday is when the reading lessons bring more children."
+            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ: \"is entry free? Yes, entry is free for everyone\". Saturday is when the holiday brings more people."
           },
           "quranic": {
             "objectIds": [
@@ -413,11 +413,11 @@
               "lex:nws-19"
             ],
             "audioParts": [
-              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "What does the director say about entry?",
@@ -427,15 +427,15 @@
                 "correct": false
               },
               {
-                "label": "It is free, for all children",
+                "label": "It is free, for everyone",
                 "correct": true
               },
               {
-                "label": "Children pay a little",
+                "label": "Tourists pay a little",
                 "correct": false
               }
             ],
-            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ: \"is entry free? Yes, entry is free for all children\". Saturday is when the reading lessons bring more children."
+            "explanation": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ: \"is entry free? Yes, entry is free for everyone\". Saturday is when the holiday brings more people."
           }
         }
       }
@@ -457,17 +457,17 @@
               "lex:brd-29"
             ],
             "audioParts": [
-              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ.",
-              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ.",
-              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ.",
-              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
+              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ اجْتِمَاعٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُدِيرَةٌ، وَسَامِي، وَهُوَ مُهَنْدِسٌ وَأَبٌ لِطِفْلَيْنِ.",
+              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الِاجْتِمَاعِ. لَا شَكَّ أَنَّ الِاجْتِمَاعَ الْقَصِيرَ يُسَاعِدُ الْمُوَظَّفِينَ عَلَى فَهْمِ الْمَشْرُوعِ.",
+              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الِاجْتِمَاعَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلْأَصْدِقَاءِ.",
+              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ اجْتِمَاعًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
               "يَا سَامِي، هَلْ تُوَافِقُ الْآنَ؟ نَعَمْ، أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "Who changes their view by the end?",
             "options": [
               {
-                "label": "Maryam: at first she is for homework, then against it",
+                "label": "Maryam: at first she is for the meeting, then against it",
                 "correct": false
               },
               {
@@ -479,7 +479,7 @@
                 "correct": true
               }
             ],
-            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for homework throughout, and only offers a shorter one."
+            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for the meeting throughout, and only offers a shorter one."
           },
           "quranic": {
             "objectIds": [
@@ -515,17 +515,17 @@
               "lex:brd-29"
             ],
             "audioParts": [
-              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ.",
-              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ.",
-              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ.",
-              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
+              "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ اجْتِمَاعٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُدِيرَةٌ، وَسَامِي، وَهُوَ مُهَنْدِسٌ وَأَبٌ لِطِفْلَيْنِ.",
+              "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الِاجْتِمَاعِ. لَا شَكَّ أَنَّ الِاجْتِمَاعَ الْقَصِيرَ يُسَاعِدُ الْمُوَظَّفِينَ عَلَى فَهْمِ الْمَشْرُوعِ.",
+              "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الِاجْتِمَاعَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلْأَصْدِقَاءِ.",
+              "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ اجْتِمَاعًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
               "يَا سَامِي، هَلْ تُوَافِقُ الْآنَ؟ نَعَمْ، أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. شُكْرًا لَكُمَا، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "Who changes their view by the end?",
             "options": [
               {
-                "label": "Maryam: at first she is for homework, then against it",
+                "label": "Maryam: at first she is for the meeting, then against it",
                 "correct": false
               },
               {
@@ -537,7 +537,7 @@
                 "correct": true
               }
             ],
-            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for homework throughout, and only offers a shorter one."
+            "explanation": "Sami begins with لَا أُوَافِقُ and ends with أُوَافِقُ عَلَى عِشْرِينَ دَقِيقَةً بِالتَّأْكِيدِ. Maryam is for the meeting throughout, and only offers a shorter one."
           }
         }
       }
@@ -560,7 +560,7 @@
             ],
             "audioParts": [
               "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذَا بَرْنَامَجُ الْمَسَاءِ: نَبْدَأُ بِالْأَخْبَارِ، وَبَعْدَهَا نِقَاشٌ قَصِيرٌ عَنِ الْحَدِيقَةِ الْجَدِيدَةِ.",
-              "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
+              "فِي الْأَخْبَارِ، فَازَتْ مُهَنْدِسَةٌ مِنَ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِصَّةِ الْقَصِيرَةِ فِي الْمَدِينَةِ.",
               "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ طَقْسٌ جَمِيلٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، وَلَا مَطَرَ.",
               "وَالْآنَ إِلَى النِّقَاشِ: هَلِ الْحَدِيقَةُ الْجَدِيدَةُ لِلْأَطْفَالِ فَقَطْ؟ مَعَنَا لَيْلَى، وَهِيَ مِنْ سُكَّانِ الْحَيِّ.",
               "يَا لَيْلَى، مَا رَأْيُكِ؟ صَحِيحٌ أَنَّ الْأَطْفَالَ يَلْعَبُونَ فِيهَا كَثِيرًا، لٰكِنَّهَا لِكُلِّ النَّاسِ: الْكِبَارُ يَمْشُونَ فِيهَا كُلَّ صَبَاحٍ.",
@@ -578,7 +578,7 @@
                 "correct": false
               },
               {
-                "label": "A teacher at the school",
+                "label": "A doctor at the clinic",
                 "correct": false
               }
             ],

@@ -27,7 +27,7 @@
         "Is it definite? If not, there is no relative word at all: عِنْدِي صَدِيقٌ يَسْكُنُ فِي الْمَدِينَةِ.",
         "One person or thing? Masculine takes الَّذِي; feminine takes الَّتِي.",
         "A group of people? Men or a mixed group take الَّذِينَ; women take اللَّاتِي. A plural of things takes الَّتِي.",
-        "Is the noun the object of the clause's verb? Then add the pointing-back pronoun: الْكِتَابُ الَّذِي قَرَأْتُهُ.",
+        "Is the noun the object of the clause's verb? Then add the pointing-back pronoun: الْفُنْدُقُ الَّذِي حَجَزْتُهُ.",
         "The checkpoint is 8 questions, then a matching round and two sentences. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
       ],
       "fr": {
@@ -57,7 +57,7 @@
       },
       "questions": [
         {
-          "prompt": "Which relative word goes with الْمُعَلِّمَةُ (the woman teacher)?",
+          "prompt": "Which relative word goes with الطَّبِيبَةُ (the woman doctor)?",
           "options": [
             {
               "label": "الَّذِي",
@@ -82,15 +82,15 @@
           "audioText": "الَّذِي، الَّتِي، اللَّاتِي"
         },
         {
-          "arabicPrompt": "رَأَيْتُ طَالِبَةً تَدْرُسُ الْعَرَبِيَّةَ",
+          "arabicPrompt": "رَأَيْتُ سَائِحَةً تَنْتَظِرُ الْحَافِلَةَ",
           "prompt": "Why is there no relative word here?",
           "options": [
             {
-              "label": "طَالِبَةً (a student) is indefinite",
+              "label": "سَائِحَةً (a tourist) is indefinite",
               "correct": true
             },
             {
-              "label": "تَدْرُسُ is in the present tense",
+              "label": "تَنْتَظِرُ is in the present tense",
               "correct": false
             },
             {
@@ -98,14 +98,14 @@
               "correct": false
             }
           ],
-          "explanation": "طَالِبَةً has no الـ, so the description follows it directly, with no relative word.",
+          "explanation": "سَائِحَةً has no الـ, so the description follows it directly, with no relative word.",
           "_objectId": "gr:relative-clauses",
           "_skill": "grammar",
           "fr": {
             "prompt": "Pourquoi n'y a-t-il pas de relatif ici ?",
             "explanation": "طَالِبَةً n'a pas de الـ, donc la description le suit directement, sans relatif."
           },
-          "audioText": "رَأَيْتُ طَالِبَةً تَدْرُسُ الْعَرَبِيَّةَ"
+          "audioText": "رَأَيْتُ سَائِحَةً تَنْتَظِرُ الْحَافِلَةَ"
         },
         {
           "prompt": "Which relative word goes with الْأُمَّهَاتُ (the mothers)?",
@@ -133,7 +133,7 @@
           "audioText": "الَّذِينَ، الَّتِي، اللَّاتِي"
         },
         {
-          "prompt": "Which relative word goes with الْبُيُوتُ (the houses)?",
+          "prompt": "Which relative word goes with الْحَافِلَاتُ (the buses)?",
           "options": [
             {
               "label": "الَّتِي",
@@ -148,7 +148,7 @@
               "correct": false
             }
           ],
-          "explanation": "Houses are things, and a plural of things takes الَّتِي, like a feminine singular.",
+          "explanation": "Buses are things, and a plural of things takes الَّتِي, like a feminine singular.",
           "_objectId": "gr:relative-plural",
           "_skill": "grammar",
           "fr": {
@@ -209,30 +209,30 @@
           "audioText": "سَيَّارَةٌ الَّتِي اشْتَرَاهَا أَبِي، السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي، السَّيَّارَةُ الَّذِي اشْتَرَاهُ أَبِي"
         },
         {
-          "arabicPrompt": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ",
-          "prompt": "Whose teacher is in the library?",
+          "arabicPrompt": "مُدِيرُهُمْ فِي الْمَكْتَبِ",
+          "prompt": "Whose manager is in the office?",
           "options": [
             {
-              "label": "Our teacher",
+              "label": "Our manager",
               "correct": false
             },
             {
-              "label": "Your teacher (to several people)",
+              "label": "Your manager (to several people)",
               "correct": false
             },
             {
-              "label": "Their teacher",
+              "label": "Their manager",
               "correct": true
             }
           ],
-          "explanation": "ـهُمْ is \"their\": مُعَلِّمُهُمْ.",
+          "explanation": "ـهُمْ is \"their\": مُدِيرُهُمْ.",
           "_objectId": "gr:attached-possessive",
           "_skill": "grammar",
           "fr": {
             "prompt": "Le professeur de qui est à la bibliothèque ?",
             "explanation": "ـهُمْ, c'est « leur » : مُعَلِّمُهُمْ."
           },
-          "audioText": "مُعَلِّمُهُمْ فِي الْمَكْتَبَةِ"
+          "audioText": "مُدِيرُهُمْ فِي الْمَكْتَبِ"
         },
         {
           "arabicPrompt": "الَّذِينَ يَسْكُنُونَ فِي الْمَدِينَةِ مَشْغُولُونَ",
@@ -289,12 +289,12 @@
                 "objectId": "gr:relative-clauses"
               },
               {
-                "a": "الطُّلَّابُ",
+                "a": "الزُّمَلَاءُ",
                 "b": "الَّذِينَ",
                 "objectId": "gr:relative-plural"
               },
               {
-                "a": "الْبَنَاتُ",
+                "a": "الزَّمِيلَاتُ",
                 "b": "اللَّاتِي",
                 "objectId": "gr:relative-plural"
               },
@@ -332,12 +332,12 @@
           "both": {
             "pairs": [
               {
-                "a": "الْمَدْرَسَةُ",
+                "a": "الصَّيْدَلِيَّةُ",
                 "b": "الَّتِي",
                 "objectId": "gr:relative-clauses"
               },
               {
-                "a": "الْمُعَلِّمُونَ",
+                "a": "الْمُمَرِّضُونَ",
                 "b": "الَّذِينَ",
                 "objectId": "gr:relative-plural"
               },
@@ -376,8 +376,8 @@
         },
         "variants": {
           "general": {
-            "before": "الْبَنَاتُ ",
-            "after": " فِي الْحَدِيقَةِ سَعِيدَاتٌ",
+            "before": "الزَّمِيلَاتُ ",
+            "after": " فِي الِاجْتِمَاعِ مَشْغُولَاتٌ",
             "options": [
               "الَّذِينَ",
               "اللَّاتِي"
@@ -394,8 +394,8 @@
             "answer": "الَّذِينَ"
           },
           "both": {
-            "before": "الْكُتُبُ ",
-            "after": " فِي الْمَكْتَبَةِ قَدِيمَةٌ",
+            "before": "الْقِطَارَاتُ ",
+            "after": " فِي الْمَحَطَّةِ قَدِيمَةٌ",
             "options": [
               "الَّتِي",
               "الَّذِينَ"

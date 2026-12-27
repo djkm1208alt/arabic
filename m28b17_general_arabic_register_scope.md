@@ -105,6 +105,7 @@ This batch does four things:
 - **Phases 3–8 of the audit plan** (§5 there): `b2-u4` first, then `b1-u6`, `b1-u4`, `b2-u5` with `b1-u2`, `b1-u5` with `b1-u1` and `b1-u3`, then a polish of `b2-u1`–`b2-u3`. Each phase is one batch that lowers its ratchet.
   - **Phase 3 (`b2-u4`) is done:** merged via PR #126 (2026-12-25, main b922415). B2 went from 25.8% to 17.4%, and its ratchet from 25.9% to 17.5%.
   - **Phase 4 (`b1-u6`) is done:** merged via PR #137 (2026-12-27, main a077f72). B1 went from 24.6% to 17.8%.
-  - **Phase 5 (`b1-u4`) is built** (2026-12-27): B1 went from 17.8% to 15.3%, and its ratchet to 15.3%. Phases 6–8 are next, `b2-u5` with `b1-u2` first.
+  - **Phase 5 (`b1-u4`) is done:** merged via PR #140 (2026-12-27, main e1c7144). B1 went from 17.8% to 15.3%, and its ratchet to 15.3%.
+  - **Phase 6 (`b2-u5` with `b1-u2`) is built** (2026-12-27): B1 went from 15.3% to 10.5% and B2 from 17.1% to 11.8%, and their ratchets to 10.5% and 11.8%. It also aligned the five `b1-u2` gloss mismatches listed in §5. Phases 7–8 are next, `b1-u5` with `b1-u1` and `b1-u3` first.
   - `b2-u6` is in no phase yet (audit §5).
 - **`a2-dual-daily-verbs`, Quranic variant:** its distractor يَسْمَعُ may also be a correct answer. It is reported and left alone here, because this batch does not touch the Quranic track.
