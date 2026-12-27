@@ -1,0 +1,19 @@
+# Python dependencies for tools/generate-ai-audio.py
+# (M15.6 AI-voice generation — VoxCPM2 TTS). DEV-TIME ONLY: this is not used to
+# build or run the shipped app, which keeps its zero-dependency invariant. It
+# only produces the .mp3 files under audio-ai/. Tested with Python 3.11.
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r tools/requirements.txt
+#
+# ALSO REQUIRED — a system binary, NOT a pip package — install separately:
+#   ffmpeg    (macOS: brew install ffmpeg | Ubuntu: sudo apt install ffmpeg)
+#
+# Only the two direct deps are pinned, at the versions that produced the current
+# audio-ai/ files. pip resolves the rest of the tree (torch, modelscope,
+# huggingface_hub, …) for your platform. A raw `pip freeze` is intentionally not
+# used here: it pins torch==2.6.0+cpu / torchaudio==2.6.0+cpu local-version
+# wheels that do not resolve from PyPI and would not port across OS/arch.
+
+voxcpm==2.0.3
+soundfile==0.14.0
