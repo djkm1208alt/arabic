@@ -26,8 +26,8 @@
       "type": "explain",
       "title": "Real Arabic drops the vowels",
       "body": [
-        "Outside textbooks and the muṣḥaf, Arabic is printed without its marks: الطالب يقرأ كتابا جديدا, not الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا. Signs, books, news and messages are all written this way.",
-        "Print keeps every letter: the long vowels ا, و and ي, the ة, the ى, the hamza on its seat, and the ا of an -an ending (كتابا, kitāban). It leaves out the short vowels, the sukūn, the shadda and the tanwīn marks.",
+        "Outside textbooks and the muṣḥaf, Arabic is printed without its marks: الموظف يقرأ تقريرا جديدا, not الْمُوَظَّفُ يَقْرَأُ تَقْرِيرًا جَدِيدًا. Signs, books, news and messages are all written this way.",
+        "Print keeps every letter: the long vowels ا, و and ي, the ة, the ى, the hamza on its seat, and the ا of an -an ending (تقريرا, taqrīran). It leaves out the short vowels, the sukūn, the shadda and the tanwīn marks.",
         "So you supply the vowels yourself, from three cues: the word's pattern (تعليم can only be taʿlīm), its place in the sentence (after الـ, it is a noun), and the meaning of the whole.",
         "Read each text below before you reveal it. Then check your vowels against the vowelled form, the transliteration and the meaning, and listen."
       ],
@@ -41,9 +41,9 @@
         ]
       },
       "previewSymbols": [
-        "الطالب",
+        "الموظف",
         "يقرأ",
-        "كتابا"
+        "تقريرا"
       ]
     },
     {
@@ -56,17 +56,17 @@
       },
       "items": [
         {
-          "arabic": "الطالب يقرأ كتابا جديدا",
-          "vowelled": "الطَّالِبُ يَقْرَأُ كِتَابًا جَدِيدًا",
-          "translit": "aṭ-ṭālibu yaqraʾu kitāban jadīdan",
-          "english": "The student is reading a new book.",
+          "arabic": "الموظف يقرأ تقريرا جديدا",
+          "vowelled": "الْمُوَظَّفُ يَقْرَأُ تَقْرِيرًا جَدِيدًا",
+          "translit": "al-muwaẓẓafu yaqraʾu taqrīran jadīdan",
+          "english": "The employee is reading a new report.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "المكتبة مفتوحة اليوم",
-          "vowelled": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ",
-          "translit": "al-maktabatu maftūḥatun l-yawma",
-          "english": "The library is open today.",
+          "arabic": "الصيدلية مفتوحة اليوم",
+          "vowelled": "الصَّيْدَلِيَّةُ مَفْتُوحَةٌ الْيَوْمَ",
+          "translit": "aṣ-ṣaydaliyyatu maftūḥatun l-yawma",
+          "english": "The pharmacy is open today.",
           "emphasisTag": "both"
         },
         {
@@ -77,10 +77,10 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الطالب يدخل المكتبة ويقرأ كتابا جديدا. المكتبة كبيرة والكتب كثيرة. هو طالب جديد في المدينة.",
-          "vowelled": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا. الْمَكْتَبَةُ كَبِيرَةٌ وَالْكُتُبُ كَثِيرَةٌ. هُوَ طَالِبٌ جَدِيدٌ فِي الْمَدِينَةِ.",
-          "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan. al-maktabatu kabīratun wa-l-kutubu kathīratun. huwa ṭālibun jadīdun fī l-madīnati.",
-          "english": "The student enters the library and reads a new book. The library is big, and there are many books. He is a new student in the city.",
+          "arabic": "الموظف يدخل المكتب ويقرأ تقريرا جديدا. المكتب كبير والتقارير كثيرة. هو موظف جديد في الشركة.",
+          "vowelled": "الْمُوَظَّفُ يَدْخُلُ الْمَكْتَبَ وَيَقْرَأُ تَقْرِيرًا جَدِيدًا. الْمَكْتَبُ كَبِيرٌ وَالتَّقَارِيرُ كَثِيرَةٌ. هُوَ مُوَظَّفٌ جَدِيدٌ فِي الشَّرِكَةِ.",
+          "translit": "al-muwaẓẓafu yadkhulu l-maktaba wa-yaqraʾu taqrīran jadīdan. al-maktabu kabīrun wa-t-taqārīru kathīratun. huwa muwaẓẓafun jadīdun fī sh-sharikati.",
+          "english": "The employee enters the office and reads a new report. The office is big, and there are many reports. He is a new employee at the company.",
           "emphasisTag": "general"
         },
         {
@@ -243,8 +243,8 @@
           "general": {
             "pairs": [
               {
-                "a": "الطالب",
-                "b": "aṭ-ṭālib — the student",
+                "a": "الموظف",
+                "b": "al-muwaẓẓaf — the employee",
                 "objectId": "gr:unvowelled-reading"
               },
               {
@@ -253,13 +253,13 @@
                 "objectId": "gr:unvowelled-reading"
               },
               {
-                "a": "كتابا",
-                "b": "kitāban — a book",
+                "a": "تقريرا",
+                "b": "taqrīran — a report",
                 "objectId": "gr:unvowelled-reading"
               },
               {
-                "a": "المكتبة",
-                "b": "al-maktaba — the library",
+                "a": "المكتب",
+                "b": "al-maktab — the office",
                 "objectId": "gr:unvowelled-reading"
               }
             ]
@@ -291,8 +291,8 @@
           "both": {
             "pairs": [
               {
-                "a": "الطالب",
-                "b": "aṭ-ṭālib — the student",
+                "a": "الموظف",
+                "b": "al-muwaẓẓaf — the employee",
                 "objectId": "gr:unvowelled-reading"
               },
               {
@@ -306,8 +306,8 @@
                 "objectId": "gr:unvowelled-reading"
               },
               {
-                "a": "كتابا",
-                "b": "kitāban — a book",
+                "a": "تقريرا",
+                "b": "taqrīran — a report",
                 "objectId": "gr:unvowelled-reading"
               }
             ]
@@ -401,23 +401,23 @@
           }
         },
         {
-          "arabicPrompt": "الطالب يقرأ كتابا جديدا",
+          "arabicPrompt": "الموظف يقرأ تقريرا جديدا",
           "prompt": "What does it mean?",
           "options": [
             {
-              "label": "The student is reading a new book.",
+              "label": "The employee is reading a new report.",
               "correct": true
             },
             {
-              "label": "The student wrote a new book.",
+              "label": "The employee wrote a new report.",
               "correct": false
             },
             {
-              "label": "The teacher is reading an old book.",
+              "label": "The manager is reading an old report.",
               "correct": false
             }
           ],
-          "explanation": "يقرأ is yaqraʾu, \"he reads\", and كتابا جديدا is kitāban jadīdan, \"a new book\". \"Wrote\" would be كتب, with no يـ.",
+          "explanation": "يقرأ is yaqraʾu, \"he reads\", and تقريرا جديدا is taqrīran jadīdan, \"a new report\". \"Wrote\" would be كتب, with no يـ.",
           "_objectId": "gr:unvowelled-reading",
           "_skill": "reading",
           "fr": {
@@ -440,10 +440,10 @@
           }
         },
         {
-          "prompt": "In كتابا, what does the final ا show?",
+          "prompt": "In تقريرا, what does the final ا show?",
           "options": [
             {
-              "label": "the -an ending: kitāban",
+              "label": "the -an ending: taqrīran",
               "correct": true
             },
             {
@@ -455,7 +455,7 @@
               "correct": false
             }
           ],
-          "explanation": "كِتَابًا: the ا carries the -an ending of the word. Print keeps the ا and drops the marks above it.",
+          "explanation": "تَقْرِيرًا: the ا carries the -an ending of the word. Print keeps the ا and drops the marks above it.",
           "_objectId": "gr:unvowelled-reading",
           "_skill": "reading",
           "fr": {

@@ -206,9 +206,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ",
-          "translit": "al-maktabatu maftūḥatun l-yawma",
-          "english": "The library is open today.",
+          "arabic": "الصَّيْدَلِيَّةُ مَفْتُوحَةٌ الْيَوْمَ",
+          "translit": "aṣ-ṣaydaliyyatu maftūḥatun l-yawma",
+          "english": "The pharmacy is open today.",
           "emphasisTag": "both"
         },
         {
@@ -316,15 +316,15 @@
             "audioText": "الَّذِي يَجِدُونَهُ مَكْتُوبًا عِنْدَهُمْ فِي التَّوْرَاةِ وَالْإِنْجِيلِ"
           },
           "both": {
-            "arabicPrompt": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ",
+            "arabicPrompt": "الصَّيْدَلِيَّةُ مَفْتُوحَةٌ الْيَوْمَ",
             "prompt": "مَفْتُوحَةٌ (open): the doer or the done-to?",
             "options": [
               {
-                "label": "The done-to: the library has been opened",
+                "label": "The done-to: the pharmacy has been opened",
                 "correct": true
               },
               {
-                "label": "The doer: the library opens something",
+                "label": "The doer: the pharmacy opens something",
                 "correct": false
               },
               {
@@ -332,7 +332,7 @@
                 "correct": false
               }
             ],
-            "explanation": "مَفْتُوحَة has the shape مَفْعُول: the library is what has been opened (فَتَحَ, to open), so it is \"open\". It takes ـة because الْمَكْتَبَة is feminine.",
+            "explanation": "مَفْتُوحَة has the shape مَفْعُول: the pharmacy is what has been opened (فَتَحَ, to open), so it is \"open\". It takes ـة because الصَّيْدَلِيَّة is feminine.",
             "fr": {
               "prompt": "مَفْتُوحَةٌ (ouverte) : celle qui fait ou ce qui subit ?",
               "options": [
@@ -351,7 +351,7 @@
               ],
               "explanation": "مَفْتُوحَة a la forme مَفْعُول : la bibliothèque est ce qui a été ouvert (فَتَحَ, ouvrir), donc elle est « ouverte ». Elle prend ـة parce que الْمَكْتَبَة est féminin."
             },
-            "audioText": "الْمَكْتَبَةُ مَفْتُوحَةٌ الْيَوْمَ"
+            "audioText": "الصَّيْدَلِيَّةُ مَفْتُوحَةٌ الْيَوْمَ"
           }
         }
       }
@@ -471,8 +471,8 @@
         },
         "variants": {
           "general": {
-            "prompt": "The library is open today. Choose the word.",
-            "before": "الْمَكْتَبَةُ ",
+            "prompt": "The pharmacy is open today. Choose the word.",
+            "before": "الصَّيْدَلِيَّةُ ",
             "after": " الْيَوْمَ",
             "options": [
               "فَاتِحَةٌ",

@@ -29,8 +29,8 @@
       "title": "Reading aloud without the endings",
       "body": [
         "Read bare text aloud and you may not know each word's case ending. You don't need it: read each word as you would at a stop. Arab readers have a saying for it: سَكِّنْ تَسْلَمْ, \"put a sukūn and stay safe\".",
-        "At a stop, a word drops its last short vowel and any tanwīn: كَبِيرٌ is kabīr. Two endings change instead: -an becomes a long ā, which is why print writes its ا (كتابا: kitābā), and ة is read -ah (مدرسة: madrasah).",
-        "Inside a phrase, the article joins the word before it. After a vowel, the a of al- isn't said: والكتاب is wa-l-kitābu, بسم الله is bismi llāhi. Before a sun letter its l becomes that letter: الشمس is ash-shams. After a stop, you start the article fresh: al-.",
+        "At a stop, a word drops its last short vowel and any tanwīn: كَبِيرٌ is kabīr. Two endings change instead: -an becomes a long ā, which is why print writes its ا (موعدا: mawʿidā), and ة is read -ah (مدينة: madīnah).",
+        "Inside a phrase, the article joins the word before it. After a vowel, the a of al- isn't said: والحاسوب is wa-l-ḥāsūbu, بسم الله is bismi llāhi. Before a sun letter its l becomes that letter: الشمس is ash-shams. After a stop, you start the article fresh: al-.",
         "These are the rules for stopping at the end of a verse: قُلْ هُوَ اللَّهُ أَحَدٌ ends aḥad. The device voice reads every ending, so read each text aloud yourself before you listen."
       ],
       "fr": {
@@ -43,9 +43,9 @@
         ]
       },
       "previewSymbols": [
-        "كتابا",
-        "مدرسة",
-        "والكتاب"
+        "موعدا",
+        "مدينة",
+        "والحاسوب"
       ]
     },
     {
@@ -58,24 +58,24 @@
       },
       "items": [
         {
-          "arabic": "ذهبت إلى المدرسة",
-          "vowelled": "ذَهَبْتُ إِلَى الْمَدْرَسَةِ",
-          "translit": "dhahabtu ilā l-madrasati",
-          "english": "I went to school. (at the end you stop: ilā l-madrasah)",
+          "arabic": "وصلت إلى المدينة",
+          "vowelled": "وَصَلْتُ إِلَى الْمَدِينَةِ",
+          "translit": "waṣaltu ilā l-madīnati",
+          "english": "I arrived in the city. (at the end you stop: ilā l-madīnah)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "اشتريت كتابا",
-          "vowelled": "اشْتَرَيْتُ كِتَابًا",
-          "translit": "ishtaraytu kitāban",
-          "english": "I bought a book. (at the end you stop: kitābā)",
+          "arabic": "حجزت موعدا",
+          "vowelled": "حَجَزْتُ مَوْعِدًا",
+          "translit": "ḥajaztu mawʿidan",
+          "english": "I booked an appointment. (at the end you stop: mawʿidā)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "القلم والكتاب على المكتب",
-          "vowelled": "الْقَلَمُ وَالْكِتَابُ عَلَى الْمَكْتَبِ",
-          "translit": "al-qalamu wa-l-kitābu ʿalā l-maktabi",
-          "english": "The pen and the book are on the desk. (joined: wa-l-kitābu, ʿalā l-maktab; at the end you stop: al-maktab)",
+          "arabic": "الهاتف والحاسوب على المكتب",
+          "vowelled": "الْهَاتِفُ وَالْحَاسُوبُ عَلَى الْمَكْتَبِ",
+          "translit": "al-hātifu wa-l-ḥāsūbu ʿalā l-maktabi",
+          "english": "The phone and the computer are on the desk. (joined: wa-l-ḥāsūbu, ʿalā l-maktab; at the end you stop: al-maktab)",
           "emphasisTag": "both"
         },
         {
@@ -134,23 +134,23 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "اشتريت كتابا",
-            "prompt": "You stop after كتابا. How does it sound?",
+            "arabicPrompt": "حجزت موعدا",
+            "prompt": "You stop after موعدا. How does it sound?",
             "options": [
               {
-                "label": "kitābā",
+                "label": "mawʿidā",
                 "correct": true
               },
               {
-                "label": "kitāban",
+                "label": "mawʿidan",
                 "correct": false
               },
               {
-                "label": "kitāb",
+                "label": "mawʿid",
                 "correct": false
               }
             ],
-            "explanation": "At a stop, -an becomes a long ā: kitābā. That is the ا print writes at the end of كتابا. Inside a sentence, before another word, it is kitāban.",
+            "explanation": "At a stop, -an becomes a long ā: mawʿidā. That is the ا print writes at the end of موعدا. Inside a sentence, before another word, it is mawʿidan.",
             "fr": {
               "prompt": "Vous vous arrêtez après كتابا. Comment cela se prononce-t-il ?",
               "explanation": "À la pause, -an devient un ā long : kitābā. C'est le ا que l'imprimé écrit à la fin de كتابا. Au milieu d'une phrase, devant un autre mot, on dit kitāban."
@@ -224,23 +224,23 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "القلم والكتاب على المكتب",
-            "prompt": "How is والكتاب said in this sentence?",
+            "arabicPrompt": "الهاتف والحاسوب على المكتب",
+            "prompt": "How is والحاسوب said in this sentence?",
             "options": [
               {
-                "label": "wa-l-kitābu",
+                "label": "wa-l-ḥāsūbu",
                 "correct": true
               },
               {
-                "label": "wa al-kitābu",
+                "label": "wa al-ḥāsūbu",
                 "correct": false
               },
               {
-                "label": "wa-kitābu",
+                "label": "wa-ḥāsūbu",
                 "correct": false
               }
             ],
-            "explanation": "After the a of wa, the a of al- isn't said: wa-l-kitābu. The l stays, so it is still \"the book\". The same happens in على المكتب: ʿalā l-maktab.",
+            "explanation": "After the a of wa, the a of al- isn't said: wa-l-ḥāsūbu. The l stays, so it is still \"the computer\". The same happens in على المكتب: ʿalā l-maktab.",
             "fr": {
               "prompt": "Comment dit-on والكتاب dans cette phrase ?",
               "explanation": "Après le a de wa, le a de al- ne se prononce pas : wa-l-kitābu. Le l reste : c'est toujours « le livre ». Il en va de même dans على المكتب : ʿalā l-maktab."
@@ -315,13 +315,13 @@
           "general": {
             "pairs": [
               {
-                "a": "كتابا",
-                "b": "kitābā",
+                "a": "موعدا",
+                "b": "mawʿidā",
                 "objectId": "gr:pause-form"
               },
               {
-                "a": "مدرسة",
-                "b": "madrasah",
+                "a": "مدينة",
+                "b": "madīnah",
                 "objectId": "gr:pause-form"
               },
               {
@@ -363,13 +363,13 @@
           "both": {
             "pairs": [
               {
-                "a": "كتابا",
-                "b": "kitābā",
+                "a": "موعدا",
+                "b": "mawʿidā",
                 "objectId": "gr:pause-form"
               },
               {
-                "a": "مدرسة",
-                "b": "madrasah",
+                "a": "مدينة",
+                "b": "madīnah",
                 "objectId": "gr:pause-form"
               },
               {
@@ -390,22 +390,22 @@
     {
       "type": "practice-choice",
       "title": "ة at a stop",
-      "prompt": "At a stop, what happens to the ة of مدرسة?",
+      "prompt": "At a stop, what happens to the ة of مدينة?",
       "options": [
         {
-          "label": "It is read -ah: madrasah",
+          "label": "It is read -ah: madīnah",
           "correct": true
         },
         {
-          "label": "It keeps its ending: madrasatun",
+          "label": "It keeps its ending: madīnatun",
           "correct": false
         },
         {
-          "label": "It is read -at: madrasat",
+          "label": "It is read -at: madīnat",
           "correct": false
         }
       ],
-      "explanation": "At a stop, ة is read as a light h: madrasah, al-qāriʿah. Inside a phrase it is a t with its ending: al-madīnatu kabīratun.",
+      "explanation": "At a stop, ة is read as a light h: madīnah, al-qāriʿah. Inside a phrase it is a t with its ending: al-madīnatu kabīratun.",
       "_objectId": "gr:pause-form",
       "fr": {
         "title": "ة à la pause",
@@ -450,7 +450,7 @@
               "correct": false
             }
           ],
-          "explanation": "At a stop, the ending -un drops: kabīr. Only -an changes into a long ā (kitābā), because print writes it with an ا.",
+          "explanation": "At a stop, the ending -un drops: kabīr. Only -an changes into a long ā (mawʿidā), because print writes it with an ا.",
           "_objectId": "gr:pause-form",
           "_skill": "reading",
           "fr": {
@@ -459,23 +459,23 @@
           }
         },
         {
-          "arabicPrompt": "ذهبت إلى المدرسة",
-          "prompt": "You stop at the end. How does المدرسة sound?",
+          "arabicPrompt": "وصلت إلى المدينة",
+          "prompt": "You stop at the end. How does المدينة sound?",
           "options": [
             {
-              "label": "al-madrasah",
+              "label": "al-madīnah",
               "correct": true
             },
             {
-              "label": "al-madrasati",
+              "label": "al-madīnati",
               "correct": false
             },
             {
-              "label": "al-madrasatan",
+              "label": "al-madīnatan",
               "correct": false
             }
           ],
-          "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madrasah.",
+          "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madīnah.",
           "_objectId": "gr:pause-form",
           "_skill": "reading",
           "fr": {
@@ -491,7 +491,7 @@
               "correct": true
             },
             {
-              "label": "كتاب",
+              "label": "مطار",
               "correct": false
             },
             {
@@ -499,7 +499,7 @@
               "correct": false
             }
           ],
-          "explanation": "ذلك is dhālika: its first ā is never written. كتاب and باب write their ā as an ا.",
+          "explanation": "ذلك is dhālika: its first ā is never written. مطار and باب write their ā as an ا.",
           "_objectId": "gr:print-habits",
           "_skill": "reading",
           "fr": {
@@ -512,7 +512,7 @@
     {
       "type": "complete",
       "title": "Read aloud, at a stop",
-      "message": "You can read bare text aloud without its endings: kitābā, madrasah, kabīr, with the article joined: wa-l-kitābu, bismi llāhi. Next: real texts, from signs and notices to verses you know.",
+      "message": "You can read bare text aloud without its endings: mawʿidā, madīnah, kabīr, with the article joined: wa-l-ḥāsūbu, bismi llāhi. Next: real texts, from signs and notices to verses you know.",
       "finishLabel": "Finish",
       "fr": {
         "title": "Lu à voix haute, à la pause",

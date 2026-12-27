@@ -59,10 +59,10 @@
       },
       "items": [
         {
-          "arabic": "هذا كتاب وذلك دفتر",
-          "vowelled": "هٰذَا كِتَابٌ وَذٰلِكَ دَفْتَرٌ",
-          "translit": "hādhā kitābun wa-dhālika daftarun",
-          "english": "This is a book, and that is a notebook. (هذا is hādhā and ذلك is dhālika: each hides a long ā)",
+          "arabic": "هذا بنك وذلك فندق",
+          "vowelled": "هٰذَا بَنْكٌ وَذٰلِكَ فُنْدُقٌ",
+          "translit": "hādhā bankun wa-dhālika funduqun",
+          "english": "This is a bank, and that is a hotel. (هذا is hādhā and ذلك is dhālika: each hides a long ā)",
           "emphasisTag": "both"
         },
         {
@@ -81,10 +81,10 @@
           "printHabit": true
         },
         {
-          "arabic": "الكتاب فى المكتبة",
-          "vowelled": "الْكِتَابُ فِي الْمَكْتَبَةِ",
-          "translit": "al-kitābu fī l-maktabati",
-          "english": "The book is in the library. (فى is في, fī, printed with a final ى)",
+          "arabic": "الهاتف فى السيارة",
+          "vowelled": "الْهَاتِفُ فِي السَّيَّارَةِ",
+          "translit": "al-hātifu fī s-sayyārati",
+          "english": "The phone is in the car. (فى is في, fī, printed with a final ى)",
           "emphasisTag": "both",
           "printHabit": true
         },
@@ -97,10 +97,10 @@
           "printHabit": true
         },
         {
-          "arabic": "درّس المعلم العربية",
-          "vowelled": "دَرَّسَ الْمُعَلِّمُ الْعَرَبِيَّةَ",
-          "translit": "darrasa l-muʿallimu l-ʿarabiyyata",
-          "english": "The teacher taught Arabic. (the one mark print adds: the shadda of darrasa)",
+          "arabic": "درّس زميلي العربية",
+          "vowelled": "دَرَّسَ زَمِيلِي الْعَرَبِيَّةَ",
+          "translit": "darrasa zamīlī l-ʿarabiyyata",
+          "english": "My colleague taught Arabic. (the one mark print adds: the shadda of darrasa)",
           "emphasisTag": "general"
         },
         {
@@ -145,7 +145,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "هذا كتاب وذلك دفتر",
+            "arabicPrompt": "هذا بنك وذلك فندق",
             "prompt": "How many long ā does هذا have?",
             "options": [
               {
@@ -528,23 +528,23 @@
           }
         },
         {
-          "arabicPrompt": "الكتاب فى المكتبة",
+          "arabicPrompt": "الهاتف فى السيارة",
           "prompt": "What does it mean?",
           "options": [
             {
-              "label": "The book is in the library.",
+              "label": "The phone is in the car.",
               "correct": true
             },
             {
-              "label": "The book is on the desk.",
+              "label": "The phone is on the desk.",
               "correct": false
             },
             {
-              "label": "The library is new.",
+              "label": "The car is new.",
               "correct": false
             }
           ],
-          "explanation": "فى is في, fī, \"in\", printed with a final ى. الكتاب is al-kitābu, \"the book\", and المكتبة al-maktaba, \"the library\".",
+          "explanation": "فى is في, fī, \"in\", printed with a final ى. الهاتف is al-hātifu, \"the phone\", and السيارة as-sayyāra, \"the car\".",
           "_objectId": "gr:print-habits",
           "_skill": "reading",
           "fr": {
