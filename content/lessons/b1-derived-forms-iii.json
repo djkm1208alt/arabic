@@ -67,15 +67,15 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "سَاعَدْتُ أَخِي فِي الْوَاجِبِ",
-          "translit": "sāʿadtu akhī fī l-wājibi",
-          "english": "I helped my brother with the homework.",
+          "arabic": "سَاعَدْتُ زَمِيلِي فِي الْعَمَلِ",
+          "translit": "sāʿadtu zamīlī fī l-ʿamali",
+          "english": "I helped my colleague at work.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "يُسَاعِدُ الطُّلَّابُ الْمُعَلِّمَ",
-          "translit": "yusāʿidu ṭ-ṭullābu l-muʿallima",
-          "english": "The students help the teacher.",
+          "arabic": "يُسَاعِدُ الْمُوَظَّفُونَ الْمُهَنْدِسَ",
+          "translit": "yusāʿidu l-muwaẓẓafūna l-muhandisa",
+          "english": "The employees help the engineer.",
           "emphasisTag": "general"
         },
         {
@@ -300,9 +300,9 @@
         ],
         "variants": {
           "general": {
-            "prompt": "My brother got the help. Choose the verb.",
+            "prompt": "My colleague got the help. Choose the verb.",
             "before": "",
-            "after": " أَخِي فِي الْوَاجِبِ",
+            "after": " زَمِيلِي فِي الْعَمَلِ",
             "options": [
               "سَعِدْتُ",
               "سَاعَدْتُ"

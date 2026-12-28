@@ -321,7 +321,7 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "يَتَبَادَلُ الْأَصْدِقَاءُ الْكُتُبَ",
+            "arabicPrompt": "يَتَبَادَلُ الْأَصْدِقَاءُ الْأَخْبَارَ",
             "objectIds": [
               "gr:form-vi"
             ],
@@ -343,7 +343,7 @@
               "prompt": "À quelle forme appartient يَتَبَادَلُ dans cette phrase ?",
               "explanation": "يَتَ… puis un ā long : le présent de la forme VI تَبَادَلَ, « échanger ». Un présent de forme V a plutôt une lettre redoublée, comme dans يَتَعَلَّمُ."
             },
-            "audioText": "يَتَبَادَلُ الْأَصْدِقَاءُ الْكُتُبَ"
+            "audioText": "يَتَبَادَلُ الْأَصْدِقَاءُ الْأَخْبَارَ"
           },
           "quranic": {
             "arabicPrompt": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
@@ -371,7 +371,7 @@
             "audioText": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
           },
           "both": {
-            "arabicPrompt": "يَنْصَرِفُ الطُّلَّابُ بَعْدَ الدَّرْسِ",
+            "arabicPrompt": "يَنْصَرِفُ الْمُوَظَّفُونَ بَعْدَ الْعَمَلِ",
             "objectIds": [
               "gr:form-vii"
             ],
@@ -393,7 +393,7 @@
               "prompt": "À quelle forme appartient يَنْصَرِفُ dans cette phrase ?",
               "explanation": "يَنْ… devant la racine ص-ر-ف : le présent de la forme VII اِنْصَرَفَ, sans le اِ. Un présent de forme IV commence plutôt par yu- (يُرْسِلُ)."
             },
-            "audioText": "يَنْصَرِفُ الطُّلَّابُ بَعْدَ الدَّرْسِ"
+            "audioText": "يَنْصَرِفُ الْمُوَظَّفُونَ بَعْدَ الْعَمَلِ"
           }
         }
       }
@@ -413,9 +413,9 @@
         ],
         "variants": {
           "general": {
-            "prompt": "\"I help my mother at home.\" Choose the verb with the right first vowel.",
+            "prompt": "\"I help my father with his work.\" Choose the verb with the right first vowel.",
             "before": "أَنَا ",
-            "after": " أُمِّي فِي الْبَيْتِ",
+            "after": " أَبِي فِي عَمَلِهِ",
             "options": [
               "أَسَاعِدُ",
               "أُسَاعِدُ"
@@ -441,9 +441,9 @@
             }
           },
           "both": {
-            "prompt": "\"I am learning Arabic at school.\" Choose the verb with the right first vowel.",
+            "prompt": "\"I am learning Arabic at university.\" Choose the verb with the right first vowel.",
             "before": "أَنَا ",
-            "after": " الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
+            "after": " الْعَرَبِيَّةَ فِي الْجَامِعَةِ",
             "options": [
               "أَتَعَلَّمُ",
               "أُتَعَلِّمُ"
