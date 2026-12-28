@@ -92,25 +92,25 @@
           }
         },
         {
-          "audioText": "يَدْرُسُ فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ",
-          "translit": "yadrusu fī l-maktabati kulla yawmin",
+          "audioText": "يَعْمَلُ فِي الْمُسْتَشْفَى كُلَّ يَوْمٍ",
+          "translit": "yaʿmalu fī l-mustashfā kulla yawmin",
           "transcript": true,
-          "prompt": "Who studies in the library?",
+          "prompt": "Who works at the hospital?",
           "options": [
             {
-              "label": "He studies in the library every day.",
+              "label": "He works at the hospital every day.",
               "correct": true
             },
             {
-              "label": "I study in the library every day.",
+              "label": "I work at the hospital every day.",
               "correct": false
             },
             {
-              "label": "We study in the library every day.",
+              "label": "We work at the hospital every day.",
               "correct": false
             }
           ],
-          "explanation": "يَدْرُسُ, yadrusu: the prefix يَـ, \"he\". \"I study\" would be أَدْرُسُ, \"we study\" نَدْرُسُ.",
+          "explanation": "يَعْمَلُ, yaʿmalu: the prefix يَـ, \"he\". \"I work\" would be أَعْمَلُ, \"we work\" نَعْمَلُ.",
           "_objectId": "gr:present-tense",
           "_skill": "listening",
           "fr": {
@@ -289,17 +289,17 @@
           }
         },
         {
-          "audioText": "لَا يَسْتَمِعُ إِلَى الْمُدَرِّسِ",
-          "translit": "lā yastamiʿu ilā l-mudarrisi",
+          "audioText": "لَا يَسْتَمِعُ إِلَى الطَّبِيبِ",
+          "translit": "lā yastamiʿu ilā ṭ-ṭabībi",
           "transcript": true,
-          "prompt": "Does he listen to the teacher?",
+          "prompt": "Does he listen to the doctor?",
           "options": [
             {
-              "label": "No: he doesn't listen to the teacher.",
+              "label": "No: he doesn't listen to the doctor.",
               "correct": true
             },
             {
-              "label": "Yes: he listens to the teacher.",
+              "label": "Yes: he listens to the doctor.",
               "correct": false
             }
           ],
@@ -322,21 +322,21 @@
           }
         },
         {
-          "audioText": "مَا قَرَأْتُ الْكِتَابَ",
-          "translit": "mā qaraʾtu l-kitāba",
+          "audioText": "مَا قَرَأْتُ الرِّسَالَةَ",
+          "translit": "mā qaraʾtu r-risālata",
           "transcript": true,
           "prompt": "What did you hear?",
           "options": [
             {
-              "label": "I didn't read the book.",
+              "label": "I didn't read the message.",
               "correct": true
             },
             {
-              "label": "What did I read in the book?",
+              "label": "What did I read in the message?",
               "correct": false
             },
             {
-              "label": "I read the book.",
+              "label": "I read the message.",
               "correct": false
             }
           ],
@@ -363,21 +363,21 @@
           }
         },
         {
-          "audioText": "نَسْكُنُ فِي بَيْتٍ جَدِيدٍ",
-          "translit": "naskunu fī baytin jadīdin",
+          "audioText": "نَعْمَلُ فِي مَكْتَبٍ جَدِيدٍ",
+          "translit": "naʿmalu fī maktabin jadīdin",
           "transcript": true,
           "prompt": "What did you hear?",
           "options": [
             {
-              "label": "We live in a new house.",
+              "label": "We work in a new office.",
               "correct": true
             },
             {
-              "label": "We live in the new house.",
+              "label": "We work in the new office.",
               "correct": false
             }
           ],
-          "explanation": "فِي بَيْتٍ جَدِيدٍ, fī baytin jadīdin: no l, and -in at the end, so \"a new house\". \"The new house\" would be فِي الْبَيْتِ الْجَدِيدِ, fī l-bayti l-jadīdi.",
+          "explanation": "فِي مَكْتَبٍ جَدِيدٍ, fī maktabin jadīdin: no l, and -in at the end, so \"a new office\". \"The new office\" would be فِي الْمَكْتَبِ الْجَدِيدِ, fī l-maktabi l-jadīdi.",
           "_objectId": "gr:definiteness",
           "_skill": "listening",
           "fr": {
@@ -429,10 +429,10 @@
           }
         },
         {
-          "audioText": "كَانَ أَخِي مَرِيضًا، لِذَلِكَ مَا ذَهَبَ إِلَى الْمَدْرَسَةِ",
-          "translit": "kāna akhī marīḍan, li-dhālika mā dhahaba ilā l-madrasati",
+          "audioText": "كَانَ أَخِي مَرِيضًا، لِذَلِكَ مَا ذَهَبَ إِلَى الْعَمَلِ",
+          "translit": "kāna akhī marīḍan, li-dhālika mā dhahaba ilā l-ʿamali",
           "transcript": true,
-          "prompt": "Why didn't my brother go to school?",
+          "prompt": "Why didn't my brother go to work?",
           "options": [
             {
               "label": "Because he was ill",
@@ -531,13 +531,13 @@
         },
         "variants": {
           "general": {
-            "audioText": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
-            "translit": "aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
+            "audioText": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+            "translit": "aʿlana l-matḥafu amsi anna l-maʿriḍa sa-yabdaʾu l-usbūʿa l-qādima",
             "transcript": true,
             "objectIds": [
               "lex:adj-34"
             ],
-            "prompt": "A news item. When will the exam begin?",
+            "prompt": "A news item. When will the exhibition begin?",
             "options": [
               {
                 "label": "Next week",
@@ -552,7 +552,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ: \"that the exam will begin next week\". أَمْسِ is when the school announced it.",
+            "explanation": "أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ: \"that the exhibition will begin next week\". أَمْسِ is when the museum announced it.",
             "fr": {
               "explanation": "أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ : « que l'examen commencera la semaine prochaine ». أَمْسِ, c'est le jour où l'école l'a annoncé.",
               "prompt": "Une information. Quand l'examen commencera-t-il ?",
@@ -691,8 +691,8 @@
                 "objectId": "gr:verb-negation"
               },
               {
-                "a": "فِي الْبَيْتِ",
-                "b": "in the house",
+                "a": "فِي الْفُنْدُقِ",
+                "b": "in the hotel",
                 "objectId": "gr:definiteness"
               },
               {
@@ -779,11 +779,11 @@
           "general": {
             "target": [
               "سَيَبْدَأُ",
-              "الِامْتِحَانُ",
+              "الْمَعْرِضُ",
               "الْأُسْبُوعَ",
               "الْقَادِمَ"
             ],
-            "audio": "سَيَبْدَأُ الِامْتِحَانُ الْأُسْبُوعَ الْقَادِمَ"
+            "audio": "سَيَبْدَأُ الْمَعْرِضُ الْأُسْبُوعَ الْقَادِمَ"
           },
           "quranic": {
             "target": [

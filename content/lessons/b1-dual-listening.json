@@ -159,24 +159,24 @@
             }
           },
           "both": {
-            "audioText": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
-            "translit": "nadhhabu ilā l-madrasati kulla yawmin",
+            "audioText": "نَذْهَبُ إِلَى الْعَمَلِ كُلَّ يَوْمٍ",
+            "translit": "nadhhabu ilā l-ʿamali kulla yawmin",
             "transcript": true,
             "objectIds": [
               "gr:present-tense"
             ],
-            "prompt": "Who goes to school?",
+            "prompt": "Who goes to work?",
             "options": [
               {
-                "label": "We go to school every day.",
+                "label": "We go to work every day.",
                 "correct": true
               },
               {
-                "label": "I go to school every day.",
+                "label": "I go to work every day.",
                 "correct": false
               },
               {
-                "label": "They go to school every day.",
+                "label": "They go to work every day.",
                 "correct": false
               }
             ],
@@ -222,8 +222,8 @@
         },
         "variants": {
           "general": {
-            "audioText": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا",
-            "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan",
+            "audioText": "الْمُوَظَّفُ يَدْخُلُ الْمَكْتَبَ وَيَقْرَأُ رِسَالَةً جَدِيدَةً",
+            "translit": "al-muwaẓẓafu yadkhulu l-maktaba wa-yaqraʾu risālatan jadīdatan",
             "transcript": true,
             "objectIds": [
               "gr:present-tense"
@@ -231,15 +231,15 @@
             "prompt": "What did you hear?",
             "options": [
               {
-                "label": "The student enters the library and reads a new book.",
+                "label": "The employee enters the office and reads a new message.",
                 "correct": true
               },
               {
-                "label": "The student entered the library and read a new book.",
+                "label": "The employee entered the office and read a new message.",
                 "correct": false
               },
               {
-                "label": "The student will enter the library and read a new book.",
+                "label": "The employee will enter the office and read a new message.",
                 "correct": false
               }
             ],
@@ -618,9 +618,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
-          "translit": "nadhhabu ilā l-madrasati kulla yawmin",
-          "english": "We go to school every day. (نَذْهَبُ: نَـ, we)",
+          "arabic": "نَذْهَبُ إِلَى الْعَمَلِ كُلَّ يَوْمٍ",
+          "translit": "nadhhabu ilā l-ʿamali kulla yawmin",
+          "english": "We go to work every day. (نَذْهَبُ: نَـ, we)",
           "emphasisTag": "both"
         },
         {
@@ -642,9 +642,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الطَّالِبُ يَدْخُلُ الْمَكْتَبَةَ وَيَقْرَأُ كِتَابًا جَدِيدًا",
-          "translit": "aṭ-ṭālibu yadkhulu l-maktabata wa-yaqraʾu kitāban jadīdan",
-          "english": "The student enters the library and reads a new book. (يَـ: he, now)",
+          "arabic": "الْمُوَظَّفُ يَدْخُلُ الْمَكْتَبَ وَيَقْرَأُ رِسَالَةً جَدِيدَةً",
+          "translit": "al-muwaẓẓafu yadkhulu l-maktaba wa-yaqraʾu risālatan jadīdatan",
+          "english": "The employee enters the office and reads a new message. (يَـ: he, now)",
           "emphasisTag": "general"
         },
         {
@@ -688,9 +688,9 @@
     {
       "type": "listen-repeat",
       "word": {
-        "arabic": "نَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ",
-        "translit": "nadhhabu ilā l-madrasati kulla yawmin",
-        "english": "We go to school every day."
+        "arabic": "نَذْهَبُ إِلَى الْعَمَلِ كُلَّ يَوْمٍ",
+        "translit": "nadhhabu ilā l-ʿamali kulla yawmin",
+        "english": "We go to work every day."
       }
     },
     {
@@ -742,21 +742,21 @@
       },
       "questions": [
         {
-          "audioText": "ذَهَبْنَا إِلَى الْمَدْرَسَةِ صَبَاحًا",
-          "translit": "dhahabnā ilā l-madrasati ṣabāḥan",
+          "audioText": "ذَهَبْنَا إِلَى الْعَمَلِ صَبَاحًا",
+          "translit": "dhahabnā ilā l-ʿamali ṣabāḥan",
           "transcript": true,
-          "prompt": "Who went to school?",
+          "prompt": "Who went to work?",
           "options": [
             {
-              "label": "We went to school in the morning.",
+              "label": "We went to work in the morning.",
               "correct": true
             },
             {
-              "label": "I went to school in the morning.",
+              "label": "I went to work in the morning.",
               "correct": false
             },
             {
-              "label": "They went to school in the morning.",
+              "label": "They went to work in the morning.",
               "correct": false
             }
           ],
@@ -838,7 +838,7 @@
               "correct": false
             }
           ],
-          "explanation": "الْقِرَاءَةُ, al-qirāʾatu: the maṣdar, the action of reading, \"Reading before sleep is nice\". The doer would be قَارِئ (qāriʾ), with its long ā straight after the q. The ـة ending doesn't mark an action: مَدْرَسَة, a school, has it too.",
+          "explanation": "الْقِرَاءَةُ, al-qirāʾatu: the maṣdar, the action of reading, \"Reading before sleep is nice\". The doer would be قَارِئ (qāriʾ), with its long ā straight after the q. The ـة ending doesn't mark an action: سَيَّارَة, a car, has it too.",
           "_objectId": "gr:masdar",
           "_skill": "listening",
           "fr": {

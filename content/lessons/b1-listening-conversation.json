@@ -39,7 +39,7 @@
       "body": [
         "A conversation is a question and an answer. Here one voice reads both parts, so each question tells you who speaks first.",
         "The question word says what the answer will give you: أَيْنَ (where?) a place, مَتَى (when?) a time, مَاذَا (what?) a thing, كَمْ (how much? how long?) an amount, and هَلْ a yes or a no. Catch it, and you know what to listen for next.",
-        "Listen once for the gist, then for the detail, and don't wait for every word. In an interview (مُقَابَلَة), a new teacher answers a parent's questions; at the mosque, a student and the imam talk about the memorisation circle. And in 18:19, one of the young men of the cave asks the others: كَمْ لَبِثْتُمْ؟, how long have you stayed?"
+        "Listen once for the gist, then for the detail, and don't wait for every word. In an interview (مُقَابَلَة), a new employee answers a journalist's questions; at the mosque, a student and the imam talk about the memorisation circle. And in 18:19, one of the young men of the cave asks the others: كَمْ لَبِثْتُمْ؟, how long have you stayed?"
       ],
       "fr": {
         "title": "La question dit quoi écouter",
@@ -76,28 +76,28 @@
         },
         "variants": {
           "general": {
-            "audioText": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ.",
-            "translit": "ayna taskunu? — askunu qarīban mina l-madrasati",
+            "audioText": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَحَطَّةِ.",
+            "translit": "ayna taskunu? — askunu qarīban mina l-maḥaṭṭati",
             "transcript": true,
             "objectIds": [
               "lex:prt-20"
             ],
-            "prompt": "A parent asks the new teacher. What does the parent want to know?",
+            "prompt": "A journalist asks the new employee. What does the journalist want to know?",
             "options": [
               {
-                "label": "Where the teacher lives",
+                "label": "Where the employee lives",
                 "correct": true
               },
               {
-                "label": "When the teacher's lesson begins",
+                "label": "When the employee's work begins",
                 "correct": false
               },
               {
-                "label": "What the teacher teaches",
+                "label": "What the employee does",
                 "correct": false
               }
             ],
-            "explanation": "أَيْنَ تَسْكُنُ؟, ayna taskunu: أَيْنَ asks for a place, and the answer gives one: أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ, \"I live near the school\".",
+            "explanation": "أَيْنَ تَسْكُنُ؟, ayna taskunu: أَيْنَ asks for a place, and the answer gives one: أَسْكُنُ قَرِيبًا مِنَ الْمَحَطَّةِ, \"I live near the station\".",
             "fr": {
               "explanation": "أَيْنَ تَسْكُنُ؟, ayna taskunu : أَيْنَ demande un lieu, et la réponse en donne un : أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ, « j'habite près de l'école ».",
               "prompt": "Un parent interroge le nouveau professeur. Que veut savoir le parent ?",
@@ -160,28 +160,28 @@
             }
           },
           "both": {
-            "audioText": "مَاذَا تُدَرِّسُ؟ — أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ.",
-            "translit": "mādhā tudarrisu? — udarrisu l-lughata l-ʿarabiyyata",
+            "audioText": "مَاذَا تَعْمَلُ؟ — أَعْمَلُ مُهَنْدِسًا.",
+            "translit": "mādhā taʿmalu? — aʿmalu muhandisan",
             "transcript": true,
             "objectIds": [
               "lex:prt-47"
             ],
-            "prompt": "A parent asks the new teacher. What does the parent want to know?",
+            "prompt": "A journalist asks the new employee. What does the journalist want to know?",
             "options": [
               {
-                "label": "What the teacher teaches",
+                "label": "What the employee does",
                 "correct": true
               },
               {
-                "label": "Where the teacher lives",
+                "label": "Where the employee lives",
                 "correct": false
               },
               {
-                "label": "When the teacher's lesson begins",
+                "label": "When the employee's work begins",
                 "correct": false
               }
             ],
-            "explanation": "مَاذَا تُدَرِّسُ؟, mādhā tudarrisu: مَاذَا asks \"what?\" before a verb, and the answer names a thing: أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ, \"I teach Arabic\".",
+            "explanation": "مَاذَا تَعْمَلُ؟, mādhā taʿmalu: مَاذَا asks \"what?\" before a verb, and the answer names a job: أَعْمَلُ مُهَنْدِسًا, \"I work as an engineer\".",
             "fr": {
               "explanation": "مَاذَا تُدَرِّسُ؟, mādhā tudarrisu : مَاذَا demande « quoi ? » devant un verbe, et la réponse nomme une chose : أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ, « j'enseigne l'arabe ».",
               "prompt": "Un parent interroge le nouveau professeur. Que veut savoir le parent ?",
@@ -229,7 +229,7 @@
             "objectIds": [
               "lex:prt-35"
             ],
-            "prompt": "A parent asks the new teacher. What does the teacher say about his work?",
+            "prompt": "A journalist asks the new employee. What does the employee say about his work?",
             "options": [
               {
                 "label": "It's easy, but there's a lot of it.",
@@ -370,13 +370,13 @@
         },
         "variants": {
           "general": {
-            "audioText": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
-            "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
+            "audioText": "مَتَى يَبْدَأُ عَمَلُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+            "translit": "matā yabdaʾu ʿamaluka? — yabdaʾu fī s-sāʿati th-thāminati",
             "transcript": true,
             "objectIds": [
               "lex:prt-21"
             ],
-            "arabicPrompt": "___ يَبْدَأُ دَرْسُكَ؟",
+            "arabicPrompt": "___ يَبْدَأُ عَمَلُكَ؟",
             "options": [
               {
                 "label": "مَتَى",
@@ -424,13 +424,13 @@
             }
           },
           "both": {
-            "audioText": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
-            "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
+            "audioText": "مَتَى يَبْدَأُ عَمَلُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+            "translit": "matā yabdaʾu ʿamaluka? — yabdaʾu fī s-sāʿati th-thāminati",
             "transcript": true,
             "objectIds": [
               "lex:prt-21"
             ],
-            "arabicPrompt": "___ يَبْدَأُ دَرْسُكَ؟",
+            "arabicPrompt": "___ يَبْدَأُ عَمَلُكَ؟",
             "options": [
               {
                 "label": "مَتَى",
@@ -556,21 +556,21 @@
       },
       "items": [
         {
-          "arabic": "مَا اسْمُكَ؟ — اسْمِي يُوسُفُ، وَأَنَا مُدَرِّسٌ جَدِيدٌ.",
-          "translit": "mā smuka? — ismī yūsufu, wa-anā mudarrisun jadīdun",
-          "english": "What is your name? — My name is Yusuf, and I'm a new teacher. (مَا before a noun: what?)",
+          "arabic": "مَا اسْمُكَ؟ — اسْمِي يُوسُفُ، وَأَنَا مُوَظَّفٌ جَدِيدٌ.",
+          "translit": "mā smuka? — ismī yūsufu, wa-anā muwaẓẓafun jadīdun",
+          "english": "What is your name? — My name is Yusuf, and I'm a new employee. (مَا before a noun: what?)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "مَاذَا تُدَرِّسُ؟ — أُدَرِّسُ اللُّغَةَ الْعَرَبِيَّةَ.",
-          "translit": "mādhā tudarrisu? — udarrisu l-lughata l-ʿarabiyyata",
-          "english": "What do you teach? — I teach Arabic. (مَاذَا: a thing)",
+          "arabic": "مَاذَا تَعْمَلُ؟ — أَعْمَلُ مُهَنْدِسًا.",
+          "translit": "mādhā taʿmalu? — aʿmalu muhandisan",
+          "english": "What do you do? — I work as an engineer. (مَاذَا: a thing)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَدْرَسَةِ.",
-          "translit": "ayna taskunu? — askunu qarīban mina l-madrasati",
-          "english": "Where do you live? — I live near the school. (أَيْنَ: a place)",
+          "arabic": "أَيْنَ تَسْكُنُ؟ — أَسْكُنُ قَرِيبًا مِنَ الْمَحَطَّةِ.",
+          "translit": "ayna taskunu? — askunu qarīban mina l-maḥaṭṭati",
+          "english": "Where do you live? — I live near the station. (أَيْنَ: a place)",
           "emphasisTag": "general"
         },
         {
@@ -580,9 +580,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "مَتَى يَبْدَأُ دَرْسُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
-          "translit": "matā yabdaʾu darsuka? — yabdaʾu fī s-sāʿati th-thāminati",
-          "english": "When does your lesson begin? — It begins at eight o'clock. (مَتَى: a time)",
+          "arabic": "مَتَى يَبْدَأُ عَمَلُكَ؟ — يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ.",
+          "translit": "matā yabdaʾu ʿamaluka? — yabdaʾu fī s-sāʿati th-thāminati",
+          "english": "When does your work begin? — It begins at eight o'clock. (مَتَى: a time)",
           "emphasisTag": "general"
         },
         {
@@ -680,25 +680,25 @@
       },
       "questions": [
         {
-          "audioText": "أَيْنَ الْمَكْتَبَةُ؟ — الْمَكْتَبَةُ أَمَامَ الْمَدْرَسَةِ.",
-          "translit": "ayna l-maktabatu? — al-maktabatu amāma l-madrasati",
+          "audioText": "أَيْنَ الصَّيْدَلِيَّةُ؟ — الصَّيْدَلِيَّةُ أَمَامَ الْمُسْتَشْفَى.",
+          "translit": "ayna ṣ-ṣaydaliyyatu? — aṣ-ṣaydaliyyatu amāma l-mustashfā",
           "transcript": true,
-          "prompt": "A student asks a teacher. What does the student want to know?",
+          "prompt": "A visitor asks a man in the street. What does the visitor want to know?",
           "options": [
             {
-              "label": "Where the library is",
+              "label": "Where the pharmacy is",
               "correct": true
             },
             {
-              "label": "When the library opens",
+              "label": "When the pharmacy opens",
               "correct": false
             },
             {
-              "label": "Whether there is a library",
+              "label": "Whether there is a pharmacy",
               "correct": false
             }
           ],
-          "explanation": "أَيْنَ asks for a place, and the answer gives one: أَمَامَ الْمَدْرَسَةِ, \"in front of the school\".",
+          "explanation": "أَيْنَ asks for a place, and the answer gives one: أَمَامَ الْمُسْتَشْفَى, \"in front of the hospital\".",
           "_objectId": "lex:prt-20",
           "_skill": "listening",
           "fr": {
@@ -754,21 +754,21 @@
           }
         },
         {
-          "audioText": "سَأَسْأَلُ الْمُدَرِّسَ",
-          "translit": "sa-asʾalu l-mudarrisa",
+          "audioText": "سَأَسْأَلُ الطَّبِيبَ",
+          "translit": "sa-asʾalu ṭ-ṭabība",
           "transcript": true,
           "prompt": "What did you hear?",
           "options": [
             {
-              "label": "I will ask the teacher.",
+              "label": "I will ask the doctor.",
               "correct": true
             },
             {
-              "label": "I asked the teacher.",
+              "label": "I asked the doctor.",
               "correct": false
             },
             {
-              "label": "I'm asking the teacher.",
+              "label": "I'm asking the doctor.",
               "correct": false
             }
           ],
