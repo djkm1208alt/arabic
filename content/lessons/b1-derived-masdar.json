@@ -44,7 +44,7 @@
       "type": "explain",
       "title": "One pattern per form",
       "body": [
-        "From Form II on, the maṣdar follows a rule. In Form I you learn each maṣdar with its verb (ذَهَبَ → ذَهَاب); each derived form has just one pattern, so once you know the verb, you can build its maṣdar. You already know two: اِمْتِحَان (exam) is the maṣdar of اِمْتَحَنَ, and مُسَاعَدَة (help) of سَاعَدَ.",
+        "From Form II on, the maṣdar follows a rule. In Form I you learn each maṣdar with its verb (ذَهَبَ → ذَهَاب); each derived form has just one pattern, so once you know the verb, you can build its maṣdar. You already know two: اِجْتِمَاع (meeting) is the maṣdar of اِجْتَمَعَ, and مُسَاعَدَة (help) of سَاعَدَ.",
         "One pattern per form: II تَفْعِيل (عَلَّمَ → تَعْلِيم); III مُفَاعَلَة (سَاعَدَ → مُسَاعَدَة); IV إِفْعَال (أَسْلَمَ → إِسْلَام); V تَفَعُّل (تَعَلَّمَ → تَعَلُّم); VI تَفَاعُل (تَعَاوَنَ → تَعَاوُن); VII اِنْفِعَال (اِنْصَرَفَ → اِنْصِرَاف); VIII اِفْتِعَال (اِنْتَظَرَ → اِنْتِظَار); X اِسْتِفْعَال (اِسْتَقْبَلَ → اِسْتِقْبَال).",
         "Two shortcuts. Forms V and VI keep the verb's letters and put a ḍamma before the last root letter: تَعَلَّمَ → تَعَلُّم. Forms VII, VIII and X put a kasra on the second letter and a long ā before the last root letter: اِنْتَظَرَ → اِنْتِظَار. After الـ the first vowel joins on: الِانْتِظَار, الِاسْتِقْبَال.",
         "On the Quranic track: the Qur'an calls itself تَنْزِيل, \"a sending down\" (56:80), the Form II maṣdar of نَزَّلَ, which you met in unit 1. And a verb followed by its own maṣdar is emphatic: وَكَلَّمَ اللَّهُ مُوسَى تَكْلِيمًا, \"And Allāh spoke to Moses with [direct] speech\" (4:164, Sahih International)."
@@ -93,9 +93,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ",
-          "translit": "at-taʿāwunu bayna ṭ-ṭullābi jamīlun",
-          "english": "Cooperation between the students is beautiful. (تَعَاوُن: Form VI, تَفَاعُل)",
+          "arabic": "التَّعَاوُنُ بَيْنَ الزُّمَلَاءِ جَمِيلٌ",
+          "translit": "at-taʿāwunu bayna z-zumalāʾi jamīlun",
+          "english": "Cooperation between the colleagues is beautiful. (تَعَاوُن: Form VI, تَفَاعُل)",
           "emphasisTag": "both"
         },
         {
@@ -228,7 +228,7 @@
             "audioText": "تَنْزِيلٌ مِنْ رَبِّ الْعَالَمِينَ"
           },
           "both": {
-            "arabicPrompt": "التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ",
+            "arabicPrompt": "التَّعَاوُنُ بَيْنَ الزُّمَلَاءِ جَمِيلٌ",
             "prompt": "التَّعَاوُنُ is the maṣdar of which verb?",
             "options": [
               {
@@ -263,7 +263,7 @@
               ],
               "explanation": "تَعَاوُن, c'est تَعَاوَنَ avec une ḍamma avant la dernière lettre de la racine : le schème de la forme VI, تَفَاعُل. Le maṣdar de تَعَلَّمَ est تَعَلُّم, et celui de اِسْتَقْبَلَ, اِسْتِقْبَال."
             },
-            "audioText": "التَّعَاوُنُ بَيْنَ الطُّلَّابِ جَمِيلٌ"
+            "audioText": "التَّعَاوُنُ بَيْنَ الزُّمَلَاءِ جَمِيلٌ"
           }
         }
       }
@@ -352,8 +352,8 @@
                 "objectId": "gr:derived-masdar"
               },
               {
-                "a": "اِمْتَحَنَ",
-                "b": "اِمْتِحَان",
+                "a": "اِجْتَمَعَ",
+                "b": "اِجْتِمَاع",
                 "objectId": "gr:derived-masdar"
               }
             ]
@@ -407,9 +407,9 @@
             }
           },
           "both": {
-            "prompt": "Cooperation between the students is beautiful. Choose the word.",
+            "prompt": "Cooperation between the colleagues is beautiful. Choose the word.",
             "before": "",
-            "after": " بَيْنَ الطُّلَّابِ جَمِيلٌ",
+            "after": " بَيْنَ الزُّمَلَاءِ جَمِيلٌ",
             "options": [
               "التَّعَاوُنُ",
               "تَعَاوَنَ"

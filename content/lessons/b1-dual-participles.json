@@ -57,7 +57,7 @@
         "The active participle (اسْم الْفَاعِل) → the doer. For a Form I verb its shape is فَاعِل: كَتَبَ → كَاتِب (writer), عَبَدَ → عَابِد (worshipper), عَلِمَ → عَالِم (scholar, one who knows). You've used one since your first lessons: طَالِب, \"student\", is literally \"one who seeks\" (طَلَبَ).",
         "The passive participle (اسْم الْمَفْعُول) → the done-to. For Form I its shape is مَفْعُول: مَكْتُوب (written), مَعْبُود (worshipped), مَعْلُوم (known). Unlike the maṣdar, these two shapes don't have to be learned word by word.",
         "Not every verb has both. A passive participle needs a verb that acts on something. ذَهَبَ (to go), جَلَسَ (to sit) and رَجَعَ (to return) take no object, so they have only the doer — ذَاهِب, جَالِس, رَاجِع — and no passive participle at all. If the verb works through a preposition, its passive participle keeps it: غَضِبَ عَلَى (to be angry with) gives الْمَغْضُوبِ عَلَيْهِمْ, literally \"those angered at\": \"those who have earned [Your] anger\" (Qur'an 1:7, Sahih International).",
-        "Both work as nouns or as adjectives: هُوَ كَاتِبٌ, \"he is a writer\"; الْبَابُ مَفْتُوحٌ, \"the door is open\"; الطُّلَّابُ ذَاهِبُونَ, \"the students are going\". Like adjectives, they take ـة for a feminine noun and ـُونَ for a group of men."
+        "Both work as nouns or as adjectives: هُوَ كَاتِبٌ, \"he is a writer\"; الْبَابُ مَفْتُوحٌ, \"the door is open\"; الزُّمَلَاءُ ذَاهِبُونَ, \"the colleagues are going\". Like adjectives, they take ـة for a feminine noun and ـُونَ for a group of men."
       ],
       "fr": {
         "title": "Celui qui fait et ce qui subit",
@@ -111,15 +111,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ",
-          "translit": "aṭ-ṭullābu dhāhibūna ilā l-madrasati",
-          "english": "The students are going to school. (ذَهَبَ has no passive participle)",
+          "arabic": "الزُّمَلَاءُ ذَاهِبُونَ إِلَى الْعَمَلِ",
+          "translit": "az-zumalāʾu dhāhibūna ilā l-ʿamali",
+          "english": "The colleagues are going to work. (ذَهَبَ has no passive participle)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "السَّاكِنُ فِي هَذَا الْبَيْتِ طَبِيبٌ",
-          "translit": "as-sākinu fī hādhā l-bayti ṭabībun",
-          "english": "The one living in this house is a doctor.",
+          "arabic": "السَّاكِنُ فِي هَذَا الشَّارِعِ طَبِيبٌ",
+          "translit": "as-sākinu fī hādhā sh-shāriʿi ṭabībun",
+          "english": "The one living on this street is a doctor.",
           "emphasisTag": "general"
         },
         {
@@ -537,12 +537,12 @@
         },
         "variants": {
           "general": {
-            "prompt": "Build: “The students are going to school.”",
+            "prompt": "Build: “The colleagues are going to work.”",
             "target": [
-              "الطُّلَّابُ",
+              "الزُّمَلَاءُ",
               "ذَاهِبُونَ",
               "إِلَى",
-              "الْمَدْرَسَةِ"
+              "الْعَمَلِ"
             ],
             "fr": {
               "prompt": "Construisez : « Les étudiants vont à l'école. »",
@@ -582,8 +582,8 @@
       "title": "No object, no passive participle",
       "_objectId": "gr:passive-participle",
       "_skill": "grammar",
-      "arabicPrompt": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ",
-      "audioText": "الطُّلَّابُ ذَاهِبُونَ إِلَى الْمَدْرَسَةِ",
+      "arabicPrompt": "الزُّمَلَاءُ ذَاهِبُونَ إِلَى الْعَمَلِ",
+      "audioText": "الزُّمَلَاءُ ذَاهِبُونَ إِلَى الْعَمَلِ",
       "prompt": "ذَهَبَ (to go) has the doer ذَاهِب. Why does it have no passive participle?",
       "options": [
         {
