@@ -294,15 +294,15 @@
       "title": "Lesson check: 3 questions",
       "questions": [
         {
-          "arabicPrompt": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ.",
+          "arabicPrompt": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، لٰكِنَّهُ مُفِيدٌ.",
           "prompt": "Where is the writer's own view?",
           "options": [
             {
-              "label": "After لٰكِنَّ: the book is useful",
+              "label": "After لٰكِنَّ: the phone is useful",
               "correct": true
             },
             {
-              "label": "After صَحِيحٌ أَنَّ: the book is expensive",
+              "label": "After صَحِيحٌ أَنَّ: the phone is expensive",
               "correct": false
             },
             {
@@ -310,13 +310,13 @@
               "correct": false
             }
           ],
-          "explanation": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ only grants a point. The writer's view comes after لٰكِنَّ: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\".",
+          "explanation": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ only grants a point. The writer's view comes after لٰكِنَّ: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\".",
           "_objectId": "gr:concession",
           "_skill": "writing",
-          "audioText": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ."
+          "audioText": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، لٰكِنَّهُ مُفِيدٌ."
         },
         {
-          "arabicPrompt": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَكْتَبَةَ بَعِيدَةٌ، غَيْرَ أَنَّهَا مُفِيدَةٌ.",
+          "arabicPrompt": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْعِيَادَةَ بَعِيدَةٌ، غَيْرَ أَنَّهَا مُفِيدَةٌ.",
           "prompt": "What does غَيْرَ أَنَّ mean here?",
           "options": [
             {
@@ -332,13 +332,13 @@
               "correct": false
             }
           ],
-          "explanation": "غَيْرَ أَنَّ is a more formal لٰكِنَّ: \"some may say that the library is far; however, it is useful\".",
+          "explanation": "غَيْرَ أَنَّ is a more formal لٰكِنَّ: \"some may say that the clinic is far; however, it is useful\".",
           "_objectId": "lex:arg-09",
           "_skill": "writing",
-          "audioText": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْمَكْتَبَةَ بَعِيدَةٌ، غَيْرَ أَنَّهَا مُفِيدَةٌ."
+          "audioText": "قَدْ يَقُولُ بَعْضُهُمْ إِنَّ الْعِيَادَةَ بَعِيدَةٌ، غَيْرَ أَنَّهَا مُفِيدَةٌ."
         },
         {
-          "arabicPrompt": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، ___ الْمَكْتَبَةَ مَجَّانِيَّةٌ.",
+          "arabicPrompt": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، ___ الْخِدْمَةَ مَجَّانِيَّةٌ.",
           "prompt": "Which word fills the gap?",
           "options": [
             {
@@ -354,10 +354,10 @@
               "correct": false
             }
           ],
-          "explanation": "A noun in the accusative follows, الْمَكْتَبَةَ, so it is لٰكِنَّ: \"it is true that the book is expensive, but the library is free\". The light لَكِنْ comes before a verb.",
+          "explanation": "A noun in the accusative follows, الْخِدْمَةَ, so it is لٰكِنَّ: \"it is true that the phone is expensive, but the service is free\". The light لَكِنْ comes before a verb.",
           "_objectId": "lex:prt-35",
           "_skill": "writing",
-          "audioText": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ،، الْمَكْتَبَةَ مَجَّانِيَّةٌ"
+          "audioText": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ،، الْخِدْمَةَ مَجَّانِيَّةٌ"
         }
       ]
     },
