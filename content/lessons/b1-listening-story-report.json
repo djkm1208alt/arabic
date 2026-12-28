@@ -45,7 +45,7 @@
       "body": [
         "A story and a report are longer, so you hear them in parts, with one question on each part, then read them whole.",
         "A story marks its order: أَوَّلًا (first), ثُمَّ (then), بَعْدَ ذَلِكَ (after that), أَخِيرًا (finally). It gives a reason with لِأَنَّ (because) or لِذَلِكَ (so, that's why), and a contrast with لَكِنْ (but).",
-        "A report gives who, what, where and when early, often in its first sentence: أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ…, \"the school announced yesterday that…\". A weather report (نَشْرَةُ الطَّقْسِ) goes place by place: فِي الْجَنُوبِ, فِي الشَّمَالِ.",
+        "A report gives who, what, where and when early, often in its first sentence: أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ…, \"the museum announced yesterday that…\". A weather report (نَشْرَةُ الطَّقْسِ) goes place by place: فِي الْجَنُوبِ, فِي الشَّمَالِ.",
         "Sūrat Quraysh (106) is short enough to hear whole: listen for which journeys it names and what they were given. And 78:1–5 asks a question, then answers it."
       ],
       "fr": {
@@ -231,8 +231,8 @@
         },
         "variants": {
           "general": {
-            "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى بَيْتِ جَدِّي. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
-            "translit": "baʿda dhālika waṣalnā ilā bayti jaddī. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
+            "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى الْفُنْدُقِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
+            "translit": "baʿda dhālika waṣalnā ilā l-funduqi. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
             "transcript": true,
             "objectIds": [
               "lex:lnk-02"
@@ -248,7 +248,7 @@
                 "correct": false
               },
               {
-                "label": "Because the house was small",
+                "label": "Because the hotel was small",
                 "correct": false
               }
             ],
@@ -315,8 +315,8 @@
             }
           },
           "both": {
-            "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى بَيْتِ جَدِّي. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
-            "translit": "baʿda dhālika waṣalnā ilā bayti jaddī. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
+            "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى الْفُنْدُقِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
+            "translit": "baʿda dhālika waṣalnā ilā l-funduqi. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
             "transcript": true,
             "objectIds": [
               "lex:lnk-02"
@@ -332,7 +332,7 @@
                 "correct": false
               },
               {
-                "label": "Because the house was small",
+                "label": "Because the hotel was small",
                 "correct": false
               }
             ],
@@ -525,8 +525,8 @@
         },
         "variants": {
           "general": {
-            "audioText": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
-            "translit": "aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
+            "audioText": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+            "translit": "aʿlana l-matḥafu amsi anna l-maʿriḍa sa-yabdaʾu l-usbūʿa l-qādima",
             "transcript": true,
             "objectIds": [
               "lex:ver-70"
@@ -534,19 +534,19 @@
             "prompt": "A news item. Who announced it, and when?",
             "options": [
               {
-                "label": "The school, yesterday",
+                "label": "The museum, yesterday",
                 "correct": true
               },
               {
-                "label": "The teacher, yesterday",
+                "label": "The newspaper, yesterday",
                 "correct": false
               },
               {
-                "label": "The school, today",
+                "label": "The museum, today",
                 "correct": false
               }
             ],
-            "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ: \"the school announced yesterday\". A report gives who and when first; what follows أَنَّ.",
+            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ.",
             "fr": {
               "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ : « l'école a annoncé hier ». Un reportage donne d'abord qui et quand ; le quoi suit أَنَّ.",
               "prompt": "Une information. Qui l'a annoncée, et quand ?",
@@ -609,8 +609,8 @@
             }
           },
           "both": {
-            "audioText": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
-            "translit": "aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
+            "audioText": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+            "translit": "aʿlana l-matḥafu amsi anna l-maʿriḍa sa-yabdaʾu l-usbūʿa l-qādima",
             "transcript": true,
             "objectIds": [
               "lex:ver-70"
@@ -618,19 +618,19 @@
             "prompt": "A news item. Who announced it, and when?",
             "options": [
               {
-                "label": "The school, yesterday",
+                "label": "The museum, yesterday",
                 "correct": true
               },
               {
-                "label": "The teacher, yesterday",
+                "label": "The newspaper, yesterday",
                 "correct": false
               },
               {
-                "label": "The school, today",
+                "label": "The museum, today",
                 "correct": false
               }
             ],
-            "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ: \"the school announced yesterday\". A report gives who and when first; what follows أَنَّ.",
+            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ.",
             "fr": {
               "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ : « l'école a annoncé hier ». Un reportage donne d'abord qui et quand ; le quoi suit أَنَّ.",
               "prompt": "Une information. Qui l'a annoncée, et quand ?",
@@ -1158,9 +1158,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى بَيْتِ جَدِّي. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
-          "translit": "baʿda dhālika waṣalnā ilā bayti jaddī. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
-          "english": "After that we arrived at my grandfather's house. The weather was hot, so we sat in the garden. (part 2: بَعْدَ ذَلِكَ, لِذَلِكَ)",
+          "arabic": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى الْفُنْدُقِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
+          "translit": "baʿda dhālika waṣalnā ilā l-funduqi. kāna ṭ-ṭaqsu ḥārran, li-dhālika jalasnā fī l-ḥadīqati",
+          "english": "After that we arrived at the hotel. The weather was hot, so we sat in the garden. (part 2: بَعْدَ ذَلِكَ, لِذَلِكَ)",
           "emphasisTag": "general"
         },
         {
@@ -1176,9 +1176,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ الِامْتِحَانَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
-          "translit": "aʿlanati l-madrasatu amsi anna l-imtiḥāna sa-yabdaʾu l-usbūʿa l-qādima",
-          "english": "The school announced yesterday that the exam will begin next week. (who, when, then what)",
+          "arabic": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
+          "translit": "aʿlana l-matḥafu amsi anna l-maʿriḍa sa-yabdaʾu l-usbūʿa l-qādima",
+          "english": "The museum announced yesterday that the exhibition will begin next week. (who, when, then what)",
           "emphasisTag": "general"
         },
         {
@@ -1429,9 +1429,9 @@
     {
       "type": "listen-repeat",
       "word": {
-        "arabic": "بَعْدَ ذَلِكَ رَجَعْنَا إِلَى الْبَيْتِ",
-        "translit": "baʿda dhālika rajaʿnā ilā l-bayti",
-        "english": "After that we went back home."
+        "arabic": "بَعْدَ ذَلِكَ رَجَعْنَا إِلَى الْفُنْدُقِ",
+        "translit": "baʿda dhālika rajaʿnā ilā l-funduqi",
+        "english": "After that we went back to the hotel."
       }
     },
     {
@@ -1452,7 +1452,7 @@
           "correct": false
         }
       ],
-      "explanation": "A report puts its facts first: أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ…, who, then when, then what. Catch the first sentence, and you have most of it.",
+      "explanation": "A report puts its facts first: أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ…, who, then when, then what. Catch the first sentence, and you have most of it.",
       "_objectId": "gr:listening-main-points",
       "_skill": "listening",
       "fr": {
@@ -1483,13 +1483,13 @@
       },
       "questions": [
         {
-          "audioText": "أَوَّلًا قَرَأْتُ الدَّرْسَ، ثُمَّ كَتَبْتُ الْجَوَابَ",
-          "translit": "awwalan qaraʾtu d-darsa, thumma katabtu l-jawāba",
+          "audioText": "أَوَّلًا قَرَأْتُ الرِّسَالَةَ، ثُمَّ كَتَبْتُ الْجَوَابَ",
+          "translit": "awwalan qaraʾtu r-risālata, thumma katabtu l-jawāba",
           "transcript": true,
           "prompt": "What did the speaker do first?",
           "options": [
             {
-              "label": "Read the lesson",
+              "label": "Read the message",
               "correct": true
             },
             {
@@ -1501,7 +1501,7 @@
               "correct": false
             }
           ],
-          "explanation": "أَوَّلًا قَرَأْتُ الدَّرْسَ: \"first I read the lesson\", ثُمَّ كَتَبْتُ الْجَوَابَ, \"then I wrote the answer\".",
+          "explanation": "أَوَّلًا قَرَأْتُ الرِّسَالَةَ: \"first I read the message\", ثُمَّ كَتَبْتُ الْجَوَابَ, \"then I wrote the answer\".",
           "_objectId": "lex:exp-16",
           "_skill": "listening",
           "fr": {
@@ -1565,21 +1565,21 @@
           }
         },
         {
-          "audioText": "مَتَى يَبْدَأُ الِامْتِحَانُ؟ — يَبْدَأُ يَوْمَ السَّبْتِ.",
-          "translit": "matā yabdaʾu l-imtiḥānu? — yabdaʾu yawma s-sabti",
+          "audioText": "مَتَى يَبْدَأُ الْمِهْرَجَانُ؟ — يَبْدَأُ يَوْمَ السَّبْتِ.",
+          "translit": "matā yabdaʾu l-mihrajānu? — yabdaʾu yawma s-sabti",
           "transcript": true,
-          "prompt": "A student asks a teacher. What does the student want to know?",
+          "prompt": "A woman asks a friend. What does the woman want to know?",
           "options": [
             {
-              "label": "When the exam begins",
+              "label": "When the festival begins",
               "correct": true
             },
             {
-              "label": "Where the exam is",
+              "label": "Where the festival is",
               "correct": false
             },
             {
-              "label": "Whether there is an exam",
+              "label": "Whether there is a festival",
               "correct": false
             }
           ],

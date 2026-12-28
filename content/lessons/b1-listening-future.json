@@ -304,8 +304,8 @@
             }
           },
           "both": {
-            "audioText": "سَأَنْتَظِرُكَ أَمَامَ الْمَكْتَبَةِ",
-            "translit": "sa-antaẓiruka amāma l-maktabati",
+            "audioText": "سَأَنْتَظِرُكَ أَمَامَ الْمَحَطَّةِ",
+            "translit": "sa-antaẓiruka amāma l-maḥaṭṭati",
             "transcript": true,
             "objectIds": [
               "gr:present-tense"
@@ -313,15 +313,15 @@
             "prompt": "Who will wait?",
             "options": [
               {
-                "label": "I will wait for you in front of the library.",
+                "label": "I will wait for you in front of the station.",
                 "correct": true
               },
               {
-                "label": "We will wait for you in front of the library.",
+                "label": "We will wait for you in front of the station.",
                 "correct": false
               },
               {
-                "label": "She will wait for you in front of the library.",
+                "label": "She will wait for you in front of the station.",
                 "correct": false
               }
             ],
@@ -584,9 +584,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "سَأَنْتَظِرُكَ أَمَامَ الْمَكْتَبَةِ",
-          "translit": "sa-antaẓiruka amāma l-maktabati",
-          "english": "I will wait for you in front of the library. (سَأَـ: I will)",
+          "arabic": "سَأَنْتَظِرُكَ أَمَامَ الْمَحَطَّةِ",
+          "translit": "sa-antaẓiruka amāma l-maḥaṭṭati",
+          "english": "I will wait for you in front of the station. (سَأَـ: I will)",
           "emphasisTag": "general"
         },
         {
@@ -760,21 +760,21 @@
           }
         },
         {
-          "audioText": "ذَهَبَتْ إِلَى الْمَدْرَسَةِ صَبَاحًا",
-          "translit": "dhahabat ilā l-madrasati ṣabāḥan",
+          "audioText": "ذَهَبَتْ إِلَى الْعَمَلِ صَبَاحًا",
+          "translit": "dhahabat ilā l-ʿamali ṣabāḥan",
           "transcript": true,
-          "prompt": "Who went to school?",
+          "prompt": "Who went to work?",
           "options": [
             {
-              "label": "She went to school in the morning.",
+              "label": "She went to work in the morning.",
               "correct": true
             },
             {
-              "label": "I went to school in the morning.",
+              "label": "I went to work in the morning.",
               "correct": false
             },
             {
-              "label": "They went to school in the morning.",
+              "label": "They went to work in the morning.",
               "correct": false
             }
           ],

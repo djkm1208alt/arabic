@@ -38,8 +38,8 @@
       "title": "One stream, not separate words",
       "body": [
         "In the last unit you read the joined article and the stop aloud. Now you catch them in someone else's speech, where the words run together into one stream.",
-        "The article الْ is written on its noun, and after a vowel its a isn't heard: ذَهَبَ الْوَلَدُ is dhahaba l-waladu, one stream. Listen for that l: فِي الْبَيْتِ (fī l-bayti) is \"in the house\", and فِي بَيْتٍ (fī baytin) \"in a house\", with no l and an -in at the end.",
-        "Before a sun letter (ت, د, ر, س, ش, ص, ن and the rest) you don't hear the l at all: the letter after it is doubled, so الشَّمْسُ is ash-shamsu. And an attached pronoun is part of its word: كِتَابُهُمْ, kitābuhum, \"their book\", is one word.",
+        "The article الْ is written on its noun, and after a vowel its a isn't heard: ذَهَبَ الْمُهَنْدِسُ is dhahaba l-muhandisu, one stream. Listen for that l: فِي الْفُنْدُقِ (fī l-funduqi) is \"in the hotel\", and فِي فُنْدُقٍ (fī funduqin) \"in a hotel\", with no l and an -in at the end.",
+        "Before a sun letter (ت, د, ر, س, ش, ص, ن and the rest) you don't hear the l at all: the letter after it is doubled, so الشَّمْسُ is ash-shamsu. And an attached pronoun is part of its word: سَيَّارَتُهُمْ, sayyāratuhum, \"their car\", is one word.",
         "At a stop, the last short vowel isn't said: 103:1 ends wa-l-ʿaṣr. In 7:204, فَاسْتَمِعُوا (\"listen!\") is fa-stamiʿū: its first alif isn't heard. And 78:1 opens with عَمَّ, ʿamma: عَنْ and مَا, \"about what?\", heard as one word.",
         "The voice here is synthesized by your device, not a native speaker: a practice aid, not a pronunciation model. It reads the verses; it doesn't recite them. For recitation, listen to a reciter."
       ],
@@ -54,10 +54,10 @@
         ]
       },
       "previewSymbols": [
-        "فِي الْبَيْتِ",
-        "فِي بَيْتٍ",
+        "فِي الْفُنْدُقِ",
+        "فِي فُنْدُقٍ",
         "الشَّمْسُ",
-        "كِتَابُهُمْ"
+        "سَيَّارَتُهُمْ"
       ],
       "previewAudio": true
     },
@@ -80,24 +80,24 @@
         },
         "variants": {
           "general": {
-            "audioText": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ",
-            "translit": "dhahaba l-waladu ilā l-madrasati",
+            "audioText": "ذَهَبَ الْمُهَنْدِسُ إِلَى الْعَمَلِ",
+            "translit": "dhahaba l-muhandisu ilā l-ʿamali",
             "transcript": true,
             "objectIds": [
               "gr:definiteness"
             ],
-            "prompt": "Which boy went to school?",
+            "prompt": "Which engineer went to work?",
             "options": [
               {
-                "label": "The boy went to school.",
+                "label": "The engineer went to work.",
                 "correct": true
               },
               {
-                "label": "A boy went to school.",
+                "label": "An engineer went to work.",
                 "correct": false
               }
             ],
-            "explanation": "الْوَلَدُ, al-waladu: the l of the article runs on from ذَهَبَ, dhahaba l-waladu, \"the boy\". \"A boy\" would be وَلَدٌ, waladun, with no l and an -un at the end.",
+            "explanation": "الْمُهَنْدِسُ, al-muhandisu: the l of the article runs on from ذَهَبَ, dhahaba l-muhandisu, \"the engineer\". \"An engineer\" would be مُهَنْدِسٌ, muhandisun, with no l and an -un at the end.",
             "fr": {
               "explanation": "الْوَلَدُ, al-waladu : le l de l'article s'enchaîne sur ذَهَبَ, dhahaba l-waladu, « le garçon ». « Un garçon » serait وَلَدٌ, waladun, sans l et avec un -un final.",
               "prompt": "Quel garçon est allé à l'école ?",
@@ -148,8 +148,8 @@
             }
           },
           "both": {
-            "audioText": "أَسْكُنُ فِي بَيْتٍ كَبِيرٍ",
-            "translit": "askunu fī baytin kabīrin",
+            "audioText": "أَسْكُنُ فِي مَدِينَةٍ كَبِيرَةٍ",
+            "translit": "askunu fī madīnatin kabīratin",
             "transcript": true,
             "objectIds": [
               "gr:definiteness"
@@ -157,15 +157,15 @@
             "prompt": "What did you hear?",
             "options": [
               {
-                "label": "I live in a big house.",
+                "label": "I live in a big city.",
                 "correct": true
               },
               {
-                "label": "I live in the big house.",
+                "label": "I live in the big city.",
                 "correct": false
               }
             ],
-            "explanation": "فِي بَيْتٍ كَبِيرٍ, fī baytin kabīrin: no l, and -in at the end, so \"a big house\". \"The big house\" would be فِي الْبَيْتِ الْكَبِيرِ, fī l-bayti l-kabīri.",
+            "explanation": "فِي مَدِينَةٍ كَبِيرَةٍ, fī madīnatin kabīratin: no l, and -in at the end, so \"a big city\". \"The big city\" would be فِي الْمَدِينَةِ الْكَبِيرَةِ, fī l-madīnati l-kabīrati.",
             "fr": {
               "explanation": "فِي بَيْتٍ كَبِيرٍ, fī baytin kabīrin : pas de l, et un -in final, donc « une grande maison ». « La grande maison » serait فِي الْبَيْتِ الْكَبِيرِ, fī l-bayti l-kabīri.",
               "prompt": "Qu'avez-vous entendu ?",
@@ -203,28 +203,28 @@
         },
         "variants": {
           "general": {
-            "audioText": "كِتَابُهُمْ جَدِيدٌ",
-            "translit": "kitābuhum jadīdun",
+            "audioText": "سَيَّارَتُهُمْ جَدِيدَةٌ",
+            "translit": "sayyāratuhum jadīdatun",
             "transcript": true,
             "objectIds": [
               "gr:attached-possessive"
             ],
-            "prompt": "Whose book is new?",
+            "prompt": "Whose car is new?",
             "options": [
               {
-                "label": "Their book is new.",
+                "label": "Their car is new.",
                 "correct": true
               },
               {
-                "label": "His book is new.",
+                "label": "His car is new.",
                 "correct": false
               },
               {
-                "label": "Our book is new.",
+                "label": "Our car is new.",
                 "correct": false
               }
             ],
-            "explanation": "كِتَابُهُمْ, kitābuhum: ـهُمْ, \"their\", is part of the word. \"His book\" would be كِتَابُهُ (kitābuhu), \"our book\" كِتَابُنَا (kitābunā).",
+            "explanation": "سَيَّارَتُهُمْ, sayyāratuhum: ـهُمْ, \"their\", is part of the word. \"His car\" would be سَيَّارَتُهُ (sayyāratuhu), \"our car\" سَيَّارَتُنَا (sayyāratunā).",
             "fr": {
               "explanation": "كِتَابُهُمْ, kitābuhum : ـهُمْ, « leur », fait partie du mot. « Son livre » serait كِتَابُهُ (kitābuhu), « notre livre » كِتَابُنَا (kitābunā).",
               "prompt": "Le livre de qui est neuf ?",
@@ -287,28 +287,28 @@
             }
           },
           "both": {
-            "audioText": "بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ",
-            "translit": "baytunā qarībun mina l-masjidi",
+            "audioText": "مَكْتَبُنَا قَرِيبٌ مِنَ الْمَسْجِدِ",
+            "translit": "maktabunā qarībun mina l-masjidi",
             "transcript": true,
             "objectIds": [
               "gr:attached-possessive"
             ],
-            "prompt": "Whose house is near the mosque?",
+            "prompt": "Whose office is near the mosque?",
             "options": [
               {
-                "label": "Our house is near the mosque.",
+                "label": "Our office is near the mosque.",
                 "correct": true
               },
               {
-                "label": "Their house is near the mosque.",
+                "label": "Their office is near the mosque.",
                 "correct": false
               },
               {
-                "label": "His house is near the mosque.",
+                "label": "His office is near the mosque.",
                 "correct": false
               }
             ],
-            "explanation": "بَيْتُنَا, baytunā: ـنَا, \"our\", is part of the word. \"Their house\" would be بَيْتُهُمْ (baytuhum), \"his house\" بَيْتُهُ (baytuhu).",
+            "explanation": "مَكْتَبُنَا, maktabunā: ـنَا, \"our\", is part of the word. \"Their office\" would be مَكْتَبُهُمْ (maktabuhum), \"his office\" مَكْتَبُهُ (maktabuhu).",
             "fr": {
               "explanation": "بَيْتُنَا, baytunā : ـنَا, « notre », fait partie du mot. « Leur maison » serait بَيْتُهُمْ (baytuhum), « sa maison » بَيْتُهُ (baytuhu).",
               "prompt": "La maison de qui est près de la mosquée ?",
@@ -451,23 +451,23 @@
           "general": {
             "pairs": [
               {
-                "a": "فِي الْبَيْتِ",
-                "b": "in the house",
+                "a": "فِي الْفُنْدُقِ",
+                "b": "in the hotel",
                 "objectId": "gr:definiteness"
               },
               {
-                "a": "فِي بَيْتٍ",
-                "b": "in a house",
-                "objectId": "lex:hom-01"
+                "a": "فِي فُنْدُقٍ",
+                "b": "in a hotel",
+                "objectId": "lex:pla-09"
               },
               {
-                "a": "كِتَابُهُمْ",
-                "b": "their book",
+                "a": "سَيَّارَتُهُمْ",
+                "b": "their car",
                 "objectId": "gr:attached-possessive"
               },
               {
-                "a": "كِتَابُهُ",
-                "b": "his book",
+                "a": "سَيَّارَتُهُ",
+                "b": "his car",
                 "objectId": "lex:sch-06"
               }
             ]
@@ -499,14 +499,14 @@
           "both": {
             "pairs": [
               {
-                "a": "فِي الْبَيْتِ",
-                "b": "in the house",
+                "a": "فِي الْفُنْدُقِ",
+                "b": "in the hotel",
                 "objectId": "gr:definiteness"
               },
               {
-                "a": "فِي بَيْتٍ",
-                "b": "in a house",
-                "objectId": "lex:hom-01"
+                "a": "فِي فُنْدُقٍ",
+                "b": "in a hotel",
+                "objectId": "lex:pla-09"
               },
               {
                 "a": "الشَّمْسُ",
@@ -514,8 +514,8 @@
                 "objectId": "gr:sun-moon"
               },
               {
-                "a": "بَيْتُنَا",
-                "b": "our house",
+                "a": "مَكْتَبُنَا",
+                "b": "our office",
                 "objectId": "gr:attached-possessive"
               }
             ]
@@ -533,9 +533,9 @@
       },
       "items": [
         {
-          "arabic": "أَسْكُنُ فِي بَيْتٍ كَبِيرٍ",
-          "translit": "askunu fī baytin kabīrin",
-          "english": "I live in a big house. (fī baytin: no l, so \"a\")",
+          "arabic": "أَسْكُنُ فِي مَدِينَةٍ كَبِيرَةٍ",
+          "translit": "askunu fī madīnatin kabīratin",
+          "english": "I live in a big city. (fī madīnatin: no l, so \"a\")",
           "emphasisTag": "both"
         },
         {
@@ -545,21 +545,21 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ",
-          "translit": "baytunā qarībun mina l-masjidi",
-          "english": "Our house is near the mosque. (baytunā: one word)",
+          "arabic": "مَكْتَبُنَا قَرِيبٌ مِنَ الْمَسْجِدِ",
+          "translit": "maktabunā qarībun mina l-masjidi",
+          "english": "Our office is near the mosque. (maktabunā: one word)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ",
-          "translit": "dhahaba l-waladu ilā l-madrasati",
-          "english": "The boy went to school. (dhahaba l-waladu: one stream)",
+          "arabic": "ذَهَبَ الْمُهَنْدِسُ إِلَى الْعَمَلِ",
+          "translit": "dhahaba l-muhandisu ilā l-ʿamali",
+          "english": "The engineer went to work. (dhahaba l-muhandisu: one stream)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "كِتَابُهُمْ جَدِيدٌ",
-          "translit": "kitābuhum jadīdun",
-          "english": "Their book is new. (kitābuhum: one word)",
+          "arabic": "سَيَّارَتُهُمْ جَدِيدَةٌ",
+          "translit": "sayyāratuhum jadīdatun",
+          "english": "Their car is new. (sayyāratuhum: one word)",
           "emphasisTag": "general"
         },
         {
@@ -712,8 +712,8 @@
       },
       "questions": [
         {
-          "audioText": "جَلَسَ الْوَلَدُ فِي الْبَيْتِ",
-          "translit": "jalasa l-waladu fī l-bayti",
+          "audioText": "جَلَسَ الْمُوَظَّفُ فِي الْمَكْتَبِ",
+          "translit": "jalasa l-muwaẓẓafu fī l-maktabi",
           "transcript": true,
           "prompt": "How many words did you hear?",
           "options": [
@@ -730,7 +730,7 @@
               "correct": false
             }
           ],
-          "explanation": "Four: jalasa l-waladu fī l-bayti, \"the boy sat in the house\". الْ is part of its noun, so الْوَلَدُ and الْبَيْتِ are one word each, even though they run on from the word before.",
+          "explanation": "Four: jalasa l-muwaẓẓafu fī l-maktabi, \"the employee sat in the office\". الْ is part of its noun, so الْمُوَظَّفُ and الْمَكْتَبِ are one word each, even though they run on from the word before.",
           "_objectId": "gr:definiteness",
           "_skill": "listening",
           "fr": {
@@ -753,25 +753,25 @@
           }
         },
         {
-          "audioText": "قَرَأْتُ كِتَابَهَا",
-          "translit": "qaraʾtu kitābahā",
+          "audioText": "قَرَأْتُ رِسَالَتَهَا",
+          "translit": "qaraʾtu risālatahā",
           "transcript": true,
-          "prompt": "Whose book did I read?",
+          "prompt": "Whose message did I read?",
           "options": [
             {
-              "label": "Her book",
+              "label": "Her message",
               "correct": true
             },
             {
-              "label": "His book",
+              "label": "His message",
               "correct": false
             },
             {
-              "label": "Their book",
+              "label": "Their message",
               "correct": false
             }
           ],
-          "explanation": "كِتَابَهَا, kitābahā: ـهَا, \"her\", is part of the word. \"His\" would be ـهُ (kitābahu), \"their\" ـهُمْ (kitābahum).",
+          "explanation": "رِسَالَتَهَا, risālatahā: ـهَا, \"her\", is part of the word. \"His\" would be ـهُ (risālatahu), \"their\" ـهُمْ (risālatahum).",
           "_objectId": "gr:attached-possessive",
           "_skill": "listening",
           "fr": {
@@ -794,21 +794,21 @@
           }
         },
         {
-          "audioText": "سَنَدْرُسُ فِي الْمَكْتَبَةِ",
-          "translit": "sa-nadrusu fī l-maktabati",
+          "audioText": "سَنَدْرُسُ فِي الْجَامِعَةِ",
+          "translit": "sa-nadrusu fī l-jāmiʿati",
           "transcript": true,
           "prompt": "What did you hear?",
           "options": [
             {
-              "label": "We will study in the library.",
+              "label": "We will study at the university.",
               "correct": true
             },
             {
-              "label": "We studied in the library.",
+              "label": "We studied at the university.",
               "correct": false
             },
             {
-              "label": "We study in the library.",
+              "label": "We study at the university.",
               "correct": false
             }
           ],
