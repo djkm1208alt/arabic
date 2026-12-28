@@ -33,7 +33,7 @@
       "title": "What you can follow now",
       "body": [
         "A bulletin opens with the station, takes one item at a time, each after its signpost (وَفِي أَخْبَارِ الطَّقْسِ، وَفِي الرِّيَاضَةِ), and ends: وَهَذِهِ نِهَايَةُ النَّشْرَةِ.",
-        "A report from the scene names each speaker before their words: قَالَ أَحَدُ السُّكَّانِ, وَتَقُولُ مُعَلِّمَةٌ. أَضَافَتْ is a woman going on.",
+        "A report from the scene names each speaker before their words: قَالَ أَحَدُ السُّكَّانِ, وَتَقُولُ طَبِيبَةٌ. أَضَافَتْ is a woman going on.",
         "A programme says first what it will cover, then marks each part: أَوَّلًا، ثَانِيًا، ثَالِثًا.",
         "This checkpoint has 8 questions, a matching round and one more bulletin. Each is heard first; once you answer, you see what was said. Nothing is locked and there is no pass mark: whatever you miss comes back in review."
       ],
@@ -51,7 +51,7 @@
         {
           "audioParts": [
             "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
-            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "فَازَتْ مُمَرِّضَةٌ مِنْ عِيَادَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْمَدِينَةِ.",
             "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
           ],
           "transcript": true,
@@ -70,25 +70,25 @@
               "correct": false
             }
           ],
-          "explanation": "After the opening come two items: a student's reading prize, then وَفِي أَخْبَارِ الطَّقْسِ, the weather. Then وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes it. There is no sport signpost.",
+          "explanation": "After the opening come two items: a nurse's prize, then وَفِي أَخْبَارِ الطَّقْسِ, the weather. Then وَهَذِهِ نِهَايَةُ النَّشْرَةِ closes it. There is no sport signpost.",
           "_objectId": "gr:broadcast-structure",
           "_skill": "listening"
         },
         {
           "audioParts": [
             "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
-            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "فَازَتْ مُمَرِّضَةٌ مِنْ عِيَادَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْمَدِينَةِ.",
             "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
           ],
           "transcript": true,
-          "prompt": "Who won the reading prize?",
+          "prompt": "Who won the city's prize?",
           "options": [
             {
-              "label": "A student from the neighbourhood school",
+              "label": "A nurse from the neighbourhood clinic",
               "correct": true
             },
             {
-              "label": "A teacher from the neighbourhood school",
+              "label": "A doctor from the neighbourhood clinic",
               "correct": false
             },
             {
@@ -96,14 +96,14 @@
               "correct": false
             }
           ],
-          "explanation": "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ: \"a student from the neighbourhood school won the reading prize yesterday\". فَازَ بِـ is \"to win (something)\".",
+          "explanation": "فَازَتْ مُمَرِّضَةٌ مِنْ عِيَادَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْمَدِينَةِ: \"a nurse from the neighbourhood clinic won the city's prize yesterday\". فَازَ بِـ is \"to win (something)\".",
           "_objectId": "lex:nws-25",
           "_skill": "listening"
         },
         {
           "audioParts": [
             "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ أَخْبَارُ الصَّبَاحِ.",
-            "فَازَتْ طَالِبَةٌ مِنْ مَدْرَسَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْقِرَاءَةِ.",
+            "فَازَتْ مُمَرِّضَةٌ مِنْ عِيَادَةِ الْحَيِّ أَمْسِ بِجَائِزَةِ الْمَدِينَةِ.",
             "وَفِي أَخْبَارِ الطَّقْسِ، الْيَوْمُ حَارٌّ جِدًّا، وَغَدًا أَيْضًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
           ],
           "transcript": true,
@@ -223,17 +223,17 @@
           "_skill": "listening"
         },
         {
-          "audioText": "وَأَضَافَتِ الْمُدِيرَةُ أَنَّ الدُّخُولَ إِلَى الْمَكْتَبَةِ مَجَّانِيٌّ.",
-          "translit": "wa-aḍāfati l-mudīratu anna d-dukhūla ilā l-maktabati majjāniyyun",
+          "audioText": "وَأَضَافَتِ الْمُدِيرَةُ أَنَّ الدُّخُولَ إِلَى الْمُتْحَفِ مَجَّانِيٌّ.",
+          "translit": "wa-aḍāfati l-mudīratu anna d-dukhūla ilā l-mutḥafi majjāniyyun",
           "transcript": true,
-          "prompt": "Who added that entry to the library is free?",
+          "prompt": "Who added that entry to the museum is free?",
           "options": [
             {
               "label": "The director, a woman",
               "correct": true
             },
             {
-              "label": "A man at the library",
+              "label": "A man at the museum",
               "correct": false
             },
             {
@@ -272,8 +272,8 @@
                 "objectId": "lex:brd-14"
               },
               {
-                "a": "وَتَقُولُ مُعَلِّمَةٌ",
-                "b": "a teacher",
+                "a": "وَتَقُولُ طَبِيبَةٌ",
+                "b": "a doctor",
                 "objectId": "lex:sch-03"
               },
               {
@@ -320,8 +320,8 @@
                 "objectId": "lex:brd-14"
               },
               {
-                "a": "وَتَقُولُ مُعَلِّمَةٌ",
-                "b": "a teacher",
+                "a": "وَتَقُولُ طَبِيبَةٌ",
+                "b": "a doctor",
                 "objectId": "lex:sch-03"
               },
               {

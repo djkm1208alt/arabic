@@ -17,7 +17,7 @@
       "type": "explain",
       "title": "Two halves, new names",
       "body": [
-        "كَانَ and إِنَّ come before a nominal sentence you already know, and give its two halves new names. After كَانَ, the subject is اسْم كَانَ and the predicate is خَبَر كَانَ: كَانَ الطَّقْسُ جَمِيلًا, \"the weather was beautiful\". After إِنَّ, they are اسْم إِنَّ and خَبَر إِنَّ: إِنَّ الدَّرْسَ سَهْلٌ, \"the lesson is truly easy\".",
+        "كَانَ and إِنَّ come before a nominal sentence you already know, and give its two halves new names. After كَانَ, the subject is اسْم كَانَ and the predicate is خَبَر كَانَ: كَانَ الطَّقْسُ جَمِيلًا, \"the weather was beautiful\". After إِنَّ, they are اسْم إِنَّ and خَبَر إِنَّ: إِنَّ الْعَمَلَ سَهْلٌ, \"the work is truly easy\".",
         "كَانَ is a verb, but the noun after it is not its doer (فَاعِل): it is still the sentence's subject, renamed. You already know which half changes its ending after each; here you only name the halves.",
         "The subject of كَانَ can be its ending: in كُنْتُ مَرِيضًا, \"I was ill\", the subject is ـتُ, \"I\", and مَرِيضًا is خَبَر كَانَ. The subject of إِنَّ can be a pronoun on it: إِنَّهُ, \"truly, he\" or \"truly, it\"; إِنَّا, \"truly, we\".",
         "When the predicate of إِنَّ is a phrase, it can come first, and the subject waits: إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً, \"the school truly has a library\", where مَكْتَبَةً is اسْم إِنَّ.",
@@ -57,9 +57,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "إِنَّ الدَّرْسَ سَهْلٌ",
-          "translit": "inna d-darsa sahlun",
-          "english": "The lesson is truly easy. (الدَّرْسَ is اسْم إِنَّ)",
+          "arabic": "إِنَّ الْعَمَلَ سَهْلٌ",
+          "translit": "inna l-ʿamala sahlun",
+          "english": "The work is truly easy. (الْعَمَلَ is اسْم إِنَّ)",
           "emphasisTag": "both"
         },
         {
@@ -471,8 +471,8 @@
             "objectIds": [
               "gr:kana-inna-roles"
             ],
-            "sentenceHtml": "إِنَّ الدَّرْسَ <mark class=\"label-target\">سَهْلٌ</mark>",
-            "audioText": "إِنَّ الدَّرْسَ سَهْلٌ",
+            "sentenceHtml": "إِنَّ الْعَمَلَ <mark class=\"label-target\">سَهْلٌ</mark>",
+            "audioText": "إِنَّ الْعَمَلَ سَهْلٌ",
             "options": [
               {
                 "key": "ismkana",
@@ -906,8 +906,8 @@
       },
       "questions": [
         {
-          "arabicPrompt": "إِنَّ الدَّرْسَ سَهْلٌ",
-          "prompt": "What is الدَّرْسَ here?",
+          "arabicPrompt": "إِنَّ الْعَمَلَ سَهْلٌ",
+          "prompt": "What is الْعَمَلَ here?",
           "options": [
             {
               "label": "اسْم إِنَّ, the subject of inna",
@@ -922,14 +922,14 @@
               "correct": false
             }
           ],
-          "explanation": "الدَّرْسَ, \"the lesson\", is what the sentence is about, after إِنَّ: it is اسْم إِنَّ, and سَهْلٌ, \"easy\", is خَبَر إِنَّ. إِنَّ is a particle, so there is no doer.",
+          "explanation": "الْعَمَلَ, \"the work\", is what the sentence is about, after إِنَّ: it is اسْم إِنَّ, and سَهْلٌ, \"easy\", is خَبَر إِنَّ. إِنَّ is a particle, so there is no doer.",
           "_objectId": "txt:gram-lookalike-inna-lesson",
           "_skill": "grammar",
           "fr": {
             "prompt": "Qu'est-ce que الدَّرْسَ ici ?",
             "explanation": "الدَّرْسَ, « la leçon », est ce dont parle la phrase, après إِنَّ : c'est اسْم إِنَّ, et سَهْلٌ, « facile », est خَبَر إِنَّ. إِنَّ est une particule : il n'y a donc pas d'auteur de l'action."
           },
-          "audioText": "إِنَّ الدَّرْسَ سَهْلٌ"
+          "audioText": "إِنَّ الْعَمَلَ سَهْلٌ"
         },
         {
           "arabicPrompt": "كَانَ الطَّقْسُ جَمِيلًا",

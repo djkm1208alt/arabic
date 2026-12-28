@@ -71,27 +71,27 @@
             ],
             "audioParts": [
               "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
-              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
               "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
             ],
             "transcript": true,
             "prompt": "How many news items are in this bulletin?",
             "options": [
               {
-                "label": "Three: a library, the weather and a match",
+                "label": "Three: a museum, the weather and a match",
                 "correct": true
               },
               {
-                "label": "Two: a library and the weather",
+                "label": "Two: a museum and the weather",
                 "correct": false
               },
               {
-                "label": "Four: a library, the schools, the weather and a match",
+                "label": "Four: a museum, the roads, the weather and a match",
                 "correct": false
               }
             ],
-            "explanation": "After the opening come three items: the new library, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The schools are part of the weather item: they close because of the rain (لِذَلِكَ, \"so\")."
+            "explanation": "After the opening come three items: the new museum, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The roads are part of the weather item: some close because of the rain (لِذَلِكَ, \"so\")."
           },
           "quranic": {
             "objectIds": [
@@ -127,27 +127,27 @@
             ],
             "audioParts": [
               "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
-              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
               "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
             ],
             "transcript": true,
             "prompt": "How many news items are in this bulletin?",
             "options": [
               {
-                "label": "Three: a library, the weather and a match",
+                "label": "Three: a museum, the weather and a match",
                 "correct": true
               },
               {
-                "label": "Two: a library and the weather",
+                "label": "Two: a museum and the weather",
                 "correct": false
               },
               {
-                "label": "Four: a library, the schools, the weather and a match",
+                "label": "Four: a museum, the roads, the weather and a match",
                 "correct": false
               }
             ],
-            "explanation": "After the opening come three items: the new library, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The schools are part of the weather item: they close because of the rain (لِذَلِكَ, \"so\")."
+            "explanation": "After the opening come three items: the new museum, then وَفِي أَخْبَارِ الطَّقْسِ (the weather), then وَفِي الرِّيَاضَةِ (sport). The roads are part of the weather item: some close because of the rain (لِذَلِكَ, \"so\")."
           }
         }
       }
@@ -168,13 +168,13 @@
             "objectIds": [
               "lex:wea-06"
             ],
-            "audioText": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
-            "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan",
+            "audioText": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
+            "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu baʿḍu ṭ-ṭuruqi mughlaqatan",
             "transcript": true,
             "prompt": "What is this part of the bulletin about?",
             "options": [
               {
-                "label": "The weather, and what it means for the schools",
+                "label": "The weather, and what it means for the roads",
                 "correct": true
               },
               {
@@ -182,11 +182,11 @@
                 "correct": false
               },
               {
-                "label": "A new library",
+                "label": "A new museum",
                 "correct": false
               }
             ],
-            "explanation": "وَفِي أَخْبَارِ الطَّقْسِ, \"and in the weather news\", opens the item: heavy rain tomorrow (مَطَرٌ غَزِيرٌ), so the schools will be closed."
+            "explanation": "وَفِي أَخْبَارِ الطَّقْسِ, \"and in the weather news\", opens the item: heavy rain tomorrow (مَطَرٌ غَزِيرٌ), so some roads will be closed."
           },
           "quranic": {
             "objectIds": [
@@ -257,19 +257,19 @@
             ],
             "audioParts": [
               "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
-              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
               "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
             ],
             "transcript": true,
             "prompt": "What will happen tomorrow?",
             "options": [
               {
-                "label": "Heavy rain, and the schools will be closed",
+                "label": "Heavy rain, and some roads will be closed",
                 "correct": true
               },
               {
-                "label": "The new library will open",
+                "label": "The new museum will open",
                 "correct": false
               },
               {
@@ -277,7 +277,7 @@
                 "correct": false
               }
             ],
-            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً, \"so the schools will be closed\". The library opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
+            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً, \"so some roads will be closed\". The museum opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
           },
           "quranic": {
             "objectIds": [
@@ -313,19 +313,19 @@
             ],
             "audioParts": [
               "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْأَخْبَارِ.",
-              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
+              "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+              "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
               "وَفِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِثَلَاثَةِ أَهْدَافٍ. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
             ],
             "transcript": true,
             "prompt": "What will happen tomorrow?",
             "options": [
               {
-                "label": "Heavy rain, and the schools will be closed",
+                "label": "Heavy rain, and some roads will be closed",
                 "correct": true
               },
               {
-                "label": "The new library will open",
+                "label": "The new museum will open",
                 "correct": false
               },
               {
@@ -333,7 +333,7 @@
                 "correct": false
               }
             ],
-            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً, \"so the schools will be closed\". The library opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
+            "explanation": "يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا, \"heavy rain is expected tomorrow\", لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً, \"so some roads will be closed\". The museum opened yesterday (أَمْسِ), and the match has already been won (فَازَ)."
           }
         }
       }
@@ -524,15 +524,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-          "translit": "iftataḥati l-baladiyyatu amsi maktabatan jadīdatan li-l-aṭfāli, wa-qāla mudīruhā inna d-dukhūla majjāniyyun",
-          "english": "Yesterday the city council opened a new children's library, and its director said entry is free. (the first item)",
+          "arabic": "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+          "translit": "iftataḥati l-baladiyyatu amsi mutḥafan jadīdan, wa-qāla mudīruhu inna d-dukhūla majjāniyyun",
+          "english": "Yesterday the city council opened a new museum, and its director said entry is free. (the first item)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
-          "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan",
-          "english": "In the weather, heavy rain is expected tomorrow, so the schools will be closed. (the signpost: وَفِي أَخْبَارِ الطَّقْسِ)",
+          "arabic": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
+          "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu baʿḍu ṭ-ṭuruqi mughlaqatan",
+          "english": "In the weather, heavy rain is expected tomorrow, so some roads will be closed. (the signpost: وَفِي أَخْبَارِ الطَّقْسِ)",
           "emphasisTag": "general"
         },
         {
@@ -626,7 +626,7 @@
         {
           "audioParts": [
             "هُنَا إِذَاعَةُ الْمَدِينَةِ، وَهَذِهِ نَشْرَةُ الْمَسَاءِ.",
-            "فِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدْرَسَةِ بِهَدَفَيْنِ.",
+            "فِي الرِّيَاضَةِ، فَازَ فَرِيقُ الْمَدِينَةِ بِهَدَفَيْنِ.",
             "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَدًا. وَهَذِهِ نِهَايَةُ النَّشْرَةِ."
           ],
           "transcript": true,
@@ -641,11 +641,11 @@
               "correct": false
             },
             {
-              "label": "A new library",
+              "label": "A new museum",
               "correct": false
             }
           ],
-          "explanation": "After the opening, فِي الرِّيَاضَةِ brings in sport: the school team won with two goals (بِهَدَفَيْنِ). Then وَفِي أَخْبَارِ الطَّقْسِ, the weather, and the close.",
+          "explanation": "After the opening, فِي الرِّيَاضَةِ brings in sport: the city team won with two goals (بِهَدَفَيْنِ). Then وَفِي أَخْبَارِ الطَّقْسِ, the weather, and the close.",
           "_objectId": "gr:broadcast-structure",
           "_skill": "listening"
         }
