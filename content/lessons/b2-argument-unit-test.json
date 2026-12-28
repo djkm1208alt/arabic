@@ -90,7 +90,7 @@
           "audioText": "أَرَى أَنَّ يَوْمَ الْعَمَلِ الْقَصِيرَ أَفْضَلُ لِلْمُوَظَّفِينَ. أَوَّلًا، يَنَامُ الْمُوَظَّفُونَ مُبَكِّرًا. ثَانِيًا، يَقْضُونَ وَقْتًا أَطْوَلَ مَعَ عَائِلَاتِهِمْ. صَحِيحٌ أَنَّ الْعَمَلَ مُهِمٌّ، لٰكِنَّ النَّوْمَ مُهِمٌّ أَيْضًا."
         },
         {
-          "arabicPrompt": "أَرَى ___ الْمَكْتَبَةَ مُفِيدَةٌ.",
+          "arabicPrompt": "أَرَى ___ الْعِيَادَةَ مُفِيدَةٌ.",
           "prompt": "Which word fills the gap?",
           "options": [
             {
@@ -106,10 +106,10 @@
               "correct": false
             }
           ],
-          "explanation": "After أَرَى comes أَنَّ, with a noun in the accusative: الْمَكْتَبَةَ. إِنَّ comes after قَالَ, and بِسَبَبِ needs a noun in the genitive.",
+          "explanation": "After أَرَى comes أَنَّ, with a noun in the accusative: الْعِيَادَةَ. إِنَّ comes after قَالَ, and بِسَبَبِ needs a noun in the genitive.",
           "_objectId": "lex:arg-01",
           "_skill": "writing",
-          "audioText": "أَرَى، الْمَكْتَبَةَ مُفِيدَةٌ"
+          "audioText": "أَرَى، الْعِيَادَةَ مُفِيدَةٌ"
         },
         {
           "arabicPrompt": "لَمْ نَذْهَبْ إِلَى الْحَدِيقَةِ ___ الْمَطَرِ.",
@@ -199,7 +199,7 @@
           "audioText": "تَحِيَّةً طَيِّبَةً، وَبَعْدُ، مَرْحَبًا يَا صَدِيقِي، مَعَ السَّلَامَةِ"
         },
         {
-          "prompt": "Which close fits a message to the library's director?",
+          "prompt": "Which close fits a message to the clinic's director?",
           "options": [
             {
               "label": "وَتَفَضَّلُوا بِقَبُولِ فَائِقِ الِاحْتِرَامِ.",
@@ -320,24 +320,24 @@
             "objectIds": [
               "gr:inna-sisters"
             ],
-            "arabicPrompt": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةُ مَفْتُوحَةٌ.",
+            "arabicPrompt": "قَالَ الْمُدِيرُ إِنَّ الْعِيَادَةُ مَفْتُوحَةٌ.",
             "prompt": "This sentence has one slip. Which is the corrected form?",
             "options": [
               {
-                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ.",
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْعِيَادَةَ مَفْتُوحَةٌ.",
                 "correct": true
               },
               {
-                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةَ مَفْتُوحَةً.",
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْعِيَادَةَ مَفْتُوحَةً.",
                 "correct": false
               },
               {
-                "label": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةِ مَفْتُوحَةٌ.",
+                "label": "قَالَ الْمُدِيرُ إِنَّ الْعِيَادَةِ مَفْتُوحَةٌ.",
                 "correct": false
               }
             ],
-            "explanation": "After إِنَّ, the noun is in the accusative: الْمَكْتَبَةَ. Its predicate, مَفْتُوحَةٌ, stays in the nominative.",
-            "audioText": "قَالَ الْمُدِيرُ إِنَّ الْمَكْتَبَةُ مَفْتُوحَةٌ."
+            "explanation": "After إِنَّ, the noun is in the accusative: الْعِيَادَةَ. Its predicate, مَفْتُوحَةٌ, stays in the nominative.",
+            "audioText": "قَالَ الْمُدِيرُ إِنَّ الْعِيَادَةُ مَفْتُوحَةٌ."
           },
           "quranic": {
             "objectIds": [
@@ -461,12 +461,12 @@
         "variants": {
           "general": {
             "objectId": "lex:arg-21",
-            "prompt": "Build: “I am writing to you about the city library.”",
+            "prompt": "Build: “I am writing to you about the city clinic.”",
             "target": [
               "أَكْتُبُ",
               "إِلَيْكُمْ",
               "بِخُصُوصِ",
-              "مَكْتَبَةِ",
+              "عِيَادَةِ",
               "الْمَدِينَةِ"
             ]
           },
@@ -483,12 +483,12 @@
           },
           "both": {
             "objectId": "lex:arg-21",
-            "prompt": "Build: “I am writing to you about the city library.”",
+            "prompt": "Build: “I am writing to you about the city clinic.”",
             "target": [
               "أَكْتُبُ",
               "إِلَيْكُمْ",
               "بِخُصُوصِ",
-              "مَكْتَبَةِ",
+              "عِيَادَةِ",
               "الْمَدِينَةِ"
             ]
           }

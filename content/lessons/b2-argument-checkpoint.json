@@ -47,7 +47,7 @@
               "correct": true
             },
             {
-              "label": "الْمَكْتَبَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ.",
+              "label": "الْعِيَادَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ.",
               "correct": false
             },
             {
@@ -55,10 +55,10 @@
               "correct": false
             }
           ],
-          "explanation": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ is a view: \"it is better to read every day\". When the library is open can be checked, and الْقِرَاءَةُ كُلَّ يَوْمٍ only names a topic.",
+          "explanation": "مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ is a view: \"it is better to read every day\". When the clinic is open can be checked, and الْقِرَاءَةُ كُلَّ يَوْمٍ only names a topic.",
           "_objectId": "gr:argument-paragraph",
           "_skill": "writing",
-          "audioText": "الْقِرَاءَةُ كُلَّ يَوْمٍ، الْمَكْتَبَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ، مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ"
+          "audioText": "الْقِرَاءَةُ كُلَّ يَوْمٍ، الْعِيَادَةُ مَفْتُوحَةٌ يَوْمَ السَّبْتِ، مِنَ الْأَفْضَلِ أَنْ نَقْرَأَ كُلَّ يَوْمٍ"
         },
         {
           "prompt": "In a paragraph that argues, what comes straight after the position?",
@@ -167,26 +167,26 @@
           "audioText": "بِالْإِضَافَةِ إِلَى ذَلِكَ، صَحِيحٌ أَنَّ، عَلَى سَبِيلِ الْمِثَالِ"
         },
         {
-          "arabicPrompt": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ.",
+          "arabicPrompt": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، لٰكِنَّهُ مُفِيدٌ.",
           "prompt": "What does the writer think?",
           "options": [
             {
-              "label": "The book is useful, even if it is expensive",
+              "label": "The phone is useful, even if it is expensive",
               "correct": true
             },
             {
-              "label": "The book is too expensive to buy",
+              "label": "The phone is too expensive to buy",
               "correct": false
             },
             {
-              "label": "The book is cheap and useful",
+              "label": "The phone is cheap and useful",
               "correct": false
             }
           ],
-          "explanation": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ grants that it is expensive. The writer's view comes after لٰكِنَّ: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\".",
+          "explanation": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ grants that it is expensive. The writer's view comes after لٰكِنَّ: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\".",
           "_objectId": "gr:concession",
           "_skill": "writing",
-          "audioText": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، لٰكِنَّهُ مُفِيدٌ."
+          "audioText": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، لٰكِنَّهُ مُفِيدٌ."
         },
         {
           "arabicPrompt": "صَحِيحٌ أَنَّ الشِّتَاءَ بَارِدٌ، ___ الْمَشْيَ مُفِيدٌ.",
@@ -227,8 +227,8 @@
             "objectIds": [
               "gr:argument-paragraph"
             ],
-            "arabicPrompt": "الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
-            "audioText": "الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
+            "arabicPrompt": "الْعِيَادَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
+            "audioText": "الْعِيَادَةُ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
             "prompt": "What is this sentence?",
             "options": [
               {
@@ -244,7 +244,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Where the library is can be checked, so it is a fact. No one argues about it."
+            "explanation": "Where the clinic is can be checked, so it is a fact. No one argues about it."
           },
           "quranic": {
             "objectIds": [
@@ -310,8 +310,8 @@
         "variants": {
           "general": {
             "objectId": "lex:prt-35",
-            "prompt": "“It is true that the book is expensive, but it is useful.” Choose the word.",
-            "before": "صَحِيحٌ أَنَّ الْكِتَابَ غَالٍ، ",
+            "prompt": "“It is true that the phone is expensive, but it is useful.” Choose the word.",
+            "before": "صَحِيحٌ أَنَّ الْهَاتِفَ غَالٍ، ",
             "after": " مُفِيدٌ.",
             "options": [
               "لٰكِنَّهُ",
@@ -319,7 +319,7 @@
               "أَنَّهُ"
             ],
             "answer": "لٰكِنَّهُ",
-            "explanation": "لٰكِنَّ takes a pronoun too: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\", with ـهُ for الْكِتَاب, a masculine word. أَنَّهُ can't answer a granted point."
+            "explanation": "لٰكِنَّ takes a pronoun too: لٰكِنَّهُ مُفِيدٌ, \"but it is useful\", with ـهُ for الْهَاتِف, a masculine word. أَنَّهُ can't answer a granted point."
           },
           "quranic": {
             "objectId": "lex:arg-08",
