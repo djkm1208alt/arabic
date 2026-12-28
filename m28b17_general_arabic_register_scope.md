@@ -106,9 +106,10 @@ This batch does four things:
   - **Phase 3 (`b2-u4`) is done:** merged via PR #126 (2026-12-25, main b922415). B2 went from 25.8% to 17.4%, and its ratchet from 25.9% to 17.5%.
   - **Phase 4 (`b1-u6`) is done:** merged via PR #137 (2026-12-27, main a077f72). B1 went from 24.6% to 17.8%.
   - **Phase 5 (`b1-u4`) is done:** merged via PR #140 (2026-12-27, main e1c7144). B1 went from 17.8% to 15.3%, and its ratchet to 15.3%.
-  - **Phase 6 (`b2-u5` with `b1-u2`) is built** (2026-12-27): B1 went from 15.3% to 10.5% and B2 from 17.1% to 11.8%, and their ratchets to 10.5% and 11.8%. It also aligned the five `b1-u2` gloss mismatches listed in §5. Phases 7–8 are next, `b1-u5` with `b1-u1` and `b1-u3` first.
+  - **Phase 6 (`b2-u5` with `b1-u2`) is done:** merged via PR #141 (2026-12-28, main 03a4cf4). B1 went from 15.3% to 10.5% and B2 from 17.1% to 11.8%, and their ratchets to 10.5% and 11.8%. It also aligned the five `b1-u2` gloss mismatches listed in §5.
   - **Phase 7, first unit (`b1-u1`), is done:** merged via PR #142 (2026-12-28, main e149f32). B1 went from 10.5% to 8.2% (childish 1.0% → 0.6%), and its ratchet to 8.2% / 0.7%.
   - **Phase 7, second unit (`b1-u5`), is done:** merged via PR #143 (2026-12-28, main 79f0935). B1 went from 8.2% to 4.9% (childish 0.6% → 0.3%), under the 5% aim, and its ratchet to 4.9% / 0.3%.
-  - **Phase 7, third unit (`b1-u3`), is built** (2026-12-28): B1 went from 4.9% to 3.5% (childish stays at 0.3%), and its ratchet to 3.5% / 0.3%. `b1-u3` keeps a 7% floor from the ع-ل-م and ك-ت-ب families it teaches. Phase 7 is complete.
-  - `b2-u6` is in no phase yet (audit §5).
+  - **Phase 7, third unit (`b1-u3`), is done:** merged via PR #144 (2026-12-28, main 27b6c55). B1 went from 4.9% to 3.5% (childish stays at 0.3%), and its ratchet to 3.5% / 0.3%. `b1-u3` keeps a 7% floor from the ع-ل-م and ك-ت-ب families it teaches. Phase 7 is complete.
+  - **Phase 8 (`b2-u1`–`b2-u3`) is built** (2026-12-28): B2 went from 11.8% to 7.9% (childish 0.5% → 0.2%), under the 10% cap, and its ratchet to 7.9% / 0.2%. The three units are at 0%. B1 is marked `rewritten: true`.
+  - `b2-u6` is in no phase yet (audit §5). At 26% it is the one unit left above the cap.
 - **`a2-dual-daily-verbs`, Quranic variant:** its distractor يَسْمَعُ may also be a correct answer. It is reported and left alone here, because this batch does not touch the Quranic track.

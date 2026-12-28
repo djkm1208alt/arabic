@@ -118,8 +118,8 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "كَتَبَ الطَّالِبُ الرِّسَالَةَ",
-            "audioText": "كَتَبَ الطَّالِبُ الرِّسَالَةَ",
+            "arabicPrompt": "كَتَبَ الْمُدِيرُ الرِّسَالَةَ",
+            "audioText": "كَتَبَ الْمُدِيرُ الرِّسَالَةَ",
             "options": [
               {
                 "label": "كُتِبَتِ الرِّسَالَةُ",
@@ -130,11 +130,11 @@
                 "correct": false
               },
               {
-                "label": "كُتِبَ الطَّالِبُ",
+                "label": "كُتِبَ الْمُدِيرُ",
                 "correct": false
               }
             ],
-            "explanation": "كَتَبَ → كُتِبَ (ḍamma, then kasra), the doer الطَّالِبُ disappears, and الرِّسَالَةُ becomes نَائِب الْفَاعِل in the nominative.",
+            "explanation": "كَتَبَ → كُتِبَ (ḍamma, then kasra), the doer الْمُدِيرُ disappears, and الرِّسَالَةُ becomes نَائِب الْفَاعِل in the nominative.",
             "fr": {
               "explanation": "كَتَبَ → كُتِبَ (ḍamma puis kasra), l'auteur الطَّالِبُ disparaît, et الرِّسَالَةُ devient نَائِب الْفَاعِل au nominatif."
             }
@@ -162,8 +162,8 @@
             }
           },
           "both": {
-            "arabicPrompt": "فَتَحَ الْوَلَدُ الْبَابَ",
-            "audioText": "فَتَحَ الْوَلَدُ الْبَابَ",
+            "arabicPrompt": "فَتَحَ الرَّجُلُ الْبَابَ",
+            "audioText": "فَتَحَ الرَّجُلُ الْبَابَ",
             "options": [
               {
                 "label": "فُتِحَ الْبَابُ",
@@ -174,11 +174,11 @@
                 "correct": false
               },
               {
-                "label": "فُتِحَ الْوَلَدُ",
+                "label": "فُتِحَ الرَّجُلُ",
                 "correct": false
               }
             ],
-            "explanation": "فَتَحَ → فُتِحَ, the doer الْوَلَدُ drops out, and الْبَابَ becomes الْبَابُ — نَائِب الْفَاعِل.",
+            "explanation": "فَتَحَ → فُتِحَ, the doer الرَّجُلُ drops out, and الْبَابَ becomes الْبَابُ — نَائِب الْفَاعِل.",
             "fr": {
               "explanation": "فَتَحَ → فُتِحَ, l'auteur الْوَلَدُ disparaît, et الْبَابَ devient الْبَابُ — نَائِب الْفَاعِل."
             }
