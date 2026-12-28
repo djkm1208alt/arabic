@@ -12,7 +12,7 @@
       "title": "Two of the five accusative \"objects\"",
       "body": [
         "مَفْعُول بِهِ (b1-u7) is the most common of a family of five accusative \"object\" roles. This lesson covers two more.",
-        "مَفْعُول فِيهِ names WHEN or WHERE something happened, with no preposition written but \"فِي\" implied: سَافَرْتُ صَبَاحًا (\"I traveled in the morning\") — صَبَاحًا is accusative even with no فِي in the sentence. دَرَسَ الطَّالِبُ لَيْلًا (\"the student studied at night\") follows the same pattern.",
+        "مَفْعُول فِيهِ names WHEN or WHERE something happened, with no preposition written but \"فِي\" implied: سَافَرْتُ صَبَاحًا (\"I traveled in the morning\") — صَبَاحًا is accusative even with no فِي in the sentence. عَمِلَ الْمُهَنْدِسُ لَيْلًا (\"the engineer worked at night\") follows the same pattern.",
         "مَفْعُول مَعَهُ names someone or something that came along with an action without doing it themselves, after a وَ that means \"along with\" (وَاو الْمَعِيَّة), not the plain \"and\": سَافَرْتُ وَصَدِيقًا (\"I traveled along with a friend\") — the friend didn't travel on his own; he came along. جَلَسَ الرَّجُلُ وَابْنَهُ (\"the man sat along with his son\") shows the accusative even on a noun with an attached pronoun (اِبْنَهُ, not اِبْنُهُ)."
       ],
       "previewSymbols": ["صَبَاحًا / لَيْلًا", "وَصَدِيقًا"],
@@ -40,11 +40,11 @@
     {
       "type": "practice-choice",
       "title": "مَفْعُول فِيهِ — same pattern, different time word",
-      "arabicPrompt": "دَرَسَ الطَّالِبُ لَيْلًا",
-      "audioText": "دَرَسَ الطَّالِبُ لَيْلًا",
+      "arabicPrompt": "عَمِلَ الْمُهَنْدِسُ لَيْلًا",
+      "audioText": "عَمِلَ الْمُهَنْدِسُ لَيْلًا",
       "prompt": "What role does لَيْلًا play?",
       "options": [
-        { "label": "مَفْعُول فِيهِ — names when الطَّالِبُ studied", "correct": true },
+        { "label": "مَفْعُول فِيهِ — names when الْمُهَنْدِسُ worked", "correct": true },
         { "label": "فَاعِل — a second doer of the verb", "correct": false },
         { "label": "مُضَاف إِلَيْهِ — a possessor", "correct": false }
       ],
@@ -99,8 +99,8 @@
       "exercise": {
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-maful-fihi-laylan", "objectIds": ["txt:gram-maful-fihi-laylan"],
         "prompt": "What role AND case does the marked word have?",
-        "sentenceHtml": "دَرَسَ الطَّالِبُ <mark class=\"label-target\">لَيْلًا</mark>",
-        "audioText": "دَرَسَ الطَّالِبُ لَيْلًا",
+        "sentenceHtml": "عَمِلَ الْمُهَنْدِسُ <mark class=\"label-target\">لَيْلًا</mark>",
+        "audioText": "عَمِلَ الْمُهَنْدِسُ لَيْلًا",
         "options": [
           { "key": "mafulfihi+nasb", "ar": "مَفْعُول فِيهِ — مَنْصُوب", "en": "time/place adverb (mafʿūl fīh), accusative (naṣb)" },
           { "key": "hal+nasb", "ar": "حَال — مَنْصُوب", "en": "state (ḥāl), accusative (naṣb)" },

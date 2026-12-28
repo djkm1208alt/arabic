@@ -12,8 +12,8 @@
       "title": "التَّوَابِع — words that follow, not lead",
       "body": [
         "A تَابِع (\"follower\") copies some or all of a preceding noun's grammar instead of carrying independent case of its own. Four exist; this lesson covers the first two.",
-        "النَّعْت is an adjective that fully agrees with its noun (الْمَنْعُوت) — definiteness, gender, number, AND case, all four: الْبَيْتُ الْكَبِيرُ جَمِيلٌ (\"the big house is beautiful\") — الْكَبِيرُ matches الْبَيْتُ on every count. رَأَيْتُ الرَّجُلَ الطَّوِيلَ (\"I saw the tall man\") shows the same agreement in the accusative.",
-        "عَطْف النَّسَق joins two SEPARATE nouns with a conjunction (وَ, أَوْ, and others) and forces the second (الْمَعْطُوف) to take the same case as the first (الْمَعْطُوف عَلَيْه) — even though neither describes the other: الْأَبُ وَالْأُمُّ سَعِيدَانِ (\"the father and the mother are happy\"); قَرَأْتُ الْكِتَابَ وَالدَّرْسَ (\"I read the book and the lesson\")."
+        "النَّعْت is an adjective that fully agrees with its noun (الْمَنْعُوت) — definiteness, gender, number, AND case, all four: الْمَكْتَبُ الْكَبِيرُ جَمِيلٌ (\"the big office is beautiful\") — الْكَبِيرُ matches الْمَكْتَبُ on every count. رَأَيْتُ الرَّجُلَ الطَّوِيلَ (\"I saw the tall man\") shows the same agreement in the accusative.",
+        "عَطْف النَّسَق joins two SEPARATE nouns with a conjunction (وَ, أَوْ, and others) and forces the second (الْمَعْطُوف) to take the same case as the first (الْمَعْطُوف عَلَيْه) — even though neither describes the other: الْأَبُ وَالْأُمُّ سَعِيدَانِ (\"the father and the mother are happy\"); قَرَأْتُ التَّقْرِيرَ وَالْعَقْدَ (\"I read the report and the contract\")."
       ],
       "previewSymbols": ["النَّعْت", "عَطْف النَّسَق"],
       "previewAudio": true
@@ -27,9 +27,9 @@
     {
       "type": "practice-choice",
       "title": "النَّعْت — full agreement",
-      "arabicPrompt": "الْبَيْتُ الْكَبِيرُ جَمِيلٌ",
-      "audioText": "الْبَيْتُ الْكَبِيرُ جَمِيلٌ",
-      "prompt": "الْكَبِيرُ agrees with الْبَيْتُ in four ways. Which of these is NOT one of them?",
+      "arabicPrompt": "الْمَكْتَبُ الْكَبِيرُ جَمِيلٌ",
+      "audioText": "الْمَكْتَبُ الْكَبِيرُ جَمِيلٌ",
+      "prompt": "الْكَبِيرُ agrees with الْمَكْتَبُ in four ways. Which of these is NOT one of them?",
       "options": [
         { "label": "Person (1st/2nd/3rd) — nouns don't have this at all", "correct": true },
         { "label": "Definiteness — both take الـ", "correct": false },
@@ -66,15 +66,15 @@
     {
       "type": "practice-choice",
       "title": "عَطْف النَّسَق works on any case",
-      "arabicPrompt": "قَرَأْتُ الْكِتَابَ وَالدَّرْسَ",
-      "audioText": "قَرَأْتُ الْكِتَابَ وَالدَّرْسَ",
-      "prompt": "Why is الدَّرْسَ accusative here?",
+      "arabicPrompt": "قَرَأْتُ التَّقْرِيرَ وَالْعَقْدَ",
+      "audioText": "قَرَأْتُ التَّقْرِيرَ وَالْعَقْدَ",
+      "prompt": "Why is الْعَقْدَ accusative here?",
       "options": [
-        { "label": "It's الْمَعْطُوف — conjoined by وَ to الْكِتَابَ, so it copies الْكِتَابَ's accusative case", "correct": true },
-        { "label": "It's النَّعْت, describing الْكِتَابَ", "correct": false },
-        { "label": "الدَّرْسَ is always accusative, in any sentence", "correct": false }
+        { "label": "It's الْمَعْطُوف — conjoined by وَ to التَّقْرِيرَ, so it copies التَّقْرِيرَ's accusative case", "correct": true },
+        { "label": "It's النَّعْت, describing التَّقْرِيرَ", "correct": false },
+        { "label": "الْعَقْدَ is always accusative, in any sentence", "correct": false }
       ],
-      "explanation": "عَطْف النَّسَق isn't limited to رَفْع — the conjoined noun copies WHATEVER case the first noun has. Here الْكِتَابَ is نَصْب (مَفْعُول بِهِ), so الدَّرْسَ is نَصْب too."
+      "explanation": "عَطْف النَّسَق isn't limited to رَفْع — the conjoined noun copies WHATEVER case the first noun has. Here التَّقْرِيرَ is نَصْب (مَفْعُول بِهِ), so الْعَقْدَ is نَصْب too."
     },
     {
       "type": "exercise",
@@ -82,8 +82,8 @@
       "exercise": {
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-naat-big-house", "objectIds": ["txt:gram-naat-big-house"],
         "prompt": "What role AND case does the marked word have?",
-        "sentenceHtml": "الْبَيْتُ <mark class=\"label-target\">الْكَبِيرُ</mark> جَمِيلٌ",
-        "audioText": "الْبَيْتُ الْكَبِيرُ جَمِيلٌ",
+        "sentenceHtml": "الْمَكْتَبُ <mark class=\"label-target\">الْكَبِيرُ</mark> جَمِيلٌ",
+        "audioText": "الْمَكْتَبُ الْكَبِيرُ جَمِيلٌ",
         "options": [
           { "key": "naat+raf", "ar": "نَعْت — مَرْفُوع", "en": "adjective (naʿt), nominative (rafʿ)" },
           { "key": "khabar+raf", "ar": "خَبَر — مَرْفُوع", "en": "predicate (khabar), nominative (rafʿ)" },
@@ -133,8 +133,8 @@
       "exercise": {
         "kind": "label", "skill": "grammar", "objectId": "txt:gram-atf-book-lesson", "objectIds": ["txt:gram-atf-book-lesson"],
         "prompt": "What role AND case does the marked word have?",
-        "sentenceHtml": "قَرَأْتُ الْكِتَابَ وَ<mark class=\"label-target\">الدَّرْسَ</mark>",
-        "audioText": "قَرَأْتُ الْكِتَابَ وَالدَّرْسَ",
+        "sentenceHtml": "قَرَأْتُ التَّقْرِيرَ وَ<mark class=\"label-target\">الْعَقْدَ</mark>",
+        "audioText": "قَرَأْتُ التَّقْرِيرَ وَالْعَقْدَ",
         "options": [
           { "key": "matuf+nasb", "ar": "مَعْطُوف — مَنْصُوب", "en": "conjoined noun (maʿṭūf), accusative (naṣb)" },
           { "key": "naat+nasb", "ar": "نَعْت — مَنْصُوب", "en": "adjective (naʿt), accusative (naṣb)" },
