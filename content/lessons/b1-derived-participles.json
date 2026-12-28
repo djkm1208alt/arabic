@@ -122,9 +122,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ",
-          "translit": "al-muʿallimu yuʿallimu ṭ-ṭullāba",
-          "english": "The teacher teaches the students. (مُعَلِّم next to its verb, يُعَلِّمُ)",
+          "arabic": "الْمُعَلِّمُ يُعَلِّمُ الْعَرَبِيَّةَ",
+          "translit": "al-muʿallimu yuʿallimu l-ʿarabiyyata",
+          "english": "The teacher teaches Arabic. (مُعَلِّم next to its verb, يُعَلِّمُ)",
           "emphasisTag": "both"
         },
         {
@@ -199,9 +199,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "الطَّالِبُ مُتْعَبٌ بَعْدَ الِامْتِحَانِ",
-          "translit": "aṭ-ṭālibu mutʿabun baʿda l-imtiḥāni",
-          "english": "The student is tired after the exam. (مُتْعَب, of أَتْعَبَ, Form IV)",
+          "arabic": "أَخِي مُتْعَبٌ بَعْدَ الْعَمَلِ",
+          "translit": "akhī mutʿabun baʿda l-ʿamali",
+          "english": "My brother is tired after work. (مُتْعَب, of أَتْعَبَ, Form IV)",
           "emphasisTag": "both"
         },
         {
@@ -311,7 +311,7 @@
             "audioText": "كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ"
           },
           "both": {
-            "arabicPrompt": "الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ",
+            "arabicPrompt": "الْمُعَلِّمُ يُعَلِّمُ الْعَرَبِيَّةَ",
             "prompt": "Which word is the active participle, the doer?",
             "options": [
               {
@@ -323,7 +323,7 @@
                 "correct": false
               },
               {
-                "label": "الطُّلَّابَ",
+                "label": "الْعَرَبِيَّةَ",
                 "correct": false
               }
             ],
@@ -332,7 +332,7 @@
               "prompt": "Quel mot est le participe actif, celui qui fait l'action ?",
               "explanation": "الْمُعَلِّم est le participe : مُـ à la place du يُـ du verbe, avec une kasra avant la dernière lettre de la racine. يُعَلِّمُ est le verbe d'où il vient, « il enseigne »."
             },
-            "audioText": "الْمُعَلِّمُ يُعَلِّمُ الطُّلَّابَ"
+            "audioText": "الْمُعَلِّمُ يُعَلِّمُ الْعَرَبِيَّةَ"
           }
         }
       }
