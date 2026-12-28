@@ -13140,16 +13140,16 @@
     "source": "m20",
     "concept": "parts-of-speech",
     "emphasisTag": "both",
-    "vowelled": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
-    "translit": "dhahaba ṭ-ṭālibu ilā l-madrasati",
-    "en": "The student went to school.",
+    "vowelled": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
+    "translit": "dhahaba ṭ-ṭabību ilā l-mustashfā",
+    "en": "The doctor went to the hospital.",
     "parse": [
       {
-        "word": "الطَّالِبُ",
+        "word": "الطَّبِيبُ",
         "role": "fail"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. ذَهَبَ is a verb, الطَّالِبُ and الْمَدْرَسَةِ are nouns, إِلَى is a particle.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. ذَهَبَ is a verb, الطَّبِيبُ and الْمُسْتَشْفَى are nouns, إِلَى is a particle. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13166,20 +13166,20 @@
     "source": "m20",
     "concept": "parts-of-speech",
     "emphasisTag": "both",
-    "vowelled": "هُوَ فِي الْبَيْتِ",
-    "translit": "huwa fī l-bayti",
-    "en": "He is at home.",
+    "vowelled": "هُوَ فِي الْعَمَلِ",
+    "translit": "huwa fī l-ʿamali",
+    "en": "He is at work.",
     "parse": [
       {
         "word": "هُوَ",
         "role": "mubtada"
       },
       {
-        "word": "فِي الْبَيْتِ",
+        "word": "فِي الْعَمَلِ",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هُوَ is a noun (a pronoun), فِي a particle.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هُوَ is a noun (a pronoun), فِي a particle. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13196,20 +13196,20 @@
     "source": "m20",
     "concept": "parts-of-speech",
     "emphasisTag": "general",
-    "vowelled": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
-    "translit": "hādhā l-kitābu lladhī qaraʾtuhu",
-    "en": "This is the book I read.",
+    "vowelled": "هَذَا الْعَقْدُ الَّذِي قَرَأْتُهُ",
+    "translit": "hādhā l-ʿaqdu lladhī qaraʾtuhu",
+    "en": "This is the contract I read.",
     "parse": [
       {
         "word": "هَذَا",
         "role": "mubtada"
       },
       {
-        "word": "الْكِتَابُ",
+        "word": "الْعَقْدُ",
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هَذَا and الَّذِي are nouns; قَرَأْتُهُ is a verb.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. هَذَا and الَّذِي are nouns; قَرَأْتُهُ is a verb. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13226,20 +13226,20 @@
     "source": "m20",
     "concept": "parts-of-speech",
     "emphasisTag": "both",
-    "vowelled": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
-    "translit": "sa-yaktubu l-waladu d-darsa",
-    "en": "The boy will write the lesson.",
+    "vowelled": "سَيَشْرَبُ الْمَرِيضُ الدَّوَاءَ",
+    "translit": "sa-yashrabu l-marīḍu d-dawāʾa",
+    "en": "The patient will take the medicine.",
     "parse": [
       {
-        "word": "الْوَلَدُ",
+        "word": "الْمَرِيضُ",
         "role": "fail"
       },
       {
-        "word": "الدَّرْسَ",
+        "word": "الدَّوَاءَ",
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. سَـ, \"will\", is a sign of the verb.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. سَـ, \"will\", is a sign of the verb. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13632,20 +13632,20 @@
     "source": "m20",
     "concept": "kana-inna-roles",
     "emphasisTag": "general",
-    "vowelled": "إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً",
-    "translit": "inna fī l-madrasati maktabatan",
-    "en": "The school truly has a library.",
+    "vowelled": "إِنَّ فِي الْفُنْدُقِ مَطْعَمًا",
+    "translit": "inna fī l-funduqi maṭʿaman",
+    "en": "The hotel truly has a restaurant.",
     "parse": [
       {
-        "word": "مَكْتَبَةً",
+        "word": "مَطْعَمًا",
         "role": "isminna"
       },
       {
-        "word": "فِي الْمَدْرَسَةِ",
+        "word": "فِي الْفُنْدُقِ",
         "role": "khabarinna"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate of إِنَّ, a phrase, comes first, and its subject مَكْتَبَةً waits.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate of إِنَّ, a phrase, comes first, and its subject مَطْعَمًا waits. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13662,20 +13662,20 @@
     "source": "m20",
     "concept": "kana-inna-roles",
     "emphasisTag": "general",
-    "vowelled": "كَانَ الْوَلَدُ سَعِيدًا",
-    "translit": "kāna l-waladu saʿīdan",
-    "en": "The boy was happy.",
+    "vowelled": "كَانَ الْمُسَافِرُ مُتْعَبًا",
+    "translit": "kāna l-musāfiru mutʿaban",
+    "en": "The traveller was tired.",
     "parse": [
       {
-        "word": "الْوَلَدُ",
+        "word": "الْمُسَافِرُ",
         "role": "ismkana"
       },
       {
-        "word": "سَعِيدًا",
+        "word": "مُتْعَبًا",
         "role": "khabarkana"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. الْوَلَدُ comes after a verb but is not its doer: it is the subject of كَانَ.",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. الْمُسَافِرُ comes after a verb but is not its doer: it is the subject of كَانَ. Rewritten in M28-B17 phase 10 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",

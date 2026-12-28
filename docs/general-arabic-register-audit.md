@@ -130,7 +130,7 @@ The new nouns take the same endings as the old ones. الزُّمَلَاءُ is
 | A0 | 22 | 0.0% | 0.0% | 77.3% | 0 |
 | A1 | 137 | **0.0%** | 0.0% | 60.6% | 0 |
 | A2 | 148 | **6.1%** | 0.0% | 43.2% | 0 |
-| B1 | 1433 | **3.5%** | 0.3% | 51.9% | 0 |
+| B1 | 1431 | **1.7%** | 0.0% | 51.9% | 0 |
 | B2 | 930 | **4.2%** | 0.2% | 45.8% | 0 |
 
 Domain coverage changed as follows:
@@ -146,6 +146,7 @@ Domain coverage changed as follows:
 - B1, after phase 7's `b1-u3`, went from 225 to 233 in work, from 103 to 106 in travel and from 65 to 67 in civic; its childish share stays at 0.3%.
 - B2, after phase 8, went from 136 to 162 in work and from 129 to 131 in health; its childish share fell from 0.5% to 0.2%. It has 931 unique sentences, not 934: the lint counts unique sentences, and three rewritten ones now match sentences that were already there.
 - B2, after phase 9, went from 131 to 155 in health, from 24 to 31 in tech and from 73 to 76 in services. It has 930 unique sentences, not 931: the position drill and the summary drill now share أَرَى أَنَّ الْعِيَادَةَ مُفِيدَةٌ لِلْحَيِّ.
+- B1, after phase 10, went from 233 to 250 in work, from 83 to 90 in health and from 90 to 94 in tech; its childish share fell from 0.3% to 0.0%. It has 1431 unique sentences, not 1433: two rewritten sentences now match sentences that were already there.
 
 A0's "no domain" share is high because A0 teaches sounds and first words, not situations (policy §4).
 
@@ -165,7 +166,7 @@ Warnings left at A1: كَبِير is in 6.6% and جَدِيد in 9.5% of sentenc
 | b1-u4 Unvowelled Reading | 34% | 1% (phase 5) | b2-u4 Reading the News | **43%** | 6% (phase 3) |
 | b1-u5 Standard Speech | 24% | 1% (phase 7) | b2-u5 Broadcast | 25% | 1% (phase 6) |
 | b1-u6 Connected Writing | **41%** | 1% (phase 4) | b2-u6 Argumentative Writing | 37% | 11% (phase 9) |
-| b1-u7 Grammatical Roles | **54%** | 16% | | | |
+| b1-u7 Grammatical Roles | **54%** | 1% (phase 10) | | | |
 
 Some units moved without being rewritten (b2-u1, b2-u2). They quote the rewritten anchors and grammar texts.
 
@@ -182,9 +183,9 @@ The order is by how much a unit's sentences are reused and how far they are over
 | **7** (`b1-u1` ✅, `b1-u5` ✅, `b1-u3` ✅) | `b1-u5` Standard Speech, `b1-u1` Derived Forms, `b1-u3` Verbal Nouns | 18–24%. Spread thinly over many lessons. | b1-listening-connected 69% (also 31% childish), b1-derived-forms-vii 67% (also 42% childish), b1-derived-forms-vi 63%, b1-verbal-nouns-reading 56% | Derived-form examples move to adult verbs: تَعَاوَنَ الزُّمَلَاءُ, اِنْقَطَعَ الْإِنْتِرْنِتُ, اِسْتَأْجَرَ شَقَّةً. Each form's pattern stays. **`b1-u1` done**, merged via PR #142 (2026-12-28, main e149f32): the school, homework, pen and boy examples became a brother who teaches Arabic, colleagues who help and cooperate at work, a doctor telling a patient the news, Arabic learned at university, news exchanged between friends, a phone that broke, employees leaving after work, a doctor who bought a car, a friend met in front of the station, the news listened to, and a father up at dawn. Every form's pattern and verb, case-ending class, cloze word count, answer key, objective and the Quranic track are kept. The ع-ل-م family in `b1-derived-forms-root-families` (عِلْم, عَلَّمَ, تَعَلَّمَ, مُعَلِّم) stays: that family is the target, like `a2-u3`'s ك-ت-ب. `b1-u1` went from 25% to 2% by the lint's unit count, and B1 from 10.5% to 8.2% (childish 1.0% → 0.6%); the ratchet is lowered to 8.2% / 0.7%. It also fixes a `gr:fail-maful` pitfall that M28-B17 left half-changed. **`b1-u5` done**, merged via PR #143 (2026-12-28, main 79f0935): going to school became going to work; the library became an office, a station, a hospital or a pharmacy; the book became a message or a car. The article drills now hear the l in ذَهَبَ الْمُهَنْدِسُ and فِي الْفُنْدُقِ (a moon letter each, so the l is still heard), and the possessives are سَيَّارَتُهُمْ, رِسَالَتَهَا and مَكْتَبُنَا. The interview is a journalist with a new employee (مَاذَا تَعْمَلُ؟ — أَعْمَلُ مُهَنْدِسًا), and the report is أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ; the dictation keeps its four words. Every answer key, option count, word count, objective, text id and the Quranic/mosque track are kept; the one graded change is the "in a hotel" match pair, which now grades فُنْدُق (`lex:pla-09`) instead of بَيْت. The عَالِم / مُعَلِّم contrast in `b1-dual-listening` stays, since the ع-ل-م family is its point. `b1-u5` went from 23% to under 1%, and B1 from 8.2% to 4.9% (childish 0.6% → 0.3%); the ratchet is lowered to 4.9% / 0.3%. **`b1-u3` done**, merged via PR #144 (2026-12-28, main 27b6c55): the students, school, exam and house became colleagues going to work, a trip, a street and a brother tired after work. In the reading, the library text is now a traveller at a hotel whose reception desk is closed, the mosque lesson is given by the imam, and the new student is a new employee at a company. The maṣdar example اِمْتِحَان became اِجْتِمَاع (meeting). The unit's own targets stay: the مُعَلِّم / مُعَلَّم / تَعْلِيم kasra–fatḥa contrast, the مَكْتَب / مَكْتُوب / مَكْتَبَة look-alikes and طَالِب as "one who seeks", which leave `b1-u3` a 7% floor. Every answer key, option count, word and tile count, objective, text id and the Quranic track are kept; the participle drills now pair the participle with words that are not participles (الْعَرَبِيَّةَ, أَخِي), so each keeps one right option. `b1-u3` went from 19% to 7%, and B1 from 4.9% to 3.5% (childish 0.3%); the ratchet is lowered to 3.5% / 0.3%. Phase 7 is complete. |
 | **8** ✅ | `b2-u1` Case System, `b2-u2`, `b2-u3` | Already 9–18%. A polish to the 10% cap. | b2-case-system-second-look 50%, b2-naat-atf-nasaq 41%, b2-dual-passive 25% (also 25% childish) | The case-ending tables stay. The example nouns change. **Done**, merged via PR #145 (2026-12-28, main 747e023): the five nouns now go with a manager (أَخُو الْمُدِيرِ طَبِيبٌ, رَأَيْتُ أَبَا الْمُدِيرِ, مَكْتَبُ أَخِي الْمُدِيرِ جَدِيدٌ), and the diptote is مَشْرُوعُ أَصْدِقَاءَ / مَشْرُوعُ الْأَصْدِقَاءِ. The ḥāl, ẓarf and mafʿūl muṭlaq examples are an employee who came sad, an engineer who worked at night and a doctor who did important work. The naʿt example is الْمَكْتَبُ الْكَبِيرُ, the A1 phrase that `gr:naat` points back to, and the ʿaṭf example is قَرَأْتُ التَّقْرِيرَ وَالْعَقْدَ. The mood examples go to work, the passive's doers are a manager and a man (not a boy), and the weak-verb examples are a key, a walk to work and a doctor who says اِجْلِسْ. Each text's word-by-word gloss and parse follow the new nouns. Every case ending, role, answer key, option and word count, objective, text id and the Quranic track are kept. `b2-u1`, `b2-u2` and `b2-u3` went to 0%, and B2 from 11.8% to 7.9% (childish 0.5% → 0.2%); the ratchet is lowered to 7.9% / 0.2%. |
 | **9** ✅ | `b2-u6` Argumentative Writing | 26% by the lint's unit count, the last B2 unit after phase 8. | b2-argument-summary-revise 44%, b2-argument-paragraph 43%, b2-argument-other-side 31%, b2-argument-position 30%, b2-argument-checkpoint 22% | **Done**, merged via PR #146 (2026-12-28, main 9e655b9): the city library is now the city clinic, and the incidental school, student, teacher and book lines changed. The paper-book debate and "the office is close to home" stay (decisions 1 and 3 below). `b2-u6` went from 26% to 11%, and B2 from 7.9% to 4.2%. The ratchet is lowered to 4.2% / 0.2%, and B2 is marked `rewritten: true`. |
-| **10** (planned) | `b1-u7` Grammatical Roles | 16.5% by the lint's unit count, the last unit above the cap after phase 9. Phase 2b rewrote its anchors, but not its single questions or its unit's own example sentences. | b1-roles-unit-test 34.5%, b1-parts-of-speech 33.3%, b1-roles-checkpoint 23.5%, b1-roles-kana-inna 12.5% (and 12.5% childish), b1-fail-maful 8.3% | Six role example sentences and the single questions move to adult situations, every word keeping its kind and its role. Two stale الطُّلَّابُ mentions are fixed (decision 3 below). |
+| **10** ✅ | `b1-u7` Grammatical Roles | 16.5% by the lint's unit count, the last unit above the cap after phase 9. Phase 2b rewrote its anchors, but not its single questions or its unit's own example sentences. | b1-roles-unit-test 34.5%, b1-parts-of-speech 33.3%, b1-roles-checkpoint 23.5%, b1-roles-kana-inna 12.5% (and 12.5% childish), b1-fail-maful 8.3% | Six role example sentences and the single questions move to adult situations, every word keeping its kind and its role. Two stale الطُّلَّابُ mentions are fixed (decision 3 below). **Done** (2026-12-28): `b1-u7` went from 16.5% to 1%, and B1 from 3.5% to 1.7%, with its childish share from 0.3% to 0.0%. The ratchet is lowered to 1.7% / 0.0%. |
 
-After phase 6, B1 is at 10.5% and B2 at 11.8%. After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`. One gap: `b2-u6` Argumentative Writing (24% above, 26% by the lint's unit count) is in no phase yet, and B2 cannot reach the cap without it. **After phase 8** (2026-12-28), B1 is at 3.5% and B2 at 7.9%: both are under the cap, B2 even with `b2-u6` left as it is. The ratchets sit at those measured shares, not at the cap, because a ratchet is never raised. B1 is marked `rewritten: true`; B2 stayed `rewritten: false` until `b2-u6` was done. **After phase 9** (2026-12-28), B2 is at 4.2% and is marked `rewritten: true`. With it every audit phase is done. Two units stay above 10%: `b2-u6` (11%, the paper-book debate, kept on purpose) and `b1-u7` (16%: mostly the single questions in §6, which no phase took, and two الْوَلَد lines in `b1-roles-kana-inna`). Phase 10, below, plans `b1-u7`.
+After phase 6, B1 is at 10.5% and B2 at 11.8%. After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`. One gap: `b2-u6` Argumentative Writing (24% above, 26% by the lint's unit count) is in no phase yet, and B2 cannot reach the cap without it. **After phase 8** (2026-12-28), B1 is at 3.5% and B2 at 7.9%: both are under the cap, B2 even with `b2-u6` left as it is. The ratchets sit at those measured shares, not at the cap, because a ratchet is never raised. B1 is marked `rewritten: true`; B2 stayed `rewritten: false` until `b2-u6` was done. **After phase 9** (2026-12-28), B2 is at 4.2% and is marked `rewritten: true`. With it every audit phase is done. Two units stay above 10%: `b2-u6` (11%, the paper-book debate, kept on purpose) and `b1-u7` (16%: mostly the single questions in §6, which no phase took, and two الْوَلَد lines in `b1-roles-kana-inna`). **After phase 10** (2026-12-28), B1 is at 1.7%, its childish share at 0.0%, and `b1-u7` at 1%. Only `b2-u6` (11%, the paper-book debate, kept on purpose) stays above 10%.
 
 ### Phase 9: `b2-u6` Argumentative Writing
 
@@ -231,13 +232,13 @@ Per lesson, what is left is the debate and "close to home":
 - `lex:lnk-08`'s جَزَاكَ اللَّهُ خَيْرًا عَلَى الْكِتَابِ, which phase 4 left for the Quranic build variant;
 - `b2-u4`'s library headline.
 
-### Phase 10 plan: `b1-u7` Grammatical Roles
+### Phase 10: `b1-u7` Grammatical Roles
 
-`b1-u7` is at 16.5%: 19 of its 115 unique sentences. It has three childish lines, all الْوَلَد: 2.6% of the unit, and three of B1's four. Phase 2b rewrote the anchor sentences that later units quote (the الزُّمَلَاءُ, الرَّجُلُ and الْمُوَظَّفُ sentences). What is left comes from three places:
+Before phase 10, `b1-u7` was at 16.5%: 19 of its 115 unique sentences. It had three childish lines by the unit count, all الْوَلَد: 2.6% of the unit. Phase 2b rewrote the anchor sentences that later units quote (the الزُّمَلَاءُ, الرَّجُلُ and الْمُوَظَّفُ sentences). What was left came from three places:
 
 1. **Six example sentences of the unit's own** (`txt:role-*`). Each is labelled word by word (noun, verb or particle, then its role), so a rewrite keeps every word's kind and role, and the `parse` entries follow it. Three are on both tracks.
 
-   | Text | Now | Proposed | Words, kinds and roles |
+   | Text | Before | After | Words, kinds and roles |
    |---|---|---|---|
    | `txt:role-student-went-school` | ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ | ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى, "The doctor went to the hospital." | verb, doer, particle, noun |
    | `txt:role-he-at-home` | هُوَ فِي الْبَيْتِ | هُوَ فِي الْعَمَلِ, "He is at work." (decision 1) | pronoun subject, phrase predicate |
@@ -251,7 +252,7 @@ Per lesson, what is left is the debate and "close to home":
 2. **Single questions in the checkpoint, the unit test and the parts-of-speech review** (§6). Each keeps its kind of word and its answer:
    - قَلَمُ الطَّالِبِ becomes هَاتِفُ الْمُوَظَّفِ;
    - كِتَابُ الْمُعَلِّمِ، الْكِتَابُ الْجَدِيدُ، فِي الْكِتَابِ becomes مَكْتَبُ الطَّبِيبِ، الْمَكْتَبُ الْجَدِيدُ، فِي الْمَكْتَبِ;
-   - إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ becomes إِنَّ الطَّبِيبَ فِي الْمُسْتَشْفَى;
+   - إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ becomes إِنَّ الْمُهَنْدِسَ فِي الشَّرِكَةِ. The plan had إِنَّ الطَّبِيبَ فِي الْمُسْتَشْفَى, but the lint already warns that the frame الطَّبِيبُ فِي الْمُسْتَشْفَى is used in six B1 sentences;
    - قَلَمُ الْمُعَلِّمِ جَدِيدٌ becomes هَاتِفُ الطَّبِيبِ جَدِيدٌ;
    - the مُعْرَب question's الطَّالِبُ becomes الْمُوَظَّفُ.
 
@@ -261,16 +262,24 @@ Per lesson, what is left is the debate and "close to home":
    - `gr:mabni-murab`: الْكِتَابُ, الْكِتَابَ, الْكِتَابِ become الْمُوَظَّفُ, الْمُوَظَّفَ, الْمُوَظَّفِ;
    - `gr:mubtada-khabar`: الطَّالِبُ سَعِيدٌ becomes الطَّبِيبُ مَشْغُولٌ, which the lesson body already uses.
 
-**Decisions** (the recommendation is marked):
+**Decisions.** The user chose the recommendations (2026-12-28).
 
-| # | Question | Recommended | Alternative |
+| # | Question | Chosen | Not chosen |
 |---|---|---|---|
 | 1 | هُوَ فِي الْبَيْتِ | **Change it** to هُوَ فِي الْعَمَلِ, "He is at work". Phase 9 kept "close to home" because the walk-to-work argument needs a home and the course has no other word for it. Here any place will do, and "at work" keeps the shape: a pronoun, then a phrase. | Keep it, as phase 9 kept "close to home": بَيْت here is an adult's home. |
 | 2 | The six texts and the single questions | **Rewrite them** as listed above. They spread over health, work, travel and services, so the unit does not lean further on the office: it already has فِي الْمَكْتَبِ رَجُلٌ, الْمُوَظَّفُ يَكْتُبُ الرِّسَالَةَ and فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ. | — |
 | 3 | Two stale mentions of الطُّلَّابُ | **Fix them.** Phase 2b changed the sentence to الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ, but some of the words around it still name the old one. In the unit test, q5's options and explanation and q11's question, option and explanation still name الطُّلَّابُ, and q5's third option is الدَّرْسَ. `gr:fail-maful` says "in الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ, الطُّلَّابُ is the subject". The fix uses الزُّمَلَاءُ, with الرِّسَالَةَ as q5's third option. This is a correction, so it needs no choice. | — |
 | 4 | The ratchet | **Lower B1 to its measured share.** B1 stays `rewritten: true`. | — |
 
-**Expected result.** These are estimates from the line counts above; the build measures them. `b1-u7` goes from 16.5% to about 1%. The one line left is `b1-fail-maful`'s pointer to دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا in `b1-u6`. B1 goes from 3.5% to about 2.3%, and B1's childish share from 0.3% to about 0.1%.
+**Result** (measured by the lint):
+
+| | Before | After |
+|---|---|---|
+| `b1-u7` | 16.5% (19 of 115) | 0.9% (1 of 114) |
+| B1 | 3.5% | **1.7%** |
+| B1 childish share | 0.3% | 0.0% |
+
+The one line left in `b1-u7` is `b1-fail-maful`'s pointer to دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا in `b1-u6`. All four of B1's childish warnings were in this unit (two texts, and a prompt and an explanation in `b1-roles-kana-inna`), and all four are gone. Lint warnings went from 59 to 52.
 
 **Kept:**
 - every answer key and position, option count, word count, objective and text id;
@@ -278,8 +287,6 @@ Per lesson, what is left is the debate and "close to home":
 - `b1-fail-maful`'s pointer to دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا, the plural-verb example phase 4 kept in `b1-u6`;
 - the word-sort pair الْكِتَابُ in `b1-parts-of-speech`, a single word that grades `lex:sch-06` and is not a sentence;
 - the A1–A2 rules `gr:nominal-sentence`, `gr:verbal-sentence`, `gr:kana` and `gr:idafa`, which also quote الْبَيْت or الْوَلَد. They belong to A1–A2, outside this unit.
-
-Phase 10 is one PR, and it also records #146 as merged.
 
 ### Rules for every remaining phase (learned in this batch)
 
@@ -301,5 +308,5 @@ Phase 10 is one PR, and it also records #146 as merged.
 - **The paper-book debate in `b2-u6` and `b2-u4`, and one library headline in `b2-u4`.** They are adult topics (culture and media, civic services) that happen to use the word كِتَاب or مَكْتَبَة. They still count toward the share. Phase 9 (§5, decision 1) kept it. Phase 3 kept the headline اِفْتِتَاحُ مَكْتَبَةٍ جَدِيدَةٍ فِي الْجَامِعَةِ and turned the city-library story into a clinic.
 - **The mosque stories in `b2-u4`'s `both` steps** (the Qur'an competition, the tajwīd circle and its teacher, the Maghrib class article). They are religious-practice content on the shared track, so phase 3 leaves them, like the Quranic track.
 - **The ك-ت-ب root family in `a2-u3`.** That family is the grammar target there (see §4).
-- **Some single questions in `b1-roles-checkpoint` and `b1-roles-unit-test`** (q3, q4, q6, q8, step 6). Each is a stand-alone sentence, internally consistent, not an anchor. Phase 7 did not reach them, and with them `b1-u7` stays at 16%. Phase 10 (§5) plans them.
+- **Some single questions in `b1-roles-checkpoint` and `b1-roles-unit-test`** (q3, q4, q6, q8, step 6). Each is a stand-alone sentence, internally consistent, not an anchor. Phase 7 did not reach them. Phase 10 (§5) rewrote them.
 - **The French `fr` fields.** They are dead data (French was dropped on 2026-12-22). They are not rewritten, and they are not measured.

@@ -35,7 +35,7 @@
       "title": "Three kinds of word",
       "body": [
         "Before it names a word's role, an iʿrāb says what kind of word it is. Arabic has three kinds: the noun (اسْم, ism), the verb (فِعْل, fiʿl) and the particle (حَرْف, ḥarf).",
-        "A noun names a person, a thing, a place or an idea. Its signs: it can take ال or tanwīn (الْكِتَابُ, كِتَابٌ), it can come after a preposition (فِي الْبَيْتِ), and it can be described. Pronouns (هُوَ, أَنَا, إِيَّاكَ), هَذَا, الَّذِي and names are nouns too.",
+        "A noun names a person, a thing, a place or an idea. Its signs: it can take ال or tanwīn (الْمَكْتَبُ, مَكْتَبٌ), it can come after a preposition (فِي الْعَمَلِ), and it can be described. Pronouns (هُوَ, أَنَا, إِيَّاكَ), هَذَا, الَّذِي and names are nouns too.",
         "A verb carries a time: past (كَتَبَ), present (يَكْتُبُ) or a command (اكْتُبْ). Its signs: قَدْ or سَـ before it (سَيَكْتُبُ, \"he will write\"), and endings such as ـتُ and ـوا (كَتَبْتُ, كَتَبُوا).",
         "A particle has its meaning only together with other words: فِي, مِنْ, إِلَى, عَلَى, وَ, فَـ, ثُمَّ, إِنَّ. Some are written joined to the next word, like وَ, فَـ and the بِـ of بِاسْمِ."
       ],
@@ -65,27 +65,27 @@
       },
       "items": [
         {
-          "arabic": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
-          "translit": "dhahaba ṭ-ṭālibu ilā l-madrasati",
-          "english": "The student went to school. (ذَهَبَ is a verb, إِلَى a particle)",
+          "arabic": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
+          "translit": "dhahaba ṭ-ṭabību ilā l-mustashfā",
+          "english": "The doctor went to the hospital. (ذَهَبَ is a verb, إِلَى a particle)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "هُوَ فِي الْبَيْتِ",
-          "translit": "huwa fī l-bayti",
-          "english": "He is at home. (هُوَ, a pronoun, is a noun)",
+          "arabic": "هُوَ فِي الْعَمَلِ",
+          "translit": "huwa fī l-ʿamali",
+          "english": "He is at work. (هُوَ, a pronoun, is a noun)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
-          "translit": "sa-yaktubu l-waladu d-darsa",
-          "english": "The boy will write the lesson. (سَـ, \"will\", marks a verb)",
+          "arabic": "سَيَشْرَبُ الْمَرِيضُ الدَّوَاءَ",
+          "translit": "sa-yashrabu l-marīḍu d-dawāʾa",
+          "english": "The patient will take the medicine. (سَـ, \"will\", marks a verb)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
-          "translit": "hādhā l-kitābu lladhī qaraʾtuhu",
-          "english": "This is the book I read. (هَذَا and الَّذِي are nouns)",
+          "arabic": "هَذَا الْعَقْدُ الَّذِي قَرَأْتُهُ",
+          "translit": "hādhā l-ʿaqdu lladhī qaraʾtuhu",
+          "english": "This is the contract I read. (هَذَا and الَّذِي are nouns)",
           "emphasisTag": "general"
         },
         {
@@ -151,8 +151,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">ذَهَبَ</mark> الطَّالِبُ إِلَى الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "<mark class=\"label-target\">ذَهَبَ</mark> الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
+            "audioText": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
             "options": [
               {
                 "key": "ism",
@@ -209,8 +209,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">ذَهَبَ</mark> الطَّالِبُ إِلَى الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "<mark class=\"label-target\">ذَهَبَ</mark> الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
+            "audioText": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
             "options": [
               {
                 "key": "ism",
@@ -279,8 +279,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> فِي الْبَيْتِ",
-            "audioText": "هُوَ فِي الْبَيْتِ",
+            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> فِي الْعَمَلِ",
+            "audioText": "هُوَ فِي الْعَمَلِ",
             "options": [
               {
                 "key": "ism",
@@ -337,8 +337,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> فِي الْبَيْتِ",
-            "audioText": "هُوَ فِي الْبَيْتِ",
+            "sentenceHtml": "<mark class=\"label-target\">هُوَ</mark> فِي الْعَمَلِ",
+            "audioText": "هُوَ فِي الْعَمَلِ",
             "options": [
               {
                 "key": "ism",
@@ -407,8 +407,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "ذَهَبَ الطَّالِبُ <mark class=\"label-target\">إِلَى</mark> الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "ذَهَبَ الطَّبِيبُ <mark class=\"label-target\">إِلَى</mark> الْمُسْتَشْفَى",
+            "audioText": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
             "options": [
               {
                 "key": "ism",
@@ -465,8 +465,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "ذَهَبَ الطَّالِبُ <mark class=\"label-target\">إِلَى</mark> الْمَدْرَسَةِ",
-            "audioText": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ",
+            "sentenceHtml": "ذَهَبَ الطَّبِيبُ <mark class=\"label-target\">إِلَى</mark> الْمُسْتَشْفَى",
+            "audioText": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى",
             "options": [
               {
                 "key": "ism",
@@ -535,8 +535,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">سَيَكْتُبُ</mark> الْوَلَدُ الدَّرْسَ",
-            "audioText": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
+            "sentenceHtml": "<mark class=\"label-target\">سَيَشْرَبُ</mark> الْمَرِيضُ الدَّوَاءَ",
+            "audioText": "سَيَشْرَبُ الْمَرِيضُ الدَّوَاءَ",
             "options": [
               {
                 "key": "ism",
@@ -593,8 +593,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "<mark class=\"label-target\">سَيَكْتُبُ</mark> الْوَلَدُ الدَّرْسَ",
-            "audioText": "سَيَكْتُبُ الْوَلَدُ الدَّرْسَ",
+            "sentenceHtml": "<mark class=\"label-target\">سَيَشْرَبُ</mark> الْمَرِيضُ الدَّوَاءَ",
+            "audioText": "سَيَشْرَبُ الْمَرِيضُ الدَّوَاءَ",
             "options": [
               {
                 "key": "ism",
@@ -722,8 +722,8 @@
       "title": "A pointing word",
       "_objectId": "lex:pro-04",
       "_skill": "grammar",
-      "arabicPrompt": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
-      "audioText": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
+      "arabicPrompt": "هَذَا الْعَقْدُ الَّذِي قَرَأْتُهُ",
+      "audioText": "هَذَا الْعَقْدُ الَّذِي قَرَأْتُهُ",
       "prompt": "What kind of word is هَذَا?",
       "options": [
         {
@@ -849,8 +849,8 @@
           "audioText": "أَنَا"
         },
         {
-          "arabicPrompt": "قَلَمُ الطَّالِبِ",
-          "prompt": "From the last lesson: what role does الطَّالِبِ play?",
+          "arabicPrompt": "هَاتِفُ الْمُوَظَّفِ",
+          "prompt": "From the last lesson: what role does الْمُوَظَّفِ play?",
           "options": [
             {
               "label": "مُضَاف إِلَيْهِ, the possessor",
@@ -865,14 +865,14 @@
               "correct": false
             }
           ],
-          "explanation": "قَلَمُ الطَّالِبِ, \"the student's pen\", is an iḍāfa, and its second noun is the possessor.",
+          "explanation": "هَاتِفُ الْمُوَظَّفِ, \"the employee's phone\", is an iḍāfa, and its second noun is the possessor.",
           "_objectId": "gr:idafa",
           "_skill": "grammar",
           "fr": {
             "prompt": "Rappel de la leçon précédente : quel rôle joue الطَّالِبِ ?",
             "explanation": "قَلَمُ الطَّالِبِ, « le stylo de l'élève », est une iḍāfa, et son second nom est le complément du nom."
           },
-          "audioText": "قَلَمُ الطَّالِبِ"
+          "audioText": "هَاتِفُ الْمُوَظَّفِ"
         }
       ]
     },
