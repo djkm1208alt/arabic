@@ -71,29 +71,29 @@
               "lex:brd-26"
             ],
             "audioParts": [
-              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "Who is the guest, and what is the interview about?",
             "options": [
               {
-                "label": "A teacher, about the reading lessons",
+                "label": "An engineer, about his work",
                 "correct": false
               },
               {
-                "label": "The director of the new children's library, about the library",
+                "label": "The director of the new museum, about the museum",
                 "correct": true
               },
               {
-                "label": "A child, about the books he reads",
+                "label": "A tourist, about the museums he visits",
                 "correct": false
               }
             ],
-            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ, \"our guest today is the director of the new children's library\". Every question after that is about the library: when it is open, why it opened, how many children come, and whether entry is free."
+            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ, \"our guest today is the director of the new museum\". Every question after that is about the museum: when it is open, why it opened, how many tourists come, and whether entry is free."
           },
           "quranic": {
             "objectIds": [
@@ -129,29 +129,29 @@
               "lex:brd-26"
             ],
             "audioParts": [
-              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-              "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-              "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+              "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+              "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
             "prompt": "Who is the guest, and what is the interview about?",
             "options": [
               {
-                "label": "A teacher, about the reading lessons",
+                "label": "An engineer, about his work",
                 "correct": false
               },
               {
-                "label": "The director of the new children's library, about the library",
+                "label": "The director of the new museum, about the museum",
                 "correct": true
               },
               {
-                "label": "A child, about the books he reads",
+                "label": "A tourist, about the museums he visits",
                 "correct": false
               }
             ],
-            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ, \"our guest today is the director of the new children's library\". Every question after that is about the library: when it is open, why it opened, how many children come, and whether entry is free."
+            "explanation": "ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ, \"our guest today is the director of the new museum\". Every question after that is about the museum: when it is open, why it opened, how many tourists come, and whether entry is free."
           }
         }
       }
@@ -172,17 +172,17 @@
             "objectIds": [
               "lex:prt-21"
             ],
-            "audioText": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-            "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+            "audioText": "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+            "translit": "matā l-mutḥafu maftūḥun? huwa maftūḥun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
             "transcript": true,
             "prompt": "The host asks with مَتَى. What does the answer give?",
             "options": [
               {
-                "label": "A place: close to the school",
+                "label": "A place: close to the station",
                 "correct": false
               },
               {
-                "label": "A reason: because reading matters",
+                "label": "A reason: because there are many residents",
                 "correct": false
               },
               {
@@ -220,17 +220,17 @@
             "objectIds": [
               "lex:prt-21"
             ],
-            "audioText": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-            "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+            "audioText": "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+            "translit": "matā l-mutḥafu maftūḥun? huwa maftūḥun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
             "transcript": true,
             "prompt": "The host asks with مَتَى. What does the answer give?",
             "options": [
               {
-                "label": "A place: close to the school",
+                "label": "A place: close to the station",
                 "correct": false
               },
               {
-                "label": "A reason: because reading matters",
+                "label": "A reason: because there are many residents",
                 "correct": false
               },
               {
@@ -259,25 +259,25 @@
             "objectIds": [
               "lex:prt-17"
             ],
-            "audioText": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-            "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
+            "audioText": "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+            "translit": "li-mādhā mutḥafun jadīdun? li-anna fī l-madīnati sukkānan kathīrīna, wa-l-mutḥafu l-qadīmu baʿīdun, li-dhālika ftataḥati l-baladiyyatu mutḥafan qarīban",
             "transcript": true,
-            "prompt": "Why did the council open a library for children?",
+            "prompt": "Why did the council open a new museum?",
             "options": [
               {
-                "label": "There are many children in the neighbourhood, and the old library is far away",
+                "label": "There are many residents in the city, and the old museum is far away",
                 "correct": true
               },
               {
-                "label": "The old library was closed",
+                "label": "The old museum was closed",
                 "correct": false
               },
               {
-                "label": "The children asked for one",
+                "label": "The residents asked for one",
                 "correct": false
               }
             ],
-            "explanation": "لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a library close by."
+            "explanation": "لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a museum close by."
           },
           "quranic": {
             "objectIds": [
@@ -307,25 +307,25 @@
             "objectIds": [
               "lex:prt-17"
             ],
-            "audioText": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-            "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
+            "audioText": "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+            "translit": "li-mādhā mutḥafun jadīdun? li-anna fī l-madīnati sukkānan kathīrīna, wa-l-mutḥafu l-qadīmu baʿīdun, li-dhālika ftataḥati l-baladiyyatu mutḥafan qarīban",
             "transcript": true,
-            "prompt": "Why did the council open a library for children?",
+            "prompt": "Why did the council open a new museum?",
             "options": [
               {
-                "label": "There are many children in the neighbourhood, and the old library is far away",
+                "label": "There are many residents in the city, and the old museum is far away",
                 "correct": true
               },
               {
-                "label": "The old library was closed",
+                "label": "The old museum was closed",
                 "correct": false
               },
               {
-                "label": "The children asked for one",
+                "label": "The residents asked for one",
                 "correct": false
               }
             ],
-            "explanation": "لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a library close by."
+            "explanation": "لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ: two reasons after لِأَنَّ. Then لِذَلِكَ, \"so\", gives the result: the council opened a museum close by."
           }
         }
       }
@@ -347,26 +347,26 @@
               "lex:brd-27"
             ],
             "audioParts": [
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
-            "prompt": "Why are there more children on Saturday?",
+            "prompt": "Why are there more people on Saturday?",
             "options": [
               {
                 "label": "Because entry is free on Saturday",
                 "correct": false
               },
               {
-                "label": "Because of the reading lessons",
+                "label": "Because of the holiday",
                 "correct": true
               },
               {
-                "label": "Because the school is closed on Saturday",
+                "label": "Because the station is closed on Saturday",
                 "correct": false
               }
             ],
-            "explanation": "وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ: \"on Saturday there are more children, because of the reading lessons\". بِسَبَبِ comes before a noun. Free entry, for all children, is the next answer."
+            "explanation": "وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ: \"on Saturday there are more people, because of the holiday\". بِسَبَبِ comes before a noun. Free entry, for everyone, is the next answer."
           },
           "quranic": {
             "objectIds": [
@@ -399,26 +399,26 @@
               "lex:brd-27"
             ],
             "audioParts": [
-              "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
+              "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+              "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ."
             ],
             "transcript": true,
-            "prompt": "Why are there more children on Saturday?",
+            "prompt": "Why are there more people on Saturday?",
             "options": [
               {
                 "label": "Because entry is free on Saturday",
                 "correct": false
               },
               {
-                "label": "Because of the reading lessons",
+                "label": "Because of the holiday",
                 "correct": true
               },
               {
-                "label": "Because the school is closed on Saturday",
+                "label": "Because the station is closed on Saturday",
                 "correct": false
               }
             ],
-            "explanation": "وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ: \"on Saturday there are more children, because of the reading lessons\". بِسَبَبِ comes before a noun. Free entry, for all children, is the next answer."
+            "explanation": "وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ: \"on Saturday there are more people, because of the holiday\". بِسَبَبِ comes before a noun. Free entry, for everyone, is the next answer."
           }
         }
       }
@@ -439,8 +439,8 @@
             "objectIds": [
               "lex:brd-15"
             ],
-            "audioText": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
-            "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum",
+            "audioText": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+            "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli n-nāsi. shukran laka, wa-shukran li-stimāʿikum",
             "transcript": true,
             "prompt": "What does the host do at the end?",
             "options": [
@@ -516,33 +516,33 @@
       "intro": "Now read what you heard, part by part. Tap 🔊 to hear each one again.",
       "items": [
         {
-          "arabic": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-          "translit": "ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-maktabati l-jadīdati li-l-aṭfāli. ahlan bika, wa-shukran li-annaka maʿanā",
-          "english": "Welcome. Our guest today is the director of the new children's library. Welcome, and thank you for being with us.",
+          "arabic": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+          "translit": "ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-mutḥafi l-jadīdi. ahlan bika, wa-shukran li-annaka maʿanā",
+          "english": "Welcome. Our guest today is the director of the new museum. Welcome, and thank you for being with us.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-          "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
-          "english": "When is the library open? It is open every day from nine in the morning to five in the evening.",
+          "arabic": "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+          "translit": "matā l-mutḥafu maftūḥun? huwa maftūḥun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+          "english": "When is the museum open? It is open every day from nine in the morning to five in the evening.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-          "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
-          "english": "Why a library for children? Because there are many children in the neighbourhood, and the old library is far away, so the council opened one close by.",
+          "arabic": "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+          "translit": "li-mādhā mutḥafun jadīdun? li-anna fī l-madīnati sukkānan kathīrīna, wa-l-mutḥafu l-qadīmu baʿīdun, li-dhālika ftataḥati l-baladiyyatu mutḥafan qarīban",
+          "english": "Why a new museum? Because there are many residents in the city, and the old museum is far away, so the council opened one close by.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-          "translit": "kam ṭiflan fī l-maktabati kulla yawmin? fīhā aktharu min khamsīna ṭiflan, wa-yawma s-sabti fīhā aṭfālun aktharu bi-sababi durūsi l-qirāʾati",
-          "english": "How many children are in the library each day? More than fifty, and on Saturday there are more, because of the reading lessons.",
+          "arabic": "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+          "translit": "kam sāʾiḥan fī l-mutḥafi kulla yawmin? fīhi aktharu min khamsīna sāʾiḥan, wa-yawma s-sabti fīhi nāsun aktharu bi-sababi l-ʿuṭlati",
+          "english": "How many tourists are in the museum each day? More than fifty, and on Saturday there are more people, because of the holiday.",
           "emphasisTag": "general"
         },
         {
-          "arabic": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
-          "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum",
-          "english": "Is entry free? Yes, entry is free for all children. Thank you, and thank you for listening.",
+          "arabic": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+          "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli n-nāsi. shukran laka, wa-shukran li-stimāʿikum",
+          "english": "Is entry free? Yes, entry is free for everyone. Thank you, and thank you for listening.",
           "emphasisTag": "general"
         },
         {
@@ -588,8 +588,8 @@
       "title": "Lesson check: 3 questions",
       "questions": [
         {
-          "audioText": "هَلِ الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ؟",
-          "translit": "hali l-maktabatu qarībatun mina l-madrasati?",
+          "audioText": "هَلِ الْمُتْحَفُ قَرِيبٌ مِنَ الْمَحَطَّةِ؟",
+          "translit": "hali l-mutḥafu qarībun mina l-maḥaṭṭati?",
           "transcript": true,
           "prompt": "What kind of answer will this question get?",
           "options": [
@@ -606,22 +606,22 @@
               "correct": true
             }
           ],
-          "explanation": "هَلْ asks a yes-or-no question: \"is the library close to the school?\". The answer starts with نَعَمْ or لَا.",
+          "explanation": "هَلْ asks a yes-or-no question: \"is the museum close to the station?\". The answer starts with نَعَمْ or لَا.",
           "_objectId": "lex:prt-46",
           "_skill": "listening"
         },
         {
-          "audioText": "لِمَاذَا تَدْرُسُ الْعَرَبِيَّةَ؟ لِأَنِّي أُرِيدُ أَنْ أَقْرَأَ الْكُتُبَ الْقَدِيمَةَ.",
-          "translit": "li-mādhā tadrusu l-ʿarabiyyata? li-annī urīdu an aqraʾa l-kutuba l-qadīmata",
+          "audioText": "لِمَاذَا تَدْرُسُ الْعَرَبِيَّةَ؟ لِأَنِّي أُرِيدُ أَنْ أَعْمَلَ فِي شَرِكَةٍ عَرَبِيَّةٍ.",
+          "translit": "li-mādhā tadrusu l-ʿarabiyyata? li-annī urīdu an aʿmala fī sharikatin ʿarabiyyatin",
           "transcript": true,
           "prompt": "Why does the guest study Arabic?",
           "options": [
             {
-              "label": "To read old books",
+              "label": "To work at an Arab company",
               "correct": true
             },
             {
-              "label": "To teach at a school",
+              "label": "To travel to an Arab city",
               "correct": false
             },
             {
@@ -629,17 +629,17 @@
               "correct": false
             }
           ],
-          "explanation": "لِمَاذَا asks for a reason, and لِأَنِّي, \"because I\", gives it: أُرِيدُ أَنْ أَقْرَأَ الْكُتُبَ الْقَدِيمَةَ, \"I want to read old books\".",
+          "explanation": "لِمَاذَا asks for a reason, and لِأَنِّي, \"because I\", gives it: أُرِيدُ أَنْ أَعْمَلَ فِي شَرِكَةٍ عَرَبِيَّةٍ, \"I want to work at an Arab company\".",
           "_objectId": "lex:prt-22",
           "_skill": "listening"
         },
         {
           "audioParts": [
-            "ضَيْفُنَا الْيَوْمَ مُدِيرُ مَدْرَسَةِ الْحَيِّ.",
-            "لِمَاذَا الْمَدْرَسَةُ مُغْلَقَةٌ الْيَوْمَ؟ هِيَ مُغْلَقَةٌ بِسَبَبِ الْمَطَرِ الْغَزِيرِ، وَسَتُفْتَحُ غَدًا."
+            "ضَيْفُنَا الْيَوْمَ مُدِيرُ مَحَطَّةِ الْقِطَارَاتِ.",
+            "لِمَاذَا الْمَحَطَّةُ مُغْلَقَةٌ الْيَوْمَ؟ هِيَ مُغْلَقَةٌ بِسَبَبِ الْمَطَرِ الْغَزِيرِ، وَسَتُفْتَحُ غَدًا."
           ],
           "transcript": true,
-          "prompt": "Why is the school closed today?",
+          "prompt": "Why is the station closed today?",
           "options": [
             {
               "label": "Because of a holiday",

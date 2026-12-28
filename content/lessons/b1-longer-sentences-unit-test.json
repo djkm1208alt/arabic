@@ -106,29 +106,29 @@
           "audioText": "الَّذِينَ، الَّتِي، اللَّاتِي"
         },
         {
-          "prompt": "Which says \"the book my brother read is new\"?",
+          "prompt": "Which says \"the hotel my brother booked is new\"?",
           "options": [
             {
-              "label": "الْكِتَابُ الَّذِي قَرَأَهَا أَخِي جَدِيدٌ",
+              "label": "الْفُنْدُقُ الَّذِي حَجَزَهَا أَخِي جَدِيدٌ",
               "correct": false
             },
             {
-              "label": "الْكِتَابُ الَّتِي قَرَأَهُ أَخِي جَدِيدٌ",
+              "label": "الْفُنْدُقُ الَّتِي حَجَزَهُ أَخِي جَدِيدٌ",
               "correct": false
             },
             {
-              "label": "الْكِتَابُ الَّذِي قَرَأَهُ أَخِي جَدِيدٌ",
+              "label": "الْفُنْدُقُ الَّذِي حَجَزَهُ أَخِي جَدِيدٌ",
               "correct": true
             }
           ],
-          "explanation": "الْكِتَابُ is masculine: الَّذِي, and ـهُ on قَرَأَهُ pointing back to it.",
+          "explanation": "الْفُنْدُقُ is masculine: الَّذِي, and ـهُ on حَجَزَهُ pointing back to it.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "grammar",
           "fr": {
             "prompt": "Laquelle dit « le livre que mon frère a lu est neuf » ?",
             "explanation": "الْكِتَابُ est masculin : الَّذِي, et ـهُ sur قَرَأَهُ qui y renvoie."
           },
-          "audioText": "الْكِتَابُ الَّذِي قَرَأَهَا أَخِي جَدِيدٌ، الْكِتَابُ الَّتِي قَرَأَهُ أَخِي جَدِيدٌ، الْكِتَابُ الَّذِي قَرَأَهُ أَخِي جَدِيدٌ"
+          "audioText": "الْفُنْدُقُ الَّذِي حَجَزَهَا أَخِي جَدِيدٌ، الْفُنْدُقُ الَّتِي حَجَزَهُ أَخِي جَدِيدٌ، الْفُنْدُقُ الَّذِي حَجَزَهُ أَخِي جَدِيدٌ"
         },
         {
           "prompt": "After قَالُوا (they said), which word starts the words said?",
@@ -156,7 +156,7 @@
           "audioText": "إِنَّ، أَنَّ، لَكِنْ"
         },
         {
-          "arabicPrompt": "سَمِعْتُ أَنَّ الْمَكْتَبَةَ قَرِيبَةٌ",
+          "arabicPrompt": "سَمِعْتُ أَنَّ الْمَحَطَّةَ قَرِيبَةٌ",
           "prompt": "Why is it أَنَّ here, and not إِنَّ?",
           "options": [
             {
@@ -164,7 +164,7 @@
               "correct": false
             },
             {
-              "label": "الْمَكْتَبَةَ is feminine",
+              "label": "الْمَحَطَّةَ is feminine",
               "correct": false
             },
             {
@@ -179,21 +179,21 @@
             "prompt": "Pourquoi أَنَّ ici, et non إِنَّ ?",
             "explanation": "Après un verbe d'entendre ou de savoir, « que » se dit أَنَّ."
           },
-          "audioText": "سَمِعْتُ أَنَّ الْمَكْتَبَةَ قَرِيبَةٌ"
+          "audioText": "سَمِعْتُ أَنَّ الْمَحَطَّةَ قَرِيبَةٌ"
         },
         {
           "prompt": "Which is correct?",
           "options": [
             {
-              "label": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ",
+              "label": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ",
               "correct": false
             },
             {
-              "label": "الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ",
+              "label": "الْمَطْعَمُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ",
               "correct": false
             },
             {
-              "label": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ",
+              "label": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ",
               "correct": true
             }
           ],
@@ -204,7 +204,7 @@
             "prompt": "Laquelle est correcte ?",
             "explanation": "Le لٰكِنَّ lourd donne une fatḥa au nom suivant : مَطْبَخَهُ. Le لَكِنْ léger le laisserait en مَطْبَخُهُ."
           },
-          "audioText": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ، الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ، الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ"
+          "audioText": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ مَطْبَخُهُ جَدِيدٌ، الْمَطْعَمُ قَدِيمٌ لَكِنْ مَطْبَخَهُ جَدِيدٌ، الْمَطْعَمُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ"
         },
         {
           "arabicPrompt": "إِنَّ الْقِطَارَ بَعِيدٌ",
@@ -285,18 +285,18 @@
           "audioText": "إِنَّنِي مُتْعَبٌ"
         },
         {
-          "prompt": "Which says \"their teacher\"?",
+          "prompt": "Which says \"their manager\"?",
           "options": [
             {
-              "label": "مُعَلِّمُهُمْ",
+              "label": "مُدِيرُهُمْ",
               "correct": true
             },
             {
-              "label": "مُعَلِّمُنَا",
+              "label": "مُدِيرُنَا",
               "correct": false
             },
             {
-              "label": "مُعَلِّمُكُمْ",
+              "label": "مُدِيرُكُمْ",
               "correct": false
             }
           ],
@@ -307,10 +307,10 @@
             "prompt": "Lequel dit « leur professeur » ?",
             "explanation": "ـهُمْ, c'est « leur ». ـنَا, c'est « notre », et ـكُمْ, « votre » pour plusieurs personnes."
           },
-          "audioText": "مُعَلِّمُهُمْ، مُعَلِّمُنَا، مُعَلِّمُكُمْ"
+          "audioText": "مُدِيرُهُمْ، مُدِيرُنَا، مُدِيرُكُمْ"
         },
         {
-          "arabicPrompt": "سَمِعْتُ أَنَّ الْمُعَلِّمَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ",
+          "arabicPrompt": "سَمِعْتُ أَنَّ الْمُهَنْدِسَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ",
           "prompt": "A new sentence. Who is ill?",
           "options": [
             {
@@ -318,7 +318,7 @@
               "correct": false
             },
             {
-              "label": "The teacher who lives in our village",
+              "label": "The engineer who lives in our village",
               "correct": true
             },
             {
@@ -326,21 +326,21 @@
               "correct": false
             }
           ],
-          "explanation": "أَنَّ الْمُعَلِّمَ … مَرِيضٌ: \"that the teacher … is ill\". الَّذِي يَسْكُنُ فِي قَرْيَتِنَا tells you which teacher.",
+          "explanation": "أَنَّ الْمُهَنْدِسَ … مَرِيضٌ: \"that the engineer … is ill\". الَّذِي يَسْكُنُ فِي قَرْيَتِنَا tells you which engineer.",
           "_objectId": "gr:relative-clauses",
           "_skill": "grammar",
           "fr": {
             "prompt": "Une phrase nouvelle. Qui est malade ?",
             "explanation": "أَنَّ الْمُعَلِّمَ … مَرِيضٌ : « que le professeur … est malade ». الَّذِي يَسْكُنُ فِي قَرْيَتِنَا dit de quel professeur il s'agit."
           },
-          "audioText": "سَمِعْتُ أَنَّ الْمُعَلِّمَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ"
+          "audioText": "سَمِعْتُ أَنَّ الْمُهَنْدِسَ الَّذِي يَسْكُنُ فِي قَرْيَتِنَا مَرِيضٌ"
         },
         {
-          "arabicPrompt": "لَعَلَّ الطُّلَّابَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ",
+          "arabicPrompt": "لَعَلَّ الزُّمَلَاءَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ",
           "prompt": "A new sentence. Which word took a fatḥa because of لَعَلَّ?",
           "options": [
             {
-              "label": "الطُّلَّابَ",
+              "label": "الزُّمَلَاءَ",
               "correct": true
             },
             {
@@ -352,14 +352,14 @@
               "correct": false
             }
           ],
-          "explanation": "الطُّلَّابَ comes right after لَعَلَّ. الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ describes it, and مُتْعَبُونَ is the predicate: \"perhaps the students who came back from the airport are tired\".",
+          "explanation": "الزُّمَلَاءَ comes right after لَعَلَّ. الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ describes it, and مُتْعَبُونَ is the predicate: \"perhaps the colleagues who came back from the airport are tired\".",
           "_objectId": "gr:inna-sisters",
           "_skill": "grammar",
           "fr": {
             "prompt": "Une phrase nouvelle. Quel mot a pris une fatḥa à cause de لَعَلَّ ?",
             "explanation": "الطُّلَّابَ vient juste après لَعَلَّ. الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ le décrit, et مُتْعَبُونَ est le prédicat : « peut-être que les étudiants revenus de l'aéroport sont fatigués »."
           },
-          "audioText": "لَعَلَّ الطُّلَّابَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ"
+          "audioText": "لَعَلَّ الزُّمَلَاءَ الَّذِينَ رَجَعُوا مِنَ الْمَطَارِ مُتْعَبُونَ"
         }
       ]
     },
@@ -381,28 +381,28 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "قَالَ الْمُعَلِّمُ إِنَّ الطُّلَّابَ الَّذِينَ دَرَسُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الِامْتِحَانَ سَهْلٌ",
+            "arabicPrompt": "قَالَ الْمُدِيرُ إِنَّ الزُّمَلَاءَ الَّذِينَ عَمِلُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ",
             "prompt": "Which word took a fatḥa because of إِنَّ?",
             "options": [
               {
-                "label": "الِامْتِحَانَ",
+                "label": "الْإِجَازَةَ",
                 "correct": false
               },
               {
-                "label": "الْمُعَلِّمُ",
+                "label": "الْمُدِيرُ",
                 "correct": false
               },
               {
-                "label": "الطُّلَّابَ",
+                "label": "الزُّمَلَاءَ",
                 "correct": true
               }
             ],
-            "explanation": "الطُّلَّابَ comes right after إِنَّ. الِامْتِحَانَ has a fatḥa too, but from لِأَنَّ: \"the teacher said that the students who studied a lot are happy, because the exam is easy\".",
+            "explanation": "الزُّمَلَاءَ comes right after إِنَّ. الْإِجَازَةَ has a fatḥa too, but from لِأَنَّ: \"the manager said that the colleagues who worked a lot are happy, because the holiday is near\".",
             "fr": {
               "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?",
               "explanation": "الطُّلَّابَ vient juste après إِنَّ. الِامْتِحَانَ a aussi une fatḥa, mais à cause de لِأَنَّ : « le professeur a dit que les étudiants qui ont beaucoup étudié sont heureux, parce que l'examen est facile »."
             },
-            "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الطُّلَّابَ الَّذِينَ دَرَسُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الِامْتِحَانَ سَهْلٌ"
+            "audioText": "قَالَ الْمُدِيرُ إِنَّ الزُّمَلَاءَ الَّذِينَ عَمِلُوا كَثِيرًا سُعَدَاءُ لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ"
           },
           "quranic": {
             "arabicPrompt": "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا",
@@ -477,12 +477,12 @@
           "general": {
             "pairs": [
               {
-                "a": "الطُّلَّابُ",
+                "a": "الزُّمَلَاءُ",
                 "b": "الَّذِينَ",
                 "objectId": "gr:relative-plural"
               },
               {
-                "a": "الطَّالِبَاتُ",
+                "a": "الزَّمِيلَاتُ",
                 "b": "اللَّاتِي",
                 "objectId": "gr:relative-plural"
               },
@@ -632,9 +632,9 @@
         },
         "variants": {
           "general": {
-            "prompt": "The teacher said that the library is near. Choose the word.",
-            "before": "قَالَ الْمُعَلِّمُ ",
-            "after": " الْمَكْتَبَةَ قَرِيبَةٌ",
+            "prompt": "My colleague said that the station is near. Choose the word.",
+            "before": "قَالَ زَمِيلِي ",
+            "after": " الْمَحَطَّةَ قَرِيبَةٌ",
             "options": [
               "أَنَّ",
               "إِنَّ"

@@ -42,8 +42,8 @@
       "title": "Truly, that, because",
       "body": [
         "Many Muslims say إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ (\"Indeed we belong to Allāh, and indeed to Him we will return\", Qur'an 2:156, Sahih International) on hearing of a death. And you have said لِأَنَّ (\"because\") since your first weeks of Arabic. Both are built on the words in this lesson.",
-        "Inna and its sisters (إِنَّ وَأَخَوَاتُهَا) → the first noun takes a fatḥa. You know that كَانَ changes the second part of a sentence: كَانَ الْبَيْتُ كَبِيرًا. إِنَّ does the opposite. الْبَيْتُ كَبِيرٌ (\"the house is big\") becomes إِنَّ الْبَيْتَ كَبِيرٌ (\"the house is truly big\"): الْبَيْتُ becomes الْبَيْتَ, and كَبِيرٌ stays as it was. The noun that changes is called اِسْم إِنَّ, \"the noun of إِنَّ\".",
-        "إِنَّ starts a sentence, and it starts the words someone says after قَالَ (\"said\"): قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. أَنَّ means \"that\" after a verb of hearing or knowing: سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ. لِأَنَّ is لِ + أَنَّ, so it works the same way: أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ.",
+        "Inna and its sisters (إِنَّ وَأَخَوَاتُهَا) → the first noun takes a fatḥa. You know that كَانَ changes the second part of a sentence: كَانَ الْفُنْدُقُ كَبِيرًا. إِنَّ does the opposite. الْفُنْدُقُ كَبِيرٌ (\"the hotel is big\") becomes إِنَّ الْفُنْدُقَ كَبِيرٌ (\"the hotel is truly big\"): الْفُنْدُقُ becomes الْفُنْدُقَ, and كَبِيرٌ stays as it was. The noun that changes is called اِسْم إِنَّ, \"the noun of إِنَّ\".",
+        "إِنَّ starts a sentence, and it starts the words someone says after قَالَ (\"said\"): قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ. أَنَّ means \"that\" after a verb of hearing or knowing: سَمِعْتُ أَنَّ الْمَطَارَ بَعِيدٌ. لِأَنَّ is لِ + أَنَّ, so it works the same way: زَمِيلِي سَعِيدٌ لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ.",
         "In the Qur'an you will hear إِنَّ اللَّهَ again and again, as in إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ (\"Indeed, Allāh is Forgiving and Merciful\", Qur'an 2:173, Sahih International). اللَّهَ has a fatḥa because of إِنَّ; غَفُورٌ رَحِيمٌ keeps its ḍamma."
       ],
       "fr": {
@@ -90,9 +90,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
-          "translit": "qāla l-muʿallimu inna l-imtiḥāna sahlun",
-          "english": "The teacher said that the exam is easy.",
+          "arabic": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ",
+          "translit": "qāla l-mudīru inna l-ijtimāʿa qaṣīrun",
+          "english": "The manager said that the meeting is short.",
           "emphasisTag": "general"
         },
         {
@@ -108,9 +108,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ",
-          "translit": "abī saʿīdun li-anna l-ʿāʾilata fī l-bayti",
-          "english": "My father is happy because the family is at home.",
+          "arabic": "زَمِيلِي سَعِيدٌ لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ",
+          "translit": "zamīlī saʿīdun li-anna l-ijāzata qarībatun",
+          "english": "My colleague is happy because the holiday is near.",
           "emphasisTag": "general"
         },
         {
@@ -175,28 +175,28 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
+            "arabicPrompt": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ",
             "prompt": "Which word took a fatḥa because of إِنَّ?",
             "options": [
               {
-                "label": "الْمُعَلِّمُ",
+                "label": "الْمُدِيرُ",
                 "correct": false
               },
               {
-                "label": "الِامْتِحَانَ",
+                "label": "الِاجْتِمَاعَ",
                 "correct": true
               },
               {
-                "label": "سَهْلٌ",
+                "label": "قَصِيرٌ",
                 "correct": false
               }
             ],
-            "explanation": "الِامْتِحَانَ comes right after إِنَّ, so it takes a fatḥa: it is اِسْم إِنَّ. الْمُعَلِّمُ belongs to قَالَ, and سَهْلٌ, the predicate, keeps its ḍamma.",
+            "explanation": "الِاجْتِمَاعَ comes right after إِنَّ, so it takes a fatḥa: it is اِسْم إِنَّ. الْمُدِيرُ belongs to قَالَ, and قَصِيرٌ, the predicate, keeps its ḍamma.",
             "fr": {
               "prompt": "Quel mot a pris une fatḥa à cause de إِنَّ ?",
               "explanation": "الِامْتِحَانَ vient juste après إِنَّ, donc il prend une fatḥa : c'est le اِسْم إِنَّ. الْمُعَلِّمُ dépend de قَالَ, et سَهْلٌ, le prédicat, garde sa ḍamma."
             },
-            "audioText": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ"
+            "audioText": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ"
           },
           "quranic": {
             "arabicPrompt": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
@@ -271,8 +271,8 @@
           "general": {
             "pairs": [
               {
-                "a": "إِنَّ الِامْتِحَانَ سَهْلٌ",
-                "b": "the exam is truly easy",
+                "a": "إِنَّ الِاجْتِمَاعَ قَصِيرٌ",
+                "b": "the meeting is truly short",
                 "objectId": "gr:inna-sisters"
               },
               {
@@ -281,13 +281,13 @@
                 "objectId": "gr:inna-or-anna"
               },
               {
-                "a": "لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ",
-                "b": "because the family is at home",
+                "a": "لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ",
+                "b": "because the holiday is near",
                 "objectId": "gr:inna-sisters"
               },
               {
-                "a": "الِامْتِحَانُ سَهْلٌ",
-                "b": "the exam is easy",
+                "a": "الِاجْتِمَاعُ قَصِيرٌ",
+                "b": "the meeting is short",
                 "objectId": "gr:inna-sisters"
               }
             ]
@@ -363,13 +363,13 @@
         },
         "variants": {
           "general": {
-            "before": "قَالَ الْمُعَلِّمُ إِنَّ ",
-            "after": " سَهْلٌ",
+            "before": "قَالَ الْمُدِيرُ إِنَّ ",
+            "after": " قَصِيرٌ",
             "options": [
-              "الِامْتِحَانُ",
-              "الِامْتِحَانَ"
+              "الِاجْتِمَاعُ",
+              "الِاجْتِمَاعَ"
             ],
-            "answer": "الِامْتِحَانَ"
+            "answer": "الِاجْتِمَاعَ"
           },
           "quranic": {
             "before": "سَمِعْتُ أَنَّ ",
@@ -417,13 +417,13 @@
         },
         "variants": {
           "general": {
-            "prompt": "Build: “The teacher said that the exam is easy.”",
+            "prompt": "Build: “The manager said that the meeting is short.”",
             "target": [
               "قَالَ",
-              "الْمُعَلِّمُ",
+              "الْمُدِيرُ",
               "إِنَّ",
-              "الِامْتِحَانَ",
-              "سَهْلٌ"
+              "الِاجْتِمَاعَ",
+              "قَصِيرٌ"
             ],
             "fr": {
               "prompt": "Construisez : « Le professeur a dit que l'examen est facile. »",
@@ -538,7 +538,7 @@
               "correct": true
             }
           ],
-          "explanation": "After قَالَ and its forms, the words said open with إِنَّ: قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ. Never قَالَ أَنَّ.",
+          "explanation": "After قَالَ and its forms, the words said open with إِنَّ: قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ. Never قَالَ أَنَّ.",
           "_objectId": "gr:inna-or-anna",
           "_skill": "grammar",
           "fr": {
@@ -548,7 +548,7 @@
           "audioText": "أَنَّ، لِأَنَّ، إِنَّ"
         },
         {
-          "prompt": "Which relative word goes with الطُّلَّابُ (the students)?",
+          "prompt": "Which relative word goes with الزُّمَلَاءُ (the colleagues)?",
           "options": [
             {
               "label": "الَّذِينَ",

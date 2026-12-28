@@ -59,15 +59,15 @@
       },
       "items": [
         {
-          "arabic": "ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ. سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
-          "translit": "dhāta yawmin sāfara ar-rajulu alladhī huwa muʿallimun ilā madīnatin baʿīdatin. kāna aṭ-ṭaqsu bāridan fī aṣ-ṣabāḥi, lākinnahu dāfiʾun fī al-masāʾi. samiʿa ar-rajulu anna al-ḥadīqata jamīlatun, thumma dhahaba ilā al-ḥadīqati. akhīran, laʿallahu saʿīdun al-āna.",
-          "english": "One day, the man who is a teacher traveled to a distant city. The weather was cold in the morning, but it's warm in the evening. The man heard that the garden was beautiful, then he went to the garden. Finally, perhaps he is happy now.",
+          "arabic": "ذَاتَ يَوْمٍ سَافَرَ الْمُهَنْدِسُ الَّذِي يَعْمَلُ مَعَنَا إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ السَّفَرُ طَوِيلًا، لٰكِنَّهُ وَصَلَ فِي الْمَسَاءِ. سَمِعَ الْمُهَنْدِسُ أَنَّ الْمُتْحَفَ جَمِيلٌ، ثُمَّ ذَهَبَ إِلَى الْمُتْحَفِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
+          "translit": "dhāta yawmin sāfara al-muhandisu alladhī yaʿmalu maʿanā ilā madīnatin baʿīdatin. kāna as-safaru ṭawīlan, lākinnahu waṣala fī al-masāʾi. samiʿa al-muhandisu anna al-mutḥafa jamīlun, thumma dhahaba ilā al-mutḥafi. akhīran, laʿallahu saʿīdun al-āna.",
+          "english": "One day, the engineer who works with us travelled to a distant city. The journey was long, but he arrived in the evening. The engineer heard that the museum was beautiful, then he went to the museum. Finally, perhaps he is happy now.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
-          "translit": "sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. baytunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan.",
-          "english": "We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our house in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow.",
+          "arabic": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
+          "translit": "sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. funduqunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan.",
+          "english": "We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our hotel in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow.",
           "emphasisTag": "general"
         },
         {
@@ -89,22 +89,22 @@
       "title": "The main idea",
       "_objectId": "txt:read-para-teacher-trip",
       "_skill": "comprehension",
-      "prompt": "What is the teacher's story mainly about?",
+      "prompt": "What is the engineer's story mainly about?",
       "options": [
         {
-          "label": "A teacher who travelled to a distant city and visited a garden",
+          "label": "An engineer who travelled to a distant city and visited a museum",
           "correct": true
         },
         {
-          "label": "A book about a famous garden",
+          "label": "A book about a famous museum",
           "correct": false
         },
         {
-          "label": "A teacher who stayed at home because of the weather",
+          "label": "An engineer who stayed at home because of the weather",
           "correct": false
         }
       ],
-      "explanation": "The story follows one trip from start to finish: travelling to the city, the weather, hearing about the garden, and going there.",
+      "explanation": "The story follows one trip from start to finish: travelling to the city, the long journey, hearing about the museum, and going there.",
       "fr": {
         "title": "L'idée principale",
         "prompt": "De quoi parle surtout l'histoire du professeur ?",
@@ -222,11 +222,11 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+            "arabicPrompt": "فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
             "prompt": "Which word took a fatḥa because of لٰكِنَّ?",
             "options": [
               {
-                "label": "بَيْتُنَا",
+                "label": "فُنْدُقُنَا",
                 "correct": false
               },
               {
@@ -243,7 +243,7 @@
               "prompt": "Quel mot a pris une fatḥa à cause de لٰكِنَّ ?",
               "explanation": "الْمَطْبَخَ vient juste après le لٰكِنَّ lourd, donc il prend une fatḥa. جَدِيدٌ, le prédicat, garde sa ḍamma."
             },
-            "audioText": "بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ"
+            "audioText": "فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ"
           },
           "quranic": {
             "arabicPrompt": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",

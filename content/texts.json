@@ -4497,9 +4497,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "relative-clauses",
-    "vowelled": "هَذَا هُوَ الْوَلَدُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
-    "translit": "hādhā huwa al-waladu alladhī istayqaẓa fī aṣ-ṣabāḥi",
-    "en": "This is the boy who woke up in the morning.",
+    "vowelled": "هَذَا هُوَ الْمَرِيضُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
+    "translit": "hādhā huwa al-marīḍu alladhī istayqaẓa fī aṣ-ṣabāḥi",
+    "en": "This is the patient who woke up in the morning.",
     "words": [
       {
         "surface": "هَذَا هُوَ",
@@ -4507,9 +4507,9 @@
         "gloss": "this is"
       },
       {
-        "surface": "الْوَلَدُ",
-        "translit": "al-waladu",
-        "gloss": "the boy (definite antecedent, nominative)"
+        "surface": "الْمَرِيضُ",
+        "translit": "al-marīḍu",
+        "gloss": "the patient (definite antecedent, nominative)"
       },
       {
         "surface": "الَّذِي",
@@ -4522,7 +4522,7 @@
         "gloss": "woke up in the morning (subject-relative)"
       }
     ],
-    "audio": "هَذَا هُوَ الْوَلَدُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
+    "audio": "هَذَا هُوَ الْمَرِيضُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
     "level": "B1",
     "skills": [
       "reading",
@@ -4531,7 +4531,8 @@
     ],
     "prereqs": [
       "gr:relative-clauses"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-relclause-indefinite",
@@ -4539,9 +4540,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "relative-clauses",
-    "vowelled": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
-    "translit": "raʾaytu ṭāliban yadrusu al-ʿarabiyyata",
-    "en": "I saw a student who studies Arabic.",
+    "vowelled": "رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ",
+    "translit": "raʾaytu sāʾiḥan yantaẓiru al-ḥāfilata",
+    "en": "I saw a tourist who was waiting for the bus.",
     "words": [
       {
         "surface": "رَأَيْتُ",
@@ -4549,17 +4550,17 @@
         "gloss": "I saw"
       },
       {
-        "surface": "طَالِبًا",
-        "translit": "ṭāliban",
-        "gloss": "a student (INDEFINITE antecedent, accusative object — no ال and no tanwīn dropped)"
+        "surface": "سَائِحًا",
+        "translit": "sāʾiḥan",
+        "gloss": "a tourist (INDEFINITE antecedent, accusative object — no ال and no tanwīn dropped)"
       },
       {
-        "surface": "يَدْرُسُ الْعَرَبِيَّةَ",
-        "translit": "yadrusu al-ʿarabiyyata",
-        "gloss": "studies Arabic — no الَّذِي at all: an indefinite antecedent takes no relative pronoun"
+        "surface": "يَنْتَظِرُ الْحَافِلَةَ",
+        "translit": "yantaẓiru al-ḥāfilata",
+        "gloss": "was waiting for the bus — no الَّذِي at all: an indefinite antecedent takes no relative pronoun"
       }
     ],
-    "audio": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
+    "audio": "رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ",
     "level": "B1",
     "skills": [
       "reading",
@@ -4568,7 +4569,8 @@
     ],
     "prereqs": [
       "gr:relative-clauses"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-inna-weather",
@@ -4578,7 +4580,7 @@
     "concept": "inna-sisters",
     "vowelled": "إِنَّ الطَّقْسَ جَمِيلٌ الْيَوْمَ",
     "translit": "inna aṭ-ṭaqsa jamīlun al-yawma",
-    "en": "Indeed the weather is beautiful today.",
+    "en": "The weather is truly beautiful today.",
     "words": [
       {
         "surface": "إِنَّ",
@@ -4749,14 +4751,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "inna-sisters",
-    "vowelled": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
-    "translit": "al-baytu kabīrun lākinna al-ḥadīqata ṣaghīratun",
-    "en": "The house is big, but the garden is small.",
+    "vowelled": "الْفُنْدُقُ كَبِيرٌ لٰكِنَّ الْغُرْفَةَ صَغِيرَةٌ",
+    "translit": "al-funduqu kabīrun lākinna al-ghurfata ṣaghīratun",
+    "en": "The hotel is big, but the room is small.",
     "words": [
       {
-        "surface": "الْبَيْتُ كَبِيرٌ",
-        "translit": "al-baytu kabīrun",
-        "gloss": "the house is big (an ordinary nominal sentence)"
+        "surface": "الْفُنْدُقُ كَبِيرٌ",
+        "translit": "al-funduqu kabīrun",
+        "gloss": "the hotel is big (an ordinary nominal sentence)"
       },
       {
         "surface": "لٰكِنَّ",
@@ -4764,9 +4766,9 @@
         "gloss": "but (HEAVY — a sister of إِنَّ, unlike the light لَكِنْ)"
       },
       {
-        "surface": "الْحَدِيقَةَ",
-        "translit": "al-ḥadīqata",
-        "gloss": "the garden (اِسْم لٰكِنَّ — accusative)"
+        "surface": "الْغُرْفَةَ",
+        "translit": "al-ghurfata",
+        "gloss": "the room (اِسْم لٰكِنَّ — accusative)"
       },
       {
         "surface": "صَغِيرَةٌ",
@@ -4774,7 +4776,7 @@
         "gloss": "small (خَبَر لٰكِنَّ — nominative)"
       }
     ],
-    "audio": "الْبَيْتُ كَبِيرٌ لٰكِنَّ الْحَدِيقَةَ صَغِيرَةٌ",
+    "audio": "الْفُنْدُقُ كَبِيرٌ لٰكِنَّ الْغُرْفَةَ صَغِيرَةٌ",
     "level": "B1",
     "skills": [
       "reading",
@@ -4783,7 +4785,8 @@
     ],
     "prereqs": [
       "gr:inna-sisters"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-laalla-beautiful-tomorrow",
@@ -4835,7 +4838,7 @@
     "concept": "inna-sisters",
     "vowelled": "لَيْتَ الطَّقْسَ دَافِئٌ",
     "translit": "layta aṭ-ṭaqsa dāfiʾun",
-    "en": "Would that the weather were warm.",
+    "en": "If only the weather were warm.",
     "words": [
       {
         "surface": "لَيْتَ",
@@ -4872,7 +4875,7 @@
     "concept": "inna-sisters",
     "vowelled": "إِنَّهُ سَعِيدٌ",
     "translit": "innahu saʿīdun",
-    "en": "Indeed he is happy.",
+    "en": "Truly he is happy.",
     "words": [
       {
         "surface": "إِنَّهُ",
@@ -4941,9 +4944,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "inna-sisters",
-    "vowelled": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
-    "translit": "huwa saʿīdun liʾannahu fī al-bayti",
-    "en": "He is happy because he is at home.",
+    "vowelled": "هُوَ سَعِيدٌ لِأَنَّهُ فِي إِجَازَةٍ",
+    "translit": "huwa saʿīdun liʾannahu fī ijāzatin",
+    "en": "He is happy because he is on holiday.",
     "words": [
       {
         "surface": "هُوَ سَعِيدٌ",
@@ -4956,12 +4959,12 @@
         "gloss": "because he/it (لِأَنَّ + the attached pronoun ـهُ — the same mechanic works on every sister)"
       },
       {
-        "surface": "فِي الْبَيْتِ",
-        "translit": "fī al-bayti",
-        "gloss": "at home"
+        "surface": "فِي إِجَازَةٍ",
+        "translit": "fī ijāzatin",
+        "gloss": "on holiday"
       }
     ],
-    "audio": "هُوَ سَعِيدٌ لِأَنَّهُ فِي الْبَيْتِ",
+    "audio": "هُوَ سَعِيدٌ لِأَنَّهُ فِي إِجَازَةٍ",
     "level": "B1",
     "skills": [
       "reading",
@@ -4971,7 +4974,8 @@
     "prereqs": [
       "gr:inna-sisters",
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-inna-arabic-language",
@@ -5023,10 +5027,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "قَالَ الْمُعَلِّمُ إِنَّ الِامْتِحَانَ سَهْلٌ",
-    "translit": "qāla l-muʿallimu inna l-imtiḥāna sahlun",
-    "en": "The teacher said that the exam is easy.",
-    "notes": "After قَالَ (said), the words said open with إِنَّ, not أَنَّ. Original example sentence.",
+    "vowelled": "قَالَ الْمُدِيرُ إِنَّ الِاجْتِمَاعَ قَصِيرٌ",
+    "translit": "qāla l-mudīru inna l-ijtimāʿa qaṣīrun",
+    "en": "The manager said that the meeting is short.",
+    "notes": "After قَالَ (said), the words said open with إِنَّ, not أَنَّ. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5067,10 +5071,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "أَبِي سَعِيدٌ لِأَنَّ الْعَائِلَةَ فِي الْبَيْتِ",
-    "translit": "abī saʿīdun li-anna l-ʿāʾilata fī l-bayti",
-    "en": "My father is happy because the family is at home.",
-    "notes": "لِأَنَّ is لِ + أَنَّ, so الْعَائِلَةَ takes a fatḥa. Original example sentence.",
+    "vowelled": "زَمِيلِي سَعِيدٌ لِأَنَّ الْإِجَازَةَ قَرِيبَةٌ",
+    "translit": "zamīlī saʿīdun li-anna l-ijāzata qarībatun",
+    "en": "My colleague is happy because the holiday is near.",
+    "notes": "لِأَنَّ is لِ + أَنَّ, so الْإِجَازَةَ takes a fatḥa. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5153,10 +5157,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "الْبَيْتُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
-    "translit": "al-baytu qadīmun lākinna l-maṭbakha jadīdun",
-    "en": "The house is old, but the kitchen is new.",
-    "notes": "Heavy لٰكِنَّ makes الْمَطْبَخَ take a fatḥa. Original example sentence.",
+    "vowelled": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ الْمَطْبَخَ جَدِيدٌ",
+    "translit": "al-maṭʿamu qadīmun lākinna l-maṭbakha jadīdun",
+    "en": "The restaurant is old, but the kitchen is new.",
+    "notes": "Heavy لٰكِنَّ makes الْمَطْبَخَ take a fatḥa. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5216,10 +5220,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "لَيْتَ الِامْتِحَانَ سَهْلٌ",
-    "translit": "layta l-imtiḥāna sahlun",
-    "en": "If only the exam were easy.",
-    "notes": "لَيْتَ wishes for what probably isn't so; الِامْتِحَانَ takes a fatḥa. Original example sentence.",
+    "vowelled": "لَيْتَ الِاجْتِمَاعَ قَصِيرٌ",
+    "translit": "layta l-ijtimāʿa qaṣīrun",
+    "en": "If only the meeting were short.",
+    "notes": "لَيْتَ wishes for what probably isn't so; الِاجْتِمَاعَ takes a fatḥa. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5237,10 +5241,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "لَعَلَّ أَكْثَرَ الطُّلَّابِ فِي الْمَكْتَبَةِ",
-    "translit": "laʿalla akthara ṭ-ṭullābi fī l-maktabati",
-    "en": "Perhaps most of the students are in the library.",
-    "notes": "أَكْثَرَ (most) takes a fatḥa after لَعَلَّ; it never takes tanwīn. Original example sentence.",
+    "vowelled": "لَعَلَّ أَكْثَرَ الرُّكَّابِ فِي الْقِطَارِ",
+    "translit": "laʿalla akthara r-rukkābi fī l-qiṭāri",
+    "en": "Perhaps most of the passengers are on the train.",
+    "notes": "أَكْثَرَ (most) takes a fatḥa after لَعَلَّ; it never takes tanwīn. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5452,10 +5456,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "لَيْتَنِي فِي الْبَيْتِ الْآنَ",
-    "translit": "laytanī fī l-bayti l-āna",
-    "en": "If only I were at home now.",
-    "notes": "لَيْتَنِي is لَيْتَ + ي (I); لَيْتَ keeps the ن before it. Original example sentence.",
+    "vowelled": "لَيْتَنِي فِي الْفُنْدُقِ الْآنَ",
+    "translit": "laytanī fī l-funduqi l-āna",
+    "en": "If only I were at the hotel now.",
+    "notes": "لَيْتَنِي is لَيْتَ + ي (I); لَيْتَ keeps the ن before it. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5562,10 +5566,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "both",
-    "vowelled": "فَهِمْتُ أَنَّ الدَّرْسَ سَهْلٌ",
-    "translit": "fahimtu anna d-darsa sahlun",
-    "en": "I understood that the lesson is easy.",
-    "notes": "After فَهِمْتُ (I understood), \"that\" is أَنَّ. Original example sentence.",
+    "vowelled": "فَهِمْتُ أَنَّ الْعَمَلَ سَهْلٌ",
+    "translit": "fahimtu anna l-ʿamala sahlun",
+    "en": "I understood that the work is easy.",
+    "notes": "After فَهِمْتُ (I understood), \"that\" is أَنَّ. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5606,10 +5610,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "الْبَيْتُ قَدِيمٌ لَكِنْ مَطْبَخُهُ جَدِيدٌ",
-    "translit": "al-baytu qadīmun lākin maṭbakhuhu jadīdun",
-    "en": "The house is old, but its kitchen is new.",
-    "notes": "Light لَكِنْ (no shadda) changes nothing: مَطْبَخُهُ keeps its ḍamma. Original example sentence.",
+    "vowelled": "الْمَطْعَمُ قَدِيمٌ لَكِنْ مَطْبَخُهُ جَدِيدٌ",
+    "translit": "al-maṭʿamu qadīmun lākin maṭbakhuhu jadīdun",
+    "en": "The restaurant is old, but its kitchen is new.",
+    "notes": "Light لَكِنْ (no shadda) changes nothing: مَطْبَخُهُ keeps its ḍamma. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5627,10 +5631,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "general",
-    "vowelled": "الْبَيْتُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ",
-    "translit": "al-baytu qadīmun lākinna maṭbakhahu jadīdun",
-    "en": "The house is old, but its kitchen is new.",
-    "notes": "Heavy لٰكِنَّ (with a shadda) is a sister of إنّ: مَطْبَخَهُ takes a fatḥa. Original example sentence.",
+    "vowelled": "الْمَطْعَمُ قَدِيمٌ لٰكِنَّ مَطْبَخَهُ جَدِيدٌ",
+    "translit": "al-maṭʿamu qadīmun lākinna maṭbakhahu jadīdun",
+    "en": "The restaurant is old, but its kitchen is new.",
+    "notes": "Heavy لٰكِنَّ (with a shadda) is a sister of إنّ: مَطْبَخَهُ takes a fatḥa. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5648,10 +5652,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "both",
-    "vowelled": "كَانَ الدَّرْسُ سَهْلًا",
-    "translit": "kāna d-darsu sahlan",
-    "en": "The lesson was easy.",
-    "notes": "كَانَ changes the second word: سَهْلًا takes a fatḥa, الدَّرْسُ keeps its ḍamma. Original example sentence.",
+    "vowelled": "كَانَ الْعَمَلُ سَهْلًا",
+    "translit": "kāna l-ʿamalu sahlan",
+    "en": "The work was easy.",
+    "notes": "كَانَ changes the second word: سَهْلًا takes a fatḥa, الْعَمَلُ keeps its ḍamma. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5670,10 +5674,10 @@
     "source": "m20",
     "concept": "inna-sisters",
     "emphasisTag": "both",
-    "vowelled": "إِنَّ الدَّرْسَ سَهْلٌ",
-    "translit": "inna d-darsa sahlun",
-    "en": "The lesson is truly easy.",
-    "notes": "إِنَّ changes the first word: الدَّرْسَ takes a fatḥa, سَهْلٌ keeps its ḍamma. Original example sentence.",
+    "vowelled": "إِنَّ الْعَمَلَ سَهْلٌ",
+    "translit": "inna l-ʿamala sahlun",
+    "en": "The work is truly easy.",
+    "notes": "إِنَّ changes the first word: الْعَمَلَ takes a fatḥa, سَهْلٌ keeps its ḍamma. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -5997,14 +6001,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "relative-clauses",
-    "vowelled": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
-    "translit": "al-kitābu alladhī qaraʾtuhu jamīlun",
-    "en": "The book that I read is beautiful.",
+    "vowelled": "الْفُنْدُقُ الَّذِي حَجَزْتُهُ رَخِيصٌ",
+    "translit": "al-funduqu alladhī ḥajaztuhu rakhīṣun",
+    "en": "The hotel that I booked is cheap.",
     "words": [
       {
-        "surface": "الْكِتَابُ",
-        "translit": "al-kitābu",
-        "gloss": "the book (definite antecedent, nominative — also the OBJECT of the clause's verb)"
+        "surface": "الْفُنْدُقُ",
+        "translit": "al-funduqu",
+        "gloss": "the hotel (definite antecedent, nominative — also the OBJECT of the clause's verb)"
       },
       {
         "surface": "الَّذِي",
@@ -6012,17 +6016,17 @@
         "gloss": "that (masculine relative pronoun)"
       },
       {
-        "surface": "قَرَأْتُهُ",
-        "translit": "qaraʾtuhu",
-        "gloss": "I read it — قَرَأْتُ + the resumptive pronoun ـهُ, pointing back at الْكِتَابُ"
+        "surface": "حَجَزْتُهُ",
+        "translit": "ḥajaztuhu",
+        "gloss": "I booked it — حَجَزْتُ + the resumptive pronoun ـهُ, pointing back at الْفُنْدُقُ"
       },
       {
-        "surface": "جَمِيلٌ",
-        "translit": "jamīlun",
-        "gloss": "beautiful (predicate)"
+        "surface": "رَخِيصٌ",
+        "translit": "rakhīṣun",
+        "gloss": "cheap (predicate)"
       }
     ],
-    "audio": "الْكِتَابُ الَّذِي قَرَأْتُهُ جَمِيلٌ",
+    "audio": "الْفُنْدُقُ الَّذِي حَجَزْتُهُ رَخِيصٌ",
     "level": "B1",
     "skills": [
       "reading",
@@ -6032,7 +6036,8 @@
     "prereqs": [
       "gr:relative-clauses",
       "gr:attached-possessive"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-relclause-obj-woman",
@@ -6042,7 +6047,7 @@
     "concept": "relative-clauses",
     "vowelled": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ",
     "translit": "al-marʾatu allatī raʾaytuhā saʿīdatun",
-    "en": "The woman that I saw is happy.",
+    "en": "The woman I saw is happy.",
     "words": [
       {
         "surface": "الْمَرْأَةُ",
@@ -6083,14 +6088,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "relative-clauses",
-    "vowelled": "الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ",
-    "translit": "al-muʿallimūna alladhīna fī al-madrasati mashghūlūna",
-    "en": "The teachers who are at school are busy.",
+    "vowelled": "الْمُمَرِّضُونَ الَّذِينَ فِي الْمُسْتَشْفَى مَشْغُولُونَ",
+    "translit": "al-mumarriḍūna alladhīna fī al-mustashfā mashghūlūna",
+    "en": "The nurses who are at the hospital are busy.",
     "words": [
       {
-        "surface": "الْمُعَلِّمُونَ",
-        "translit": "al-muʿallimūna",
-        "gloss": "the teachers (sound masculine plural of مُعَلِّم, definite antecedent)"
+        "surface": "الْمُمَرِّضُونَ",
+        "translit": "al-mumarriḍūna",
+        "gloss": "the nurses (sound masculine plural of مُمَرِّض, definite antecedent)"
       },
       {
         "surface": "الَّذِينَ",
@@ -6098,17 +6103,17 @@
         "gloss": "who (masculine PLURAL relative pronoun — الَّذِي's plural counterpart)"
       },
       {
-        "surface": "فِي الْمَدْرَسَةِ",
-        "translit": "fī al-madrasati",
-        "gloss": "at school (subject-relative — الْمُعَلِّمُونَ is also this phrase's implied subject)"
+        "surface": "فِي الْمُسْتَشْفَى",
+        "translit": "fī al-mustashfā",
+        "gloss": "at the hospital (subject-relative — الْمُمَرِّضُونَ is also this phrase's implied subject)"
       },
       {
         "surface": "مَشْغُولُونَ",
         "translit": "mashghūlūna",
-        "gloss": "busy (sound masculine plural predicate, agreeing with الْمُعَلِّمُونَ)"
+        "gloss": "busy (sound masculine plural predicate, agreeing with الْمُمَرِّضُونَ)"
       }
     ],
-    "audio": "الْمُعَلِّمُونَ الَّذِينَ فِي الْمَدْرَسَةِ مَشْغُولُونَ",
+    "audio": "الْمُمَرِّضُونَ الَّذِينَ فِي الْمُسْتَشْفَى مَشْغُولُونَ",
     "level": "B1",
     "skills": [
       "reading",
@@ -6121,11 +6126,12 @@
     ],
     "parse": [
       {
-        "word": "الْمُعَلِّمُونَ",
+        "word": "الْمُمَرِّضُونَ",
         "role": "mubtada",
         "case": "raf"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-relclause-pl-teachers-f",
@@ -6133,14 +6139,14 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "relative-clauses",
-    "vowelled": "الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ",
-    "translit": "al-muʿallimātu allātī fī al-madrasati mashghūlātun",
-    "en": "The [female] teachers who are at school are busy.",
+    "vowelled": "الْمُمَرِّضَاتُ اللَّاتِي فِي الْمُسْتَشْفَى مَشْغُولَاتٌ",
+    "translit": "al-mumarriḍātu allātī fī al-mustashfā mashghūlātun",
+    "en": "The women nurses who are at the hospital are busy.",
     "words": [
       {
-        "surface": "الْمُعَلِّمَاتُ",
-        "translit": "al-muʿallimātu",
-        "gloss": "the [female] teachers (sound feminine plural of مُعَلِّمَة, definite antecedent)"
+        "surface": "الْمُمَرِّضَاتُ",
+        "translit": "al-mumarriḍātu",
+        "gloss": "the women nurses (sound feminine plural of مُمَرِّضَة, definite antecedent)"
       },
       {
         "surface": "اللَّاتِي",
@@ -6148,17 +6154,17 @@
         "gloss": "who (feminine PLURAL relative pronoun — الَّتِي's plural counterpart)"
       },
       {
-        "surface": "فِي الْمَدْرَسَةِ",
-        "translit": "fī al-madrasati",
-        "gloss": "at school"
+        "surface": "فِي الْمُسْتَشْفَى",
+        "translit": "fī al-mustashfā",
+        "gloss": "at the hospital"
       },
       {
         "surface": "مَشْغُولَاتٌ",
         "translit": "mashghūlātun",
-        "gloss": "busy (sound feminine plural predicate, agreeing with الْمُعَلِّمَاتُ)"
+        "gloss": "busy (sound feminine plural predicate, agreeing with الْمُمَرِّضَاتُ)"
       }
     ],
-    "audio": "الْمُعَلِّمَاتُ اللَّاتِي فِي الْمَدْرَسَةِ مَشْغُولَاتٌ",
+    "audio": "الْمُمَرِّضَاتُ اللَّاتِي فِي الْمُسْتَشْفَى مَشْغُولَاتٌ",
     "level": "B1",
     "skills": [
       "reading",
@@ -6171,11 +6177,12 @@
     ],
     "parse": [
       {
-        "word": "الْمُعَلِّمَاتُ",
+        "word": "الْمُمَرِّضَاتُ",
         "role": "mubtada",
         "case": "raf"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-relclause-train",
@@ -6352,10 +6359,10 @@
     "source": "m20",
     "concept": "relative-clauses",
     "emphasisTag": "general",
-    "vowelled": "الْكُتُبُ الَّتِي قَرَأْتُهَا جَمِيلَةٌ",
-    "translit": "al-kutubu allatī qaraʾtuhā jamīlatun",
-    "en": "The books I read are beautiful.",
-    "notes": "A plural of things takes الَّتِي and ـهَا, like a feminine singular. Original example sentence.",
+    "vowelled": "السَّيَّارَاتُ الَّتِي حَجَزْتُهَا رَخِيصَةٌ",
+    "translit": "as-sayyārātu allatī ḥajaztuhā rakhīṣatun",
+    "en": "The cars I booked are cheap.",
+    "notes": "A plural of things takes الَّتِي and ـهَا, like a feminine singular. Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -6395,10 +6402,10 @@
     "source": "m20",
     "concept": "relative-clauses",
     "emphasisTag": "general",
-    "vowelled": "الطُّلَّابُ الَّذِينَ رَجَعُوا مِنَ الْمَدْرَسَةِ مُتْعَبُونَ",
-    "translit": "aṭ-ṭullābu alladhīna rajaʿū mina l-madrasati mutʿabūna",
-    "en": "The students who came back from school are tired.",
-    "notes": "الَّذِينَ for a group of people (الطُّلَّاب). Original example sentence.",
+    "vowelled": "الزُّمَلَاءُ الَّذِينَ رَجَعُوا مِنَ السَّفَرِ مُتْعَبُونَ",
+    "translit": "az-zumalāʾu alladhīna rajaʿū mina s-safari mutʿabūna",
+    "en": "The colleagues who came back from the trip are tired.",
+    "notes": "الَّذِينَ for a group of people (الزُّمَلَاء). Original example sentence. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -6543,24 +6550,24 @@
     "textType": "paragraph",
     "source": "m11",
     "concept": "narrative",
-    "vowelled": "ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ. سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
-    "translit": "dhāta yawmin sāfara ar-rajulu alladhī huwa muʿallimun ilā madīnatin baʿīdatin. kāna aṭ-ṭaqsu bāridan fī aṣ-ṣabāḥi, lākinnahu dāfiʾun fī al-masāʾi. samiʿa ar-rajulu anna al-ḥadīqata jamīlatun, thumma dhahaba ilā al-ḥadīqati. akhīran, laʿallahu saʿīdun al-āna.",
-    "en": "One day, the man who is a teacher traveled to a distant city. The weather was cold in the morning, but it's warm in the evening. The man heard that the garden was beautiful, then he went to the garden. Finally, perhaps he is happy now.",
+    "vowelled": "ذَاتَ يَوْمٍ سَافَرَ الْمُهَنْدِسُ الَّذِي يَعْمَلُ مَعَنَا إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ السَّفَرُ طَوِيلًا، لٰكِنَّهُ وَصَلَ فِي الْمَسَاءِ. سَمِعَ الْمُهَنْدِسُ أَنَّ الْمُتْحَفَ جَمِيلٌ، ثُمَّ ذَهَبَ إِلَى الْمُتْحَفِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
+    "translit": "dhāta yawmin sāfara al-muhandisu alladhī yaʿmalu maʿanā ilā madīnatin baʿīdatin. kāna as-safaru ṭawīlan, lākinnahu waṣala fī al-masāʾi. samiʿa al-muhandisu anna al-mutḥafa jamīlun, thumma dhahaba ilā al-mutḥafi. akhīran, laʿallahu saʿīdun al-āna.",
+    "en": "One day, the engineer who works with us travelled to a distant city. The journey was long, but he arrived in the evening. The engineer heard that the museum was beautiful, then he went to the museum. Finally, perhaps he is happy now.",
     "sentences": [
       {
-        "ar": "ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ.",
-        "translit": "dhāta yawmin sāfara ar-rajulu alladhī huwa muʿallimun ilā madīnatin baʿīdatin.",
-        "en": "One day, the man who is a teacher traveled to a distant city."
+        "ar": "ذَاتَ يَوْمٍ سَافَرَ الْمُهَنْدِسُ الَّذِي يَعْمَلُ مَعَنَا إِلَى مَدِينَةٍ بَعِيدَةٍ.",
+        "translit": "dhāta yawmin sāfara al-muhandisu alladhī yaʿmalu maʿanā ilā madīnatin baʿīdatin.",
+        "en": "One day, the engineer who works with us travelled to a distant city."
       },
       {
-        "ar": "كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ.",
-        "translit": "kāna aṭ-ṭaqsu bāridan fī aṣ-ṣabāḥi, lākinnahu dāfiʾun fī al-masāʾi.",
-        "en": "The weather was cold in the morning, but it's warm in the evening."
+        "ar": "كَانَ السَّفَرُ طَوِيلًا، لٰكِنَّهُ وَصَلَ فِي الْمَسَاءِ.",
+        "translit": "kāna as-safaru ṭawīlan, lākinnahu waṣala fī al-masāʾi.",
+        "en": "The journey was long, but he arrived in the evening."
       },
       {
-        "ar": "سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ.",
-        "translit": "samiʿa ar-rajulu anna al-ḥadīqata jamīlatun, thumma dhahaba ilā al-ḥadīqati.",
-        "en": "The man heard that the garden was beautiful, then he went to the garden."
+        "ar": "سَمِعَ الْمُهَنْدِسُ أَنَّ الْمُتْحَفَ جَمِيلٌ، ثُمَّ ذَهَبَ إِلَى الْمُتْحَفِ.",
+        "translit": "samiʿa al-muhandisu anna al-mutḥafa jamīlun, thumma dhahaba ilā al-mutḥafi.",
+        "en": "The engineer heard that the museum was beautiful, then he went to the museum."
       },
       {
         "ar": "أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
@@ -6568,7 +6575,7 @@
         "en": "Finally, perhaps he is happy now."
       }
     ],
-    "audio": "ذَاتَ يَوْمٍ سَافَرَ الرَّجُلُ الَّذِي هُوَ مُعَلِّمٌ إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ الطَّقْسُ بَارِدًا فِي الصَّبَاحِ، لٰكِنَّهُ دَافِئٌ فِي الْمَسَاءِ. سَمِعَ الرَّجُلُ أَنَّ الْحَدِيقَةَ جَمِيلَةٌ، ثُمَّ ذَهَبَ إِلَى الْحَدِيقَةِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
+    "audio": "ذَاتَ يَوْمٍ سَافَرَ الْمُهَنْدِسُ الَّذِي يَعْمَلُ مَعَنَا إِلَى مَدِينَةٍ بَعِيدَةٍ. كَانَ السَّفَرُ طَوِيلًا، لٰكِنَّهُ وَصَلَ فِي الْمَسَاءِ. سَمِعَ الْمُهَنْدِسُ أَنَّ الْمُتْحَفَ جَمِيلٌ، ثُمَّ ذَهَبَ إِلَى الْمُتْحَفِ. أَخِيرًا، لَعَلَّهُ سَعِيدٌ الْآنَ.",
     "level": "B1",
     "skills": [
       "reading",
@@ -6578,7 +6585,8 @@
       "gr:relative-clauses",
       "gr:kana",
       "gr:inna-sisters"
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:read-para-village-trip",
@@ -6587,10 +6595,10 @@
     "source": "m20",
     "concept": "narrative",
     "emphasisTag": "general",
-    "vowelled": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
-    "translit": "sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. baytunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan.",
-    "en": "We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our house in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow.",
-    "notes": "The whole unit in four sentences: الَّذِينَ, the ending ـنَا, لِأَنَّ, لٰكِنَّ and لَعَلَّنَا. Original paragraph.",
+    "vowelled": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
+    "translit": "sāfarnā ilā l-qaryati bi-l-qiṭāri. al-aṣdiqāʾu lladhīna sāfarū maʿanā suʿadāʾu li-anna l-qaryata jamīlatun. funduqunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun. laʿallanā nadhhabu ilā s-sūqi ghadan.",
+    "en": "We travelled to the village by train. The friends who travelled with us are happy, because the village is beautiful. Our hotel in the village is old, but the kitchen is new. Perhaps we will go to the market tomorrow.",
+    "notes": "The whole unit in four sentences: الَّذِينَ, the ending ـنَا, لِأَنَّ, لٰكِنَّ and لَعَلَّنَا. Original paragraph. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "sentences": [
       {
         "ar": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ.",
@@ -6603,9 +6611,9 @@
         "en": "The friends who travelled with us are happy, because the village is beautiful."
       },
       {
-        "ar": "بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ.",
-        "translit": "baytunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun.",
-        "en": "Our house in the village is old, but the kitchen is new."
+        "ar": "فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ.",
+        "translit": "funduqunā fī l-qaryati qadīmun, lākinna l-maṭbakha jadīdun.",
+        "en": "Our hotel in the village is old, but the kitchen is new."
       },
       {
         "ar": "لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
@@ -6613,7 +6621,7 @@
         "en": "Perhaps we will go to the market tomorrow."
       }
     ],
-    "audio": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. بَيْتُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
+    "audio": "سَافَرْنَا إِلَى الْقَرْيَةِ بِالْقِطَارِ. الْأَصْدِقَاءُ الَّذِينَ سَافَرُوا مَعَنَا سُعَدَاءُ لِأَنَّ الْقَرْيَةَ جَمِيلَةٌ. فُنْدُقُنَا فِي الْقَرْيَةِ قَدِيمٌ، لٰكِنَّ الْمَطْبَخَ جَدِيدٌ. لَعَلَّنَا نَذْهَبُ إِلَى السُّوقِ غَدًا.",
     "level": "B1",
     "skills": [
       "reading",
@@ -7233,9 +7241,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "case-system",
-    "vowelled": "رَأَيْتُ الْمُعَلِّمِينَ فِي الْمَدْرَسَةِ",
-    "translit": "raʾaytu al-muʿallimīna fī al-madrasati",
-    "en": "I saw the teachers at school.",
+    "vowelled": "رَأَيْتُ الْمُمَرِّضِينَ فِي الْمُسْتَشْفَى",
+    "translit": "raʾaytu al-mumarriḍīna fī al-mustashfā",
+    "en": "I saw the nurses at the hospital.",
     "words": [
       {
         "surface": "رَأَيْتُ",
@@ -7243,17 +7251,17 @@
         "gloss": "I saw"
       },
       {
-        "surface": "الْمُعَلِّمِينَ",
-        "translit": "al-muʿallimīna",
-        "gloss": "the teachers (sound masculine plural, نَصْب marked by ـِينَ, not the ـُونَ of رَفْع)"
+        "surface": "الْمُمَرِّضِينَ",
+        "translit": "al-mumarriḍīna",
+        "gloss": "the nurses (sound masculine plural, نَصْب marked by ـِينَ, not the ـُونَ of رَفْع)"
       },
       {
-        "surface": "فِي الْمَدْرَسَةِ",
-        "translit": "fī al-madrasati",
-        "gloss": "at school"
+        "surface": "فِي الْمُسْتَشْفَى",
+        "translit": "fī al-mustashfā",
+        "gloss": "at the hospital"
       }
     ],
-    "audio": "رَأَيْتُ الْمُعَلِّمِينَ فِي الْمَدْرَسَةِ",
+    "audio": "رَأَيْتُ الْمُمَرِّضِينَ فِي الْمُسْتَشْفَى",
     "level": "B2",
     "skills": [
       "reading",
@@ -7266,11 +7274,12 @@
     ],
     "parse": [
       {
-        "word": "الْمُعَلِّمِينَ",
+        "word": "الْمُمَرِّضِينَ",
         "role": "mafulbih",
         "case": "nasb"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-case-sound-fpl-nasb",
@@ -7278,9 +7287,9 @@
     "textType": "sentence",
     "source": "m11",
     "concept": "case-system",
-    "vowelled": "رَأَيْتُ الْمُعَلِّمَاتِ فِي الْمَدْرَسَةِ",
-    "translit": "raʾaytu al-muʿallimāti fī al-madrasati",
-    "en": "I saw the [female] teachers at school.",
+    "vowelled": "رَأَيْتُ الْمُمَرِّضَاتِ فِي الْمُسْتَشْفَى",
+    "translit": "raʾaytu al-mumarriḍāti fī al-mustashfā",
+    "en": "I saw the women nurses at the hospital.",
     "words": [
       {
         "surface": "رَأَيْتُ",
@@ -7288,17 +7297,17 @@
         "gloss": "I saw"
       },
       {
-        "surface": "الْمُعَلِّمَاتِ",
-        "translit": "al-muʿallimāti",
-        "gloss": "the [female] teachers (sound feminine plural, نَصْب unexpectedly marked by kasra ـِ, identical to its own جَرّ form)"
+        "surface": "الْمُمَرِّضَاتِ",
+        "translit": "al-mumarriḍāti",
+        "gloss": "the [female] nurses (sound feminine plural, نَصْب unexpectedly marked by kasra ـِ, identical to its own جَرّ form)"
       },
       {
-        "surface": "فِي الْمَدْرَسَةِ",
-        "translit": "fī al-madrasati",
-        "gloss": "at school"
+        "surface": "فِي الْمُسْتَشْفَى",
+        "translit": "fī al-mustashfā",
+        "gloss": "at the hospital"
       }
     ],
-    "audio": "رَأَيْتُ الْمُعَلِّمَاتِ فِي الْمَدْرَسَةِ",
+    "audio": "رَأَيْتُ الْمُمَرِّضَاتِ فِي الْمُسْتَشْفَى",
     "level": "B2",
     "skills": [
       "reading",
@@ -7311,11 +7320,12 @@
     ],
     "parse": [
       {
-        "word": "الْمُعَلِّمَاتِ",
+        "word": "الْمُمَرِّضَاتِ",
         "role": "mafulbih",
         "case": "nasb"
       }
-    ]
+    ],
+    "notes": "Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md)."
   },
   {
     "id": "txt:gram-case-diptote-raf",
@@ -13362,7 +13372,7 @@
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a whole sentence, يَكْتُبُ الدَّرْسَ, whose doer is hidden in the verb. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. The predicate is a whole sentence, يَكْتُبُ الرِّسَالَةَ, whose doer is hidden in the verb. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13452,7 +13462,7 @@
         "role": "mafulbih"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Before the verb, الطُّلَّابُ is the subject of a nominal sentence; the doer is the ending ـوا. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. Before the verb, الزُّمَلَاءُ is the subject of a nominal sentence; the doer is the ending ـوا. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -13754,7 +13764,7 @@
         "role": "khabar"
       }
     ],
-    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A chain of three possessors: بَيْتِ, جَدِّ and the ending ـي, \"my\", each the possessor of the word before it. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
+    "notes": "Original example sentence (M28-B16): every word is course vocabulary. A chain of three possessors: سَيَّارَةِ, جَدِّ and the ending ـي, \"my\", each the possessor of the word before it. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B1",
     "skills": [
       "reading",
@@ -15388,10 +15398,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مَكْتَبَةً جَدِيدَةً لِلْأَطْفَالِ، وَقَالَ مُدِيرُهَا إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
-    "translit": "iftataḥati l-baladiyyatu amsi maktabatan jadīdatan li-l-aṭfāli, wa-qāla mudīruhā inna d-dukhūla majjāniyyun",
-    "en": "Yesterday the city council opened a new children's library, and its director said entry is free.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. The first item needs no signpost.",
+    "vowelled": "اِفْتَتَحَتِ الْبَلَدِيَّةُ أَمْسِ مُتْحَفًا جَدِيدًا، وَقَالَ مُدِيرُهُ إِنَّ الدُّخُولَ مَجَّانِيٌّ.",
+    "translit": "iftataḥati l-baladiyyatu amsi mutḥafan jadīdan, wa-qāla mudīruhu inna d-dukhūla majjāniyyun",
+    "en": "Yesterday the city council opened a new museum, and its director said entry is free.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. The first item needs no signpost. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15408,10 +15418,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ الْمَدَارِسُ مُغْلَقَةً.",
-    "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu l-madārisu mughlaqatan",
-    "en": "In the weather, heavy rain is expected tomorrow, so the schools will be closed.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. وَفِي أَخْبَارِ الطَّقْسِ is the signpost; the schools are part of the weather item.",
+    "vowelled": "وَفِي أَخْبَارِ الطَّقْسِ، يُتَوَقَّعُ مَطَرٌ غَزِيرٌ غَدًا، لِذَلِكَ سَتَكُونُ بَعْضُ الطُّرُقِ مُغْلَقَةً.",
+    "translit": "wa-fī akhbāri ṭ-ṭaqsi, yutawaqqaʿu maṭarun ghazīrun ghadan, li-dhālika sa-takūnu baʿḍu ṭ-ṭuruqi mughlaqatan",
+    "en": "In the weather, heavy rain is expected tomorrow, so some roads will be closed.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. وَفِي أَخْبَارِ الطَّقْسِ is the signpost; the roads are part of the weather item. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15568,10 +15578,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "وَتَقُولُ مُعَلِّمَةٌ مِنْ مَدْرَسَةِ الْحَيِّ إِنَّ الطُّلَّابَ سَيَذْهَبُونَ إِلَى الْحَدِيقَةِ يَوْمَ الْخَمِيسِ.",
-    "translit": "wa-taqūlu muʿallimatun min madrasati l-ḥayyi inna ṭ-ṭullāba sa-yadhhabūna ilā l-ḥadīqati yawma l-khamīsi",
-    "en": "A teacher from the neighbourhood school says the students will go to the park on Thursday.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. تَقُولُ مُعَلِّمَةٌ: a new speaker, a woman.",
+    "vowelled": "وَتَقُولُ طَبِيبَةٌ مِنْ عِيَادَةِ الْحَيِّ إِنَّ الْمُوَظَّفِينَ سَيَمْشُونَ فِي الْحَدِيقَةِ يَوْمَ الْخَمِيسِ.",
+    "translit": "wa-taqūlu ṭabībatun min ʿiyādati l-ḥayyi inna l-muwaẓẓafīna sa-yamshūna fī l-ḥadīqati yawma l-khamīsi",
+    "en": "A doctor from the neighbourhood clinic says the employees will walk in the park on Thursday.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. تَقُولُ طَبِيبَةٌ: a new speaker, a woman. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15588,10 +15598,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
-    "translit": "wa-aḍāfat anna l-ḥadīqata qarībatun mina l-madrasati. li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati",
-    "en": "She added that the park is close to the school. For City Radio, Yusuf, at the new park.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. أَضَافَتْ: the teacher goes on. Then the reporter signs off.",
+    "vowelled": "وَأَضَافَتْ أَنَّ الْحَدِيقَةَ قَرِيبَةٌ مِنَ الْعِيَادَةِ. لِإِذَاعَةِ الْمَدِينَةِ، يُوسُفُ، مِنَ الْحَدِيقَةِ الْجَدِيدَةِ.",
+    "translit": "wa-aḍāfat anna l-ḥadīqata qarībatun mina l-ʿiyādati. li-idhāʿati l-madīnati, yūsufu, mina l-ḥadīqati l-jadīdati",
+    "en": "She added that the park is close to the clinic. For City Radio, Yusuf, at the new park.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or report. Heard before it is read. أَضَافَتْ: the doctor goes on. Then the reporter signs off. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15908,10 +15918,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمَكْتَبَةِ الْجَدِيدَةِ لِلْأَطْفَالِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
-    "translit": "ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-maktabati l-jadīdati li-l-aṭfāli. ahlan bika, wa-shukran li-annaka maʿanā",
-    "en": "Welcome. Our guest today is the director of the new children's library. Welcome, and thank you for being with us.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. ضَيْفُنَا الْيَوْمَ brings in the guest.",
+    "vowelled": "أَهْلًا وَسَهْلًا. ضَيْفُنَا الْيَوْمَ مُدِيرُ الْمُتْحَفِ الْجَدِيدِ. أَهْلًا بِكَ، وَشُكْرًا لِأَنَّكَ مَعَنَا.",
+    "translit": "ahlan wa-sahlan. ḍayfunā l-yawma mudīru l-mutḥafi l-jadīdi. ahlan bika, wa-shukran li-annaka maʿanā",
+    "en": "Welcome. Our guest today is the director of the new museum. Welcome, and thank you for being with us.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. ضَيْفُنَا الْيَوْمَ brings in the guest. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15928,10 +15938,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "مَتَى الْمَكْتَبَةُ مَفْتُوحَةٌ؟ هِيَ مَفْتُوحَةٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
-    "translit": "matā l-maktabatu maftūḥatun? hiya maftūḥatun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
-    "en": "When is the library open? It is open every day from nine in the morning to five in the evening.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. مَتَى asks for a time, and the answer gives one.",
+    "vowelled": "مَتَى الْمُتْحَفُ مَفْتُوحٌ؟ هُوَ مَفْتُوحٌ كُلَّ يَوْمٍ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الْخَامِسَةِ مَسَاءً.",
+    "translit": "matā l-mutḥafu maftūḥun? huwa maftūḥun kulla yawmin mina s-sāʿati t-tāsiʿati ṣabāḥan ilā s-sāʿati l-khāmisati masāʾan",
+    "en": "When is the museum open? It is open every day from nine in the morning to five in the evening.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. مَتَى asks for a time, and the answer gives one. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15948,10 +15958,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "لِمَاذَا مَكْتَبَةٌ لِلْأَطْفَالِ؟ لِأَنَّ فِي الْحَيِّ أَطْفَالًا كَثِيرِينَ، وَالْمَكْتَبَةُ الْقَدِيمَةُ بَعِيدَةٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مَكْتَبَةً قَرِيبَةً.",
-    "translit": "li-mādhā maktabatun li-l-aṭfāli? li-anna fī l-ḥayyi aṭfālan kathīrīna, wa-l-maktabatu l-qadīmatu baʿīdatun, li-dhālika ftataḥati l-baladiyyatu maktabatan qarībatan",
-    "en": "Why a library for children? Because there are many children in the neighbourhood, and the old library is far away, so the council opened one close by.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. لِأَنَّ gives the reasons and لِذَلِكَ the result. The noun of لِأَنَّ, أَطْفَالًا, is in the accusative, even after فِي الْحَيِّ.",
+    "vowelled": "لِمَاذَا مُتْحَفٌ جَدِيدٌ؟ لِأَنَّ فِي الْمَدِينَةِ سُكَّانًا كَثِيرِينَ، وَالْمُتْحَفُ الْقَدِيمُ بَعِيدٌ، لِذَلِكَ افْتَتَحَتِ الْبَلَدِيَّةُ مُتْحَفًا قَرِيبًا.",
+    "translit": "li-mādhā mutḥafun jadīdun? li-anna fī l-madīnati sukkānan kathīrīna, wa-l-mutḥafu l-qadīmu baʿīdun, li-dhālika ftataḥati l-baladiyyatu mutḥafan qarīban",
+    "en": "Why a new museum? Because there are many residents in the city, and the old museum is far away, so the council opened one close by.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. لِأَنَّ gives the reasons and لِذَلِكَ the result. The noun of لِأَنَّ, سُكَّانًا, is in the accusative, even after فِي الْمَدِينَةِ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15968,10 +15978,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "كَمْ طِفْلًا فِي الْمَكْتَبَةِ كُلَّ يَوْمٍ؟ فِيهَا أَكْثَرُ مِنْ خَمْسِينَ طِفْلًا، وَيَوْمَ السَّبْتِ فِيهَا أَطْفَالٌ أَكْثَرُ بِسَبَبِ دُرُوسِ الْقِرَاءَةِ.",
-    "translit": "kam ṭiflan fī l-maktabati kulla yawmin? fīhā aktharu min khamsīna ṭiflan, wa-yawma s-sabti fīhā aṭfālun aktharu bi-sababi durūsi l-qirāʾati",
-    "en": "How many children are in the library each day? More than fifty, and on Saturday there are more, because of the reading lessons.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. كَمْ asks for a number. بِسَبَبِ, \"because of\", comes before a noun: دُرُوسِ الْقِرَاءَةِ.",
+    "vowelled": "كَمْ سَائِحًا فِي الْمُتْحَفِ كُلَّ يَوْمٍ؟ فِيهِ أَكْثَرُ مِنْ خَمْسِينَ سَائِحًا، وَيَوْمَ السَّبْتِ فِيهِ نَاسٌ أَكْثَرُ بِسَبَبِ الْعُطْلَةِ.",
+    "translit": "kam sāʾiḥan fī l-mutḥafi kulla yawmin? fīhi aktharu min khamsīna sāʾiḥan, wa-yawma s-sabti fīhi nāsun aktharu bi-sababi l-ʿuṭlati",
+    "en": "How many tourists are in the museum each day? More than fifty, and on Saturday there are more people, because of the holiday.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. كَمْ asks for a number. بِسَبَبِ, \"because of\", comes before a noun: الْعُطْلَةِ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -15988,10 +15998,10 @@
     "source": "m20",
     "concept": "broadcast-structure",
     "emphasisTag": "general",
-    "vowelled": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ الْأَطْفَالِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
-    "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli l-aṭfāli. shukran laka, wa-shukran li-stimāʿikum",
-    "en": "Is entry free? Yes, entry is free for all children. Thank you, and thank you for listening.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. هَلْ asks for a yes or a no. Then the host thanks the guest and the listeners.",
+    "vowelled": "هَلِ الدُّخُولُ مَجَّانِيٌّ؟ نَعَمْ، الدُّخُولُ مَجَّانِيٌّ لِكُلِّ النَّاسِ. شُكْرًا لَكَ، وَشُكْرًا لِاسْتِمَاعِكُمْ.",
+    "translit": "hali d-dukhūlu majjāniyyun? naʿam, ad-dukhūlu majjāniyyun li-kulli n-nāsi. shukran laka, wa-shukran li-stimāʿikum",
+    "en": "Is entry free? Yes, entry is free for everyone. Thank you, and thank you for listening.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. هَلْ asks for a yes or a no. Then the host thanks the guest and the listeners. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -16108,10 +16118,10 @@
     "source": "m20",
     "concept": "speaker-stance",
     "emphasisTag": "general",
-    "vowelled": "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ وَاجِبٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُعَلِّمَةٌ، وَسَامِي، وَهُوَ أَبٌ لِطَالِبَيْنِ.",
-    "translit": "ahlan bikum fī niqāshi l-yawmi: hal yajibu an yakūna wājibun fī ʿuṭlati nihāyati l-usbūʿi? maʿanā maryamu, wa-hiya muʿallimatun, wa-sāmī, wa-huwa abun li-ṭālibayni",
-    "en": "Welcome to today's discussion: should there be homework at the weekend? With us are Maryam, a teacher, and Sami, the father of two students.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. The host gives the question and names the two guests.",
+    "vowelled": "أَهْلًا بِكُمْ فِي نِقَاشِ الْيَوْمِ: هَلْ يَجِبُ أَنْ يَكُونَ اجْتِمَاعٌ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ؟ مَعَنَا مَرْيَمُ، وَهِيَ مُدِيرَةٌ، وَسَامِي، وَهُوَ مُهَنْدِسٌ وَأَبٌ لِطِفْلَيْنِ.",
+    "translit": "ahlan bikum fī niqāshi l-yawmi: hal yajibu an yakūna jtimāʿun fī ʿuṭlati nihāyati l-usbūʿi? maʿanā maryamu, wa-hiya mudīratun, wa-sāmī, wa-huwa muhandisun wa-abun li-ṭiflayni",
+    "en": "Welcome to today's discussion: should there be a meeting at the weekend? With us are Maryam, a manager, and Sami, an engineer and the father of two children.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. The host gives the question and names the two guests. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -16128,10 +16138,10 @@
     "source": "m20",
     "concept": "speaker-stance",
     "emphasisTag": "general",
-    "vowelled": "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الْوَاجِبِ. لَا شَكَّ أَنَّ الْوَاجِبَ الْقَصِيرَ يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدَّرْسِ.",
-    "translit": "yā maryamu, mā raʾyuki? anā maʿa l-wājibi. lā shakka anna l-wājiba l-qaṣīra yusāʿidu ṭ-ṭullāba ʿalā fahmi d-darsi",
-    "en": "Maryam, what do you think? I am for homework. There is no doubt that short homework helps students understand the lesson.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. رَأْيُكِ, with ـكِ, is said to a woman. أَنَا مَعَ: for it; لَا شَكَّ أَنَّ: sure.",
+    "vowelled": "يَا مَرْيَمُ، مَا رَأْيُكِ؟ أَنَا مَعَ الِاجْتِمَاعِ. لَا شَكَّ أَنَّ الِاجْتِمَاعَ الْقَصِيرَ يُسَاعِدُ الْمُوَظَّفِينَ عَلَى فَهْمِ الْمَشْرُوعِ.",
+    "translit": "yā maryamu, mā raʾyuki? anā maʿa l-ijtimāʿi. lā shakka anna l-ijtimāʿa l-qaṣīra yusāʿidu l-muwaẓẓafīna ʿalā fahmi l-mashrūʿi",
+    "en": "Maryam, what do you think? I am for the meeting. There is no doubt that a short meeting helps the employees understand the project.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. رَأْيُكِ, with ـكِ, is said to a woman. أَنَا مَعَ: for it; لَا شَكَّ أَنَّ: sure. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -16148,10 +16158,10 @@
     "source": "m20",
     "concept": "speaker-stance",
     "emphasisTag": "general",
-    "vowelled": "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الْوَاجِبَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلَّعِبِ.",
-    "translit": "wa-anta yā sāmī, hal tuwāfiqu? lā uwāfiqu. ṣaḥīḥun anna l-wājiba muhimmun, lākinna l-ʿuṭlata li-l-ʿāʾilati wa-li-l-laʿibi",
-    "en": "And you, Sami, do you agree? I don't agree. It is true that homework is important, but the weekend is for the family and for play.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. صَحِيحٌ أَنَّ… grants a point; his own view comes after لٰكِنَّ.",
+    "vowelled": "وَأَنْتَ يَا سَامِي، هَلْ تُوَافِقُ؟ لَا أُوَافِقُ. صَحِيحٌ أَنَّ الِاجْتِمَاعَ مُهِمٌّ، لٰكِنَّ الْعُطْلَةَ لِلْعَائِلَةِ وَلِلْأَصْدِقَاءِ.",
+    "translit": "wa-anta yā sāmī, hal tuwāfiqu? lā uwāfiqu. ṣaḥīḥun anna l-ijtimāʿa muhimmun, lākinna l-ʿuṭlata li-l-ʿāʾilati wa-li-l-aṣdiqāʾi",
+    "en": "And you, Sami, do you agree? I don't agree. It is true that the meeting is important, but the weekend is for family and friends.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. صَحِيحٌ أَنَّ… grants a point; his own view comes after لٰكِنَّ. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -16168,10 +16178,10 @@
     "source": "m20",
     "concept": "speaker-stance",
     "emphasisTag": "general",
-    "vowelled": "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ وَاجِبًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
-    "translit": "yā maryamu, hal hunāka ḥallun? rubbamā. qad yakūnu l-ḥallu wājiban qaṣīran jiddan, fī ʿishrīna daqīqatan faqaṭ",
-    "en": "Maryam, is there a solution? Perhaps. The solution may be very short homework, done in twenty minutes only.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. رُبَّمَا and قَدْ يَكُونُ: she isn't sure. وَاجِبًا is the predicate of يَكُونُ, in the accusative.",
+    "vowelled": "يَا مَرْيَمُ، هَلْ هُنَاكَ حَلٌّ؟ رُبَّمَا. قَدْ يَكُونُ الْحَلُّ اجْتِمَاعًا قَصِيرًا جِدًّا، فِي عِشْرِينَ دَقِيقَةً فَقَطْ.",
+    "translit": "yā maryamu, hal hunāka ḥallun? rubbamā. qad yakūnu l-ḥallu jtimāʿan qaṣīran jiddan, fī ʿishrīna daqīqatan faqaṭ",
+    "en": "Maryam, is there a solution? Perhaps. The solution may be a very short meeting, in twenty minutes only.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. رُبَّمَا and قَدْ يَكُونُ: she isn't sure. اجْتِمَاعًا is the predicate of يَكُونُ, in the accusative. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",
@@ -16328,10 +16338,10 @@
     "source": "m20",
     "concept": "extended-listening",
     "emphasisTag": "general",
-    "vowelled": "فِي الْأَخْبَارِ، فَازَتْ مَدْرَسَةُ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِرَاءَةِ فِي الْمَدِينَةِ.",
-    "translit": "fī l-akhbāri, fāzat madrasatu l-ḥayyi amsi bi-musābaqati l-qirāʾati fī l-madīnati",
-    "en": "In the news, the neighbourhood school won the city's reading competition yesterday.",
-    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. فِي الْأَخْبَارِ opens the news.",
+    "vowelled": "فِي الْأَخْبَارِ، فَازَتْ مُهَنْدِسَةٌ مِنَ الْحَيِّ أَمْسِ بِمُسَابَقَةِ الْقِصَّةِ الْقَصِيرَةِ فِي الْمَدِينَةِ.",
+    "translit": "fī l-akhbāri, fāzat muhandisatun mina l-ḥayyi amsi bi-musābaqati l-qiṣṣati l-qaṣīrati fī l-madīnati",
+    "en": "In the news, an engineer from the neighbourhood won the city's short-story competition yesterday.",
+    "notes": "Original broadcast-style text written for the course (M28-B8): no real station, place, person or programme. Heard before it is read. فِي الْأَخْبَارِ opens the news. Rewritten in M28-B17 for the adult register (general_arabic_register_and_domains.md).",
     "level": "B2",
     "skills": [
       "listening",

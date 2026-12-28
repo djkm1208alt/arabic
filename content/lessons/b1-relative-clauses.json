@@ -37,9 +37,9 @@
       "title": "\"Who,\" \"which,\" \"that\"",
       "body": [
         "Relative pronouns (الْأَسْمَاء الْمَوْصُولَة) → join a description onto a noun. الَّذِي (masculine) and الَّتِي (feminine) mean \"who / which / that\": الرَّجُلُ الَّذِي سَافَرَ إِلَى الْمَدِينَةِ, \"the man who traveled to the city\". They agree with the noun they describe, not with anything inside the description.",
-        "When a noun comes before them, it must be DEFINITE — with الـ, or with an ending like ـنَا. Take the الـ away and the relative word disappears completely: رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ, \"I saw a student who studies Arabic\" — no الَّذِي anywhere, because طَالِبًا is indefinite.",
+        "When a noun comes before them, it must be DEFINITE — with الـ, or with an ending like ـنَا. Take the الـ away and the relative word disappears completely: رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ, \"I saw a tourist who was waiting for the bus\" — no الَّذِي anywhere, because سَائِحًا is indefinite.",
         "They can also stand alone, with no noun at all, meaning \"the one who\": الَّتِي تَتَكَلَّمُ الْآنَ أُخْتِي, \"the one who is speaking now is my sister\". The Qur'an does this often: تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ, \"Blessed is He in whose hand is dominion\" (67:1, Sahih International).",
-        "The description doesn't have to start with a verb: الْمَطْعَمُ الَّذِي فِي شَارِعِنَا, \"the restaurant on our street\". This lesson keeps to descriptions where the noun does the action or is somewhere. When the noun is the object (\"the book that I read\"), a pointing-back pronoun is needed — that's the next lesson."
+        "The description doesn't have to start with a verb: الْمَطْعَمُ الَّذِي فِي شَارِعِنَا, \"the restaurant on our street\". This lesson keeps to descriptions where the noun does the action or is somewhere. When the noun is the object (\"the hotel that I booked\"), a pointing-back pronoun is needed — that's the next lesson."
       ],
       "fr": {
         "title": "« Qui », « que », « lequel »",
@@ -53,7 +53,7 @@
       "previewSymbols": [
         "الَّذِي",
         "الَّتِي",
-        "طَالِبًا يَدْرُسُ"
+        "سَائِحًا يَنْتَظِرُ"
       ],
       "previewAudio": true
     },
@@ -79,15 +79,15 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
-          "translit": "raʾaytu ṭāliban yadrusu l-ʿarabiyyata",
-          "english": "I saw a student who studies Arabic. (indefinite: no relative word)",
+          "arabic": "رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ",
+          "translit": "raʾaytu sāʾiḥan yantaẓiru l-ḥāfilata",
+          "english": "I saw a tourist who was waiting for the bus. (indefinite: no relative word)",
           "emphasisTag": "both"
         },
         {
-          "arabic": "هَذَا هُوَ الْوَلَدُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
-          "translit": "hādhā huwa l-waladu lladhī stayqaẓa fī ṣ-ṣabāḥi",
-          "english": "This is the boy who woke up in the morning.",
+          "arabic": "هَذَا هُوَ الْمَرِيضُ الَّذِي اِسْتَيْقَظَ فِي الصَّبَاحِ",
+          "translit": "hādhā huwa l-marīḍu lladhī stayqaẓa fī ṣ-ṣabāḥi",
+          "english": "This is the patient who woke up in the morning.",
           "emphasisTag": "both"
         },
         {
@@ -306,8 +306,8 @@
                 "objectId": "gr:relative-clauses"
               },
               {
-                "a": "الْمَدْرَسَةُ الَّتِي فِي قَرْيَتِنَا",
-                "b": "the school in our village",
+                "a": "الصَّيْدَلِيَّةُ الَّتِي فِي قَرْيَتِنَا",
+                "b": "the pharmacy in our village",
                 "objectId": "gr:relative-clauses"
               },
               {
@@ -481,15 +481,15 @@
       },
       "questions": [
         {
-          "arabicPrompt": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ",
-          "prompt": "What comes right before يَدْرُسُ (studies)?",
+          "arabicPrompt": "رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ",
+          "prompt": "What comes right before يَنْتَظِرُ (was waiting)?",
           "options": [
             {
               "label": "الَّذِي",
               "correct": false
             },
             {
-              "label": "Nothing — طَالِبًا is indefinite",
+              "label": "Nothing — سَائِحًا is indefinite",
               "correct": true
             },
             {
@@ -497,14 +497,14 @@
               "correct": false
             }
           ],
-          "explanation": "طَالِبًا has no الـ, so no relative word is used: the description follows it directly.",
+          "explanation": "سَائِحًا has no الـ, so no relative word is used: the description follows it directly.",
           "_objectId": "gr:relative-clauses",
           "_skill": "grammar",
           "fr": {
             "prompt": "Qu'est-ce qui vient juste avant يَدْرُسُ (étudie) ?",
             "explanation": "طَالِبًا n'a pas de الـ, donc pas de relatif : la description le suit directement."
           },
-          "audioText": "رَأَيْتُ طَالِبًا يَدْرُسُ الْعَرَبِيَّةَ"
+          "audioText": "رَأَيْتُ سَائِحًا يَنْتَظِرُ الْحَافِلَةَ"
         },
         {
           "prompt": "Which phrase means \"the neighbour (f.) who lives on our street\"?",
