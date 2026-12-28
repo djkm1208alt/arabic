@@ -32,8 +32,8 @@
       "type": "explain",
       "title": "تَ on Form III: Form VI",
       "body": [
-        "Form VI (تَفَاعَلَ) → reciprocal. Its mark is تَ added in front of Form III's pattern, so the long ā after the first root letter is still there: تَكَاتَبَ \"to write to each other\", from ك-ت-ب, the root of كَتَبَ and كِتَاب.",
-        "Form VI usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\". So its subject is usually plural or dual: تَعَاوَنَ الطُّلَّابُ, تَبَادَلْنَا الْكُتُبَ. One person can still do it with someone else, using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\". Usually, not always: تَبَارَكَ, \"blessed is\", is Form VI with no one else involved.",
+        "Form VI (تَفَاعَلَ) → reciprocal. Its mark is تَ added in front of Form III's pattern, so the long ā after the first root letter is still there: تَكَاتَبَ \"to write to each other\", from ك-ت-ب, the root of كَتَبَ and كَاتِب.",
+        "Form VI usually makes an action shared, done to or with each other: تَعَاوَنَ \"to cooperate\" (to help one another), تَبَادَلَ \"to exchange\", تَعَارَفَ \"to get to know one another\". So its subject is usually plural or dual: تَعَاوَنَ الزُّمَلَاءُ, تَبَادَلْنَا الْأَخْبَارَ. One person can still do it with someone else, using مَعَ: تَعَاوَنْتُ مَعَ زَمِيلِي, \"I cooperated with my colleague\". Usually, not always: تَبَارَكَ, \"blessed is\", is Form VI with no one else involved.",
         "Form VI is to Form III what Form V is to Form II: both add تَ. So look at what follows the تَ. A long ā means Form VI (تَكَاتَبَ); a doubled letter means Form V (تَكَلَّمَ). The present tense works like Form V's: ya- and fatḥas throughout — يَتَعَاوَنُ, يَتَبَادَلُ."
       ],
       "fr": {
@@ -62,15 +62,15 @@
       },
       "items": [
         {
-          "arabic": "تَكَاتَبَ الطَّالِبَانِ",
-          "translit": "takātaba ṭ-ṭālibāni",
-          "english": "The two students wrote to each other.",
+          "arabic": "تَكَاتَبَ الزَّمِيلَانِ",
+          "translit": "takātaba z-zamīlāni",
+          "english": "The two colleagues wrote to each other.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "تَبَادَلْنَا الْكُتُبَ",
-          "translit": "tabādalnā l-kutuba",
-          "english": "We exchanged books.",
+          "arabic": "تَبَادَلْنَا الْأَخْبَارَ",
+          "translit": "tabādalnā l-akhbāra",
+          "english": "We exchanged news.",
           "emphasisTag": "general"
         },
         {
@@ -80,9 +80,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ",
-          "translit": "taʿāwana ṭ-ṭullābu ʿalā l-wājibi",
-          "english": "The students cooperated on the homework.",
+          "arabic": "تَعَاوَنَ الزُّمَلَاءُ فِي الْعَمَلِ",
+          "translit": "taʿāwana z-zumalāʾu fī l-ʿamali",
+          "english": "The colleagues cooperated at work.",
           "emphasisTag": "both"
         },
         {
@@ -305,9 +305,9 @@
         ],
         "variants": {
           "general": {
-            "prompt": "We swapped books with each other. Choose the verb.",
+            "prompt": "We swapped news with each other. Choose the verb.",
             "before": "",
-            "after": " الْكُتُبَ",
+            "after": " الْأَخْبَارَ",
             "options": [
               "تَبَادَلْنَا",
               "بَدَّلْنَا"
@@ -331,9 +331,9 @@
             }
           },
           "both": {
-            "prompt": "The students helped one another. Choose the verb.",
+            "prompt": "The colleagues helped one another. Choose the verb.",
             "before": "",
-            "after": " الطُّلَّابُ عَلَى الْوَاجِبِ",
+            "after": " الزُّمَلَاءُ فِي الْعَمَلِ",
             "options": [
               "سَاعَدَ",
               "تَعَاوَنَ"
@@ -350,15 +350,15 @@
     {
       "type": "practice-choice",
       "title": "Meaning tendency",
-      "arabicPrompt": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ",
+      "arabicPrompt": "تَعَاوَنَ الزُّمَلَاءُ فِي الْعَمَلِ",
       "prompt": "Who helped whom in this sentence?",
       "options": [
         {
-          "label": "The students helped one another",
+          "label": "The colleagues helped one another",
           "correct": true
         },
         {
-          "label": "The students helped the teacher",
+          "label": "The colleagues helped the engineer",
           "correct": false
         },
         {
@@ -366,7 +366,7 @@
           "correct": false
         }
       ],
-      "explanation": "Form VI usually makes the action shared: the students helped one another. Helping someone else would be Form III, with that person as the object: سَاعَدَ الطُّلَّابُ الْمُعَلِّمَ. No named doer at all is Form VII.",
+      "explanation": "Form VI usually makes the action shared: the colleagues helped one another. Helping someone else would be Form III, with that person as the object: سَاعَدَ الزُّمَلَاءُ الْمُهَنْدِسَ. No named doer at all is Form VII.",
       "_objectId": "gr:form-vi",
       "_skill": "grammar",
       "fr": {
@@ -374,7 +374,7 @@
         "prompt": "Qui a aidé qui dans cette phrase ?",
         "explanation": "La forme VI rend généralement l'action partagée : les étudiants se sont aidés les uns les autres. Aider quelqu'un d'autre serait la forme III, avec cette personne comme complément : سَاعَدَ الطُّلَّابُ الْمُعَلِّمَ. Aucun auteur nommé du tout, c'est la forme VII."
       },
-      "audioText": "تَعَاوَنَ الطُّلَّابُ عَلَى الْوَاجِبِ"
+      "audioText": "تَعَاوَنَ الزُّمَلَاءُ فِي الْعَمَلِ"
     },
     {
       "type": "quiz",
@@ -466,7 +466,7 @@
     {
       "type": "complete",
       "title": "Five forms down",
-      "message": "Form VI — تَ on Form III's long ā, for actions done to or with each other: تَعَاوَنَ الطُّلَّابُ. Next comes Form VII, where the subject undergoes the action and no doer is named.",
+      "message": "Form VI — تَ on Form III's long ā, for actions done to or with each other: تَعَاوَنَ الزُّمَلَاءُ. Next comes Form VII, where the subject undergoes the action and no doer is named.",
       "finishLabel": "Continue",
       "fr": {
         "title": "Cinq formes acquises",

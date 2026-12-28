@@ -32,7 +32,7 @@
       "title": "It happened: Form VII",
       "body": [
         "Form VII (اِنْفَعَلَ) → it happened, with no doer named. Its mark is اِنْ in front of the root: ك-س-ر → اِنْكَسَرَ \"to break, to get broken\". اِنْفَتَحَ and اِنْغَلَقَ (\"to open\" and \"to close\", by themselves) have the same shape.",
-        "Form VII is intransitive: it never takes an object and never names a doer. Its subject undergoes the action. Compare كَسَرَ الْوَلَدُ الْقَلَمَ, \"the boy broke the pen\" (Form I: a doer and an object), with اِنْكَسَرَ الْقَلَمُ, \"the pen broke\" (Form VII: no doer). The subject is often a thing, but it can be a person: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
+        "Form VII is intransitive: it never takes an object and never names a doer. Its subject undergoes the action. Compare كَسَرَ الرَّجُلُ الْهَاتِفَ, \"the man broke the phone\" (Form I: a doer and an object), with اِنْكَسَرَ الْهَاتِفُ, \"the phone broke\" (Form VII: no doer). The subject is often a thing, but it can be a person: اِنْصَرَفَ الْمُوَظَّفُونَ, \"the employees left\".",
         "In the present the اِ drops and the verb opens on ya-, with a kasra before the last letter: اِنْكَسَرَ → يَنْكَسِرُ, اِنْصَرَفَ → يَنْصَرِفُ. One trap: not every verb that starts with اِنْ is Form VII. In اِنْتَظَرَ (\"to wait\") the ن is a root letter (ن-ظ-ر), and the ت after it marks Form VIII — the next lesson."
       ],
       "fr": {
@@ -67,9 +67,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "اِنْكَسَرَ الْقَلَمُ",
-          "translit": "inkasara l-qalamu",
-          "english": "The pen broke.",
+          "arabic": "اِنْكَسَرَ الْهَاتِفُ",
+          "translit": "inkasara l-hātifu",
+          "english": "The phone broke.",
           "emphasisTag": "general"
         },
         {
@@ -79,9 +79,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "اِنْصَرَفَ الطُّلَّابُ بَعْدَ الدَّرْسِ",
-          "translit": "inṣarafa ṭ-ṭullābu baʿda d-darsi",
-          "english": "The students left after the lesson.",
+          "arabic": "اِنْصَرَفَ الْمُوَظَّفُونَ بَعْدَ الْعَمَلِ",
+          "translit": "inṣarafa l-muwaẓẓafūna baʿda l-ʿamali",
+          "english": "The employees left after work.",
           "emphasisTag": "both"
         },
         {
@@ -181,7 +181,7 @@
                 "correct": true
               }
             ],
-            "explanation": "اِنْصَرَفَ puts اِنْ in front of the root ص-ر-ف — Form VII. Its subject can be a person: اِنْصَرَفَ الطُّلَّابُ, \"the students left\".",
+            "explanation": "اِنْصَرَفَ puts اِنْ in front of the root ص-ر-ف — Form VII. Its subject can be a person: اِنْصَرَفَ الْمُوَظَّفُونَ, \"the employees left\".",
             "fr": {
               "explanation": "اِنْصَرَفَ place اِنْ devant la racine ص-ر-ف — forme VII. Son sujet peut être une personne : اِنْصَرَفَ الطُّلَّابُ, « les étudiants sont partis »."
             },
@@ -300,7 +300,7 @@
           "general": {
             "prompt": "No one is named as breaking it. Choose the verb.",
             "before": "",
-            "after": " الْقَلَمُ",
+            "after": " الْهَاتِفُ",
             "options": [
               "كَسَرَ",
               "اِنْكَسَرَ"
@@ -406,29 +406,29 @@
           "prompt": "Which sentence is correct Arabic?",
           "options": [
             {
-              "label": "اِنْكَسَرَ الْوَلَدُ الْقَلَمَ",
+              "label": "اِنْكَسَرَ الرَّجُلُ الْهَاتِفَ",
               "correct": false
             },
             {
-              "label": "اِنْكَسَرَ الْقَلَمُ",
+              "label": "اِنْكَسَرَ الْهَاتِفُ",
               "correct": true
             },
             {
-              "label": "اِنْكَسَرَ الْقَلَمَ الْوَلَدُ",
+              "label": "اِنْكَسَرَ الْهَاتِفَ الرَّجُلُ",
               "correct": false
             }
           ],
-          "explanation": "Form VII never takes an object or names a doer: اِنْكَسَرَ الْقَلَمُ, \"the pen broke\". To name the boy, use Form I: كَسَرَ الْوَلَدُ الْقَلَمَ.",
+          "explanation": "Form VII never takes an object or names a doer: اِنْكَسَرَ الْهَاتِفُ, \"the phone broke\". To name the man, use Form I: كَسَرَ الرَّجُلُ الْهَاتِفَ.",
           "_objectId": "gr:form-vii",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quelle phrase est correcte en arabe ?",
             "explanation": "La forme VII ne prend jamais d'objet et ne nomme jamais d'auteur : اِنْكَسَرَ الْقَلَمُ, « le stylo s'est cassé ». Pour nommer le garçon, on emploie la forme I : كَسَرَ الْوَلَدُ الْقَلَمَ."
           },
-          "audioText": "اِنْكَسَرَ الْوَلَدُ الْقَلَمَ، اِنْكَسَرَ الْقَلَمُ، اِنْكَسَرَ الْقَلَمَ الْوَلَدُ"
+          "audioText": "اِنْكَسَرَ الرَّجُلُ الْهَاتِفَ، اِنْكَسَرَ الْهَاتِفُ، اِنْكَسَرَ الْهَاتِفَ الرَّجُلُ"
         },
         {
-          "arabicPrompt": "تَبَادَلْنَا الْكُتُبَ",
+          "arabicPrompt": "تَبَادَلْنَا الْأَخْبَارَ",
           "prompt": "Which form is the verb, and what does it add?",
           "options": [
             {
@@ -444,21 +444,21 @@
               "correct": false
             }
           ],
-          "explanation": "تَبَادَلْنَا is Form VI (تَ + a long ā): we gave each other books, the action going both ways.",
+          "explanation": "تَبَادَلْنَا is Form VI (تَ + a long ā): we passed news to each other, the action going both ways.",
           "_objectId": "gr:form-vi",
           "_skill": "grammar",
           "fr": {
             "prompt": "À quelle forme est le verbe, et qu'ajoute-t-elle ?",
             "explanation": "تَبَادَلْنَا est à la forme VI (تَ + un ā long) : nous nous sommes donné des livres, l'action allant dans les deux sens."
           },
-          "audioText": "تَبَادَلْنَا الْكُتُبَ"
+          "audioText": "تَبَادَلْنَا الْأَخْبَارَ"
         }
       ]
     },
     {
       "type": "complete",
       "title": "Six forms down",
-      "message": "Form VII — اِنْ in front: the subject undergoes the action, with no object and no named doer: اِنْكَسَرَ الْقَلَمُ. Next is Form VIII, whose ت sits inside the root.",
+      "message": "Form VII — اِنْ in front: the subject undergoes the action, with no object and no named doer: اِنْكَسَرَ الْهَاتِفُ. Next is Form VIII, whose ت sits inside the root.",
       "finishLabel": "Continue",
       "fr": {
         "title": "Six formes acquises",

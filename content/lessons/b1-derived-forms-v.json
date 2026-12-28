@@ -69,9 +69,9 @@
           "emphasisTag": "both"
         },
         {
-          "arabic": "تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
-          "translit": "taʿallamtu l-ʿarabiyyata fī l-madrasati",
-          "english": "I learned Arabic at school.",
+          "arabic": "تَعَلَّمْتُ الْعَرَبِيَّةَ فِي الْجَامِعَةِ",
+          "translit": "taʿallamtu l-ʿarabiyyata fī l-jāmiʿati",
+          "english": "I learned Arabic at university.",
           "emphasisTag": "general"
         },
         {
@@ -300,9 +300,9 @@
         ],
         "variants": {
           "general": {
-            "prompt": "I was the student, not the teacher. Choose the verb.",
+            "prompt": "I did the learning, not the teaching. Choose the verb.",
             "before": "",
-            "after": " الْعَرَبِيَّةَ فِي الْمَدْرَسَةِ",
+            "after": " الْعَرَبِيَّةَ فِي الْجَامِعَةِ",
             "options": [
               "عَلَّمْتُ",
               "تَعَلَّمْتُ"

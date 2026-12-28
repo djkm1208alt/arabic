@@ -106,5 +106,6 @@ This batch does four things:
   - **Phase 3 (`b2-u4`) is done:** merged via PR #126 (2026-12-25, main b922415). B2 went from 25.8% to 17.4%, and its ratchet from 25.9% to 17.5%.
   - **Phase 4 (`b1-u6`) is done:** merged via PR #137 (2026-12-27, main a077f72). B1 went from 24.6% to 17.8%.
   - **Phase 5 (`b1-u4`) is built** (2026-12-27): B1 went from 17.8% to 15.3%, and its ratchet to 15.3%. Phases 6–8 are next, `b2-u5` with `b1-u2` first.
+  - **Phase 7, first unit (`b1-u1`), is built** (2026-12-28): B1 went from 15.3% to 12.9% (childish 1.1% → 0.7%), and its ratchet to 13.0% / 0.7%. `b1-u5` and `b1-u3` complete phase 7.
   - `b2-u6` is in no phase yet (audit §5).
 - **`a2-dual-daily-verbs`, Quranic variant:** its distractor يَسْمَعُ may also be a correct answer. It is reported and left alone here, because this batch does not touch the Quranic track.

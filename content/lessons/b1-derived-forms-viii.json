@@ -63,15 +63,15 @@
       },
       "items": [
         {
-          "arabic": "اِشْتَرَتِ الطَّالِبَةُ كِتَابًا",
-          "translit": "ishtarati ṭ-ṭālibatu kitāban",
-          "english": "The student (f.) bought a book.",
+          "arabic": "اِشْتَرَتِ الطَّبِيبَةُ سَيَّارَةً",
+          "translit": "ishtarati ṭ-ṭabībatu sayyāratan",
+          "english": "The doctor (f.) bought a car.",
           "emphasisTag": "both"
         },
         {
-          "arabic": "اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَدْرَسَةِ",
-          "translit": "intaẓartu ṣadīqī amāma l-madrasati",
-          "english": "I waited for my friend in front of the school.",
+          "arabic": "اِنْتَظَرْتُ صَدِيقِي أَمَامَ الْمَحَطَّةِ",
+          "translit": "intaẓartu ṣadīqī amāma l-maḥaṭṭati",
+          "english": "I waited for my friend in front of the station.",
           "emphasisTag": "general"
         },
         {
@@ -81,9 +81,9 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "اِسْتَمَعْتُ إِلَى الْمُعَلِّمِ",
-          "translit": "istamaʿtu ilā l-muʿallimi",
-          "english": "I listened to the teacher.",
+          "arabic": "اِسْتَمَعْتُ إِلَى الْأَخْبَارِ",
+          "translit": "istamaʿtu ilā l-akhbāri",
+          "english": "I listened to the news.",
           "emphasisTag": "both"
         },
         {
@@ -302,7 +302,7 @@
           "general": {
             "prompt": "I stood there until my friend came. Choose the verb.",
             "before": "",
-            "after": " صَدِيقِي أَمَامَ الْمَدْرَسَةِ",
+            "after": " صَدِيقِي أَمَامَ الْمَحَطَّةِ",
             "options": [
               "نَظَرْتُ",
               "اِنْتَظَرْتُ"
@@ -328,7 +328,7 @@
           "both": {
             "prompt": "Paying attention, not just hearing. Choose the verb.",
             "before": "",
-            "after": " إِلَى الْمُعَلِّمِ",
+            "after": " إِلَى الْأَخْبَارِ",
             "options": [
               "سَمِعْتُ",
               "اِسْتَمَعْتُ"
