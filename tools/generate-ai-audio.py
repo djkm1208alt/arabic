@@ -66,12 +66,16 @@ TARGET_BITRATE = "192k"
 SILENCE_TRIM_MS = 150
 PEAK_DBFS = -3
 
-# A style prefix leaning on VoxCPM2's documented "(description) text" voice-
-# design convention, aimed at AUDIO.md's own spec: "Neutral, clear, unhurried,
-# declarative. No regional-dialect features." This is a best-effort nudge, not
-# a guarantee — the listening-QA gate is what actually decides if a batch
-# ships, not this string. Override with --style if you want to experiment.
-DEFAULT_STYLE_PREFIX = "(A calm, neutral Modern Standard Arabic voice, clear and unhurried)"
+# No style prefix by default. An earlier version of this script prepended an
+# English "(A calm, neutral Modern Standard Arabic voice...)" control
+# instruction to every prompt, leaning on VoxCPM2's documented "(description)
+# text" convention. In practice (confirmed on a real --pilot run, 2026-12-27)
+# VoxCPM2 doesn't reliably treat that parenthetical as silent direction — for
+# short single-word targets (letter names) the English instruction is several
+# times longer than the Arabic payload and came out as audible, mispronounced
+# English speech instead of being suppressed. Leave this empty; pass --style
+# only to experiment, and listen closely before trusting any non-empty value.
+DEFAULT_STYLE_PREFIX = ""
 
 # Pilot set: deliberately spans every item TYPE in the manifest (isolated
 # letter-sounds are the riskiest case for a general TTS model — see
