@@ -54,7 +54,7 @@ scope doc already exists or is expected first.
 
 ## What is built, and where scope stops (as of 2026-12-23)
 
-- **Built:** A0, A1, A2, B1 and B2 in full: 28 units and 164 lessons.
+- **Built:** A0, A1, A2, B1 and B2 in full: 28 units and 166 lessons.
   All of C1–C2 is planned, with no lessons. `content/curriculum.json` is the source of
   truth: count the lessons with `status: "available"`.
 - **M29's completeness gate** is the interface plus the lessons built when

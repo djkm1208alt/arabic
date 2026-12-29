@@ -5075,7 +5075,7 @@ async function main() {
     });
 
     // M28-B8.1 — b2-u4 (Reading the News) is taught now; a C1 unit stands in.
-    await check("M24.1: planned content shows “In development” with no Start button (Editorials & Essays, He, She, They)", async () => {
+    await check("M24.1: planned content shows “In development” with no Start button (Editorials & Essays, a planned fixture lesson)", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
         await searchFor(page, "essays");
@@ -5083,15 +5083,117 @@ async function main() {
             text: el.textContent, buttons: el.querySelectorAll("button").length, dashed: el.classList.contains("is-planned") }));
         assert(/Editorials, Essays/.test(unit.text) && /In development/.test(unit.text), `essays: ${unit.text}`);
         assert(unit.buttons === 0 && unit.dashed, "a planned unit has a button or isn't marked planned");
-        await searchFor(page, "pronouns");
-        const pl = await page.$eval('#searchResults [data-search-id="a1-pronouns"]', el => ({ text: el.textContent, buttons: el.querySelectorAll("button").length }));
-        assert(/In development/.test(pl.text) && pl.buttons === 0, `planned lesson: ${pl.text}`);
+        // M28-B18 built the last planned A0–B2 lessons, so the lesson half uses a
+        // planned fixture lesson, added to this page's curriculum only; the
+        // search index is cleared so it is rebuilt with the fixture in it.
+        await page.evaluate(() => {
+            CURRICULUM.lessons.push({ id: "qa-planned-lesson", unitId: "a1-u3", order: 99, title: "Zebra Fixture Lesson",
+                blurb: "A planned lesson that exists only in this check.", level: "A1", skills: ["vocabulary"],
+                objectives: ["lex:pro-01"], status: "planned", source: "generate" });
+            searchIndex = null;
+        });
+        await searchFor(page, "zebra fixture");
+        const pl = await page.$eval('#searchResults [data-search-id="qa-planned-lesson"]', el => ({
+            text: el.textContent, buttons: el.querySelectorAll("button").length, dashed: el.classList.contains("is-planned") }));
+        assert(/In development/.test(pl.text) && pl.buttons === 0 && pl.dashed, `planned lesson: ${pl.text}`);
+        // a word the fixture shares with real lessons: the openable ones rank first
+        const huwa = await page.evaluate(() => {
+            const g = searchRun("huwa").groups.find(x => x.key === "lessons");
+            return g ? g.items.map(r => ({ id: r.doc.id, planned: !!r.doc.planned })) : [];
+        });
+        assert(huwa.some(r => r.id === "a1-pronouns" && !r.planned) && huwa.some(r => r.id === "qa-planned-lesson" && r.planned),
+            `"huwa": ${JSON.stringify(huwa)}`);
+        assert(huwa.findIndex(r => r.planned) > huwa.map(r => r.planned).lastIndexOf(false), `"huwa": a planned result ranked above an openable one`);
         // openable results rank above planned ones when neither is a crosswalk target
         const order = await page.evaluate(() => {
             const g = searchRun("essays").groups.find(x => x.key === "lessons");
             return g.items.map(r => !!r.doc.planned);
         });
         assert(order.indexOf(false) === -1 || order.indexOf(true) > order.lastIndexOf(false), "a planned result ranked above an openable one");
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
+    // M28-B18 — a1-u3's last two lessons are built as generated lessons
+    // (m28b18 scope §5–§6). "Describing Things" has four words, a 4-question
+    // quiz and a spelling step; "He, She, They" has a 3-question quiz; each of
+    // the five new example sentences carries its own transliteration onto its
+    // word card, not the word's.
+    await check("M28-B18: “He, She, They” and “Describing Things” are built — their quizzes, the spelling step, each new example's own transliteration on its card, and generated quiz options at or below the lesson's level", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const info = await page.evaluate(() => {
+            const out = {};
+            for (const id of ["a1-pronouns", "a1-describing"]) {
+                const node = CURRICULUM.lessons.find(l => l.id === id);
+                const steps = generateLessonSteps(node);
+                const quiz = steps.find(s => s.type === "quiz");
+                out[id] = {
+                    status: node.status, objectives: node.objectives.slice(), blurb: node.blurb,
+                    quiz: quiz ? quiz.questions.length : 0,
+                    oneRight: !!quiz && quiz.questions.every(q => q.options.filter(o => o.correct).length === 1 && q.options.length >= 3),
+                    spell: steps.some(s => s.type === "exercise" && s.title === "Spell it out"),
+                    match: steps.some(s => s.type === "exercise" && s.title === "Match the pairs"),
+                    cards: steps.filter(s => s.type === "example-set").flatMap(s => s.items)
+                        .map(c => ({ word: c.symbolWord, ex: c.examples[0] || null })),
+                };
+            }
+            out.examples = Object.fromEntries(["lex:pro-01", "lex:pro-02", "lex:pro-03", "lex:adj-10", "lex:adj-11"]
+                .map(id => [id, LEXEME_BY_ID.get(id).example || null]));
+            return out;
+        });
+        const P = info["a1-pronouns"], D = info["a1-describing"];
+        assert(P.status === "available" && D.status === "available", `statuses: ${P.status}, ${D.status}`);
+        assert(JSON.stringify(D.objectives) === JSON.stringify(["lex:adj-10", "lex:adj-11", "lex:adj-16", "lex:adj-17"]), `a1-describing objectives: ${D.objectives.join(", ")}`);
+        assert(!/In development/.test(D.blurb), `a1-describing blurb: ${D.blurb}`);
+        assert(P.quiz === 3 && D.quiz === 4 && P.oneRight && D.oneRight, `quizzes: pronouns ${P.quiz}, describing ${D.quiz}`);
+        assert(P.match && D.match, "a lesson lost its match-the-pairs step");
+        assert(D.spell && !P.spell, `spelling: describing ${D.spell}, pronouns ${P.spell} (the pronouns are two letters each)`);
+        for (const [id, ex] of Object.entries(info.examples)) {
+            assert(ex && ex.ar && ex.en && ex.translit, `${id} has no full example: ${JSON.stringify(ex)}`);
+            const card = P.cards.concat(D.cards).find(c => c.ex && c.ex.arabic === ex.ar);
+            assert(card && card.ex.translit === ex.translit && card.ex.english === ex.en, `${id}: card shows ${JSON.stringify(card && card.ex)}`);
+        }
+        // the quiz's wrong options come from the lesson's level or below: صَحِيح
+        // (B2, "true, correct") never sits next to صَادِق ("truthful"), and every
+        // generated lesson still gets three wrong options per question
+        const levels = await page.evaluate(() => {
+            const bad = [], short = [];
+            let truthfulRuns = 0, trueCorrect = 0;
+            for (const node of CURRICULUM.lessons.filter(l => l.source === "generate" && l.status === "available")) {
+                const lex = node.objectives.map(id => LEXEME_BY_ID.get(id)).filter(Boolean);
+                for (let run = 0; run < 4; run++) {
+                    const quiz = generateLessonSteps(node).find(s => s.type === "quiz");
+                    if (!quiz) continue;
+                    for (const q of quiz.questions) {
+                        const target = LEXEME_BY_ID.get(q._objectId);
+                        if (q.options.length !== 4) short.push(`${node.id}/${target.ar}: ${q.options.length} options`);
+                        for (const o of q.options.filter(o => !o.correct)) {
+                            const fits = lex.concat(LEXEMES.filter(x => x.topic === target.topic))
+                                .some(x => x.en === o.label && levelIndex(x.level) <= levelIndex(node.level));
+                            if (!fits) bad.push(`${node.id}/${target.ar}: "${o.label}"`);
+                        }
+                    }
+                }
+            }
+            const describing = CURRICULUM.lessons.find(l => l.id === "a1-describing");
+            for (let run = 0; run < 40; run++) {
+                const q = generateLessonSteps(describing).find(s => s.type === "quiz").questions.find(q => q._objectId === "lex:adj-17");
+                truthfulRuns++;
+                if (q.options.some(o => o.label === "true, correct")) trueCorrect++;
+            }
+            return { bad, short, truthfulRuns, trueCorrect };
+        });
+        assert(levels.bad.length === 0, `wrong options above the lesson's level: ${levels.bad.slice(0, 6).join(" | ")}`);
+        assert(levels.short.length === 0, `questions short of options: ${levels.short.slice(0, 6).join(" | ")}`);
+        assert(levels.truthfulRuns === 40 && levels.trueCorrect === 0, `"true, correct" was offered for صَادِق in ${levels.trueCorrect} of ${levels.truthfulRuns} quizzes`);
+        // on screen: the word cards of "He, She, They" show each sentence's own transliteration
+        await page.evaluate(() => startCurriculumLesson("a1-pronouns"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.locator("#lessonNextBtn").click();
+        const shown = await page.locator("#view-lesson").innerText();
+        for (const id of ["lex:pro-01", "lex:pro-02", "lex:pro-03"])
+            assert(shown.includes(info.examples[id].translit) && shown.includes(info.examples[id].en), `${id}'s example isn't shown with its own transliteration`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });

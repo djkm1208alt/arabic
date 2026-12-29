@@ -1,6 +1,6 @@
 # M28-B18 — `a1-u3` Everyday Words: the last two lessons, "He, She, They" and "Describing Things"
 
-**Status:** 📝 Plan, 2026-12-29. It awaits approval of the §10 decisions.
+**Status:** ✅ Approved 2026-12-29: the user said "Use recommendations", so every §10 recommendation is approved (the four adjectives; هُوَ, هِيَ, هُمْ as planned; the five sentences of §5.2; a transliteration on each; the fixture lesson in the M24.1 check). **Built** the same day on `claude/m28b18-a1-u3`, as §5–§6 describe, with one change that §12 records: the AI check found a quiz option that could also be right, and the user chose to filter generated quiz options by level. Both lessons are `available`, and 166 lessons are built. The register lint keeps A1 at 0.0% (248 → 252 sentences) with no new warning. The M24.1 check uses its fixture lesson, and the new M28-B18 check passes.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. `a1-u3` was laid out in the M16 curriculum review ([content/m16-curriculum-review.md](content/m16-curriculum-review.md) §3), where these two lessons were already `planned`. Its sentences follow M28-B17's register policy ([general_arabic_register_and_domains.md](general_arabic_register_and_domains.md)).
 
@@ -36,7 +36,7 @@ It is small, but:
 - the lesson count in `CLAUDE.md` and `ROADMAP.md`.
 
 **Out:**
-- **Engine:** no change. `generateLessonSteps()` builds both lessons as it is.
+- **Engine:** no change was planned. `generateLessonSteps()` builds both lessons as it is. The build added one filter to its quiz, by the user's choice (§12).
 - **New objects:** no new lexemes, grammar points or texts.
 - **A0's `l2` lesson:** it stays `preview`.
 - **C1–C2:** not touched.
@@ -189,3 +189,23 @@ The existing full walk already takes every available lesson to completion.
   - A2's "book" and "library" word warnings, from `a2-u3`'s root families;
   - the `a2-dual-daily-verbs` Quranic distractor;
   - the soft C12 warning on `lex:peo-22`'s أَخِي صَغِير ("a person who is 'big' or 'small'").
+
+## 12. Built differently: quiz options filtered by level (2026-12-29)
+
+**The flag.** The AI check of the batch found one quiz that could have two right answers. A generated quiz takes its wrong options from the lesson's own words, then from the target word's topic at any level. For صَادِق ("truthful"), the topic offers صَحِيح (`lex:nws-34`, B2, "true, correct"). Dictionaries list "true" among صَادِق's meanings, so the learner could defend either answer. It would have come up in about 1 quiz in 14.
+
+**The choice.** The user chose to filter by level (2026-12-29). The other option was to leave it and note the flag.
+
+**The change.** In `generateLessonSteps()`, a topic word above the lesson's level is no longer a wrong option. The lesson's own words are unchanged. It is a single condition in the quiz's topic filter, and the protected audio code is not touched.
+
+**Its reach.**
+- It changes the wrong-option pools of 155 words across all 20 generated lessons. Each loses only the words above its lesson's level.
+- Before, an A1 quiz could offer a B2 gloss such as "programme (on the radio or TV)" or "problem".
+- Every question keeps three wrong options: the smallest filtered pool has 7 words (`a1-weather`, حَارّ).
+
+**The test.** The M28-B18 QA check now also:
+- generates every generated lesson's quiz four times, and asserts that each wrong option is a word at or below the lesson's level and that each question has four options;
+- generates "Describing Things" 40 times, and asserts that "true, correct" is never offered for صَادِق.
+
+With the filter taken out, the check fails, naming A1 quizzes that offered B2 glosses.
+
