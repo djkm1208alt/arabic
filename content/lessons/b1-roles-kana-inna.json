@@ -20,7 +20,7 @@
         "كَانَ and إِنَّ come before a nominal sentence you already know, and give its two halves new names. After كَانَ, the subject is اسْم كَانَ and the predicate is خَبَر كَانَ: كَانَ الطَّقْسُ جَمِيلًا, \"the weather was beautiful\". After إِنَّ, they are اسْم إِنَّ and خَبَر إِنَّ: إِنَّ الْعَمَلَ سَهْلٌ, \"the work is truly easy\".",
         "كَانَ is a verb, but the noun after it is not its doer (فَاعِل): it is still the sentence's subject, renamed. You already know which half changes its ending after each; here you only name the halves.",
         "The subject of كَانَ can be its ending: in كُنْتُ مَرِيضًا, \"I was ill\", the subject is ـتُ, \"I\", and مَرِيضًا is خَبَر كَانَ. The subject of إِنَّ can be a pronoun on it: إِنَّهُ, \"truly, he\" or \"truly, it\"; إِنَّا, \"truly, we\".",
-        "When the predicate of إِنَّ is a phrase, it can come first, and the subject waits: إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً, \"the school truly has a library\", where مَكْتَبَةً is اسْم إِنَّ.",
+        "When the predicate of إِنَّ is a phrase, it can come first, and the subject waits: إِنَّ فِي الْفُنْدُقِ مَطْعَمًا, \"the hotel truly has a restaurant\", where مَطْعَمًا is اسْم إِنَّ.",
         "In the Qur'an, وَكَانَ اللَّهُ عَلِيمًا حَكِيمًا, \"and Allāh is ever Knowing and Wise\" (4:17, Sahih International), uses كَانَ for what God always is, not for a past that has ended."
       ],
       "fr": {
@@ -69,15 +69,15 @@
           "emphasisTag": "general"
         },
         {
-          "arabic": "إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً",
-          "translit": "inna fī l-madrasati maktabatan",
-          "english": "The school truly has a library. (the subject, مَكْتَبَةً, waits)",
+          "arabic": "إِنَّ فِي الْفُنْدُقِ مَطْعَمًا",
+          "translit": "inna fī l-funduqi maṭʿaman",
+          "english": "The hotel truly has a restaurant. (the subject, مَطْعَمًا, waits)",
           "emphasisTag": "general"
         },
         {
-          "arabic": "كَانَ الْوَلَدُ سَعِيدًا",
-          "translit": "kāna l-waladu saʿīdan",
-          "english": "The boy was happy. (الْوَلَدُ is اسْم كَانَ, not a doer)",
+          "arabic": "كَانَ الْمُسَافِرُ مُتْعَبًا",
+          "translit": "kāna l-musāfiru mutʿaban",
+          "english": "The traveller was tired. (الْمُسَافِرُ is اسْم كَانَ, not a doer)",
           "emphasisTag": "general"
         },
         {
@@ -623,8 +623,8 @@
             "objectIds": [
               "gr:kana-inna-roles"
             ],
-            "sentenceHtml": "إِنَّ فِي الْمَدْرَسَةِ <mark class=\"label-target\">مَكْتَبَةً</mark>",
-            "audioText": "إِنَّ فِي الْمَدْرَسَةِ مَكْتَبَةً",
+            "sentenceHtml": "إِنَّ فِي الْفُنْدُقِ <mark class=\"label-target\">مَطْعَمًا</mark>",
+            "audioText": "إِنَّ فِي الْفُنْدُقِ مَطْعَمًا",
             "options": [
               {
                 "key": "ismkana",
@@ -832,9 +832,9 @@
       "title": "Renamed, not a doer",
       "_objectId": "txt:role-boy-was-happy",
       "_skill": "grammar",
-      "arabicPrompt": "كَانَ الْوَلَدُ سَعِيدًا",
-      "audioText": "كَانَ الْوَلَدُ سَعِيدًا",
-      "prompt": "كَانَ is a verb. So is الْوَلَدُ its doer?",
+      "arabicPrompt": "كَانَ الْمُسَافِرُ مُتْعَبًا",
+      "audioText": "كَانَ الْمُسَافِرُ مُتْعَبًا",
+      "prompt": "كَانَ is a verb. So is الْمُسَافِرُ its doer?",
       "options": [
         {
           "label": "No: it is اسْم كَانَ, the subject renamed",
@@ -849,7 +849,7 @@
           "correct": false
         }
       ],
-      "explanation": "Take كَانَ away and you have الْوَلَدُ سَعِيدٌ, \"the boy is happy\": الْوَلَدُ is the subject. After كَانَ it keeps that job under a new name, اسْم كَانَ, and سَعِيدًا is خَبَر كَانَ.",
+      "explanation": "Take كَانَ away and you have الْمُسَافِرُ مُتْعَبٌ, \"the traveller is tired\": الْمُسَافِرُ is the subject. After كَانَ it keeps that job under a new name, اسْم كَانَ, and مُتْعَبًا is خَبَر كَانَ.",
       "fr": {
         "title": "Renommé, pas un auteur",
         "prompt": "كَانَ est un verbe. الْوَلَدُ est-il donc son auteur ?",

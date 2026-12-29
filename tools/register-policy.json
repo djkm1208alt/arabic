@@ -9,7 +9,7 @@
     "watchLemmaMax": 0.05
   },
   "ratchet": {
-    "_comment": "Hard ceiling per level for the cliche-cluster share, the childish share and the hard collocation count. A level that has been rewritten sits at or under the caps; a level that has not yet been rewritten sits at its measured share on the day the policy landed, and may only go down. Lower a number when a batch lands (never raise one). `tolerance` absorbs rounding from small edits. Lowered after M28-B17 phases 1–2 (A0–A2 sit under the 5–10% band; B1/B2 at their measured share after the first B1/B2 batch). B2 lowered again after phase 3 (b2-u4 Reading the News), to its measured 17.4%. B1 lowered after phase 4 (b1-u6 Connected Writing), from 24.7% to its measured 17.8% cluster / 1.1% childish. B1 lowered again after phase 5 (b1-u4 Unvowelled Reading), to its measured 15.3%. B1 and B2 lowered after phase 6 (b1-u2 Relative Clauses and b2-u5 Broadcast): B1 to its measured 10.5%, B2 to its measured 11.8% cluster / 0.6% childish. B1 lowered again after phase 7's first unit (b1-u1 Derived Forms), to its measured 8.2% cluster / 0.6% childish, and after its second (b1-u5 Understanding Standard Speech), to its measured 4.9% / 0.3%, and after its third (b1-u3 Verbal Nouns & Participles), to its measured 3.5% / 0.3%. B2 lowered again after phase 8 (b2-u1 Case System, b2-u2 Passive & Conditionals, b2-u3 Weak Verbs), to its measured 7.9% / 0.2%. With every audit phase for it done, B1 is marked rewritten. B2 lowered again after phase 9 (b2-u6 Argumentative Writing), to its measured 4.2% / 0.2%, and marked rewritten, since every audit phase for it is done.",
+    "_comment": "Hard ceiling per level for the cliche-cluster share, the childish share and the hard collocation count. A level that has been rewritten sits at or under the caps; a level that has not yet been rewritten sits at its measured share on the day the policy landed, and may only go down. Lower a number when a batch lands (never raise one). `tolerance` absorbs rounding from small edits. Lowered after M28-B17 phases 1–2 (A0–A2 sit under the 5–10% band; B1/B2 at their measured share after the first B1/B2 batch). B2 lowered again after phase 3 (b2-u4 Reading the News), to its measured 17.4%. B1 lowered after phase 4 (b1-u6 Connected Writing), from 24.7% to its measured 17.8% cluster / 1.1% childish. B1 lowered again after phase 5 (b1-u4 Unvowelled Reading), to its measured 15.3%. B1 and B2 lowered after phase 6 (b1-u2 Relative Clauses and b2-u5 Broadcast): B1 to its measured 10.5%, B2 to its measured 11.8% cluster / 0.6% childish. B1 lowered again after phase 7's first unit (b1-u1 Derived Forms), to its measured 8.2% cluster / 0.6% childish, and after its second (b1-u5 Understanding Standard Speech), to its measured 4.9% / 0.3%, and after its third (b1-u3 Verbal Nouns & Participles), to its measured 3.5% / 0.3%. B2 lowered again after phase 8 (b2-u1 Case System, b2-u2 Passive & Conditionals, b2-u3 Weak Verbs), to its measured 7.9% / 0.2%. With every audit phase for it done, B1 is marked rewritten. B2 lowered again after phase 9 (b2-u6 Argumentative Writing), to its measured 4.2% / 0.2%, and marked rewritten, since every audit phase for it is done. B1 lowered again after phase 10 (b1-u7 Grammatical Roles), to its measured 1.7% / 0.0%.",
     "tolerance": 0.005,
     "levels": {
       "A0": {
@@ -28,8 +28,8 @@
         "rewritten": true
       },
       "B1": {
-        "cluster": 0.035,
-        "childish": 0.003,
+        "cluster": 0.018,
+        "childish": 0,
         "rewritten": true
       },
       "B2": {

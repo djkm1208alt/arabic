@@ -123,15 +123,15 @@
           "audioText": "عَلَى، هَذَا، كَتَبَ"
         },
         {
-          "arabicPrompt": "هُوَ فِي الْبَيْتِ",
+          "arabicPrompt": "هُوَ فِي الْعَمَلِ",
           "prompt": "What is the predicate (خَبَر)?",
           "options": [
             {
-              "label": "The whole phrase فِي الْبَيْتِ",
+              "label": "The whole phrase فِي الْعَمَلِ",
               "correct": true
             },
             {
-              "label": "الْبَيْتِ alone",
+              "label": "الْعَمَلِ alone",
               "correct": false
             },
             {
@@ -139,14 +139,14 @@
               "correct": false
             }
           ],
-          "explanation": "What is said about هُوَ, \"he\", is where he is: the whole phrase فِي الْبَيْتِ, \"at home\". هُوَ is the subject.",
+          "explanation": "What is said about هُوَ, \"he\", is where he is: the whole phrase فِي الْعَمَلِ, \"at work\". هُوَ is the subject.",
           "_objectId": "gr:mubtada-khabar",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel est le prédicat (خَبَر) ?",
             "explanation": "Ce qu'on dit de هُوَ, « il », c'est où il est : tout le groupe فِي الْبَيْتِ, « à la maison ». هُوَ est le sujet."
           },
-          "audioText": "هُوَ فِي الْبَيْتِ"
+          "audioText": "هُوَ فِي الْعَمَلِ"
         },
         {
           "prompt": "Which sentence has a whole sentence as its predicate?",
@@ -182,15 +182,15 @@
               "correct": true
             },
             {
-              "label": "الطُّلَّابُ",
+              "label": "الزُّمَلَاءُ",
               "correct": false
             },
             {
-              "label": "الدَّرْسَ",
+              "label": "الرِّسَالَةَ",
               "correct": false
             }
           ],
-          "explanation": "الطُّلَّابُ comes before the verb, so it is the subject; the doer of كَتَبُوا is its ending ـوا, \"they\". That is why the verb is plural here.",
+          "explanation": "الزُّمَلَاءُ comes before the verb, so it is the subject; the doer of كَتَبُوا is its ending ـوا, \"they\". That is why the verb is plural here.",
           "_objectId": "gr:fail-maful",
           "_skill": "grammar",
           "fr": {
@@ -200,8 +200,8 @@
           "audioText": "الزُّمَلَاءُ كَتَبُوا الرِّسَالَةَ"
         },
         {
-          "arabicPrompt": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ",
-          "prompt": "What is الْمُعَلِّمَ?",
+          "arabicPrompt": "إِنَّ الْمُهَنْدِسَ فِي الشَّرِكَةِ",
+          "prompt": "What is الْمُهَنْدِسَ?",
           "options": [
             {
               "label": "اسْم إِنَّ, the subject of inna",
@@ -216,14 +216,14 @@
               "correct": false
             }
           ],
-          "explanation": "الْمُعَلِّمَ, \"the teacher\", is what the sentence is about, after إِنَّ: اسْم إِنَّ. The phrase فِي الْمَدْرَسَةِ is خَبَر إِنَّ. إِنَّ is a particle, so it takes no object.",
+          "explanation": "الْمُهَنْدِسَ, \"the engineer\", is what the sentence is about, after إِنَّ: اسْم إِنَّ. The phrase فِي الشَّرِكَةِ is خَبَر إِنَّ. إِنَّ is a particle, so it takes no object.",
           "_objectId": "gr:kana-inna-roles",
           "_skill": "grammar",
           "fr": {
             "prompt": "Qu'est-ce que الْمُعَلِّمَ ?",
             "explanation": "الْمُعَلِّمَ, « l'enseignant », est ce dont parle la phrase, après إِنَّ : اسْم إِنَّ. Le groupe فِي الْمَدْرَسَةِ est خَبَر إِنَّ. إِنَّ est une particule : elle ne prend pas de complément d'objet."
           },
-          "audioText": "إِنَّ الْمُعَلِّمَ فِي الْمَدْرَسَةِ"
+          "audioText": "إِنَّ الْمُهَنْدِسَ فِي الشَّرِكَةِ"
         },
         {
           "arabicPrompt": "كُنَّا فِي الْمَطَارِ",
@@ -252,15 +252,15 @@
           "audioText": "كُنَّا فِي الْمَطَارِ"
         },
         {
-          "arabicPrompt": "قَلَمُ الْمُعَلِّمِ جَدِيدٌ",
+          "arabicPrompt": "هَاتِفُ الطَّبِيبِ جَدِيدٌ",
           "prompt": "Which word is the possessor (مُضَاف إِلَيْهِ)?",
           "options": [
             {
-              "label": "الْمُعَلِّمِ",
+              "label": "الطَّبِيبِ",
               "correct": true
             },
             {
-              "label": "قَلَمُ",
+              "label": "هَاتِفُ",
               "correct": false
             },
             {
@@ -268,20 +268,20 @@
               "correct": false
             }
           ],
-          "explanation": "قَلَمُ الْمُعَلِّمِ, \"the teacher's pen\", is an iḍāfa, and its second noun, الْمُعَلِّمِ, is the possessor. The whole phrase is the subject, and جَدِيدٌ, \"new\", the predicate.",
+          "explanation": "هَاتِفُ الطَّبِيبِ, \"the doctor's phone\", is an iḍāfa, and its second noun, الطَّبِيبِ, is the possessor. The whole phrase is the subject, and جَدِيدٌ, \"new\", the predicate.",
           "_objectId": "gr:idafa",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot est le complément du nom (مُضَاف إِلَيْهِ) ?",
             "explanation": "قَلَمُ الْمُعَلِّمِ, « le stylo de l'enseignant », est une iḍāfa, et son second nom, الْمُعَلِّمِ, en est le complément du nom. Toute l'expression est le sujet, et جَدِيدٌ, « neuf », le prédicat."
           },
-          "audioText": "قَلَمُ الْمُعَلِّمِ جَدِيدٌ"
+          "audioText": "هَاتِفُ الطَّبِيبِ جَدِيدٌ"
         },
         {
           "prompt": "Which word's ending moves with its role (مُعْرَب)?",
           "options": [
             {
-              "label": "الطَّالِبُ",
+              "label": "الْمُوَظَّفُ",
               "correct": true
             },
             {
@@ -293,14 +293,14 @@
               "correct": false
             }
           ],
-          "explanation": "الطَّالِبُ is a noun whose ending moves with its role: الطَّالِبُ, الطَّالِبَ, الطَّالِبِ. هُوَ and الَّذِي never change: they are مَبْنِيّ.",
+          "explanation": "الْمُوَظَّفُ is a noun whose ending moves with its role: الْمُوَظَّفُ, الْمُوَظَّفَ, الْمُوَظَّفِ. هُوَ and الَّذِي never change: they are مَبْنِيّ.",
           "_objectId": "gr:mabni-murab",
           "_skill": "grammar",
           "fr": {
             "prompt": "Quel mot a une terminaison qui bouge avec son rôle (مُعْرَب) ?",
             "explanation": "الطَّالِبُ est un nom dont la terminaison bouge avec son rôle : الطَّالِبُ, الطَّالِبَ, الطَّالِبِ. هُوَ et الَّذِي ne changent jamais : ils sont مَبْنِيّ."
           },
-          "audioText": "الطَّالِبُ، هُوَ، الَّذِي"
+          "audioText": "الْمُوَظَّفُ، هُوَ، الَّذِي"
         },
         {
           "arabicPrompt": "هَذَا",
@@ -330,14 +330,14 @@
         },
         {
           "arabicPrompt": "كَتَبَ الزُّمَلَاءُ الرِّسَالَةَ",
-          "prompt": "Why is كَتَبَ singular, though الطُّلَّابُ is plural?",
+          "prompt": "Why is كَتَبَ singular, though الزُّمَلَاءُ is plural?",
           "options": [
             {
               "label": "The verb comes before its doer, so it stays singular",
               "correct": true
             },
             {
-              "label": "الطُّلَّابُ is the object",
+              "label": "الزُّمَلَاءُ is the object",
               "correct": false
             },
             {
@@ -345,7 +345,7 @@
               "correct": false
             }
           ],
-          "explanation": "A verb that comes before its doer stays singular: كَتَبَ الطُّلَّابُ. Put الطُّلَّابُ first and the verb agrees, كَتَبُوا, because its doer is then the ending ـوا.",
+          "explanation": "A verb that comes before its doer stays singular: كَتَبَ الزُّمَلَاءُ. Put الزُّمَلَاءُ first and the verb agrees, كَتَبُوا, because its doer is then the ending ـوا.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
           "fr": {

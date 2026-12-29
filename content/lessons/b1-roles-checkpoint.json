@@ -206,26 +206,26 @@
           "prompt": "Which of these is an iḍāfa?",
           "options": [
             {
-              "label": "كِتَابُ الْمُعَلِّمِ",
+              "label": "مَكْتَبُ الطَّبِيبِ",
               "correct": true
             },
             {
-              "label": "الْكِتَابُ الْجَدِيدُ",
+              "label": "الْمَكْتَبُ الْجَدِيدُ",
               "correct": false
             },
             {
-              "label": "فِي الْكِتَابِ",
+              "label": "فِي الْمَكْتَبِ",
               "correct": false
             }
           ],
-          "explanation": "كِتَابُ الْمُعَلِّمِ, \"the teacher's book\", is an iḍāfa: الْمُعَلِّمِ is its possessor. الْكِتَابُ الْجَدِيدُ is a noun and its adjective, and فِي الْكِتَابِ a particle and its noun.",
+          "explanation": "مَكْتَبُ الطَّبِيبِ, \"the doctor's office\", is an iḍāfa: الطَّبِيبِ is its possessor. الْمَكْتَبُ الْجَدِيدُ is a noun and its adjective, and فِي الْمَكْتَبِ a particle and its noun.",
           "_objectId": "gr:idafa",
           "_skill": "grammar",
           "fr": {
             "prompt": "Lequel est une iḍāfa ?",
             "explanation": "كِتَابُ الْمُعَلِّمِ, « le livre de l'enseignant », est une iḍāfa : الْمُعَلِّمِ en est le complément du nom. الْكِتَابُ الْجَدِيدُ est un nom et son adjectif, et فِي الْكِتَابِ une particule et son nom."
           },
-          "audioText": "كِتَابُ الْمُعَلِّمِ، الْكِتَابُ الْجَدِيدُ، فِي الْكِتَابِ"
+          "audioText": "مَكْتَبُ الطَّبِيبِ، الْمَكْتَبُ الْجَدِيدُ، فِي الْمَكْتَبِ"
         },
         {
           "prompt": "In which sentence is الرَّجُلُ the doer (فَاعِل)?",
@@ -649,8 +649,8 @@
             "objectIds": [
               "gr:parts-of-speech"
             ],
-            "sentenceHtml": "هَذَا الْكِتَابُ <mark class=\"label-target\">الَّذِي</mark> قَرَأْتُهُ",
-            "audioText": "هَذَا الْكِتَابُ الَّذِي قَرَأْتُهُ",
+            "sentenceHtml": "هَذَا الْعَقْدُ <mark class=\"label-target\">الَّذِي</mark> قَرَأْتُهُ",
+            "audioText": "هَذَا الْعَقْدُ الَّذِي قَرَأْتُهُ",
             "options": [
               {
                 "key": "ism",
@@ -812,15 +812,15 @@
         },
         "variants": {
           "general": {
-            "arabicPrompt": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ، ثُمَّ قَرَأَ الْكِتَابَ",
+            "arabicPrompt": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى، ثُمَّ قَرَأَ الرِّسَالَةَ",
             "prompt": "Who is the doer of قَرَأَ?",
             "options": [
               {
-                "label": "It is hidden in قَرَأَ: \"he\", the student",
+                "label": "It is hidden in قَرَأَ: \"he\", the doctor",
                 "correct": true
               },
               {
-                "label": "الْكِتَابَ",
+                "label": "الرِّسَالَةَ",
                 "correct": false
               },
               {
@@ -828,12 +828,12 @@
                 "correct": false
               }
             ],
-            "explanation": "قَرَأَ has no noun after it, so its doer is hidden in it: \"he\", the student who went to school. الْكِتَابَ is the object, what he read.",
+            "explanation": "قَرَأَ has no noun after it, so its doer is hidden in it: \"he\", the doctor who went to the hospital. الرِّسَالَةَ is the object, what he read.",
             "fr": {
               "prompt": "Qui est l'auteur de قَرَأَ ?",
               "explanation": "قَرَأَ n'a pas de nom après lui : son auteur est donc sous-entendu, « il », l'élève qui est allé à l'école. الْكِتَابَ est le complément d'objet, ce qu'il a lu."
             },
-            "audioText": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ، ثُمَّ قَرَأَ الْكِتَابَ",
+            "audioText": "ذَهَبَ الطَّبِيبُ إِلَى الْمُسْتَشْفَى، ثُمَّ قَرَأَ الرِّسَالَةَ",
             "objectIds": [
               "gr:fail-maful"
             ]
