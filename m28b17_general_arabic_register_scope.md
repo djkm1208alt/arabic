@@ -1,6 +1,6 @@
 # M28-B17 — General Arabic register and domains: the policy, its lint, the audit and the first rewrite
 
-**Status:** ✅ merged via PR #123, 2026-12-24 (main d303a86). The user asked for this batch and its four deliverables in one request, so this scope is written up with the build, not before it.
+**Status:** ✅ done. The batch merged via PR #123, 2026-12-24 (main d303a86); the ten rewrite phases of the audit plan followed, the last merged via PR #147, 2026-12-29 (main ce07d2c). The user asked for this batch and its four deliverables in one request, so this scope is written up with the build, not before it.
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. It runs before M29, so M29's translations key on the rewritten English.
 **Policy:** [general_arabic_register_and_domains.md](general_arabic_register_and_domains.md). **Audit and plan:** [docs/general-arabic-register-audit.md](docs/general-arabic-register-audit.md).
 
@@ -102,7 +102,7 @@ This batch does four things:
 
 ## 6. Follow-ups
 
-- **Phases 3–8 of the audit plan** (§5 there): `b2-u4` first, then `b1-u6`, `b1-u4`, `b2-u5` with `b1-u2`, `b1-u5` with `b1-u1` and `b1-u3`, then a polish of `b2-u1`–`b2-u3`. Each phase is one batch that lowers its ratchet.
+- **Phases 3–10 of the audit plan** (§5 there), all done: `b2-u4` first, then `b1-u6`, `b1-u4`, `b2-u5` with `b1-u2`, `b1-u5` with `b1-u1` and `b1-u3`, a polish of `b2-u1`–`b2-u3`, then `b2-u6` and `b1-u7`. Each phase is one batch that lowers its ratchet.
   - **Phase 3 (`b2-u4`) is done:** merged via PR #126 (2026-12-25, main b922415). B2 went from 25.8% to 17.4%, and its ratchet from 25.9% to 17.5%.
   - **Phase 4 (`b1-u6`) is done:** merged via PR #137 (2026-12-27, main a077f72). B1 went from 24.6% to 17.8%.
   - **Phase 5 (`b1-u4`) is done:** merged via PR #140 (2026-12-27, main e1c7144). B1 went from 17.8% to 15.3%, and its ratchet to 15.3%.
@@ -111,6 +111,9 @@ This batch does four things:
   - **Phase 7, second unit (`b1-u5`), is done:** merged via PR #143 (2026-12-28, main 79f0935). B1 went from 8.2% to 4.9% (childish 0.6% → 0.3%), under the 5% aim, and its ratchet to 4.9% / 0.3%.
   - **Phase 7, third unit (`b1-u3`), is done:** merged via PR #144 (2026-12-28, main 27b6c55). B1 went from 4.9% to 3.5% (childish stays at 0.3%), and its ratchet to 3.5% / 0.3%. `b1-u3` keeps a 7% floor from the ع-ل-م and ك-ت-ب families it teaches. Phase 7 is complete.
   - **Phase 8 (`b2-u1`–`b2-u3`) is done:** merged via PR #145 (2026-12-28, main 747e023). B2 went from 11.8% to 7.9% (childish 0.5% → 0.2%), under the 10% cap, and its ratchet to 7.9% / 0.2%. The three units are at 0%. B1 is marked `rewritten: true`.
-  - **Phase 9 (`b2-u6`) is done:** merged via PR #146 (2026-12-28, main 9e655b9), audit §5. The city library is now the city clinic, and the incidental school and book lines changed. The paper-book debate and "the office is close to home" stay, by the user's choice. `b2-u6` went from 26% to 11%, and B2 from 7.9% to 4.2%, under the 5% aim. B2's ratchet is 4.2% / 0.2%, and B2 is marked `rewritten: true`. Every audit phase is now done.
-  - **Phase 10 (`b1-u7`) is built** (2026-12-28, audit §5). The unit's six role example sentences and its single questions are rewritten, with every word keeping its kind and role, and two stale mentions of الطُّلَّابُ are fixed. هُوَ فِي الْبَيْتِ is now هُوَ فِي الْعَمَلِ, by the user's choice. `b1-u7` went from 16.5% to 1%, and B1 from 3.5% to 1.7%, with its childish share from 0.3% to 0.0%. B1's ratchet is 1.7% / 0.0%. Only `b2-u6` (11%, the paper-book debate, kept) stays above 10%.
+  - **Phase 9 (`b2-u6`) is done:** merged via PR #146 (2026-12-28, main 9e655b9), audit §5. The city library is now the city clinic, and the incidental school and book lines changed. The paper-book debate and "the office is close to home" stay, by the user's choice. `b2-u6` went from 26% to 11%, and B2 from 7.9% to 4.2%, under the 5% aim. B2's ratchet is 4.2% / 0.2%, and B2 is marked `rewritten: true`.
+  - **Phase 10 (`b1-u7`) is done:** merged via PR #147 (2026-12-29, main ce07d2c), audit §5. The unit's six role example sentences and its single questions are rewritten, with every word keeping its kind and role, and two stale mentions of الطُّلَّابُ are fixed. هُوَ فِي الْبَيْتِ is now هُوَ فِي الْعَمَلِ, by the user's choice. `b1-u7` went from 16.5% to 1%, and B1 from 3.5% to 1.7%, with its childish share from 0.3% to 0.0%. B1's ratchet is 1.7% / 0.0%. Only `b2-u6` (11%, the paper-book debate, kept) stays above 10%.
+  - **The plan is complete** (2026-12-29). Every level is under the 10% cap: A0 0.0%, A1 0.0%, A2 6.1%, B1 1.7%, B2 4.2%. Each ratchet sits at its measured share.
 - **`a2-dual-daily-verbs`, Quranic variant:** its distractor يَسْمَعُ may also be a correct answer. It is reported and left alone here, because this batch does not touch the Quranic track.
+- **A2 above the 5% aim** (6.1%, audit §4). The ك-ت-ب family in `a2-u3` stays, as the grammar target. The two library sentences in `a2-u6` could move to an adult setting, which would bring A2 to about 4.7%. That would be a small batch of its own, not scoped yet.
+- **A1 adjective warnings** (audit §4): كَبِير is in 6.6% and جَدِيد in 9.5% of A1 sentences, against a 5% watch level. They are advisory; the next A1 batch should vary its adjectives.
