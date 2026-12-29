@@ -127,9 +127,9 @@ The new nouns take the same endings as the old ones. الزُّمَلَاءُ is
 
 | Level | General sentences | Cluster | Childish | No adult domain | Hard collocations |
 |---|---|---|---|---|---|
-| A0 | 22 | 0.0% | 0.0% | 77.3% | 0 |
-| A1 | 137 | **0.0%** | 0.0% | 60.6% | 0 |
-| A2 | 148 | **6.1%** | 0.0% | 43.2% | 0 |
+| A0 | 28 | 0.0% | 0.0% | 82.1% | 0 |
+| A1 | 248 | **0.0%** | 0.0% | 65.3% | 0 |
+| A2 | 195 | **4.6%** | 0.0% | 35.9% | 0 |
 | B1 | 1431 | **1.7%** | 0.0% | 51.9% | 0 |
 | B2 | 930 | **4.2%** | 0.2% | 45.8% | 0 |
 
@@ -150,11 +150,15 @@ Domain coverage changed as follows:
 
 A0's "no domain" share is high because A0 teaches sounds and first words, not situations (policy §4).
 
-A2's remaining 6.1% comes from two sources:
-- `a2-u3` (Root & Pattern): it teaches the root ك-ت-ب through كِتَاب, مَكْتَبَة and مَكْتَب. The root family is the grammar target, and later units build on that root (`b1-u3`'s مَكْتُوب / مَكْتَب, the 2:282 nudge).
-- Two library sentences in `a2-u6`.
+A0–A2 were measured again on 2026-12-29, with the same linter. The rows above used to show the 2026-12-24 numbers (A0 22 sentences, A1 137, A2 148 at 6.1%). A2's 9 flagged sentences are the same as on 2026-12-24. Only the total grew, as the lexeme batches merged since then added example sentences, so A2's share fell from 6.1% to 4.6%. This section used to name two library sentences in `a2-u6` as a source; that was wrong. `a2-u6`'s one flagged line is the pen dialogue below.
 
-Warnings left at A1: كَبِير is in 6.6% and جَدِيد in 9.5% of sentences, against a 5% watch level. They are advisory, and the next A1 touch should vary its adjectives (قَرِيب, بَعِيد, مَشْغُول, رَخِيص, مُتَأَخِّر).
+A2's remaining 4.6% is 9 of its 195 sentences:
+- 8 explain the root families that `a2-u3` (Root & Pattern) teaches, in its lessons and its grammar rule. The unit teaches the root ك-ت-ب through كِتَاب, مَكْتَبَة and مَكْتَب, and the root د-ر-س through دَرْس and مَدْرَسَة. The root family is the grammar target, and later units build on that root (`b1-u3`'s مَكْتُوب / مَكْتَب, the 2:282 nudge).
+- 1 is the dialogue line هَلْ عِنْدَكَ قَلَمٌ؟ ("Do you have a pen?") in `a2-shopping-routine` (`txt:read-dlg-permission`), an adult exchange.
+
+The lint also warns that "book" and "library" are each in 7 of A2's 195 sentences (3.6%), against a 3% cap per word. Both come from the `a2-u3` root family.
+
+Warning left at A1: جَدِيد is in 13 of 248 sentences (5.2%), against a 5% watch level. كَبِير is down to 4.0%. The warning is advisory, and the next A1 touch should vary its adjectives (قَرِيب, بَعِيد, مَشْغُول, رَخِيص, مُتَأَخِّر).
 
 ### Per unit, B1 and B2 (cluster share of the unit's unique sentences)
 
@@ -187,7 +191,7 @@ The order is by how much a unit's sentences are reused and how far they are over
 
 After phase 6, B1 is at 10.5% and B2 at 11.8%. After phase 8, both should be under the 10% cap, with the ratchet at the cap and `rewritten: true`. One gap: `b2-u6` Argumentative Writing (24% above, 26% by the lint's unit count) is in no phase yet, and B2 cannot reach the cap without it. **After phase 8** (2026-12-28), B1 is at 3.5% and B2 at 7.9%: both are under the cap, B2 even with `b2-u6` left as it is. The ratchets sit at those measured shares, not at the cap, because a ratchet is never raised. B1 is marked `rewritten: true`; B2 stayed `rewritten: false` until `b2-u6` was done. **After phase 9** (2026-12-28), B2 is at 4.2% and is marked `rewritten: true`. With it every audit phase is done. Two units stay above 10%: `b2-u6` (11%, the paper-book debate, kept on purpose) and `b1-u7` (16%: mostly the single questions in §6, which no phase took, and two الْوَلَد lines in `b1-roles-kana-inna`). **After phase 10** (2026-12-28), B1 is at 1.7%, its childish share at 0.0%, and `b1-u7` at 1%. Only `b2-u6` (11%, the paper-book debate, kept on purpose) stays above 10%.
 
-**The plan is complete** (2026-12-29). All ten phases are merged, the last via PR #147 (main ce07d2c). Every level is under the 10% cap: A0 0.0%, A1 0.0%, A2 6.1%, B1 1.7% and B2 4.2%, and A2 is the only level above the 5% aim (§4 says where its share comes from). No level has a childish share above 0.2% or a hard collocation. Each level's ratchet in `tools/register-policy.json` sits at its measured share, so a new batch can only keep a level there or lower it.
+**The plan is complete** (2026-12-29). All ten phases are merged, the last via PR #147 (main ce07d2c). Every level is under the 10% cap and the 5% aim: A0 0.0%, A1 0.0%, A2 4.6%, B1 1.7% and B2 4.2% (A0–A2 measured again on 2026-12-29, §4). No level has a childish share above 0.2% or a hard collocation. In `tools/register-policy.json`, B1's and B2's ratchets sit at their measured shares. A0–A2's stay at the caps that phases 1–2 set (5%, 5% and 6.5%), above what they measure now. A ratchet only goes down, so a later batch may lower them.
 
 ### Phase 9: `b2-u6` Argumentative Writing
 
