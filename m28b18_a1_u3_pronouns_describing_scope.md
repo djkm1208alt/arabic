@@ -1,6 +1,6 @@
 # M28-B18 — `a1-u3` Everyday Words: the last two lessons, "He, She, They" and "Describing Things"
 
-**Status:** ✅ Approved 2026-12-29: the user said "Use recommendations", so every §10 recommendation is approved (the four adjectives; هُوَ, هِيَ, هُمْ as planned; the five sentences of §5.2; a transliteration on each; the fixture lesson in the M24.1 check). **Built** the same day on `claude/m28b18-a1-u3`, as §5–§6 describe, with one change that §12 records: the AI check found a quiz option that could also be right, and the user chose to filter generated quiz options by level. Both lessons are `available`, and 166 lessons are built. The register lint keeps A1 at 0.0% (248 → 252 sentences) with no new warning. The M24.1 check uses its fixture lesson, and the new M28-B18 check passes.
+**Status:** ✅ Done: merged via PR #149, 2026-12-29 (main 19ddd86). Approved 2026-12-29: the user said "Use recommendations", so every §10 recommendation is approved (the four adjectives; هُوَ, هِيَ, هُمْ as planned; the five sentences of §5.2; a transliteration on each; the fixture lesson in the M24.1 check). **Built** the same day on `claude/m28b18-a1-u3`, as §5–§6 describe, with one change that §12 records: the AI check found a quiz option that could also be right, and the user chose to filter generated quiz options by level. Both lessons are `available`, and 166 lessons are built. The register lint keeps A1 at 0.0% (248 → 252 sentences) with no new warning. The M24.1 check uses its fixture lesson, and the new M28-B18 check passes. `npm run qa` passed 314 of 314 before the merge.
 
 **Parent:** [ROADMAP.md](ROADMAP.md) M28. `a1-u3` was laid out in the M16 curriculum review ([content/m16-curriculum-review.md](content/m16-curriculum-review.md) §3), where these two lessons were already `planned`. Its sentences follow M28-B17's register policy ([general_arabic_register_and_domains.md](general_arabic_register_and_domains.md)).
 
@@ -156,16 +156,16 @@ The existing full walk already takes every available lesson to completion.
 
 ## 9. Acceptance criteria
 
-- [ ] `a1-pronouns` and `a1-describing` are `available`. `a1-describing` has four objectives and the new blurb.
-- [ ] The five examples are as in §5.2, after the AI check.
-- [ ] The QA check is changed as in §6, and the new check is added.
-- [ ] `npm run content:check` is clean, with the register lint at A1 0.0% / 0.0% / 0.
-- [ ] `npm run qa`: every check passes.
-- [ ] `node tools/a11y-audit.js` is clean.
-- [ ] `node tools/lint-fixtures.js` passes.
-- [ ] `node tools/signed-out-diff.js` is byte-identical to `origin/main`.
-- [ ] The AI check of the new Arabic and English is done, and the PR lists each flag and how it was resolved.
-- [ ] `CLAUDE.md` says 164 → 166 lessons, `ROADMAP.md` has the row, and this doc has its status.
+- [x] `a1-pronouns` and `a1-describing` are `available`. `a1-describing` has four objectives and the new blurb.
+- [x] The five examples are as in §5.2, after the AI check.
+- [x] The QA check is changed as in §6, and the new check is added.
+- [x] `npm run content:check` is clean, with the register lint at A1 0.0% / 0.0% / 0.
+- [x] `npm run qa`: every check passes (314 / 314).
+- [x] `node tools/a11y-audit.js` is clean.
+- [x] `node tools/lint-fixtures.js` passes.
+- [x] `node tools/signed-out-diff.js` is byte-identical to `origin/main`.
+- [x] The AI check of the new Arabic and English is done (two flags, both resolved: §12 and the C2 trial run in §5.2), and the PR lists each flag and how it was resolved.
+- [x] `CLAUDE.md` says 164 → 166 lessons, `ROADMAP.md` has the row, and this doc has its status.
 
 ## 10. Decisions to confirm
 
