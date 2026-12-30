@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** Draft, 2026-12-30. It splits M29.1 into PRs and says how each is built and checked. The choices in §10 wait for the user.
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. Next: M29.1a.
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -258,6 +258,8 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
 ---
 
 ## 10. Choices, with recommendations
+
+All ten recommendations were approved by the user on 2026-12-30.
 
 | # | Choice | Recommendation | Alternative |
 |---|---|---|---|
