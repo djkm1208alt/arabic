@@ -185,7 +185,18 @@ The existing full walk already takes every available lesson to completion.
 
   Neither is in this batch.
 
-  **Fixed after the merge, by the one-line change** (branch `claude/example-translit-fix`): a sentence now shows its own `translit` or none, and the word's transliteration stays on the card beside the word. Measured on 2026-12-29, 139 of the 144 sentences on generated word cards had no `translit` of their own. All of them are A1, in 17 lessons, and before the fix they showed the word's transliteration. A QA check ("Word cards: an example sentence shows its own transliteration or none…") covers every generated lesson, plus the أَحْمَر card in "Colours" on screen. Adding transliterations to those sentences is still open, as a content batch.
+  **Fixed after the merge, by the one-line change** (branch `claude/example-translit-fix`): a sentence now shows its own `translit` or none, and the word's transliteration stays on the card beside the word. Measured on 2026-12-29, 139 of the 144 sentences on generated word cards had no `translit` of their own. All of them are A1, in 17 lessons, and before the fix they showed the word's transliteration. A QA check ("Word cards: an example sentence shows its own transliteration or none…") covers every generated lesson, plus the أَحْمَر card in "Colours" on screen. Merged via PR #151 (2026-12-30).
+
+  **Then the content batch** (branch `claude/a1-example-translit`): every sentence a learner sees on a word card now has its own `translit`. That is 140 sentences: the 139 on generated cards (133 A1 lexemes, 6 A0) and the فَهِمَ card in "Verbs: Speaking, Hearing & Understanding". They follow the existing examples' style:
+  - the article is elided after a vowel ("fī l-madīnah", "s-sūqi");
+  - the case ending is written as the Arabic shows it;
+  - "?" and "," are kept, and the final full stop is dropped;
+  - "wa-" and "bi-" take a hyphen;
+  - a word form matches its card ("bikam", "liʾanna", "burtuqāliyy", "ṣaḥḥī");
+  - a sentence-final ة is "-ah", as on the word cards;
+  - a waṣl alif after a vowel is elided, as in the existing "tadhakkartu smahu".
+
+  The QA check now also requires every generated card's sentence to have a transliteration of its own. The other 75 examples without one aren't shown on any card.
 - **M28-B17's leftovers stay as they are:**
   - the A1 watch on جَدِيد (5.2%);
   - A2's "book" and "library" word warnings, from `a2-u3`'s root families;
