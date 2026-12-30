@@ -5198,6 +5198,43 @@ async function main() {
         await context.close();
     });
 
+    await check("Word cards: an example sentence shows its own transliteration or none, never the word's (every generated lesson; on screen in “Colours”)", async () => {
+        const { context, page, pageErrors } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const out = { cards: 0, withOwn: 0, without: 0, wrong: [] };
+            for (const node of CURRICULUM.lessons) {
+                if (node.status !== "available" || node.source !== "generate") continue;
+                const lex = node.objectives.filter(o => o.startsWith("lex:")).map(o => LEXEME_BY_ID.get(o)).filter(Boolean);
+                for (const c of generateLessonSteps(node).filter(s => s.type === "example-set").flatMap(s => s.items)) {
+                    const l = lex.find(x => x.ar === c.symbolWord);
+                    if (!l || !c.examples.length) continue;
+                    out.cards++;
+                    const own = (l.example && l.example.translit) || "";
+                    if (own) out.withOwn++; else out.without++;
+                    if (c.examples[0].translit !== own) out.wrong.push(`${node.id} ${l.id}: "${c.examples[0].translit}"`);
+                }
+            }
+            return out;
+        });
+        assert(r.wrong.length === 0, `sentences showing a transliteration that isn't their own: ${r.wrong.slice(0, 6).join(" | ")}`);
+        assert(r.withOwn > 0 && r.without > 0, `expected cards both with and without a sentence transliteration: ${JSON.stringify(r)}`);
+        // on screen: أَحْمَر keeps its own transliteration on the card, and its sentence has none after it
+        await page.evaluate(() => startCurriculumLesson("a1-colours"));
+        await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
+        await page.locator("#lessonNextBtn").click();
+        const red = await page.evaluate(() => {
+            const card = [...document.querySelectorAll("#view-lesson .harakah-card")]
+                .find(el => el.textContent.includes("أَحْمَر") && el.querySelector(".harakah-example"));
+            return card ? { name: card.querySelector(".harakah-name").textContent, example: card.querySelector(".harakah-example").textContent } : null;
+        });
+        assert(red, "no card for أَحْمَر with an example in “Colours”");
+        assert(red.name.includes("(aḥmar)"), `the word lost its transliteration: ${red.name}`);
+        assert(!red.example.includes("aḥmar") && red.example.includes("—"), `the sentence shows: ${red.example}`);
+        assert(pageErrors.length === 0, pageErrors.join(" | "));
+        await context.close();
+    });
+
     await check("M24.1: results follow the M28 emphasis (a Quranic-track word hides on the General track, and the reverse)", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
