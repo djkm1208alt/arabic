@@ -5198,7 +5198,7 @@ async function main() {
         await context.close();
     });
 
-    await check("Word cards: an example sentence shows its own transliteration or none, never the word's (every generated lesson; on screen in “Colours”)", async () => {
+    await check("Word cards: an example sentence shows its own transliteration or none, never the word's, and every sentence on a generated card has one (every generated lesson; on screen in “Colours”)", async () => {
         const { context, page, pageErrors } = await freshPage(browser);
         await gotoApp(page);
         const r = await page.evaluate(() => {
@@ -5218,8 +5218,19 @@ async function main() {
             return out;
         });
         assert(r.wrong.length === 0, `sentences showing a transliteration that isn't their own: ${r.wrong.slice(0, 6).join(" | ")}`);
-        assert(r.withOwn > 0 && r.without > 0, `expected cards both with and without a sentence transliteration: ${JSON.stringify(r)}`);
-        // on screen: أَحْمَر keeps its own transliteration on the card, and its sentence has none after it
+        assert(r.cards >= 144 && r.without === 0, `generated-card sentences without a transliteration of their own: ${r.without} of ${r.cards}`);
+        // a sentence without one shows none: take أَحْمَر's away for a moment
+        const bare = await page.evaluate(() => {
+            const ex = OBJECT_BY_ID.get("lex:col-01").example, keep = ex.translit;
+            delete ex.translit;
+            try {
+                const node = CURRICULUM.lessons.find(l => l.id === "a1-colours");
+                const card = generateLessonSteps(node).filter(s => s.type === "example-set").flatMap(s => s.items).find(c => c.symbolWord === "أَحْمَر");
+                return card.examples[0].translit;
+            } finally { ex.translit = keep; }
+        });
+        assert(bare === "", `a sentence with no transliteration of its own shows "${bare}"`);
+        // on screen: أَحْمَر keeps its own transliteration on the card, and its sentence shows its own
         await page.evaluate(() => startCurriculumLesson("a1-colours"));
         await page.waitForSelector("#view-lesson:not([hidden])", { timeout: 5000 });
         await page.locator("#lessonNextBtn").click();
@@ -5230,7 +5241,7 @@ async function main() {
         });
         assert(red, "no card for أَحْمَر with an example in “Colours”");
         assert(red.name.includes("(aḥmar)"), `the word lost its transliteration: ${red.name}`);
-        assert(!red.example.includes("aḥmar") && red.example.includes("—"), `the sentence shows: ${red.example}`);
+        assert(red.example.includes("(as-sayyāratu ḥamrāʾ)") && !red.example.includes("(aḥmar)"), `the sentence shows: ${red.example}`);
         assert(pageErrors.length === 0, pageErrors.join(" | "));
         await context.close();
     });
