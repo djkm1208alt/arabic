@@ -184,6 +184,8 @@ The existing full walk already takes every available lesson to completion.
   - a one-line change that shows none when the example has none.
 
   Neither is in this batch.
+
+  **Fixed after the merge, by the one-line change** (branch `claude/example-translit-fix`): a sentence now shows its own `translit` or none, and the word's transliteration stays on the card beside the word. Measured on 2026-12-29, 139 of the 144 sentences on generated word cards had no `translit` of their own. All of them are A1, in 17 lessons, and before the fix they showed the word's transliteration. A QA check ("Word cards: an example sentence shows its own transliteration or none…") covers every generated lesson, plus the أَحْمَر card in "Colours" on screen. Adding transliterations to those sentences is still open, as a content batch.
 - **M28-B17's leftovers stay as they are:**
   - the A1 watch on جَدِيد (5.2%);
   - A2's "book" and "library" word warnings, from `a2-u3`'s root families;

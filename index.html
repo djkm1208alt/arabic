@@ -6265,14 +6265,17 @@ function generateLessonSteps(node) {
         previewAudio: true,   // M28-B10 — tap a word to hear it
     });
 
-    /* 2. Visual — one card per word, with audio and any example sentence */
+    /* 2. Visual — one card per word, with audio and any example sentence.
+       The sentence shows its own transliteration or none: the word's is already
+       on the card, and under a sentence it reads as the sentence's ("السَّيَّارَةُ
+       حَمْرَاء. (aḥmar)"). */
     const toCard = l => ({
         symbolWord: l.ar,
         name: l.en,
         translit: l.translit,
         sound: l.pos || "",
         examples: (l.example && l.example.ar && l.example.en)
-            ? [{ arabic: l.example.ar, translit: l.example.translit || l.translit, english: l.example.en }]
+            ? [{ arabic: l.example.ar, translit: l.example.translit || "", english: l.example.en }]
             : [],
     });
     for (let i = 0; i < lex.length; i += 8) {
