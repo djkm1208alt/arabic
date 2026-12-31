@@ -150,6 +150,11 @@ function load() {
         data._ui = r.ui;
         errors.push(...r.errors);
     } catch (e) { data._ui = {}; errors.push(`ui.json: cannot read — ${e.message}`); }
+    // M29.1d2 — a lexeme's topic is a tag the code reads; the interface shows
+    // it through the string topic.<tag> (Search's topic line and badge).
+    for (const tag of new Set((data.lexemes || []).map(l => l.topic).filter(Boolean)))
+        if (!Object.prototype.hasOwnProperty.call(data._ui, "topic." + tag))
+            errors.push(`lexemes.json: the topic "${tag}" has no "topic.${tag}" string in ui.json`);
     try {
         data._languages = readJSON(path.join(CONTENT_DIR, "i18n", "languages.json"));
         errors.push(...validateLanguages(data._languages));

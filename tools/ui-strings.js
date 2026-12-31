@@ -257,7 +257,13 @@ function unusedKeys(ui, html) {
     const { marks } = scanMarkup(html);
     const used = new Set(marks.map(m => m.key));
     for (const m of html.matchAll(/\bt\(\s*["'`]([a-zA-Z0-9.-]+)["'`]/g)) used.add(m[1]);
-    return Object.keys(ui).filter(k => !used.has(k));
+    // A key the script names as a string (tAppend(el, "key", …), a table's
+    // key: "…"), or builds from a prefix (t("date.month." + m)), counts as
+    // used. The generated tables, which list every key, are left out.
+    const script = html.replace(/\/\* ===== AUTO-GENERATED[\s\S]*?\/\* ===== END AUTO-GENERATED[^\n]*/g, "");
+    for (const m of script.matchAll(/["'`]([a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9][a-zA-Z0-9-]*)+)["'`]/g)) used.add(m[1]);
+    const prefixes = [...script.matchAll(/\bt\(\s*["'`]([a-zA-Z0-9.-]+\.)["'`]\s*\+/g)].map(m => m[1]);
+    return Object.keys(ui).filter(k => !used.has(k) && !prefixes.some(p => k.startsWith(p)));
 }
 
 /* ---- the pseudo-languages (scope §7) ----

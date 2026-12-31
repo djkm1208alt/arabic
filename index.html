@@ -5132,6 +5132,339 @@ const UI_STRINGS = {
   "nudge.got": "Got it",
   "lesson.inQuran": "In the Qur'an:",
   "lesson.exUnavailable": "This exercise isn't available.",
+  "settings.title": "Settings",
+  "modal.close": "Close",
+  "settings.prefs": "Learning Preferences",
+  "settings.emphasis": "Learning Emphasis",
+  "settings.done": "Done",
+  "onboarding.aria": "Choose your learning goal",
+  "onboarding.title": "What is your primary Arabic goal?",
+  "onboarding.sub": "This tailors the vocabulary and examples you see. You can change it any time in Settings — it never resets your progress.",
+  "auth.err.missing": "Enter your email address and a password.",
+  "auth.err.wrongCredentials": "Wrong email or password.",
+  "auth.err.emailTaken": "That email is already registered. Choose “Sign in” instead.",
+  "auth.err.badEmail": "That email address can’t be used. Check it for typos, or use another one.",
+  "auth.err.rateLimited": "Too many attempts. Wait a few minutes, then try again.",
+  "auth.err.signupDisabled": "New accounts can’t be created right now.",
+  "auth.err.confirmEmail": "Check your email to confirm your account, then sign in.",
+  "auth.err.sessionExpired": "You’ve been signed out. Sign in again.",
+  "auth.err.offline": "You’re offline. Connect to the internet and try again.",
+  "auth.err.network": "Couldn’t reach the server. Check your connection and try again.",
+  "auth.err.leakedToo": "{rules} That password is also on a list of passwords leaked in data breaches, so it isn’t safe to use. Choose a different one.",
+  "auth.err.leaked": "That password is on a list of passwords leaked in data breaches, so it isn’t safe to use. Choose a different one.",
+  "auth.err.short": "That password is too short.",
+  "auth.err.server": "Something went wrong on the server. Try again in a moment.",
+  "account.label": "Account",
+  "account.why": "An account keeps your progress in step across your devices. It’s optional: everything works without one.",
+  "account.open": "Sign in or create an account",
+  "account.yours": "your account",
+  "account.signedInAs": "Signed in as {email}.",
+  "account.syncNow": "Sync now",
+  "account.signOut": "Sign out",
+  "account.delete": "Delete my account",
+  "account.signIn": "Sign in",
+  "account.create": "Create account",
+  "account.createTitle": "Create an account",
+  "account.email": "Email",
+  "account.password": "Password",
+  "account.showPassword": "Show password",
+  "account.show": "Show",
+  "account.noReset": "There’s no password reset yet. If you forget this password you can’t get back into the account. Your progress on this device stays either way.",
+  "account.back": "Back",
+  "account.hide": "Hide",
+  "account.hidePassword": "Hide password",
+  "account.creating": "Creating account…",
+  "account.signingIn": "Signing in…",
+  "sync.pending.all": "All your progress on this device: none of it has synced yet",
+  "sync.pending.settings": {"one":"{n} setting or stat","other":"{n} settings and stats"},
+  "sync.pending.lessons": {"one":"{n} lesson","other":"{n} lessons"},
+  "sync.pending.mastered": {"one":"{n} mastered word","other":"{n} mastered words"},
+  "sync.pending.other": {"one":"{n} other item","other":"{n} other items"},
+  "sync.pending.answers": {"one":"{n} answer","other":"{n} answers"},
+  "sync.syncing": "Syncing…",
+  "sync.offline": "Offline: changes will sync when you’re back online",
+  "sync.error": "Couldn’t sync, will retry",
+  "sync.never": "Not synced yet",
+  "sync.justNow": "Synced just now",
+  "sync.minAgo": "Synced {n} min ago",
+  "sync.at": "Synced at {time}",
+  "sync.signingOut": "Syncing your last changes…",
+  "signOut.title": "Sign out without syncing?",
+  "signOut.note": "Your account keeps everything that synced before. Signing out clears this device either way.",
+  "modal.cancel": "Cancel",
+  "signOut.anyway": "Sign out anyway",
+  "signOut.offline": "You’re offline, so your last changes couldn’t be synced. If you sign out now, these are lost:",
+  "signOut.failed": "Your last changes couldn’t be synced. If you sign out now, these are lost:",
+  "delete.title": "Delete your account?",
+  "delete.lead": "This permanently deletes:",
+  "delete.account": "your account and its email address",
+  "delete.saved": "all the progress saved to it",
+  "delete.device": "your progress on this device, which then starts fresh",
+  "delete.others": "Other devices you’re signed in on keep their own copy of your progress, and are signed out within an hour.",
+  "delete.confirm": "I understand this can’t be undone.",
+  "delete.deleting": "Deleting…",
+  "delete.networkFailed": "{error} Nothing was deleted.",
+  "delete.failed": "Couldn’t delete your account. Nothing was deleted. Try again in a moment.",
+  "artic.ayn.title": "ʿAyn is made here",
+  "artic.ayn.line.1": "root meets pharyngeal wall",
+  "artic.ayn.caption": "The <b>tongue root</b> draws back and narrows against the <b>pharyngeal wall</b>, well below the uvula, while the <b>vocal folds vibrate</b> throughout. No equivalent gesture in English.",
+  "artic.ghayn.title": "Ghayn is made here",
+  "artic.ghayn.line.1": "narrow gap at the uvula",
+  "artic.ghayn.caption": "The <b>back of the tongue</b> rises toward the <b>uvula</b>, leaving a narrow gap — air rasps through it while the <b>vocal folds vibrate</b>.",
+  "artic.ghayn.pairNote": "Pairs with خ khāʾ: identical tongue position, this one voiced.",
+  "artic.kha.title": "Khāʾ is made here",
+  "artic.kha.line.1": "same spot as غ, no voicing",
+  "artic.kha.caption": "Same narrow gap at the <b>uvula</b> as غ ghayn — the <b>only</b> difference is the vocal folds stay open, so there's no vibration, just breath rasping through.",
+  "artic.kha.pairNote": "Like the English s/z pair: same mouth shape, one buzzes, one doesn't.",
+  "artic.qaf.title": "Qāf is made here",
+  "artic.qaf.line.1": "full closure at the uvula,",
+  "artic.qaf.line.2": "released in a burst",
+  "artic.qaf.caption": "The back of the tongue makes <b>full contact</b> with the uvula — airflow stops completely, then releases in a small burst. Compare to ك kāf, made the same way but further forward (velar, not uvular) — swap the two and قلب \"heart\" becomes كلب \"dog.\"",
+  "artic.sad.title": "Ṣād — two places at once",
+  "artic.sad.line.1": "① tip at the ridge — like س",
+  "artic.sad.line.2": "② root pulled back — emphatic",
+  "artic.sad.caption": "Two constrictions <b>at once</b>: the tip narrows at the alveolar ridge exactly like plain س sīn, while the tongue <b>root also pulls back</b> toward the pharynx — that second, simultaneous retraction is what \"emphatic\" means, and it's what a plain س doesn't have.",
+  "artic.sad.pairNote": "Pairs with ض ḍād: same dual gesture, ص is a narrow gap (fricative), ض is a full stop.",
+  "artic.dad.title": "Ḍād — two places at once",
+  "artic.dad.line.1": "① full closure at the teeth",
+  "artic.dad.line.2": "② root pulled back — emphatic",
+  "artic.dad.caption": "Like ص, <b>two constrictions at once</b> — but the front one is a full stop (tongue tip sealing at the teeth, like د dāl) rather than a narrow gap, and the <b>vocal folds vibrate</b>. Considered unique enough to Arabic that the language calls itself <span lang=\"ar\" dir=\"rtl\">لغة الضاد</span>, \"the language of ḍād.\"",
+  "artic.ba.title": "Bāʾ is made here",
+  "artic.ba.line.1": "both lips pressed shut",
+  "artic.ba.caption": "The <b>lips press fully shut</b>, air stops, then releases — the tongue does nothing here. Voiced.",
+  "artic.mim.title": "Mīm is made here",
+  "artic.mim.line.1": "lips shut, air exits the nose",
+  "artic.mim.caption": "Same lip closure as ب — but the soft palate <b>drops</b>, opening the passage to the nose, so air escapes there instead of building pressure in the mouth.",
+  "artic.fa.title": "Fāʾ is made here",
+  "artic.fa.line.1": "lower lip meets upper teeth",
+  "artic.fa.caption": "The <b>lower lip</b> rests lightly against the <b>upper teeth</b>, narrow enough for air to hiss through. Same mechanism as English “f.”",
+  "artic.tha.title": "Thāʾ is made here",
+  "artic.tha.line.1": "tip pokes between the teeth",
+  "artic.tha.caption": "The tongue <b>tip pokes out</b> between the front teeth — identical to the “th” in English “think,” just voiceless here too.",
+  "artic.dhal.title": "Dhāl is made here",
+  "artic.dhal.line.1": "same spot as ث, voiced",
+  "artic.dhal.caption": "Same interdental gap as ث — voiced, like the “th” in English “this” rather than “think.”",
+  "artic.ta1.title": "Tāʾ is made here",
+  "artic.ta1.line.1": "full closure at the ridge",
+  "artic.ta1.caption": "The tongue <b>tip seals</b> against the ridge just behind the upper teeth, air stops fully, then releases — like English “t.”",
+  "artic.dal.title": "Dāl is made here",
+  "artic.dal.line.1": "same spot as ت, voiced",
+  "artic.dal.caption": "Same closure as ت at the ridge — voiced, like English “d.”",
+  "artic.ta2.title": "Ṭāʾ — two places at once",
+  "artic.ta2.line.1": "① full closure at the ridge — like ت",
+  "artic.ta2.line.2": "② root pulled back — emphatic",
+  "artic.ta2.caption": "Like ت, but the tongue <b>root also retracts</b> toward the pharynx at the same time — the pharyngealized, “heavier” counterpart. Voiceless, unlike its pair ض.",
+  "artic.ta2.pairNote": "Pairs with ض ḍād: identical dual gesture, ط voiceless, ض voiced.",
+  "artic.za2.title": "Ẓāʾ — two places at once",
+  "artic.za2.line.1": "① gap between the teeth — like ذ",
+  "artic.za2.line.2": "② root pulled back — emphatic",
+  "artic.za2.caption": "Like ذ's interdental gap, with the tongue <b>root also retracted</b> toward the pharynx — the emphatic pair of ذ, and the rarest letter in the alphabet.",
+  "artic.sin.title": "Sīn is made here",
+  "artic.sin.line.1": "narrow gap at the ridge only",
+  "artic.sin.caption": "A narrow gap at the ridge — <b>one</b> constriction, not two. This is the plain sound ص adds pharyngealization on top of.",
+  "artic.zay.title": "Zāy is made here",
+  "artic.zay.line.1": "same spot as س, voiced",
+  "artic.zay.caption": "Same gap as س at the ridge — voiced, like English “z.”",
+  "artic.nun.title": "Nūn is made here",
+  "artic.nun.line.1": "ridge closure, air exits the nose",
+  "artic.nun.caption": "Tip seals at the ridge like ت/د, but the soft palate drops so air escapes through the <b>nose</b> instead — the nasal counterpart at this spot.",
+  "artic.lam.title": "Lām is made here",
+  "artic.lam.line.1": "tip down, sides let air past",
+  "artic.lam.caption": "The tip touches the ridge, but the <b>sides</b> of the tongue drop, letting air flow around it rather than through the center.",
+  "artic.ra.title": "Rāʾ is made here",
+  "artic.ra.line.1": "a quick tap, not a hold",
+  "artic.ra.caption": "Same spot as ت/د/ل, but the tip only <b>taps</b> the ridge briefly (or trills — several quick taps) instead of holding a closure.",
+  "artic.shin.title": "Shīn is made here",
+  "artic.shin.line.1": "gap just behind the ridge",
+  "artic.shin.caption": "A wider, slightly further-back gap than س — the same place and manner as English “sh.”",
+  "artic.jim.title": "Jīm is made here",
+  "artic.jim.line.1": "closure, then released as a",
+  "artic.jim.line.2": "hiss — like English “j”",
+  "artic.jim.caption": "Starts as a full closure near where ش is made, then releases into a brief hiss rather than a clean burst — an affricate, like the “j” in “judge.” This is the citation-form pronunciation; formal spoken MSA varies by region ([ʒ] in much of the Levant and Gulf, [g] in Egypt).",
+  "artic.ya.title": "Yāʾ is made here",
+  "artic.ya.line.1": "mid-tongue raised, wide gap",
+  "artic.ya.caption": "The <b>body</b> of the tongue (not just the tip) rises toward the hard palate — a wide-open approximant, like English “y” in “yes.”",
+  "artic.kaf.title": "Kāf is made here",
+  "artic.kaf.line.1": "closure at the soft palate",
+  "artic.kaf.caption": "Full closure where the back of the tongue meets the <b>soft palate</b> — the same manner as ق qāf, made further forward. Swapping the two changes the word.",
+  "artic.waw.title": "Wāw is made here",
+  "artic.waw.line.1": "lips round + back tongue raised",
+  "artic.waw.caption": "Two gestures <b>at once</b>: the back of the tongue rises toward the soft palate (like ك, but a gap not a closure) while the lips round — remove either half and it stops sounding right.",
+  "artic.ha1.title": "Ḥāʾ is made here",
+  "artic.ha1.line.1": "same spot as ع, no voicing",
+  "artic.ha1.caption": "The <b>same broad region</b> as ع — root toward the pharyngeal wall — with the vocal folds open instead of vibrating. Not quite the same gesture, though: ح is a genuine fricative (real turbulence), while ع is usually looser, closer to an approximant. As hard for TTS as ع, for the same reason.",
+  "artic.ha2.title": "Hāʾ is made here",
+  "artic.ha2.line.1": "at the voice box itself",
+  "artic.ha2.caption": "The tongue stays completely <b>neutral</b> — the entire constriction is at the vocal folds, which stay open and let breath rasp through. Nothing in the mouth is involved.",
+  "artic.alif.title": "Alif isn't made “here”",
+  "artic.alif.line.1": "it's the long vowel “ā,” or a seat",
+  "artic.alif.line.2": "hamza (ء) sits on — see below",
+  "artic.alif.caption": "Alif is <b>not itself a consonant</b> — most of the time it simply marks a long “ā” vowel, with the tongue low and the mouth open, no constriction anywhere. Its other job is as a <b>seat</b>: when a word needs the glottal stop /ʔ/ at the start (أ / إ), that consonant is <b>hamza</b> (ء) — a true glottal stop, made by sealing the vocal folds shut and releasing them, the catch in the middle of English “uh-oh.” Alif carries it; alif isn't it.",
+  "artic.zone.bilabial": "Bilabial",
+  "artic.zone.labiodental": "Labiodental",
+  "artic.zone.interdental": "Interdental",
+  "artic.zone.alveolar": "Alveolar",
+  "artic.zone.postalveolar": "Postalveolar / Palatal",
+  "artic.zone.velar": "Velar",
+  "artic.zone.uvular": "Uvular",
+  "artic.zone.pharyngeal": "Pharyngeal",
+  "artic.zone.glottal": "Glottal",
+  "artic.overview.aria": "Photographic sagittal cross-section of the head and neck, marked with the nine places of articulation from the lips to the glottis.",
+  "artic.zone.none": "Not a fixed place",
+  "artic.zone.none.alif": "alif — a long vowel, or hamza's seat",
+  "artic.howMade": "🗣️ How it's made",
+  "artic.letter.aria": "Photograph of the head and neck with the articulation point for {letter} marked.",
+  "letter.form.isolated": "Isolated",
+  "letter.form.initial": "Initial",
+  "letter.form.medial": "Medial",
+  "letter.form.final": "Final",
+  "letter.form.eqIsolated": "= isolated",
+  "letter.form.eqFinal": "= final",
+  "letter.noConnect": "{letter} {translit} does not connect to the letter that follows it, so it has no separate initial or medial joining shape of its own — its initial form is written the same as its isolated form, and its medial form the same as its final form. It only ever attaches to the letter before it, never the one after.",
+  "letter.hearExample": "Hear example word",
+  "letter.noExample": "No example word yet in the vocabulary — more coming soon.",
+  "letter.practice": "✍️ Practice Writing This Letter",
+  "wordbank.countAll": {"one":"{n} word in the word bank","other":"{n} words in the word bank"},
+  "wordbank.count": {"one":"{n} word in {topic}","other":"{n} words in {topic}"},
+  "wordbank.empty": "No words in this category yet.",
+  "word.plural": "Plural:",
+  "goal.today": "{n} / {goal} reviewed today",
+  "learn.suggest.level.reading": "Your reading is around {level}.",
+  "learn.suggest.level.vocabulary": "Your vocabulary is around {level}.",
+  "learn.suggest.level.grammar": "Your grammar is around {level}.",
+  "learn.suggest.level.reading-vocabulary": "Your reading and vocabulary are around {level}.",
+  "learn.suggest.level.reading-grammar": "Your reading and grammar are around {level}.",
+  "learn.suggest.level.vocabulary-grammar": "Your vocabulary and grammar are around {level}.",
+  "learn.suggest.level.reading-vocabulary-grammar": "Your reading, vocabulary and grammar are around {level}.",
+  "learn.suggest.latestUnit": "the latest unit",
+  "learn.suggest.beyond": "Lessons currently reach {top} — start with {unit} while we build further.",
+  "learn.suggest.nextUnit": "the next unit",
+  "learn.suggest.pickUp": "A good place to pick up is {unit}.",
+  "learn.suggest.start": "A good place to start is {unit}.",
+  "learn.suggest.new": "New to Arabic? Start at {unit}. Already know some Arabic? Take a quick placement check.",
+  "status.available": "Available",
+  "status.planned": "In development",
+  "learn.goToUnits": "Go to units ↓",
+  "learn.level.aria": "{level} ({status}): go to its units",
+  "status.preview": "Preview",
+  "learn.unit.lessons": {"one":"{done} / {n} lesson","other":"{done} / {n} lessons"},
+  "learn.unit.objectives": {"one":"{n} objective introduced","other":"{n} objectives introduced"},
+  "lesson.go.preview": "Preview →",
+  "lesson.go.review": "Review →",
+  "lesson.go.start": "Start →",
+  "learn.completed": "✓ Completed",
+  "learn.markComplete": "Mark complete",
+  "learn.buildsOn": "builds on: {units}",
+  "date.weekday.sun": "Sun",
+  "date.weekday.mon": "Mon",
+  "date.weekday.tue": "Tue",
+  "date.weekday.wed": "Wed",
+  "date.weekday.thu": "Thu",
+  "date.weekday.fri": "Fri",
+  "date.weekday.sat": "Sat",
+  "date.month.jan": "Jan",
+  "date.month.feb": "Feb",
+  "date.month.mar": "Mar",
+  "date.month.apr": "Apr",
+  "date.month.may": "May",
+  "date.month.jun": "Jun",
+  "date.month.jul": "Jul",
+  "date.month.aug": "Aug",
+  "date.month.sep": "Sep",
+  "date.month.oct": "Oct",
+  "date.month.nov": "Nov",
+  "date.month.dec": "Dec",
+  "date.short": "{weekday} {month} {day} {year}",
+  "progress.notStudied": "Not yet studied",
+  "progress.notYet": "Not yet",
+  "skill.selfTracked": "self-tracked",
+  "skill.keepGoing": "keep going",
+  "skill.youSetThis": "you set this",
+  "skills.none": "Complete a few lessons or take a placement check to see your level.",
+  "skills.overall": "Overall: {level} — your reading, vocabulary and grammar combined.",
+  "skills.soFar.reading": "So far: {level}, from your Reading. Keep going to place the rest.",
+  "skills.soFar.vocabulary": "So far: {level}, from your Vocabulary. Keep going to place the rest.",
+  "skills.soFar.grammar": "So far: {level}, from your Grammar. Keep going to place the rest.",
+  "skills.soFar.reading-vocabulary": "So far: {level}, from your Reading and Vocabulary. Keep going to place the rest.",
+  "skills.soFar.reading-grammar": "So far: {level}, from your Reading and Grammar. Keep going to place the rest.",
+  "skills.soFar.vocabulary-grammar": "So far: {level}, from your Vocabulary and Grammar. Keep going to place the rest.",
+  "skills.recheck": "Re-check my level",
+  "insights.chart": "chart",
+  "insights.none": "Practice a few words or lessons to start building your insights.",
+  "insights.basis": {"one":"Based on your last {n} graded answer.","other":"Based on your last {n} graded answers."},
+  "insights.minutes": "{n} min",
+  "insights.answers": {"one":"{n} answer","other":"{n} answers"},
+  "insights.noData": "Not enough data yet.",
+  "insights.time": "Practice time by strand",
+  "insights.trend": "Accuracy trend",
+  "insights.trend.aria": "Accuracy over recent practice, earliest to most recent",
+  "insights.trend.none": "Not enough data yet — keep practising to see a trend.",
+  "insights.activity": "Recent activity",
+  "insights.activity.aria": "Answers per day over the last {days} active day(s)",
+  "insights.focus": "Focus areas",
+  "insights.focus.none": "Nothing needs extra focus right now — nice work.",
+  "progress.export.preparing": "Preparing…",
+  "search.group.lessons": "Lessons",
+  "search.more.lessons": "Show all {n} lessons",
+  "search.group.grammar": "Grammar",
+  "search.more.grammar": "Show all {n} grammar",
+  "search.group.words": "Words",
+  "search.more.words": "Show all {n} words",
+  "search.group.skills": "Skills",
+  "search.more.skills": "Show all {n} skills",
+  "search.lesson.aria.preview": "Preview lesson: {title}",
+  "search.lesson.aria.review": "Review lesson: {title}",
+  "search.lesson.aria.start": "Start lesson: {title}",
+  "search.openLesson": "Open lesson: ",
+  "search.why.lexeme": "teaches {ar} — {en}",
+  "search.why.grammar": "teaches: {name}",
+  "search.why.unit": "in the unit {unit}",
+  "search.why.topic": "words about {topic}",
+  "search.why.skill": "practises {skill}",
+  "search.why.xw": "closest match for “{term}”",
+  "search.unit": "Unit",
+  "search.learnIn": "Learn it in: ",
+  "search.findAria": "Find {word} in Vocabulary",
+  "search.find": "Find it in Vocabulary →",
+  "search.grammarPoint": "Grammar point",
+  "search.taughtIn": "Taught in:",
+  "search.skill": "Skill",
+  "search.skillLessons": {"one":"{n} lesson practise this. Start with:","other":"{n} lessons practise this. Start with:"},
+  "search.intro": "Search lessons, words and grammar in English.",
+  "search.try": "Try one of these:",
+  "search.empty": "Nothing matches “{q}”. Try one simpler word, or browse the course.",
+  "search.browse": "Browse Learn →",
+  "search.status.none": "No results for “{q}”.",
+  "search.gap": "Not in the course yet",
+  "search.listenAria": "Listen to {word} in Arabic",
+  "search.status.withNote": {"one":"{n} result for “{q}”, with a note.","other":"{n} results for “{q}”, with a note."},
+  "search.status.results": {"one":"{n} result for “{q}”.","other":"{n} results for “{q}”."},
+  "search.status.noteOnly": "No lessons for “{q}” yet — see the note.",
+  "topic.adjectives": "adjectives",
+  "topic.body": "body",
+  "topic.civic": "civic",
+  "topic.colors": "colors",
+  "topic.culture": "culture",
+  "topic.directions": "directions",
+  "topic.expressions": "expressions",
+  "topic.food": "food",
+  "topic.greetings": "greetings",
+  "topic.home": "home",
+  "topic.numbers": "numbers",
+  "topic.objects": "objects",
+  "topic.particles": "particles",
+  "topic.people": "people",
+  "topic.places": "places",
+  "topic.pronouns": "pronouns",
+  "topic.school": "school",
+  "topic.services": "services",
+  "topic.shopping": "shopping",
+  "topic.time": "time",
+  "topic.travel": "travel",
+  "topic.verbs": "verbs",
+  "topic.weather": "weather",
+  "topic.work": "work",
+  "topic.worship": "worship",
 };
 /* M29.1b — the languages, from content/i18n/languages.json. */
 const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","verses":"Sahih International (quran.com translation 20)"}];
@@ -5277,6 +5610,19 @@ function t(key, params) {
         s = s[form] !== undefined ? s[form] : s.other;
     }
     return params ? s.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : m)) : s;
+}
+
+/* t() with DOM nodes for some placeholders: the text around them is
+   appended as text, so a value such as an email address is never parsed
+   as HTML. */
+function tAppend(el, key, nodes) {
+    const params = {};
+    for (const k in nodes) params[k] = "{" + k + "}";
+    t(key, params).split(/(\{[A-Za-z_][A-Za-z0-9_]*\})/).forEach(part => {
+        const m = /^\{(\w+)\}$/.exec(part);
+        if (m && nodes[m[1]]) el.appendChild(nodes[m[1]]);
+        else if (part) el.append(part);
+    });
 }
 
 /* Write the marked strings under root in the current language. data-i18n
@@ -5507,15 +5853,15 @@ function articulationPhotoAnchor(nx, ny) {
     return { x: ART_OV_IMAGE_X + nx * ART_PHOTO_SCALE, y: ART_OV_IMAGE_Y + ny * ART_PHOTO_SCALE };
 }
 const ARTICULATION_ZONES = [
-    { side: "left", row: 0, place: "Bilabial", letters: articulationChipLetters(["ba", "mim"]), anchor: articulationPhotoAnchor(90, 600) },
-    { side: "left", row: 1, place: "Labiodental", letters: articulationChipLetters(["fa"]), anchor: articulationPhotoAnchor(170, 570) },
-    { side: "left", row: 2, place: "Interdental", letters: articulationChipLetters(["tha", "dhal", "za2"]), anchor: articulationPhotoAnchor(235, 590) },
-    { side: "right", row: 0, place: "Alveolar", letters: articulationChipLetters(["ta1", "dal", "nun", "lam", "ra", "sin", "zay", "ta2", "sad", "dad"]), anchor: articulationPhotoAnchor(285, 545) },
-    { side: "right", row: 1, place: "Postalveolar / Palatal", letters: articulationChipLetters(["shin", "jim", "ya"]), anchor: articulationPhotoAnchor(420, 495) },
-    { side: "right", row: 2, place: "Velar", letters: articulationChipLetters(["kaf", "waw"]), anchor: articulationPhotoAnchor(560, 485) },
-    { side: "right", row: 3, place: "Uvular", letters: articulationChipLetters(["kha", "ghayn", "qaf"]), anchor: articulationPhotoAnchor(630, 545) },
-    { side: "right", row: 4, place: "Pharyngeal", letters: articulationChipLetters(["ha1", "ayn"]), anchor: articulationPhotoAnchor(655, 690) },
-    { side: "right", row: 5, place: "Glottal", letters: articulationChipLetters(["ha2"]), anchor: articulationPhotoAnchor(680, 955) },
+    { side: "left", row: 0, place: t("artic.zone.bilabial"), letters: articulationChipLetters(["ba", "mim"]), anchor: articulationPhotoAnchor(90, 600) },
+    { side: "left", row: 1, place: t("artic.zone.labiodental"), letters: articulationChipLetters(["fa"]), anchor: articulationPhotoAnchor(170, 570) },
+    { side: "left", row: 2, place: t("artic.zone.interdental"), letters: articulationChipLetters(["tha", "dhal", "za2"]), anchor: articulationPhotoAnchor(235, 590) },
+    { side: "right", row: 0, place: t("artic.zone.alveolar"), letters: articulationChipLetters(["ta1", "dal", "nun", "lam", "ra", "sin", "zay", "ta2", "sad", "dad"]), anchor: articulationPhotoAnchor(285, 545) },
+    { side: "right", row: 1, place: t("artic.zone.postalveolar"), letters: articulationChipLetters(["shin", "jim", "ya"]), anchor: articulationPhotoAnchor(420, 495) },
+    { side: "right", row: 2, place: t("artic.zone.velar"), letters: articulationChipLetters(["kaf", "waw"]), anchor: articulationPhotoAnchor(560, 485) },
+    { side: "right", row: 3, place: t("artic.zone.uvular"), letters: articulationChipLetters(["kha", "ghayn", "qaf"]), anchor: articulationPhotoAnchor(630, 545) },
+    { side: "right", row: 4, place: t("artic.zone.pharyngeal"), letters: articulationChipLetters(["ha1", "ayn"]), anchor: articulationPhotoAnchor(655, 690) },
+    { side: "right", row: 5, place: t("artic.zone.glottal"), letters: articulationChipLetters(["ha2"]), anchor: articulationPhotoAnchor(680, 955) },
 ];
 function renderArticulationChip(zone) {
     // Visual-only on the photo: a dot + leader line + place name. The actual
@@ -5543,14 +5889,14 @@ function renderArticulationOverview() {
     const chips = ARTICULATION_ZONES.map(renderArticulationChip).join("\n");
     const photo = `<image href="${ARTICULATION_PHOTO_SRC}" x="${ART_OV_IMAGE_X}" y="${ART_OV_IMAGE_Y}" width="${ART_PHOTO_W}" height="${ART_PHOTO_H}" />`;
     const frame = `<rect x="${ART_OV_IMAGE_X - 1}" y="${ART_OV_IMAGE_Y - 1}" width="${ART_PHOTO_W + 2}" height="${ART_PHOTO_H + 2}" rx="6" fill="none" stroke="var(--panel-border)" stroke-width="1.5" />`;
-    return `<svg class="overview-diagram-svg" viewBox="0 0 ${ART_OV_VB_W} ${ART_OV_VB_H}" role="img" aria-label="Photographic sagittal cross-section of the head and neck, marked with the nine places of articulation from the lips to the glottis.">
+    return `<svg class="overview-diagram-svg" viewBox="0 0 ${ART_OV_VB_W} ${ART_OV_VB_H}" role="img" aria-label="${t("artic.overview.aria")}">
     ${photo}
     ${frame}
     ${chips}
     <g font-family="var(--font-body)" font-size="12" fill="var(--danger)" opacity="0.85">
       <rect x="16" y="${ART_OV_VB_H - 60}" width="200" height="52" rx="8" fill="var(--bg-1)" stroke="var(--danger)" stroke-width="1.4" stroke-dasharray="3 3" />
-      <text x="26" y="${ART_OV_VB_H - 42}" font-size="10.5" font-weight="600" letter-spacing="0.03em">NOT A FIXED PLACE</text>
-      <text x="26" y="${ART_OV_VB_H - 22}" font-size="16" font-weight="600">alif — a long vowel, or hamza's seat</text>
+      <text x="26" y="${ART_OV_VB_H - 42}" font-size="10.5" font-weight="600" letter-spacing="0.03em">${t("artic.zone.none").toUpperCase()}</text>
+      <text x="26" y="${ART_OV_VB_H - 22}" font-size="16" font-weight="600">${t("artic.zone.none.alif")}</text>
     </g>
   </svg>`;
 }
@@ -5563,7 +5909,7 @@ function renderArticulationZoneList() {
         </div>`;
     }).join("\n");
     const alifGroup = `<div class="articulation-zone-group">
-        <div class="articulation-zone-title">Not a fixed place</div>
+        <div class="articulation-zone-title">${t("artic.zone.none")}</div>
         <div class="articulation-zone-letters"><a href="javascript:void(0)" class="articulation-zone-letter" onclick="jumpToArticulationLetter('alif')" lang="ar" dir="rtl">${articulationLetterGlyph("alif")}</a></div>
     </div>`;
     return groups + "\n" + alifGroup;
@@ -5581,93 +5927,93 @@ function articulationSide(nx) { return nx < 400 ? "left" : "right"; }
 
 const ARTICULATION = {
     ayn: { primary: [655, 690], voiced: true,
-        calloutTitle: "ʿAyn is made here", calloutLines: ["root meets pharyngeal wall"],
-        caption: "The <b>tongue root</b> draws back and narrows against the <b>pharyngeal wall</b>, well below the uvula, while the <b>vocal folds vibrate</b> throughout. No equivalent gesture in English." },
+        calloutTitle: t("artic.ayn.title"), calloutLines: [t("artic.ayn.line.1")],
+        caption: t("artic.ayn.caption") },
     ghayn: { primary: [630, 545], voiced: true,
-        calloutTitle: "Ghayn is made here", calloutLines: ["narrow gap at the uvula"],
-        caption: "The <b>back of the tongue</b> rises toward the <b>uvula</b>, leaving a narrow gap — air rasps through it while the <b>vocal folds vibrate</b>.",
-        pairNote: "Pairs with خ khāʾ: identical tongue position, this one voiced." },
+        calloutTitle: t("artic.ghayn.title"), calloutLines: [t("artic.ghayn.line.1")],
+        caption: t("artic.ghayn.caption"),
+        pairNote: t("artic.ghayn.pairNote") },
     kha: { primary: [630, 545], voiced: false,
-        calloutTitle: "Khāʾ is made here", calloutLines: ["same spot as غ, no voicing"],
-        caption: "Same narrow gap at the <b>uvula</b> as غ ghayn — the <b>only</b> difference is the vocal folds stay open, so there's no vibration, just breath rasping through.",
-        pairNote: "Like the English s/z pair: same mouth shape, one buzzes, one doesn't." },
+        calloutTitle: t("artic.kha.title"), calloutLines: [t("artic.kha.line.1")],
+        caption: t("artic.kha.caption"),
+        pairNote: t("artic.kha.pairNote") },
     qaf: { primary: [630, 545], voiced: false, burst: true,
-        calloutTitle: "Qāf is made here", calloutLines: ["full closure at the uvula,", "released in a burst"],
-        caption: "The back of the tongue makes <b>full contact</b> with the uvula — airflow stops completely, then releases in a small burst. Compare to ك kāf, made the same way but further forward (velar, not uvular) — swap the two and قلب \"heart\" becomes كلب \"dog.\"" },
+        calloutTitle: t("artic.qaf.title"), calloutLines: [t("artic.qaf.line.1"), t("artic.qaf.line.2")],
+        caption: t("artic.qaf.caption") },
     sad: { primary: [285, 545], secondary: [610, 660], voiced: false,
-        calloutTitle: "Ṣād — two places at once", calloutLines: ["① tip at the ridge — like س", "② root pulled back — emphatic"],
-        caption: "Two constrictions <b>at once</b>: the tip narrows at the alveolar ridge exactly like plain س sīn, while the tongue <b>root also pulls back</b> toward the pharynx — that second, simultaneous retraction is what \"emphatic\" means, and it's what a plain س doesn't have.",
-        pairNote: "Pairs with ض ḍād: same dual gesture, ص is a narrow gap (fricative), ض is a full stop." },
+        calloutTitle: t("artic.sad.title"), calloutLines: [t("artic.sad.line.1"), t("artic.sad.line.2")],
+        caption: t("artic.sad.caption"),
+        pairNote: t("artic.sad.pairNote") },
     dad: { primary: [285, 545], secondary: [610, 660], voiced: true, burst: true,
-        calloutTitle: "Ḍād — two places at once", calloutLines: ["① full closure at the teeth", "② root pulled back — emphatic"],
-        caption: "Like ص, <b>two constrictions at once</b> — but the front one is a full stop (tongue tip sealing at the teeth, like د dāl) rather than a narrow gap, and the <b>vocal folds vibrate</b>. Considered unique enough to Arabic that the language calls itself <span lang=\"ar\" dir=\"rtl\">لغة الضاد</span>, \"the language of ḍād.\"" },
+        calloutTitle: t("artic.dad.title"), calloutLines: [t("artic.dad.line.1"), t("artic.dad.line.2")],
+        caption: t("artic.dad.caption") },
     ba: { primary: [90, 600], voiced: true, burst: true,
-        calloutTitle: "Bāʾ is made here", calloutLines: ["both lips pressed shut"],
-        caption: "The <b>lips press fully shut</b>, air stops, then releases — the tongue does nothing here. Voiced." },
+        calloutTitle: t("artic.ba.title"), calloutLines: [t("artic.ba.line.1")],
+        caption: t("artic.ba.caption") },
     mim: { primary: [90, 600], voiced: true, nasalArrow: true,
-        calloutTitle: "Mīm is made here", calloutLines: ["lips shut, air exits the nose"],
-        caption: "Same lip closure as ب — but the soft palate <b>drops</b>, opening the passage to the nose, so air escapes there instead of building pressure in the mouth." },
+        calloutTitle: t("artic.mim.title"), calloutLines: [t("artic.mim.line.1")],
+        caption: t("artic.mim.caption") },
     fa: { primary: [170, 570], voiced: false,
-        calloutTitle: "Fāʾ is made here", calloutLines: ["lower lip meets upper teeth"],
-        caption: "The <b>lower lip</b> rests lightly against the <b>upper teeth</b>, narrow enough for air to hiss through. Same mechanism as English “f.”" },
+        calloutTitle: t("artic.fa.title"), calloutLines: [t("artic.fa.line.1")],
+        caption: t("artic.fa.caption") },
     tha: { primary: [235, 590], voiced: false,
-        calloutTitle: "Thāʾ is made here", calloutLines: ["tip pokes between the teeth"],
-        caption: "The tongue <b>tip pokes out</b> between the front teeth — identical to the “th” in English “think,” just voiceless here too." },
+        calloutTitle: t("artic.tha.title"), calloutLines: [t("artic.tha.line.1")],
+        caption: t("artic.tha.caption") },
     dhal: { primary: [235, 590], voiced: true,
-        calloutTitle: "Dhāl is made here", calloutLines: ["same spot as ث, voiced"],
-        caption: "Same interdental gap as ث — voiced, like the “th” in English “this” rather than “think.”" },
+        calloutTitle: t("artic.dhal.title"), calloutLines: [t("artic.dhal.line.1")],
+        caption: t("artic.dhal.caption") },
     ta1: { primary: [285, 545], voiced: false, burst: true,
-        calloutTitle: "Tāʾ is made here", calloutLines: ["full closure at the ridge"],
-        caption: "The tongue <b>tip seals</b> against the ridge just behind the upper teeth, air stops fully, then releases — like English “t.”" },
+        calloutTitle: t("artic.ta1.title"), calloutLines: [t("artic.ta1.line.1")],
+        caption: t("artic.ta1.caption") },
     dal: { primary: [285, 545], voiced: true, burst: true,
-        calloutTitle: "Dāl is made here", calloutLines: ["same spot as ت, voiced"],
-        caption: "Same closure as ت at the ridge — voiced, like English “d.”" },
+        calloutTitle: t("artic.dal.title"), calloutLines: [t("artic.dal.line.1")],
+        caption: t("artic.dal.caption") },
     ta2: { primary: [285, 545], secondary: [610, 660], voiced: false, burst: true,
-        calloutTitle: "Ṭāʾ — two places at once", calloutLines: ["① full closure at the ridge — like ت", "② root pulled back — emphatic"],
-        caption: "Like ت, but the tongue <b>root also retracts</b> toward the pharynx at the same time — the pharyngealized, “heavier” counterpart. Voiceless, unlike its pair ض.",
-        pairNote: "Pairs with ض ḍād: identical dual gesture, ط voiceless, ض voiced." },
+        calloutTitle: t("artic.ta2.title"), calloutLines: [t("artic.ta2.line.1"), t("artic.ta2.line.2")],
+        caption: t("artic.ta2.caption"),
+        pairNote: t("artic.ta2.pairNote") },
     za2: { primary: [235, 590], secondary: [610, 660], voiced: true,
-        calloutTitle: "Ẓāʾ — two places at once", calloutLines: ["① gap between the teeth — like ذ", "② root pulled back — emphatic"],
-        caption: "Like ذ's interdental gap, with the tongue <b>root also retracted</b> toward the pharynx — the emphatic pair of ذ, and the rarest letter in the alphabet." },
+        calloutTitle: t("artic.za2.title"), calloutLines: [t("artic.za2.line.1"), t("artic.za2.line.2")],
+        caption: t("artic.za2.caption") },
     sin: { primary: [285, 545], voiced: false,
-        calloutTitle: "Sīn is made here", calloutLines: ["narrow gap at the ridge only"],
-        caption: "A narrow gap at the ridge — <b>one</b> constriction, not two. This is the plain sound ص adds pharyngealization on top of." },
+        calloutTitle: t("artic.sin.title"), calloutLines: [t("artic.sin.line.1")],
+        caption: t("artic.sin.caption") },
     zay: { primary: [285, 545], voiced: true,
-        calloutTitle: "Zāy is made here", calloutLines: ["same spot as س, voiced"],
-        caption: "Same gap as س at the ridge — voiced, like English “z.”" },
+        calloutTitle: t("artic.zay.title"), calloutLines: [t("artic.zay.line.1")],
+        caption: t("artic.zay.caption") },
     nun: { primary: [285, 545], voiced: true, nasalArrow: true,
-        calloutTitle: "Nūn is made here", calloutLines: ["ridge closure, air exits the nose"],
-        caption: "Tip seals at the ridge like ت/د, but the soft palate drops so air escapes through the <b>nose</b> instead — the nasal counterpart at this spot." },
+        calloutTitle: t("artic.nun.title"), calloutLines: [t("artic.nun.line.1")],
+        caption: t("artic.nun.caption") },
     lam: { primary: [285, 545], voiced: true,
-        calloutTitle: "Lām is made here", calloutLines: ["tip down, sides let air past"],
-        caption: "The tip touches the ridge, but the <b>sides</b> of the tongue drop, letting air flow around it rather than through the center." },
+        calloutTitle: t("artic.lam.title"), calloutLines: [t("artic.lam.line.1")],
+        caption: t("artic.lam.caption") },
     ra: { primary: [285, 545], voiced: true,
-        calloutTitle: "Rāʾ is made here", calloutLines: ["a quick tap, not a hold"],
-        caption: "Same spot as ت/د/ل, but the tip only <b>taps</b> the ridge briefly (or trills — several quick taps) instead of holding a closure." },
+        calloutTitle: t("artic.ra.title"), calloutLines: [t("artic.ra.line.1")],
+        caption: t("artic.ra.caption") },
     shin: { primary: [400, 510], voiced: false,
-        calloutTitle: "Shīn is made here", calloutLines: ["gap just behind the ridge"],
-        caption: "A wider, slightly further-back gap than س — the same place and manner as English “sh.”" },
+        calloutTitle: t("artic.shin.title"), calloutLines: [t("artic.shin.line.1")],
+        caption: t("artic.shin.caption") },
     jim: { primary: [400, 510], voiced: true, burst: true,
-        calloutTitle: "Jīm is made here", calloutLines: ["closure, then released as a", "hiss — like English “j”"],
-        caption: "Starts as a full closure near where ش is made, then releases into a brief hiss rather than a clean burst — an affricate, like the “j” in “judge.” This is the citation-form pronunciation; formal spoken MSA varies by region ([ʒ] in much of the Levant and Gulf, [g] in Egypt)." },
+        calloutTitle: t("artic.jim.title"), calloutLines: [t("artic.jim.line.1"), t("artic.jim.line.2")],
+        caption: t("artic.jim.caption") },
     ya: { primary: [450, 470], voiced: true,
-        calloutTitle: "Yāʾ is made here", calloutLines: ["mid-tongue raised, wide gap"],
-        caption: "The <b>body</b> of the tongue (not just the tip) rises toward the hard palate — a wide-open approximant, like English “y” in “yes.”" },
+        calloutTitle: t("artic.ya.title"), calloutLines: [t("artic.ya.line.1")],
+        caption: t("artic.ya.caption") },
     kaf: { primary: [560, 485], voiced: false, burst: true,
-        calloutTitle: "Kāf is made here", calloutLines: ["closure at the soft palate"],
-        caption: "Full closure where the back of the tongue meets the <b>soft palate</b> — the same manner as ق qāf, made further forward. Swapping the two changes the word." },
+        calloutTitle: t("artic.kaf.title"), calloutLines: [t("artic.kaf.line.1")],
+        caption: t("artic.kaf.caption") },
     waw: { primary: [560, 485], voiced: true,
-        calloutTitle: "Wāw is made here", calloutLines: ["lips round + back tongue raised"],
-        caption: "Two gestures <b>at once</b>: the back of the tongue rises toward the soft palate (like ك, but a gap not a closure) while the lips round — remove either half and it stops sounding right." },
+        calloutTitle: t("artic.waw.title"), calloutLines: [t("artic.waw.line.1")],
+        caption: t("artic.waw.caption") },
     ha1: { primary: [655, 690], voiced: false,
-        calloutTitle: "Ḥāʾ is made here", calloutLines: ["same spot as ع, no voicing"],
-        caption: "The <b>same broad region</b> as ع — root toward the pharyngeal wall — with the vocal folds open instead of vibrating. Not quite the same gesture, though: ح is a genuine fricative (real turbulence), while ع is usually looser, closer to an approximant. As hard for TTS as ع, for the same reason." },
+        calloutTitle: t("artic.ha1.title"), calloutLines: [t("artic.ha1.line.1")],
+        caption: t("artic.ha1.caption") },
     ha2: { voiced: false, glottalHighlight: true, side: "right",
-        calloutTitle: "Hāʾ is made here", calloutLines: ["at the voice box itself"],
-        caption: "The tongue stays completely <b>neutral</b> — the entire constriction is at the vocal folds, which stay open and let breath rasp through. Nothing in the mouth is involved." },
+        calloutTitle: t("artic.ha2.title"), calloutLines: [t("artic.ha2.line.1")],
+        caption: t("artic.ha2.caption") },
     alif: { voiced: true, side: "left", calloutDashed: true, calloutW: 190,
-        calloutTitle: "Alif isn't made “here”", calloutLines: ["it's the long vowel “ā,” or a seat", "hamza (ء) sits on — see below"],
-        caption: "Alif is <b>not itself a consonant</b> — most of the time it simply marks a long “ā” vowel, with the tongue low and the mouth open, no constriction anywhere. Its other job is as a <b>seat</b>: when a word needs the glottal stop /ʔ/ at the start (أ / إ), that consonant is <b>hamza</b> (ء) — a true glottal stop, made by sealing the vocal folds shut and releasing them, the catch in the middle of English “uh-oh.” Alif carries it; alif isn't it." },
+        calloutTitle: t("artic.alif.title"), calloutLines: [t("artic.alif.line.1"), t("artic.alif.line.2")],
+        caption: t("artic.alif.caption") },
 };
 
 function renderArticulationDiagram(letterId) {
@@ -5732,10 +6078,10 @@ function renderArticulationDiagram(letterId) {
 
     const letterName = arabicAlphabet.find(x => x.id === letterId) || {};
     return `<details class="articulation-toggle">
-    <summary>🗣️ How it's made</summary>
+    <summary>${t("artic.howMade")}</summary>
     <div class="articulation-body">
         <div class="articulation-frame">
-            <svg viewBox="0 0 ${ART_LETTER_VB_W} ${ART_LETTER_VB_H}" role="img" aria-label="Photograph of the head and neck with the articulation point for ${letterName.name || letterId} marked.">
+            <svg viewBox="0 0 ${ART_LETTER_VB_W} ${ART_LETTER_VB_H}" role="img" aria-label="${t("artic.letter.aria", { letter: letterName.name || letterId })}">
                 ${photo}
                 ${frame}
                 ${marks}
@@ -5843,11 +6189,18 @@ const VOCAB_CATEGORIES = [
 
 const vocabCatLabel = Object.fromEntries(VOCAB_CATEGORIES.map(c => [c.id, c.label]));
 
+/* A lexeme's topic is a tag ("home"); its label is the interface string
+   topic.<tag>, and content:check fails on a topic without one. */
+function topicTagLabel(tag) {
+    return UI_STRINGS["topic." + tag] !== undefined ? t("topic." + tag) : tag;
+}
 /* M14.3 — a topic's label for the Flashcards / Quiz card tag. Looks in the
    full VOCAB_CATEGORIES (QA checks every lexeme topic has an entry); an
-   unknown topic falls back to its capitalised id, never "undefined". */
+   unknown topic falls back to its capitalised label, never "undefined". */
 function topicLabel(id) {
-    return vocabCatLabel[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : "");
+    if (vocabCatLabel[id]) return vocabCatLabel[id];
+    const s = id ? topicTagLabel(id) : "";
+    return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /* Flashcards / Quiz / Progress topic chips — data-driven over the topics
@@ -8130,15 +8483,15 @@ function openSettings() {
     card.className = "modal-card";
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "true");
-    card.setAttribute("aria-label", "Settings");
+    card.setAttribute("aria-label", t("settings.title"));
     card.innerHTML =
-        `<div class="modal-head"><h2>Settings</h2>`
-        + `<button class="icon-btn" aria-label="Close" onclick="closeEmphasisModal()">✕</button></div>`
-        + `<p class="modal-sub">Learning Preferences</p>`;
+        `<div class="modal-head"><h2>${t("settings.title")}</h2>`
+        + `<button class="icon-btn" aria-label="${t("modal.close")}" onclick="closeEmphasisModal()">✕</button></div>`
+        + `<p class="modal-sub">${t("settings.prefs")}</p>`;
 
     const empGroup = document.createElement("div");
     empGroup.className = "modal-pref-group";
-    empGroup.innerHTML = `<span class="modal-pref-label">Learning Emphasis</span>`;
+    empGroup.innerHTML = `<span class="modal-pref-label">${t("settings.emphasis")}</span>`;
     empGroup.appendChild(buildEmphasisOptions(getEmphasis(), v => {
         setEmphasis(v);
         openSettings();   // re-render the panel so the selected card updates
@@ -8153,7 +8506,7 @@ function openSettings() {
 
     const actions = document.createElement("div");
     actions.className = "modal-actions";
-    actions.innerHTML = `<button class="pill show-btn" type="button" onclick="closeEmphasisModal()">Done</button>`;
+    actions.innerHTML = `<button class="pill show-btn" type="button" onclick="closeEmphasisModal()">${t("settings.done")}</button>`;
     card.appendChild(actions);
 
     openEmphasisModal(card);
@@ -8168,10 +8521,10 @@ function showOnboarding() {
     card.className = "modal-card";
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "true");
-    card.setAttribute("aria-label", "Choose your learning goal");
+    card.setAttribute("aria-label", t("onboarding.aria"));
     card.innerHTML =
-        `<div class="modal-head"><h2>What is your primary Arabic goal?</h2></div>`
-        + `<p class="modal-sub">This tailors the vocabulary and examples you see. You can change it any time in Settings — it never resets your progress.</p>`;
+        `<div class="modal-head"><h2>${t("onboarding.title")}</h2></div>`
+        + `<p class="modal-sub">${t("onboarding.sub")}</p>`;
     card.appendChild(buildEmphasisOptions(null, v => {
         progress.onboarded = true;
         setEmphasis(v, { silent: true });   // saves emphasis + onboarded together
@@ -8944,13 +9297,13 @@ function authErrorKind(status, data) {
 function authErrorText(err) {
     const msg = (err && err.data && (err.data.msg || err.data.message)) || "";
     switch (err && err.kind) {
-        case "missing": return "Enter your email address and a password.";
+        case "missing": return t("auth.err.missing");
         case "network":
             return (typeof navigator !== "undefined" && navigator.onLine === false)
-                ? "You’re offline. Connect to the internet and try again."
-                : "Couldn’t reach the server. Check your connection and try again.";
-        case "wrong-credentials": return "Wrong email or password.";
-        case "email-taken": return "That email is already registered. Choose “Sign in” instead.";
+                ? t("auth.err.offline")
+                : t("auth.err.network");
+        case "wrong-credentials": return t("auth.err.wrongCredentials");
+        case "email-taken": return t("auth.err.emailTaken");
         case "weak-password": {
             // Leaked-password protection (HaveIBeenPwned) adds "pwned" to
             // weak_password.reasons and its own sentence, last, to msg. Keep
@@ -8961,16 +9314,17 @@ function authErrorText(err) {
             const leaked = reasons.indexOf("pwned") !== -1 || /known to be weak/i.test(msg);
             const rules = leaked ? msg.replace(/\s*Password is known to be weak[^.]*\./i, "").trim() : msg;
             const ruleText = /^password should/i.test(rules) ? rules : "";
-            if (leaked) return (ruleText ? ruleText + " That password is also" : "That password is") + " on a list of passwords leaked in data breaches, so it isn’t safe to use. Choose a different one.";
-            return ruleText || "That password is too short.";
+            // The server's own rule sentence (ruleText) comes as the server writes it.
+            if (leaked) return ruleText ? t("auth.err.leakedToo", { rules: ruleText }) : t("auth.err.leaked");
+            return ruleText || t("auth.err.short");
         }
         // Supabase also answers email_address_invalid for example/test domains.
-        case "bad-email": return "That email address can’t be used. Check it for typos, or use another one.";
-        case "rate-limited": return "Too many attempts. Wait a few minutes, then try again.";
-        case "signup-disabled": return "New accounts can’t be created right now.";
-        case "confirm-email": return "Check your email to confirm your account, then sign in.";
-        case "session-expired": return "You’ve been signed out. Sign in again.";
-        default: return "Something went wrong on the server. Try again in a moment.";
+        case "bad-email": return t("auth.err.badEmail");
+        case "rate-limited": return t("auth.err.rateLimited");
+        case "signup-disabled": return t("auth.err.signupDisabled");
+        case "confirm-email": return t("auth.err.confirmEmail");
+        case "session-expired": return t("auth.err.sessionExpired");
+        default: return t("auth.err.server");
     }
 }
 
@@ -9082,7 +9436,7 @@ function buildAccountGroup() {
     g.className = "modal-pref-group account-group";
     const label = document.createElement("span");
     label.className = "modal-pref-label";
-    label.textContent = "Account";
+    label.textContent = t("account.label");
     g.appendChild(label);
     const s = getSession();
     const text = document.createElement("p");
@@ -9090,19 +9444,17 @@ function buildAccountGroup() {
     const btn = document.createElement("button");
     btn.type = "button";
     if (!s) {
-        text.textContent = "An account keeps your progress in step across your devices. It’s optional: everything works without one.";
+        text.textContent = t("account.why");
         btn.className = "pill show-btn";
         btn.id = "accountOpenBtn";
-        btn.textContent = "Sign in or create an account";
+        btn.textContent = t("account.open");
         btn.onclick = () => openAccountDialog("signin");
         g.appendChild(text);
         g.appendChild(btn);
     } else {
-        text.append("Signed in as ");
         const who = document.createElement("strong");
-        who.textContent = s.user.email || "your account";
-        text.appendChild(who);
-        text.append(".");
+        who.textContent = s.user.email || t("account.yours");
+        tAppend(text, "account.signedInAs", { email: who });
         // M22.4 — sync status, "Sync now", sign-out (D9) and deletion (D10).
         const status = document.createElement("p");
         status.className = "modal-note account-status";
@@ -9115,7 +9467,7 @@ function buildAccountGroup() {
         syncBtn.type = "button";
         syncBtn.className = "pill show-btn";
         syncBtn.id = "accountSyncBtn";
-        syncBtn.textContent = "Sync now";
+        syncBtn.textContent = t("account.syncNow");
         syncBtn.onclick = async () => {
             syncBtn.disabled = true;
             await syncNow();
@@ -9123,13 +9475,13 @@ function buildAccountGroup() {
         };
         btn.className = "pill next-btn";
         btn.id = "accountSignOutBtn";
-        btn.textContent = "Sign out";
+        btn.textContent = t("account.signOut");
         btn.onclick = () => accountSignOut();
         const del = document.createElement("button");
         del.type = "button";
         del.className = "pill review-btn";
         del.id = "accountDeleteBtn";
-        del.textContent = "Delete my account";
+        del.textContent = t("account.delete");
         del.onclick = () => openDeleteAccountDialog();
         row.appendChild(syncBtn);
         row.appendChild(btn);
@@ -9149,24 +9501,24 @@ function openAccountDialog(mode, email) {
     card.setAttribute("aria-modal", "true");
     card.setAttribute("aria-labelledby", "accountDialogTitle");
     card.innerHTML =
-        `<div class="modal-head"><h2 id="accountDialogTitle">${signup ? "Create an account" : "Sign in"}</h2>`
-        + `<button class="icon-btn" type="button" aria-label="Close" onclick="closeEmphasisModal()">✕</button></div>`
-        + `<div class="lang-switch account-modes" role="group" aria-label="Sign in or create an account">`
-        + `<button type="button" data-mode="signin" class="${signup ? "" : "active"}" aria-pressed="${signup ? "false" : "true"}">Sign in</button>`
-        + `<button type="button" data-mode="signup" class="${signup ? "active" : ""}" aria-pressed="${signup ? "true" : "false"}">Create account</button></div>`
+        `<div class="modal-head"><h2 id="accountDialogTitle">${signup ? t("account.createTitle") : t("account.signIn")}</h2>`
+        + `<button class="icon-btn" type="button" aria-label="${t("modal.close")}" onclick="closeEmphasisModal()">✕</button></div>`
+        + `<div class="lang-switch account-modes" role="group" aria-label="${t("account.open")}">`
+        + `<button type="button" data-mode="signin" class="${signup ? "" : "active"}" aria-pressed="${signup ? "false" : "true"}">${t("account.signIn")}</button>`
+        + `<button type="button" data-mode="signup" class="${signup ? "active" : ""}" aria-pressed="${signup ? "true" : "false"}">${t("account.create")}</button></div>`
         + `<form class="account-form" novalidate>`
-        + `<label for="accountEmail">Email</label>`
+        + `<label for="accountEmail">${t("account.email")}</label>`
         + `<input id="accountEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>`
-        + `<label for="accountPassword">Password</label>`
+        + `<label for="accountPassword">${t("account.password")}</label>`
         + `<div class="password-row">`
         + `<input id="accountPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" required${signup ? ` aria-describedby="accountPasswordNote"` : ""}>`
-        + `<button type="button" class="pill next-btn password-toggle" id="accountPasswordToggle" aria-controls="accountPassword" aria-label="Show password">Show</button>`
+        + `<button type="button" class="pill next-btn password-toggle" id="accountPasswordToggle" aria-controls="accountPassword" aria-label="${t("account.showPassword")}">${t("account.show")}</button>`
         + `</div>`
-        + (signup ? `<p class="modal-note" id="accountPasswordNote">There’s no password reset yet. If you forget this password you can’t get back into the account. Your progress on this device stays either way.</p>` : "")
+        + (signup ? `<p class="modal-note" id="accountPasswordNote">${t("account.noReset")}</p>` : "")
         + `<p class="account-error" id="accountError" role="alert"></p>`
         + `<div class="modal-actions">`
-        + `<button type="button" class="pill next-btn" id="accountBackBtn">Back</button>`
-        + `<button type="submit" class="pill show-btn" id="accountSubmit">${signup ? "Create account" : "Sign in"}</button>`
+        + `<button type="button" class="pill next-btn" id="accountBackBtn">${t("account.back")}</button>`
+        + `<button type="submit" class="pill show-btn" id="accountSubmit">${signup ? t("account.create") : t("account.signIn")}</button>`
         + `</div></form>`;
     const form = card.querySelector("form");
     const emailInput = card.querySelector("#accountEmail");
@@ -9194,8 +9546,8 @@ function setPasswordShown(form, shown) {
     const input = form.elements.password;
     const toggle = form.querySelector("#accountPasswordToggle");
     input.type = shown ? "text" : "password";
-    toggle.textContent = shown ? "Hide" : "Show";
-    toggle.setAttribute("aria-label", shown ? "Hide password" : "Show password");
+    toggle.textContent = shown ? t("account.hide") : t("account.show");
+    toggle.setAttribute("aria-label", shown ? t("account.hidePassword") : t("account.showPassword"));
 }
 
 /* The account form's submit handler: the only caller of authWithPassword(). */
@@ -9212,7 +9564,7 @@ async function submitAccountForm(e, mode) {
     if (!email || !password) { errorEl.textContent = authErrorText({ kind: "missing" }); return; }
     const label = submit.textContent;
     submit.disabled = true;
-    submit.textContent = mode === "signup" ? "Creating account…" : "Signing in…";
+    submit.textContent = mode === "signup" ? t("account.creating") : t("account.signingIn");
     try {
         await authWithPassword(mode, email, password);
         openSettings();   // now shows "Signed in as …"
@@ -10154,12 +10506,12 @@ function syncPendingCount() {
 /* What hasn't synced, in plain words, for the sign-out warning. */
 function syncPendingSummary() {
     const s = progress.sync;
-    if (!s) return ["All your progress on this device: none of it has synced yet"];
+    if (!s) return [t("sync.pending.all")];
     const groups = [
-        { sets: null, one: "setting or stat", many: "settings and stats" },
-        { sets: ["lessonsCompleted", "practiceLessonsCompleted"], one: "lesson", many: "lessons" },
-        { sets: ["mastered"], one: "mastered word", many: "mastered words" },
-        { sets: ["objectsIntroduced", "nudgesDismissed"], one: "other item", many: "other items" },
+        { sets: null, key: "sync.pending.settings" },
+        { sets: ["lessonsCompleted", "practiceLessonsCompleted"], key: "sync.pending.lessons" },
+        { sets: ["mastered"], key: "sync.pending.mastered" },
+        { sets: ["objectsIntroduced", "nudgesDismissed"], key: "sync.pending.other" },
     ];
     const lines = [];
     for (const g of groups) {
@@ -10173,9 +10525,9 @@ function syncPendingSummary() {
                 for (const id in t) if (syncOwn(t, id) && t[id] && t[id].pending) n++;
             }
         }
-        if (n) lines.push(n + " " + (n === 1 ? g.one : g.many));
+        if (n) lines.push(t(g.key, { n }));
     }
-    if (_syncEventsPending > 0) lines.push(_syncEventsPending + " " + (_syncEventsPending === 1 ? "answer" : "answers"));
+    if (_syncEventsPending > 0) lines.push(t("sync.pending.answers", { n: _syncEventsPending }));
     return lines;
 }
 
@@ -10244,15 +10596,15 @@ function syncSetState(state) {
 }
 
 function syncStatusText() {
-    if (syncState === "syncing") return "Syncing…";
-    if (syncState === "offline") return "Offline: changes will sync when you’re back online";
-    if (syncState === "error") return "Couldn’t sync, will retry";
+    if (syncState === "syncing") return t("sync.syncing");
+    if (syncState === "offline") return t("sync.offline");
+    if (syncState === "error") return t("sync.error");
     const at = progress.sync && progress.sync.lastSyncAt;
-    if (!at) return "Not synced yet";
+    if (!at) return t("sync.never");
     const min = Math.floor((Date.now() - at) / 60000);
-    if (min < 1) return "Synced just now";
-    if (min < 60) return "Synced " + min + " min ago";
-    return "Synced at " + new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    if (min < 1) return t("sync.justNow");
+    if (min < 60) return t("sync.minAgo", { n: min });
+    return t("sync.at", { time: new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
 }
 
 function renderSyncStatus() {
@@ -10268,7 +10620,7 @@ async function accountSignOut() {
     const btns = document.querySelectorAll(".account-group button");
     btns.forEach(b => { b.disabled = true; });
     const status = document.getElementById("syncStatus");
-    if (status) status.textContent = "Syncing your last changes…";
+    if (status) status.textContent = t("sync.signingOut");
     let r = await syncNow();
     if (r.ok && (syncPendingCount() > 0 || _syncEventsPending > 0)) r = await syncNow();
     if (r.ok && progress.sync && syncPendingCount() === 0 && _syncEventsPending === 0) {
@@ -10288,17 +10640,17 @@ function openSignOutWarning() {
     card.setAttribute("aria-labelledby", "signOutWarnTitle");
     card.setAttribute("aria-describedby", "signOutWarnText");
     card.innerHTML =
-        `<div class="modal-head"><h2 id="signOutWarnTitle">Sign out without syncing?</h2></div>`
+        `<div class="modal-head"><h2 id="signOutWarnTitle">${t("signOut.title")}</h2></div>`
         + `<p class="account-text" id="signOutWarnText"></p>`
         + `<ul class="account-list" id="signOutWarnList"></ul>`
-        + `<p class="modal-note">Your account keeps everything that synced before. Signing out clears this device either way.</p>`
+        + `<p class="modal-note">${t("signOut.note")}</p>`
         + `<div class="modal-actions">`
-        + `<button type="button" class="pill next-btn" id="signOutCancelBtn">Cancel</button>`
-        + `<button type="button" class="pill review-btn" id="signOutAnywayBtn">Sign out anyway</button>`
+        + `<button type="button" class="pill next-btn" id="signOutCancelBtn">${t("modal.cancel")}</button>`
+        + `<button type="button" class="pill review-btn" id="signOutAnywayBtn">${t("signOut.anyway")}</button>`
         + `</div>`;
-    card.querySelector("#signOutWarnText").textContent = (offline
-        ? "You’re offline, so your last changes couldn’t be synced."
-        : "Your last changes couldn’t be synced.") + " If you sign out now, these are lost:";
+    card.querySelector("#signOutWarnText").textContent = offline
+        ? t("signOut.offline")
+        : t("signOut.failed");
     const list = card.querySelector("#signOutWarnList");
     for (const line of syncPendingSummary()) {
         const li = document.createElement("li");
@@ -10325,20 +10677,20 @@ function openDeleteAccountDialog() {
     card.setAttribute("aria-modal", "true");
     card.setAttribute("aria-labelledby", "deleteAccountTitle");
     card.innerHTML =
-        `<div class="modal-head"><h2 id="deleteAccountTitle">Delete your account?</h2>`
-        + `<button class="icon-btn" type="button" aria-label="Close" id="deleteCloseBtn">✕</button></div>`
-        + `<p class="account-text">This permanently deletes:</p>`
+        `<div class="modal-head"><h2 id="deleteAccountTitle">${t("delete.title")}</h2>`
+        + `<button class="icon-btn" type="button" aria-label="${t("modal.close")}" id="deleteCloseBtn">✕</button></div>`
+        + `<p class="account-text">${t("delete.lead")}</p>`
         + `<ul class="account-list">`
-        + `<li>your account and its email address</li>`
-        + `<li>all the progress saved to it</li>`
-        + `<li>your progress on this device, which then starts fresh</li>`
+        + `<li>${t("delete.account")}</li>`
+        + `<li>${t("delete.saved")}</li>`
+        + `<li>${t("delete.device")}</li>`
         + `</ul>`
-        + `<p class="modal-note">Other devices you’re signed in on keep their own copy of your progress, and are signed out within an hour.</p>`
-        + `<label class="account-confirm"><input type="checkbox" id="deleteConfirm"> <span>I understand this can’t be undone.</span></label>`
+        + `<p class="modal-note">${t("delete.others")}</p>`
+        + `<label class="account-confirm"><input type="checkbox" id="deleteConfirm"> <span>${t("delete.confirm")}</span></label>`
         + `<p class="account-error" id="deleteError" role="alert"></p>`
         + `<div class="modal-actions">`
-        + `<button type="button" class="pill next-btn" id="deleteCancelBtn">Cancel</button>`
-        + `<button type="button" class="pill review-btn" id="deleteAccountConfirmBtn" disabled>Delete my account</button>`
+        + `<button type="button" class="pill next-btn" id="deleteCancelBtn">${t("modal.cancel")}</button>`
+        + `<button type="button" class="pill review-btn" id="deleteAccountConfirmBtn" disabled>${t("account.delete")}</button>`
         + `</div>`;
     const back = () => {
         openSettings();
@@ -10362,15 +10714,15 @@ async function accountDelete(card) {
     const err = card.querySelector("#deleteError");
     const label = go.textContent;
     go.disabled = true;
-    go.textContent = "Deleting…";
+    go.textContent = t("delete.deleting");
     err.textContent = "";
     try {
         await supabaseRequest("/rest/v1/rpc/delete_my_account", { body: {} });
     } catch (e) {
         if (!document.body.contains(card)) return;
         err.textContent = (e && e.kind === "network")
-            ? authErrorText(e) + " Nothing was deleted."
-            : "Couldn’t delete your account. Nothing was deleted. Try again in a moment.";
+            ? t("delete.networkFailed", { error: authErrorText(e) })
+            : t("delete.failed");
         go.textContent = label;
         go.disabled = !card.querySelector("#deleteConfirm").checked;
         return;
@@ -15386,8 +15738,9 @@ function renderWordBankGrid() {
     const grid = document.getElementById("wordBankGrid");
     const words = wordsInVocabCategory(vocabActiveCategory);
 
-    document.getElementById("wordBankCount").textContent =
-        `${words.length} word${words.length === 1 ? "" : "s"} in ${vocabActiveCategory === "all" ? "the word bank" : vocabCatLabel[vocabActiveCategory]}`;
+    document.getElementById("wordBankCount").textContent = vocabActiveCategory === "all"
+        ? t("wordbank.countAll", { n: words.length })
+        : t("wordbank.count", { n: words.length, topic: vocabCatLabel[vocabActiveCategory] });
 
     grid.innerHTML = "";
     words.forEach(w => {
@@ -15401,7 +15754,7 @@ function renderWordBankGrid() {
 
     if (!words.length) {
         selectedVocabId = null;
-        document.getElementById("wordBankDetail").innerHTML = `<p class="word-detail-notes">No words in this category yet.</p>`;
+        document.getElementById("wordBankDetail").innerHTML = `<p class="word-detail-notes">${t("wordbank.empty")}</p>`;
         return;
     }
     const stillPresent = words.some(w => w.id === selectedVocabId);
@@ -15424,18 +15777,18 @@ function selectVocabWord(id) {
             <span class="word-detail-ar" lang="ar" dir="rtl">${word.arabic}</span>
             <div>
                 <div class="word-detail-en">${word.english}</div>
-                <div class="word-detail-translit">${word.translit}</div>
+                <div class="word-detail-translit" data-i18n-skip>${word.translit}</div>
             </div>
-            <button class="speak-btn" id="wordSpeakBtn" aria-label="Hear pronunciation" title="Hear pronunciation">🔊</button>
+            <button class="speak-btn" id="wordSpeakBtn" aria-label="${t("flash.speak")}" title="${t("flash.speak")}">🔊</button>
         </div>
-        <p class="voice-warning">⚠️ No Arabic voice found on this device — pronunciation may sound approximate.</p>
+        <p class="voice-warning">${t("audio.noVoice")}</p>
         <div class="word-detail-badges">
             <span class="badge badge-available">${posLabel(word.pos)}</span>
             <span class="badge badge-preview">${word.level}</span>
             <span class="badge badge-upcoming">${vocabCatLabel[word.category] || word.category}</span>
         </div>
         ${word.plural
-            ? `<p class="word-detail-form"><b>Plural:</b> <span class="rtl-inline" lang="ar" dir="rtl">${word.plural.arabic}</span> <em>(${word.plural.translit})</em></p>`
+            ? `<p class="word-detail-form"><b>${t("word.plural")}</b> <span class="rtl-inline" lang="ar" dir="rtl">${word.plural.arabic}</span> <em data-i18n-skip>(${word.plural.translit})</em></p>`
             : ""}
         ${word.example
             ? `<div class="word-detail-example">
@@ -15613,7 +15966,7 @@ function renderHome() {
 
     const goal = progress.dailyGoal || 10;
     const todayCount = todaysGoalCount();
-    document.getElementById("homeGoalText").textContent = `${todayCount} / ${goal} reviewed today`;
+    document.getElementById("homeGoalText").textContent = t("goal.today", { n: todayCount, goal });
     document.getElementById("homeGoalFill").style.width = Math.min(100, (todayCount / goal) * 100) + "%";
 
     // M17 — one-time placement nudge for a brand-new profile
@@ -15646,11 +15999,8 @@ function unitDone(unit) {
 function placementSuggestion() {
     const headline = deriveHeadlineLevel();
     if (headline) {
+        // which core strands the headline rests on: one whole sentence each
         const known = ["reading", "vocabulary", "grammar"].filter(s => deriveLevel(s).level);
-        const names = known.map(s => ((SKILLS.find(x => x.id === s) || {}).name || s).toLowerCase());
-        const basis = names.length >= 3 ? "reading, vocabulary and grammar"
-            : names.length === 2 ? `${names[0]} and ${names[1]}` : names[0];
-        const verb = names.length === 1 ? "is" : "are";
         const anyDone = progress.lessonsCompleted.length + progress.practiceLessonsCompleted.length > 0;
         // highest available unit at or below the learner's level (content stops
         // at ~A1 today, so a B1 learner is pointed at the current frontier)
@@ -15669,15 +16019,17 @@ function placementSuggestion() {
             || CURRICULUM.units.find(u => u.status === "available");
         const placed = progress.placementResult && Object.keys(progress.placementResult).length;
         return {
-            text: beyond
-                ? `Your ${basis} ${verb} around <strong>${levelName(headline)}</strong>. Lessons currently reach <strong>${levelName(topAvailLevel)}</strong> — start with <strong>${target ? target.title : "the latest unit"}</strong> while we build further.`
-                : `Your ${basis} ${verb} around <strong>${levelName(headline)}</strong>. A good place to ${anyDone ? "pick up" : "start"} is <strong>${target ? target.title : "the next unit"}</strong>.`,
-            cta: placed ? null : { label: "Take a placement check", onclick: "startPlacement()" },
+            text: t("learn.suggest.level." + known.join("-"), { level: `<strong>${levelName(headline)}</strong>` }) + " " + (beyond
+                ? t("learn.suggest.beyond", { top: `<strong>${levelName(topAvailLevel)}</strong>`, unit: `<strong>${target ? target.title : t("learn.suggest.latestUnit")}</strong>` })
+                : anyDone
+                ? t("learn.suggest.pickUp", { unit: `<strong>${target ? target.title : t("learn.suggest.nextUnit")}</strong>` })
+                : t("learn.suggest.start", { unit: `<strong>${target ? target.title : t("learn.suggest.nextUnit")}</strong>` })),
+            cta: placed ? null : { label: t("home.placement.cta"), onclick: "startPlacement()" },
         };
     }
     return {
-        text: "New to Arabic? Start at <strong>The Arabic Alphabet</strong>. Already know some Arabic? Take a quick placement check.",
-        cta: { label: "Take a placement check", onclick: "startPlacement()" },
+        text: t("learn.suggest.new", { unit: `<strong>${(CURRICULUM.units.find(u => u.id === "a0-u1") || {}).title}</strong>` }),
+        cta: { label: t("home.placement.cta"), onclick: "startPlacement()" },
     };
 }
 
@@ -15703,7 +16055,7 @@ function renderLearn() {
     grid.className = "level-grid";
     CURRICULUM.levels.forEach(lvl => {
         const jumpable = levelsWithUnits.has(lvl.id);
-        const statusText = lvl.status === "available" ? "Available" : "In development";
+        const statusText = lvl.status === "available" ? t("status.available") : t("status.planned");
         const card = document.createElement(jumpable ? "button" : "div");
         card.className = "level-card" + (lvl.status === "available" ? " active" : "") + (jumpable ? " level-card-jump" : "");
         card.innerHTML = `
@@ -15711,19 +16063,19 @@ function renderLearn() {
             <span class="level-title">${levelName(lvl.id)}</span>
             <span class="level-desc">${(LEVELS.find(x => x.id === lvl.id) || {}).blurb || ""}</span>
             <span class="badge ${lvl.status === "available" ? "badge-available" : "badge-upcoming"}">${statusText}</span>
-            ${jumpable ? `<span class="level-jump-hint" aria-hidden="true">Go to units ↓</span>` : ""}
+            ${jumpable ? `<span class="level-jump-hint" aria-hidden="true">${t("learn.goToUnits")}</span>` : ""}
         `;
         if (jumpable) {
             card.type = "button";
             const name = levelName(lvl.id);   // "A1 · Beginner", but "Pre-A1 · …" for A0
-            card.setAttribute("aria-label", `${name.startsWith(lvl.id) ? name : `${lvl.id} ${name}`} (${statusText}): go to its units`);
+            card.setAttribute("aria-label", t("learn.level.aria", { level: name.startsWith(lvl.id) ? name : `${lvl.id} ${name}`, status: statusText }));
             card.addEventListener("click", () => jumpToLearnLevel(lvl.id));
         }
         grid.appendChild(card);
     });
     levelWrap.appendChild(grid);
 
-    const statusLabel = { available: "Available", preview: "Preview", planned: "In development" };
+    const statusLabel = { available: t("status.available"), preview: t("status.preview"), planned: t("status.planned") };
 
     // units grouped by level, in LEVEL_ORDER
     LEVEL_ORDER.forEach(levelId => {
@@ -15751,8 +16103,8 @@ function renderLearn() {
             }, new Set()).size;
 
             const metaBits = [];
-            if (liveNodes.length) metaBits.push(`${doneCount} / ${liveNodes.length} lesson${liveNodes.length === 1 ? "" : "s"}`);
-            if (introCount) metaBits.push(`${introCount} objective${introCount === 1 ? "" : "s"} introduced`);
+            if (liveNodes.length) metaBits.push(t("learn.unit.lessons", { done: doneCount, n: liveNodes.length }));
+            if (introCount) metaBits.push(t("learn.unit.objectives", { n: introCount }));
             const prereqUnmet = (unit.prereqs || []).filter(pid => {
                 const pu = CURRICULUM.units.find(x => x.id === pid);
                 return pu && !unitDone(pu);
@@ -15763,13 +16115,13 @@ function renderLearn() {
                 const runnable = node.status === "available" || node.status === "preview";
                 const levelTag = node.level !== unit.level ? `<span class="lesson-level-tag">${node.level}</span>` : "";
                 let note = "";
-                if (node.status === "planned") note = `<span class="lesson-note">In development</span>`;
+                if (node.status === "planned") note = `<span class="lesson-note">${t("status.planned")}</span>`;
                 let actionHtml = "";
                 if (runnable) {
-                    const label = node.status === "preview" ? "Preview" : (done ? "Review" : "Start");
+                    const label = node.status === "preview" ? t("lesson.go.preview") : (done ? t("lesson.go.review") : t("lesson.go.start"));
                     actionHtml = `
-                        <button class="pill next-btn lesson-go" onclick="startCurriculumLesson('${node.id}','learn')">${label} →</button>
-                        <button class="pill know-btn lesson-complete ${done ? "done" : ""}" onclick="toggleLessonComplete('${node.id}')">${done ? "✓ Completed" : "Mark complete"}</button>`;
+                        <button class="pill next-btn lesson-go" onclick="startCurriculumLesson('${node.id}','learn')">${label}</button>
+                        <button class="pill know-btn lesson-complete ${done ? "done" : ""}" onclick="toggleLessonComplete('${node.id}')">${done ? t("learn.completed") : t("learn.markComplete")}</button>`;
                 }
                 return `
                     <div class="lesson-item${node.status === "planned" ? " is-planned" : ""}">
@@ -15785,8 +16137,8 @@ function renderLearn() {
 
             unitEl.innerHTML = `
                 <h3>${unit.title}<span class="unit-level">${unit.level}</span></h3>
-                <p class="lesson-main"><span class="unit-meta">${metaBits.join(" · ") || "In development"}</span></p>
-                ${prereqUnmet.length ? `<p class="lesson-note">builds on: ${prereqUnmet.join(", ")}</p>` : ""}
+                <p class="lesson-main"><span class="unit-meta">${metaBits.join(" · ") || t("status.planned")}</span></p>
+                ${prereqUnmet.length ? `<p class="lesson-note">${t("learn.buildsOn", { units: prereqUnmet.join(", ") })}</p>` : ""}
                 ${lessonNodes.length ? `<div class="lesson-list">${lessonsHtml}</div>` : ""}`;
             isolateArabicRuns(unitEl);   // M14.2 — Arabic cited in lesson titles and blurbs
             unitWrap.appendChild(unitEl);
@@ -16328,7 +16680,7 @@ function renderAlphabetGrid() {
     arabicAlphabet.forEach(letter => {
         const btn = document.createElement("button");
         btn.className = "letter-tile";
-        btn.innerHTML = `<span class="letter-tile-ar" lang="ar" dir="rtl">${letter.isolated}</span><span class="letter-tile-translit">${letter.translit}</span>`;
+        btn.innerHTML = `<span class="letter-tile-ar" lang="ar" dir="rtl">${letter.isolated}</span><span class="letter-tile-translit" data-i18n-skip>${letter.translit}</span>`;
         btn.onclick = () => openLetterModal(letter.id);
         grid.appendChild(btn);
     });
@@ -16353,28 +16705,28 @@ function selectLetter(id) {
         <div class="letter-detail-head">
             <span class="letter-detail-ar" lang="ar" dir="rtl">${letter.isolated}</span>
             <div>
-                <div class="letter-detail-name"><span lang="ar" dir="rtl">${letter.name}</span> <span class="letter-detail-translit">(${letter.translit})</span></div>
-                <button class="speak-btn" id="letterSpeakBtn" aria-label="Hear pronunciation" title="Hear pronunciation">🔊</button>
+                <div class="letter-detail-name"><span lang="ar" dir="rtl">${letter.name}</span> <span class="letter-detail-translit" data-i18n-skip>(${letter.translit})</span></div>
+                <button class="speak-btn" id="letterSpeakBtn" aria-label="${t("flash.speak")}" title="${t("flash.speak")}">🔊</button>
             </div>
         </div>
-        <p class="voice-warning">⚠️ No Arabic voice found on this device — pronunciation may sound approximate.</p>
+        <p class="voice-warning">${t("audio.noVoice")}</p>
         <table class="forms-table">
-            <thead><tr><th>Isolated</th><th>Initial</th><th>Medial</th><th>Final</th></tr></thead>
+            <thead><tr><th>${t("letter.form.isolated")}</th><th>${t("letter.form.initial")}</th><th>${t("letter.form.medial")}</th><th>${t("letter.form.final")}</th></tr></thead>
             <tbody lang="ar" dir="rtl"><tr>
                 <td>${letter.isolated}</td>
-                <td>${letter.initial}${!letter.connects ? `<span class="form-equiv">= isolated</span>` : ""}</td>
-                <td>${letter.medial}${!letter.connects ? `<span class="form-equiv">= final</span>` : ""}</td>
+                <td>${letter.initial}${!letter.connects ? `<span class="form-equiv">${t("letter.form.eqIsolated")}</span>` : ""}</td>
+                <td>${letter.medial}${!letter.connects ? `<span class="form-equiv">${t("letter.form.eqFinal")}</span>` : ""}</td>
                 <td>${letter.final}</td>
             </tr></tbody>
         </table>
-        ${!letter.connects ? `<p class="letter-note"><span class="rtl-inline" lang="ar" dir="rtl">${letter.name}</span> <span class="letter-detail-translit">(${letter.translit})</span> does not connect to the letter that follows it, so it has no separate initial or medial joining shape of its own — its initial form is written the same as its isolated form, and its medial form the same as its final form. It only ever attaches to the letter before it, never the one after.</p>` : ""}
+        ${!letter.connects ? `<p class="letter-note">${t("letter.noConnect", { letter: `<span class="rtl-inline" lang="ar" dir="rtl">${letter.name}</span>`, translit: `<span class="letter-detail-translit" data-i18n-skip>(${letter.translit})</span>` })}</p>` : ""}
         <div class="letter-example">
             ${example
-                ? `<b>Example:</b> <span class="rtl-inline" lang="ar" dir="rtl">${example.arabic}</span> <em>(${example.translit})</em> — ${example.english} <button class="speak-btn small" id="exampleSpeakBtn" aria-label="Hear example word" title="Hear example word">🔊</button>`
-                : `<span class="muted">No example word yet in the vocabulary — more coming soon.</span>`}
+                ? `<b>${t("word.example")}</b> <span class="rtl-inline" lang="ar" dir="rtl">${example.arabic}</span> <em data-i18n-skip>(${example.translit})</em> — ${example.english} <button class="speak-btn small" id="exampleSpeakBtn" aria-label="${t("letter.hearExample")}" title="${t("letter.hearExample")}">🔊</button>`
+                : `<span class="muted">${t("letter.noExample")}</span>`}
         </div>
         ${renderArticulationDiagram(letter.id)}
-        <button class="pill show-btn" style="margin-top:16px;" onclick="practiceLetterWriting('${letter.id}')">✍️ Practice Writing This Letter</button>
+        <button class="pill show-btn" style="margin-top:16px;" onclick="practiceLetterWriting('${letter.id}')">${t("letter.practice")}</button>
     `;
     isolateArabicRuns(detail);   // M14.2 — articulation captions cite Arabic, e.g. "(أ / إ)"
 
@@ -16548,7 +16900,7 @@ function svgBarChart(values, opts) {
         const y = h - barH;
         return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="2" fill="var(--accent)" />`;
     }).join("");
-    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${opts.ariaLabel || "chart"}">${bars}</svg>`;
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${opts.ariaLabel || t("insights.chart")}">${bars}</svg>`;
 }
 
 function renderInsightsPanel() {
@@ -16557,11 +16909,11 @@ function renderInsightsPanel() {
     const log = progress.interactionLog || [];
 
     if (log.length === 0) {
-        headEl.textContent = "Practice a few words or lessons to start building your insights.";
+        headEl.textContent = t("insights.none");
         body.innerHTML = "";
         return;
     }
-    headEl.textContent = `Based on your last ${log.length} graded answer${log.length === 1 ? "" : "s"}.`;
+    headEl.textContent = t("insights.basis", { n: log.length });
 
     const parts = [];
 
@@ -16570,31 +16922,31 @@ function renderInsightsPanel() {
     const timeRows = SKILLS
         .map(s => ({ s, t: time[s.id] }))
         .filter(x => x.t && x.t.count > 0)
-        .map(({ s, t }) => {
-            const mins = t.timeMs > 0 ? `${Math.max(1, Math.round(t.timeMs / 60000))} min` : `${t.count} answer${t.count === 1 ? "" : "s"}`;
+        .map(({ s, t: tm }) => {
+            const mins = tm.timeMs > 0 ? t("insights.minutes", { n: Math.max(1, Math.round(tm.timeMs / 60000)) }) : t("insights.answers", { n: tm.count });
             return `<div class="cat-progress-row"><span>${s.name}</span><span>${mins}</span></div>`;
         }).join("");
-    parts.push(`<h4 class="insights-subhead">Practice time by strand</h4><div class="cat-progress-list">${timeRows || "<p class=\"last-studied\">Not enough data yet.</p>"}</div>`);
+    parts.push(`<h4 class="insights-subhead">${t("insights.time")}</h4><div class="cat-progress-list">${timeRows || `<p class="last-studied">${t("insights.noData")}</p>`}</div>`);
 
     // Accuracy trend
     const trend = accuracyTrend();
-    parts.push(`<h4 class="insights-subhead">Accuracy trend</h4>` +
-        (trend ? svgBarChart(trend, { ariaLabel: "Accuracy over recent practice, earliest to most recent", width: 280, height: 60 })
-            : `<p class="last-studied">Not enough data yet — keep practising to see a trend.</p>`));
+    parts.push(`<h4 class="insights-subhead">${t("insights.trend")}</h4>` +
+        (trend ? svgBarChart(trend, { ariaLabel: t("insights.trend.aria"), width: 280, height: 60 })
+            : `<p class="last-studied">${t("insights.trend.none")}</p>`));
 
     // Recent activity
     const activity = activityByDay();
-    parts.push(`<h4 class="insights-subhead">Recent activity</h4>` +
-        (activity.length ? svgBarChart(activity.map(a => a.count), { ariaLabel: `Answers per day over the last ${activity.length} active day(s)`, width: 280, height: 50 })
-            : `<p class="last-studied">Not enough data yet.</p>`));
+    parts.push(`<h4 class="insights-subhead">${t("insights.activity")}</h4>` +
+        (activity.length ? svgBarChart(activity.map(a => a.count), { ariaLabel: t("insights.activity.aria", { days: activity.length }), width: 280, height: 50 })
+            : `<p class="last-studied">${t("insights.noData")}</p>`));
 
     // Focus areas (weakest-N)
     const weakest = weakestFocusAreas();
     const weakestRows = weakest.map(o => {
         const disp = insightsObjectDisplayText(o);
-        return `<div class="cat-progress-row"><span lang="ar" dir="rtl">${disp.ar}</span><span>${disp.translit}</span></div>`;
+        return `<div class="cat-progress-row"><span lang="ar" dir="rtl">${disp.ar}</span><span data-i18n-skip>${disp.translit}</span></div>`;
     }).join("");
-    parts.push(`<h4 class="insights-subhead">Focus areas</h4><div class="cat-progress-list">${weakestRows || "<p class=\"last-studied\">Nothing needs extra focus right now — nice work.</p>"}</div>`);
+    parts.push(`<h4 class="insights-subhead">${t("insights.focus")}</h4><div class="cat-progress-list">${weakestRows || `<p class="last-studied">${t("insights.focus.none")}</p>`}</div>`);
 
     body.innerHTML = parts.join("");
 }
@@ -16608,7 +16960,7 @@ async function exportLearnerDataAsJson() {
     const btn = document.getElementById("progExportBtn");
     const originalText = btn.textContent;
     btn.disabled = true;
-    btn.textContent = "Preparing…";
+    btn.textContent = t("progress.export.preparing");
     try {
         const fullHistory = await getAllInteractionEvents();
         const payload = {
@@ -16633,17 +16985,25 @@ async function exportLearnerDataAsJson() {
     }
 }
 
+/* A day the device stored as toDateString() text ("Fri Dec 11 2026"), in
+   the interface language; anything else is shown as it is. */
+function formatStoredDay(s) {
+    const m = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2}) (\d{4})$/.exec(s || "");
+    if (!m) return s;
+    return t("date.short", { weekday: t("date.weekday." + m[1].toLowerCase()), month: t("date.month." + m[2].toLowerCase()), day: m[3], year: m[4] });
+}
+
 function renderProgress() {
     const { total, masteredCount } = computeMasteryStats();
     document.getElementById("progMastered").textContent = `${masteredCount}/${total}`;
     document.getElementById("progStreak").textContent = progress.streak;
     document.getElementById("progQuizBest").textContent = progress.quizBest;
     document.getElementById("progLessons").textContent = `${progress.lessonsCompleted.length}/${totalLessonCount()}`;
-    document.getElementById("progLastStudied").textContent = progress.lastStudied || "Not yet studied";
+    document.getElementById("progLastStudied").textContent = progress.lastStudied ? formatStoredDay(progress.lastStudied) : t("progress.notStudied");
 
     const goal = progress.dailyGoal || 10;
     const todayCount = todaysGoalCount();
-    document.getElementById("progGoalText").textContent = `${todayCount} / ${goal} reviewed today`;
+    document.getElementById("progGoalText").textContent = t("goal.today", { n: todayCount, goal });
     document.getElementById("progGoalFill").style.width = Math.min(100, (todayCount / goal) * 100) + "%";
 
     renderSkillsPanel();
@@ -16667,7 +17027,7 @@ function renderProgress() {
         const done = progress.practiceLessonsCompleted.indexOf(pl.id) !== -1;
         const row = document.createElement("div");
         row.className = "cat-progress-row";
-        row.innerHTML = `<span>${pl.label}</span><span>${done ? "✓ Completed" : "Not yet"}</span>`;
+        row.innerHTML = `<span>${pl.label}</span><span>${done ? t("learn.completed") : t("progress.notYet")}</span>`;
         practiceWrap.appendChild(row);
     });
 }
@@ -16677,12 +17037,12 @@ function renderProgress() {
 function levelName(id) { const l = LEVELS.find(x => x.id === id); return l ? l.name : id; }
 
 function skillLevelText(d) {
-    if (!d.level) return d.reason === "self-tracked" ? "self-tracked" : "keep going";
-    const name = levelName(d.level) + (d.atCeiling ? " or above" : "");
+    if (!d.level) return d.reason === "self-tracked" ? t("skill.selfTracked") : t("skill.keepGoing");
+    const name = d.atCeiling ? t("placement.result.orAbove", { level: levelName(d.level) }) : levelName(d.level);
     if (d.confidence === "firm") return name;
-    if (d.confidence === "self-rated") return name + " · self-assessed";
-    if (d.confidence === "self-set") return name + " · you set this";
-    return name + " · provisional";
+    if (d.confidence === "self-rated") return name + " · " + t("placement.result.selfAssessed");
+    if (d.confidence === "self-set") return name + " · " + t("skill.youSetThis");
+    return name + " · " + t("placement.result.provisional");
 }
 
 function renderSkillsPanel() {
@@ -16692,12 +17052,12 @@ function renderSkillsPanel() {
     const headline = deriveHeadlineLevel();
     const headEl = document.getElementById("progSkillsHeadline");
     if (!headline) {
-        headEl.textContent = "Complete a few lessons or take a placement check to see your level.";
+        headEl.textContent = t("skills.none");
     } else if (knownCore.length === core.length) {
-        headEl.textContent = `Overall: ${levelName(headline)} — your reading, vocabulary and grammar combined.`;
+        headEl.textContent = t("skills.overall", { level: levelName(headline) });
     } else {
-        const named = knownCore.map(id => (SKILLS.find(s => s.id === id) || {}).name || id).join(" and ");
-        headEl.textContent = `So far: ${levelName(headline)}, from your ${named}. Keep going to place the rest.`;
+        // the strands it rests on, as one whole sentence for each set
+        headEl.textContent = t("skills.soFar." + knownCore.join("-"), { level: levelName(headline) });
     }
 
     const wrap = document.getElementById("progSkillsBreakdown");
@@ -16718,7 +17078,7 @@ function renderSkillsPanel() {
         btn.style.marginTop = "12px";
         wrap.parentNode.appendChild(btn);
     }
-    btn.textContent = placed ? "Re-check my level" : "Take a placement check";
+    btn.textContent = placed ? t("skills.recheck") : t("home.placement.cta");
     btn.onclick = () => startPlacement();
 }
 
@@ -17811,10 +18171,10 @@ const SEARCH_UK_US = { grey: "gray", centre: "center", theatre: "theater", metre
 const SEARCH_NO_STEM = new Set(["news", "always", "perhaps", "series", "species", "yes", "plus", "physics", "mathematics"]);
 const SEARCH_GROUP_ORDER = ["lessons", "grammar", "words", "skills"];
 const SEARCH_GROUP_META = {
-    lessons: { label: "Lessons", limit: 5 },
-    grammar: { label: "Grammar", limit: 3 },
-    words:   { label: "Words",   limit: 4 },
-    skills:  { label: "Skills",  limit: 3 },
+    lessons: { label: t("search.group.lessons"), more: "search.more.lessons", limit: 5 },
+    grammar: { label: t("search.group.grammar"), more: "search.more.grammar", limit: 3 },
+    words:   { label: t("search.group.words"), more: "search.more.words",   limit: 4 },
+    skills:  { label: t("search.group.skills"), more: "search.more.skills",  limit: 3 },
 };
 const SEARCH_EXAMPLES = ["past tense", "numbers", "house", "listening"];
 const SEARCH_XW = 1000;   // a crosswalk target always ranks first in its group
@@ -18129,20 +18489,20 @@ function searchEsc(s) {
 }
 function searchLessonAction(node) {
     if (!searchLessonRunnable(node)) return "";
-    const label = node.status === "preview" ? "Preview" : (curriculumLessonDone(node) ? "Review" : "Start");
-    return `<button type="button" class="pill show-btn" data-search-lesson="${searchEsc(node.id)}" aria-label="${label} lesson: ${searchEsc(node.title)}">${label} →</button>`;
+    const kind = node.status === "preview" ? "preview" : (curriculumLessonDone(node) ? "review" : "start");
+    return `<button type="button" class="pill show-btn" data-search-lesson="${searchEsc(node.id)}" aria-label="${t("search.lesson.aria." + kind, { title: searchEsc(node.title) })}">${t("lesson.go." + kind)}</button>`;
 }
 function searchLessonLink(node, prefix) {
-    return `<button type="button" class="search-link" data-search-lesson="${searchEsc(node.id)}" aria-label="${prefix ? searchEsc(prefix) : "Open lesson: "}${searchEsc(node.title)}">${prefix ? searchEsc(prefix) : ""}${searchEsc(node.title)} →</button>`;
+    return `<button type="button" class="search-link" data-search-lesson="${searchEsc(node.id)}" aria-label="${prefix ? searchEsc(prefix) : t("search.openLesson")}${searchEsc(node.title)}">${prefix ? searchEsc(prefix) : ""}${searchEsc(node.title)} →</button>`;
 }
 function searchWhyHtml(why) {
     if (!why) return "";
-    if (why.kind === "lexeme") return `teaches ${searchEsc(why.ar)} — ${searchEsc(why.en)}`;
-    if (why.kind === "grammar") return `teaches: ${searchEsc(why.text)}`;
-    if (why.kind === "unit") return `in the unit ${searchEsc(why.text)}`;
-    if (why.kind === "topic") return `words about ${searchEsc(why.text)}`;
-    if (why.kind === "skill") return `practises ${searchEsc(why.text)}`;
-    if (why.kind === "xw") return `closest match for “${searchEsc(why.text)}”`;
+    if (why.kind === "lexeme") return t("search.why.lexeme", { ar: searchEsc(why.ar), en: searchEsc(why.en) });
+    if (why.kind === "grammar") return t("search.why.grammar", { name: searchEsc(why.text) });
+    if (why.kind === "unit") return t("search.why.unit", { unit: searchEsc(why.text) });
+    if (why.kind === "topic") return t("search.why.topic", { topic: searchEsc(topicTagLabel(why.text)) });
+    if (why.kind === "skill") return t("search.why.skill", { skill: searchEsc(why.text) });
+    if (why.kind === "xw") return t("search.why.xw", { term: searchEsc(why.text) });
     return "";
 }
 function searchItemHtml(r, idx) {
@@ -18152,9 +18512,9 @@ function searchItemHtml(r, idx) {
         const title = node ? node.title : d.unit.title;
         const level = node ? node.level : d.unit.level;
         const ar = node ? searchLessonArabic(node) : "";
-        const unitLabel = node ? (d.unit.title || "") : "Unit";
+        const unitLabel = node ? (d.unit.title || "") : t("search.unit");
         const why = node ? searchWhyHtml(r.why) : "";
-        const badge = d.planned ? `<span class="badge badge-upcoming">In development</span>` : "";
+        const badge = d.planned ? `<span class="badge badge-upcoming">${t("status.planned")}</span>` : "";
         return `<li class="search-item${d.planned ? " is-planned" : ""}" data-search-id="${searchEsc(d.id)}">
             <div class="search-item-main">
                 <div class="search-item-meta"><span class="badge badge-available">${searchEsc(level)}</span>${badge}<span>${searchEsc(unitLabel)}</span></div>
@@ -18169,13 +18529,13 @@ function searchItemHtml(r, idx) {
         const l = d.lex;
         const teach = searchLessonsTeaching(l.id, 1)[0];
         const action = teach
-            ? searchLessonLink(teach, "Learn it in: ")
-            : `<button type="button" class="pill next-btn" data-search-vocab="${searchEsc(l.id)}" aria-label="Find ${searchEsc(l.en)} in Vocabulary">Find it in Vocabulary →</button>`;
+            ? searchLessonLink(teach, t("search.learnIn"))
+            : `<button type="button" class="pill next-btn" data-search-vocab="${searchEsc(l.id)}" aria-label="${t("search.findAria", { word: searchEsc(l.en) })}">${t("search.find")}</button>`;
         return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
             <div class="search-item-main">
-                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(l.level)}</span><span>${searchEsc(l.topic || "")}</span></div>
+                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(l.level)}</span><span>${searchEsc(l.topic ? topicTagLabel(l.topic) : "")}</span></div>
                 <p class="search-word-ar" lang="ar" dir="rtl">${searchEsc(l.ar)}</p>
-                <p class="search-word-sub">${searchEsc(l.en)}<span class="translit">${searchEsc(l.translit)}</span></p>
+                <p class="search-word-sub">${searchEsc(l.en)}<span class="translit" data-i18n-skip>${searchEsc(l.translit)}</span></p>
                 <div class="search-audio" data-search-audio="${idx}"></div>
             </div>
             <div class="search-item-actions">${action}</div>
@@ -18186,10 +18546,10 @@ function searchItemHtml(r, idx) {
         const ls = searchLessonsTeaching(g.id, 3);
         return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
             <div class="search-item-main">
-                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(g.level)}</span><span>Grammar point</span></div>
+                <div class="search-item-meta"><span class="badge badge-available">${searchEsc(g.level)}</span><span>${t("search.grammarPoint")}</span></div>
                 <h4 class="search-item-title">${searchEsc(g.name)}</h4>
-                ${ls.length ? `<p class="search-why">Taught in:</p><div class="search-links">${ls.map(n => searchLessonLink(n)).join("")}</div>`
-                            : `<p class="search-why">In development</p>`}
+                ${ls.length ? `<p class="search-why">${t("search.taughtIn")}</p><div class="search-links">${ls.map(n => searchLessonLink(n)).join("")}</div>`
+                            : `<p class="search-why">${t("status.planned")}</p>`}
             </div>
         </li>`;
     }
@@ -18197,20 +18557,20 @@ function searchItemHtml(r, idx) {
     const { count, lessons: ls } = searchLessonsForSkill(s.id, 3);
     return `<li class="search-item" data-search-id="${searchEsc(d.id)}">
         <div class="search-item-main">
-            <div class="search-item-meta"><span>Skill</span></div>
+            <div class="search-item-meta"><span>${t("search.skill")}</span></div>
             <h4 class="search-item-title">${searchEsc(s.name)}</h4>
-            ${s.ar ? `<p class="search-ar" lang="ar" dir="rtl">${searchEsc(s.ar)}</p><p class="search-why">${searchEsc(s.translit || "")}</p>` : ""}
-            <p class="search-why">${count} lesson${count === 1 ? "" : "s"} practise this. Start with:</p>
+            ${s.ar ? `<p class="search-ar" lang="ar" dir="rtl">${searchEsc(s.ar)}</p><p class="search-why" data-i18n-skip>${searchEsc(s.translit || "")}</p>` : ""}
+            <p class="search-why">${t("search.skillLessons", { n: count })}</p>
             <div class="search-links">${ls.map(n => searchLessonLink(n)).join("")}</div>
         </div>
     </li>`;
 }
 function searchIntroHtml() {
     return `<div class="search-intro">
-        <p>Search lessons, words and grammar in English.</p>
-        <p class="view-sub">Try one of these:</p>
-        <div class="search-examples">${SEARCH_EXAMPLES.map(t =>
-            `<button type="button" class="chip" data-search-example="${searchEsc(t)}">${searchEsc(t)}</button>`).join("")}</div>
+        <p>${t("search.intro")}</p>
+        <p class="view-sub">${t("search.try")}</p>
+        <div class="search-examples">${SEARCH_EXAMPLES.map(q =>
+            `<button type="button" class="chip" data-i18n-skip data-search-example="${searchEsc(q)}">${searchEsc(q)}</button>`).join("")}</div>
     </div>`;
 }
 
@@ -18233,16 +18593,16 @@ function renderSearchResults(opts) {
     const res = searchRun(raw);
     if (!res.total && !res.notes.length) {
         box.innerHTML = `<div class="search-empty">
-            <p>Nothing matches “${searchEsc(raw)}”. Try one simpler word, or browse the course.</p>
-            <button type="button" class="pill next-btn" data-search-learn="1">Browse Learn →</button></div>`;
-        status.textContent = `No results for “${raw}”.`;
+            <p>${t("search.empty", { q: searchEsc(raw) })}</p>
+            <button type="button" class="pill next-btn" data-search-learn="1">${t("search.browse")}</button></div>`;
+        status.textContent = t("search.status.none", { q: raw });
         return;
     }
     const audio = [];
     let html = res.notes.map(n => `<div class="search-note" role="note">
         <p class="search-note-term">“${searchEsc(n.term)}”</p>
         ${n.note ? `<p>${searchEsc(n.note)}</p>` : ""}
-        ${n.gap ? `<span class="badge badge-upcoming">Not in the course yet</span>` : ""}
+        ${n.gap ? `<span class="badge badge-upcoming">${t("search.gap")}</span>` : ""}
     </div>`).join("");
     res.groups.forEach(g => {
         const meta = SEARCH_GROUP_META[g.key];
@@ -18253,18 +18613,20 @@ function renderSearchResults(opts) {
                 if (r.doc.type === "word") audio.push(r.doc.lex);
                 return searchItemHtml(r, audio.length - 1);
             }).join("")}</ul>
-            ${shown.length < g.items.length ? `<button type="button" class="pill next-btn search-more" data-search-more="${g.key}">Show all ${g.items.length} ${meta.label.toLowerCase()}</button>` : ""}
+            ${shown.length < g.items.length ? `<button type="button" class="pill next-btn search-more" data-search-more="${g.key}">${t(meta.more, { n: g.items.length })}</button>` : ""}
         </section>`;
     });
     box.innerHTML = html;
     box.querySelectorAll("[data-search-audio]").forEach(el => {
         const l = audio[Number(el.dataset.searchAudio)];
-        if (l) el.replaceWith(buildAudioControl(l.ar, { ariaLabel: `Listen to ${l.en} in Arabic` }));
+        if (l) el.replaceWith(buildAudioControl(l.ar, { ariaLabel: t("search.listenAria", { word: l.en }) }));
     });
     isolateArabicRuns(box);   // M14.2 — Arabic inside English titles, notes and "teaches …" lines
     status.textContent = res.total
-        ? `${res.total} result${res.total === 1 ? "" : "s"} for “${raw}”${res.notes.length ? ", with a note" : ""}.`
-        : `No lessons for “${raw}” yet — see the note.`;
+        ? (res.notes.length
+            ? t("search.status.withNote", { n: res.total, q: raw })
+            : t("search.status.results", { n: res.total, q: raw }))
+        : t("search.status.noteOnly", { q: raw });
 }
 
 function openSearch() {
