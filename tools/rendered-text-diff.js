@@ -47,9 +47,9 @@ const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progr
 const TRACKS = ["general", "quranic", "both"];
 const SEED_PROFILE = { onboarded: true, emphasis: "both", mastered: [1, 2, 3], lessonsCompleted: [], streak: 3, lastStudied: "Fri Dec 11 2026", quizBest: 70, dailyGoal: 15, dailyProgress: { date: "Fri Dec 11 2026", count: 4 } };
 
-async function newPage(browser, errors) {
+async function newPage(browser, errors, mode) {
     const context = await browser.newContext({ timezoneId: "Asia/Riyadh", viewport: { width: 1280, height: 900 } });
-    await context.addInitScript(() => {
+    await context.addInitScript((mode) => {
         let a = 22;
         Math.random = function () {   // mulberry32
             a = (a + 0x6D2B79F5) | 0;
@@ -68,7 +68,46 @@ async function newPage(browser, errors) {
                     if (el.hasAttribute(a)) attrs.push(a + "=" + el.getAttribute(a));
             return root.innerText + "\n[attributes]\n" + attrs.join("\n");
         };
-    });
+        /* M29.1d — in a pseudo-language, the English a learner would still
+           read: visible text and interface attributes outside ⟦…⟧, leaving
+           out transliteration and other [data-i18n-skip] text, Arabic, and
+           code. One run per line. */
+        const SKIP = '[data-i18n-skip], [lang|="ar"], script, style, svg, noscript';
+        const outside = (s) => {
+            let depth = 0, out = "";
+            for (const ch of s) {
+                if (ch === "⟦") { depth++; out += "\u0001"; }
+                else if (ch === "⟧") { depth = Math.max(0, depth - 1); out += "\u0001"; }
+                else if (depth === 0) out += ch;
+            }
+            return out;
+        };
+        const runs = s => outside(s).split(/[\u0001\n]+/).map(x => x.replace(/\s+/g, " ").trim()).filter(x => /[A-Za-z]{2,}/.test(x));
+        window.__unwrapped = (root) => {
+            root = root || document.body;
+            root.querySelectorAll("details").forEach(d => { d.open = true; });
+            const parts = [];
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                const el = n.parentElement;
+                const shown = el && !el.closest(SKIP) && el.checkVisibility({ visibilityProperty: true });
+                // a hidden or skipped node keeps only its brackets, so the depth stays right
+                parts.push(shown ? n.nodeValue : n.nodeValue.replace(/[^⟦⟧]/g, ""), "\u0001");
+            }
+            const attrs = [];
+            for (const el of [root, ...root.querySelectorAll("*")]) {
+                if (el.closest(SKIP)) continue;
+                for (const a of ["aria-label", "title", "placeholder", "alt"])
+                    if (el.hasAttribute(a)) for (const r of runs(el.getAttribute(a))) attrs.push(a + "=" + r);
+            }
+            const shown = parts.join("");
+            let wrapped = 0, depth = 0;
+            for (const ch of shown) { if (ch === "⟦") { if (!depth) wrapped++; depth++; } else if (ch === "⟧") depth = Math.max(0, depth - 1); }
+            return runs(shown).join("\n") + "\n[wrapped] " + wrapped + "\n[attributes]\n" + attrs.join("\n");
+        };
+        if (mode === "unwrapped") window.__dump = window.__unwrapped;
+    }, mode || null);
     const page = await context.newPage();
     if (errors) {
         page.on("pageerror", e => errors.push(e.message));
@@ -91,19 +130,19 @@ async function boot(page, file, seed, langQA) {
 }
 
 async function runSession(browser, file, opts) {
-    const langQA = opts && opts.langQA, errors = opts && opts.errors;
+    const langQA = opts && opts.langQA, errors = opts && opts.errors, mode = opts && opts.dump;
     const entries = [];
     const add = (label, text) => entries.push([label, text]);
 
     // A fresh profile: the first-run onboarding.
     {
-        const { context, page } = await newPage(browser, errors);
+        const { context, page } = await newPage(browser, errors, mode);
         await boot(page, file, null, langQA);
         add("onboarding (fresh profile)", await page.evaluate(() => __dump(document.body) + "\n[title] " + document.title));
         await context.close();
     }
 
-    const { context, page } = await newPage(browser, errors);
+    const { context, page } = await newPage(browser, errors, mode);
     await boot(page, file, SEED_PROFILE, langQA);
     for (const v of NAV_VIEWS) add(`view ${v}`, await page.evaluate((v) => { setView(v); return __dump(document.body) + "\n[title] " + document.title; }, v));
     add("settings", await page.evaluate(() => {

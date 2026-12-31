@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is built (§6.7).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is built (§7.1).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -279,6 +279,7 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
 - **Unchanged English:** `rendered-text-diff` is byte-identical, and the other checks are clean.
 
 ### 6.7 As built (M29.1c)
+- **Merged** via PR #156 (2026-12-31, main `48af2a6`).
 - **Branch:** `claude/m29-1c-content`, from `main` at `5769755`.
 - **What there is to translate, measured:** 9,947 distinct English strings in 13,514 places, 716,000 characters, with no two sharing a key. That covers the compiled content tables only. The scope's 17,300 (§3.2) also counted the lessons and tables written by hand in the script, which this PR doesn't reach (see "Two changes", below).
 - **`tools/content-i18n.js`** (Node built-ins only):
@@ -337,6 +338,37 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - every view shows no unwrapped English in `xx`;
   - `rendered-text-diff` is byte-identical;
   - the other checks are clean.
+
+### 7.1 As built (M29.1d1)
+- **Branch:** `claude/m29-1d1-engine`, from `main` at `48af2a6`.
+- **What moved:** 554 interface strings into `content/ui.json`, from 146 to 700. Each is called through `t()`, with `{placeholders}` for what the code fills in, and a plural object where the English already chose between forms ("1 word", "2 words"). They cover:
+  - the lesson engine: every step renderer, the step frame, answer feedback, tracing and stroke order, the generated lessons' steps, the exercise renderers and generators, the grammatical roles and cases, and the audio and recording controls (their labels only: `buildAudioControl()` and `playArabicAudio()` behave exactly as before);
+  - the eleven hand-written catalog lessons (§6.7), 296 keys named `cat.<lesson>.<field>.<n>`. One lesson's identical English in one field shares a key, and "Quick check", "Short check" and "Finish" use the engine's;
+  - placement's questions and screens, the review runner and its queues, the flashcards, the vocabulary quiz, the topics the vocabulary chips name, the learning emphasis (the lesson bar, and the same table onboarding and Settings show), the nudge card and `PRACTICE_LESSONS`.
+- **The check, `tools/i18n-unwrapped.js`:**
+  - **What it does:** it renders rendered-text-diff's session in `xx` and lists, by screen, every run of two or more Latin letters outside `⟦…⟧`, in text or in an interface attribute.
+  - **Skipped:** Arabic, text marked `[data-i18n-skip]`, and a run that is, apart from its brackets and punctuation, one of the content's own transliterations (a word's, a sentence's, a letter's name).
+  - **The list:** `tools/i18n-unwrapped-allow.json` lists what is left. A run not on it fails, and so does an entry no screen shows any more. `--write` only takes entries off, and refuses while anything new is left.
+  - **In QA:** one `xx` session serves this check and M29.1c's content check, so QA renders the walk once.
+- **The list:** 2,169 runs when first written, 1,927 of them in lessons. Now 128, all on d2's screens: onboarding, the views, Settings, the letter detail, the Word Bank, Search. Lessons, placement, the flashcards and the quiz have none.
+- **Transliteration** is marked `[data-i18n-skip]` where d1's renderers write it: the example-set cards, a name that is itself transliteration, tracing titles, letter examples, reading cards, the audio exercise, the answer transcript, the letter picker and the generated "Good to know" notes. Elsewhere the content-transliteration rule covers it.
+- **A part of speech** (`lexemes[].pos`, and the `sound` tag on a data lesson's word card) is a tag the code reads. It shows through `POS_LABEL`, one key per tag.
+- **Kept as they are:**
+  - **Placement's reasons** ("you set this yourself") are saved in the progress profile and synced, so they stay English, as data. d2 translates them where Progress shows them.
+  - **The Learn view's placement suggestion** is d2's. It builds a sentence from lower-cased skill names and "is" or "are", so it has to be rewritten as whole sentences.
+- **Tables built at load** (the catalog lessons, the emphasis, the topics, the roles, the stroke phases, the part-of-speech labels) call `t()` when the page starts, as the content overlay does (§6.7, change 2). Switching language in place would have to rebuild them, which is one more reason for M29.1f's reload.
+- **Local variables named `t`** (a text object, in `exGenCloze`, `exGenOrder`, `exGenLabel`, `buildPlacementItems`, `reviewItemFor` and two `TANWIN` maps) are renamed, so `t()` can be called there.
+- **What the walk can't see:** the session renders each step as it first appears, so answer feedback, placement's later screens, a review run, the recorder's states and the nudge aren't on the list. Their strings were found by listing every English literal in d1's functions, and none is left.
+- **M29.1c's list** of script strings that equal a content string is down from 29 to 2, both d2's: Settings' "Done" and the Learn view's "The Arabic Alphabet".
+- **Lint fixtures:** 6 for the check: runs, nesting, Arabic and numbers, the transliteration rule, screens, and the list only shrinking.
+- **`index.html`:** 3,814,922 bytes on `main`, 3,849,740 after.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `i18n-check --pseudo`: 700 of 700 interface strings in `xx` and `xx-rtl`;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `rendered-text-diff` is byte-identical to `origin/main` (515 dumps, 4,362 lesson steps);
+  - `npm run qa` is 321 / 321, with the new check.
 
 ## 8. M29.1e — right to left and longer text
 
