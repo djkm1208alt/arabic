@@ -23,9 +23,6 @@
     "lex:ver-51"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Formes verbales dérivées — une racine, plusieurs formes"
-  },
   "steps": [
     {
       "type": "explain",
@@ -36,15 +33,6 @@
         "In the Qur'an, ن-ز-ل, \"coming down\": نَزَلَ (Form I) \"to come down\", then نَزَّلَ (Form II) and أَنْزَلَ (Form IV), both \"to send down\": to make something come down.",
         "Once you know the forms, a new verb on a root you know is half-read already: find the root, read the form, guess the meaning — then check it in context."
       ],
-      "fr": {
-        "title": "Une racine, plusieurs formes",
-        "body": [
-          "Les trois lettres d'une racine portent un sens central, et chaque forme l'infléchit à sa manière. Prenez ع-ل-م, « savoir » : عِلْم « savoir, science » ; عَلَّمَ (forme II) « enseigner », faire savoir à quelqu'un ; تَعَلَّمَ (forme V) « apprendre », s'enseigner à soi-même ; et مُعَلِّم « enseignant », celui qui enseigne.",
-          "En arabe courant, ع-م-ل, « faire » : عَمِلَ (forme I) « travailler, faire », عَمَل « travail », et اِسْتَعْمَلَ (forme X) « utiliser », faire usage de.",
-          "Dans le Coran, ن-ز-ل, « descendre » : نَزَلَ (forme I) « descendre », puis نَزَّلَ (forme II) et أَنْزَلَ (forme IV), tous deux « faire descendre ».",
-          "Une fois les formes connues, un nouveau verbe sur une racine connue est déjà à moitié lu : trouvez la racine, lisez la forme, devinez le sens — puis vérifiez-le dans le contexte."
-        ]
-      },
       "previewSymbols": [
         "عِلْم",
         "عَلَّمَ",
@@ -57,10 +45,6 @@
       "type": "reading-practice",
       "title": "Pairs from one root",
       "intro": "Each pair shares a root. Read them, tap 🔊, and notice how the form changes the meaning.",
-      "fr": {
-        "title": "Des paires d'une même racine",
-        "intro": "Chaque paire partage une racine. Lisez-les, appuyez sur 🔊, et remarquez comment la forme change le sens."
-      },
       "items": [
         {
           "arabic": "عَلَّمَتْنِي أُمِّي الْقِرَاءَةَ",
@@ -103,9 +87,6 @@
     {
       "type": "exercise",
       "title": "Form and meaning",
-      "fr": {
-        "title": "Forme et sens"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -113,9 +94,6 @@
           "gr:derived-verb-forms"
         ],
         "prompt": "Match each word to its form and meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot à sa forme et à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -196,9 +174,6 @@
     {
       "type": "exercise",
       "title": "The right member of the family",
-      "fr": {
-        "title": "Le bon membre de la famille"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -206,9 +181,6 @@
           "gr:derived-verb-forms"
         ],
         "prompt": "Choose the verb.",
-        "fr": {
-          "prompt": "Choisissez le verbe."
-        },
         "variants": {
           "general": {
             "prompt": "Which verb from ع-م-ل means \"to use\"?",
@@ -227,10 +199,6 @@
               }
             ],
             "explanation": "اِسْتَعْمَلَ — Form X, to make use of. عَمِلَ (Form I) is \"to work, to do\"; عَامَلَ (Form III) is \"to treat, to deal with\" someone.",
-            "fr": {
-              "prompt": "Quel verbe de ع-م-ل signifie « utiliser » ?",
-              "explanation": "اِسْتَعْمَلَ — forme X, faire usage de. عَمِلَ (forme I) signifie « travailler, faire » ; عَامَلَ (forme III), « traiter » quelqu'un."
-            },
             "audioText": "عَمِلَ، اِسْتَعْمَلَ، عَامَلَ"
           },
           "quranic": {
@@ -250,10 +218,6 @@
               }
             ],
             "explanation": "نَزَلَ, the plain Form I, is \"to come down\". نَزَّلَ (Form II) and أَنْزَلَ (Form IV) make something come down: \"to send down\".",
-            "fr": {
-              "prompt": "Quel verbe de ن-ز-ل signifie « descendre » ?",
-              "explanation": "نَزَلَ, la forme I simple, signifie « descendre ». نَزَّلَ (forme II) et أَنْزَلَ (forme IV) font descendre quelque chose : « faire descendre »."
-            },
             "audioText": "نَزَلَ، نَزَّلَ، أَنْزَلَ"
           },
           "both": {
@@ -273,10 +237,6 @@
               }
             ],
             "explanation": "تَعَلَّمَ — Form V, to teach yourself. عَلَّمَ (Form II) is \"to teach\"; عَلِمَ (Form I) is \"to know\".",
-            "fr": {
-              "prompt": "Quel verbe de ع-ل-م signifie « apprendre » ?",
-              "explanation": "تَعَلَّمَ — forme V, s'enseigner à soi-même. عَلَّمَ (forme II) signifie « enseigner » ; عَلِمَ (forme I), « savoir »."
-            },
             "audioText": "عَلَّمَ، عَلِمَ، تَعَلَّمَ"
           }
         }
@@ -304,23 +264,13 @@
       "explanation": "Form X often means seeking, so اِسْتَعْلَمَ is \"to inquire\": to seek knowledge. A form is a strong hint, not a guarantee, so check a new verb in context.",
       "_objectId": "gr:form-x",
       "_skill": "grammar",
-      "fr": {
-        "title": "Deviner d'après la forme",
-        "prompt": "Vous connaissez la racine ع-ل-م (« savoir ») et la forme X (« chercher »). Que signifie le plus probablement اِسْتَعْلَمَ ?",
-        "explanation": "La forme X signifie souvent chercher, donc اِسْتَعْلَمَ signifie « se renseigner » : chercher à savoir. Une forme est un indice fort, pas une garantie : vérifiez un nouveau verbe dans son contexte."
-      },
       "audioText": "اِسْتَعْلَمَ"
     },
     {
       "type": "complete",
       "title": "Roots and forms",
       "message": "One root, many forms: عِلْم, عَلَّمَ, تَعَلَّمَ, مُعَلِّم. Find the root, read the form, and a new word is half-read. Next: the present tense across all the forms.",
-      "finishLabel": "Continue",
-      "fr": {
-        "title": "Racines et formes",
-        "message": "Une racine, plusieurs formes : عِلْم, عَلَّمَ, تَعَلَّمَ, مُعَلِّم. Trouvez la racine, lisez la forme, et un nouveau mot est à moitié lu. Ensuite : le présent à travers toutes les formes.",
-        "finishLabel": "Continuer"
-      }
+      "finishLabel": "Continue"
     }
   ]
 }

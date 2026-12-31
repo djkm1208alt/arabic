@@ -18,9 +18,6 @@
     "txt:quran-baqarah-197-conditional"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "La phrase conditionnelle — si et quand"
-  },
   "steps": [
     {
       "type": "explain",
@@ -31,15 +28,6 @@
         "إِذَا (“when / if”) behaves differently: it normally takes a past-form verb in the condition, and its answer is often linked with فَ — إِذَا سَافَرْتَ فَاكْتُبْ لِي.",
         "The difference in feel: إِنْ is for something that may or may not happen; إِذَا is for something you expect to happen."
       ],
-      "fr": {
-        "title": "Jumlat ash-Sharṭ (جُمْلَة الشَّرْط) — la phrase conditionnelle",
-        "body": [
-          "Une phrase conditionnelle a deux moitiés : Ash-Sharṭ (الشَّرْط) → « la condition », et Jawāb ash-Sharṭ (جَوَاب الشَّرْط) → « sa réponse ».",
-          "Avec إِنْ (« si »), les DEUX verbes passent au jussif — abrégés, comme après لَمْ : إِنْ تَقْرَأْ تَعْلَمْ (« si tu lis, tu sauras »). مَنْ (« quiconque ») et مَا (« quoi que ») fonctionnent de même en emploi conditionnel.",
-          "إِذَا (« quand / si ») se comporte autrement : il prend normalement un verbe au passé dans la condition, et sa réponse est souvent reliée par فَ — إِذَا سَافَرْتَ فَاكْتُبْ لِي.",
-          "La nuance : إِنْ pour ce qui peut arriver ou non ; إِذَا pour ce qu'on s'attend à voir arriver."
-        ]
-      },
       "previewSymbols": [
         "إِنْ",
         "إِذَا",
@@ -51,10 +39,6 @@
       "type": "reading-practice",
       "title": "Read the conditionals",
       "intro": "Read each one and tap 🔊. Watch both verbs in the إِنْ sentences — they are clipped. Reveal the meaning to check yourself.",
-      "fr": {
-        "title": "Lisez les conditionnelles",
-        "intro": "Lisez chacune et appuyez sur 🔊. Observez les deux verbes des phrases avec إِنْ — ils sont abrégés. Affichez le sens pour vérifier."
-      },
       "items": [
         {
           "arabic": "إِنْ تَقْرَأْ تَعْلَمْ",
@@ -85,9 +69,6 @@
     {
       "type": "exercise",
       "title": "Which particle?",
-      "fr": {
-        "title": "Quelle particule ?"
-      },
       "exercise": {
         "kind": "cloze",
         "listenAfter": true,
@@ -98,9 +79,6 @@
           "gr:conditional"
         ],
         "prompt": "Choose the particle that fits.",
-        "fr": {
-          "prompt": "Choisissez la particule qui convient."
-        },
         "variants": {
           "general": {
             "before": "",
@@ -138,9 +116,6 @@
     {
       "type": "exercise",
       "title": "Build the condition",
-      "fr": {
-        "title": "Construisez la condition"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -164,11 +139,7 @@
             1,
             2
           ]
-        ],
-        "fr": {
-          "prompt": "Construisez : « Si tu lis, tu sauras. »",
-          "hint": "La condition d'abord, puis sa réponse — et les deux verbes restent abrégés."
-        }
+        ]
       }
     },
     {
@@ -190,23 +161,13 @@
           "correct": false
         }
       ],
-      "explanation": "إِذَا suits the expected (“when”), with a past-form verb and often a فَ before its answer. إِنْ suits the uncertain (“if”), and clips both verbs to the jussive.",
-      "fr": {
-        "title": "إِنْ ou إِذَا ?",
-        "prompt": "Lequel emploieriez-vous pour ce qu'on attend certainement — « quand le soleil se lève… » ?",
-        "explanation": "إِذَا convient à l'attendu (« quand »), avec un verbe au passé et souvent un فَ devant sa réponse. إِنْ convient à l'incertain (« si »), et abrège les deux verbes au jussif."
-      }
+      "explanation": "إِذَا suits the expected (“when”), with a past-form verb and often a فَ before its answer. إِنْ suits the uncertain (“if”), and clips both verbs to the jussive."
     },
     {
       "type": "complete",
       "title": "You can read a conditional",
       "message": "You matched the particle to its pattern — إِنْ clipping both verbs, إِذَا taking a past-form verb with a فَ answer — and saw مَنْ and مَا doing the same work.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous savez lire une conditionnelle",
-        "message": "Vous avez associé chaque particule à son schéma — إِنْ abrégeant les deux verbes, إِذَا prenant un verbe au passé avec une réponse en فَ — et vu مَنْ et مَا faire le même travail.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
@@ -215,9 +176,6 @@
       "on": "lesson-complete"
     },
     "prompt": "This exact pattern — a conditional with both verbs clipped — carries one of the Qur'an's most quoted promises.",
-    "fr": {
-      "prompt": "Ce schéma exact — une conditionnelle aux deux verbes abrégés — porte l'une des promesses les plus citées du Coran."
-    },
     "payload": {
       "textId": "txt:quran-zalzalah-7-conditional"
     }

@@ -37,9 +37,6 @@
     "txt:quran-nas-1-3"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Une graphie, plusieurs mots"
-  },
   "steps": [
     {
       "type": "explain",
@@ -50,15 +47,6 @@
         "Four cues settle it. الـ: only a noun takes it, so الدرس is ad-dars. A verb's prefix or ending: درست is a verb. A printed mark: print adds a shadda just where a word would be misread, درّس. And the meaning: a car is مُسْتَعْمَلَة (used), not مُسْتَعْمِلَة (using).",
         "Sometimes a sentence still allows two readings: درس زميلي العربية can be \"my colleague taught Arabic\" or \"my colleague studied Arabic\". Then the text around it decides, as it does for every reader of Arabic."
       ],
-      "fr": {
-        "title": "Une graphie, plusieurs mots",
-        "body": [
-          "Sans ses signes, une même graphie peut être plusieurs mots. درس peut être دَرْس (une leçon), دَرَسَ (il a étudié) ou دَرَّسَ (il a enseigné) : l'imprimé n'écrit pas la shadda qui fait la forme II.",
-          "Il en va de même pour علم (عِلْم, le savoir, ou عَلَّمَ, il a enseigné), عمل (عَمَل, le travail, ou عَمِلَ, il a travaillé), ملك (مَلِك, un roi, ou مُلْك, la royauté), et pour celui qui agit et ce qui subit d'une forme dérivée : معلم est مُعَلِّم ou مُعَلَّم, مستعمل est مُسْتَعْمِل ou مُسْتَعْمَل. Et عالم est عَالِم (un savant) ou عَالَم (un monde) : le ا convient aux deux.",
-          "Quatre indices tranchent. الـ : seul un nom le prend, donc الدرس se lit ad-dars. Le préfixe ou la terminaison d'un verbe : درست est un verbe. Un signe imprimé : l'imprimé ajoute une shadda juste là où le mot serait mal lu, درّس. Et le sens : une voiture est مُسْتَعْمَلَة (utilisée), pas مُسْتَعْمِلَة (qui utilise).",
-          "Parfois, une phrase permet encore deux lectures : درس المعلم الدرس peut être « le professeur a enseigné la leçon » ou « le professeur a étudié la leçon ». C'est alors le texte autour qui tranche, comme pour tout lecteur de l'arabe."
-        ]
-      },
       "previewSymbols": [
         "درس",
         "علم",
@@ -69,10 +57,6 @@
       "type": "reading-practice",
       "title": "Same letters, different words",
       "intro": "Each text has a word with more than one possible reading. Find the cue that settles it, then reveal to check.",
-      "fr": {
-        "title": "Mêmes lettres, mots différents",
-        "intro": "Chaque texte contient un mot qui a plusieurs lectures possibles. Trouvez l'indice qui tranche, puis affichez pour vérifier."
-      },
       "items": [
         {
           "arabic": "الدرس طويل اليوم",
@@ -163,9 +147,6 @@
     {
       "type": "exercise",
       "title": "Which reading?",
-      "fr": {
-        "title": "Quelle lecture ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -174,9 +155,6 @@
           "gr:one-spelling"
         ],
         "prompt": "Find the cue: الـ, a prefix or ending, a printed mark, or the meaning.",
-        "fr": {
-          "prompt": "Trouvez l'indice : الـ, un préfixe ou une terminaison, un signe imprimé, ou le sens."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "العمل كثير اليوم",
@@ -195,25 +173,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Bare, عمل can be عَمَل (work) or عَمِلَ (he worked). With الـ it can only be the noun: الْعَمَلُ, al-ʿamalu. The workers, الْعُمَّال, would have an ا.",
-            "fr": {
-              "prompt": "Comment lit-on العمل ici ?",
-              "explanation": "Sans signes, عمل peut être عَمَل (le travail) ou عَمِلَ (il a travaillé). Avec الـ, ce ne peut être que le nom : الْعَمَلُ, al-ʿamalu. Les ouvriers, الْعُمَّال, auraient un ا.",
-              "options": [
-                {
-                  "label": "al-ʿamalu — le travail",
-                  "correct": true
-                },
-                {
-                  "label": "ʿamila — il a travaillé",
-                  "correct": false
-                },
-                {
-                  "label": "al-ʿummālu — les ouvriers",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Bare, عمل can be عَمَل (work) or عَمِلَ (he worked). With الـ it can only be the noun: الْعَمَلُ, al-ʿamalu. The workers, الْعُمَّال, would have an ا."
           },
           "quranic": {
             "arabicPrompt": "وقل رب زدني علما",
@@ -232,25 +192,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ا at the end carries the -an of a noun: عِلْمًا, ʿilman, \"knowledge\": \"and say: My Lord, increase me in knowledge.\" عَلَّمَ ends with its م, and عَالِمًا would have an ا after the ع.",
-            "fr": {
-              "prompt": "Comment lit-on علما ici ? (Coran 20:114)",
-              "explanation": "Le ا final porte le -an d'un nom : عِلْمًا, ʿilman, « du savoir » : « et dis : Seigneur, accrois-moi en savoir. » عَلَّمَ finit par son م, et عَالِمًا aurait un ا après le ع.",
-              "options": [
-                {
-                  "label": "ʿilman — du savoir",
-                  "correct": true
-                },
-                {
-                  "label": "ʿallama — il a enseigné",
-                  "correct": false
-                },
-                {
-                  "label": "ʿāliman — un savant",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The ا at the end carries the -an of a noun: عِلْمًا, ʿilman, \"knowledge\": \"and say: My Lord, increase me in knowledge.\" عَلَّمَ ends with its م, and عَالِمًا would have an ا after the ع."
           },
           "both": {
             "arabicPrompt": "درّس زميلي العربية",
@@ -269,25 +211,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Print adds a shadda only where a word would be misread. درّس is دَرَّسَ, darrasa, Form II: \"my colleague taught Arabic\". Without the shadda, \"studied\" would fit too.",
-            "fr": {
-              "prompt": "Comment lit-on درّس ?",
-              "explanation": "L'imprimé n'ajoute une shadda que là où le mot serait mal lu. درّس, c'est دَرَّسَ, darrasa, forme II : « le professeur a enseigné l'arabe ». Sans la shadda, « a étudié » conviendrait aussi.",
-              "options": [
-                {
-                  "label": "darrasa — il a enseigné",
-                  "correct": true
-                },
-                {
-                  "label": "darasa — il a étudié",
-                  "correct": false
-                },
-                {
-                  "label": "dars — une leçon",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Print adds a shadda only where a word would be misread. درّس is دَرَّسَ, darrasa, Form II: \"my colleague taught Arabic\". Without the shadda, \"studied\" would fit too."
           }
         }
       }
@@ -295,9 +219,6 @@
     {
       "type": "exercise",
       "title": "Who does what?",
-      "fr": {
-        "title": "Qui fait quoi ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -306,9 +227,6 @@
           "gr:one-spelling"
         ],
         "prompt": "Use the meaning: who does what in this sentence?",
-        "fr": {
-          "prompt": "Servez-vous du sens : qui fait quoi dans cette phrase ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "هذه سيارة مستعملة",
@@ -323,21 +241,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The same letters spell the doer, مُسْتَعْمِلَة (using), and the done-to, مُسْتَعْمَلَة (used). A car doesn't use anything; it is used: mustaʿmalatun.",
-            "fr": {
-              "prompt": "Comment lit-on مستعملة ici ?",
-              "explanation": "Les mêmes lettres écrivent celui qui agit, مُسْتَعْمِلَة (qui utilise), et ce qui subit, مُسْتَعْمَلَة (utilisée). Une voiture n'utilise rien : elle est utilisée, mustaʿmalatun.",
-              "options": [
-                {
-                  "label": "mustaʿmala — utilisée (d'occasion)",
-                  "correct": true
-                },
-                {
-                  "label": "mustaʿmila — qui utilise",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The same letters spell the doer, مُسْتَعْمِلَة (using), and the done-to, مُسْتَعْمَلَة (used). A car doesn't use anything; it is used: mustaʿmalatun."
           },
           "quranic": {
             "arabicPrompt": "المعلم يعلم الطلاب القرآن",
@@ -352,21 +256,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Bare, يعلم is يَعْلَمُ (Form I, he knows) or يُعَلِّمُ (Form II, he teaches): print leaves out the shadda. A teacher who gives the students the Qur'an is teaching them: yuʿallimu.",
-            "fr": {
-              "prompt": "Comment lit-on يعلم ici ?",
-              "explanation": "Sans signes, يعلم est يَعْلَمُ (forme I, il sait) ou يُعَلِّمُ (forme II, il enseigne) : l'imprimé omet la shadda. Un professeur qui transmet le Coran aux étudiants les enseigne : yuʿallimu.",
-              "options": [
-                {
-                  "label": "yuʿallimu — il enseigne",
-                  "correct": true
-                },
-                {
-                  "label": "yaʿlamu — il sait",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Bare, يعلم is يَعْلَمُ (Form I, he knows) or يُعَلِّمُ (Form II, he teaches): print leaves out the shadda. A teacher who gives the students the Qur'an is teaching them: yuʿallimu."
           },
           "both": {
             "arabicPrompt": "درست العربية لفهم الأخبار",
@@ -385,25 +275,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ـت ending makes it a verb, so it isn't دَرْس. And studying, not teaching, is what helps you understand the news: دَرَسْتُ, darastu. دَرَّسْتُ would be \"I taught\".",
-            "fr": {
-              "prompt": "Comment lit-on درست ici ?",
-              "explanation": "La terminaison ـت en fait un verbe : ce n'est donc pas دَرْس. Et quand on était étudiant, on étudiait : دَرَسْتُ, darastu. دَرَّسْتُ serait « j'ai enseigné ».",
-              "options": [
-                {
-                  "label": "darastu — j'ai étudié",
-                  "correct": true
-                },
-                {
-                  "label": "darrastu — j'ai enseigné",
-                  "correct": false
-                },
-                {
-                  "label": "dars — une leçon",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The ـت ending makes it a verb, so it isn't دَرْس. And studying, not teaching, is what helps you understand the news: دَرَسْتُ, darastu. دَرَّسْتُ would be \"I taught\"."
           }
         }
       }
@@ -411,9 +283,6 @@
     {
       "type": "exercise",
       "title": "Each phrase to its meaning",
-      "fr": {
-        "title": "Chaque expression avec son sens"
-      },
       "exercise": {
         "kind": "match",
         "skill": "reading",
@@ -421,9 +290,6 @@
           "gr:one-spelling"
         ],
         "prompt": "Match each bare phrase to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque expression nue à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -519,33 +385,11 @@
         }
       ],
       "explanation": "The letters stay the same, so the cue is always around the word: الدرس (a noun), درست (a verb), درّس (Form II), or what the sentence means.",
-      "_objectId": "gr:one-spelling",
-      "fr": {
-        "title": "Qu'est-ce qui tranche ?",
-        "prompt": "Sans signes, درس peut être trois mots. Qu'est-ce qui vous dit lequel ?",
-        "options": [
-          {
-            "label": "La phrase : الـ, un préfixe ou une terminaison, un signe imprimé, ou le sens",
-            "correct": true
-          },
-          {
-            "label": "Rien : il faut deviner",
-            "correct": false
-          },
-          {
-            "label": "Sa première lettre",
-            "correct": false
-          }
-        ],
-        "explanation": "Les lettres restent les mêmes : l'indice est donc toujours autour du mot : الدرس (un nom), درست (un verbe), درّس (forme II), ou ce que veut dire la phrase."
-      }
+      "_objectId": "gr:one-spelling"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "ذكر المدير اسمك",
@@ -566,25 +410,7 @@
           ],
           "explanation": "Here ذكر starts a full sentence with its doer, المدير, and its object, اسمك: it is the verb ذَكَرَ, dhakara, \"the manager mentioned your name\". ذَاكِر would have an ا.",
           "_objectId": "gr:one-spelling",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on ذكر ici ?",
-            "explanation": "Ici, ذكر ouvre une phrase complète avec celui qui agit, المعلم, et son complément, اسمك : c'est le verbe ذَكَرَ, dhakara, « le professeur a mentionné ton nom ». ذَاكِر aurait un ا.",
-            "options": [
-              {
-                "label": "dhakara — il a mentionné",
-                "correct": true
-              },
-              {
-                "label": "dhikr — le rappel",
-                "correct": false
-              },
-              {
-                "label": "dhākir — celui qui se rappelle",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "Bare, موظف can be مُوَظَّف or مُوَظِّف. Which one is the employee?",
@@ -600,21 +426,7 @@
           ],
           "explanation": "مُوَظَّف, with a fatḥa before the last root letter, is the done-to: someone who has been given a job, an employee. مُوَظِّف, with a kasra, is the doer: the one who hires. Bare, only the sentence can tell them apart.",
           "_objectId": "gr:one-spelling",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Sans signes, معلم peut être مُعَلِّم ou مُعَلَّم. Lequel enseigne ?",
-            "explanation": "مُعَلِّم, avec une kasra avant la dernière lettre de la racine, est celui qui agit : le professeur. مُعَلَّم, avec une fatḥa, est celui qu'on enseigne. Sans signes, seule la phrase les distingue.",
-            "options": [
-              {
-                "label": "مُعَلِّم, avec une kasra",
-                "correct": true
-              },
-              {
-                "label": "مُعَلَّم, avec une fatḥa",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "Which bare word can be read only one way?",
@@ -634,11 +446,7 @@
           ],
           "explanation": "تعليم shows its long ī, so it can only be taʿlīm. علم and درس have no long-vowel letter: each can be several words.",
           "_objectId": "gr:unvowelled-reading",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quel mot nu ne se lit que d'une seule façon ?",
-            "explanation": "تعليم montre son ī long : ce ne peut être que taʿlīm. علم et درس n'ont pas de lettre de voyelle longue : chacun peut être plusieurs mots."
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -646,12 +454,7 @@
       "type": "complete",
       "title": "One spelling, settled",
       "message": "درس, علم, عالم, موظف: the letters stay the same, and the sentence decides. Next: a checkpoint on all three lessons.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Une graphie, tranchée",
-        "message": "درس, علم, عالم, معلم : les lettres restent les mêmes, et la phrase décide. Ensuite : un point d'étape sur les trois leçons.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

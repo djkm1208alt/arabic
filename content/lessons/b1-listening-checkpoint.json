@@ -15,9 +15,6 @@
     "gr:verb-negation"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Point d'étape — qui, quand, la négation"
-  },
   "steps": [
     {
       "type": "explain",
@@ -27,14 +24,6 @@
         "This checkpoint has 8 questions, a matching round and one more \"who will?\". Every one is heard first; once you answer, you see what was said.",
         "Nothing is locked and there is no pass mark. Every answer goes to your review queue, so whatever you miss comes back."
       ],
-      "fr": {
-        "title": "Un verbe, tous les indices",
-        "body": [
-          "Un seul verbe porte tous les indices appris : ذَهَبْتُ (je suis allé), سَأَذْهَبُ (j'irai), لَا أَذْهَبُ (je ne vais pas), مَا ذَهَبْتُ (je ne suis pas allé).",
-          "Ce point d'étape compte 8 questions, une série d'associations et un dernier « qui va le faire ? ». Tout s'entend d'abord ; une fois que vous avez répondu, vous voyez ce qui a été dit.",
-          "Rien n'est verrouillé et il n'y a pas de note minimale. Chaque réponse va dans votre file de révision : ce que vous manquez reviendra."
-        ]
-      },
       "previewSymbols": [
         "ذَهَبْتُ",
         "سَأَذْهَبُ",
@@ -46,9 +35,6 @@
     {
       "type": "quiz",
       "title": "Checkpoint: 8 questions",
-      "fr": {
-        "title": "Point d'étape : 8 questions"
-      },
       "questions": [
         {
           "audioText": "ذَهَبَتْ إِلَى الْجَامِعَةِ صَبَاحًا",
@@ -71,25 +57,7 @@
           ],
           "explanation": "ذَهَبَتْ, dhahabat: the ending ـَتْ, \"she\". \"I went\" is ذَهَبْتُ (dhahabtu): the vowel falls in a different place.",
           "_objectId": "gr:verbal-sentence",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qui est allé à l'université ?",
-            "explanation": "ذَهَبَتْ, dhahabat : la désinence ـَتْ, « elle ». « Je suis allé », c'est ذَهَبْتُ (dhahabtu) : la voyelle tombe ailleurs.",
-            "options": [
-              {
-                "label": "Elle est allée à l'université le matin.",
-                "correct": true
-              },
-              {
-                "label": "Je suis allé à l'université le matin.",
-                "correct": false
-              },
-              {
-                "label": "Ils sont allés à l'université le matin.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "نَدْرُسُ الْعَرَبِيَّةَ فِي الْمَسَاءِ",
@@ -112,25 +80,7 @@
           ],
           "explanation": "نَدْرُسُ, nadrusu: the prefix نَـ, \"we\".",
           "_objectId": "gr:present-tense",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qui étudie l'arabe ?",
-            "explanation": "نَدْرُسُ, nadrusu : le préfixe نَـ, « nous ».",
-            "options": [
-              {
-                "label": "Nous étudions l'arabe le soir.",
-                "correct": true
-              },
-              {
-                "label": "J'étudie l'arabe le soir.",
-                "correct": false
-              },
-              {
-                "label": "Ils étudient l'arabe le soir.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "سَيُسَافِرُ أَبِي إِلَى الْقَرْيَةِ",
@@ -153,25 +103,7 @@
           ],
           "explanation": "سَيُسَافِرُ, sa-yusāfiru: سَـ on the front of the present verb, \"will travel\".",
           "_objectId": "gr:future",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'avez-vous entendu ?",
-            "explanation": "سَيُسَافِرُ, sa-yusāfiru : سَـ au début du verbe au présent, « voyagera ».",
-            "options": [
-              {
-                "label": "Mon père voyagera au village.",
-                "correct": true
-              },
-              {
-                "label": "Mon père a voyagé au village.",
-                "correct": false
-              },
-              {
-                "label": "Mon père voyage au village.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "سَوْفَ نَكْتُبُ الدَّرْسَ",
@@ -194,25 +126,7 @@
           ],
           "explanation": "سَوْفَ نَكْتُبُ, sawfa naktubu: سَوْفَ before the present verb, \"we will write\".",
           "_objectId": "lex:prt-45",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'avez-vous entendu ?",
-            "explanation": "سَوْفَ نَكْتُبُ, sawfa naktubu : سَوْفَ devant le verbe au présent, « nous écrirons ».",
-            "options": [
-              {
-                "label": "Nous écrirons la leçon.",
-                "correct": true
-              },
-              {
-                "label": "Nous avons écrit la leçon.",
-                "correct": false
-              },
-              {
-                "label": "Nous écrivons la leçon.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "لَا أَشْرَبُ الْقَهْوَةَ",
@@ -231,21 +145,7 @@
           ],
           "explanation": "لَا أَشْرَبُ, lā ashrabu: لَا before the present verb, \"I don't drink\".",
           "_objectId": "gr:verb-negation",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "La personne qui parle boit-elle du café ?",
-            "explanation": "لَا أَشْرَبُ, lā ashrabu : لَا devant le verbe au présent, « je ne bois pas ».",
-            "options": [
-              {
-                "label": "Non : je ne bois pas de café.",
-                "correct": true
-              },
-              {
-                "label": "Oui : je bois du café.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "مَا أَكَلْتُ الْيَوْمَ",
@@ -268,25 +168,7 @@
           ],
           "explanation": "مَا أَكَلْتُ, mā akaltu: مَا straight before a past verb, in a statement, \"I didn't eat\". \"What did I eat?\" would usually be مَاذَا أَكَلْتُ؟",
           "_objectId": "lex:prt-19",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'avez-vous entendu ?",
-            "explanation": "مَا أَكَلْتُ, mā akaltu : مَا juste avant un verbe au passé, dans une affirmation, « je n'ai pas mangé ». « Qu'ai-je mangé ? » se dirait plutôt مَاذَا أَكَلْتُ؟",
-            "options": [
-              {
-                "label": "Je n'ai pas mangé aujourd'hui.",
-                "correct": true
-              },
-              {
-                "label": "Qu'ai-je mangé aujourd'hui ?",
-                "correct": false
-              },
-              {
-                "label": "J'ai mangé aujourd'hui.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "مَا ذَهَبَ أَخِي إِلَى الْعَمَلِ",
@@ -305,21 +187,7 @@
           ],
           "explanation": "مَا ذَهَبَ, mā dhahaba: مَا before the past verb, \"didn't go\".",
           "_objectId": "gr:verb-negation",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Mon frère est-il allé au travail ?",
-            "explanation": "مَا ذَهَبَ, mā dhahaba : مَا devant le verbe au passé, « n'est pas allé ».",
-            "options": [
-              {
-                "label": "Non : mon frère n'est pas allé au travail.",
-                "correct": true
-              },
-              {
-                "label": "Oui : mon frère est allé au travail.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "سَنُسَافِرُ الْأُسْبُوعَ الْقَادِمَ",
@@ -342,34 +210,13 @@
           ],
           "explanation": "الْأُسْبُوعَ الْقَادِمَ, al-usbūʿa l-qādima: \"next week\". قَادِم (qādim, coming) is not قَدِيم (qadīm, old).",
           "_objectId": "lex:adj-34",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Quand voyagerons-nous ?",
-            "explanation": "الْأُسْبُوعَ الْقَادِمَ, al-usbūʿa l-qādima : « la semaine prochaine ». قَادِم (qādim, prochain) n'est pas قَدِيم (qadīm, ancien).",
-            "options": [
-              {
-                "label": "La semaine prochaine",
-                "correct": true
-              },
-              {
-                "label": "Cette semaine",
-                "correct": false
-              },
-              {
-                "label": "Chaque semaine",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         }
       ]
     },
     {
       "type": "exercise",
       "title": "Form, then who and when",
-      "fr": {
-        "title": "La forme, puis qui et quand"
-      },
       "exercise": {
         "kind": "match",
         "skill": "listening",
@@ -379,9 +226,6 @@
           "gr:verb-negation"
         ],
         "prompt": "Tap a form to hear it, then match it to its meaning.",
-        "fr": {
-          "prompt": "Touchez une forme pour l'entendre, puis associez-la à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -461,9 +305,6 @@
     {
       "type": "exercise",
       "title": "Who will, who won't?",
-      "fr": {
-        "title": "Qui le fera, qui ne le fera pas ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -472,9 +313,6 @@
           "gr:future"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "سَتَذْهَبُ أُخْتِي إِلَى السُّوقِ، وَأَنَا لَا أَذْهَبُ",
@@ -498,25 +336,7 @@
                 "correct": false
               }
             ],
-            "explanation": "سَتَذْهَبُ أُخْتِي, sa-tadhhabu ukhtī: \"my sister will go\". وَأَنَا لَا أَذْهَبُ, wa-anā lā adhhabu: \"and I'm not going\".",
-            "fr": {
-              "explanation": "سَتَذْهَبُ أُخْتِي, sa-tadhhabu ukhtī : « ma sœur ira ». وَأَنَا لَا أَذْهَبُ, wa-anā lā adhhabu : « et moi, je n'y vais pas ».",
-              "prompt": "Qui ira au marché ?",
-              "options": [
-                {
-                  "label": "Ma sœur ; moi, je n'y vais pas.",
-                  "correct": true
-                },
-                {
-                  "label": "Moi ; ma sœur n'y va pas.",
-                  "correct": false
-                },
-                {
-                  "label": "Nous y allons toutes les deux.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "سَتَذْهَبُ أُخْتِي, sa-tadhhabu ukhtī: \"my sister will go\". وَأَنَا لَا أَذْهَبُ, wa-anā lā adhhabu: \"and I'm not going\"."
           },
           "quranic": {
             "audioText": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
@@ -536,21 +356,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا أَعْبُدُ, lā aʿbudu: أَـ, \"I do not worship\"; مَا تَعْبُدُونَ, mā taʿbudūna: \"what you all worship\".",
-            "fr": {
-              "explanation": "لَا أَعْبُدُ, lā aʿbudu : أَـ, « je n'adore pas » ; مَا تَعْبُدُونَ, mā taʿbudūna : « ce que vous adorez ».",
-              "prompt": "Qui n'adore pas quoi ? (Coran 109:2)",
-              "options": [
-                {
-                  "label": "Je n'adore pas ce que vous adorez.",
-                  "correct": true
-                },
-                {
-                  "label": "Vous n'adorez pas ce que j'adore.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "لَا أَعْبُدُ, lā aʿbudu: أَـ, \"I do not worship\"; مَا تَعْبُدُونَ, mā taʿbudūna: \"what you all worship\"."
           },
           "both": {
             "audioText": "كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ",
@@ -574,25 +380,7 @@
                 "correct": false
               }
             ],
-            "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna: سَـ, then يَـ…ونَ, \"they are going to know\" (Sahih International). In 102:3, سَوْفَ تَعْلَمُونَ is \"you are going to know\".",
-            "fr": {
-              "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna : سَـ, puis يَـ…ونَ, « ils sauront ». En 102:3, سَوْفَ تَعْلَمُونَ, c'est « vous saurez ».",
-              "prompt": "Qui saura ? (Coran 78:4–5)",
-              "options": [
-                {
-                  "label": "Ils sauront bientôt.",
-                  "correct": true
-                },
-                {
-                  "label": "Vous saurez bientôt.",
-                  "correct": false
-                },
-                {
-                  "label": "Nous saurons bientôt.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "سَيَعْلَمُونَ, sa-yaʿlamūna: سَـ, then يَـ…ونَ, \"they are going to know\" (Sahih International). In 102:3, سَوْفَ تَعْلَمُونَ is \"you are going to know\"."
           }
         }
       }
@@ -601,12 +389,7 @@
       "type": "complete",
       "title": "Checkpoint done",
       "message": "Who, when and not, by ear: the prefixes and endings, سَـ and سَوْفَ, and a short لَا or مَا. Whatever you missed comes back in your review.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Point d'étape terminé",
-        "message": "Qui, quand et la négation, à l'oreille : les préfixes et les désinences, سَـ et سَوْفَ, et un court لَا ou مَا. Ce que vous avez manqué reviendra dans vos révisions.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

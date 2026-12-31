@@ -22,9 +22,6 @@
     "txt:quran-waqiah-80-dmasdar"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Le schème donne les voyelles"
-  },
   "steps": [
     {
       "type": "explain",
@@ -35,15 +32,6 @@
         "Some patterns have no long vowel but a telltale start: مـ for a participle or a place (الممرض, al-mumarriḍ; المطعم, al-maṭʿam), and يـ, تـ, نـ or أ for a verb in the present (يقرأ, yaqraʾu).",
         "A missing letter tells you something too: مكتب has no و, so it is not مَكْتُوب but مَكْتَب, a desk or an office."
       ],
-      "fr": {
-        "title": "Le schème donne les voyelles",
-        "body": [
-          "Vous connaissez déjà la plupart des schèmes : racine et schème, les formes dérivées, le maṣdar et les participes. Sans signes, le schème suffit souvent.",
-          "Une lettre de voyelle longue montre où est la voyelle longue, et le schème fait le reste. تعليم ne peut être que تَعْلِيم (taʿlīm, تَفْعِيل) ; استقبال que اِسْتِقْبَال (istiqbāl, اِسْتِفْعَال) ; مكتوب que مَكْتُوب (maktūb, مَفْعُول) ; طالب que طَالِب (ṭālib, فَاعِل).",
-          "Certains schèmes n'ont pas de voyelle longue mais un début révélateur : مـ pour un participe ou un lieu (المعلم, al-muʿallim ; المكتب, al-maktab), et يـ, تـ, نـ ou أ pour un verbe au présent (يقرأ, yaqraʾu).",
-          "Une lettre absente renseigne aussi : مكتب n'a pas de و, ce n'est donc pas مَكْتُوب mais مَكْتَب, un bureau."
-        ]
-      },
       "previewSymbols": [
         "تعليم",
         "مكتوب",
@@ -54,10 +42,6 @@
       "type": "reading-practice",
       "title": "Read the patterns",
       "intro": "Name each word's pattern as you read. Then reveal to check yourself, and listen.",
-      "fr": {
-        "title": "Lisez les schèmes",
-        "intro": "Nommez le schème de chaque mot en lisant. Affichez ensuite pour vérifier, et écoutez."
-      },
       "items": [
         {
           "arabic": "الممرض في المكتب",
@@ -113,9 +97,6 @@
     {
       "type": "exercise",
       "title": "Which reading?",
-      "fr": {
-        "title": "Quelle lecture ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -125,9 +106,6 @@
           "gr:unvowelled-reading"
         ],
         "prompt": "Use the pattern: the long vowel's letter shows where it is.",
-        "fr": {
-          "prompt": "Servez-vous du schème : la lettre de la voyelle longue montre où elle est."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "مكتب الاستقبال قريب من الباب",
@@ -146,25 +124,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ا before the last root letter is the long ā of اِسْتِفْعَال, the Form X maṣdar: الِاسْتِقْبَال, al-istiqbāl. The verb اِسْتَقْبَلَ has no ا there, and the doer مُسْتَقْبِل starts with مـ.",
-            "fr": {
-              "prompt": "Comment lit-on الاستقبال ?",
-              "explanation": "Le ا avant la dernière lettre de la racine est le ā long de اِسْتِفْعَال, le maṣdar de forme X : الِاسْتِقْبَال, al-istiqbāl. Le verbe اِسْتَقْبَلَ n'a pas de ا à cet endroit, et celui qui accueille, مُسْتَقْبِل, commence par مـ.",
-              "options": [
-                {
-                  "label": "al-istiqbāl — l'accueil",
-                  "correct": true
-                },
-                {
-                  "label": "istaqbala — il a accueilli",
-                  "correct": false
-                },
-                {
-                  "label": "al-mustaqbil — celui qui accueille",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The ا before the last root letter is the long ā of اِسْتِفْعَال, the Form X maṣdar: الِاسْتِقْبَال, al-istiqbāl. The verb اِسْتَقْبَلَ has no ا there, and the doer مُسْتَقْبِل starts with مـ."
           },
           "quranic": {
             "arabicPrompt": "تعليم القرآن عبادة",
@@ -183,25 +143,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ي before the last root letter is the long ī of تَفْعِيل, the Form II maṣdar: تَعْلِيم, taʿlīm. Learning, تَعَلُّم, has no ي, and neither has the verb تُعَلِّمُ.",
-            "fr": {
-              "prompt": "Comment lit-on تعليم ?",
-              "explanation": "Le ي avant la dernière lettre de la racine est le ī long de تَفْعِيل, le maṣdar de forme II : تَعْلِيم, taʿlīm. L'apprentissage, تَعَلُّم, n'a pas de ي, pas plus que le verbe تُعَلِّمُ.",
-              "options": [
-                {
-                  "label": "taʿlīm — l'enseignement",
-                  "correct": true
-                },
-                {
-                  "label": "taʿallum — l'apprentissage",
-                  "correct": false
-                },
-                {
-                  "label": "tuʿallimu — tu enseignes",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The ي before the last root letter is the long ī of تَفْعِيل, the Form II maṣdar: تَعْلِيم, taʿlīm. Learning, تَعَلُّم, has no ي, and neither has the verb تُعَلِّمُ."
           },
           "both": {
             "arabicPrompt": "تنزيل من رب العالمين",
@@ -220,25 +162,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The ي is the long ī of تَفْعِيل: تَنْزِيلٌ, tanzīlun, \"a sending down\", the maṣdar of نَزَّلَ. تَنَزُّل and the verb تُنَزِّلُ have no ي.",
-            "fr": {
-              "prompt": "Comment lit-on تنزيل ? (Coran 56:80)",
-              "explanation": "Le ي est le ī long de تَفْعِيل : تَنْزِيلٌ, tanzīlun, « une descente », le maṣdar de نَزَّلَ. تَنَزُّل et le verbe تُنَزِّلُ n'ont pas de ي.",
-              "options": [
-                {
-                  "label": "tanzīl — une descente (une révélation)",
-                  "correct": true
-                },
-                {
-                  "label": "tanazzul — le fait de descendre",
-                  "correct": false
-                },
-                {
-                  "label": "tunazzilu — tu fais descendre",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The ي is the long ī of تَفْعِيل: تَنْزِيلٌ, tanzīlun, \"a sending down\", the maṣdar of نَزَّلَ. تَنَزُّل and the verb تُنَزِّلُ have no ي."
           }
         }
       }
@@ -246,9 +170,6 @@
     {
       "type": "exercise",
       "title": "Doer, done-to or place?",
-      "fr": {
-        "title": "Qui agit, qui subit, ou un lieu ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -259,9 +180,6 @@
           "gr:unvowelled-reading"
         ],
         "prompt": "Look at the start of the word and at its long vowel.",
-        "fr": {
-          "prompt": "Regardez le début du mot et sa voyelle longue."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "المدير مشغول بالاجتماع",
@@ -280,25 +198,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The و before the last root letter marks مَفْعُول: مَشْغُولٌ, mashghūlun, \"busy\". مُشْغِل and مَشْغَل have no و.",
-            "fr": {
-              "prompt": "Comment lit-on مشغول ?",
-              "explanation": "Le و avant la dernière lettre de la racine marque مَفْعُول : مَشْغُولٌ, mashghūlun, « occupé ». مُشْغِل et مَشْغَل n'ont pas de و.",
-              "options": [
-                {
-                  "label": "mashghūl — occupé",
-                  "correct": true
-                },
-                {
-                  "label": "mushghil — celui qui occupe",
-                  "correct": false
-                },
-                {
-                  "label": "mashghal — un atelier",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The و before the last root letter marks مَفْعُول: مَشْغُولٌ, mashghūlun, \"busy\". مُشْغِل and مَشْغَل have no و."
           },
           "quranic": {
             "arabicPrompt": "المؤمن يدخل المسجد ويقرأ القرآن",
@@ -317,25 +217,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Only one of these is spelled يقرأ: the يـ marks the present, يَقْرَأُ, yaqraʾu. The past قَرَأَ has no يـ, and the maṣdar قِرَاءَة has an ا and a ة.",
-            "fr": {
-              "prompt": "Comment lit-on يقرأ ?",
-              "explanation": "Une seule de ces lectures s'écrit يقرأ : le يـ marque le présent, يَقْرَأُ, yaqraʾu. Le passé قَرَأَ n'a pas de يـ, et le maṣdar قِرَاءَة a un ا et un ة.",
-              "options": [
-                {
-                  "label": "yaqraʾu — il lit",
-                  "correct": true
-                },
-                {
-                  "label": "qaraʾa — il a lu",
-                  "correct": false
-                },
-                {
-                  "label": "qirāʾa — la lecture",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Only one of these is spelled يقرأ: the يـ marks the present, يَقْرَأُ, yaqraʾu. The past قَرَأَ has no يـ, and the maṣdar قِرَاءَة has an ا and a ة."
           },
           "both": {
             "arabicPrompt": "الممرض في المكتب",
@@ -354,25 +236,7 @@
                 "correct": false
               }
             ],
-            "explanation": "No و and no ا: الْمَكْتَب, al-maktab, a place (مَفْعَل). الْمَكْتُوب would show its و, and الْكَاتِب its ا.",
-            "fr": {
-              "prompt": "Comment lit-on المكتب ?",
-              "explanation": "Ni و ni ا : الْمَكْتَب, al-maktab, un lieu (مَفْعَل). الْمَكْتُوب montrerait son و, et الْكَاتِب son ا.",
-              "options": [
-                {
-                  "label": "al-maktab — le bureau",
-                  "correct": true
-                },
-                {
-                  "label": "al-maktūb — ce qui est écrit",
-                  "correct": false
-                },
-                {
-                  "label": "al-kātib — l'écrivain",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "No و and no ا: الْمَكْتَب, al-maktab, a place (مَفْعَل). الْمَكْتُوب would show its و, and الْكَاتِب its ا."
           }
         }
       }
@@ -380,9 +244,6 @@
     {
       "type": "exercise",
       "title": "Each word to its reading",
-      "fr": {
-        "title": "Chaque mot avec sa lecture"
-      },
       "exercise": {
         "kind": "match",
         "skill": "reading",
@@ -393,9 +254,6 @@
           "gr:active-participle"
         ],
         "prompt": "Match each bare word to how it is read.",
-        "fr": {
-          "prompt": "Associez chaque mot nu à sa lecture."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -491,33 +349,11 @@
         }
       ],
       "explanation": "The ي shows where the long vowel is, and only تَفْعِيل puts one there: taʿlīm. A word with no long-vowel letter, like علم, can be several words: that is the next lesson.",
-      "_objectId": "gr:derived-masdar",
-      "fr": {
-        "title": "Pourquoi une seule lecture ?",
-        "prompt": "Pourquoi تعليم ne se lit-il que d'une seule façon ?",
-        "options": [
-          {
-            "label": "Son ي marque le ī long de تَفْعِيل, le maṣdar de forme II.",
-            "correct": true
-          },
-          {
-            "label": "Tout mot de quatre lettres n'a qu'une lecture.",
-            "correct": false
-          },
-          {
-            "label": "Il commence par ت, c'est donc forcément un verbe.",
-            "correct": false
-          }
-        ],
-        "explanation": "Le ي montre où est la voyelle longue, et seul تَفْعِيل en met une à cet endroit : taʿlīm. Un mot sans lettre de voyelle longue, comme علم, peut être plusieurs mots : c'est la leçon suivante."
-      }
+      "_objectId": "gr:derived-masdar"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "prompt": "Which bare word can only be a passive participle (مَفْعُول)?",
@@ -537,11 +373,7 @@
           ],
           "explanation": "مكتوب has the و of مَفْعُول: maktūb, \"written\". مكتب is a place, maktab, and كاتب is the doer, kātib.",
           "_objectId": "gr:passive-participle",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quel mot nu ne peut être qu'un participe passif (مَفْعُول) ?",
-            "explanation": "مكتوب a le و de مَفْعُول : maktūb, « écrit ». مكتب est un lieu, maktab, et كاتب celui qui écrit, kātib."
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "المستشفى قريب من المطار",
@@ -562,25 +394,7 @@
           ],
           "explanation": "مـ, then ست: a Form X shape, الْمُسْتَشْفَى, al-mustashfā, the place where a cure is sought. The final ى is a long ā. The other two words are spelled with an ا and a hamza.",
           "_objectId": "gr:unvowelled-reading",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on المستشفى ?",
-            "explanation": "مـ, puis ست : une forme X, الْمُسْتَشْفَى, al-mustashfā, le lieu où l'on cherche la guérison. Le ى final est un ā long. Les deux autres mots s'écrivent avec un ا et une hamza.",
-            "options": [
-              {
-                "label": "al-mustashfā — l'hôpital",
-                "correct": true
-              },
-              {
-                "label": "al-istishfāʾ — le fait de chercher la guérison",
-                "correct": false
-              },
-              {
-                "label": "ash-shifāʾ — la guérison",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "Which of these does print leave out?",
@@ -600,25 +414,7 @@
           ],
           "explanation": "The shadda is a mark, so print leaves it out: الممرض is الْمُمَرِّض. ة and و are letters, so they stay.",
           "_objectId": "gr:unvowelled-reading",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Lequel de ces éléments l'imprimé omet-il ?",
-            "explanation": "La shadda est un signe : l'imprimé l'omet, et المعلم se lit الْمُعَلِّم. ة et و sont des lettres : elles restent.",
-            "options": [
-              {
-                "label": "la shadda",
-                "correct": true
-              },
-              {
-                "label": "le ة",
-                "correct": false
-              },
-              {
-                "label": "la voyelle longue و",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -626,12 +422,7 @@
       "type": "complete",
       "title": "Patterns, read bare",
       "message": "A long-vowel letter or a telltale start is often all you need: تعليم is taʿlīm, مكتوب is maktūb, يقرأ is yaqraʾu. Next: words with no such clue, where one spelling can be several words.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Les schèmes, lus sans signes",
-        "message": "Une lettre de voyelle longue ou un début révélateur suffit souvent : تعليم, c'est taʿlīm ; مكتوب, maktūb ; يقرأ, yaqraʾu. Ensuite : des mots sans un tel indice, où une même graphie peut être plusieurs mots.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

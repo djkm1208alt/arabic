@@ -14,9 +14,6 @@
     "txt:dlg-greet-quranic"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Salutations & se présenter"
-  },
   "steps": [
     {
       "type": "explain",
@@ -25,24 +22,12 @@
         "السَّلَامُ عَلَيْكُمْ (\"peace be upon you\") is the everyday greeting; the reply is وَعَلَيْكُمُ السَّلَامُ.",
         "To say your name: اسْمِي… (\"my name is…\"). To say what you do: أَنَا… (\"I am…\").",
         "Read the short exchange below, then check you followed it."
-      ],
-      "fr": {
-        "title": "Dire bonjour, et qui vous êtes",
-        "body": [
-          "السَّلَامُ عَلَيْكُمْ (« que la paix soit sur vous ») est la salutation courante ; la réponse est وَعَلَيْكُمُ السَّلَامُ.",
-          "Pour dire votre nom : اسْمِي… (« mon nom est… »). Pour dire ce que vous faites : أَنَا… (« je suis… »).",
-          "Lisez le court échange ci-dessous, puis vérifiez votre compréhension."
-        ]
-      }
+      ]
     },
     {
       "type": "reading-practice",
       "title": "A short conversation",
       "intro": "Read the exchange and tap 🔊. Reveal the meaning to check yourself.",
-      "fr": {
-        "title": "Une courte conversation",
-        "intro": "Lisez l'échange et appuyez sur 🔊. Affichez le sens pour vérifier."
-      },
       "items": [
         {
           "arabic": "السَّلَامُ عَلَيْكُمْ — وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ — مَا اسْمُكَ؟ — اسْمِي سَمِيرٌ، وَأَنَا مُهَنْدِسٌ. وَأَنْتَ؟ — أَنَا دَانِيَال، وَأَنَا طَبِيبٌ.",
@@ -78,23 +63,13 @@
           "correct": false
         }
       ],
-      "explanation": "السَّلَامُ عَلَيْكُمْ means \"peace be upon you\" — the everyday greeting.",
-      "fr": {
-        "title": "Avez-vous suivi ?",
-        "prompt": "Que signifie cette salutation ?",
-        "explanation": "السَّلَامُ عَلَيْكُمْ signifie « que la paix soit sur vous » — la salutation courante."
-      }
+      "explanation": "السَّلَامُ عَلَيْكُمْ means \"peace be upon you\" — the everyday greeting."
     },
     {
       "type": "complete",
       "title": "You can greet and introduce yourself",
       "message": "You read a greeting-and-introduction exchange and checked your understanding — in an everyday and a Quranic-flavoured version.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous savez saluer et vous présenter",
-        "message": "Vous avez lu un échange de salutation et de présentation et vérifié votre compréhension — dans une version du quotidien et une version coranique.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
@@ -103,9 +78,6 @@
       "on": "lesson-complete"
     },
     "prompt": "You just greeted in a devotional way. Here's the everyday version you'll hear in a shop or a class.",
-    "fr": {
-      "prompt": "Vous venez de saluer de façon cultuelle. Voici la version du quotidien, qu'on entend dans un magasin ou en classe."
-    },
     "payload": {
       "textId": "txt:dlg-greet-general"
     }

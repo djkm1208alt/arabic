@@ -22,9 +22,6 @@
     "txt:quran-rum-6-lakinna"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "La négation à l'oreille"
-  },
   "steps": [
     {
       "type": "explain",
@@ -35,15 +32,6 @@
         "مَا can also mean \"what\": مَا اسْمُكَ؟, what is your name? And in لَا أَعْبُدُ مَا تَعْبُدُونَ (109:2), \"I do not worship what you worship\" (Sahih International), لَا says \"not\" and مَا says \"what\". A مَا that means \"not\" comes straight before a past verb, in a statement.",
         "You will also hear لَمْ and لَنْ before a verb: لَمْ يَذْهَبْ, he didn't go; لَنْ يَذْهَبَ, he won't go. Their verb forms come at B2; for now, just catch the \"not\"."
       ],
-      "fr": {
-        "title": "Une syllabe courte qui renverse tout",
-        "body": [
-          "Un court لَا ou مَا devant un verbe en fait une négation. C'est une seule syllabe courte : si on la manque, on comprend le contraire.",
-          "لَا devant un verbe au présent : لَا أَفْهَمُ السُّؤَالَ, je ne comprends pas la question. مَا devant un verbe au passé : مَا فَهِمْتُ الدَّرْسَ, je n'ai pas compris la leçon. لَيْسَ reste pour une phrase sans verbe : لَيْسَ الْبَيْتُ كَبِيرًا, la maison n'est pas grande.",
-          "مَا peut aussi vouloir dire « quoi » : مَا اسْمُكَ؟, comment t'appelles-tu ? Et dans لَا أَعْبُدُ مَا تَعْبُدُونَ (109:2), « je n'adore pas ce que vous adorez », لَا dit « ne… pas » et مَا dit « ce que ». Un مَا de négation vient juste avant un verbe au passé, dans une affirmation.",
-          "Vous entendrez aussi لَمْ et لَنْ devant un verbe : لَمْ يَذْهَبْ, il n'est pas allé ; لَنْ يَذْهَبَ, il n'ira pas. Leurs formes verbales viennent au niveau B2 ; pour l'instant, repérez seulement la négation."
-        ]
-      },
       "previewSymbols": [
         "لَا أَفْهَمُ",
         "مَا فَهِمْتُ",
@@ -54,9 +42,6 @@
     {
       "type": "exercise",
       "title": "Yes or no?",
-      "fr": {
-        "title": "Oui ou non ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -65,9 +50,6 @@
           "gr:verb-negation"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "لَا يَعْمَلُ أَبِي يَوْمَ الْجُمُعَةِ",
@@ -87,21 +69,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا يَعْمَلُ, lā yaʿmalu: لَا before the present verb, \"doesn't work\". Without the لَا, يَعْمَلُ أَبِي is \"my father works\".",
-            "fr": {
-              "explanation": "لَا يَعْمَلُ, lā yaʿmalu : لَا devant le verbe au présent, « ne travaille pas ». Sans le لَا, يَعْمَلُ أَبِي, c'est « mon père travaille ».",
-              "prompt": "Mon père travaille-t-il le vendredi ?",
-              "options": [
-                {
-                  "label": "Non : mon père ne travaille pas le vendredi.",
-                  "correct": true
-                },
-                {
-                  "label": "Oui : mon père travaille le vendredi.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "لَا يَعْمَلُ, lā yaʿmalu: لَا before the present verb, \"doesn't work\". Without the لَا, يَعْمَلُ أَبِي is \"my father works\"."
           },
           "quranic": {
             "audioText": "وَلٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ",
@@ -121,21 +89,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا يَعْلَمُونَ, lā yaʿlamūna: لَا before the present verb, \"do not know\".",
-            "fr": {
-              "explanation": "لَا يَعْلَمُونَ, lā yaʿlamūna : لَا devant le verbe au présent, « ne savent pas ».",
-              "prompt": "La plupart des gens savent-ils ? (Coran 30:6)",
-              "options": [
-                {
-                  "label": "Non : la plupart des gens ne savent pas.",
-                  "correct": true
-                },
-                {
-                  "label": "Oui : la plupart des gens savent.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "لَا يَعْلَمُونَ, lā yaʿlamūna: لَا before the present verb, \"do not know\"."
           },
           "both": {
             "audioText": "لَا أَفْهَمُ السُّؤَالَ",
@@ -155,21 +109,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا أَفْهَمُ, lā afhamu: لَا before the present verb, \"I don't understand\".",
-            "fr": {
-              "explanation": "لَا أَفْهَمُ, lā afhamu : لَا devant le verbe au présent, « je ne comprends pas ».",
-              "prompt": "La personne qui parle comprend-elle la question ?",
-              "options": [
-                {
-                  "label": "Non : je ne comprends pas la question.",
-                  "correct": true
-                },
-                {
-                  "label": "Oui : je comprends la question.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "لَا أَفْهَمُ, lā afhamu: لَا before the present verb, \"I don't understand\"."
           }
         }
       }
@@ -177,9 +117,6 @@
     {
       "type": "exercise",
       "title": "Not, or what?",
-      "fr": {
-        "title": "Négation, ou « quoi » ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -188,9 +125,6 @@
           "lex:prt-19"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "مَا فَهِمْتُ الدَّرْسَ",
@@ -214,25 +148,7 @@
                 "correct": false
               }
             ],
-            "explanation": "مَا فَهِمْتُ, mā fahimtu: مَا straight before a past verb, in a statement: \"I didn't understand\". \"What did I understand?\" would usually be مَاذَا فَهِمْتُ؟",
-            "fr": {
-              "explanation": "مَا فَهِمْتُ, mā fahimtu : مَا juste avant un verbe au passé, dans une affirmation : « je n'ai pas compris ». « Qu'ai-je compris ? » se dirait plutôt مَاذَا فَهِمْتُ؟",
-              "prompt": "Qu'avez-vous entendu ?",
-              "options": [
-                {
-                  "label": "Je n'ai pas compris la leçon.",
-                  "correct": true
-                },
-                {
-                  "label": "Qu'ai-je compris de la leçon ?",
-                  "correct": false
-                },
-                {
-                  "label": "J'ai compris la leçon.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "مَا فَهِمْتُ, mā fahimtu: مَا straight before a past verb, in a statement: \"I didn't understand\". \"What did I understand?\" would usually be مَاذَا فَهِمْتُ؟"
           },
           "quranic": {
             "audioText": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
@@ -252,21 +168,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا before أَعْبُدُ says \"not\"; مَا before تَعْبُدُونَ says \"what\": \"I do not worship what you worship\".",
-            "fr": {
-              "explanation": "لَا devant أَعْبُدُ dit « ne… pas » ; مَا devant تَعْبُدُونَ dit « ce que » : « je n'adore pas ce que vous adorez ».",
-              "prompt": "Que dit le verset ? (Coran 109:2)",
-              "options": [
-                {
-                  "label": "Je n'adore pas ce que vous adorez.",
-                  "correct": true
-                },
-                {
-                  "label": "Je n'adore pas, et vous n'adorez pas.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "لَا before أَعْبُدُ says \"not\"; مَا before تَعْبُدُونَ says \"what\": \"I do not worship what you worship\"."
           },
           "both": {
             "audioText": "مَا فَهِمْتُ الدَّرْسَ",
@@ -290,25 +192,7 @@
                 "correct": false
               }
             ],
-            "explanation": "مَا فَهِمْتُ, mā fahimtu: مَا straight before a past verb, in a statement: \"I didn't understand\". \"What did I understand?\" would usually be مَاذَا فَهِمْتُ؟",
-            "fr": {
-              "explanation": "مَا فَهِمْتُ, mā fahimtu : مَا juste avant un verbe au passé, dans une affirmation : « je n'ai pas compris ». « Qu'ai-je compris ? » se dirait plutôt مَاذَا فَهِمْتُ؟",
-              "prompt": "Qu'avez-vous entendu ?",
-              "options": [
-                {
-                  "label": "Je n'ai pas compris la leçon.",
-                  "correct": true
-                },
-                {
-                  "label": "Qu'ai-je compris de la leçon ?",
-                  "correct": false
-                },
-                {
-                  "label": "J'ai compris la leçon.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "مَا فَهِمْتُ, mā fahimtu: مَا straight before a past verb, in a statement: \"I didn't understand\". \"What did I understand?\" would usually be مَاذَا فَهِمْتُ؟"
           }
         }
       }
@@ -316,9 +200,6 @@
     {
       "type": "exercise",
       "title": "Which did you hear?",
-      "fr": {
-        "title": "Qu'avez-vous entendu ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -327,9 +208,6 @@
           "gr:verb-negation"
         ],
         "prompt": "Listen, then choose the words that fill the gap.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez les mots qui complètent la phrase."
-        },
         "variants": {
           "general": {
             "audioText": "لَا أَفْهَمُ السُّؤَالَ",
@@ -357,10 +235,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا أَفْهَمُ, lā afhamu: \"I don't understand\". All four fit; only the short لَا you heard, and the present verb after it, decide.",
-            "fr": {
-              "explanation": "لَا أَفْهَمُ, lā afhamu : « je ne comprends pas ». Les quatre conviennent ; seuls le court لَا entendu et le présent qui le suit tranchent."
-            }
+            "explanation": "لَا أَفْهَمُ, lā afhamu: \"I don't understand\". All four fit; only the short لَا you heard, and the present verb after it, decide."
           },
           "quranic": {
             "audioText": "لَا نَعْبُدُ إِلَّا اللَّهَ",
@@ -384,10 +259,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَا نَعْبُدُ, lā naʿbudu: نَـ, \"we\": \"we worship none but God\". All three say \"not\"; the prefix you heard tells who.",
-            "fr": {
-              "explanation": "لَا نَعْبُدُ, lā naʿbudu : نَـ, « nous » : « nous n'adorons que Dieu ». Les trois disent « ne… pas » ; le préfixe entendu dit qui."
-            }
+            "explanation": "لَا نَعْبُدُ, lā naʿbudu: نَـ, \"we\": \"we worship none but God\". All three say \"not\"; the prefix you heard tells who."
           },
           "both": {
             "audioText": "مَا ذَهَبْتُ إِلَى السُّوقِ",
@@ -415,10 +287,7 @@
                 "correct": false
               }
             ],
-            "explanation": "مَا ذَهَبْتُ, mā dhahabtu: مَا before the past verb, \"I didn't go\". All four fit; only what you heard decides.",
-            "fr": {
-              "explanation": "مَا ذَهَبْتُ, mā dhahabtu : مَا devant le verbe au passé, « je ne suis pas allé ». Les quatre conviennent ; seul ce que vous avez entendu tranche."
-            }
+            "explanation": "مَا ذَهَبْتُ, mā dhahabtu: مَا before the past verb, \"I didn't go\". All four fit; only what you heard decides."
           }
         }
       }
@@ -426,9 +295,6 @@
     {
       "type": "exercise",
       "title": "Hear it, then match it",
-      "fr": {
-        "title": "Écoutez, puis associez"
-      },
       "exercise": {
         "kind": "match",
         "skill": "listening",
@@ -438,9 +304,6 @@
           "lex:prt-19"
         ],
         "prompt": "Tap a word to hear it, then match it to its meaning.",
-        "fr": {
-          "prompt": "Touchez un mot pour l'entendre, puis associez-le à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -521,10 +384,6 @@
       "type": "reading-practice",
       "title": "Read along",
       "intro": "Now read what you heard. Tap 🔊 to hear each one again.",
-      "fr": {
-        "title": "Lisez en écoutant",
-        "intro": "Lisez maintenant ce que vous avez entendu. Touchez 🔊 pour réécouter chaque phrase."
-      },
       "items": [
         {
           "arabic": "لَا أَفْهَمُ السُّؤَالَ",
@@ -622,33 +481,11 @@
       ],
       "explanation": "A مَا straight before a past verb, in a statement, says \"not\". مَا also means \"what\" (مَا اسْمُكَ؟), and \"will\" is سَـ or سَوْفَ.",
       "_objectId": "lex:prt-19",
-      "_skill": "listening",
-      "fr": {
-        "title": "Quel مَا ?",
-        "prompt": "Dans مَا فَهِمْتُ الدَّرْسَ, que fait مَا ?",
-        "options": [
-          {
-            "label": "Il nie : je n'ai pas compris la leçon.",
-            "correct": true
-          },
-          {
-            "label": "Il demande « quoi » : qu'ai-je compris ?",
-            "correct": false
-          },
-          {
-            "label": "Il marque le futur : je comprendrai.",
-            "correct": false
-          }
-        ],
-        "explanation": "Un مَا juste avant un verbe au passé, dans une affirmation, est une négation. مَا veut aussi dire « quoi » (مَا اسْمُكَ؟), et le futur, c'est سَـ ou سَوْفَ."
-      }
+      "_skill": "listening"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "audioText": "لَا تَدْرُسُ أُخْتِي يَوْمَ السَّبْتِ",
@@ -667,21 +504,7 @@
           ],
           "explanation": "لَا تَدْرُسُ, lā tadrusu: لَا before the present verb, \"doesn't study\".",
           "_objectId": "gr:verb-negation",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Ma sœur étudie-t-elle le samedi ?",
-            "explanation": "لَا تَدْرُسُ, lā tadrusu : لَا devant le verbe au présent, « n'étudie pas ».",
-            "options": [
-              {
-                "label": "Non : ma sœur n'étudie pas le samedi.",
-                "correct": true
-              },
-              {
-                "label": "Oui : ma sœur étudie le samedi.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "مَا سَافَرْنَا إِلَى الْقَرْيَةِ",
@@ -700,21 +523,7 @@
           ],
           "explanation": "مَا سَافَرْنَا, mā sāfarnā: مَا before the past verb, \"we didn't travel\".",
           "_objectId": "gr:verb-negation",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Sommes-nous allés au village ?",
-            "explanation": "مَا سَافَرْنَا, mā sāfarnā : مَا devant le verbe au passé, « nous n'avons pas voyagé ».",
-            "options": [
-              {
-                "label": "Non : nous ne sommes pas allés au village.",
-                "correct": true
-              },
-              {
-                "label": "Oui : nous sommes allés au village.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "سَيَبْدَأُ الِاجْتِمَاعُ",
@@ -737,25 +546,7 @@
           ],
           "explanation": "سَيَبْدَأُ, sa-yabdaʾu: سَـ on the front of يَبْدَأُ, \"will begin\".",
           "_objectId": "gr:future",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'avez-vous entendu ?",
-            "explanation": "سَيَبْدَأُ, sa-yabdaʾu : سَـ au début de يَبْدَأُ, « commencera ».",
-            "options": [
-              {
-                "label": "L'examen commencera.",
-                "correct": true
-              },
-              {
-                "label": "L'examen a commencé.",
-                "correct": false
-              },
-              {
-                "label": "L'examen commence.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         }
       ]
     },
@@ -763,12 +554,7 @@
       "type": "complete",
       "title": "You caught the not",
       "message": "A short لَا before a present verb, مَا before a past one: you hear \"not\", and you can tell مَا \"not\" from مَا \"what\". Next: a checkpoint on who, when and not.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous avez repéré la négation",
-        "message": "Un court لَا devant un verbe au présent, مَا devant un verbe au passé : vous entendez la négation, et vous distinguez مَا « ne… pas » de مَا « quoi ». Ensuite : un point d'étape sur qui, quand et la négation.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

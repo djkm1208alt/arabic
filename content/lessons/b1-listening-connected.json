@@ -29,9 +29,6 @@
     "txt:quran-naba-1-5"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Les mots qui s'enchaînent"
-  },
   "steps": [
     {
       "type": "explain",
@@ -43,16 +40,6 @@
         "At a stop, the last short vowel isn't said: 103:1 ends wa-l-ʿaṣr. In 7:204, فَاسْتَمِعُوا (\"listen!\") is fa-stamiʿū: its first alif isn't heard. And 78:1 opens with عَمَّ, ʿamma: عَنْ and مَا, \"about what?\", heard as one word.",
         "The voice here is synthesized by your device, not a native speaker: a practice aid, not a pronunciation model. It reads the verses; it doesn't recite them. For recitation, listen to a reciter."
       ],
-      "fr": {
-        "title": "Un seul flot, pas des mots séparés",
-        "body": [
-          "Dans l'unité précédente, vous avez lu à voix haute l'article attaché et la pause. Vous les repérez maintenant dans la bouche d'un autre, où les mots s'enchaînent en un seul flot.",
-          "L'article الْ s'écrit attaché à son nom, et après une voyelle son a ne s'entend pas : ذَهَبَ الْوَلَدُ se dit dhahaba l-waladu, d'un seul flot. Écoutez ce l : فِي الْبَيْتِ (fī l-bayti), c'est « dans la maison », et فِي بَيْتٍ (fī baytin) « dans une maison », sans l et avec un -in final.",
-          "Devant une lettre solaire (ت, د, ر, س, ش, ص, ن et les autres), on n'entend pas du tout le l : la lettre suivante est redoublée, donc الشَّمْسُ se dit ash-shamsu. Et un pronom attaché fait partie de son mot : كِتَابُهُمْ, kitābuhum, « leur livre », est un seul mot.",
-          "À la pause, la dernière voyelle brève ne se prononce pas : 103:1 se termine par wa-l-ʿaṣr. En 7:204, فَاسْتَمِعُوا (« écoutez ! ») se dit fa-stamiʿū : son premier alif ne s'entend pas. Et 78:1 s'ouvre sur عَمَّ, ʿamma : عَنْ et مَا, « de quoi ? », entendus comme un seul mot.",
-          "La voix est synthétisée par votre appareil, ce n'est pas un locuteur natif : c'est une aide, pas un modèle de prononciation. Elle lit les versets, elle ne les récite pas. Pour la récitation, écoutez un récitant."
-        ]
-      },
       "previewSymbols": [
         "فِي الْفُنْدُقِ",
         "فِي فُنْدُقٍ",
@@ -64,9 +51,6 @@
     {
       "type": "exercise",
       "title": "The, or a?",
-      "fr": {
-        "title": "Le, ou un ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -75,9 +59,6 @@
           "gr:definiteness"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "ذَهَبَ الْمُهَنْدِسُ إِلَى الْعَمَلِ",
@@ -97,21 +78,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الْمُهَنْدِسُ, al-muhandisu: the l of the article runs on from ذَهَبَ, dhahaba l-muhandisu, \"the engineer\". \"An engineer\" would be مُهَنْدِسٌ, muhandisun, with no l and an -un at the end.",
-            "fr": {
-              "explanation": "الْوَلَدُ, al-waladu : le l de l'article s'enchaîne sur ذَهَبَ, dhahaba l-waladu, « le garçon ». « Un garçon » serait وَلَدٌ, waladun, sans l et avec un -un final.",
-              "prompt": "Quel garçon est allé à l'école ?",
-              "options": [
-                {
-                  "label": "Le garçon est allé à l'école.",
-                  "correct": true
-                },
-                {
-                  "label": "Un garçon est allé à l'école.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "الْمُهَنْدِسُ, al-muhandisu: the l of the article runs on from ذَهَبَ, dhahaba l-muhandisu, \"the engineer\". \"An engineer\" would be مُهَنْدِسٌ, muhandisun, with no l and an -un at the end."
           },
           "quranic": {
             "audioText": "دَخَلْنَا الْمَسْجِدَ بَعْدَ الْأَذَانِ",
@@ -131,21 +98,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الْمَسْجِدَ: the l of the article runs on from the verb, dakhalnā l-masjida, \"the mosque\". \"A mosque\" would be مَسْجِدًا, masjidan, with no l and an -an at the end.",
-            "fr": {
-              "explanation": "الْمَسْجِدَ : le l de l'article s'enchaîne sur le verbe, dakhalnā l-masjida, « la mosquée ». « Une mosquée » serait مَسْجِدًا, masjidan, sans l et avec un -an final.",
-              "prompt": "Qu'avez-vous entendu ?",
-              "options": [
-                {
-                  "label": "Nous sommes entrés dans la mosquée après l'appel à la prière.",
-                  "correct": true
-                },
-                {
-                  "label": "Nous sommes entrés dans une mosquée après l'appel à la prière.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "الْمَسْجِدَ: the l of the article runs on from the verb, dakhalnā l-masjida, \"the mosque\". \"A mosque\" would be مَسْجِدًا, masjidan, with no l and an -an at the end."
           },
           "both": {
             "audioText": "أَسْكُنُ فِي مَدِينَةٍ كَبِيرَةٍ",
@@ -165,21 +118,7 @@
                 "correct": false
               }
             ],
-            "explanation": "فِي مَدِينَةٍ كَبِيرَةٍ, fī madīnatin kabīratin: no l, and -in at the end, so \"a big city\". \"The big city\" would be فِي الْمَدِينَةِ الْكَبِيرَةِ, fī l-madīnati l-kabīrati.",
-            "fr": {
-              "explanation": "فِي بَيْتٍ كَبِيرٍ, fī baytin kabīrin : pas de l, et un -in final, donc « une grande maison ». « La grande maison » serait فِي الْبَيْتِ الْكَبِيرِ, fī l-bayti l-kabīri.",
-              "prompt": "Qu'avez-vous entendu ?",
-              "options": [
-                {
-                  "label": "J'habite dans une grande maison.",
-                  "correct": true
-                },
-                {
-                  "label": "J'habite dans la grande maison.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "فِي مَدِينَةٍ كَبِيرَةٍ, fī madīnatin kabīratin: no l, and -in at the end, so \"a big city\". \"The big city\" would be فِي الْمَدِينَةِ الْكَبِيرَةِ, fī l-madīnati l-kabīrati."
           }
         }
       }
@@ -187,9 +126,6 @@
     {
       "type": "exercise",
       "title": "Whose?",
-      "fr": {
-        "title": "À qui ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -198,9 +134,6 @@
           "gr:attached-possessive"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "سَيَّارَتُهُمْ جَدِيدَةٌ",
@@ -224,25 +157,7 @@
                 "correct": false
               }
             ],
-            "explanation": "سَيَّارَتُهُمْ, sayyāratuhum: ـهُمْ, \"their\", is part of the word. \"His car\" would be سَيَّارَتُهُ (sayyāratuhu), \"our car\" سَيَّارَتُنَا (sayyāratunā).",
-            "fr": {
-              "explanation": "كِتَابُهُمْ, kitābuhum : ـهُمْ, « leur », fait partie du mot. « Son livre » serait كِتَابُهُ (kitābuhu), « notre livre » كِتَابُنَا (kitābunā).",
-              "prompt": "Le livre de qui est neuf ?",
-              "options": [
-                {
-                  "label": "Leur livre est neuf.",
-                  "correct": true
-                },
-                {
-                  "label": "Son livre (à lui) est neuf.",
-                  "correct": false
-                },
-                {
-                  "label": "Notre livre est neuf.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "سَيَّارَتُهُمْ, sayyāratuhum: ـهُمْ, \"their\", is part of the word. \"His car\" would be سَيَّارَتُهُ (sayyāratuhu), \"our car\" سَيَّارَتُنَا (sayyāratunā)."
           },
           "quranic": {
             "audioText": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
@@ -266,25 +181,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَنْزَلْنَاهُ, anzalnāhu: one word, the verb with ـنَا, \"We\", then ـهُ, \"it\". \"He sent it down\" would be أَنْزَلَهُ (anzalahu), \"We sent them down\" أَنْزَلْنَاهُمْ (anzalnāhum).",
-            "fr": {
-              "explanation": "أَنْزَلْنَاهُ, anzalnāhu : un seul mot, le verbe avec ـنَا, « Nous », puis ـهُ, « le ». « Il l'a fait descendre » serait أَنْزَلَهُ (anzalahu), « Nous les avons fait descendre » أَنْزَلْنَاهُمْ (anzalnāhum).",
-              "prompt": "Qui l'a fait descendre ? (Coran 97:1)",
-              "options": [
-                {
-                  "label": "Nous l'avons fait descendre, en vérité, durant la Nuit d'al-Qadr.",
-                  "correct": true
-                },
-                {
-                  "label": "Il l'a fait descendre, en vérité, durant la Nuit d'al-Qadr.",
-                  "correct": false
-                },
-                {
-                  "label": "Nous les avons fait descendre, en vérité, durant la Nuit d'al-Qadr.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَنْزَلْنَاهُ, anzalnāhu: one word, the verb with ـنَا, \"We\", then ـهُ, \"it\". \"He sent it down\" would be أَنْزَلَهُ (anzalahu), \"We sent them down\" أَنْزَلْنَاهُمْ (anzalnāhum)."
           },
           "both": {
             "audioText": "مَكْتَبُنَا قَرِيبٌ مِنَ الْمَسْجِدِ",
@@ -308,25 +205,7 @@
                 "correct": false
               }
             ],
-            "explanation": "مَكْتَبُنَا, maktabunā: ـنَا, \"our\", is part of the word. \"Their office\" would be مَكْتَبُهُمْ (maktabuhum), \"his office\" مَكْتَبُهُ (maktabuhu).",
-            "fr": {
-              "explanation": "بَيْتُنَا, baytunā : ـنَا, « notre », fait partie du mot. « Leur maison » serait بَيْتُهُمْ (baytuhum), « sa maison » بَيْتُهُ (baytuhu).",
-              "prompt": "La maison de qui est près de la mosquée ?",
-              "options": [
-                {
-                  "label": "Notre maison est près de la mosquée.",
-                  "correct": true
-                },
-                {
-                  "label": "Leur maison est près de la mosquée.",
-                  "correct": false
-                },
-                {
-                  "label": "Sa maison (à lui) est près de la mosquée.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "مَكْتَبُنَا, maktabunā: ـنَا, \"our\", is part of the word. \"Their office\" would be مَكْتَبُهُمْ (maktabuhum), \"his office\" مَكْتَبُهُ (maktabuhu)."
           }
         }
       }
@@ -334,9 +213,6 @@
     {
       "type": "exercise",
       "title": "Which did you hear?",
-      "fr": {
-        "title": "Qu'avez-vous entendu ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -345,9 +221,6 @@
           "gr:sun-moon"
         ],
         "prompt": "Listen, then choose the word that fills the gap.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez le mot qui complète la phrase."
-        },
         "variants": {
           "general": {
             "audioText": "الشَّمْسُ حَارَّةٌ فِي الصَّيْفِ",
@@ -371,10 +244,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الشَّمْسُ, ash-shamsu: ش is a sun letter, so you hear no l, only a doubled sh. All three fit the sentence, and السَّيَّارَةُ (as-sayyāratu) has a sun letter too: only the sound you heard decides.",
-            "fr": {
-              "explanation": "الشَّمْسُ, ash-shamsu : ش est une lettre solaire, donc on n'entend pas de l, seulement un sh redoublé. Les trois conviennent à la phrase, et السَّيَّارَةُ (as-sayyāratu) a aussi une lettre solaire : seul le son entendu tranche."
-            }
+            "explanation": "الشَّمْسُ, ash-shamsu: ش is a sun letter, so you hear no l, only a doubled sh. All three fit the sentence, and السَّيَّارَةُ (as-sayyāratu) has a sun letter too: only the sound you heard decides."
           },
           "quranic": {
             "audioText": "تَبْدَأُ الصَّلَاةُ بَعْدَ الْأَذَانِ",
@@ -394,10 +264,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الصَّلَاةُ, aṣ-ṣalātu: ص is a sun letter, so no l, and a doubled ṣ. الْحَلْقَةُ (al-ḥalqatu) starts with a moon letter: you would hear its l. Both fit; only what you heard decides.",
-            "fr": {
-              "explanation": "الصَّلَاةُ, aṣ-ṣalātu : ص est une lettre solaire, donc pas de l, et un ṣ redoublé. الْحَلْقَةُ (al-ḥalqatu) commence par une lettre lunaire : on entendrait son l. Les deux conviennent ; seul ce que vous avez entendu tranche."
-            }
+            "explanation": "الصَّلَاةُ, aṣ-ṣalātu: ص is a sun letter, so no l, and a doubled ṣ. الْحَلْقَةُ (al-ḥalqatu) starts with a moon letter: you would hear its l. Both fit; only what you heard decides."
           },
           "both": {
             "audioText": "الشَّمْسُ حَارَّةٌ فِي الصَّيْفِ",
@@ -421,10 +288,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الشَّمْسُ, ash-shamsu: ش is a sun letter, so you hear no l, only a doubled sh. All three fit the sentence, and السَّيَّارَةُ (as-sayyāratu) has a sun letter too: only the sound you heard decides.",
-            "fr": {
-              "explanation": "الشَّمْسُ, ash-shamsu : ش est une lettre solaire, donc on n'entend pas de l, seulement un sh redoublé. Les trois conviennent à la phrase, et السَّيَّارَةُ (as-sayyāratu) a aussi une lettre solaire : seul le son entendu tranche."
-            }
+            "explanation": "الشَّمْسُ, ash-shamsu: ش is a sun letter, so you hear no l, only a doubled sh. All three fit the sentence, and السَّيَّارَةُ (as-sayyāratu) has a sun letter too: only the sound you heard decides."
           }
         }
       }
@@ -432,9 +296,6 @@
     {
       "type": "exercise",
       "title": "Hear it, then match it",
-      "fr": {
-        "title": "Écoutez, puis associez"
-      },
       "exercise": {
         "kind": "match",
         "skill": "listening",
@@ -444,9 +305,6 @@
           "gr:attached-possessive"
         ],
         "prompt": "Tap a word to hear it, then match it to its meaning.",
-        "fr": {
-          "prompt": "Touchez un mot pour l'entendre, puis associez-le à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -527,10 +385,6 @@
       "type": "reading-practice",
       "title": "Read along",
       "intro": "Now read what you heard. Tap 🔊 to hear each one again.",
-      "fr": {
-        "title": "Lisez en écoutant",
-        "intro": "Lisez maintenant ce que vous avez entendu. Touchez 🔊 pour réécouter chaque phrase."
-      },
       "items": [
         {
           "arabic": "أَسْكُنُ فِي مَدِينَةٍ كَبِيرَةٍ",
@@ -603,9 +457,6 @@
     {
       "type": "exercise",
       "title": "Hear it, then build it",
-      "fr": {
-        "title": "Écoutez, puis construisez"
-      },
       "exercise": {
         "kind": "build",
         "dictation": true,
@@ -618,10 +469,6 @@
         ],
         "prompt": "Listen, then put the words in the order you heard them.",
         "hint": "Each tile is one word: الْ is written on its noun, even when you don't hear its a.",
-        "fr": {
-          "prompt": "Écoutez, puis mettez les mots dans l'ordre où vous les avez entendus.",
-          "hint": "Chaque tuile est un mot : الْ s'écrit attaché à son nom, même quand on n'entend pas son a."
-        },
         "variants": {
           "general": {
             "target": [
@@ -683,33 +530,11 @@
       ],
       "explanation": "At a stop (الْوَقْفُ), the last short vowel isn't said: wa-l-ʿaṣri becomes wa-l-ʿaṣr. Read on without stopping, and the -i comes back.",
       "_objectId": "gr:pause-form",
-      "_skill": "listening",
-      "fr": {
-        "title": "La pause",
-        "prompt": "À la fin de 103:1, وَالْعَصْرِ se lit wa-l-ʿaṣr. Pourquoi n'y a-t-il pas de -i final ?",
-        "options": [
-          {
-            "label": "À la pause, la dernière voyelle brève ne se prononce pas",
-            "correct": true
-          },
-          {
-            "label": "Le mot n'a pas de terminaison",
-            "correct": false
-          },
-          {
-            "label": "La voix l'a oubliée par erreur",
-            "correct": false
-          }
-        ],
-        "explanation": "À la pause (الْوَقْفُ), la dernière voyelle brève ne se prononce pas : wa-l-ʿaṣri devient wa-l-ʿaṣr. Si l'on poursuit sans s'arrêter, le -i revient."
-      }
+      "_skill": "listening"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "audioText": "جَلَسَ الْمُوَظَّفُ فِي الْمَكْتَبِ",
@@ -732,25 +557,7 @@
           ],
           "explanation": "Four: jalasa l-muwaẓẓafu fī l-maktabi, \"the employee sat in the office\". الْ is part of its noun, so الْمُوَظَّفُ and الْمَكْتَبِ are one word each, even though they run on from the word before.",
           "_objectId": "gr:definiteness",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Combien de mots avez-vous entendus ?",
-            "explanation": "Quatre : jalasa l-waladu fī l-bayti, « le garçon s'est assis dans la maison ». الْ fait partie de son nom : الْوَلَدُ et الْبَيْتِ sont chacun un seul mot, même s'ils s'enchaînent sur le mot qui précède.",
-            "options": [
-              {
-                "label": "Quatre",
-                "correct": true
-              },
-              {
-                "label": "Six",
-                "correct": false
-              },
-              {
-                "label": "Trois",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "قَرَأْتُ رِسَالَتَهَا",
@@ -773,25 +580,7 @@
           ],
           "explanation": "رِسَالَتَهَا, risālatahā: ـهَا, \"her\", is part of the word. \"His\" would be ـهُ (risālatahu), \"their\" ـهُمْ (risālatahum).",
           "_objectId": "gr:attached-possessive",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "J'ai lu le livre de qui ?",
-            "explanation": "كِتَابَهَا, kitābahā : ـهَا, « à elle », fait partie du mot. « À lui » serait ـهُ (kitābahu), « leur » ـهُمْ (kitābahum).",
-            "options": [
-              {
-                "label": "Son livre (à elle)",
-                "correct": true
-              },
-              {
-                "label": "Son livre (à lui)",
-                "correct": false
-              },
-              {
-                "label": "Leur livre",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "سَنَدْرُسُ فِي الْجَامِعَةِ",
@@ -814,25 +603,7 @@
           ],
           "explanation": "سَنَدْرُسُ, sa-nadrusu: سَـ on the front of نَدْرُسُ, \"we will study\". \"We studied\" would be دَرَسْنَا (darasnā).",
           "_objectId": "gr:future",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'avez-vous entendu ?",
-            "explanation": "سَنَدْرُسُ, sa-nadrusu : سَـ au début de نَدْرُسُ, « nous étudierons ». « Nous avons étudié » serait دَرَسْنَا (darasnā).",
-            "options": [
-              {
-                "label": "Nous étudierons à la bibliothèque.",
-                "correct": true
-              },
-              {
-                "label": "Nous avons étudié à la bibliothèque.",
-                "correct": false
-              },
-              {
-                "label": "Nous étudions à la bibliothèque.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         }
       ]
     },
@@ -840,12 +611,7 @@
       "type": "complete",
       "title": "You heard it run together",
       "message": "The joined article, sun letters, attached pronouns and the stop: you hear one stream and still find the words. Next: a conversation, where the question word tells you what to listen for.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous avez entendu les mots s'enchaîner",
-        "message": "L'article attaché, les lettres solaires, les pronoms attachés et la pause : vous entendez un seul flot et vous y retrouvez les mots. Ensuite : une conversation, où le mot interrogatif dit quoi écouter.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

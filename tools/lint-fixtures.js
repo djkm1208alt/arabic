@@ -85,6 +85,13 @@ const FIXTURES = [
         broken: { texts: [txt({ id: "txt:pc", parse: [{ word: "الطَّالِبُ", role: "mubtada", case: "nominative" }] })] },   // not in the closed vocabulary
         fixed:  { texts: [txt({ id: "txt:pc", parse: [{ word: "الطَّالِبُ", role: "mubtada", case: "raf" }] })] },
     },
+    {
+        // M29.1a — an `fr` field, nested as the old lesson drafts had it
+        rule: "fr",
+        kind: "error",
+        broken: { lessons: [{ id: "a1-fix", title: "Fix", steps: [{ type: "intro", title: "Hello", fr: { title: "Bonjour" } }] }] },
+        fixed:  { lessons: [{ id: "a1-fix", title: "Fix", steps: [{ type: "intro", title: "Hello" }] }] },
+    },
 ];
 
 let fails = 0;

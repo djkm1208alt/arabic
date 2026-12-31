@@ -1,0 +1,318 @@
+# M29.1 — Implementation plan (the learner's-language machinery)
+
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is built (§4.1).
+
+**Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
+
+Line anchors are from `main` at `be599cf`. Treat them as starting points: any earlier edit moves them.
+
+---
+
+## 1. What this is
+
+M29.1 builds the machinery for a second language and ships English only (scope §1.1 item 1, §4.1). Its parts:
+- the interface table;
+- content looked up by language;
+- right-to-left readiness;
+- pseudo-languages for QA;
+- the language step;
+- removing the old `fr` data.
+
+A learner sees nothing new: every view renders the same English as today (scope §5).
+
+It touches the build tool, every content file, most of `index.html`'s script and markup, the CSS, the service worker and QA. One PR for all of it would be too big to review. `main` deploys straight to the live site, so each PR must leave the app exactly as it is for an English learner. This plan cuts it into six PRs and a close-out.
+
+## 2. Measured before planning (`main` @ `be599cf`)
+
+- **`index.html`** is 4.2 MB and 17,393 lines. The scope's 3.07 MB was measured at `8918e92`, before B2 units 4–6, the general-Arabic word batches and the new A1 lessons.
+  - Markup: lines 1817–2203.
+  - Generated content tables: 2208–4418.
+  - The two audio manifests: 10293–13899.
+  - Everything else is hand-written script.
+- **Interface English** (a rough count by script, to be made exact in M29.1b):
+  - in the markup: about 150 text nodes and 23 `aria-label`, `title`, `placeholder` and `alt` attributes;
+  - in the script: about 500 distinct string literals of two or more words.
+  - Single words ("Next", "Back") and templates that span lines aren't in that count, so the real total is higher, perhaps 1,000–1,500.
+- **Hand-written English tables in the script** carry learner-facing text that isn't in `content/*.json`:
+  - `ARTICULATION_ZONES` and `ARTICULATION` (4555, 4628; M20.9, in the page by deliberate exception);
+  - `VOCAB_CATEGORIES` (4861);
+  - `EMPHASIS_META` (7010);
+  - `REVIEW_QUEUE_META` (15162);
+  - about 25 smaller ones.
+- **The old French:**
+  - 2,683 `fr` keys in the content files the build reads: 181 in `lexemes.json`, 81 in `curriculum.json`, 23 in `marks.json` and `minimal-pairs.json`, and 2,398 in 81 of the 134 lesson files. (The plan first said 2,833: that count took in `content/seed/m28/`, see §4.1.)
+  - Their 2,683 copies in `index.html`'s generated tables.
+  - The hand-written `fr` titles in `EMPHASIS_META` (7011–7015).
+  - The build carries a lesson's `fr` through compile (`tools/build-content.js:1000–1004`), and `tools/register-lint.js:218` skips it.
+- **Direction:**
+  - `<html lang="en">` with no `dir` (line 2);
+  - 17 CSS lines use left or right;
+  - 149 lines carry → or ←.
+  - Inline Arabic is already isolated by `isolateArabicRuns` (16021).
+- **Learner state and sync:**
+  - `loadProgress()` (6917) rebuilds `progress` field by field and drops any key it doesn't list.
+  - Synced single values are listed in `SYNC_FIELDS` (7490).
+  - The server accepts any field name of 1–200 characters (`supabase/sync.sql:31`), so a new synced field needs no migration.
+- **Onboarding:** `showOnboarding()` (7196) is the goal step. Its comment already says the language pick comes before it with M29.
+- **Service worker:** `sw.js` is `learn-arabic-v3`. It caches `index.html` and, on first use, the files under `assets/fonts/`.
+- **QA** loads the page from `file://` (`tools/qa-harness.js:41`). So a language file must load without `fetch()`, which `file://` refuses (§10 P2).
+- **QA guards on French:** two checks already fail if French comes back (`qa-harness.js:4698`, `4715`), and one fails on an `fr` field in `b2-u6` (1179).
+
+## 3. Sequencing
+
+| PR | Delivers | Needs | Visible to learners? |
+| --- | --- | --- | --- |
+| **M29.1a** | The old `fr` data removed from content, the build, the lint and `EMPHASIS_META`; a lint rule that keeps it out (scope §4.12) | — | No |
+| **M29.1b** | The core: the language registry, `content/ui.json` and `t()`, the language-file loader, the pseudo-languages, the rendered-text diff tool, and every markup string | — | No |
+| **M29.1c** | Content by language: the translation memory, the content overlay, the hand-written tables, draft and live languages in `content:check`, `tools/i18n-check.js` | M29.1b | No |
+| **M29.1d** | Every interface string in the script moved into `ui.json`, with the unwrapped-English check reaching zero; the CLAUDE.md rule. Probably two PRs (§7) | M29.1b, M29.1c | No |
+| **M29.1e** | Right to left and longer text: logical CSS, arrows, isolation of Latin text inside Arabic; `xx-rtl` and `xx` pass at 375 px and in the a11y audit | M29.1d | No |
+| **M29.1f** | The language choice: `progress.lang`, the onboarding step and the Settings choice, hidden while English is alone; the service worker keeps language files | M29.1c, M29.1e | No (hidden) |
+| **Close-out** | Scope status, ROADMAP, the "as built" notes | all | No |
+
+**Why this order:**
+- **M29.1a goes first.** It is small, mechanical and settles the schemas before anything else reads them.
+- **The content layer comes before the script strings.** The unwrapped-English check in M29.1d can then count every unwrapped string on screen. If content were still raw English, the check couldn't tell a missed interface string from a lesson sentence.
+- **Right to left comes after the extraction.** A mirrored layout is only worth checking once every string is wrapped.
+
+**Parallel work.** M29.1a touches `content/*.json`, `build-content.js` and the generated tables. M29.1b touches `build-content.js`, the markup and new files. They would conflict in small ways, so build them one after the other.
+
+---
+
+## 4. M29.1a — the old `fr` data
+
+**Goal:** scope §4.12 and acceptance "the `fr` fields are gone, and the build and schemas no longer mention them".
+
+- **Content:** delete every `fr` key in `content/`, by script. The script reports, per file, how many it removed and that nothing else changed (the same parse-compare check #152 used).
+- **The build:**
+  - drop the `fr` carry-through (`build-content.js:1000–1004`);
+  - add a lint error for an `fr` key anywhere in `content/`, so the data can't come back by copy and paste. Its fixture goes in `tools/lint-fixtures.js`.
+- **The lint:** drop the `fr` skip in `register-lint.js:218`.
+- **`EMPHASIS_META`:** drop the three `fr` objects (7011–7015). Nothing reads them.
+- **Regenerate:** `npm run content:write`. The generated tables lose their 2,683 `fr` keys, and `index.html` shrinks.
+- **Leave as history:** `tools/m14-migrate.js` is a one-off migration that ran in M14 and isn't part of the build. The review documents under `content/*.md` are records of past batches.
+- **QA:** the existing French guards stay. No check needs relaxing: nothing ever showed `fr`.
+- **Rendering:** English is unchanged. The rendered-text tool doesn't exist yet, so `signed-out-diff` and the full QA run stand in.
+
+### 4.1 As built (M29.1a)
+- **Branch:** `claude/m29-1a-fr-removal`, cut from the plan branch, so its first two commits are the plan's.
+- **Content:** 2,683 `fr` keys removed from 85 files:
+  - 181 in `lexemes.json` and 81 in `curriculum.json`;
+  - 22 in `minimal-pairs.json` and 1 in `marks.json`;
+  - 2,398 in 81 lesson files.
+
+  A script removed each one as text, so the rest of each file keeps its layout. It then checked that every file parses to exactly its old content without `fr`.
+- **The lint:** `tools/content-lint.js` has a new hard rule, `fr`. An `fr` key at any depth fails `content:check`, in lexemes, texts, lessons, the curriculum and minimal pairs alike. Its fixture is in `tools/lint-fixtures.js`. As for every rule, the fixture is flagged, its fixed version is clean, and `_lint-allow.json` can silence it.
+- **The rest:**
+  - `build-content.js` no longer carries `fr` through compile;
+  - `register-lint.js` no longer skips it;
+  - `EMPHASIS_META`'s three French objects are gone.
+- **`index.html`:** 4,215,378 bytes before, 3,788,296 after (427 KB, about 10% less).
+  - Every changed line is inside the generated block, except `EMPHASIS_META`.
+  - The generated tables equal the old ones with the `fr` keys removed. This was checked by evaluating both blocks and comparing them.
+- **Left as history:** none of these is read by the build.
+  - `content/seed/m28/`, with 150 `fr` keys: the record of what the M28 generator wrote;
+  - `tools/m28-seed-generator.py` and `tools/m14-migrate.js`.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `npm run qa` is 315 / 315.
+- **CLAUDE.md:** the schema note now says the `fr` fields were removed and that the lint rejects them.
+
+## 5. M29.1b — the core and the markup
+
+### 5.1 The language registry
+- `content/i18n/languages.json` lists each language: code, name in its own language, direction, status (`draft` or `live`) and verse source (scope §4.10).
+- Today it lists only `en`, as the source.
+- Pseudo-languages are never listed (§5.5).
+
+### 5.2 The interface table
+- **`content/ui.json`:** a flat map of stable keys to English, such as `nav.home` or `flashcards.next`.
+  - Placeholders use `{name}`.
+  - Plurals are an object of `Intl.PluralRules` categories: `{ "one": "{n} card", "other": "{n} cards" }`.
+  - Direction-dependent symbols get their own keys (`sym.next` is "→"), so M29.1e can flip them.
+- **`build-content.js`** validates it and embeds it as `UI_STRINGS`, inside the generated block.
+  - It fails on an unknown placeholder, an empty string or a duplicate key.
+  - It warns on a key that no code or markup uses.
+- **`t(key, params)`:**
+  - returns the current language's string, falling back to English;
+  - fills placeholders;
+  - picks the plural form with `Intl.PluralRules`, which is built into the browser.
+  - A missing key is a QA failure, not a silent blank.
+
+### 5.3 Markup strings
+- **Markup text stays English in the HTML,** with a `data-i18n="key"` attribute, and `data-i18n-attr` for `aria-label`, `title`, `placeholder` and `alt`.
+  - In English, nothing runs, so the first paint is exactly today's.
+  - In another language, `applyUiStrings(root)` replaces the marked text.
+- **`ui.json` is the source:** `npm run content:write` writes each marked element's English from it, and `content:check` fails when they differ. The markup's English is then generated text, like the content tables. CLAUDE.md's rule applies: edit `ui.json`, not the markup (§10 P1).
+- **Coverage:** M29.1b moves every markup string: the nav, home, the view headings, Settings, the modals and the footer. Script strings wait for M29.1d.
+
+### 5.4 Language files and the loader
+- **`build-content.js` writes `lang/<code>.js`** for each live language. Today there are none.
+- **The file is a script** that registers itself: `window.LANG_PACKS["fr"] = { ui: {…}, content: {…} }`.
+  - A `<script src>` loads from `file://` (QA), from the site, and from the service worker's cache.
+  - `fetch()` of a JSON file would fail under `file://` (§10 P2).
+- **The loader** inserts the script when the chosen language isn't `en`, waits for it, then applies it.
+  - **If the file is missing or fails, it falls back to English.** It logs no console error, because QA fails on console errors.
+- **Same origin only.** It adds nothing to the no-other-origin check, which stays as it is (scope §4.4).
+
+### 5.5 Pseudo-languages (scope §7)
+- **`build-content.js --pseudo` generates `lang/xx.js` and `lang/xx-rtl.js`** from the English. `lang/xx*.js` goes in `.gitignore`. They are never committed, never in the registry and never shown (§10 P6).
+- **The transform:**
+  - `xx` wraps every string in `⟦…⟧` and lengthens it by about 40%, with accented copies of its vowels;
+  - placeholders are kept, and Arabic inside a string is kept exactly;
+  - `xx-rtl` is the same with `dir="rtl"`.
+- **Turning one on:** the loader accepts a pseudo code only when `localStorage["learnArabic_langQA"]` names it. That is the same pattern as M22's sync-preview flag. `npm run qa` runs `--pseudo` first.
+
+### 5.6 The rendered-text diff (scope §5's guard)
+- **`tools/rendered-text-diff.js`** is built like `signed-out-diff.js`. It runs one deterministic session against `index.html` at a git ref and in the working tree, and compares what the learner reads.
+- **What it compares:**
+  - the `innerText` of every view, the Settings panel, onboarding (fresh profile) and each modal reachable from the nav;
+  - every `aria-label`, `title`, `placeholder` and `alt`;
+  - every step of every available lesson, for each track (General, Quranic, both), rendered by calling the step renderer into an off-screen container. Clicking through all of them would take too long.
+- The ref's version runs twice first, as a control, as `signed-out-diff` does.
+- It exits 0 only when the text is byte-identical. From M29.1b on, every M29.1 PR runs it against `origin/main`.
+
+### 5.7 Acceptance (M29.1b)
+- **Rendered text:** `rendered-text-diff` is byte-identical to `origin/main`.
+- **Markup in `xx`:** in `xx`, every markup string shows `⟦…⟧`.
+- **Generated markup:** `content:check` fails when a marked element's English differs from `ui.json`.
+- **Fallback:** with the pseudo file deleted, the page falls back to English with no console error.
+- **Clean checks:** `npm run qa`, the a11y audit, lint fixtures and `signed-out-diff` are clean.
+
+## 6. M29.1c — content by language
+
+### 6.1 The translation memory (scope §4.3, R1)
+- **The files:**
+  - `content/i18n/<lang>/tm.json` holds the entries;
+  - `content/i18n/<lang>/glossary.json` holds the fixed renderings (scope §4.8).
+  - M29.1 creates the format, the checks and empty files for no language. French starts in M29.2.
+- **Each entry:**
+  - `en`: the source, normalised;
+  - `ctx`: optional, for one English string that needs two renderings;
+  - `tr`: the translation;
+  - `batch`;
+  - `flags`: each with how it was resolved.
+- **Normalising:** trim, collapse inner whitespace, use one form of each quote and dash. Arabic is never normalised: it is compared exactly.
+- **Which fields are English:** `build-content.js` gets one list of the content fields that hold learner-facing English, by table and path. It is the same walk that counted about 17,300 strings for scope §3.2. Transliteration, ids, tags and Arabic are not on it. Both the translation check and the overlay read this list, so they can't disagree.
+
+### 6.2 What the language file carries
+- **Keys:** the build hashes each normalised English string (with its `ctx`) to a 32-bit key. The file maps key to translation, so the English isn't shipped twice (§10 P3).
+- **Collisions:** the build fails if two different strings get the same key, and that check runs on every build.
+
+### 6.3 The overlay (§10 P4)
+- **On load in a language other than English,** `applyContentLanguage(pack)` walks the field list over the embedded tables and replaces each English value that has a translation. It records each value it replaced, so it can put the English back.
+- **Renderers don't change:** they keep reading `l.en`, `step.prompt` and the rest.
+- **Strings composed in code** ("What does {word} mean?") are interface strings, and go to `ui.json` in M29.1d.
+- **Hand-written tables:** their labels go to `ui.json`, and their explanations go through the translation memory by the same field list. The tables are `ARTICULATION`, `ARTICULATION_ZONES`, `VOCAB_CATEGORIES`, `EMPHASIS_META`, `REVIEW_QUEUE_META` and the smaller ones (§2).
+- **Code that reads English to decide something** breaks when the English changes. M29.1c lists every place where code compares or searches content English, and changes each to read an id or a flag.
+  - The MCQ grading already reads `correct`, not the label (ROADMAP, 2026-12-23).
+  - Search (M24.1) matches English terms, and stays English in M29.1 (§10 P9).
+
+### 6.4 Draft and live in `content:check` (scope §4.9)
+- **For each live language,** the check fails on any English string in scope with no current entry, and on any entry whose English no longer exists in the app, which means the English changed and the translation is stale. Today there is no live language, so nothing fails.
+- **For a draft language,** the same counts are reported, not failed. That is how M29.2's batches show their progress.
+
+### 6.5 `tools/i18n-check.js`: the automatic checks that don't need a browser (scope §4.8 step 2)
+- **matching:** the counts from §6.4;
+- **placeholders:** every `{name}` in the English survives in the translation, and nothing is added;
+- **Arabic:** every Arabic run inside a string is exactly the source's;
+- **glossary:** each fixed term is rendered as the glossary says.
+
+The checks that need a browser run inside QA: overflow at 375 px, direction, and the a11y audit in the language. Verse meanings are checked against the named edition. It is tested on the pseudo-languages and on fixtures in `lint-fixtures.js` (a missing placeholder, changed Arabic, a stale entry).
+
+### 6.6 Acceptance (M29.1c)
+- **Content in `xx`:** every content string on screen shows `⟦…⟧`, for every step of every available lesson on each track. The rendered-text tool's walk is reused.
+- **Overlay round trip:** after the overlay is applied and then undone, the tables equal English exactly. That is checked in the page.
+- **Live and draft:** a fixture language marked live with one missing entry fails `content:check`. The same language marked draft passes, and reports the missing entry.
+- **Unchanged English:** `rendered-text-diff` is byte-identical, and the other checks are clean.
+
+## 7. M29.1d — interface strings in the script
+
+- **Every interface string in the hand-written script moves into `ui.json`** and is called through `t()`. That covers headings, buttons, feedback, toasts, empty states, the account and sync panel, Search's interface, Insights, placement and the "What's built" list.
+- **The unwrapped-English check** (a QA check) renders every view, modal and lesson step in `xx`. It fails on any visible text node, or interface attribute, with two or more Latin letters that isn't inside `⟦…⟧`.
+  - Skipped are transliteration (marked `data-i18n-skip` by its renderer, scope §8) and the names the glossary keeps.
+  - It starts with an allowlist of what's left, in `tools/i18n-unwrapped-allow.json`. That list only shrinks, like the register ratchet (§10 P7).
+- **Probably two PRs, by area,** each taking its share off the allowlist:
+  - **d1:** the lesson engine, exercises, quizzes, flashcards, review and placement;
+  - **d2:** the rest.
+- **The last PR empties the allowlist.** It also adds the CLAUDE.md rule: no interface English is written inline in code or markup, and every interface string is a `ui.json` key (scope §4.2).
+- **Acceptance:**
+  - the allowlist is empty;
+  - every view shows no unwrapped English in `xx`;
+  - `rendered-text-diff` is byte-identical;
+  - the other checks are clean.
+
+## 8. M29.1e — right to left and longer text
+
+- **Direction:** the language's `dir` is set on `<html>`, with `lang` set to its code. Arabic being taught keeps its own `dir="rtl"` and isn't affected.
+- **CSS:** the 17 left/right lines become logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`). Progress bars and sliders fill from the start side.
+- **Arrows:** the 149 lines with → or ← use `sym.next`, `sym.back` and the like, or a CSS-mirrored icon.
+- **Latin inside Arabic:** in a right-to-left language, Latin runs are isolated. That is the mirror of `isolateArabicRuns`, reusing its walker.
+- **Longer text:** `xx` is about 40% longer. Every view is checked at 375 px in `xx` and `xx-rtl` for horizontal overflow and overlap, and the layouts that break are fixed (wrapping, not smaller text).
+- **The a11y audit** gains `--lang <code>` and passes in `xx-rtl` (scope §6).
+- **Acceptance:**
+  - every view in `xx-rtl` is mirrored, with no overlap at 375 px;
+  - the a11y audit passes in `xx` and `xx-rtl`;
+  - English rendering and the English a11y audit are unchanged.
+  - The CSS changes move nothing in English, which is left to right, so the rendered-text diff and the existing layout checks stay as they are.
+
+## 9. M29.1f — the language choice
+
+- **`progress.lang`:**
+  - It is absent by default, and absent means English. It is written only when the learner picks, so a signed-out profile stores nothing new, and `signed-out-diff` stays byte-identical.
+  - `loadProgress()` passes it through.
+  - It is added to `SYNC_FIELDS`. The server needs no migration (§2). Its first-merge rule is in §10 P10.
+- **Onboarding:**
+  - The language step comes first, before the goal and emphasis steps, so everything after it is in the chosen language (scope §4.5).
+  - Settings gets the same choice.
+  - Both list only live languages, and both are hidden while English is the only one (R4).
+  - QA shows them by putting a pseudo-language in the list while the QA flag is set. That checks the step, the switch and the hidden state.
+- **Switching:**
+  - The page sets `<html lang>` and `dir`, loads the file, applies the interface strings and the overlay (after undoing the old one), and re-renders the current view (§10 P8).
+  - Progress isn't touched.
+- **Service worker:** v4. It caches `lang/*.js` on first use, as it does the fonts, so a chosen language works offline. QA runs from `file://`, where service workers don't run, so this one is checked by hand over a local server and recorded in the PR.
+- **New text:** the language step's heading and the Settings label are the only new learner text in M29.1. They go through the AI check in this PR, and they stay hidden.
+- **Acceptance:**
+  - The step and the choice work with a pseudo-language listed, and are hidden without one.
+  - Switching keeps progress and re-renders in place.
+  - A signed-in learner's choice syncs.
+  - `signed-out-diff` and `rendered-text-diff` are byte-identical.
+  - The other checks are clean.
+
+---
+
+## 10. Choices, with recommendations
+
+All ten recommendations were approved by the user on 2026-12-30.
+
+| # | Choice | Recommendation | Alternative |
+|---|---|---|---|
+| P1 | Markup strings | English stays in the HTML with a `data-i18n` key and is written from `ui.json` by `content:write`; in English nothing runs at load (§5.3) | build the markup from script at load: no generated text in the HTML, but the first paint waits for the script and every view changes how it is built |
+| P2 | How a language file loads | A `<script src="lang/<code>.js">` that registers itself; it works under `file://`, which QA uses, and offline (§5.4) | a JSON file read with `fetch()`: cleaner, but it fails under `file://`, so QA would need a local server |
+| P3 | Keys in the language file | A 32-bit hash of the normalised English and its context; the build fails on a collision (§6.2) | the English text as the key: simpler to read, but the file carries every string twice (about 1 MB more per language) |
+| P4 | How content is translated on screen | An overlay applied once at load, with English kept to restore; renderers don't change (§6.3) | a lookup at every render site: hundreds of edits to renderers, and each new renderer must remember it |
+| P5 | Order of the PRs | a → b → c → d → e → f, content before the script strings (§3) | the script strings before content: the unwrapped-English check then can't tell a missed interface string from a lesson sentence |
+| P6 | The pseudo-languages | Generated by `--pseudo` into a git-ignored `lang/`, turned on only by a QA flag, never in the registry (§5.5) | committed files: every content PR would also change them |
+| P7 | Moving the script strings | Two PRs by area, against an allowlist that only shrinks and reaches zero (§7) | one large PR |
+| P8 | Switching language | Re-render in place, as scope §4.5 says, by undoing and re-applying the overlay | save and reload the page: simpler, but it drops any lesson in progress |
+| P9 | Search in another language | Stays English in M29.1. Each language's batch carries its search terms, noted for M29.2's scope | translate the search terms with the content in M29.1c |
+| P10 | `progress.lang` at the first merge after sign-in | The account's value wins, as for emphasis, the daily goal and placement (M22 D5) | the device's value wins |
+
+## 11. Cross-cutting rules (every PR)
+
+- **No change for an English learner:** `rendered-text-diff` (from M29.1b) and `signed-out-diff` are byte-identical against `origin/main`.
+- **Clean checks:** `npm run content:check`, `npm run qa`, `node tools/a11y-audit.js` and `node tools/lint-fixtures.js` are clean. A new failure is fixed, never relaxed.
+- **Protected code:** `buildAudioControl()`, `playArabicAudio()` and `speakText()` aren't touched. Audio stays Arabic in every language.
+- **No other origin:** nothing is requested from another origin on the signed-out path. Language files are same-origin static files (CLAUDE.md, scope §4.11).
+- **Generated text:** the generated tables and the markup's marked English are written by `npm run content:write`, never by hand.
+- **The AI-check pipeline:** each PR lists its flags and how each was resolved. M29.1 moves English; it doesn't rewrite it. The only new learner text is in M29.1f (§9).
+- **The record:** each PR adds an "as built" note to this doc, as M22's plan did.
+
+## 12. Risks
+
+- **Size of M29.1d:** the script strings are the largest part and touch nearly every view. The allowlist lets it land in pieces, and the rendered-text diff catches any English that changes on the way.
+- **The overlay and code that reads English:** a renderer that compares content English would break only in another language. §6.3's audit lists them, and the `xx` walks over every step catch what it misses.
+- **`index.html` size:** `ui.json`'s keys and the loader add a little; removing `fr` (M29.1a) takes off more. Each PR records the size.
+- **The rendered-text walk's run time:** every step of every lesson on three tracks is a large walk. Rendering into an off-screen container keeps it to minutes; the PR records the time.

@@ -15,9 +15,6 @@
     "gr:attached-possessive"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Point d'étape — propositions relatives et terminaisons du pluriel"
-  },
   "steps": [
     {
       "type": "explain",
@@ -30,17 +27,6 @@
         "Is the noun the object of the clause's verb? Then add the pointing-back pronoun: الْفُنْدُقُ الَّذِي حَجَزْتُهُ.",
         "The checkpoint is 8 questions, then a matching round and two sentences. Nothing is locked: your answers go to your review queue, so anything you miss comes back."
       ],
-      "fr": {
-        "title": "Choisir le relatif",
-        "body": [
-          "Avant les sœurs de إنّ, vérifiez que vous savez choisir le bon relatif à chaque fois. Posez-vous ces questions sur le nom.",
-          "Est-il défini ? Sinon, pas de relatif du tout : عِنْدِي صَدِيقٌ يَسْكُنُ فِي الْمَدِينَةِ.",
-          "Une seule personne ou chose ? Le masculin prend الَّذِي ; le féminin prend الَّتِي.",
-          "Un groupe de personnes ? Des hommes ou un groupe mixte prennent الَّذِينَ ; des femmes prennent اللَّاتِي. Un pluriel de choses prend الَّتِي.",
-          "Le nom est-il le complément du verbe de la relative ? Ajoutez alors le pronom de rappel : الْكِتَابُ الَّذِي قَرَأْتُهُ.",
-          "Le point d'étape compte 8 questions, puis une série d'associations et deux phrases. Rien n'est verrouillé : vos réponses vont dans votre file de révision, donc tout ce que vous manquez reviendra."
-        ]
-      },
       "previewSymbols": [
         "الَّذِي",
         "الَّتِي",
@@ -52,9 +38,6 @@
     {
       "type": "quiz",
       "title": "Checkpoint: 8 questions",
-      "fr": {
-        "title": "Point d'étape : 8 questions"
-      },
       "questions": [
         {
           "prompt": "Which relative word goes with الطَّبِيبَةُ (the woman doctor)?",
@@ -75,10 +58,6 @@
           "explanation": "One woman: الَّتِي. اللَّاتِي is for a group of women.",
           "_objectId": "gr:relative-clauses",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel relatif va avec الْمُعَلِّمَةُ (la professeure) ?",
-            "explanation": "Une seule femme : الَّتِي. اللَّاتِي est pour un groupe de femmes."
-          },
           "audioText": "الَّذِي، الَّتِي، اللَّاتِي"
         },
         {
@@ -101,10 +80,6 @@
           "explanation": "سَائِحَةً has no الـ, so the description follows it directly, with no relative word.",
           "_objectId": "gr:relative-clauses",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Pourquoi n'y a-t-il pas de relatif ici ?",
-            "explanation": "طَالِبَةً n'a pas de الـ, donc la description le suit directement, sans relatif."
-          },
           "audioText": "رَأَيْتُ سَائِحَةً تَنْتَظِرُ الْحَافِلَةَ"
         },
         {
@@ -126,10 +101,6 @@
           "explanation": "A group of women takes اللَّاتِي.",
           "_objectId": "gr:relative-plural",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel relatif va avec الْأُمَّهَاتُ (les mères) ?",
-            "explanation": "Un groupe de femmes prend اللَّاتِي."
-          },
           "audioText": "الَّذِينَ، الَّتِي، اللَّاتِي"
         },
         {
@@ -151,10 +122,6 @@
           "explanation": "Buses are things, and a plural of things takes الَّتِي, like a feminine singular.",
           "_objectId": "gr:relative-plural",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel relatif va avec الْبُيُوتُ (les maisons) ?",
-            "explanation": "Les maisons sont des choses, et un pluriel de choses prend الَّتِي, comme un féminin singulier."
-          },
           "audioText": "الَّتِي، الَّذِينَ، الَّذِي"
         },
         {
@@ -177,10 +144,6 @@
           "explanation": "The woman is the one who was seen, so ـهَا points back to الْمَرْأَةُ.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "À quoi renvoie ـهَا dans رَأَيْتُهَا ?",
-            "explanation": "La femme est celle qu'on a vue, donc ـهَا renvoie à الْمَرْأَةُ."
-          },
           "audioText": "الْمَرْأَةُ الَّتِي رَأَيْتُهَا سَعِيدَةٌ"
         },
         {
@@ -202,10 +165,6 @@
           "explanation": "السَّيَّارَةُ is definite and feminine: الَّتِي, and ـهَا pointing back. An indefinite سَيَّارَةٌ takes no relative word, and الَّذِي … ـهُ is masculine.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Lequel dit « la voiture que mon père a achetée » ?",
-            "explanation": "السَّيَّارَةُ est défini et féminin : الَّتِي, et ـهَا en rappel. Un سَيَّارَةٌ indéfini ne prend pas de relatif, et الَّذِي … ـهُ est masculin."
-          },
           "audioText": "سَيَّارَةٌ الَّتِي اشْتَرَاهَا أَبِي، السَّيَّارَةُ الَّتِي اشْتَرَاهَا أَبِي، السَّيَّارَةُ الَّذِي اشْتَرَاهُ أَبِي"
         },
         {
@@ -228,10 +187,6 @@
           "explanation": "ـهُمْ is \"their\": مُدِيرُهُمْ.",
           "_objectId": "gr:attached-possessive",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Le professeur de qui est à la bibliothèque ?",
-            "explanation": "ـهُمْ, c'est « leur » : مُعَلِّمُهُمْ."
-          },
           "audioText": "مُدِيرُهُمْ فِي الْمَكْتَبِ"
         },
         {
@@ -254,10 +209,6 @@
           "explanation": "Standing alone, الَّذِينَ means \"those who\": \"those who live in the city are busy\".",
           "_objectId": "gr:relative-plural",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Aucun nom ne précède الَّذِينَ. Que signifie-t-il ici ?",
-            "explanation": "Seul, الَّذِينَ signifie « ceux qui » : « ceux qui habitent en ville sont occupés »."
-          },
           "audioText": "الَّذِينَ يَسْكُنُونَ فِي الْمَدِينَةِ مَشْغُولُونَ"
         }
       ]
@@ -265,9 +216,6 @@
     {
       "type": "exercise",
       "title": "Each noun to its relative word",
-      "fr": {
-        "title": "Chaque nom à son relatif"
-      },
       "exercise": {
         "kind": "match",
         "skill": "grammar",
@@ -277,9 +225,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each noun to the relative word it takes.",
-        "fr": {
-          "prompt": "Associez chaque nom au relatif qu'il prend."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -359,9 +304,6 @@
     {
       "type": "exercise",
       "title": "The relative word in a sentence",
-      "fr": {
-        "title": "Le relatif dans une phrase"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "grammar",
@@ -371,9 +313,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the relative word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le relatif qui convient."
-        },
         "variants": {
           "general": {
             "before": "الزَّمِيلَاتُ ",
@@ -408,9 +347,6 @@
     {
       "type": "exercise",
       "title": "The pointing-back pronoun in a sentence",
-      "fr": {
-        "title": "Le pronom de rappel dans une phrase"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "grammar",
@@ -420,9 +356,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "The car my father bought is big. Choose the verb.",
@@ -432,10 +365,7 @@
               "اشْتَرَاهُ",
               "اشْتَرَاهَا"
             ],
-            "answer": "اشْتَرَاهَا",
-            "fr": {
-              "prompt": "La voiture que mon père a achetée est grande. Choisissez le verbe."
-            }
+            "answer": "اشْتَرَاهَا"
           },
           "quranic": {
             "prompt": "The mosque we prayed in is old. Choose the word.",
@@ -445,10 +375,7 @@
               "فِيهِ",
               "فِيهَا"
             ],
-            "answer": "فِيهِ",
-            "fr": {
-              "prompt": "La mosquée où nous avons prié est ancienne. Choisissez le mot."
-            }
+            "answer": "فِيهِ"
           },
           "both": {
             "prompt": "The woman I saw is happy. Choose the verb.",
@@ -458,10 +385,7 @@
               "رَأَيْتُهَا",
               "رَأَيْتُهُ"
             ],
-            "answer": "رَأَيْتُهَا",
-            "fr": {
-              "prompt": "La femme que j'ai vue est heureuse. Choisissez le verbe."
-            }
+            "answer": "رَأَيْتُهَا"
           }
         }
       }
@@ -470,12 +394,7 @@
       "type": "complete",
       "title": "Checkpoint done",
       "message": "Definite or not; one person, a group of people, or things; the doer or the object. Next come the sisters of إنّ.",
-      "finishLabel": "Continue",
-      "fr": {
-        "title": "Point d'étape terminé",
-        "message": "Défini ou non ; une personne, un groupe de personnes ou des choses ; l'auteur ou le complément. Ensuite viennent les sœurs de إنّ.",
-        "finishLabel": "Continuer"
-      }
+      "finishLabel": "Continue"
     }
   ]
 }

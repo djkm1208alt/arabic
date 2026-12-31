@@ -21,9 +21,6 @@
     "txt:bare-house-big"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Test d'unité — lire l'arabe sans voyelles"
-  },
   "steps": [
     {
       "type": "explain",
@@ -33,14 +30,6 @@
         "It has 12 questions, two of them on words you haven't seen, built from a verb you know. Then come a word to read in context, a matching round, and one more ending to read at a stop.",
         "Nothing is locked and there is no pass mark. Every answer goes to your review queue, so whatever you miss comes back until it sticks."
       ],
-      "fr": {
-        "title": "Le test d'unité",
-        "body": [
-          "Ce test couvre toute l'unité : le schème, une graphie aux lectures multiples, les habitudes de l'imprimé et la lecture à voix haute avec la pause.",
-          "Il compte 12 questions, dont deux sur des mots que vous n'avez jamais vus, formés sur un verbe que vous connaissez. Viennent ensuite un mot à lire en contexte, une série d'associations et une dernière fin de phrase à lire à la pause.",
-          "Rien n'est verrouillé et il n'y a pas de note minimale. Chaque réponse va dans votre file de révision : ce que vous manquez reviendra jusqu'à ce que ce soit acquis."
-        ]
-      },
       "previewSymbols": [
         "درس",
         "امام",
@@ -50,9 +39,6 @@
     {
       "type": "quiz",
       "title": "Unit test: 12 questions",
-      "fr": {
-        "title": "Test d'unité : 12 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "في العالم لغات كثيرة",
@@ -69,21 +55,7 @@
           ],
           "explanation": "The ا fits both, so the sentence decides: many languages are found in the world, al-ʿālam, not in a scholar.",
           "_objectId": "gr:one-spelling",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on العالم ici ?",
-            "explanation": "Le ا convient aux deux : c'est la phrase qui tranche. Il y a beaucoup de langues dans le monde, al-ʿālam, pas dans un savant.",
-            "options": [
-              {
-                "label": "al-ʿālam — le monde",
-                "correct": true
-              },
-              {
-                "label": "al-ʿālim — le savant",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "درّس زميلي العربية",
@@ -104,25 +76,7 @@
           ],
           "explanation": "Print adds a mark only where a word would be misread. Here the shadda shows Form II: darrasa, \"he taught\". Without it, darasa, \"he studied\", would fit too.",
           "_objectId": "gr:print-habits",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Pourquoi lit-on درّس darrasa ?",
-            "explanation": "L'imprimé n'ajoute un signe que là où le mot serait mal lu. Ici, la shadda indique la forme II : darrasa, « il a enseigné ». Sans elle, darasa, « il a étudié », conviendrait aussi.",
-            "options": [
-              {
-                "label": "L'imprimé a ajouté sa shadda, la marque de la forme II.",
-                "correct": true
-              },
-              {
-                "label": "Tout درس en début de phrase se lit darrasa.",
-                "correct": false
-              },
-              {
-                "label": "Le ر est toujours redoublé.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "اشتريت سيارة مستعملة",
@@ -139,21 +93,7 @@
           ],
           "explanation": "A car doesn't use anything; it is used: mustaʿmalatan, the done-to, with a fatḥa before the last root letter.",
           "_objectId": "gr:one-spelling",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on مستعملة ici ?",
-            "explanation": "Une voiture n'utilise rien : elle est utilisée, mustaʿmalatan, ce qui subit l'action, avec une fatḥa avant la dernière lettre de la racine.",
-            "options": [
-              {
-                "label": "mustaʿmala — utilisée (d'occasion)",
-                "correct": true
-              },
-              {
-                "label": "mustaʿmila — qui utilise",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "هذا بنك وذلك فندق",
@@ -170,21 +110,7 @@
           ],
           "explanation": "ذلك hides a long ā, as هذا does: ذٰلِكَ, dhālika. Print never writes it.",
           "_objectId": "gr:print-habits",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on ذلك ?",
-            "explanation": "ذلك cache un ā long, comme هذا : ذٰلِكَ, dhālika. L'imprimé ne l'écrit jamais.",
-            "options": [
-              {
-                "label": "dhālika — avec un ā long qui ne s'écrit pas",
-                "correct": true
-              },
-              {
-                "label": "dhalika — avec un a bref, comme il s'écrit",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "المدير مشغول بالاجتماع",
@@ -205,25 +131,7 @@
           ],
           "explanation": "The و before the last root letter marks مَفْعُول: mashghūl, \"busy\". مُشْغِل and مَشْغَل have no و.",
           "_objectId": "gr:passive-participle",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on مشغول ?",
-            "explanation": "Le و avant la dernière lettre de la racine marque مَفْعُول : mashghūl, « occupé ». مُشْغِل et مَشْغَل n'ont pas de و.",
-            "options": [
-              {
-                "label": "mashghūl — occupé",
-                "correct": true
-              },
-              {
-                "label": "mushghil — celui qui occupe",
-                "correct": false
-              },
-              {
-                "label": "mashghal — un atelier",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "الامام امام المسجد",
@@ -240,21 +148,7 @@
           ],
           "explanation": "Print left off the hamzas. Only a noun takes الـ, so the first is الإمام, al-imām. The second is أمام, in front of.",
           "_objectId": "gr:print-habits",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Comment lit-on le premier امام ?",
-            "explanation": "L'imprimé a omis les hamzas. Seul un nom prend الـ : le premier est donc الإمام, al-imām. Le second est أمام, devant.",
-            "options": [
-              {
-                "label": "al-imām — l'imam",
-                "correct": true
-              },
-              {
-                "label": "amāma — devant",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "ذهبت الى السوق",
@@ -275,25 +169,7 @@
           ],
           "explanation": "الى ends in ى, so it is إلى, ilā: \"I went to the market\". إلا ends in ا, and على has a ع.",
           "_objectId": "gr:print-habits",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Qu'est-ce que الى ?",
-            "explanation": "الى se termine par ى : c'est إلى, ilā, « je suis allé au marché ». إلا se termine par ا, et على a un ع.",
-            "options": [
-              {
-                "label": "إلى, ilā — vers, sans sa hamza",
-                "correct": true
-              },
-              {
-                "label": "إلا, illā — sauf",
-                "correct": false
-              },
-              {
-                "label": "على, ʿalā — sur",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "حجزت موعدا",
@@ -314,11 +190,7 @@
           ],
           "explanation": "At a stop, -an becomes a long ā: mawʿidā, the ا that print writes.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Vous vous arrêtez après كتابا. Comment cela se prononce-t-il ?",
-            "explanation": "À la pause, -an devient un ā long : kitābā, le ا que l'imprimé écrit."
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وصلت إلى المدينة",
@@ -339,11 +211,7 @@
           ],
           "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madīnah.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Vous vous arrêtez à la fin. Comment se prononce المدرسة ?",
-            "explanation": "À la pause, la kasra tombe et ة se lit -ah : ilā l-madrasah."
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "المطار كبير",
@@ -364,11 +232,7 @@
           ],
           "explanation": "At a stop, -un drops: al-maṭāru kabīr. Only -an becomes a long ā, and كبير has no ا at its end.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Vous vous arrêtez à la fin. Comment se prononce كبير ?",
-            "explanation": "À la pause, -un tombe : al-baytu kabīr. Seul -an devient un ā long, et كبير n'a pas de ا final."
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "أبي مدرس في جامعة كبيرة",
@@ -385,21 +249,7 @@
           ],
           "explanation": "مـ on a Form II verb gives the doer, with a kasra before the last root letter: مُدَرِّس, mudarris, like مُمَرِّض. A father who works at a university is the one teaching.",
           "_objectId": "gr:active-participle",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Un mot nouveau : comment lit-on مدرس ? (Pensez à درّس, enseigner.)",
-            "explanation": "مـ sur un verbe de forme II donne celui qui agit, avec une kasra avant la dernière lettre de la racine : مُدَرِّس, mudarris, comme مُعَلِّم. Un père dans une école, c'est celui qui enseigne.",
-            "options": [
-              {
-                "label": "mudarris — un enseignant",
-                "correct": true
-              },
-              {
-                "label": "mudarras — quelqu'un à qui l'on enseigne",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "تدريس العربية عمل جميل",
@@ -420,34 +270,13 @@
           ],
           "explanation": "The ي before the last root letter marks تَفْعِيل, the Form II maṣdar: tadrīs, \"teaching\", like taʿlīm. The verbs tadrusu and tudarrisu have no ي.",
           "_objectId": "gr:derived-masdar",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Un mot nouveau : comment lit-on تدريس ?",
-            "explanation": "Le ي avant la dernière lettre de la racine marque تَفْعِيل, le maṣdar de forme II : tadrīs, « l'enseignement », comme taʿlīm. Les verbes tadrusu et tudarrisu n'ont pas de ي.",
-            "options": [
-              {
-                "label": "tadrīs — l'enseignement",
-                "correct": true
-              },
-              {
-                "label": "tadrusu — tu étudies",
-                "correct": false
-              },
-              {
-                "label": "tudarrisu — tu enseignes",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         }
       ]
     },
     {
       "type": "exercise",
       "title": "Spot it in context",
-      "fr": {
-        "title": "Repérez-le en contexte"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -456,9 +285,6 @@
           "gr:one-spelling"
         ],
         "prompt": "One word in this text can be read more than one way. Which reading fits?",
-        "fr": {
-          "prompt": "Un mot de ce texte peut se lire de plusieurs façons. Quelle lecture convient ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "إعلان: المحطة مغلقة يوم الجمعة",
@@ -473,21 +299,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The same letters spell the doer, مُغْلِقَة (one who closes), and the done-to, مُغْلَقَة (closed). A station doesn't close anything; it is closed: mughlaqa.",
-            "fr": {
-              "prompt": "Comment lit-on مغلقة ici ?",
-              "explanation": "Les mêmes lettres écrivent celle qui agit, مُغْلِقَة (qui ferme), et ce qui subit, مُغْلَقَة (fermée). Une bibliothèque ne ferme rien : elle est fermée, mughlaqa.",
-              "options": [
-                {
-                  "label": "mughlaqa — fermée",
-                  "correct": true
-                },
-                {
-                  "label": "mughliqa — qui ferme (quelque chose)",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The same letters spell the doer, مُغْلِقَة (one who closes), and the done-to, مُغْلَقَة (closed). A station doesn't close anything; it is closed: mughlaqa."
           },
           "quranic": {
             "arabicPrompt": "قالوا سبحانك لا علم لنا إلا ما علمتنا إنك أنت العليم الحكيم",
@@ -506,25 +318,7 @@
                 "correct": false
               }
             ],
-            "explanation": "علمتنا has a verb's ending ـتَ and an object ـنا: ʿallamtanā, \"You taught us\". لا علم لنا is lā ʿilma lanā, \"we have no knowledge\": a noun. العليم takes الـ, so it is a noun too.",
-            "fr": {
-              "prompt": "Quel mot de la racine ع-ل-م est un verbe ? (Coran 2:32)",
-              "explanation": "علمتنا a la terminaison verbale ـتَ et le complément ـنا : ʿallamtanā, « Tu nous as enseigné ». لا علم لنا, c'est lā ʿilma lanā, « nous n'avons aucun savoir » : un nom. العليم prend الـ : c'est un nom aussi.",
-              "options": [
-                {
-                  "label": "علمتنا — ʿallamtanā, Tu nous as enseigné",
-                  "correct": true
-                },
-                {
-                  "label": "علم — ʿilma, le savoir",
-                  "correct": false
-                },
-                {
-                  "label": "العليم — al-ʿalīm, l'Omniscient",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "علمتنا has a verb's ending ـتَ and an object ـنا: ʿallamtanā, \"You taught us\". لا علم لنا is lā ʿilma lanā, \"we have no knowledge\": a noun. العليم takes الـ, so it is a noun too."
           },
           "both": {
             "arabicPrompt": "الرحمن ۝ علم القرآن ۝ خلق الإنسان ۝ علمه البيان",
@@ -539,21 +333,7 @@
                 "correct": false
               }
             ],
-            "explanation": "علم القرآن follows الرحمن and has an object, القرآن: \"The Most Merciful · Taught the Qur’ān\" (55:1–2, Sahih International). It is عَلَّمَ, ʿallama, Form II, whose shadda print doesn't write. 55:4 says it again: علمه البيان, ʿallamahu, \"[And] taught him eloquence\".",
-            "fr": {
-              "prompt": "Comment lit-on علم dans le deuxième verset ? (Coran 55:2)",
-              "explanation": "علم القرآن suit الرحمن et a un complément, القرآن : « le Tout-Miséricordieux a enseigné le Coran ». C'est عَلَّمَ, ʿallama, forme II, dont l'imprimé n'écrit pas la shadda. 55:4 le redit : علمه البيان, ʿallamahu, « Il lui a enseigné ».",
-              "options": [
-                {
-                  "label": "ʿallama — Il a enseigné",
-                  "correct": true
-                },
-                {
-                  "label": "ʿilm — le savoir",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "علم القرآن follows الرحمن and has an object, القرآن: \"The Most Merciful · Taught the Qur’ān\" (55:1–2, Sahih International). It is عَلَّمَ, ʿallama, Form II, whose shadda print doesn't write. 55:4 says it again: علمه البيان, ʿallamahu, \"[And] taught him eloquence\"."
           }
         }
       }
@@ -561,9 +341,6 @@
     {
       "type": "exercise",
       "title": "Bare word, full reading",
-      "fr": {
-        "title": "Mot nu, lecture complète"
-      },
       "exercise": {
         "kind": "match",
         "skill": "reading",
@@ -571,9 +348,6 @@
           "gr:unvowelled-reading"
         ],
         "prompt": "Match each bare word to how it is read.",
-        "fr": {
-          "prompt": "Associez chaque mot nu à sa lecture."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -653,9 +427,6 @@
     {
       "type": "exercise",
       "title": "One more stop",
-      "fr": {
-        "title": "Une dernière pause"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -664,9 +435,6 @@
           "gr:pause-form"
         ],
         "prompt": "Read it aloud and stop at the end.",
-        "fr": {
-          "prompt": "Lisez-le à voix haute et marquez la pause à la fin."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "الصيدلية مفتوحة من الساعة الثامنة صباحا",
@@ -685,11 +453,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, -an becomes a long ā: ṣabāḥā. That is the ا print writes.",
-            "fr": {
-              "prompt": "Comment se prononce صباحا à la fin ?",
-              "explanation": "À la pause, -an devient un ā long : ṣabāḥā. C'est le ا que l'imprimé écrit."
-            }
+            "explanation": "At a stop, -an becomes a long ā: ṣabāḥā. That is the ا print writes."
           },
           "quranic": {
             "arabicPrompt": "ولم يكن له كفوا أحد",
@@ -708,11 +472,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, the tanwīn drops: aḥad. Only -an becomes a long ā, and أحد has no ا at its end. Inside the verse, كفوا keeps its -an: kufuwan aḥad.",
-            "fr": {
-              "prompt": "En fin de verset, comment lit-on أحد ? (Coran 112:4)",
-              "explanation": "À la pause, le tanwīn tombe : aḥad. Seul -an devient un ā long, et أحد n'a pas de ا final. À l'intérieur du verset, كفوا garde son -an : kufuwan aḥad."
-            }
+            "explanation": "At a stop, the tanwīn drops: aḥad. Only -an becomes a long ā, and أحد has no ا at its end. Inside the verse, كفوا keeps its -an: kufuwan aḥad."
           },
           "both": {
             "arabicPrompt": "إنا أنزلناه في ليلة القدر",
@@ -731,11 +491,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, the last short vowel drops: laylati l-qadr.",
-            "fr": {
-              "prompt": "En fin de verset, comment lit-on القدر ? (Coran 97:1)",
-              "explanation": "À la pause, la dernière voyelle brève tombe : laylati l-qadr."
-            }
+            "explanation": "At a stop, the last short vowel drops: laylati l-qadr."
           }
         }
       }
@@ -744,12 +500,7 @@
       "type": "complete",
       "title": "Unit complete: reading bare Arabic",
       "message": "Pattern, sentence, print habits and the stop: you can read Arabic as it is printed, and read it aloud. Whatever you missed comes back in your review.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Unité terminée : lire l'arabe sans signes",
-        "message": "Schème, phrase, habitudes de l'imprimé et pause : vous savez lire l'arabe tel qu'il s'imprime, et le lire à voix haute. Ce que vous avez manqué reviendra dans vos révisions.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

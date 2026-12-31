@@ -20,9 +20,6 @@
     "txt:quran-qadr-1-form4"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Lire à voix haute, à la pause"
-  },
   "steps": [
     {
       "type": "explain",
@@ -33,15 +30,6 @@
         "Inside a phrase, the article joins the word before it. After a vowel, the a of al- isn't said: والحاسوب is wa-l-ḥāsūbu, بسم الله is bismi llāhi. Before a sun letter its l becomes that letter: الشمس is ash-shams. After a stop, you start the article fresh: al-.",
         "These are the rules for stopping at the end of a verse: قُلْ هُوَ اللَّهُ أَحَدٌ ends aḥad. The device voice reads every ending, so read each text aloud yourself before you listen."
       ],
-      "fr": {
-        "title": "Lire à voix haute sans les terminaisons",
-        "body": [
-          "Quand on lit à voix haute un texte sans signes, on ne connaît pas toujours la terminaison casuelle de chaque mot. On n'en a pas besoin : on lit chaque mot comme à une pause. Les lecteurs arabes ont un dicton pour cela : سَكِّنْ تَسْلَمْ, « mettez un sukūn, et vous serez à l'abri ».",
-          "À la pause, un mot perd sa dernière voyelle brève et son tanwīn : كَبِيرٌ se lit kabīr. Deux terminaisons changent au lieu de tomber : -an devient un ā long, c'est pourquoi l'imprimé écrit son ا (كتابا : kitābā), et ة se lit -ah (مدرسة : madrasah).",
-          "À l'intérieur d'une expression, l'article se lie au mot qui précède. Après une voyelle, le a de al- ne se prononce pas : والكتاب se lit wa-l-kitābu, بسم الله, bismi llāhi. Devant une lettre solaire, son l devient cette lettre : الشمس se lit ash-shams. Après une pause, on reprend l'article en entier : al-.",
-          "Ce sont les règles de la pause en fin de verset : قُلْ هُوَ اللَّهُ أَحَدٌ se termine par aḥad. La voix de l'appareil lit toutes les terminaisons : lisez donc chaque texte vous-même à voix haute avant d'écouter."
-        ]
-      },
       "previewSymbols": [
         "موعدا",
         "مدينة",
@@ -52,10 +40,6 @@
       "type": "reading-practice",
       "title": "Read it aloud, stopping at the end",
       "intro": "Read each text aloud and stop at the end. Then reveal it: the vowelled form shows every ending, and the note says how the end sounds at a stop.",
-      "fr": {
-        "title": "Lisez à voix haute, avec la pause finale",
-        "intro": "Lisez chaque texte à voix haute et marquez la pause à la fin. Affichez-le ensuite : la forme vocalisée montre toutes les terminaisons, et la note dit comment la fin se prononce à la pause."
-      },
       "items": [
         {
           "arabic": "وصلت إلى المدينة",
@@ -118,9 +102,6 @@
     {
       "type": "exercise",
       "title": "How does it end?",
-      "fr": {
-        "title": "Comment cela se termine-t-il ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -129,9 +110,6 @@
           "gr:pause-form"
         ],
         "prompt": "Read it aloud and stop at the end.",
-        "fr": {
-          "prompt": "Lisez-le à voix haute et marquez la pause à la fin."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "حجزت موعدا",
@@ -150,11 +128,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, -an becomes a long ā: mawʿidā. That is the ا print writes at the end of موعدا. Inside a sentence, before another word, it is mawʿidan.",
-            "fr": {
-              "prompt": "Vous vous arrêtez après كتابا. Comment cela se prononce-t-il ?",
-              "explanation": "À la pause, -an devient un ā long : kitābā. C'est le ا que l'imprimé écrit à la fin de كتابا. Au milieu d'une phrase, devant un autre mot, on dit kitāban."
-            }
+            "explanation": "At a stop, -an becomes a long ā: mawʿidā. That is the ا print writes at the end of موعدا. Inside a sentence, before another word, it is mawʿidan."
           },
           "quranic": {
             "arabicPrompt": "الله الصمد",
@@ -173,11 +147,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, the last short vowel drops: aṣ-ṣamad. Every verse of al-Ikhlāṣ ends this way: aḥad, aṣ-ṣamad, yūlad, aḥad. A word with الـ never takes tanwīn, so aṣ-ṣamadun can't be right anywhere.",
-            "fr": {
-              "prompt": "En fin de verset, comment lit-on الصمد ? (Coran 112:2)",
-              "explanation": "À la pause, la dernière voyelle brève tombe : aṣ-ṣamad. Chaque verset d'al-Ikhlāṣ se termine ainsi : aḥad, aṣ-ṣamad, yūlad, aḥad. Un mot avec الـ ne prend jamais de tanwīn : aṣ-ṣamadun est donc toujours faux."
-            }
+            "explanation": "At a stop, the last short vowel drops: aṣ-ṣamad. Every verse of al-Ikhlāṣ ends this way: aḥad, aṣ-ṣamad, yūlad, aḥad. A word with الـ never takes tanwīn, so aṣ-ṣamadun can't be right anywhere."
           },
           "both": {
             "arabicPrompt": "القارعة",
@@ -196,11 +166,7 @@
                 "correct": false
               }
             ],
-            "explanation": "At a stop, ة is read -ah: al-qāriʿah. Inside a phrase it keeps its t and its ending: al-qāriʿatu.",
-            "fr": {
-              "prompt": "En fin de verset, comment lit-on القارعة ? (Coran 101:1)",
-              "explanation": "À la pause, ة se lit -ah : al-qāriʿah. À l'intérieur d'une expression, elle garde son t et sa terminaison : al-qāriʿatu."
-            }
+            "explanation": "At a stop, ة is read -ah: al-qāriʿah. Inside a phrase it keeps its t and its ending: al-qāriʿatu."
           }
         }
       }
@@ -208,9 +174,6 @@
     {
       "type": "exercise",
       "title": "Joined to the word before",
-      "fr": {
-        "title": "Lié au mot précédent"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -219,9 +182,6 @@
           "gr:pause-form"
         ],
         "prompt": "Inside a phrase, the article joins the word before it.",
-        "fr": {
-          "prompt": "À l'intérieur d'une expression, l'article se lie au mot qui précède."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "الهاتف والحاسوب على المكتب",
@@ -240,11 +200,7 @@
                 "correct": false
               }
             ],
-            "explanation": "After the a of wa, the a of al- isn't said: wa-l-ḥāsūbu. The l stays, so it is still \"the computer\". The same happens in على المكتب: ʿalā l-maktab.",
-            "fr": {
-              "prompt": "Comment dit-on والكتاب dans cette phrase ?",
-              "explanation": "Après le a de wa, le a de al- ne se prononce pas : wa-l-kitābu. Le l reste : c'est toujours « le livre ». Il en va de même dans على المكتب : ʿalā l-maktab."
-            }
+            "explanation": "After the a of wa, the a of al- isn't said: wa-l-ḥāsūbu. The l stays, so it is still \"the computer\". The same happens in على المكتب: ʿalā l-maktab."
           },
           "quranic": {
             "arabicPrompt": "بسم الله الرحمن الرحيم",
@@ -263,11 +219,7 @@
                 "correct": false
               }
             ],
-            "explanation": "بسم ends on a vowel, bismi, so the a of الله isn't said: bismi llāhi. In الرحمن after it, the article's l becomes the sun letter ر: llāhi r-raḥmāni.",
-            "fr": {
-              "prompt": "Comment dit-on بسم الله ? (Coran 1:1)",
-              "explanation": "بسم se termine par une voyelle, bismi : le a de الله ne se prononce donc pas, bismi llāhi. Dans الرحمن qui suit, le l de l'article devient la lettre solaire ر : llāhi r-raḥmāni."
-            }
+            "explanation": "بسم ends on a vowel, bismi, so the a of الله isn't said: bismi llāhi. In الرحمن after it, the article's l becomes the sun letter ر: llāhi r-raḥmāni."
           },
           "both": {
             "arabicPrompt": "والعصر",
@@ -286,11 +238,7 @@
                 "correct": false
               }
             ],
-            "explanation": "After wa, the a of al- isn't said: wa-l-ʿaṣr. And the verse ends there, so its last i drops too: wa-l-ʿaṣr, not wa-l-ʿaṣri.",
-            "fr": {
-              "prompt": "Comment lit-on والعصر, au début de la sourate ? (Coran 103:1)",
-              "explanation": "Après wa, le a de al- ne se prononce pas : wa-l-ʿaṣr. Et le verset s'arrête là : son i final tombe aussi, wa-l-ʿaṣr, et non wa-l-ʿaṣri."
-            }
+            "explanation": "After wa, the a of al- isn't said: wa-l-ʿaṣr. And the verse ends there, so its last i drops too: wa-l-ʿaṣr, not wa-l-ʿaṣri."
           }
         }
       }
@@ -298,9 +246,6 @@
     {
       "type": "exercise",
       "title": "How it sounds at a stop",
-      "fr": {
-        "title": "Comment cela sonne à la pause"
-      },
       "exercise": {
         "kind": "match",
         "skill": "reading",
@@ -308,9 +253,6 @@
           "gr:pause-form"
         ],
         "prompt": "Match each word to how it sounds at a stop.",
-        "fr": {
-          "prompt": "Associez chaque mot à sa prononciation à la pause."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -406,33 +348,11 @@
         }
       ],
       "explanation": "At a stop, ة is read as a light h: madīnah, al-qāriʿah. Inside a phrase it is a t with its ending: al-madīnatu kabīratun.",
-      "_objectId": "gr:pause-form",
-      "fr": {
-        "title": "ة à la pause",
-        "prompt": "À la pause, que devient le ة de مدرسة ?",
-        "options": [
-          {
-            "label": "Il se lit -ah : madrasah",
-            "correct": true
-          },
-          {
-            "label": "Il garde sa terminaison : madrasatun",
-            "correct": false
-          },
-          {
-            "label": "Il se lit -at : madrasat",
-            "correct": false
-          }
-        ],
-        "explanation": "À la pause, ة se lit comme un h léger : madrasah, al-qāriʿah. À l'intérieur d'une expression, c'est un t avec sa terminaison : al-madīnatu kabīratun."
-      }
+      "_objectId": "gr:pause-form"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "prompt": "At a stop, كبيرٌ is read…",
@@ -452,11 +372,7 @@
           ],
           "explanation": "At a stop, the ending -un drops: kabīr. Only -an changes into a long ā (mawʿidā), because print writes it with an ا.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "À la pause, كبيرٌ se lit…",
-            "explanation": "À la pause, la terminaison -un tombe : kabīr. Seul -an devient un ā long (kitābā), parce que l'imprimé l'écrit avec un ا."
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "وصلت إلى المدينة",
@@ -477,11 +393,7 @@
           ],
           "explanation": "At a stop, the kasra drops and ة is read -ah: ilā l-madīnah.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Vous vous arrêtez à la fin. Comment se prononce المدرسة ?",
-            "explanation": "À la pause, la kasra tombe et ة se lit -ah : ilā l-madrasah."
-          }
+          "_skill": "reading"
         },
         {
           "prompt": "Which word hides a long ā that print doesn't write?",
@@ -501,11 +413,7 @@
           ],
           "explanation": "ذلك is dhālika: its first ā is never written. مطار and باب write their ā as an ا.",
           "_objectId": "gr:print-habits",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Quel mot cache un ā long que l'imprimé n'écrit pas ?",
-            "explanation": "ذلك se lit dhālika : son premier ā ne s'écrit jamais. كتاب et باب écrivent leur ā avec un ا."
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -513,12 +421,7 @@
       "type": "complete",
       "title": "Read aloud, at a stop",
       "message": "You can read bare text aloud without its endings: mawʿidā, madīnah, kabīr, with the article joined: wa-l-ḥāsūbu, bismi llāhi. Next: real texts, from signs and notices to verses you know.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Lu à voix haute, à la pause",
-        "message": "Vous savez lire à voix haute un texte sans signes, sans ses terminaisons : kitābā, madrasah, kabīr, avec l'article lié : wa-l-kitābu, bismi llāhi. Ensuite : des textes réels, des panneaux et annonces jusqu'aux versets que vous connaissez.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

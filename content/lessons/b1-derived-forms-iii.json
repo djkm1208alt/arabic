@@ -23,9 +23,6 @@
     "txt:quran-isra-1-form3"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Formes verbales dérivées — forme III (فَاعَلَ)"
-  },
   "steps": [
     {
       "type": "explain",
@@ -35,14 +32,6 @@
         "Form III typically aims the action at another person or thing, which becomes its object: سَاعَدْتُ أَخِي, \"I helped my brother\"; بَارَكَ اللهُ فِيكَ, \"may God bless you\". Some Form III verbs simply have a fixed meaning: سَافَرَ \"to travel\", هَاجَرَ \"to emigrate\".",
         "Don't confuse it with Form II. Form II doubles the middle letter (دَرَّسَ); Form III lengthens the vowel after the first letter (سَاعَدَ). The present tense, though, works like Form II's: it opens on yu- with a kasra before the last letter — يُسَاعِدُ, يُسَافِرُ, يُهَاجِرُ."
       ],
-      "fr": {
-        "title": "Un ā long après la première lettre : la forme III",
-        "body": [
-          "Forme III (فَاعَلَ) → une action dirigée vers quelqu'un. Sa marque : un ā long juste après la première lettre radicale : س-ع-د → سَاعَدَ « aider ». Vous en connaissez déjà un : سَافَرَ (« voyager »), dans votre vocabulaire depuis l'A1.",
-          "La forme III dirige généralement l'action vers une autre personne ou une chose, qui devient son complément : سَاعَدْتُ أَخِي, « j'ai aidé mon frère » ; بَارَكَ اللهُ فِيكَ, « que Dieu te bénisse ». Certains verbes de forme III ont simplement un sens figé : سَافَرَ « voyager », هَاجَرَ « émigrer ».",
-          "Ne la confondez pas avec la forme II. La forme II redouble la lettre du milieu (دَرَّسَ) ; la forme III allonge la voyelle après la première lettre (سَاعَدَ). Le présent, lui, fonctionne comme celui de la forme II : il commence par yu- avec une kasra avant la dernière lettre — يُسَاعِدُ, يُسَافِرُ, يُهَاجِرُ."
-        ]
-      },
       "previewSymbols": [
         "فَاعَلَ",
         "سَاعَدَ",
@@ -55,10 +44,6 @@
       "type": "reading-practice",
       "title": "Form III in sentences",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Every verb here has a long ā after its first letter.",
-      "fr": {
-        "title": "La forme III en phrases",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chaque verbe ici a un ā long après sa première lettre."
-      },
       "items": [
         {
           "arabic": "سَافَرَ الرَّجُلُ إِلَى الْمَدِينَةِ",
@@ -107,9 +92,6 @@
     {
       "type": "exercise",
       "title": "Which form is this?",
-      "fr": {
-        "title": "Quelle forme est-ce ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -117,9 +99,6 @@
           "gr:form-iii"
         ],
         "prompt": "Which form is this verb?",
-        "fr": {
-          "prompt": "À quelle forme ce verbe appartient-il ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "سَاعَدَ",
@@ -138,9 +117,6 @@
               }
             ],
             "explanation": "سَاعَدَ has a long ā after its first letter — Form III. Form II would double the middle letter instead.",
-            "fr": {
-              "explanation": "سَاعَدَ a un ā long après sa première lettre — forme III. La forme II redoublerait plutôt la lettre du milieu."
-            },
             "audioText": "سَاعَدَ"
           },
           "quranic": {
@@ -161,10 +137,6 @@
               }
             ],
             "explanation": "بَارَكْنَا is بَارَكَ with نَا, \"we\". It has a long ā after its first letter, so it is Form III. Its root ب-ر-ك also gives بَرَكَة, \"blessing\".",
-            "fr": {
-              "prompt": "À quelle forme appartient بَارَكْنَا (« Nous avons béni ») dans ce verset ?",
-              "explanation": "بَارَكْنَا, c'est بَارَكَ avec نَا, « nous ». Il a un ā long après sa première lettre : c'est la forme III. Sa racine ب-ر-ك donne aussi بَرَكَة, « bénédiction »."
-            },
             "audioText": "الَّذِي بَارَكْنَا حَوْلَهُ"
           },
           "both": {
@@ -184,9 +156,6 @@
               }
             ],
             "explanation": "هَاجَرَ has a long ā after its first letter — Form III, from the root ه-ج-ر, \"to leave\".",
-            "fr": {
-              "explanation": "هَاجَرَ a un ā long après sa première lettre — forme III, de la racine ه-ج-ر, « quitter »."
-            },
             "audioText": "هَاجَرَ"
           }
         }
@@ -195,9 +164,6 @@
     {
       "type": "exercise",
       "title": "Form III and Form II together",
-      "fr": {
-        "title": "Forme III et forme II ensemble"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -205,9 +171,6 @@
           "gr:form-iii"
         ],
         "prompt": "Match each verb to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque verbe à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -288,9 +251,6 @@
     {
       "type": "exercise",
       "title": "Plain or Form III?",
-      "fr": {
-        "title": "Forme simple ou forme III ?"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "grammar",
@@ -307,10 +267,7 @@
               "سَعِدْتُ",
               "سَاعَدْتُ"
             ],
-            "answer": "سَاعَدْتُ",
-            "fr": {
-              "prompt": "C'est mon frère qui a reçu l'aide. Choisissez le verbe."
-            }
+            "answer": "سَاعَدْتُ"
           },
           "quranic": {
             "prompt": "A supplication for someone. Choose the verb.",
@@ -320,10 +277,7 @@
               "بَارَكَ",
               "بَرَكَ"
             ],
-            "answer": "بَارَكَ",
-            "fr": {
-              "prompt": "Une invocation pour quelqu'un. Choisissez le verbe."
-            }
+            "answer": "بَارَكَ"
           },
           "both": {
             "prompt": "They moved to a new country. Choose the verb.",
@@ -333,10 +287,7 @@
               "هَجَرَتْ",
               "هَاجَرَتْ"
             ],
-            "answer": "هَاجَرَتْ",
-            "fr": {
-              "prompt": "Ils sont partis vivre dans un nouveau pays. Choisissez le verbe."
-            }
+            "answer": "هَاجَرَتْ"
           }
         },
         "listenAfter": true
@@ -364,19 +315,11 @@
       "explanation": "Form III typically aims the action at another person, who becomes the object — أَخِي here. Doing the action to yourself is Form V's sense; happening by itself, with no doer, is Form VII's.",
       "_objectId": "gr:form-iii",
       "_skill": "grammar",
-      "fr": {
-        "title": "Tendance de sens",
-        "prompt": "Dans سَاعَدْتُ أَخِي, « j'ai aidé mon frère », que fait le schème de la forme III ?",
-        "explanation": "La forme III dirige généralement l'action vers une autre personne, qui devient le complément — ici أَخِي. Faire l'action sur soi-même est le sens de la forme V ; arriver tout seul, sans auteur, celui de la forme VII."
-      },
       "audioText": "سَاعَدْتُ أَخِي"
     },
     {
       "type": "quiz",
       "title": "Lesson check",
-      "fr": {
-        "title": "Bilan de la leçon"
-      },
       "questions": [
         {
           "arabicPrompt": "هَاجَرَ",
@@ -398,10 +341,6 @@
           "explanation": "ه-ج-ر → هَاجَرَ: the ا comes right after the first root letter. That ا belongs to the pattern, not the root.",
           "_objectId": "gr:form-iii",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Où se trouve le ā long de la forme III ?",
-            "explanation": "ه-ج-ر → هَاجَرَ : le ا vient juste après la première lettre radicale. Ce ا appartient au schème, pas à la racine."
-          },
           "audioText": "هَاجَرَ"
         },
         {
@@ -424,10 +363,6 @@
           "explanation": "Form III's present opens on yu- with a kasra before the last letter: يُسَاعِدُ. يَسْعَدُ is Form I, \"he is happy\".",
           "_objectId": "gr:form-iii",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel est son présent ?",
-            "explanation": "Le présent de la forme III commence par yu- avec une kasra avant la dernière lettre : يُسَاعِدُ. يَسْعَدُ est la forme I, « il est heureux »."
-          },
           "audioText": "سَاعَدَ"
         },
         {
@@ -450,10 +385,6 @@
           "explanation": "كَلَّمَ doubles its middle letter (Form II); سَافَرَ lengthens the vowel after its first letter (Form III).",
           "_objectId": "gr:form-ii",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Lequel est à la forme II, et lequel à la forme III ?",
-            "explanation": "كَلَّمَ redouble sa lettre du milieu (forme II) ; سَافَرَ allonge la voyelle après sa première lettre (forme III)."
-          },
           "audioText": "كَلَّمَ، سَافَرَ"
         }
       ]
@@ -462,12 +393,7 @@
       "type": "complete",
       "title": "Two forms down",
       "message": "Form III — a long ā after the first letter, usually aiming the action at someone: سَاعَدَ \"to help\". Next comes Form IV, with أَ in front.",
-      "finishLabel": "Continue",
-      "fr": {
-        "title": "Deux formes acquises",
-        "message": "Forme III — un ā long après la première lettre, qui dirige le plus souvent l'action vers quelqu'un : سَاعَدَ « aider ». Ensuite vient la forme IV, avec أَ devant.",
-        "finishLabel": "Continuer"
-      }
+      "finishLabel": "Continue"
     }
   ]
 }

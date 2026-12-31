@@ -35,9 +35,6 @@
     "txt:quran-naba-1-5"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Un récit et un reportage"
-  },
   "steps": [
     {
       "type": "explain",
@@ -48,15 +45,6 @@
         "A report gives who, what, where and when early, often in its first sentence: أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ…, \"the museum announced yesterday that…\". A weather report (نَشْرَةُ الطَّقْسِ) goes place by place: فِي الْجَنُوبِ, فِي الشَّمَالِ.",
         "Sūrat Quraysh (106) is short enough to hear whole: listen for which journeys it names and what they were given. And 78:1–5 asks a question, then answers it."
       ],
-      "fr": {
-        "title": "L'essentiel, par parties",
-        "body": [
-          "Un récit et un reportage sont plus longs : on les entend par parties, avec une question sur chacune, puis on les lit en entier.",
-          "Un récit marque l'ordre : أَوَّلًا (d'abord), ثُمَّ (puis), بَعْدَ ذَلِكَ (après cela), أَخِيرًا (enfin). Il donne une raison avec لِأَنَّ (parce que) ou لِذَلِكَ (c'est pourquoi), et une opposition avec لَكِنْ (mais).",
-          "Un reportage donne tôt qui, quoi, où et quand, souvent dès sa première phrase : أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ…, « l'école a annoncé hier que… ». Un bulletin météo (نَشْرَةُ الطَّقْسِ) va d'un lieu à l'autre : فِي الْجَنُوبِ, فِي الشَّمَالِ.",
-          "La sourate Quraysh (106) est assez courte pour l'entendre en entier : écoutez quels voyages elle nomme et ce qui leur a été donné. Et 78:1–5 pose une question, puis y répond."
-        ]
-      },
       "previewSymbols": [
         "أَوَّلًا",
         "ثُمَّ",
@@ -68,9 +56,6 @@
     {
       "type": "exercise",
       "title": "First, then",
-      "fr": {
-        "title": "D'abord, puis"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -79,9 +64,6 @@
           "gr:joining-sequence"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "فِي الصَّيْفِ سَافَرْتُ مَعَ عَائِلَتِي إِلَى الْقَرْيَةِ. أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ.",
@@ -105,25 +87,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ: \"first we went by train, then by bus\". أَوَّلًا and ثُمَّ give the order.",
-            "fr": {
-              "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ : « d'abord nous sommes allés en train, puis en bus ». أَوَّلًا et ثُمَّ donnent l'ordre.",
-              "prompt": "Un récit, partie 1 sur 3. Comment ont-ils voyagé jusqu'au village ?",
-              "options": [
-                {
-                  "label": "D'abord en train, puis en bus",
-                  "correct": true
-                },
-                {
-                  "label": "D'abord en bus, puis en train",
-                  "correct": false
-                },
-                {
-                  "label": "En train tout le trajet",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ: \"first we went by train, then by bus\". أَوَّلًا and ثُمَّ give the order."
           },
           "quranic": {
             "audioText": "ذَهَبَ أَخِي إِلَى الْمَسْجِدِ قَبْلَ الْفَجْرِ. أَوَّلًا صَلَّى، ثُمَّ جَلَسَ فِي الْحَلْقَةِ وَقَرَأَ الْقُرْآنَ.",
@@ -147,25 +111,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَوَّلًا صَلَّى، ثُمَّ جَلَسَ فِي الْحَلْقَةِ: \"first he prayed, then he sat in the circle\", and read the Qur'an.",
-            "fr": {
-              "explanation": "أَوَّلًا صَلَّى، ثُمَّ جَلَسَ فِي الْحَلْقَةِ : « d'abord il a prié, puis il s'est assis dans le cercle », et il a lu le Coran.",
-              "prompt": "Un récit, partie 1 sur 2. Qu'a fait mon frère d'abord à la mosquée ?",
-              "options": [
-                {
-                  "label": "Il a prié.",
-                  "correct": true
-                },
-                {
-                  "label": "Il s'est assis dans le cercle.",
-                  "correct": false
-                },
-                {
-                  "label": "Il a lu le Coran.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَوَّلًا صَلَّى، ثُمَّ جَلَسَ فِي الْحَلْقَةِ: \"first he prayed, then he sat in the circle\", and read the Qur'an."
           },
           "both": {
             "audioText": "فِي الصَّيْفِ سَافَرْتُ مَعَ عَائِلَتِي إِلَى الْقَرْيَةِ. أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ.",
@@ -189,25 +135,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ: \"first we went by train, then by bus\". أَوَّلًا and ثُمَّ give the order.",
-            "fr": {
-              "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ : « d'abord nous sommes allés en train, puis en bus ». أَوَّلًا et ثُمَّ donnent l'ordre.",
-              "prompt": "Un récit, partie 1 sur 3. Comment ont-ils voyagé jusqu'au village ?",
-              "options": [
-                {
-                  "label": "D'abord en train, puis en bus",
-                  "correct": true
-                },
-                {
-                  "label": "D'abord en bus, puis en train",
-                  "correct": false
-                },
-                {
-                  "label": "En train tout le trajet",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ: \"first we went by train, then by bus\". أَوَّلًا and ثُمَّ give the order."
           }
         }
       }
@@ -215,9 +143,6 @@
     {
       "type": "exercise",
       "title": "After that, and why",
-      "fr": {
-        "title": "Après cela, et pourquoi"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -226,9 +151,6 @@
           "gr:cause-contrast"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى الْفُنْدُقِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
@@ -252,25 +174,7 @@
                 "correct": false
               }
             ],
-            "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ: \"the weather was hot, so we sat in the garden\". لِذَلِكَ gives the reason before it.",
-            "fr": {
-              "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ : « il faisait chaud, c'est pourquoi nous nous sommes assis dans le jardin ». لِذَلِكَ renvoie à la raison qui précède.",
-              "prompt": "Partie 2 sur 3. Pourquoi se sont-ils assis dans le jardin ?",
-              "options": [
-                {
-                  "label": "Parce qu'il faisait chaud",
-                  "correct": true
-                },
-                {
-                  "label": "Parce qu'il faisait froid",
-                  "correct": false
-                },
-                {
-                  "label": "Parce que la maison était petite",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ: \"the weather was hot, so we sat in the garden\". لِذَلِكَ gives the reason before it."
           },
           "quranic": {
             "audioText": "بَعْدَ ذَلِكَ رَجَعَ إِلَى الْبَيْتِ.",
@@ -294,25 +198,7 @@
                 "correct": false
               }
             ],
-            "explanation": "بَعْدَ ذَلِكَ رَجَعَ إِلَى الْبَيْتِ: \"after that he went back home\". بَعْدَ ذَلِكَ moves the story on.",
-            "fr": {
-              "explanation": "بَعْدَ ذَلِكَ رَجَعَ إِلَى الْبَيْتِ : « après cela, il est rentré à la maison ». بَعْدَ ذَلِكَ fait avancer le récit.",
-              "prompt": "Partie 2 sur 2. Qu'a-t-il fait après cela ?",
-              "options": [
-                {
-                  "label": "Il est rentré à la maison.",
-                  "correct": true
-                },
-                {
-                  "label": "Il est allé à l'école.",
-                  "correct": false
-                },
-                {
-                  "label": "Il est resté à la mosquée.",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "بَعْدَ ذَلِكَ رَجَعَ إِلَى الْبَيْتِ: \"after that he went back home\". بَعْدَ ذَلِكَ moves the story on."
           },
           "both": {
             "audioText": "بَعْدَ ذَلِكَ وَصَلْنَا إِلَى الْفُنْدُقِ. كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ.",
@@ -336,25 +222,7 @@
                 "correct": false
               }
             ],
-            "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ: \"the weather was hot, so we sat in the garden\". لِذَلِكَ gives the reason before it.",
-            "fr": {
-              "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ : « il faisait chaud, c'est pourquoi nous nous sommes assis dans le jardin ». لِذَلِكَ renvoie à la raison qui précède.",
-              "prompt": "Partie 2 sur 3. Pourquoi se sont-ils assis dans le jardin ?",
-              "options": [
-                {
-                  "label": "Parce qu'il faisait chaud",
-                  "correct": true
-                },
-                {
-                  "label": "Parce qu'il faisait froid",
-                  "correct": false
-                },
-                {
-                  "label": "Parce que la maison était petite",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "كَانَ الطَّقْسُ حَارًّا، لِذَلِكَ جَلَسْنَا فِي الْحَدِيقَةِ: \"the weather was hot, so we sat in the garden\". لِذَلِكَ gives the reason before it."
           }
         }
       }
@@ -362,9 +230,6 @@
     {
       "type": "exercise",
       "title": "When?",
-      "fr": {
-        "title": "Quand ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -373,9 +238,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ.",
@@ -399,25 +261,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ: \"finally we returned to the city after a week\".",
-            "fr": {
-              "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ : « enfin, nous sommes rentrés en ville au bout d'une semaine ».",
-              "prompt": "Partie 3 sur 3. Quand sont-ils rentrés en ville ?",
-              "options": [
-                {
-                  "label": "Au bout d'une semaine",
-                  "correct": true
-                },
-                {
-                  "label": "Au bout d'un jour",
-                  "correct": false
-                },
-                {
-                  "label": "Au bout d'un mois",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ: \"finally we returned to the city after a week\"."
           },
           "quranic": {
             "audioText": "سَيَبْدَأُ دَرْسُ التَّجْوِيدِ يَوْمَ الْجُمُعَةِ بَعْدَ الصَّلَاةِ.",
@@ -441,25 +285,7 @@
                 "correct": false
               }
             ],
-            "explanation": "سَيَبْدَأُ دَرْسُ التَّجْوِيدِ يَوْمَ الْجُمُعَةِ بَعْدَ الصَّلَاةِ: what (the tajwīd lesson), then when: \"on Friday, after the prayer\".",
-            "fr": {
-              "explanation": "سَيَبْدَأُ دَرْسُ التَّجْوِيدِ يَوْمَ الْجُمُعَةِ بَعْدَ الصَّلَاةِ : quoi (le cours de tajwīd), puis quand : « le vendredi, après la prière ».",
-              "prompt": "Une annonce. Quand commencera le cours de tajwīd ?",
-              "options": [
-                {
-                  "label": "Le vendredi, après la prière",
-                  "correct": true
-                },
-                {
-                  "label": "Le vendredi, avant la prière",
-                  "correct": false
-                },
-                {
-                  "label": "Le samedi, après la prière",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "سَيَبْدَأُ دَرْسُ التَّجْوِيدِ يَوْمَ الْجُمُعَةِ بَعْدَ الصَّلَاةِ: what (the tajwīd lesson), then when: \"on Friday, after the prayer\"."
           },
           "both": {
             "audioText": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ.",
@@ -483,25 +309,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ: \"finally we returned to the city after a week\".",
-            "fr": {
-              "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ : « enfin, nous sommes rentrés en ville au bout d'une semaine ».",
-              "prompt": "Partie 3 sur 3. Quand sont-ils rentrés en ville ?",
-              "options": [
-                {
-                  "label": "Au bout d'une semaine",
-                  "correct": true
-                },
-                {
-                  "label": "Au bout d'un jour",
-                  "correct": false
-                },
-                {
-                  "label": "Au bout d'un mois",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَخِيرًا رَجَعْنَا إِلَى الْمَدِينَةِ بَعْدَ أُسْبُوعٍ: \"finally we returned to the city after a week\"."
           }
         }
       }
@@ -509,9 +317,6 @@
     {
       "type": "exercise",
       "title": "An announcement",
-      "fr": {
-        "title": "Une annonce"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -520,9 +325,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
@@ -546,25 +348,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ.",
-            "fr": {
-              "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ : « l'école a annoncé hier ». Un reportage donne d'abord qui et quand ; le quoi suit أَنَّ.",
-              "prompt": "Une information. Qui l'a annoncée, et quand ?",
-              "options": [
-                {
-                  "label": "L'école, hier",
-                  "correct": true
-                },
-                {
-                  "label": "Le professeur, hier",
-                  "correct": false
-                },
-                {
-                  "label": "L'école, aujourd'hui",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ."
           },
           "quranic": {
             "audioText": "إِعْلَانٌ: حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ",
@@ -588,25 +372,7 @@
                 "correct": false
               }
             ],
-            "explanation": "حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ: \"a Qur'an memorisation circle after the ʿAṣr prayer\". You read this notice bare in the last unit; now you hear it.",
-            "fr": {
-              "explanation": "حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ : « un cercle de mémorisation du Coran après la prière du ʿAṣr ». Vous avez lu cette annonce sans voyelles dans l'unité précédente ; vous l'entendez maintenant.",
-              "prompt": "Une annonce à la mosquée. De quoi s'agit-il, et quand ?",
-              "options": [
-                {
-                  "label": "Un cercle de mémorisation du Coran, après le ʿAṣr",
-                  "correct": true
-                },
-                {
-                  "label": "Un cours de tajwīd, après le ʿAṣr",
-                  "correct": false
-                },
-                {
-                  "label": "Un cercle de mémorisation du Coran, après le Fajr",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "حَلْقَةُ تَحْفِيظِ الْقُرْآنِ بَعْدَ صَلَاةِ الْعَصْرِ: \"a Qur'an memorisation circle after the ʿAṣr prayer\". You read this notice bare in the last unit; now you hear it."
           },
           "both": {
             "audioText": "أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ الْمَعْرِضَ سَيَبْدَأُ الْأُسْبُوعَ الْقَادِمَ.",
@@ -630,25 +396,7 @@
                 "correct": false
               }
             ],
-            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ.",
-            "fr": {
-              "explanation": "أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ : « l'école a annoncé hier ». Un reportage donne d'abord qui et quand ; le quoi suit أَنَّ.",
-              "prompt": "Une information. Qui l'a annoncée, et quand ?",
-              "options": [
-                {
-                  "label": "L'école, hier",
-                  "correct": true
-                },
-                {
-                  "label": "Le professeur, hier",
-                  "correct": false
-                },
-                {
-                  "label": "L'école, aujourd'hui",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "أَعْلَنَ الْمَتْحَفُ أَمْسِ: \"the museum announced yesterday\". A report gives who and when first; what follows أَنَّ."
           }
         }
       }
@@ -656,9 +404,6 @@
     {
       "type": "exercise",
       "title": "Listen for the details",
-      "fr": {
-        "title": "Écoutez les détails"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -667,9 +412,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "نَشْرَةُ الطَّقْسِ: الطَّقْسُ الْيَوْمَ حَارٌّ فِي الْجَنُوبِ، وَدَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ.",
@@ -693,25 +435,7 @@
                 "correct": false
               }
             ],
-            "explanation": "حَارٌّ فِي الْجَنُوبِ: \"hot in the south\", and دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, \"the temperature is forty\".",
-            "fr": {
-              "explanation": "حَارٌّ فِي الْجَنُوبِ : « chaud dans le sud », et دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, « la température est de quarante degrés ».",
-              "prompt": "Un bulletin météo, partie 1 sur 2. Où fait-il chaud aujourd'hui ?",
-              "options": [
-                {
-                  "label": "Dans le sud",
-                  "correct": true
-                },
-                {
-                  "label": "Dans le nord",
-                  "correct": false
-                },
-                {
-                  "label": "En ville",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "حَارٌّ فِي الْجَنُوبِ: \"hot in the south\", and دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, \"the temperature is forty\"."
           },
           "quranic": {
             "audioText": "لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
@@ -735,25 +459,7 @@
                 "correct": false
               }
             ],
-            "explanation": "رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ, riḥlata sh-shitāʾi wa-ṣ-ṣayfi: \"the journey of winter and summer\". شِتَاء is winter, صَيْف summer.",
-            "fr": {
-              "explanation": "رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ, riḥlata sh-shitāʾi wa-ṣ-ṣayfi : « le voyage d'hiver et d'été ». شِتَاء, c'est l'hiver, صَيْف l'été.",
-              "prompt": "La sourate Quraysh (106:1–4). Quels voyages nomme-t-elle ?",
-              "options": [
-                {
-                  "label": "Les voyages d'hiver et d'été",
-                  "correct": true
-                },
-                {
-                  "label": "Les voyages du matin et du soir",
-                  "correct": false
-                },
-                {
-                  "label": "Les voyages du jour et de la nuit",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ, riḥlata sh-shitāʾi wa-ṣ-ṣayfi: \"the journey of winter and summer\". شِتَاء is winter, صَيْف summer."
           },
           "both": {
             "audioText": "نَشْرَةُ الطَّقْسِ: الطَّقْسُ الْيَوْمَ حَارٌّ فِي الْجَنُوبِ، وَدَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ.",
@@ -777,25 +483,7 @@
                 "correct": false
               }
             ],
-            "explanation": "حَارٌّ فِي الْجَنُوبِ: \"hot in the south\", and دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, \"the temperature is forty\".",
-            "fr": {
-              "explanation": "حَارٌّ فِي الْجَنُوبِ : « chaud dans le sud », et دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, « la température est de quarante degrés ».",
-              "prompt": "Un bulletin météo, partie 1 sur 2. Où fait-il chaud aujourd'hui ?",
-              "options": [
-                {
-                  "label": "Dans le sud",
-                  "correct": true
-                },
-                {
-                  "label": "Dans le nord",
-                  "correct": false
-                },
-                {
-                  "label": "En ville",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "حَارٌّ فِي الْجَنُوبِ: \"hot in the south\", and دَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ, \"the temperature is forty\"."
           }
         }
       }
@@ -803,9 +491,6 @@
     {
       "type": "exercise",
       "title": "And the rest",
-      "fr": {
-        "title": "Et la suite"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -814,9 +499,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Listen, then choose. You'll see what was said once you've answered.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez. Vous verrez ce qui a été dit une fois que vous aurez répondu."
-        },
         "variants": {
           "general": {
             "audioText": "وَفِي الشَّمَالِ الطَّقْسُ بَارِدٌ. وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
@@ -840,25 +522,7 @@
                 "correct": false
               }
             ],
-            "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ: \"and tomorrow, rain in the north\". ش is a sun letter: fī sh-shamāli, with no l heard.",
-            "fr": {
-              "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ : « et demain, de la pluie dans le nord ». ش est une lettre solaire : fī sh-shamāli, sans l entendu.",
-              "prompt": "Le bulletin météo, partie 2 sur 2. Où pleuvra-t-il demain ?",
-              "options": [
-                {
-                  "label": "Dans le nord",
-                  "correct": true
-                },
-                {
-                  "label": "Dans le sud",
-                  "correct": false
-                },
-                {
-                  "label": "Partout",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ: \"and tomorrow, rain in the north\". ش is a sun letter: fī sh-shamāli, with no l heard."
           },
           "quranic": {
             "audioText": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ ۝ الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ ۝ كَلَّا سَيَعْلَمُونَ ۝ ثُمَّ كَلَّا سَيَعْلَمُونَ",
@@ -882,25 +546,7 @@
                 "correct": false
               }
             ],
-            "explanation": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ: \"About what are they asking one another? About the great news\", الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ, \"That over which they are in disagreement\" (Sahih International). The question comes first; its answer follows.",
-            "fr": {
-              "explanation": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ : « sur quoi s'interrogent-ils ? Sur la grande nouvelle », الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ, « celle sur laquelle ils divergent ». La question vient d'abord, sa réponse suit.",
-              "prompt": "Coran 78:1–5. Sur quoi s'interrogent-ils les uns les autres ?",
-              "options": [
-                {
-                  "label": "La grande nouvelle, celle sur laquelle ils divergent",
-                  "correct": true
-                },
-                {
-                  "label": "Le grand voyage, celui sur lequel ils s'accordent",
-                  "correct": false
-                },
-                {
-                  "label": "La grande maison, celle où ils habitent",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ: \"About what are they asking one another? About the great news\", الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ, \"That over which they are in disagreement\" (Sahih International). The question comes first; its answer follows."
           },
           "both": {
             "audioText": "وَفِي الشَّمَالِ الطَّقْسُ بَارِدٌ. وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
@@ -924,25 +570,7 @@
                 "correct": false
               }
             ],
-            "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ: \"and tomorrow, rain in the north\". ش is a sun letter: fī sh-shamāli, with no l heard.",
-            "fr": {
-              "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ : « et demain, de la pluie dans le nord ». ش est une lettre solaire : fī sh-shamāli, sans l entendu.",
-              "prompt": "Le bulletin météo, partie 2 sur 2. Où pleuvra-t-il demain ?",
-              "options": [
-                {
-                  "label": "Dans le nord",
-                  "correct": true
-                },
-                {
-                  "label": "Dans le sud",
-                  "correct": false
-                },
-                {
-                  "label": "Partout",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "وَغَدًا مَطَرٌ فِي الشَّمَالِ: \"and tomorrow, rain in the north\". ش is a sun letter: fī sh-shamāli, with no l heard."
           }
         }
       }
@@ -950,9 +578,6 @@
     {
       "type": "exercise",
       "title": "Which did you hear?",
-      "fr": {
-        "title": "Qu'avez-vous entendu ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -961,9 +586,6 @@
           "gr:cause-contrast"
         ],
         "prompt": "Listen, then choose the word that fills the gap.",
-        "fr": {
-          "prompt": "Écoutez, puis choisissez le mot qui complète la phrase."
-        },
         "variants": {
           "general": {
             "audioText": "كَانَ الطَّقْسُ بَارِدًا، لَكِنْ جَلَسْنَا فِي الْحَدِيقَةِ",
@@ -987,10 +609,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَكِنْ, lākin, \"but\": \"it was cold, but we sat in the garden\". All three join the two halves; only what you heard decides: لِذَلِكَ would give a reason, ثُمَّ the next step.",
-            "fr": {
-              "explanation": "لَكِنْ, lākin, « mais » : « il faisait froid, mais nous nous sommes assis dans le jardin ». Les trois relient les deux moitiés ; seul ce que vous avez entendu tranche : لِذَلِكَ donnerait une raison, ثُمَّ l'étape suivante."
-            }
+            "explanation": "لَكِنْ, lākin, \"but\": \"it was cold, but we sat in the garden\". All three join the two halves; only what you heard decides: لِذَلِكَ would give a reason, ثُمَّ the next step."
           },
           "quranic": {
             "audioText": "صَلَّيْنَا الْعَصْرَ، ثُمَّ جَلَسْنَا فِي الْحَلْقَةِ",
@@ -1014,10 +633,7 @@
                 "correct": false
               }
             ],
-            "explanation": "ثُمَّ, thumma, \"then\": \"we prayed ʿAṣr, then we sat in the circle\". All three join the two halves; only what you heard decides.",
-            "fr": {
-              "explanation": "ثُمَّ, thumma, « puis » : « nous avons prié le ʿAṣr, puis nous nous sommes assis dans le cercle ». Les trois relient les deux moitiés ; seul ce que vous avez entendu tranche."
-            }
+            "explanation": "ثُمَّ, thumma, \"then\": \"we prayed ʿAṣr, then we sat in the circle\". All three join the two halves; only what you heard decides."
           },
           "both": {
             "audioText": "كَانَ الطَّقْسُ بَارِدًا، لَكِنْ جَلَسْنَا فِي الْحَدِيقَةِ",
@@ -1041,10 +657,7 @@
                 "correct": false
               }
             ],
-            "explanation": "لَكِنْ, lākin, \"but\": \"it was cold, but we sat in the garden\". All three join the two halves; only what you heard decides: لِذَلِكَ would give a reason, ثُمَّ the next step.",
-            "fr": {
-              "explanation": "لَكِنْ, lākin, « mais » : « il faisait froid, mais nous nous sommes assis dans le jardin ». Les trois relient les deux moitiés ; seul ce que vous avez entendu tranche : لِذَلِكَ donnerait une raison, ثُمَّ l'étape suivante."
-            }
+            "explanation": "لَكِنْ, lākin, \"but\": \"it was cold, but we sat in the garden\". All three join the two halves; only what you heard decides: لِذَلِكَ would give a reason, ثُمَّ the next step."
           }
         }
       }
@@ -1052,9 +665,6 @@
     {
       "type": "exercise",
       "title": "Hear it, then match it",
-      "fr": {
-        "title": "Écoutez, puis associez"
-      },
       "exercise": {
         "kind": "match",
         "skill": "listening",
@@ -1063,9 +673,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Tap a word to hear it, then match it to its meaning.",
-        "fr": {
-          "prompt": "Touchez un mot pour l'entendre, puis associez-le à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -1146,10 +753,6 @@
       "type": "reading-practice",
       "title": "Read along",
       "intro": "Now read what you heard. Tap 🔊 to hear each one again.",
-      "fr": {
-        "title": "Lisez en écoutant",
-        "intro": "Lisez maintenant ce que vous avez entendu. Touchez 🔊 pour réécouter chaque phrase."
-      },
       "items": [
         {
           "arabic": "فِي الصَّيْفِ سَافَرْتُ مَعَ عَائِلَتِي إِلَى الْقَرْيَةِ. أَوَّلًا ذَهَبْنَا بِالْقِطَارِ، ثُمَّ بِالْحَافِلَةِ.",
@@ -1222,9 +825,6 @@
     {
       "type": "exercise",
       "title": "The main point",
-      "fr": {
-        "title": "L'essentiel"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "listen-choose-meaning",
@@ -1233,9 +833,6 @@
           "gr:listening-main-points"
         ],
         "prompt": "Listen to it whole, then choose its main point.",
-        "fr": {
-          "prompt": "Écoutez-le en entier, puis choisissez l'essentiel."
-        },
         "variants": {
           "general": {
             "audioText": "نَشْرَةُ الطَّقْسِ: الطَّقْسُ الْيَوْمَ حَارٌّ فِي الْجَنُوبِ، وَدَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ. وَفِي الشَّمَالِ الطَّقْسُ بَارِدٌ. وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
@@ -1259,25 +856,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Place by place, then tomorrow: حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
-            "fr": {
-              "explanation": "Lieu par lieu, puis demain : حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
-              "prompt": "Le bulletin météo en entier. Quel en est l'essentiel ?",
-              "options": [
-                {
-                  "label": "Chaud dans le sud aujourd'hui, froid dans le nord, et de la pluie dans le nord demain",
-                  "correct": true
-                },
-                {
-                  "label": "Froid dans le sud aujourd'hui, chaud dans le nord, et de la pluie dans le sud demain",
-                  "correct": false
-                },
-                {
-                  "label": "Chaud partout aujourd'hui, et de la pluie partout demain",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Place by place, then tomorrow: حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ."
           },
           "quranic": {
             "audioText": "لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
@@ -1301,25 +880,7 @@
                 "correct": false
               }
             ],
-            "explanation": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ: \"Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear\" (Sahih International).",
-            "fr": {
-              "explanation": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ : « qui les a nourris quand ils avaient faim et les a mis à l'abri de la peur ».",
-              "prompt": "La sourate Quraysh (106:1–4). Que dit-elle qu'ils ont reçu ?",
-              "options": [
-                {
-                  "label": "De la nourriture quand ils avaient faim, et la sécurité contre la peur",
-                  "correct": true
-                },
-                {
-                  "label": "De la pluie en hiver, et de l'ombre en été",
-                  "correct": false
-                },
-                {
-                  "label": "Une maison, et un voyage",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ: \"Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear\" (Sahih International)."
           },
           "both": {
             "audioText": "نَشْرَةُ الطَّقْسِ: الطَّقْسُ الْيَوْمَ حَارٌّ فِي الْجَنُوبِ، وَدَرَجَةُ الْحَرَارَةِ أَرْبَعُونَ. وَفِي الشَّمَالِ الطَّقْسُ بَارِدٌ. وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
@@ -1343,25 +904,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Place by place, then tomorrow: حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
-            "fr": {
-              "explanation": "Lieu par lieu, puis demain : حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ.",
-              "prompt": "Le bulletin météo en entier. Quel en est l'essentiel ?",
-              "options": [
-                {
-                  "label": "Chaud dans le sud aujourd'hui, froid dans le nord, et de la pluie dans le nord demain",
-                  "correct": true
-                },
-                {
-                  "label": "Froid dans le sud aujourd'hui, chaud dans le nord, et de la pluie dans le sud demain",
-                  "correct": false
-                },
-                {
-                  "label": "Chaud partout aujourd'hui, et de la pluie partout demain",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "Place by place, then tomorrow: حَارٌّ فِي الْجَنُوبِ, بَارِدٌ فِي الشَّمَالِ, وَغَدًا مَطَرٌ فِي الشَّمَالِ."
           }
         }
       }
@@ -1369,9 +912,6 @@
     {
       "type": "exercise",
       "title": "Hear it, then build it",
-      "fr": {
-        "title": "Écoutez, puis construisez"
-      },
       "exercise": {
         "kind": "build",
         "dictation": true,
@@ -1384,10 +924,6 @@
         ],
         "prompt": "Listen, then put the words in the order you heard them.",
         "hint": "Listen for the word that joins the two halves.",
-        "fr": {
-          "prompt": "Écoutez, puis mettez les mots dans l'ordre où vous les avez entendus.",
-          "hint": "Écoutez le mot qui relie les deux moitiés."
-        },
         "variants": {
           "general": {
             "target": [
@@ -1454,33 +990,11 @@
       ],
       "explanation": "A report puts its facts first: أَعْلَنَ الْمَتْحَفُ أَمْسِ أَنَّ…, who, then when, then what. Catch the first sentence, and you have most of it.",
       "_objectId": "gr:listening-main-points",
-      "_skill": "listening",
-      "fr": {
-        "title": "Où sont les faits",
-        "prompt": "Dans un reportage, quand entend-on d'ordinaire qui, quoi, où et quand ?",
-        "options": [
-          {
-            "label": "Tôt, souvent dès la première phrase",
-            "correct": true
-          },
-          {
-            "label": "Seulement tout à la fin",
-            "correct": false
-          },
-          {
-            "label": "Jamais : il faut les deviner",
-            "correct": false
-          }
-        ],
-        "explanation": "Un reportage commence par les faits : أَعْلَنَتِ الْمَدْرَسَةُ أَمْسِ أَنَّ…, qui, puis quand, puis quoi. Saisissez la première phrase, et vous avez l'essentiel."
-      }
+      "_skill": "listening"
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "audioText": "أَوَّلًا قَرَأْتُ الرِّسَالَةَ، ثُمَّ كَتَبْتُ الْجَوَابَ",
@@ -1503,25 +1017,7 @@
           ],
           "explanation": "أَوَّلًا قَرَأْتُ الرِّسَالَةَ: \"first I read the message\", ثُمَّ كَتَبْتُ الْجَوَابَ, \"then I wrote the answer\".",
           "_objectId": "lex:exp-16",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Qu'a fait la personne qui parle d'abord ?",
-            "explanation": "أَوَّلًا قَرَأْتُ الدَّرْسَ : « d'abord j'ai lu la leçon », ثُمَّ كَتَبْتُ الْجَوَابَ, « puis j'ai écrit la réponse ».",
-            "options": [
-              {
-                "label": "Elle a lu la leçon",
-                "correct": true
-              },
-              {
-                "label": "Elle a écrit la réponse",
-                "correct": false
-              },
-              {
-                "label": "Elle a posé une question",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "كُنْتُ مَرِيضًا، لِذَلِكَ مَا ذَهَبْتُ إِلَى الْعَمَلِ",
@@ -1544,25 +1040,7 @@
           ],
           "explanation": "كُنْتُ مَرِيضًا، لِذَلِكَ…: \"I was ill, so…\", then مَا ذَهَبْتُ, \"I didn't go\". لِذَلِكَ points back to the reason.",
           "_objectId": "gr:cause-contrast",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Pourquoi la personne qui parle n'est-elle pas allée au travail ?",
-            "explanation": "كُنْتُ مَرِيضًا، لِذَلِكَ… : « j'étais malade, c'est pourquoi… », puis مَا ذَهَبْتُ, « je ne suis pas allé ». لِذَلِكَ renvoie à la raison.",
-            "options": [
-              {
-                "label": "Parce qu'elle était malade",
-                "correct": true
-              },
-              {
-                "label": "Parce que c'était vendredi",
-                "correct": false
-              },
-              {
-                "label": "Parce qu'il faisait froid",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         },
         {
           "audioText": "مَتَى يَبْدَأُ الْمِهْرَجَانُ؟ — يَبْدَأُ يَوْمَ السَّبْتِ.",
@@ -1585,25 +1063,7 @@
           ],
           "explanation": "مَتَى asks for a time, and the answer gives one: يَوْمَ السَّبْتِ, \"on Saturday\".",
           "_objectId": "lex:prt-21",
-          "_skill": "listening",
-          "fr": {
-            "prompt": "Un élève interroge un professeur. Que veut savoir l'élève ?",
-            "explanation": "مَتَى demande un moment, et la réponse en donne un : يَوْمَ السَّبْتِ, « samedi ».",
-            "options": [
-              {
-                "label": "Quand commence l'examen",
-                "correct": true
-              },
-              {
-                "label": "Où a lieu l'examen",
-                "correct": false
-              },
-              {
-                "label": "S'il y a un examen",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "listening"
         }
       ]
     },
@@ -1611,12 +1071,7 @@
       "type": "complete",
       "title": "You followed the story and the report",
       "message": "First, then, after that, finally; so and but; who, what, where and when: you caught the main points, part by part. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous avez suivi le récit et le reportage",
-        "message": "D'abord, puis, après cela, enfin ; c'est pourquoi et mais ; qui, quoi, où et quand : vous avez saisi l'essentiel, partie par partie. Ensuite : le test d'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }
