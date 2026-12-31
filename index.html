@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn Arabic — Vocabulary Trainer</title>
-<meta name="description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes.">
+<title data-i18n="app.title">Learn Arabic — Vocabulary Trainer</title>
+<meta name="description" data-i18n-attr="content:app.description" content="Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes.">
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f6b5c">
@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Learn Arabic">
+<meta name="apple-mobile-web-app-title" data-i18n-attr="content:app.shortName" content="Learn Arabic">
 
 <style>
     /* Self-hosted fonts (chore_self_host_fonts_scope.md). Google Fonts' own
@@ -1823,97 +1823,97 @@
 
     <header>
         <div class="title-block">
-            <h1>Learn Arabic</h1>
+            <h1 data-i18n="app.name">Learn Arabic</h1>
             <p class="ar-brand" lang="ar" dir="rtl">تَعَلَّمِ الْعَرَبِيَّةَ</p>
-            <p class="tagline">Learn to read, write, understand and speak Arabic</p>
+            <p class="tagline" data-i18n="header.tagline">Learn to read, write, understand and speak Arabic</p>
             <p class="tagline ar-tagline" lang="ar" dir="rtl">تَعَلَّمْ قِرَاءَةَ الْعَرَبِيَّةِ وَكِتَابَتَهَا وَفَهْمَهَا وَالتَّحَدُّثَ بِهَا</p>
         </div>
         <div class="header-controls">
-            <button class="icon-btn" id="searchToggle" onclick="openSearch()" aria-label="Search lessons, words and grammar" title="Search (press /)">🔍</button>
-            <button class="icon-btn" id="settingsToggle" onclick="openSettings()" aria-label="Settings" title="Settings">⚙️</button>
-            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+            <button class="icon-btn" id="searchToggle" onclick="openSearch()" data-i18n-attr="aria-label:header.search.label;title:header.search.title" aria-label="Search lessons, words and grammar" title="Search (press /)">🔍</button>
+            <button class="icon-btn" id="settingsToggle" onclick="openSettings()" data-i18n-attr="aria-label:header.settings;title:header.settings" aria-label="Settings" title="Settings">⚙️</button>
+            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" data-i18n-attr="aria-label:header.theme;title:header.theme" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
         </div>
     </header>
 
-    <nav class="main-nav" id="mainNav" aria-label="Primary">
-        <button class="nav-btn" data-view="home" aria-label="Home">🏠<span>Home</span></button>
-        <button class="nav-btn" data-view="learn" aria-label="Learn">📚<span>Learn</span></button>
-        <button class="nav-btn" data-view="alphabet" aria-label="Alphabet">🔤<span>Alphabet</span></button>
-        <button class="nav-btn" data-view="vocabulary" aria-label="Vocabulary">📖<span>Vocabulary</span></button>
-        <button class="nav-btn" data-view="practice" aria-label="Practice">🎯<span>Practice</span></button>
-        <button class="nav-btn" data-view="progress" aria-label="Progress">📈<span>Progress</span></button>
+    <nav class="main-nav" id="mainNav" data-i18n-attr="aria-label:nav.label" aria-label="Primary">
+        <button class="nav-btn" data-view="home" data-i18n-attr="aria-label:nav.home" aria-label="Home">🏠<span data-i18n="nav.home">Home</span></button>
+        <button class="nav-btn" data-view="learn" data-i18n-attr="aria-label:nav.learn" aria-label="Learn">📚<span data-i18n="nav.learn">Learn</span></button>
+        <button class="nav-btn" data-view="alphabet" data-i18n-attr="aria-label:nav.alphabet" aria-label="Alphabet">🔤<span data-i18n="nav.alphabet">Alphabet</span></button>
+        <button class="nav-btn" data-view="vocabulary" data-i18n-attr="aria-label:nav.vocabulary" aria-label="Vocabulary">📖<span data-i18n="nav.vocabulary">Vocabulary</span></button>
+        <button class="nav-btn" data-view="practice" data-i18n-attr="aria-label:nav.practice" aria-label="Practice">🎯<span data-i18n="nav.practice">Practice</span></button>
+        <button class="nav-btn" data-view="progress" data-i18n-attr="aria-label:nav.progress" aria-label="Progress">📈<span data-i18n="nav.progress">Progress</span></button>
     </nav>
 
     <!-- ================= HOME / DASHBOARD ================= -->
     <section id="view-home" class="view">
         <div class="hero-card">
-            <h2>Welcome back 👋</h2>
-            <p class="hero-sub">Pick up where you left off, or explore a new part of the course.</p>
-            <button class="pill show-btn" onclick="goToVocabulary('flash')">Continue Learning →</button>
+            <h2 data-i18n="home.welcome">Welcome back 👋</h2>
+            <p class="hero-sub" data-i18n="home.welcomeSub">Pick up where you left off, or explore a new part of the course.</p>
+            <button class="pill show-btn" onclick="goToVocabulary('flash')" data-i18n="home.continue">Continue Learning →</button>
         </div>
 
         <div class="learn-placement" id="homePlacementPrompt" hidden>
-            <p>Already know some Arabic? Take a quick placement check so lessons start at the right level.</p>
-            <button class="pill placement-cta" onclick="startPlacement()">Take a placement check</button>
+            <p data-i18n="home.placement.text">Already know some Arabic? Take a quick placement check so lessons start at the right level.</p>
+            <button class="pill placement-cta" onclick="startPlacement()" data-i18n="home.placement.cta">Take a placement check</button>
         </div>
 
         <div class="stat-grid">
             <div class="stat-card">
                 <span class="stat-value" id="homeStreak">0</span>
-                <span class="stat-label">🔥 Day streak</span>
+                <span class="stat-label" data-i18n="home.stat.streak">🔥 Day streak</span>
             </div>
             <div class="stat-card">
                 <span class="stat-value"><span id="homeMastered">0</span>/<span id="homeMasteredTotal">0</span></span>
-                <span class="stat-label">Words mastered</span>
+                <span class="stat-label" data-i18n="home.stat.mastered">Words mastered</span>
             </div>
             <div class="stat-card">
                 <span class="stat-value"><span id="homeLessons">0</span>/<span id="homeLessonsTotal">0</span></span>
-                <span class="stat-label">Lessons completed</span>
+                <span class="stat-label" data-i18n="home.stat.lessons">Lessons completed</span>
             </div>
         </div>
 
         <div class="goal-card">
             <div class="goal-head">
-                <span>Daily goal</span>
-                <span id="homeGoalText">0 / 10 reviewed today</span>
+                <span data-i18n="home.dailyGoal">Daily goal</span>
+                <span id="homeGoalText" data-i18n-skip="script">0 / 10 reviewed today</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" id="homeGoalFill"></div></div>
         </div>
 
         <div class="quick-links">
-            <button class="quick-link" onclick="setView('alphabet')">🔤<span>Alphabet</span></button>
-            <button class="quick-link" onclick="setView('vocabulary')">📖<span>Vocabulary</span></button>
-            <button class="quick-link" onclick="goToVocabulary('flash')">📇<span>Flashcards</span></button>
-            <button class="quick-link" onclick="goToVocabulary('quiz')">🧠<span>Quiz</span></button>
-            <button class="quick-link" onclick="window.location.href='mailto:djkm37594@gmail.com?subject=Learn%20Arabic%20feedback'">💬<span>Feedback</span></button>
+            <button class="quick-link" onclick="setView('alphabet')">🔤<span data-i18n="home.link.alphabet">Alphabet</span></button>
+            <button class="quick-link" onclick="setView('vocabulary')">📖<span data-i18n="home.link.vocabulary">Vocabulary</span></button>
+            <button class="quick-link" onclick="goToVocabulary('flash')">📇<span data-i18n="home.link.flashcards">Flashcards</span></button>
+            <button class="quick-link" onclick="goToVocabulary('quiz')">🧠<span data-i18n="home.link.quiz">Quiz</span></button>
+            <button class="quick-link" onclick="window.location.href='mailto:djkm37594@gmail.com?subject=Learn%20Arabic%20feedback'">💬<span data-i18n="home.link.feedback">Feedback</span></button>
         </div>
     </section>
 
     <!-- ================= LEARN ================= -->
     <section id="view-learn" class="view" hidden>
-        <h2 class="view-title">Learn</h2>
-        <p class="view-sub">A structured path from your first letter to fluent conversation.</p>
+        <h2 class="view-title" data-i18n="learn.title">Learn</h2>
+        <p class="view-sub" data-i18n="learn.sub">A structured path from your first letter to fluent conversation.</p>
         <div id="levelGrid"></div><!-- placement banner, then its own .level-grid of cards (renderLearn) -->
         <div id="unitList"></div>
     </section>
 
     <!-- ================= ALPHABET ================= -->
     <section id="view-alphabet" class="view" hidden>
-        <h2 class="view-title">The Arabic Alphabet</h2>
-        <p class="view-sub">28 letters. Tap a letter to see its forms and hear it spoken.</p>
+        <h2 class="view-title" data-i18n="alphabet.title">The Arabic Alphabet</h2>
+        <p class="view-sub" data-i18n="alphabet.sub">28 letters. Tap a letter to see its forms and hear it spoken.</p>
         <details class="overview-toggle">
-            <summary>🗣️ Where each sound is made — an overview</summary>
+            <summary data-i18n="alphabet.overview.summary">🗣️ Where each sound is made — an overview</summary>
             <div class="overview-body">
-                <p class="overview-sub">A map, not a lesson: nine real places of articulation. Tap a letter below to jump to its own diagram. الف isn't on the wall at all — that's the point.</p>
+                <p class="overview-sub" data-i18n="alphabet.overview.sub">A map, not a lesson: nine real places of articulation. Tap a letter below to jump to its own diagram. الف isn't on the wall at all — that's the point.</p>
                 <div class="overview-frame" id="articulationOverviewFrame"></div>
                 <div class="articulation-zone-list" id="articulationZoneList"></div>
             </div>
         </details>
         <div class="alphabet-grid" id="alphabetGrid"></div>
         <div class="letter-modal-overlay" id="letterModalOverlay" hidden>
-            <div class="letter-modal" id="letterModalDialog" role="dialog" aria-modal="true" aria-label="Letter detail" tabindex="-1">
+            <div class="letter-modal" id="letterModalDialog" role="dialog" aria-modal="true" data-i18n-attr="aria-label:alphabet.modal.label" aria-label="Letter detail" tabindex="-1">
                 <div class="letter-modal-close-row">
-                    <button type="button" class="pill next-btn letter-modal-close" id="letterModalClose" aria-label="Close letter detail">✕ Close</button>
+                    <button type="button" class="pill next-btn letter-modal-close" id="letterModalClose" data-i18n="alphabet.modal.close" data-i18n-attr="aria-label:alphabet.modal.closeLabel" aria-label="Close letter detail">✕ Close</button>
                 </div>
                 <div class="letter-detail" id="letterDetail"></div>
             </div>
@@ -1922,82 +1922,82 @@
 
     <!-- ================= VOCABULARY (existing flashcard/quiz engine) ================= -->
     <section id="view-vocabulary" class="view" hidden>
-        <h2 class="view-title">Vocabulary</h2>
+        <h2 class="view-title" data-i18n="vocab.title">Vocabulary</h2>
 
-        <div class="mode-switch" role="tablist" aria-label="Study mode">
-            <button id="tabFlash" class="active" role="tab" aria-selected="true" onclick="setMode('flash')">📇 Flashcards</button>
-            <button id="tabQuiz" role="tab" aria-selected="false" onclick="setMode('quiz')">🧠 Quiz</button>
-            <button id="tabWordBank" role="tab" aria-selected="false" onclick="setMode('wordbank')">📚 Word Bank</button>
+        <div class="mode-switch" role="tablist" data-i18n-attr="aria-label:vocab.modes.label" aria-label="Study mode">
+            <button id="tabFlash" class="active" role="tab" aria-selected="true" onclick="setMode('flash')" data-i18n="vocab.mode.flash">📇 Flashcards</button>
+            <button id="tabQuiz" role="tab" aria-selected="false" onclick="setMode('quiz')" data-i18n="vocab.mode.quiz">🧠 Quiz</button>
+            <button id="tabWordBank" role="tab" aria-selected="false" onclick="setMode('wordbank')" data-i18n="vocab.mode.wordbank">📚 Word Bank</button>
         </div>
 
-        <div class="chip-row" id="chipRow" aria-label="Filter by category"></div>
+        <div class="chip-row" id="chipRow" data-i18n-attr="aria-label:vocab.chips.label" aria-label="Filter by category"></div>
 
         <!-- ================= FLASHCARD MODE ================= -->
         <section id="flashView">
 
             <div class="stats">
-                <span id="cardNumber">Card 1 of 20</span>
-                <span id="masteredCount"><strong>0</strong> mastered · 🔥 <strong id="streakNum">0</strong> day streak</span>
+                <span id="cardNumber" data-i18n-skip="script">Card 1 of 20</span>
+                <span id="masteredCount" data-i18n-skip="script"><strong>0</strong> mastered · 🔥 <strong id="streakNum">0</strong> day streak</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
             <div class="card" id="card">
                 <div class="card-top">
-                    <span class="label">Arabic word</span>
-                    <span class="cat-tag" id="catTag">Category</span>
+                    <span class="label" data-i18n="flash.label.arabic">Arabic word</span>
+                    <span class="cat-tag" id="catTag" data-i18n-skip="script">Category</span>
                 </div>
 
                 <div class="arabic-row">
                     <span class="arabic" id="arabicWord" lang="ar" dir="rtl">كِتَاب</span>
-                    <button class="speak-btn" id="speakBtn" onclick="speakCurrent()" aria-label="Hear pronunciation" title="Hear pronunciation">🔊</button>
+                    <button class="speak-btn" id="speakBtn" onclick="speakCurrent()" data-i18n-attr="aria-label:flash.speak;title:flash.speak" aria-label="Hear pronunciation" title="Hear pronunciation">🔊</button>
                 </div>
-                <p class="translit" id="translit">kitāb</p>
-                <p class="voice-warning">⚠️ No Arabic voice found on this device — pronunciation may sound approximate.</p>
+                <p class="translit" id="translit" data-i18n-skip="translit">kitāb</p>
+                <p class="voice-warning" data-i18n="flash.voiceWarning">⚠️ No Arabic voice found on this device — pronunciation may sound approximate.</p>
 
                 <div class="answer hidden" id="answer">
-                    <p><strong>English</strong> <span id="englishWord">book</span></p>
-                    <div class="note" id="noteWrap" style="display:none;"><b>Note —</b> <span id="noteText"></span></div>
+                    <p><strong data-i18n="flash.answer.english">English</strong> <span id="englishWord" data-i18n-skip="script">book</span></p>
+                    <div class="note" id="noteWrap" style="display:none;"><b data-i18n="flash.answer.note">Note —</b> <span id="noteText"></span></div>
                 </div>
 
                 <div class="buttons">
-                    <button class="pill show-btn" id="showButton" onclick="showAnswer()">Show Answer</button>
-                    <button class="pill next-btn" onclick="nextCard()">Next Card →</button>
-                    <button class="pill shuffle-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+                    <button class="pill show-btn" id="showButton" onclick="showAnswer()" data-i18n-skip="script">Show Answer</button>
+                    <button class="pill next-btn" onclick="nextCard()" data-i18n="flash.next">Next Card →</button>
+                    <button class="pill shuffle-btn" onclick="shuffleCards()" data-i18n="flash.shuffle">🔀 Shuffle</button>
                 </div>
 
                 <div class="review-row" id="reviewRow" style="display:none;">
-                    <button class="pill review-btn" onclick="markCard(false)">Still learning</button>
-                    <button class="pill know-btn" onclick="markCard(true)">I know this ✓</button>
+                    <button class="pill review-btn" onclick="markCard(false)" data-i18n="flash.stillLearning">Still learning</button>
+                    <button class="pill know-btn" onclick="markCard(true)" data-i18n="flash.know">I know this ✓</button>
                 </div>
             </div>
 
-            <p class="tip">Tip: <b>Space</b> shows the answer · <b>→</b> next card · <b>🔊</b> hear it spoken aloud</p>
+            <p class="tip" data-i18n-html="flash.tip">Tip: <b>Space</b> shows the answer · <b>→</b> next card · <b>🔊</b> hear it spoken aloud</p>
         </section>
 
         <!-- ================= QUIZ MODE ================= -->
         <section id="quizView" style="display:none;">
             <div class="quiz-card">
                 <div class="quiz-score">
-                    <span>Score <strong id="quizScore">0 / 0</strong></span>
-                    <span>Best streak <strong id="quizStreak">0</strong></span>
+                    <span data-i18n="quiz.score">Score <strong id="quizScore">0 / 0</strong></span>
+                    <span data-i18n="quiz.bestStreak">Best streak <strong id="quizStreak">0</strong></span>
                 </div>
 
                 <div class="quiz-question">
-                    <span class="cat-tag" id="quizCatTag">Category</span>
+                    <span class="cat-tag" id="quizCatTag" data-i18n-skip="script">Category</span>
                     <div class="quiz-arabic" id="quizArabic" lang="ar" dir="rtl">بَيْت</div>
-                    <p class="translit" id="quizTranslit">bayt</p>
+                    <p class="translit" id="quizTranslit" data-i18n-skip="translit">bayt</p>
                 </div>
-                <p class="quiz-prompt">What does this word mean in <span id="quizLangLabel">English</span>?</p>
+                <p class="quiz-prompt" data-i18n-html="quiz.prompt">What does this word mean in <span id="quizLangLabel">English</span>?</p>
 
                 <div class="quiz-options" id="quizOptions"></div>
                 <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-                <button class="pill show-btn" id="quizNextBtn" onclick="nextQuizQuestion()">Next Question →</button>
+                <button class="pill show-btn" id="quizNextBtn" onclick="nextQuizQuestion()" data-i18n="quiz.next">Next Question →</button>
             </div>
         </section>
 
         <!-- ================= WORD BANK MODE (structured vocabulary browser — Milestone 5) ================= -->
         <section id="wordBankView" style="display:none;">
-            <div class="chip-row" id="wordBankChipRow" aria-label="Filter vocabulary by category"></div>
+            <div class="chip-row" id="wordBankChipRow" data-i18n-attr="aria-label:wordbank.chips.label" aria-label="Filter vocabulary by category"></div>
             <p class="word-bank-count" id="wordBankCount"></p>
             <div class="word-bank-grid" id="wordBankGrid"></div>
             <div class="word-bank-detail" id="wordBankDetail"></div>
@@ -2006,134 +2006,134 @@
 
     <!-- ================= PRACTICE ================= -->
     <section id="view-practice" class="view" hidden>
-        <h2 class="view-title">Practice</h2>
-        <p class="view-sub">Sharpen specific skills.</p>
+        <h2 class="view-title" data-i18n="practice.title">Practice</h2>
+        <p class="view-sub" data-i18n="practice.sub">Sharpen specific skills.</p>
         <div class="review-callout" id="reviewCard" hidden>
-            <h3>Time to review</h3>
-            <p id="reviewCardSummary">You have items ready to review.</p>
+            <h3 data-i18n="practice.review.title">Time to review</h3>
+            <p id="reviewCardSummary" data-i18n-skip="script">You have items ready to review.</p>
             <div class="review-queue-btns" id="reviewQueueBtns"></div>
         </div>
         <div class="practice-grid">
             <div class="practice-card">
                 <span class="practice-icon">📇</span>
-                <h3>Flashcards</h3>
-                <p>Review vocabulary at your own pace.</p>
-                <button class="pill show-btn" onclick="goToVocabulary('flash')">Open Flashcards</button>
+                <h3 data-i18n="practice.flashcards.title">Flashcards</h3>
+                <p data-i18n="practice.flashcards.desc">Review vocabulary at your own pace.</p>
+                <button class="pill show-btn" onclick="goToVocabulary('flash')" data-i18n="practice.flashcards.cta">Open Flashcards</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">🧠</span>
-                <h3>Quiz</h3>
-                <p>Test yourself with multiple choice questions.</p>
-                <button class="pill show-btn" onclick="goToVocabulary('quiz')">Open Quiz</button>
+                <h3 data-i18n="practice.quiz.title">Quiz</h3>
+                <p data-i18n="practice.quiz.desc">Test yourself with multiple choice questions.</p>
+                <button class="pill show-btn" onclick="goToVocabulary('quiz')" data-i18n="practice.quiz.cta">Open Quiz</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">✍️</span>
-                <h3>Writing Practice</h3>
-                <p>Trace all 28 Arabic letters with your mouse or finger.</p>
-                <button class="pill show-btn" onclick="startLesson('alphabet-writing-1','practice')">Start Tracing</button>
+                <h3 data-i18n="practice.writing.title">Writing Practice</h3>
+                <p data-i18n="practice.writing.desc">Trace all 28 Arabic letters with your mouse or finger.</p>
+                <button class="pill show-btn" onclick="startLesson('alphabet-writing-1','practice')" data-i18n="practice.writing.cta">Start Tracing</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">📖</span>
-                <h3>Reading Practice</h3>
-                <p>Read letters, syllables, familiar words, and short phrases.</p>
-                <button class="pill show-btn" onclick="startLesson('reading-foundations','practice')">Start Reading</button>
+                <h3 data-i18n="practice.reading.title">Reading Practice</h3>
+                <p data-i18n="practice.reading.desc">Read letters, syllables, familiar words, and short phrases.</p>
+                <button class="pill show-btn" onclick="startLesson('reading-foundations','practice')" data-i18n="practice.reading.cta">Start Reading</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">🎧</span>
-                <h3>Listening Practice</h3>
-                <p>Train your ear with short audio exercises.</p>
-                <button class="pill show-btn" onclick="startLesson('listening-foundations','practice')">Start Listening</button>
+                <h3 data-i18n="practice.listening.title">Listening Practice</h3>
+                <p data-i18n="practice.listening.desc">Train your ear with short audio exercises.</p>
+                <button class="pill show-btn" onclick="startLesson('listening-foundations','practice')" data-i18n="practice.listening.cta">Start Listening</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">🗣️</span>
-                <h3>Pronunciation Practice</h3>
-                <p>Listen, repeat, and record yourself speaking Arabic.</p>
-                <button class="pill show-btn" onclick="startLesson('pronunciation-foundations','practice')">Start Speaking</button>
+                <h3 data-i18n="practice.pronunciation.title">Pronunciation Practice</h3>
+                <p data-i18n="practice.pronunciation.desc">Listen, repeat, and record yourself speaking Arabic.</p>
+                <button class="pill show-btn" onclick="startLesson('pronunciation-foundations','practice')" data-i18n="practice.pronunciation.cta">Start Speaking</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">🧩</span>
-                <h3>Syllables: CVV, CVC &amp; Doubling</h3>
-                <p>Long vowels, closed syllables, and doubled consonants.</p>
-                <button class="pill show-btn" onclick="startLesson('syllables-intro','practice')">Start Syllables</button>
+                <h3 data-i18n="practice.syllables.title">Syllables: CVV, CVC &amp; Doubling</h3>
+                <p data-i18n="practice.syllables.desc">Long vowels, closed syllables, and doubled consonants.</p>
+                <button class="pill show-btn" onclick="startLesson('syllables-intro','practice')" data-i18n="practice.syllables.cta">Start Syllables</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">📜</span>
-                <h3>Reading Real Sentences</h3>
-                <p>Decode, listen to, and read short fully-vowelled sentences.</p>
-                <button class="pill show-btn" onclick="startLesson('sentence-reading','practice')">Start Reading Sentences</button>
+                <h3 data-i18n="practice.sentences.title">Reading Real Sentences</h3>
+                <p data-i18n="practice.sentences.desc">Decode, listen to, and read short fully-vowelled sentences.</p>
+                <button class="pill show-btn" onclick="startLesson('sentence-reading','practice')" data-i18n="practice.sentences.cta">Start Reading Sentences</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">🕊️</span>
-                <h3>Reading Without Full Vowelling</h3>
-                <p>Read the same sentences with fewer marks — how real Arabic text looks.</p>
-                <button class="pill show-btn" onclick="startLesson('unvowelled-reading','practice')">Start Unvowelled Reading</button>
+                <h3 data-i18n="practice.unvowelled.title">Reading Without Full Vowelling</h3>
+                <p data-i18n="practice.unvowelled.desc">Read the same sentences with fewer marks — how real Arabic text looks.</p>
+                <button class="pill show-btn" onclick="startLesson('unvowelled-reading','practice')" data-i18n="practice.unvowelled.cta">Start Unvowelled Reading</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">📐</span>
-                <h3>Grammar for Reading</h3>
-                <p>Gender agreement, present-tense verbs, and sun/moon letters.</p>
-                <button class="pill show-btn" onclick="startLesson('grammar-intro','practice')">Start Grammar</button>
+                <h3 data-i18n="practice.grammar.title">Grammar for Reading</h3>
+                <p data-i18n="practice.grammar.desc">Gender agreement, present-tense verbs, and sun/moon letters.</p>
+                <button class="pill show-btn" onclick="startLesson('grammar-intro','practice')" data-i18n="practice.grammar.cta">Start Grammar</button>
             </div>
             <div class="practice-card">
                 <span class="practice-icon">➡️</span>
-                <h3>Stroke-Order Writing</h3>
-                <p>Watch, trace, then write each letter from memory with correct stroke direction.</p>
-                <button class="pill show-btn" onclick="startLesson('stroke-order-writing','practice')">Start Stroke Order</button>
+                <h3 data-i18n="practice.strokeOrder.title">Stroke-Order Writing</h3>
+                <p data-i18n="practice.strokeOrder.desc">Watch, trace, then write each letter from memory with correct stroke direction.</p>
+                <button class="pill show-btn" onclick="startLesson('stroke-order-writing','practice')" data-i18n="practice.strokeOrder.cta">Start Stroke Order</button>
             </div>
         </div>
     </section>
 
     <!-- ================= PROGRESS ================= -->
     <section id="view-progress" class="view" hidden>
-        <h2 class="view-title">Your Progress</h2>
+        <h2 class="view-title" data-i18n="progress.title">Your Progress</h2>
         <div class="stat-grid">
-            <div class="stat-card"><span class="stat-value" id="progMastered">0/0</span><span class="stat-label">Words mastered</span></div>
-            <div class="stat-card"><span class="stat-value" id="progStreak">0</span><span class="stat-label">🔥 Current streak</span></div>
-            <div class="stat-card"><span class="stat-value" id="progQuizBest">0</span><span class="stat-label">Best quiz streak</span></div>
-            <div class="stat-card"><span class="stat-value" id="progLessons">0/0</span><span class="stat-label">Lessons completed</span></div>
+            <div class="stat-card"><span class="stat-value" id="progMastered">0/0</span><span class="stat-label" data-i18n="progress.stat.mastered">Words mastered</span></div>
+            <div class="stat-card"><span class="stat-value" id="progStreak">0</span><span class="stat-label" data-i18n="progress.stat.streak">🔥 Current streak</span></div>
+            <div class="stat-card"><span class="stat-value" id="progQuizBest">0</span><span class="stat-label" data-i18n="progress.stat.quizBest">Best quiz streak</span></div>
+            <div class="stat-card"><span class="stat-value" id="progLessons">0/0</span><span class="stat-label" data-i18n="progress.stat.lessons">Lessons completed</span></div>
         </div>
         <div class="goal-card">
-            <div class="goal-head"><span>Daily goal</span><span id="progGoalText">0 / 10 reviewed today</span></div>
+            <div class="goal-head"><span data-i18n="progress.dailyGoal">Daily goal</span><span id="progGoalText" data-i18n-skip="script">0 / 10 reviewed today</span></div>
             <div class="progress-bar"><div class="progress-fill" id="progGoalFill"></div></div>
         </div>
         <div class="panel-block">
-            <h3>Your skills</h3>
+            <h3 data-i18n="progress.skills.title">Your skills</h3>
             <p id="progSkillsHeadline" class="last-studied"></p>
             <div id="progSkillsBreakdown" class="cat-progress-list"></div>
         </div>
         <div class="panel-block">
-            <h3>📊 Your insights</h3>
+            <h3 data-i18n="progress.insights.title">📊 Your insights</h3>
             <p id="progInsightsHeadline" class="last-studied"></p>
             <div id="progInsightsBody"></div>
-            <button class="pill show-btn" id="progExportBtn" onclick="exportLearnerDataAsJson()" style="margin-top: 10px;">⬇️ Export your data as JSON</button>
+            <button class="pill show-btn" id="progExportBtn" onclick="exportLearnerDataAsJson()" style="margin-top: 10px;" data-i18n="progress.export">⬇️ Export your data as JSON</button>
         </div>
         <div class="panel-block">
-            <h3>Mastery by category</h3>
+            <h3 data-i18n="progress.categories.title">Mastery by category</h3>
             <div id="progCategoryBreakdown" class="cat-progress-list"></div>
         </div>
         <div class="panel-block">
-            <h3>Practice activities</h3>
+            <h3 data-i18n="progress.practice.title">Practice activities</h3>
             <div id="progPracticeBreakdown" class="cat-progress-list"></div>
         </div>
-        <p class="last-studied">Last studied: <span id="progLastStudied">—</span></p>
+        <p class="last-studied" data-i18n="progress.lastStudied">Last studied: <span id="progLastStudied">—</span></p>
     </section>
 
     <!-- ================= LESSON RUNNER (reusable — reached via startLesson(), not the main nav) ================= -->
     <section id="view-lesson" class="view" hidden>
         <div class="lesson-runner">
             <div class="lesson-runner-head">
-                <button class="pill next-btn lesson-exit" onclick="exitLesson()">← Exit</button>
+                <button class="pill next-btn lesson-exit" onclick="exitLesson()" data-i18n="lesson.exit">← Exit</button>
                 <div class="lesson-progress-track"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
-                <span class="lesson-step-count" id="lessonStepCount">Step 1 of 1</span>
+                <span class="lesson-step-count" id="lessonStepCount" data-i18n-skip="script">Step 1 of 1</span>
             </div>
             <details class="lesson-letter-picker" id="lessonLetterPicker" hidden>
-                <summary>Jump to a letter <span class="lesson-letter-picker-current" id="lessonLetterPickerCurrent"></span></summary>
-                <div class="lesson-letter-picker-grid" id="lessonLetterPickerGrid" aria-label="Arabic letter index"></div>
+                <summary data-i18n="lesson.letterPicker">Jump to a letter <span class="lesson-letter-picker-current" id="lessonLetterPickerCurrent"></span></summary>
+                <div class="lesson-letter-picker-grid" id="lessonLetterPickerGrid" data-i18n-attr="aria-label:lesson.letterPicker.label" aria-label="Arabic letter index"></div>
             </details>
             <div class="lesson-step-body" id="lessonStepBody"></div>
             <div class="lesson-nav">
-                <button class="pill next-btn" id="lessonPrevBtn" onclick="lessonPrev()">← Back</button>
-                <button class="pill show-btn" id="lessonNextBtn" onclick="lessonNext()">Next →</button>
+                <button class="pill next-btn" id="lessonPrevBtn" onclick="lessonPrev()" data-i18n="lesson.back">← Back</button>
+                <button class="pill show-btn" id="lessonNextBtn" onclick="lessonNext()" data-i18n="lesson.next">Next →</button>
             </div>
         </div>
     </section>
@@ -2150,53 +2150,53 @@
 
     <!-- ================= SEARCH (M24.1 — the header 🔍 button or "/", not the main nav) ================= -->
     <section id="view-search" class="view" hidden>
-        <h2 class="view-title">Search</h2>
-        <p class="view-sub">Type in English and find the lesson, word or grammar point in Arabic.</p>
+        <h2 class="view-title" data-i18n="search.title">Search</h2>
+        <p class="view-sub" data-i18n="search.sub">Type in English and find the lesson, word or grammar point in Arabic.</p>
         <form class="search-bar" role="search" onsubmit="searchSubmit(event)">
-            <label for="searchInput" class="sr-only">Search lessons, words and grammar</label>
+            <label for="searchInput" class="sr-only" data-i18n="search.input.label">Search lessons, words and grammar</label>
             <input id="searchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-                   placeholder="e.g. past tense, house, numbers" aria-describedby="searchStatus" aria-controls="searchResults"
+                   data-i18n-attr="placeholder:search.input.placeholder" placeholder="e.g. past tense, house, numbers" aria-describedby="searchStatus" aria-controls="searchResults"
                    oninput="searchOnInput()" onkeydown="searchOnKeydown(event)">
-            <button type="button" class="search-clear" id="searchClear" onclick="searchClear()" aria-label="Clear search" hidden>✕</button>
+            <button type="button" class="search-clear" id="searchClear" onclick="searchClear()" data-i18n-attr="aria-label:search.clear.label" aria-label="Clear search" hidden>✕</button>
         </form>
         <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
         <div id="searchResults"></div>
     </section>
 
     <details class="roadmap">
-        <summary>What's built &amp; what's next</summary>
+        <summary data-i18n="roadmap.title">What's built &amp; what's next</summary>
         <div class="roadmap-grid">
-            <span class="done"><span class="dot">●</span> Vocabulary categories</span>
-            <span class="done"><span class="dot">●</span> Arabic pronunciation / audio</span>
-            <span class="done"><span class="dot">●</span> Quizzes &amp; games</span>
-            <span class="done"><span class="dot">●</span> Student progress</span>
-            <span class="done"><span class="dot">●</span> Spaced repetition</span>
-            <span class="done"><span class="dot">●</span> Dark mode</span>
-            <span class="done"><span class="dot">●</span> Mobile-friendly design</span>
-            <span class="done"><span class="dot">●</span> Platform navigation (Home, Learn, Alphabet, Vocabulary, Practice, Progress)</span>
-            <span class="done"><span class="dot">●</span> Curriculum structure (levels, units, lessons)</span>
-            <span class="done"><span class="dot">●</span> Arabic alphabet reference</span>
-            <span class="done"><span class="dot">●</span> Harakāt &amp; reading marks lesson (full alphabet)</span>
-            <span class="done"><span class="dot">●</span> Letter-writing practice — all 28 letters (shape + coverage feedback)</span>
-            <span class="done"><span class="dot">●</span> Reading Simple Syllables mini-lesson</span>
-            <span class="done"><span class="dot">●</span> Syllable foundation — long vowels, closed syllables, doubling (CVV / CVC / gemination)</span>
-            <span class="done"><span class="dot">●</span> Sentence-level reading — fully vowelled sentences (decode, listen, read aloud)</span>
-            <span class="done"><span class="dot">●</span> Reduced-vowel / unvowelled reading — reading the same sentences with fewer marks</span>
-            <span class="done"><span class="dot">●</span> Letter index / quick-jump for tracing lesson</span>
-            <span class="done"><span class="dot">●</span> Structured vocabulary system (Word Bank)</span>
-            <span class="done"><span class="dot">●</span> Reading practice (letters → syllables → words → phrases)</span>
-            <span class="done"><span class="dot">●</span> Listening exercises</span>
-            <span class="done"><span class="dot">●</span> Pronunciation practice (listen, repeat, record)</span>
-            <span class="done"><span class="dot">●</span> Directional stroke-order writing guidance — Watch → Trace → Write independently</span>
-            <span><span class="dot">○</span> Professionally recorded native-speaker audio</span>
-            <span><span class="dot">○</span> Student accounts</span>
-            <span class="done"><span class="dot">●</span> Grammar &amp; reading lessons — gender agreement, present tense, sun/moon letters</span>
-            <span><span class="dot">○</span> Paid courses / subscriptions</span>
+            <span class="done" data-i18n="roadmap.vocabCategories"><span class="dot">●</span> Vocabulary categories</span>
+            <span class="done" data-i18n="roadmap.audio"><span class="dot">●</span> Arabic pronunciation / audio</span>
+            <span class="done" data-i18n="roadmap.quizzes"><span class="dot">●</span> Quizzes &amp; games</span>
+            <span class="done" data-i18n="roadmap.studentProgress"><span class="dot">●</span> Student progress</span>
+            <span class="done" data-i18n="roadmap.spacedRepetition"><span class="dot">●</span> Spaced repetition</span>
+            <span class="done" data-i18n="roadmap.darkMode"><span class="dot">●</span> Dark mode</span>
+            <span class="done" data-i18n="roadmap.mobile"><span class="dot">●</span> Mobile-friendly design</span>
+            <span class="done" data-i18n="roadmap.navigation"><span class="dot">●</span> Platform navigation (Home, Learn, Alphabet, Vocabulary, Practice, Progress)</span>
+            <span class="done" data-i18n="roadmap.curriculum"><span class="dot">●</span> Curriculum structure (levels, units, lessons)</span>
+            <span class="done" data-i18n="roadmap.alphabetReference"><span class="dot">●</span> Arabic alphabet reference</span>
+            <span class="done" data-i18n="roadmap.harakat"><span class="dot">●</span> Harakāt &amp; reading marks lesson (full alphabet)</span>
+            <span class="done" data-i18n="roadmap.letterWriting"><span class="dot">●</span> Letter-writing practice — all 28 letters (shape + coverage feedback)</span>
+            <span class="done" data-i18n="roadmap.syllables"><span class="dot">●</span> Reading Simple Syllables mini-lesson</span>
+            <span class="done" data-i18n="roadmap.syllableFoundation"><span class="dot">●</span> Syllable foundation — long vowels, closed syllables, doubling (CVV / CVC / gemination)</span>
+            <span class="done" data-i18n="roadmap.sentenceReading"><span class="dot">●</span> Sentence-level reading — fully vowelled sentences (decode, listen, read aloud)</span>
+            <span class="done" data-i18n="roadmap.unvowelledReading"><span class="dot">●</span> Reduced-vowel / unvowelled reading — reading the same sentences with fewer marks</span>
+            <span class="done" data-i18n="roadmap.letterIndex"><span class="dot">●</span> Letter index / quick-jump for tracing lesson</span>
+            <span class="done" data-i18n="roadmap.wordBank"><span class="dot">●</span> Structured vocabulary system (Word Bank)</span>
+            <span class="done" data-i18n="roadmap.readingPractice"><span class="dot">●</span> Reading practice (letters → syllables → words → phrases)</span>
+            <span class="done" data-i18n="roadmap.listening"><span class="dot">●</span> Listening exercises</span>
+            <span class="done" data-i18n="roadmap.pronunciation"><span class="dot">●</span> Pronunciation practice (listen, repeat, record)</span>
+            <span class="done" data-i18n="roadmap.strokeOrder"><span class="dot">●</span> Directional stroke-order writing guidance — Watch → Trace → Write independently</span>
+            <span data-i18n="roadmap.nativeAudio"><span class="dot">○</span> Professionally recorded native-speaker audio</span>
+            <span data-i18n="roadmap.accounts"><span class="dot">○</span> Student accounts</span>
+            <span class="done" data-i18n="roadmap.grammar"><span class="dot">●</span> Grammar &amp; reading lessons — gender agreement, present tense, sun/moon letters</span>
+            <span data-i18n="roadmap.paidCourses"><span class="dot">○</span> Paid courses / subscriptions</span>
         </div>
     </details>
 
     <p style="text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:18px;">
-        <a href="privacy.html" style="color:inherit;">Privacy Policy</a>
+        <a href="privacy.html" style="color:inherit;" data-i18n="footer.privacy">Privacy Policy</a>
     </p>
 
 </div>
@@ -4415,7 +4415,261 @@ const CONTENT = {
   "46": "lex:peo-11",
 }
 };
+/* M29.1b — the interface strings, from content/ui.json; English, and the
+   fallback for every other language. Read them through t(). */
+const UI_STRINGS = {
+  "app.title": "Learn Arabic — Vocabulary Trainer",
+  "app.description": "Learn Arabic vocabulary with flashcards, audio pronunciation, and quizzes.",
+  "app.shortName": "Learn Arabic",
+  "app.name": "Learn Arabic",
+  "header.tagline": "Learn to read, write, understand and speak Arabic",
+  "header.search.label": "Search lessons, words and grammar",
+  "header.search.title": "Search (press /)",
+  "header.settings": "Settings",
+  "header.theme": "Toggle dark mode",
+  "nav.label": "Primary",
+  "nav.home": "Home",
+  "nav.learn": "Learn",
+  "nav.alphabet": "Alphabet",
+  "nav.vocabulary": "Vocabulary",
+  "nav.practice": "Practice",
+  "nav.progress": "Progress",
+  "home.welcome": "Welcome back 👋",
+  "home.welcomeSub": "Pick up where you left off, or explore a new part of the course.",
+  "home.continue": "Continue Learning →",
+  "home.placement.text": "Already know some Arabic? Take a quick placement check so lessons start at the right level.",
+  "home.placement.cta": "Take a placement check",
+  "home.stat.streak": "🔥 Day streak",
+  "home.stat.mastered": "Words mastered",
+  "home.stat.lessons": "Lessons completed",
+  "home.dailyGoal": "Daily goal",
+  "home.link.alphabet": "Alphabet",
+  "home.link.vocabulary": "Vocabulary",
+  "home.link.flashcards": "Flashcards",
+  "home.link.quiz": "Quiz",
+  "home.link.feedback": "Feedback",
+  "learn.title": "Learn",
+  "learn.sub": "A structured path from your first letter to fluent conversation.",
+  "alphabet.title": "The Arabic Alphabet",
+  "alphabet.sub": "28 letters. Tap a letter to see its forms and hear it spoken.",
+  "alphabet.overview.summary": "🗣️ Where each sound is made — an overview",
+  "alphabet.overview.sub": "A map, not a lesson: nine real places of articulation. Tap a letter below to jump to its own diagram. الف isn't on the wall at all — that's the point.",
+  "alphabet.modal.label": "Letter detail",
+  "alphabet.modal.closeLabel": "Close letter detail",
+  "alphabet.modal.close": "✕ Close",
+  "vocab.title": "Vocabulary",
+  "vocab.modes.label": "Study mode",
+  "vocab.mode.flash": "📇 Flashcards",
+  "vocab.mode.quiz": "🧠 Quiz",
+  "vocab.mode.wordbank": "📚 Word Bank",
+  "vocab.chips.label": "Filter by category",
+  "flash.label.arabic": "Arabic word",
+  "flash.speak": "Hear pronunciation",
+  "flash.voiceWarning": "⚠️ No Arabic voice found on this device — pronunciation may sound approximate.",
+  "flash.answer.english": "English",
+  "flash.answer.note": "Note —",
+  "flash.next": "Next Card →",
+  "flash.shuffle": "🔀 Shuffle",
+  "flash.stillLearning": "Still learning",
+  "flash.know": "I know this ✓",
+  "flash.tip": "Tip: <b>Space</b> shows the answer · <b>→</b> next card · <b>🔊</b> hear it spoken aloud",
+  "quiz.score": "Score",
+  "quiz.bestStreak": "Best streak",
+  "quiz.prompt": "What does this word mean in <span id=\"quizLangLabel\">English</span>?",
+  "quiz.next": "Next Question →",
+  "wordbank.chips.label": "Filter vocabulary by category",
+  "practice.title": "Practice",
+  "practice.sub": "Sharpen specific skills.",
+  "practice.review.title": "Time to review",
+  "practice.flashcards.title": "Flashcards",
+  "practice.flashcards.desc": "Review vocabulary at your own pace.",
+  "practice.flashcards.cta": "Open Flashcards",
+  "practice.quiz.title": "Quiz",
+  "practice.quiz.desc": "Test yourself with multiple choice questions.",
+  "practice.quiz.cta": "Open Quiz",
+  "practice.writing.title": "Writing Practice",
+  "practice.writing.desc": "Trace all 28 Arabic letters with your mouse or finger.",
+  "practice.writing.cta": "Start Tracing",
+  "practice.reading.title": "Reading Practice",
+  "practice.reading.desc": "Read letters, syllables, familiar words, and short phrases.",
+  "practice.reading.cta": "Start Reading",
+  "practice.listening.title": "Listening Practice",
+  "practice.listening.desc": "Train your ear with short audio exercises.",
+  "practice.listening.cta": "Start Listening",
+  "practice.pronunciation.title": "Pronunciation Practice",
+  "practice.pronunciation.desc": "Listen, repeat, and record yourself speaking Arabic.",
+  "practice.pronunciation.cta": "Start Speaking",
+  "practice.syllables.title": "Syllables: CVV, CVC & Doubling",
+  "practice.syllables.desc": "Long vowels, closed syllables, and doubled consonants.",
+  "practice.syllables.cta": "Start Syllables",
+  "practice.sentences.title": "Reading Real Sentences",
+  "practice.sentences.desc": "Decode, listen to, and read short fully-vowelled sentences.",
+  "practice.sentences.cta": "Start Reading Sentences",
+  "practice.unvowelled.title": "Reading Without Full Vowelling",
+  "practice.unvowelled.desc": "Read the same sentences with fewer marks — how real Arabic text looks.",
+  "practice.unvowelled.cta": "Start Unvowelled Reading",
+  "practice.grammar.title": "Grammar for Reading",
+  "practice.grammar.desc": "Gender agreement, present-tense verbs, and sun/moon letters.",
+  "practice.grammar.cta": "Start Grammar",
+  "practice.strokeOrder.title": "Stroke-Order Writing",
+  "practice.strokeOrder.desc": "Watch, trace, then write each letter from memory with correct stroke direction.",
+  "practice.strokeOrder.cta": "Start Stroke Order",
+  "progress.title": "Your Progress",
+  "progress.stat.mastered": "Words mastered",
+  "progress.stat.streak": "🔥 Current streak",
+  "progress.stat.quizBest": "Best quiz streak",
+  "progress.stat.lessons": "Lessons completed",
+  "progress.dailyGoal": "Daily goal",
+  "progress.skills.title": "Your skills",
+  "progress.insights.title": "📊 Your insights",
+  "progress.export": "⬇️ Export your data as JSON",
+  "progress.categories.title": "Mastery by category",
+  "progress.practice.title": "Practice activities",
+  "progress.lastStudied": "Last studied:",
+  "lesson.exit": "← Exit",
+  "lesson.letterPicker": "Jump to a letter",
+  "lesson.letterPicker.label": "Arabic letter index",
+  "lesson.back": "← Back",
+  "lesson.next": "Next →",
+  "search.title": "Search",
+  "search.sub": "Type in English and find the lesson, word or grammar point in Arabic.",
+  "search.input.label": "Search lessons, words and grammar",
+  "search.input.placeholder": "e.g. past tense, house, numbers",
+  "search.clear.label": "Clear search",
+  "roadmap.title": "What's built & what's next",
+  "roadmap.vocabCategories": "Vocabulary categories",
+  "roadmap.audio": "Arabic pronunciation / audio",
+  "roadmap.quizzes": "Quizzes & games",
+  "roadmap.studentProgress": "Student progress",
+  "roadmap.spacedRepetition": "Spaced repetition",
+  "roadmap.darkMode": "Dark mode",
+  "roadmap.mobile": "Mobile-friendly design",
+  "roadmap.navigation": "Platform navigation (Home, Learn, Alphabet, Vocabulary, Practice, Progress)",
+  "roadmap.curriculum": "Curriculum structure (levels, units, lessons)",
+  "roadmap.alphabetReference": "Arabic alphabet reference",
+  "roadmap.harakat": "Harakāt & reading marks lesson (full alphabet)",
+  "roadmap.letterWriting": "Letter-writing practice — all 28 letters (shape + coverage feedback)",
+  "roadmap.syllables": "Reading Simple Syllables mini-lesson",
+  "roadmap.syllableFoundation": "Syllable foundation — long vowels, closed syllables, doubling (CVV / CVC / gemination)",
+  "roadmap.sentenceReading": "Sentence-level reading — fully vowelled sentences (decode, listen, read aloud)",
+  "roadmap.unvowelledReading": "Reduced-vowel / unvowelled reading — reading the same sentences with fewer marks",
+  "roadmap.letterIndex": "Letter index / quick-jump for tracing lesson",
+  "roadmap.wordBank": "Structured vocabulary system (Word Bank)",
+  "roadmap.readingPractice": "Reading practice (letters → syllables → words → phrases)",
+  "roadmap.listening": "Listening exercises",
+  "roadmap.pronunciation": "Pronunciation practice (listen, repeat, record)",
+  "roadmap.strokeOrder": "Directional stroke-order writing guidance — Watch → Trace → Write independently",
+  "roadmap.nativeAudio": "Professionally recorded native-speaker audio",
+  "roadmap.accounts": "Student accounts",
+  "roadmap.grammar": "Grammar & reading lessons — gender agreement, present tense, sun/moon letters",
+  "roadmap.paidCourses": "Paid courses / subscriptions",
+  "footer.privacy": "Privacy Policy",
+};
+/* M29.1b — the languages, from content/i18n/languages.json. */
+const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","verses":"Sahih International (quran.com translation 20)"}];
 /* ===== END AUTO-GENERATED (CONTENT) ===== */
+
+/* ============================================================
+   M29.1b — THE LEARNER'S LANGUAGE: interface strings and language files
+   English is embedded (UI_STRINGS, from content/ui.json) and is the
+   fallback for every other language. Another language is one
+   same-origin file, lang/<code>.js, which registers itself in
+   window.LANG_PACKS. A <script> loads it, so it works from file://
+   (QA), from the site and from the service worker's cache; fetching
+   a JSON file instead would fail under file://. It is loaded only when
+   that language is chosen; an English learner loads nothing new.
+   No language is live yet, and the learner's choice comes with
+   M29.1f. Until then the only other languages are the QA
+   pseudo-languages, which only localStorage["learnArabic_langQA"]
+   turns on. m29_implementation_scope.md §5.
+   ============================================================ */
+const PSEUDO_LANGS = ["xx", "xx-rtl"];
+const LANG_QA_KEY = "learnArabic_langQA";
+let uiLang = "en";
+let uiPack = null;   // the loaded file for uiLang; null in English
+
+/* One interface string: the current language's, else English. {name}
+   placeholders are filled from params, and a plural object picks its form
+   with the browser's own Intl.PluralRules from params.n. A missing key is
+   logged as an error, so QA fails on it, and shows the key, never a blank. */
+function t(key, params) {
+    let s = uiPack && uiPack.ui ? uiPack.ui[key] : undefined;
+    if (s === undefined) s = UI_STRINGS[key];
+    if (s === undefined) { console.error(`i18n: no interface string "${key}"`); return key; }
+    if (typeof s === "object") {
+        const n = params && typeof params.n === "number" ? params.n : 0;
+        let form = "other";
+        try { form = new Intl.PluralRules(PSEUDO_LANGS.indexOf(uiLang) !== -1 ? "en" : uiLang).select(n); } catch (e) { /* unknown locale: "other" */ }
+        s = s[form] !== undefined ? s[form] : s.other;
+    }
+    return params ? s.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : m)) : s;
+}
+
+/* Write the marked strings under root in the current language. data-i18n
+   is the element's text, or, beside child elements, its one text run;
+   data-i18n-html its inner HTML; data-i18n-attr its attributes. A
+   span.ar-run that isolateArabicRuns() made counts as part of the text
+   (M14.2), and the Arabic in a new string is isolated again. */
+function applyUiStrings(root) {
+    const scope = root || document;
+    const inRun = n => n.nodeType === 3 || (n.nodeType === 1 && n.classList.contains("ar-run"));
+    scope.querySelectorAll("[data-i18n]").forEach(el => {
+        const s = t(el.getAttribute("data-i18n"));
+        if (![...el.children].some(c => !c.classList.contains("ar-run"))) el.textContent = s;
+        else {
+            const nodes = [...el.childNodes];
+            const i = nodes.findIndex(n => inRun(n) && /\p{L}/u.test(n.textContent));
+            if (i === -1) return;
+            let j = i;
+            while (j + 1 < nodes.length && inRun(nodes[j + 1])) j++;
+            const text = nodes.slice(i, j + 1).map(n => n.textContent).join("");
+            nodes.slice(i + 1, j + 1).forEach(n => n.remove());
+            nodes[i].replaceWith(document.createTextNode(text.match(/^\s*/)[0] + s + text.match(/\s*$/)[0]));
+        }
+        isolateArabicRuns(el);
+    });
+    scope.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.getAttribute("data-i18n-html")); isolateArabicRuns(el); });
+    scope.querySelectorAll("[data-i18n-attr]").forEach(el => {
+        for (const pair of el.getAttribute("data-i18n-attr").split(";")) {
+            const [attr, key] = pair.split(":").map(x => x.trim());
+            if (attr && key) el.setAttribute(attr, t(key));
+        }
+    });
+}
+
+/* The language to start in: English, unless QA names a pseudo-language.
+   Reading never writes, so a learner's stored data is untouched. */
+function requestedLanguage() {
+    let qa = null;
+    try { qa = localStorage.getItem(LANG_QA_KEY); } catch (e) { /* storage unavailable */ }
+    return qa && PSEUDO_LANGS.indexOf(qa) !== -1 ? qa : "en";
+}
+
+/* Load lang/<code>.js once. Resolves with its pack, or null if the file is
+   missing or broken, and the page carries on in English. */
+function loadLanguagePack(code) {
+    window.LANG_PACKS = window.LANG_PACKS || {};
+    if (window.LANG_PACKS[code]) return Promise.resolve(window.LANG_PACKS[code]);
+    return new Promise(resolve => {
+        const el = document.createElement("script");
+        el.src = "lang/" + code + ".js";
+        el.onload = () => resolve(window.LANG_PACKS[code] || null);
+        el.onerror = () => resolve(null);
+        document.head.appendChild(el);
+    });
+}
+
+/* Start the app in the requested language. English starts at once, exactly
+   as before; another language waits for its file, so nothing renders in
+   English first. */
+function whenLanguageReady(boot) {
+    const code = requestedLanguage();
+    if (code === "en") { boot(); return; }
+    loadLanguagePack(code).then(pack => {
+        if (pack && pack.ui) { uiLang = code; uiPack = pack; applyUiStrings(document); }
+        boot();
+    });
+}
 
 /* ============================================================
    MILESTONE 14 — LEARNING-OBJECT CORE
@@ -17365,15 +17619,20 @@ document.addEventListener("keydown", (event) => {
 /* ============================================================
    INIT
    ============================================================ */
-initTheme();
-refreshFlashcardDeck();   // M14.3 — the learner's deck, now that progress has loaded
-renderChips();
-rebuildDeck();
-renderAlphabetGrid();
-initRouter();
-maybeShowOnboarding(); // M28 — first-run goal step (returning learners skip it)
-backfillInteractionEventsToIdb(); // M19.5 — fire-and-forget, never blocks boot
-syncStart(); // M22.4 — signed in only; returns at once without a session
+function bootApp() {
+    initTheme();
+    refreshFlashcardDeck();   // M14.3 — the learner's deck, now that progress has loaded
+    renderChips();
+    rebuildDeck();
+    renderAlphabetGrid();
+    initRouter();
+    maybeShowOnboarding(); // M28 — first-run goal step (returning learners skip it)
+    backfillInteractionEventsToIdb(); // M19.5 — fire-and-forget, never blocks boot
+    syncStart(); // M22.4 — signed in only; returns at once without a session
+}
+// M29.1b — in English this runs bootApp() at once, as before; in another
+// language, once its file has loaded (m29_implementation_scope.md §5.4).
+whenLanguageReady(bootApp);
 
 /* PWA groundwork — cache-first service worker for offline core shell
    + fonts. Registered after load so it never competes with initial

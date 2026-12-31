@@ -244,5 +244,43 @@ const vBody = vRows.find(r => r.id.indexOf("fx-verse[2]") === 0);
 ok(vBody && vBody.cliche.indexOf("student") !== -1 && vBody.cliche.indexOf("book") === -1,
     "[register] the verse words in a mixed sentence are left out; the sentence's own cluster word still counts");
 
+/* M29.1b: the interface table and the markup it writes (tools/ui-strings.js,
+   m29_implementation_scope.md §5). A minimal page with one fault each. */
+const UIS = require("./ui-strings.js");
+const page = body => `<!DOCTYPE html>\n<html lang="en">\n<head>\n<title data-i18n="app.title">Learn</title>\n<style>.x{}</style>\n</head>\n<body>\n${body}\n<script>const a = "Not markup";</script>\n</body>`;
+const uiOk = { "app.title": "Learn", "nav.home": "Home", "nav.label": "Primary", "quiz.score": "Score", "flash.tip": "Tip: <b>Space</b> shows it" };
+const goodBody = '<nav data-i18n-attr="aria-label:nav.label" aria-label="Primary"><button>🏠<span data-i18n="nav.home">Home</span></button></nav>\n'
+    + '<span data-i18n="quiz.score">Score <strong id="s">0</strong></span>\n<p data-i18n-html="flash.tip">Tip: <b>Space</b> shows it</p>\n'
+    + '<p data-i18n-skip="translit">kitāb</p>';
+const uiGood = UIS.syncMarkup(page(goodBody), uiOk);
+ok(uiGood.errors.length === 0 && uiGood.stale.length === 0 && uiGood.count === 5, `[ui] a fully keyed page is clean (${uiGood.errors.concat(uiGood.stale).join("; ")})`);
+ok(UIS.syncMarkup(page(goodBody + "\n<p>Hello there</p>"), uiOk).errors.some(e => /isn't keyed/.test(e)), "[ui] English text with no key is an error");
+ok(UIS.syncMarkup(page(goodBody + '\n<button aria-label="Close dialog">✕</button>'), uiOk).errors.some(e => /aria-label="Close dialog"/.test(e)), "[ui] an aria-label with no key is an error");
+ok(UIS.syncMarkup(page(goodBody + '\n<p data-i18n="nav.away">Away</p>'), uiOk).errors.some(e => /"nav.away" isn't in content\/ui.json/.test(e)), "[ui] a key missing from ui.json is an error");
+ok(UIS.syncMarkup(page(goodBody + '\n<p data-i18n-html="flash.tip"><div>Tip</div></p>'), uiOk).errors.some(e => /holds <div>/.test(e)), "[ui] data-i18n-html with a block tag inside is an error");
+ok(UIS.syncMarkup(page(goodBody + '\n<p data-i18n="nav.home">Home <b>x</b> again</p>'), uiOk).errors.some(e => /one text run/.test(e)), "[ui] data-i18n beside children with two text runs is an error");
+const uiChanged = Object.assign({}, uiOk, { "nav.home": "Start & go" });
+const uiStale = UIS.syncMarkup(page(goodBody), uiChanged);
+ok(uiStale.errors.length === 0 && uiStale.stale.length === 1, "[ui] markup that differs from ui.json is stale");
+const uiWritten = UIS.syncMarkup(page(goodBody), uiChanged, { write: true });
+ok(/<span data-i18n="nav.home">Start &amp; go<\/span>/.test(uiWritten.html) && UIS.syncMarkup(uiWritten.html, uiChanged).stale.length === 0,
+    "[ui] --write-app writes the ui.json string into the markup, escaped, and is then clean");
+ok(UIS.syncMarkup(page(goodBody), uiOk, { write: true }).html === page(goodBody), "[ui] an unchanged table leaves every byte of the markup alone");
+const uiRun = UIS.syncMarkup(page(goodBody), Object.assign({}, uiOk, { "quiz.score": "Points" }), { write: true }).html;
+ok(/<span data-i18n="quiz.score">Points <strong id="s">0<\/strong><\/span>/.test(uiRun), "[ui] beside a child element, only the text run is rewritten");
+const uiVal = s => UIS.validateUi(s).errors;
+ok(uiVal('{"home": "Home"}').some(e => /isn't a key like/.test(e)), "[ui] a key without a dot is an error");
+ok(uiVal('{"a.b": " "}').some(e => /is empty/.test(e)), "[ui] an empty string is an error");
+ok(uiVal('{"a.b": "Card {n of 3"}').some(e => /brace/.test(e)), "[ui] a brace that isn't a placeholder is an error");
+ok(uiVal('{"a.b": {"one": "{n} card"}}').some(e => /without "other"/.test(e)), "[ui] a plural object without \"other\" is an error");
+ok(uiVal('{"a.b": {"single": "x", "other": "y"}}').some(e => /not an Intl.PluralRules category/.test(e)), "[ui] an unknown plural category is an error");
+ok(uiVal('{\n  "a.b": "x",\n  "a.b": "y"\n}').some(e => /appears twice/.test(e)), "[ui] a duplicate key is an error");
+ok(uiVal('{"a.b": "Card {n} of {total}", "a.c": {"one": "{n} card", "other": "{n} cards"}}').length === 0, "[ui] placeholders and a plural object are clean");
+const ps = UIS.pseudo('Tip: <b>Space</b> {n} of الف & more');
+ok(ps === "⟦Tiíp: <b>Spaáceé</b> {n} oóf الف & moóreé⟧", `[ui] the pseudo-language keeps tags, placeholders and Arabic, wraps and lengthens the rest (${ps})`);
+ok(UIS.validateLanguages([{ code: "en", name: "English", dir: "ltr", status: "source", verses: "Sahih International" }]).length === 0, "[ui] languages.json with English as the source is clean");
+ok(UIS.validateLanguages([{ code: "en", name: "English", dir: "ltr", status: "source", verses: "x" }, { code: "xx", name: "QA", dir: "ltr", status: "draft", verses: "x" }]).some(e => /pseudo-language/.test(e)), "[ui] a pseudo-language in languages.json is an error");
+ok(UIS.validateLanguages([{ code: "fr", name: "Français", dir: "sideways", status: "live", verses: "Hamidullah" }]).length >= 2, "[ui] a bad direction and no source language are errors");
+
 console.log("\n" + (fails === 0 ? "✅ ALL LINT FIXTURES BEHAVE" : "❌ " + fails + " FAILURE(S)"));
 process.exit(fails ? 1 : 0);

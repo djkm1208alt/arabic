@@ -4732,6 +4732,115 @@ async function main() {
         await context.close();
     });
 
+    // M29.1b — the interface table, the language files and the QA
+    // pseudo-languages (m29_implementation_scope.md §5). The markup's own
+    // English is checked against content/ui.json by `content:check`; these
+    // check what the page does with it.
+    const markedStrings = () => {
+        const norm = s => String(s).replace(/\s+/g, " ").trim();
+        // isolateArabicRuns() wraps Arabic in span.ar-run: that is still the text
+        const inRun = n => n.nodeType === 3 || (n.nodeType === 1 && n.classList.contains("ar-run"));
+        const run = el => [...el.children].some(c => !c.classList.contains("ar-run"))
+            ? norm([...el.childNodes].filter(inRun).map(n => n.textContent).join(""))
+            : norm(el.textContent);
+        const out = [];
+        document.querySelectorAll("[data-i18n]").forEach(el => out.push({ key: el.getAttribute("data-i18n"), shown: run(el) }));
+        document.querySelectorAll("[data-i18n-html]").forEach(el => out.push({ key: el.getAttribute("data-i18n-html"), shown: norm(el.innerHTML), text: norm(el.textContent) }));
+        document.querySelectorAll("[data-i18n-attr]").forEach(el => el.getAttribute("data-i18n-attr").split(";").forEach(p => {
+            const [attr, key] = p.split(":").map(x => x.trim());
+            out.push({ key, attr, shown: norm(el.getAttribute(attr)) });
+        }));
+        return out;
+    };
+
+    await check("M29.1b: the markup's interface strings come from UI_STRINGS (content/ui.json); t() fills {placeholders} and plurals and reports a missing key; English loads no language file", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        const langRequests = [];
+        page.on("request", (req) => { if (/\/lang\//.test(req.url())) langRequests.push(req.url()); });
+        await gotoApp(page);
+        const r = await page.evaluate((markedSrc) => {
+            const marked = eval("(" + markedSrc + ")")();
+            const norm = s => String(s).replace(/\s+/g, " ").trim();
+            const wrong = marked.filter(m => typeof UI_STRINGS[m.key] !== "string" || norm(UI_STRINGS[m.key]) !== m.shown).map(m => `${m.key}${m.attr ? " @" + m.attr : ""}: shows ${JSON.stringify(m.shown)}, UI_STRINGS has ${JSON.stringify(UI_STRINGS[m.key])}`);
+            UI_STRINGS["qa.card"] = "Card {n} of {total}";
+            UI_STRINGS["qa.cards"] = { one: "{n} card", other: "{n} cards" };
+            const logged = [];
+            const realError = console.error;
+            console.error = (...a) => logged.push(a.join(" "));
+            let missing;
+            try { missing = t("qa.no-such-key"); } finally { console.error = realError; }
+            const out = {
+                n: marked.length, keys: Object.keys(UI_STRINGS).length, wrong, lang: uiLang, title: document.title,
+                filled: t("qa.card", { n: 2, total: 5 }), keepsUnknown: t("qa.card", { n: 2 }),
+                one: t("qa.cards", { n: 1 }), many: t("qa.cards", { n: 3 }), zero: t("qa.cards", { n: 0 }),
+                missing, logged,
+            };
+            delete UI_STRINGS["qa.card"]; delete UI_STRINGS["qa.cards"];
+            return out;
+        }, markedStrings.toString());
+        assert(r.n >= 150 && r.keys >= 140, `only ${r.n} marked strings and ${r.keys} keys`);
+        assert(r.wrong.length === 0, `marked strings that don't match UI_STRINGS: ${r.wrong.slice(0, 5).join("; ")}`);
+        assert(r.lang === "en" && r.title === "Learn Arabic — Vocabulary Trainer", `lang ${r.lang}, title ${r.title}`);
+        assert(r.filled === "Card 2 of 5" && r.keepsUnknown === "Card 2 of {total}", `placeholders: ${r.filled} / ${r.keepsUnknown}`);
+        assert(r.one === "1 card" && r.many === "3 cards" && r.zero === "0 cards", `plurals: ${r.one} / ${r.many} / ${r.zero}`);
+        assert(r.missing === "qa.no-such-key" && r.logged.length === 1 && /qa\.no-such-key/.test(r.logged[0]), `a missing key returned ${JSON.stringify(r.missing)} and logged ${JSON.stringify(r.logged)}`);
+        assert(langRequests.length === 0, `English requested a language file: ${langRequests.join(", ")}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "interface strings");
+        await context.close();
+    });
+
+    await check("M29.1b: in the QA pseudo-languages xx and xx-rtl every marked string, attribute and the title show ⟦…⟧, and every nav view still opens with no error", async () => {
+        // Written fresh from content/ui.json, so `--grep` runs see the current table.
+        require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
+        for (const code of ["xx", "xx-rtl"]) {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+            await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })], ["learnArabic_langQA", code]]);
+            await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+            const r = await page.evaluate(([markedSrc, views]) => {
+                const marked = eval("(" + markedSrc + ")")();
+                const wrapped = s => /^⟦[\s\S]*⟧$/.test(s);
+                const bare = marked.filter(m => !wrapped(m.text !== undefined ? m.text : m.shown)).map(m => `${m.key}${m.attr ? " @" + m.attr : ""}: ${JSON.stringify(m.shown).slice(0, 60)}`);
+                const opened = views.filter(v => { setView(v); return !document.getElementById("view-" + v).hidden; });
+                return { lang: uiLang, dir: uiPack && uiPack.dir, n: marked.length, bare, title: document.title, opened };
+            }, [markedStrings.toString(), NAV_VIEWS]);
+            assert(r.lang === code && r.dir === (code === "xx-rtl" ? "rtl" : "ltr"), `${code}: loaded ${r.lang} (${r.dir})`);
+            assert(r.n >= 150 && r.bare.length === 0, `${code}: ${r.bare.length} of ${r.n} marked strings aren't wrapped: ${r.bare.slice(0, 5).join("; ")}`);
+            assert(/^⟦.*⟧$/.test(r.title), `${code}: the title is ${r.title}`);
+            assert(r.opened.length === NAV_VIEWS.length, `${code}: only ${r.opened.join(", ")} opened`);
+            assert(externalRequestUrls.length === 0, `${code}: requests left the app: ${externalRequestUrls.join(", ")}`);
+            assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, code);
+            await context.close();
+        }
+    });
+
+    await check("M29.1b: a language file that can't load leaves the app in English, with no script error", async () => {
+        // A copy of the page beside the app's files but with no lang/ folder.
+        const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "m29-nolang-"));
+        try {
+            fs.copyFileSync(INDEX_HTML, path.join(dir, "index.html"));
+            for (const f of ["assets", "icons", "manifest.json"]) fs.symlinkSync(path.join(ROOT, f), path.join(dir, f));
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+            await page.goto(SEED_URL, { waitUntil: "load" });
+            await page.evaluate(() => { localStorage.setItem("learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })); localStorage.setItem("learnArabic_langQA", "xx"); });
+            await page.goto("file://" + path.join(dir, "index.html"), { waitUntil: "load" });
+            await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+            const r = await page.evaluate((markedSrc) => {
+                const marked = eval("(" + markedSrc + ")")();
+                const norm = s => String(s).replace(/\s+/g, " ").trim();
+                return { lang: uiLang, pack: uiPack, title: document.title, wrong: marked.filter(m => norm(UI_STRINGS[m.key]) !== m.shown).map(m => m.key) };
+            }, markedStrings.toString());
+            assert(r.lang === "en" && r.pack === null, `the app is in ${r.lang}`);
+            assert(r.wrong.length === 0 && r.title === "Learn Arabic — Vocabulary Trainer", `not English: ${r.wrong.slice(0, 5).join(", ")} / ${r.title}`);
+            assert(pageErrors.length === 0, `script errors: ${pageErrors.join(" | ")}`);
+            // The browser itself reports the missing file; nothing else may fail.
+            assert(failedRequestUrls.length === 1 && /\/lang\/xx\.js$/.test(failedRequestUrls[0]), `failed requests: ${failedRequestUrls.join(", ")}`);
+            assert(consoleErrors.every(e => /Failed to load resource/.test(e)), `console errors: ${consoleErrors.join(" | ")}`);
+            await context.close();
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
         await seedThenGoto(page, m143Profile({ quizBest: 9 }));

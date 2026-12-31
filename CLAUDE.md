@@ -24,6 +24,14 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   into `index.html`'s embedded lookup tables. Never hand-edit the
   generated tables in `index.html` when a `content/*.json` source exists
   for them — edit the JSON and run `npm run content:write`.
+- **Interface strings live in `content/ui.json`** (M29.1b). Every English
+  string in `index.html`'s markup is keyed to it (`data-i18n`,
+  `data-i18n-html`, `data-i18n-attr`, or `data-i18n-skip` for text the
+  script writes). `npm run content:write` writes the markup's English from
+  it, and `content:check` fails on unkeyed English in the markup. Edit
+  `ui.json`, not the markup's text. The script's own strings follow in M29.1d
+  (`m29_implementation_scope.md` §5, §7). M29.1 PRs also run
+  `node tools/rendered-text-diff.js`, which must be byte-identical.
 - Some large hand-authored lookup tables (e.g. the M20.9 articulation
   diagram data) live directly in `index.html` by deliberate exception —
   see the relevant `mXX_..._scope.md` doc's "Architectural decision"

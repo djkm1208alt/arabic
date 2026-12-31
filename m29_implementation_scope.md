@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is built (§4.1).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is built (§5.8).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -95,6 +95,7 @@ It touches the build tool, every content file, most of `index.html`'s script and
 - **Rendering:** English is unchanged. The rendered-text tool doesn't exist yet, so `signed-out-diff` and the full QA run stand in.
 
 ### 4.1 As built (M29.1a)
+- **Merged** with the plan via PR #154 (2026-12-31, main `e972607`).
 - **Branch:** `claude/m29-1a-fr-removal`, cut from the plan branch, so its first two commits are the plan's.
 - **Content:** 2,683 `fr` keys removed from 85 files:
   - 181 in `lexemes.json` and 81 in `curriculum.json`;
@@ -180,6 +181,54 @@ It touches the build tool, every content file, most of `index.html`'s script and
 - **Generated markup:** `content:check` fails when a marked element's English differs from `ui.json`.
 - **Fallback:** with the pseudo file deleted, the page falls back to English with no console error.
 - **Clean checks:** `npm run qa`, the a11y audit, lint fixtures and `signed-out-diff` are clean.
+
+### 5.8 As built (M29.1b)
+- **Branch:** `claude/m29-1b-core`, from `main` at `e972607`.
+- **The markup, measured:**
+  - On `main`, the markup held 173 pieces of English with no key, text and attributes, in `<head>` and `<body>`.
+  - Each now has a key: 155 marked strings under 146 keys in `content/ui.json`. A button's `aria-label` and `title` share one key.
+  - Two strings with inline formatting use `data-i18n-html`: the flashcard tip and the quiz prompt.
+  - Twelve placeholders carry `data-i18n-skip`. Ten are text the script overwrites at boot ("Card 1 of 20", "Category", "Show Answer"); their strings move with the script's in M29.1d. Two are transliteration.
+- **`content/i18n/languages.json`:** English only, as the source, naming Sahih International for its verse meanings.
+- **`tools/ui-strings.js`:** pure functions, Node built-ins only.
+  - It validates `ui.json`: key form, empty strings, stray braces, plural categories, duplicate keys.
+  - It scans the markup and keeps it in step with `ui.json`.
+  - It lists unused keys and makes the pseudo-languages.
+  - It validates `languages.json`.
+- **The build:**
+  - `build-content.js` embeds `UI_STRINGS` and `LANGUAGES` after `CONTENT`, inside the generated block.
+  - Unkeyed English in the markup, or a key `ui.json` lacks, stops every run.
+  - A marked string that differs from `ui.json` is STALE under `--check`, and `--write-app` rewrites it.
+  - With an unchanged table, every byte of the markup is left alone.
+  - `--pseudo` (also `npm run content:pseudo`) writes `lang/xx.js` and `lang/xx-rtl.js`, which are git-ignored.
+  - `--lint` lists unused keys. There are none today.
+- **The runtime**, by hand in `index.html`, after the generated block:
+  - `t()` returns the language's string, falling back to English. It fills `{name}` placeholders and picks plural forms with `Intl.PluralRules`. A missing key logs an error and shows the key.
+  - `applyUiStrings()` writes the marked strings. A `span.ar-run` made by `isolateArabicRuns()` counts as part of the text, so "الف" in the alphabet overview is handled, and Arabic in a new string is isolated again.
+  - `requestedLanguage()` is English unless `learnArabic_langQA` names a pseudo-language. It only reads.
+  - `loadLanguagePack()` loads the file with a `<script>`.
+  - The old INIT block is now `bootApp()`, run by `whenLanguageReady()`. In English it runs at once, as before. In another language it runs once the file has loaded. The service worker's registration stays outside it.
+- **The pseudo files are written by the QA check itself,** not by a separate step in `npm run qa`, so a `--grep` run sees the current table too.
+- **One change from §5.4 and §5.7:**
+  - When a language file can't load, the browser itself logs the missing file ("Failed to load resource").
+  - The app adds no error of its own and throws nothing, and it carries on in English.
+  - The QA check asserts exactly that: one failed request, `lang/xx.js`, and no script error.
+- **QA**, three new checks:
+  - the markup's strings equal `UI_STRINGS`, `t()` fills placeholders and plurals and reports a missing key, and English requests no language file;
+  - in `xx` and `xx-rtl`, every marked string, attribute and the title show `⟦…⟧`, and every nav view opens with no error;
+  - a language file that can't load leaves the app in English.
+- **Lint fixtures:** 21 for `ui-strings.js`. They cover unkeyed text and attributes, an unknown key, a block tag inside `data-i18n-html`, two text runs, stale and rewritten markup with escaping, a run beside a child, every `ui.json` rule, the pseudo transform and `languages.json`.
+- **`tools/rendered-text-diff.js`:**
+  - It makes 515 dumps, about 2.7 million characters: onboarding, the six views, Settings, the letter detail, three vocabulary modes, Search, placement, and 4,362 lesson steps on three tracks.
+  - The result is byte-identical to `main`, in 154 s for the control and the comparison.
+  - With "Next →" changed to "Next ›" in `ui.json`, it failed and named every lesson step showing it.
+- **`index.html`:** 3,788,296 bytes before, 3,807,667 after (19 KB more: the table, the attributes, the loader).
+- **Found while building, for later:** `privacy.html` and `manifest.json` (the app's name and description) also carry English a learner sees, outside `index.html`. M29.2's scope should cover them.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` and `rendered-text-diff` are byte-identical to `origin/main`;
+  - `npm run qa` is 318 / 318, with the three new checks. The first full run failed one guard: the M22.3 check that counts every `fetch(` in `index.html` found one in the new loader's comment. The comment was reworded, the guard was left as it is, and the full run was repeated.
 
 ## 6. M29.1c — content by language
 

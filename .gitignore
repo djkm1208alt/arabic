@@ -12,3 +12,8 @@ __pycache__/
 # the app, and never committed — may be copyrighted.
 # (First added in 7966b2e; lost in the 67e8e3c restore; put back here.)
 reference/
+
+# M29.1b — the QA pseudo-languages, written by `build-content.js --pseudo`
+# (npm run qa runs it first). Never committed, never shown to a learner.
+lang/xx.js
+lang/xx-rtl.js
