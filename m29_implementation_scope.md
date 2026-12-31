@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is built (§5.8).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is built (§6.7).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -183,6 +183,7 @@ It touches the build tool, every content file, most of `index.html`'s script and
 - **Clean checks:** `npm run qa`, the a11y audit, lint fixtures and `signed-out-diff` are clean.
 
 ### 5.8 As built (M29.1b)
+- **Merged** via PR #155 (2026-12-31, main `5769755`).
 - **Branch:** `claude/m29-1b-core`, from `main` at `e972607`.
 - **The markup, measured:**
   - On `main`, the markup held 173 pieces of English with no key, text and attributes, in `<head>` and `<body>`.
@@ -277,12 +278,56 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
 - **Live and draft:** a fixture language marked live with one missing entry fails `content:check`. The same language marked draft passes, and reports the missing entry.
 - **Unchanged English:** `rendered-text-diff` is byte-identical, and the other checks are clean.
 
+### 6.7 As built (M29.1c)
+- **Branch:** `claude/m29-1c-content`, from `main` at `5769755`.
+- **What there is to translate, measured:** 9,947 distinct English strings in 13,514 places, 716,000 characters, with no two sharing a key. That covers the compiled content tables only. The scope's 17,300 (§3.2) also counted the lessons and tables written by hand in the script, which this PR doesn't reach (see "Two changes", below).
+- **`tools/content-i18n.js`** (Node built-ins only):
+  - `FIELDS`: the 54 field paths that hold English a learner reads, by table: lexemes, texts, grammar, marks, syllables, minimal pairs, skills, levels, descriptors, the search crosswalk's notes, the curriculum's units and lessons, and every text field of a data lesson's steps, exercises and variants. A value is translated only if it holds Latin letters, so a pure-Arabic option is left alone.
+  - **Every other field is named**, with why it isn't translated: ids and references, tags the code reads, answer keys, audio, transliteration, Arabic shown as it is, authors' notes, and the search terms (§10 P9). The build fails on a field holding English that neither list names, so a new field can't slip past translation.
+  - `i18nNormalize()`, `i18nKey()` (32-bit FNV-1a, in base 36) and `i18nWalk()` are written into the generated block with `Function.prototype.toString()`, so the page and the build key every string with the same code.
+  - The translation memory's format (`content/i18n/<code>/tm.json`), the glossary's (`glossary.json`) and a language's interface strings (`ui.json`, with `content/ui.json`'s keys), with their validation.
+  - Matching, and the checks on each entry: placeholders, Arabic runs and glossary terms.
+- **The build:**
+  - It keys the compiled content on every run and stops on a collision or an unnamed field.
+  - For a draft or live language in `languages.json`, `--check` matches its translation memory. A live language fails on a missing string, a stale entry or a missing interface string; a draft's counts are reported.
+  - `--write-app` writes `lang/<code>.js` for each live language, and `--check` fails when one is out of date. There is none today.
+  - `--pseudo` now fills the pseudo-languages' content with every string, wrapped. The `xx` file is about 1.4 MB, git-ignored.
+- **`tools/i18n-check.js`** (also `npm run i18n:check`): the same matching plus the per-entry checks, failing on a broken entry in any language. `--pseudo` runs it on the pseudo-languages as a self-test: 9,947 of 9,947 strings pass. With no draft or live language, it says so and exits 0.
+- **The runtime:**
+  - **A small script in `<head>`** reads the QA flag and, for a pseudo-language, writes `<script src="lang/<code>.js">` with `document.write`. The file loads before the app's script runs. English writes and loads nothing.
+  - **`applyContentLanguage()`** runs right after the generated block, before any derived table (`vocabulary`, the starter deck, `arabicAlphabet`, the hand-written lessons' copies) is built. Each is built from translated content, with no renderer changed.
+  - **Each English value replaced is kept.** `contentEnglish(holder, key)` reads it, and `undoContentLanguage()` puts it all back.
+  - **Search matches English** (§10 P9): its index reads `contentEnglish()`, and its results show the learner's language.
+  - `whenLanguageReady()` no longer waits: the file is already loaded, so it writes the markup's strings and boots. `loadLanguagePack()` stays for switching (M29.1f).
+- **Code that read content English to decide something (§6.3):**
+  - Three places marked an answer right by comparing English text: `buildReadChooseMeaningQuestion`, `buildListenChooseMeaningQuestion` with its renderer, and the vocabulary quiz's "show the right one" after a wrong answer. Each now reads a flag set when the options are built. The shuffle is unchanged, so English renders the same.
+  - Every other comparison of content English drops a duplicate distractor or an equal option. It runs on what the learner sees, which is right in any language, so it is left as it is.
+  - Grading by `correct` and by key, matching by index, and the label-target answers never read the English.
+- **Two changes from §6.3:**
+  1. **The hand-written lessons and tables move with M29.1d,** not here. These are the eleven catalog lessons in the script, `HARAKAT`, `ARTICULATION`, `VOCAB_CATEGORIES`, `PRACTICE_LESSONS`, `EMPHASIS_META`, `REVIEW_QUEUE_META` and the rest. Their English is string literals in the script, which the build can't read as data, and some of it is computed at load. M29.1d's sweep of the script's strings, with its allowlist, is the tool for them. Their copies of content (a hand-written lesson's word meanings) are already translated, because the overlay runs first.
+  2. **The overlay runs before the derived tables are built,** not after load, so switching language in place (§10 P8) can't just undo and re-apply it: the copies the script made at load would stay in the old language. M29.1f has to rebuild those copies or reload the page. A reload that comes back to the same view and step is the simpler of the two, and nothing is lost, because progress is saved as the learner goes. That choice is for M29.1f's PR.
+- **Composed strings:** strings the build writes into a lesson ("Spell “house” (bayt)", the build exercises' hint) are in the compiled tables, so they are translated as content. Strings the page composes at runtime ("What does this word mean?", the generated lessons' titles) are M29.1d's.
+- **QA,** two new checks:
+  - **In `xx`,** no content string is left in English on any screen. The rendered-text tool's session is reused: onboarding, every view, Settings, the letter detail, the vocabulary modes, Search, placement, and every step of every available lesson on three tracks. A line equal to a content string fails. The script's own strings that happen to equal one ("Finish", "School & Learning") are listed in the check, by source, for M29.1d to remove, and the check fails on an entry no screen shows any more.
+  - **The overlay put back gives the English tables exactly,** byte for byte, and put on again gives the same translation; it replaces as many values as the build counts. Search for "house" finds the same results in `xx` as in English, shown in `xx`. The quiz and listen-choose-meaning find the right option by its flag.
+- **Lint fixtures:** 18 for `content-i18n.js`. They cover normalising (with Arabic untouched), a pinned key, the walk, an unnamed field, a real 32-bit collision ("word 17035" and "word 172000"), `#ctx`, a dropped or added placeholder, changed or added Arabic, a glossary term, the memory's validation, live and draft matching, and the language file's content.
+- **Live and draft, end to end,** on a scratch copy (not committed): a fixture language with every string but one translated. Marked live, `content:check` failed and named the missing string; marked draft, it passed and reported "9946 of 9947".
+- **`index.html`:** 3,807,672 bytes on `main`, 3,814,922 after (7 KB more: the field list, the three functions, the loader and the overlay).
+- **Load time in `xx`:** the overlay replaces 13,514 values in about 80 ms in headless Chromium. The page's load event comes at about 530 ms in `xx`, with the 1.4 MB pseudo file, against about 440 ms in English, which is unchanged.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `rendered-text-diff` is byte-identical to `origin/main` (515 dumps, 4,362 lesson steps, 158 s);
+  - `npm run qa` is 320 / 320, with the two new checks.
+
 ## 7. M29.1d — interface strings in the script
 
 - **Every interface string in the hand-written script moves into `ui.json`** and is called through `t()`. That covers headings, buttons, feedback, toasts, empty states, the account and sync panel, Search's interface, Insights, placement and the "What's built" list.
 - **The unwrapped-English check** (a QA check) renders every view, modal and lesson step in `xx`. It fails on any visible text node, or interface attribute, with two or more Latin letters that isn't inside `⟦…⟧`.
   - Skipped are transliteration (marked `data-i18n-skip` by its renderer, scope §8) and the names the glossary keeps.
   - It starts with an allowlist of what's left, in `tools/i18n-unwrapped-allow.json`. That list only shrinks, like the register ratchet (§10 P7).
+- **From M29.1c:** the hand-written lessons and tables (§6.7) come with the script's strings: their labels to `ui.json`, and the catalog lessons' text with them. The M29.1c QA check's list of script strings that equal a content string empties here.
 - **Probably two PRs, by area,** each taking its share off the allowlist:
   - **d1:** the lesson engine, exercises, quizzes, flashcards, review and placement;
   - **d2:** the rest.

@@ -35,7 +35,18 @@
          Validate, then write the QA pseudo-languages lang/xx.js and
          lang/xx-rtl.js from the English (M29.1b). They are git-ignored,
          never listed and never shown to a learner; `npm run qa` runs this
-         first. See m29_implementation_scope.md §5.5.
+         first. See m29_implementation_scope.md §5.5. From M29.1c they carry
+         every content string too, wrapped (§6).
+
+     Content by language (M29.1c, m29_implementation_scope.md §6): every
+     run keys the compiled content's English through tools/content-i18n.js
+     and stops if two strings share a key. For each language in
+     content/i18n/languages.json that is a draft or live, --check matches its
+     translation memory (content/i18n/<code>/tm.json) against that English: a
+     live language fails on a string with no translation or an entry that
+     matches no string; a draft's counts are reported. --write-app writes
+     lang/<code>.js for each live language, and --check fails when one is out
+     of date. tools/i18n-check.js runs the per-entry checks.
 
      node tools/build-content.js --lint
          Validate (as above — always on, always blocking), then print the
@@ -143,6 +154,9 @@ function load() {
         data._languages = readJSON(path.join(CONTENT_DIR, "i18n", "languages.json"));
         errors.push(...validateLanguages(data._languages));
     } catch (e) { data._languages = []; errors.push(`i18n/languages.json: cannot parse — ${e.message}`); }
+    // M29.1c — each draft or live language's translations (content/i18n/<code>/).
+    data._langFiles = {};
+    for (const l of data._languages) if (l && (l.status === "draft" || l.status === "live")) data._langFiles[l.code] = readLanguage(CONTENT_DIR, l.code);
 
     // M24.1 — the search crosswalk (English grammar words → their closest
     // Arabic equivalent, or an honest known gap). Optional: absent → [].
@@ -1053,6 +1067,13 @@ function compile(data, legacyMap) {
         "};",
         "/* M29.1b — the languages, from content/i18n/languages.json. */",
         "const LANGUAGES = " + JSON.stringify(data._languages || []) + ";",
+        "/* M29.1c — the content fields a learner reads in English, and how each",
+        "   string is keyed and found; from tools/content-i18n.js, so the page",
+        "   and the build key every string the same way. */",
+        "const CONTENT_I18N_FIELDS = [",
+        ...I18N_FIELDS.map(f => "  " + JSON.stringify(f) + ","),
+        "];",
+        ...I18N_RUNTIME.map(f => f.toString()),
         MARKER_END,
     ].join("\n");
 }
@@ -1077,6 +1098,17 @@ const { validateSearchTerms } = require("./search-terms.js");
 const { registerLint, buildCorpus: registerCorpus } = require("./register-lint.js");
 // M29.1b — the interface table, the markup it writes, the pseudo-languages.
 const { validateUi, validateLanguages, syncMarkup, unusedKeys, pseudoTable, PSEUDO_LANGS, languageFile } = require("./ui-strings.js");
+// M29.1c — the content's English by language: the field list, keys, matching.
+const { FIELDS: I18N_FIELDS, RUNTIME_FUNCTIONS: I18N_RUNTIME, sourceStrings, unlistedFields, readLanguage, checkLanguage, packContent, pseudoContent } = require("./content-i18n.js");
+
+/* M29.1c — the compiled CONTENT, read back from the block it was written to,
+   so the strings keyed are exactly the ones the page holds. */
+function compiledContent(block) {
+    const ctx = {};
+    require("vm").createContext(ctx);
+    require("vm").runInContext(block + "\n;this.CONTENT = CONTENT;", ctx);
+    return ctx.CONTENT;
+}
 
 function main() {
     const args = new Set(process.argv.slice(2));
@@ -1125,13 +1157,30 @@ function main() {
         process.exit(1);
     }
 
+    /* M29.1c — every content string the field list reaches, keyed. Two
+       strings with one key block every run. */
+    const block = compile(data, legacyMap);
+    const compiled = compiledContent(block);
+    const source = sourceStrings(compiled);
+    const unlisted = unlistedFields(compiled).map(p => `${p} holds English that is neither translated nor named as not for learners: add it to FIELDS, NOT_LEARNER_KEYS or NOT_LEARNER_PATHS in tools/content-i18n.js`);
+    if (source.collisions.length || unlisted.length) {
+        console.error("content strings FAILED (tools/content-i18n.js):");
+        source.collisions.concat(unlisted).forEach(e => console.error("  - " + e));
+        process.exit(1);
+    }
+    let occurrences = 0;
+    for (const s of source.map.values()) occurrences += s.count;
+    const langChecks = data._languages.filter(l => data._langFiles[l.code])
+        .map(l => Object.assign({ lang: l }, checkLanguage(l, data._langFiles[l.code], source, data._ui)));
+    const packFor = (l) => ({ code: l.code, dir: l.dir, ui: data._langFiles[l.code].ui, content: packContent(data._langFiles[l.code], source) });
+
     if (args.has("--pseudo")) {
         const dir = path.join(ROOT, "lang");
         fs.mkdirSync(dir, { recursive: true });
-        const ui = pseudoTable(data._ui);
+        const ui = pseudoTable(data._ui), content = pseudoContent(source);
         for (const { code, dir: textDir } of PSEUDO_LANGS)
-            fs.writeFileSync(path.join(dir, code + ".js"), languageFile({ code, dir: textDir, ui, content: {} }));
-        console.log(`wrote the QA pseudo-languages: ${PSEUDO_LANGS.map(l => "lang/" + l.code + ".js").join(", ")} (${Object.keys(ui).length} interface strings).`);
+            fs.writeFileSync(path.join(dir, code + ".js"), languageFile({ code, dir: textDir, ui, content }));
+        console.log(`wrote the QA pseudo-languages: ${PSEUDO_LANGS.map(l => "lang/" + l.code + ".js").join(", ")} (${Object.keys(ui).length} interface strings, ${source.map.size} content strings).`);
         return;
     }
 
@@ -1155,8 +1204,15 @@ function main() {
     }
 
     const counts = Object.fromEntries(Object.keys(FILES).map(k => [k, data[k].length]));
-    const block = compile(data, legacyMap);
     const html = fs.readFileSync(INDEX_HTML, "utf8");
+    // M29.1c — each draft or live language's matching: a live one's problems
+    // fail --check, a draft's are reported (scope §4.9).
+    const reportLanguages = () => langChecks.forEach(({ lang, report }) => {
+        const c = report.content;
+        console.log(`  ${lang.code} (${lang.status}): ${c.translated} of ${c.strings} content strings translated, ${c.stale.length} stale; ${report.ui.strings - report.ui.missing.length} of ${report.ui.strings} interface strings`);
+    });
+    const langErrors = langChecks.flatMap(c => c.lang.status === "live" ? c.errors : []);
+    const liveFiles = data._languages.filter(l => l.status === "live").map(l => ({ file: path.join(ROOT, "lang", l.code + ".js"), text: languageFile(packFor(l)) }));
     const current = extractBlock(html);
 
     if (args.has("--check")) {
@@ -1170,7 +1226,18 @@ function main() {
             markup.stale.forEach(e => console.error("  - " + e));
             process.exit(1);
         }
-        console.log(`content OK and index.html in sync — ${sum(counts)} objects (${describe(counts)}), ${Object.keys(data._ui).length} interface strings (${markup.count} in the markup).`);
+        if (langErrors.length) {
+            console.error("languages FAILED — a live language must translate every string (m29_learners_language_scope.md §4.9):");
+            langErrors.forEach(e => console.error("  - " + e));
+            process.exit(1);
+        }
+        const staleFiles = liveFiles.filter(f => !fs.existsSync(f.file) || lf(fs.readFileSync(f.file, "utf8")) !== lf(f.text));
+        if (staleFiles.length) {
+            console.error("STALE — " + staleFiles.map(f => path.relative(ROOT, f.file)).join(", ") + " out of date. Run: node tools/build-content.js --write-app");
+            process.exit(1);
+        }
+        console.log(`content OK and index.html in sync — ${sum(counts)} objects (${describe(counts)}), ${Object.keys(data._ui).length} interface strings (${markup.count} in the markup), ${source.map.size} content strings to translate (${occurrences} places).`);
+        reportLanguages();
         return;
     }
 
@@ -1190,6 +1257,14 @@ function main() {
             fs.writeFileSync(INDEX_HTML, updated);
             console.log("updated index.html" + (lf(withBlock) !== lf(html) ? " CONTENT block" : "") + (written.stale.length ? ` and ${written.stale.length} interface string(s) from content/ui.json` : "") + ".");
         }
+        // M29.1c — each live language's file.
+        for (const f of liveFiles) {
+            if (fs.existsSync(f.file) && lf(fs.readFileSync(f.file, "utf8")) === lf(f.text)) continue;
+            fs.mkdirSync(path.dirname(f.file), { recursive: true });
+            fs.writeFileSync(f.file, f.text);
+            console.log("wrote " + path.relative(ROOT, f.file) + ".");
+        }
+        langErrors.forEach(e => console.log("  ! " + e));
     }
 
     console.log("");
@@ -1200,6 +1275,8 @@ function main() {
     if (data.curriculum) console.log("  curriculum     " + data.curriculum.units.length + " units, " + data.curriculum.lessons.length + " lessons");
     console.log("  lessons (data) " + (data.lessons || []).length);
     console.log("  search terms   " + (data.searchTerms || []).length + " crosswalk entries, " + (data._searchTermGaps || []).length + " known gaps");
+    console.log("  to translate   " + source.map.size + " content strings in " + occurrences + " places; " + Object.keys(data._ui).length + " interface strings");
+    reportLanguages();
     if (!args.has("--write-app")) console.log("\n(run with --write-app to splice into index.html, or --check to verify)");
 }
 

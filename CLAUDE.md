@@ -32,6 +32,13 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   `ui.json`, not the markup's text. The script's own strings follow in M29.1d
   (`m29_implementation_scope.md` §5, §7). M29.1 PRs also run
   `node tools/rendered-text-diff.js`, which must be byte-identical.
+- **Content's English stays in `content/*.json`** (M29.1c). Another
+  language's translations go in `content/i18n/<code>/` (`tm.json`,
+  `glossary.json`, `ui.json`); `content:check` fails on a live language's
+  missing or stale entry, and `node tools/i18n-check.js` runs the per-entry
+  checks. A new content field that holds English must be on
+  `tools/content-i18n.js`'s `FIELDS`, or named there as not for learners;
+  the build fails otherwise.
 - Some large hand-authored lookup tables (e.g. the M20.9 articulation
   diagram data) live directly in `index.html` by deliberate exception —
   see the relevant `mXX_..._scope.md` doc's "Architectural decision"

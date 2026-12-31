@@ -9,7 +9,8 @@
     "content:write": "node tools/build-content.js --write-app",
     "audio:manifest": "node tools/build-audio-manifest.js",
     "qa": "node tools/qa-harness.js",
-    "content:pseudo": "node tools/build-content.js --pseudo"
+    "content:pseudo": "node tools/build-content.js --pseudo",
+    "i18n:check": "node tools/i18n-check.js"
   },
   "devDependencies": {
     "playwright": "1.56.1"
