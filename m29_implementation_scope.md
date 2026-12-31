@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is built (§7.1).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is in PR #157 (§7.1). M29.1d2, the rest of the script's strings, is built (§7.2): the script writes no interface English of its own.
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -354,8 +354,8 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
 - **Transliteration** is marked `[data-i18n-skip]` where d1's renderers write it: the example-set cards, a name that is itself transliteration, tracing titles, letter examples, reading cards, the audio exercise, the answer transcript, the letter picker and the generated "Good to know" notes. Elsewhere the content-transliteration rule covers it.
 - **A part of speech** (`lexemes[].pos`, and the `sound` tag on a data lesson's word card) is a tag the code reads. It shows through `POS_LABEL`, one key per tag.
 - **Kept as they are:**
-  - **Placement's reasons** ("you set this yourself") are saved in the progress profile and synced, so they stay English, as data. d2 translates them where Progress shows them.
-  - **The Learn view's placement suggestion** is d2's. It builds a sentence from lower-cased skill names and "is" or "are", so it has to be rewritten as whole sentences.
+  - **Placement's reasons** ("you set this yourself") are saved in the progress profile and synced, so they stay English, as data. No screen shows them (§7.2).
+  - **The Learn view's placement suggestion** is d2's. It builds a sentence from lower-cased skill names and "is" or "are", so it has to be rewritten as whole sentences (done in §7.2).
 - **Tables built at load** (the catalog lessons, the emphasis, the topics, the roles, the stroke phases, the part-of-speech labels) call `t()` when the page starts, as the content overlay does (§6.7, change 2). Switching language in place would have to rebuild them, which is one more reason for M29.1f's reload.
 - **Local variables named `t`** (a text object, in `exGenCloze`, `exGenOrder`, `exGenLabel`, `buildPlacementItems`, `reviewItemFor` and two `TANWIN` maps) are renamed, so `t()` can be called there.
 - **What the walk can't see:** the session renders each step as it first appears, so answer feedback, placement's later screens, a review run, the recorder's states and the nudge aren't on the list. Their strings were found by listing every English literal in d1's functions, and none is left.
@@ -369,6 +369,50 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - `signed-out-diff` is byte-identical to `origin/main`;
   - `rendered-text-diff` is byte-identical to `origin/main` (515 dumps, 4,362 lesson steps);
   - `npm run qa` is 321 / 321, with the new check.
+
+### 7.2 As built (M29.1d2)
+- **Branch:** `claude/m29-1d2-rest`, from `claude/m29-1d1-engine` at `2c80f64` (PR #157), so its PR follows #157.
+- **What moved:** 333 more interface strings into `content/ui.json`, from 700 to 1,033. With them the script writes no interface English of its own, and the allowlist is empty. They cover:
+  - Settings and onboarding;
+  - the account and sync panel: the Account group, the sign-in and create-account dialog, every sign-in error, the sync status, what hasn't synced, the sign-out warning and the deletion dialog;
+  - Home, Learn (the level cards, units and lessons), the Word Bank, the letter detail and Progress, with its Insights and the skills panel;
+  - Search: its intro, groups, results, reasons and status line;
+  - the articulation diagrams (`ARTICULATION`, `ARTICULATION_ZONES`), 109 keys named `artic.<letter>.<field>`.
+- **Sentences, not pieces:**
+  - **The Learn view's placement line** had built "Your reading and grammar are around B1" from lower-cased skill names and "is" or "are". It is now one sentence for each set of core strands (`learn.suggest.level.<strands>`, seven), followed by one of three next-step sentences.
+  - **The skills panel's "So far" line** has six, one for each set of one or two strands.
+  - **Composed sentences:** sentences the code had joined ("…couldn't be synced." + " If you sign out now…") are one string each.
+  - **Server text:** the server's own password-rule sentence stays as the server writes it, inside a translated sentence.
+  - **English is unchanged:** a QA check rebuilds the old English for every set of strands and compares.
+- **Values that need a label:**
+  - **A lexeme's topic** is a tag ("home", "verbs") that Search showed raw. It now shows through `topic.<tag>`, and `content:check` fails on a topic without one. The card tag's fallback, which capitalised the raw tag, capitalises the label instead.
+  - **The study date** is stored as `toDateString()` text ("Fri Dec 11 2026"). It is shown through `date.short`, with a key for each weekday and month. Stored progress is unchanged.
+  - **The sync time** ("Synced at 14:05") still uses the device's own time format.
+- **Kept as they are, and why:**
+  - **Placement's reasons** are progress data. No screen shows them, so they stay English, unchanged in the profile and in sync (§7.1 said d2 would translate them on Progress; Progress doesn't show them).
+  - **Search's example chips** ("past tense", "house") are English queries. Search matches English (§6.7), so they are marked `[data-i18n-skip]`, beside the intro that says so.
+  - **Not interface text:** the date parser's month names, Search's stopwords, fonts and key names are data, not interface text.
+- **`tAppend(el, key, nodes)`:**
+  - **What it does:** it writes a string whose placeholder is a DOM node, so "Signed in as {email}." keeps the address as text, never parsed as HTML.
+  - **Checked:** a QA check passes it a name with tags in it.
+- **The walk** gains five dumps: placement's skill picker and first question, the sign-in and create-account dialogs, the sign-out warning and the deletion dialog. None sends a request. Both sides of the English diff run them, so it now has 520 dumps.
+- **The checks after d2:**
+  - **The allowlist:** `tools/i18n-unwrapped-allow.json` is empty. The M29.1d QA check now fails on any English outside `⟦…⟧` on a screen, and on any entry put back on the list.
+  - **M29.1c's list** of script strings equal to content is gone. Any content English on a screen in `xx` now fails.
+  - **The unused-key lint** counts a key the script names as a string, or builds from a prefix (`t("date.month." + m)`), as used. A lint fixture covers it.
+- **The rule:** CLAUDE.md now says that no interface English is written inline in code or markup, and every interface string is a `ui.json` key (scope §4.2).
+- **QA:**
+  - **Found while building:** M29.1c's overlay check found Search's results by splitting the page on the English "results for". That text is now translated, so the check reads the results list instead.
+  - **A new check** covers the strings built at runtime: every strand set, every day of a year, every topic, Search's group buttons, what hasn't synced, and `tAppend()`.
+- **`index.html`:** 3,849,740 bytes after d1, 3,867,828 after d2.
+- **Acceptance (§7):** the allowlist is empty, every screen the walk renders shows no unwrapped English in `xx`, and `rendered-text-diff` is byte-identical.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `i18n-check --pseudo`: 1,033 of 1,033 interface strings in `xx` and `xx-rtl`;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `rendered-text-diff` is byte-identical to `origin/main` (520 dumps, 4,362 lesson steps);
+  - `npm run qa` is 322 / 322, with the new check.
 
 ## 8. M29.1e — right to left and longer text
 

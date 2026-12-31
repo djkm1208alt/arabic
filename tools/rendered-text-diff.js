@@ -169,6 +169,26 @@ async function runSession(browser, file, opts) {
     await page.waitForTimeout(400);
     add("search: house", await page.evaluate(() => __dump(document.getElementById("view-search"))));
     add("placement, first screen", await page.evaluate(() => { startPlacement(); const t = __dump(document.getElementById("view-placement")); setView("home"); return t; }));
+    // M29.1d2 — the dialogs and screens a first render doesn't reach. None
+    // of them sends a request: the account ones only draw their form.
+    add("placement, skills and first question", await page.evaluate(() => {
+        startPlacement();
+        placementState.phase = "picker"; renderPlacement();
+        const picker = __dump(document.getElementById("view-placement"));
+        placementBegin();
+        const question = __dump(document.getElementById("view-placement"));
+        setView("home");
+        return picker + "\n[next step]\n" + question;
+    }));
+    for (const [label, open] of [["account: sign in", "openAccountDialog('signin')"], ["account: create", "openAccountDialog('signup')"],
+                                 ["account: sign-out warning", "openSignOutWarning()"], ["account: delete", "openDeleteAccountDialog()"]])
+        add(label, await page.evaluate((open) => {
+            (0, eval)(open);
+            const cards = document.querySelectorAll(".modal-card");
+            const text = __dump(cards[cards.length - 1]);
+            document.querySelectorAll(".modal-overlay").forEach(o => o.remove());
+            return text;
+        }, open));
 
     // Every step of every available lesson, on each track.
     const lessonIds = await page.evaluate(() => {
@@ -250,7 +270,7 @@ async function main() {
             } else {
                 const chars = base1.entries.reduce((n, [, t]) => n + t.length, 0);
                 console.log(`PASS  the rendered text is byte-identical to ${REF}`);
-                console.log(`      ${base1.entries.length} dumps: onboarding, ${NAV_VIEWS.length} views, Settings, the letter detail, 3 vocabulary modes, Search, placement,`);
+                console.log(`      ${base1.entries.length} dumps: onboarding, ${NAV_VIEWS.length} views, Settings, the letter detail, 3 vocabulary modes, Search, placement, the account dialogs,`);
                 console.log(`      and ${base1.steps} lesson steps (${base1.lessons} lessons × ${TRACKS.length} tracks); ${chars.toLocaleString("en")} characters; ${Math.round((Date.now() - t0) / 1000)} s`);
             }
         }

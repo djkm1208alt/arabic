@@ -4789,6 +4789,47 @@ async function main() {
         await context.close();
     });
 
+    await check("M29.1d2: the strings built from a key at runtime: each set of strands in the Learn suggestion and the Progress headline, every stored date, every topic, Search's group buttons and what hasn't synced read as they did; tAppend() puts an email in as text", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await gotoApp(page);
+        const r = await page.evaluate(() => {
+            const bad = [];
+            const core = ["reading", "vocabulary", "grammar"];
+            const name = id => (SKILLS.find(s => s.id === id) || {}).name || id;
+            for (let mask = 1; mask < 8; mask++) {
+                const known = core.filter((_, i) => mask & (1 << i));
+                // the English placementSuggestion() and renderSkillsPanel() composed before M29.1d2
+                const names = known.map(s => name(s).toLowerCase());
+                const basis = names.length >= 3 ? "reading, vocabulary and grammar" : names.length === 2 ? `${names[0]} and ${names[1]}` : names[0];
+                const was = `Your ${basis} ${names.length === 1 ? "is" : "are"} around <strong>B1</strong>.`;
+                const now = t("learn.suggest.level." + known.join("-"), { level: "<strong>B1</strong>" });
+                if (now !== was) bad.push(`${known.join("-")}: ${now} ≠ ${was}`);
+                if (known.length < 3) {
+                    const was2 = `So far: B1, from your ${known.map(name).join(" and ")}. Keep going to place the rest.`;
+                    const now2 = t("skills.soFar." + known.join("-"), { level: "B1" });
+                    if (now2 !== was2) bad.push(`${known.join("-")}: ${now2} ≠ ${was2}`);
+                }
+            }
+            for (let d = new Date(2026, 0, 1); d.getFullYear() === 2026; d.setDate(d.getDate() + 1))
+                if (formatStoredDay(d.toDateString()) !== d.toDateString()) bad.push(`${d.toDateString()} → ${formatStoredDay(d.toDateString())}`);
+            for (const tag of new Set((CONTENT.lexemes || []).map(l => l.topic).filter(Boolean)))
+                if (UI_STRINGS["topic." + tag] === undefined || topicTagLabel(tag) !== tag) bad.push(`topic ${tag}`);
+            for (const meta of Object.values(SEARCH_GROUP_META))
+                if (t(meta.more, { n: 7 }) !== "Show all 7 " + meta.label.toLowerCase()) bad.push(`search: ${t(meta.more, { n: 7 })}`);
+            const pend = [t("sync.pending.lessons", { n: 1 }), t("sync.pending.lessons", { n: 2 }), t("sync.pending.answers", { n: 1 }), t("sync.pending.settings", { n: 3 })].join("|");
+            if (pend !== "1 lesson|2 lessons|1 answer|3 settings and stats") bad.push(`pending: ${pend}`);
+            const el = document.createElement("p");
+            const who = document.createElement("strong");
+            who.textContent = "<b>a</b>@example.test";
+            tAppend(el, "account.signedInAs", { email: who });
+            return { bad, text: el.textContent, html: el.innerHTML };
+        });
+        assert(r.bad.length === 0, `${r.bad.length} differ: ${r.bad.slice(0, 5).join("; ")}`);
+        assert(r.text === "Signed in as <b>a</b>@example.test." && !/<b>/.test(r.html), `tAppend gave ${r.html}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "runtime keys");
+        await context.close();
+    });
+
     await check("M29.1b: in the QA pseudo-languages xx and xx-rtl every marked string, attribute and the title show ⟦…⟧, and every nav view still opens with no error", async () => {
         // Written fresh from content/ui.json, so `--grep` runs see the current table.
         require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
@@ -4864,36 +4905,27 @@ async function main() {
     await check("M29.1c: in xx, no content string is left in English on any screen: onboarding, every view, Settings, the letter detail, the vocabulary modes, Search, placement, and every step of every available lesson on each track", async () => {
         const { english, normalize } = contentSource();
         const run = await xxRun();
-        // Runs the script writes itself that happen to equal a content string.
-        // They are M29.1d's: M29.1d1 took the lesson engine's off, and M29.1d2,
-        // which moves the rest of the script's strings to ui.json, empties the
-        // list. An entry no screen shows any more fails, so it only shrinks.
-        const FROM_THE_SCRIPT = {
-            "Settings' Done button": ["Done"],
-            "the Learn view's placement suggestion, which names the first unit": ["The Arabic Alphabet"],
-        };
-        const allowed = new Map();
-        for (const list of Object.values(FROM_THE_SCRIPT)) for (const s of list) allowed.set(s, 0);
+        // M29.1d2 emptied the list of the script's own strings that equal a
+        // content string: the script writes no English of its own now, so any
+        // content English on a screen is a string the overlay missed.
         const left = [];
         for (const [screen, runs] of run.screens) for (const r of runs.keys()) {
             const n = normalize(r.replace(/^[a-z-]+=/, ""));
-            if (!english.has(n)) continue;
-            if (allowed.has(n)) allowed.set(n, allowed.get(n) + 1);
-            else left.push(`${screen}: ${JSON.stringify(n.slice(0, 80))}`);
+            if (english.has(n)) left.push(`${screen}: ${JSON.stringify(n.slice(0, 80))}`);
         }
-        const unseen = [...allowed].filter(([, c]) => c === 0).map(([s]) => s);
         assert(run.lessons >= 160 && run.steps >= 4000, `the walk covered only ${run.lessons} lessons and ${run.steps} steps`);
         assert(left.length === 0, `${left.length} content string(s) still in English, e.g. ${left.slice(0, 6).join("; ")}`);
-        assert(unseen.length === 0, `no screen shows these any more; take them off FROM_THE_SCRIPT: ${unseen.join(", ")}`);
         assert(run.wrapped > 10000, `only ${run.wrapped} translated runs`);
         assert(run.errors.length === 0, `errors in xx: ${run.errors.slice(0, 5).join(" | ")}`);
     });
 
-    await check("M29.1d: in xx, the English the script still writes itself is only what tools/i18n-unwrapped-allow.json lists, screen by screen, and every entry there is still shown (the list only shrinks)", async () => {
+    await check("M29.1d: in xx, no screen shows English outside ⟦…⟧ (tools/i18n-unwrapped-allow.json is empty, and stays so): every view, Settings, the account dialogs, the letter detail, the vocabulary modes, Search, placement and every lesson step", async () => {
         const U = require("./i18n-unwrapped.js");
         const run = await xxRun();
         const allow = U.readAllow();
         assert(allow, "tools/i18n-unwrapped-allow.json is missing");
+        const listed = [...allow.values()].reduce((n, set) => n + set.size, 0);
+        assert(listed === 0, `tools/i18n-unwrapped-allow.json lists ${listed} run(s); since M29.1d2 it is empty`);
         const { fresh, stale } = U.compareAllow(run.screens, allow);
         assert(fresh.length === 0, `${fresh.length} run(s) of English outside ⟦…⟧ not on the list; put them in content/ui.json, or mark transliteration [data-i18n-skip]: ${fresh.slice(0, 8).join("; ")}`);
         assert(stale.length === 0, `${stale.length} entr(ies) no screen shows any more; run node tools/i18n-unwrapped.js --write: ${stale.slice(0, 8).join("; ")}`);
@@ -4906,7 +4938,7 @@ async function main() {
         const searchHouse = async (page) => {
             await page.evaluate(() => { openSearch(); const i = document.getElementById("searchInput"); i.value = "house"; searchOnInput(); });
             await page.waitForTimeout(400);
-            return page.evaluate(() => ({ n: document.querySelectorAll("#view-search .search-item").length, text: document.getElementById("view-search").innerText }));
+            return page.evaluate(() => ({ n: document.querySelectorAll("#view-search .search-item").length, text: document.getElementById("view-search").innerText, results: document.getElementById("searchResults").innerText }));
         };
         const english = {};
         {
@@ -4935,7 +4967,7 @@ async function main() {
         assert(/^house\b/.test(r.houseEn), `contentEnglish() of lex:hom-01 is ${r.houseEn}`);
         const search = await searchHouse(page);
         assert(search.n > 0 && search.n === english.search.n, `Search for "house" found ${search.n} in xx and ${english.search.n} in English`);
-        assert(/⟦/.test(search.text.split(/results? for/)[1] || ""), "Search's results aren't shown in the learner's language");
+        assert(/⟦/.test(search.results), "Search's results aren't shown in the learner's language");
         const g = await page.evaluate(() => {
             const q = buildListenChooseMeaningQuestion("hom-01", ["foo-09", "sch-06", "col-02"]);
             setView("vocabulary");

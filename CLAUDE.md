@@ -29,11 +29,13 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   `data-i18n-html`, `data-i18n-attr`, or `data-i18n-skip` for text the
   script writes). `npm run content:write` writes the markup's English from
   it, and `content:check` fails on unkeyed English in the markup. Edit
-  `ui.json`, not the markup's text. The script's own strings are moving too:
-  M29.1d1 moved the lesson engine's, and M29.1d2 moves the rest.
-  `node tools/i18n-unwrapped.js` lists, in the pseudo-language xx, the
-  English the script still writes itself; its list only shrinks
-  (`m29_implementation_scope.md` §5, §7). M29.1 PRs also run
+  `ui.json`, not the markup's text. **No interface English is written inline
+  in code or markup:** every interface string is a `ui.json` key, called
+  through `t()` in the script (M29.1d). QA renders every screen in the
+  pseudo-language xx and fails on English outside ⟦…⟧; `node
+  tools/i18n-unwrapped.js` lists it, and its allowlist stays empty
+  (`m29_implementation_scope.md` §5, §7). Transliteration a renderer
+  writes is marked `data-i18n-skip`. M29.1 PRs also run
   `node tools/rendered-text-diff.js`, which must be byte-identical.
 - **Content's English stays in `content/*.json`** (M29.1c). Another
   language's translations go in `content/i18n/<code>/` (`tm.json`,
