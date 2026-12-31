@@ -26,6 +26,10 @@
    -----
      node tools/rendered-text-diff.js [git-ref]     (default: origin/main)
    Exits 0 when the rendered text is byte-identical, 1 otherwise.
+
+   M29.1c: QA reuses the session (require this file: runSession) in the
+   pseudo-language xx, to check that every content string on screen is
+   translated (m29_implementation_scope.md §6.6).
    ============================================================================= */
 "use strict";
 
@@ -43,7 +47,7 @@ const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progr
 const TRACKS = ["general", "quranic", "both"];
 const SEED_PROFILE = { onboarded: true, emphasis: "both", mastered: [1, 2, 3], lessonsCompleted: [], streak: 3, lastStudied: "Fri Dec 11 2026", quizBest: 70, dailyGoal: 15, dailyProgress: { date: "Fri Dec 11 2026", count: 4 } };
 
-async function newPage(browser) {
+async function newPage(browser, errors) {
     const context = await browser.newContext({ timezoneId: "Asia/Riyadh", viewport: { width: 1280, height: 900 } });
     await context.addInitScript(() => {
         let a = 22;
@@ -66,32 +70,41 @@ async function newPage(browser) {
         };
     });
     const page = await context.newPage();
+    if (errors) {
+        page.on("pageerror", e => errors.push(e.message));
+        page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+    }
     await page.clock.setFixedTime(FIXED_TIME);
     return { context, page };
 }
 
-async function boot(page, file, seed) {
+async function boot(page, file, seed, langQA) {
     await page.goto(SEED_URL, { waitUntil: "load" });
     const key = (fs.readFileSync(file, "utf8").match(/const STORAGE_KEY = "([^"]+)"/) || [])[1];
-    await page.evaluate(([k, s]) => { localStorage.clear(); if (s) localStorage.setItem(k, JSON.stringify(s)); }, [key, seed]);
+    await page.evaluate(([k, s, lang]) => {
+        localStorage.clear();
+        if (s) localStorage.setItem(k, JSON.stringify(s));
+        if (lang) localStorage.setItem("learnArabic_langQA", lang);
+    }, [key, seed, langQA || null]);
     await page.goto("file://" + file, { waitUntil: "load" });
     await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 15000 });
 }
 
-async function runSession(browser, file) {
+async function runSession(browser, file, opts) {
+    const langQA = opts && opts.langQA, errors = opts && opts.errors;
     const entries = [];
     const add = (label, text) => entries.push([label, text]);
 
     // A fresh profile: the first-run onboarding.
     {
-        const { context, page } = await newPage(browser);
-        await boot(page, file, null);
+        const { context, page } = await newPage(browser, errors);
+        await boot(page, file, null, langQA);
         add("onboarding (fresh profile)", await page.evaluate(() => __dump(document.body) + "\n[title] " + document.title));
         await context.close();
     }
 
-    const { context, page } = await newPage(browser);
-    await boot(page, file, SEED_PROFILE);
+    const { context, page } = await newPage(browser, errors);
+    await boot(page, file, SEED_PROFILE, langQA);
     for (const v of NAV_VIEWS) add(`view ${v}`, await page.evaluate((v) => { setView(v); return __dump(document.body) + "\n[title] " + document.title; }, v));
     add("settings", await page.evaluate(() => {
         openSettings();
@@ -209,4 +222,6 @@ async function main() {
     process.exit(failed ? 1 : 0);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+
+module.exports = { runSession, compare, TRACKS };

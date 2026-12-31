@@ -10,6 +10,20 @@
 <meta name="theme-color" content="#0f6b5c">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<script>
+/* M29.1c — another language's file, lang/<code>.js, loads here, before the
+   app's script, so its strings are in place before any view or table is
+   built from the content. English loads nothing. The only other languages
+   yet are the QA pseudo-languages, which localStorage["learnArabic_langQA"]
+   turns on (m29_implementation_scope.md §6.3). */
+(function () {
+    var code = null;
+    try { code = localStorage.getItem("learnArabic_langQA"); } catch (e) { /* storage unavailable */ }
+    if (code !== "xx" && code !== "xx-rtl") return;
+    window.LANG_REQUEST = code;
+    document.write('<script src="lang/' + code + '.js"><\/script>');
+})();
+</script>
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4567,6 +4581,103 @@ const UI_STRINGS = {
 };
 /* M29.1b — the languages, from content/i18n/languages.json. */
 const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","verses":"Sahih International (quran.com translation 20)"}];
+/* M29.1c — the content fields a learner reads in English, and how each
+   string is keyed and found; from tools/content-i18n.js, so the page
+   and the build key every string the same way. */
+const CONTENT_I18N_FIELDS = [
+  "skills[].name",
+  "skills[].blurb",
+  "levels[].name",
+  "levels[].blurb",
+  "descriptors[].canDo",
+  "lexemes[].en",
+  "lexemes[].example.en",
+  "lexemes[].notes",
+  "marks[].name",
+  "marks[].fn",
+  "syllables[].gloss",
+  "grammar[].name",
+  "grammar[].rule",
+  "grammar[].commonErrors[]",
+  "texts[].en",
+  "texts[].sentences[].en",
+  "texts[].turns[].en",
+  "texts[].words[].gloss",
+  "minimalPairs[].words[].en",
+  "minimalPairs[].words[].notes",
+  "searchTerms[].note",
+  "curriculum.units[].title",
+  "curriculum.units[].blurb",
+  "curriculum.lessons[].title",
+  "curriculum.lessons[].blurb",
+  "lessons[].title",
+  "lessons[].smartNudge.prompt",
+  "lessons[].steps[].title",
+  "lessons[].steps[].body[]",
+  "lessons[].steps[].intro",
+  "lessons[].steps[].message",
+  "lessons[].steps[].prompt",
+  "lessons[].steps[].explanation",
+  "lessons[].steps[].finishLabel",
+  "lessons[].steps[].options[].label",
+  "lessons[].steps[].items[].english",
+  "lessons[].steps[].items[].name",
+  "lessons[].steps[].items[].examples[].english",
+  "lessons[].steps[].word.english",
+  "lessons[].steps[].questions[].prompt",
+  "lessons[].steps[].questions[].explanation",
+  "lessons[].steps[].questions[].options[].label",
+  "lessons[].steps[].exercise.prompt",
+  "lessons[].steps[].exercise.explanation",
+  "lessons[].steps[].exercise.hint",
+  "lessons[].steps[].exercise.options[].en",
+  "lessons[].steps[].exercise.options[].label",
+  "lessons[].steps[].exercise.pairs[].b",
+  "lessons[].steps[].exercise.variants.*.prompt",
+  "lessons[].steps[].exercise.variants.*.explanation",
+  "lessons[].steps[].exercise.variants.*.hint",
+  "lessons[].steps[].exercise.variants.*.options[].en",
+  "lessons[].steps[].exercise.variants.*.options[].label",
+  "lessons[].steps[].exercise.variants.*.pairs[].b",
+];
+function i18nNormalize(s) {
+    return String(s)
+        .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+        .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+        .replace(/[\u2010-\u2015\u2212]/g, "-")
+        .replace(/\s+/g, " ").trim();
+}
+function i18nKey(en, ctx) {
+    const s = (ctx ? ctx + "\u0004" : "") + en;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(36);
+}
+function i18nWalk(root, fields, visit) {
+    for (const field of fields) {
+        const hash = field.indexOf("#");
+        const ctx = hash === -1 ? "" : field.slice(hash + 1);
+        const segs = (hash === -1 ? field : field.slice(0, hash)).split(".");
+        const go = (node, i) => {
+            if (node === null || typeof node !== "object") return;
+            const seg = segs[i];
+            const each = seg.slice(-2) === "[]";
+            const name = each ? seg.slice(0, -2) : seg;
+            const names = name === "*" ? Object.keys(node) : [name];
+            const last = i === segs.length - 1;
+            for (const k of names) {
+                if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+                const v = node[k];
+                if (each) {
+                    if (!Array.isArray(v)) continue;
+                    for (let j = 0; j < v.length; j++) { if (last) visit(v, j, ctx); else go(v[j], i + 1); }
+                } else if (last) visit(node, k, ctx);
+                else go(v, i + 1);
+            }
+        };
+        go(root, 0);
+    }
+}
 /* ===== END AUTO-GENERATED (CONTENT) ===== */
 
 /* ============================================================
@@ -4578,15 +4689,24 @@ const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","
    (QA), from the site and from the service worker's cache; fetching
    a JSON file instead would fail under file://. It is loaded only when
    that language is chosen; an English learner loads nothing new.
+   M29.1c: the small script in <head> loads it, before this script runs,
+   so the content below is translated before anything is built from it.
    No language is live yet, and the learner's choice comes with
    M29.1f. Until then the only other languages are the QA
    pseudo-languages, which only localStorage["learnArabic_langQA"]
-   turns on. m29_implementation_scope.md §5.
+   turns on. m29_implementation_scope.md §5, §6.
    ============================================================ */
 const PSEUDO_LANGS = ["xx", "xx-rtl"];
 const LANG_QA_KEY = "learnArabic_langQA";
-let uiLang = "en";
-let uiPack = null;   // the loaded file for uiLang; null in English
+/* The language the page started in, and its file: English and null unless
+   <head> asked for another language and its file registered itself. */
+const LANG_START = (() => {
+    const code = typeof window.LANG_REQUEST === "string" ? window.LANG_REQUEST : "en";
+    const pack = code !== "en" && window.LANG_PACKS ? window.LANG_PACKS[code] : null;
+    return pack && pack.ui ? { code, pack } : { code: "en", pack: null };
+})();
+let uiLang = LANG_START.code;
+let uiPack = LANG_START.pack;   // the loaded file for uiLang; null in English
 
 /* One interface string: the current language's, else English. {name}
    placeholders are filled from params, and a plural object picks its form
@@ -4637,16 +4757,9 @@ function applyUiStrings(root) {
     });
 }
 
-/* The language to start in: English, unless QA names a pseudo-language.
-   Reading never writes, so a learner's stored data is untouched. */
-function requestedLanguage() {
-    let qa = null;
-    try { qa = localStorage.getItem(LANG_QA_KEY); } catch (e) { /* storage unavailable */ }
-    return qa && PSEUDO_LANGS.indexOf(qa) !== -1 ? qa : "en";
-}
-
-/* Load lang/<code>.js once. Resolves with its pack, or null if the file is
-   missing or broken, and the page carries on in English. */
+/* Load lang/<code>.js once, after the page has started. Resolves with its
+   pack, or null if the file is missing or broken. The page's own language
+   loads from <head>; this is for switching, M29.1f. */
 function loadLanguagePack(code) {
     window.LANG_PACKS = window.LANG_PACKS || {};
     if (window.LANG_PACKS[code]) return Promise.resolve(window.LANG_PACKS[code]);
@@ -4659,17 +4772,50 @@ function loadLanguagePack(code) {
     });
 }
 
-/* Start the app in the requested language. English starts at once, exactly
-   as before; another language waits for its file, so nothing renders in
-   English first. */
+/* Start the app. Its language's file is already loaded (from <head>), so
+   another language writes the markup's strings first, and nothing renders
+   in English. English starts exactly as before. */
 function whenLanguageReady(boot) {
-    const code = requestedLanguage();
-    if (code === "en") { boot(); return; }
-    loadLanguagePack(code).then(pack => {
-        if (pack && pack.ui) { uiLang = code; uiPack = pack; applyUiStrings(document); }
-        boot();
-    });
+    if (uiPack) applyUiStrings(document);
+    boot();
 }
+
+/* M29.1c — content by language (§6.3, §10 P4). In another language,
+   applyContentLanguage() puts each translated string into the content
+   tables in place, before anything below is built from them, so the
+   renderers keep reading l.en, step.prompt and the rest. The fields are
+   CONTENT_I18N_FIELDS; a string is found by i18nKey(i18nNormalize(English)),
+   both from tools/content-i18n.js, so the page and the build agree. Each
+   English string replaced is kept: contentEnglish() reads it (Search still
+   matches English, §10 P9), and undoContentLanguage() puts it all back. */
+let contentEnglishLog = [];              // [holder, key, English], in the order replaced
+let contentEnglishOf = new WeakMap();    // holder -> { key: English }
+function contentEnglish(holder, k) {
+    const had = holder && contentEnglishOf.get(holder);
+    return had && Object.prototype.hasOwnProperty.call(had, k) ? had[k] : (holder ? holder[k] : undefined);
+}
+function applyContentLanguage(pack) {
+    if (!pack || !pack.content) return 0;
+    let n = 0;
+    i18nWalk(CONTENT, CONTENT_I18N_FIELDS, (holder, k, ctx) => {
+        let had = contentEnglishOf.get(holder);
+        const en = had && Object.prototype.hasOwnProperty.call(had, k) ? had[k] : holder[k];
+        if (typeof en !== "string" || !/[A-Za-z]/.test(en)) return;
+        const tr = pack.content[i18nKey(i18nNormalize(en), ctx)];
+        if (typeof tr !== "string") return;
+        if (!had) { had = {}; contentEnglishOf.set(holder, had); }
+        if (!Object.prototype.hasOwnProperty.call(had, k)) { had[k] = en; contentEnglishLog.push([holder, k, en]); }
+        holder[k] = tr;
+        n++;
+    });
+    return n;
+}
+function undoContentLanguage() {
+    for (let i = contentEnglishLog.length - 1; i >= 0; i--) { const [holder, k, en] = contentEnglishLog[i]; holder[k] = en; }
+    contentEnglishLog = [];
+    contentEnglishOf = new WeakMap();
+}
+if (uiPack) applyContentLanguage(uiPack);
 
 /* ============================================================
    MILESTONE 14 — LEARNING-OBJECT CORE
@@ -5358,8 +5504,10 @@ function buildListenRevealItem(id) {
 
 function buildListenChooseMeaningQuestion(id, distractorIds) {
     const w = vocabWord(id);
-    const options = shuffleArray([w.english, ...distractorIds.map(d => vocabWord(d).english)]);
-    return { audioText: w.arabic, arabic: w.arabic, translit: w.translit, english: w.english, options, _objectId: "lex:" + id };
+    // M29.1c — the right option is marked by position, not found by its English.
+    const shuffled = shuffleArray([{ label: w.english, correct: true }, ...distractorIds.map(d => ({ label: vocabWord(d).english, correct: false }))]);
+    const options = shuffled.map(o => o.label);
+    return { audioText: w.arabic, arabic: w.arabic, translit: w.translit, english: w.english, options, correctIndex: shuffled.findIndex(o => o.correct), _objectId: "lex:" + id };
 }
 
 function buildListenChooseArabicQuestion(id, distractorIds) {
@@ -5373,8 +5521,8 @@ function buildListenChooseArabicQuestion(id, distractorIds) {
 
 function buildReadChooseMeaningQuestion(id, distractorIds) {
     const w = vocabWord(id);
-    const options = shuffleArray([w.english, ...distractorIds.map(d => vocabWord(d).english)])
-        .map(opt => ({ label: opt, correct: opt === w.english }));
+    // M29.1c — marked right when built, not found by its English.
+    const options = shuffleArray([{ label: w.english, correct: true }, ...distractorIds.map(d => ({ label: vocabWord(d).english, correct: false }))]);
     return { arabicPrompt: w.arabic, audioText: w.arabic, prompt: "What does this word mean?", options };   // M28-B10
 }
 
@@ -14581,6 +14729,7 @@ function nextQuizQuestion() {
         const btn = document.createElement("button");
         btn.className = "quiz-opt";
         btn.textContent = opt.english;
+        if (opt.id === question.id) btn.dataset.correct = "true";   // M29.1c — not found later by its English
         btn.onclick = () => answerQuiz(btn, opt.id === question.id, question);
         optWrap.appendChild(btn);
     });
@@ -14606,7 +14755,7 @@ function answerQuiz(btn, isCorrect, question) {
     } else {
         btn.classList.add("wrong");
         quizStreak = 0;
-        buttons.forEach(b => { if (b.textContent === question.english) b.classList.add("correct"); });
+        buttons.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct"); });
         feedback.textContent = `Not quite — it means "${question.english}."`;
         feedback.classList.add("wrong");
     }
@@ -17007,7 +17156,7 @@ function renderAudioExerciseStep(step, body) {
             renderMCQ(wrap, {
                 audioText: q.audioText,
                 prompt: "What does this word mean?",
-                options: q.options.map(opt => ({ label: opt, correct: opt === q.english })),
+                options: q.options.map((opt, i) => ({ label: opt, correct: i === q.correctIndex })),
             }, (correct) => { emitInteraction(q._objectId || null, "listening", "listen-choose", correct, null); advance(correct); });
         } else if (step.mode === "listen-choose-arabic") {
             renderMCQ(wrap, {
@@ -17169,7 +17318,9 @@ function searchBuildIndex() {
 
     ordered.forEach(node => {
         const unit = unitById.get(node.unitId) || {};
-        const f = [field(node.title, 10), field(unit.title, 4, { kind: "unit", text: unit.title }), field(node.blurb, 2), field(node.level, 1)];
+        // M29.1c — Search matches the English in every language (§10 P9): the
+        // fields read contentEnglish(); what it shows is the learner's language.
+        const f = [field(contentEnglish(node, "title"), 10), field(contentEnglish(unit, "title"), 4, { kind: "unit", text: unit.title }), field(contentEnglish(node, "blurb"), 2), field(node.level, 1)];
         const topics = new Set();
         let grCount = 0;
         (node.objectives || []).forEach(oid => {
@@ -17177,17 +17328,17 @@ function searchBuildIndex() {
             if (!o) return;
             if (o.kind === "grammar") {
                 grCount++;
-                f.push(field(o.name, 6, { kind: "grammar", text: o.name }));
+                f.push(field(contentEnglish(o, "name"), 6, { kind: "grammar", text: o.name }));
             } else if (o.kind === "lexeme") {
                 const why = { kind: "lexeme", ar: o.ar, en: o.en };
-                f.push(field(o.en, 5, why), field(o.ar, 5, why), field(o.translit, 4, why));
+                f.push(field(contentEnglish(o, "en"), 5, why), field(o.ar, 5, why), field(o.translit, 4, why));
                 if (o.topic) topics.add(o.topic);
             }
         });
         topics.forEach(t => f.push(field(t, 3, { kind: "topic", text: t })));
         (node.skills || []).forEach(sid => {
             const s = skillById.get(sid);
-            if (s) f.push(field(s.name + " " + (s.ar || ""), 1.5, { kind: "skill", text: s.name.toLowerCase() }));
+            if (s) f.push(field(contentEnglish(s, "name") + " " + (s.ar || ""), 1.5, { kind: "skill", text: s.name.toLowerCase() }));
         });
         add({ type: "lesson", group: "lessons", id: node.id, node, unit, order: lessonOrder(node), grCount,
               planned: !searchLessonRunnable(node), fields: f });
@@ -17195,22 +17346,22 @@ function searchBuildIndex() {
     // a planned unit with no lessons yet still shows up — "In development"
     CURRICULUM.units.forEach(u => {
         if (CURRICULUM.lessons.some(l => l.unitId === u.id)) return;
-        const f = [field(u.title, 10), field(u.blurb, 2), field(u.level, 1)];
-        (u.skills || []).forEach(sid => { const s = skillById.get(sid); if (s) f.push(field(s.name, 1.5)); });
+        const f = [field(contentEnglish(u, "title"), 10), field(contentEnglish(u, "blurb"), 2), field(u.level, 1)];
+        (u.skills || []).forEach(sid => { const s = skillById.get(sid); if (s) f.push(field(contentEnglish(s, "name"), 1.5)); });
         add({ type: "unit", group: "lessons", id: u.id, unit: u, order: lvl(u.level) * 1e6 + (u.order || 0) * 1e3, planned: true, fields: f });
     });
     LEXEMES.forEach((l, i) => {
-        const f = [field(l.en, 10), field(l.ar, 10), field(l.translit, 8), field(l.topic, 3, { kind: "topic", text: l.topic }), field(l.pos, 1)];
+        const f = [field(contentEnglish(l, "en"), 10), field(l.ar, 10), field(l.translit, 8), field(l.topic, 3, { kind: "topic", text: l.topic }), field(l.pos, 1)];
         if (l.plural) f.push(field(l.plural.ar, 6), field(l.plural.translit, 5));
         add({ type: "word", group: "words", id: l.id, lex: l, order: lvl(l.level) * 1e4 + i, fields: f });
     });
     GRAMMAR_POINTS.forEach((g, i) => {
         add({ type: "grammar", group: "grammar", id: g.id, g, order: lvl(g.level) * 1e3 + i,
-              fields: [field(g.name, 10), field(g.rule, 1.5)] });
+              fields: [field(contentEnglish(g, "name"), 10), field(contentEnglish(g, "rule"), 1.5)] });
     });
     SKILLS.forEach((s, i) => {
         add({ type: "skill", group: "skills", id: s.id, s, order: i,
-              fields: [field(s.name, 10), field(s.ar, 10), field(s.translit, 8), field(s.blurb, 2)] });
+              fields: [field(contentEnglish(s, "name"), 10), field(s.ar, 10), field(s.translit, 8), field(contentEnglish(s, "blurb"), 2)] });
     });
     const terms = SEARCH_TERMS.map(e => ({ entry: e, terms: (e.terms || []).map(t => ({ text: t, toks: searchTokens(t) })) }));
     return { docs, byId, vocab, teachers, terms, grById };
@@ -17324,7 +17475,7 @@ function searchRun(raw) {
     xw.forEach(h => h.entry.targets.forEach(id => {
         const d = searchIndex.byId.get(id);
         if (!d) return;
-        if (d.type === "grammar") { put(d, SEARCH_XW, null, true); putTeachers(id, { kind: "grammar", text: d.g.name }, d.g.name); }
+        if (d.type === "grammar") { put(d, SEARCH_XW, null, true); putTeachers(id, { kind: "grammar", text: d.g.name }, contentEnglish(d.g, "name")); }
         else if (d.type === "word") { put(d, SEARCH_XW, null, true); putTeachers(id, { kind: "lexeme", ar: d.lex.ar, en: d.lex.en }); }
         else put(d, SEARCH_XW, { kind: "xw", text: h.term }, true);
     }));

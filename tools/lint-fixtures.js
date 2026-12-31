@@ -282,5 +282,47 @@ ok(UIS.validateLanguages([{ code: "en", name: "English", dir: "ltr", status: "so
 ok(UIS.validateLanguages([{ code: "en", name: "English", dir: "ltr", status: "source", verses: "x" }, { code: "xx", name: "QA", dir: "ltr", status: "draft", verses: "x" }]).some(e => /pseudo-language/.test(e)), "[ui] a pseudo-language in languages.json is an error");
 ok(UIS.validateLanguages([{ code: "fr", name: "Français", dir: "sideways", status: "live", verses: "Hamidullah" }]).length >= 2, "[ui] a bad direction and no source language are errors");
 
+/* M29.1c: content by language (tools/content-i18n.js, m29_implementation_scope.md §6). */
+const CI = require("./content-i18n.js");
+ok(CI.i18nNormalize("  It’s  “big” — very\n big ") === 'It\'s "big" - very big', "[i18n] normalising trims, collapses spaces and makes one form of each quote and dash");
+const arNorm = "قَالَ: «السَّلَامُ عَلَيْكُمْ»";
+ok(CI.i18nNormalize(arNorm) === arNorm, "[i18n] Arabic, and its own punctuation, is left exactly as it is");
+ok(CI.i18nKey("hello") === "m3bicr" && CI.i18nKey("hello", "button") === "1x81tqt",
+    "[i18n] the key of a string is pinned: changing the hash changes every language file");
+const fxContent = {
+    lexemes: [{ id: "lex:a", en: "house", translit: "bayt", example: { en: "The house is big.", translit: "x" } }, { id: "lex:b", en: "بيت" }],
+    lessons: [{ title: "Homes", steps: [{ exercise: { variants: { general: { prompt: "Which one is “house”?" }, quranic: { prompt: "Which one is “house”?" } } } }] }],
+};
+const fxSource = CI.sourceStrings(fxContent);
+ok(fxSource.map.size === 4 && [...fxSource.map.values()].find(x => x.en === 'Which one is "house"?').count === 2,
+    "[i18n] the field list reaches arrays and every variant; one string counts once, pure Arabic is skipped");
+ok(CI.unlistedFields({ lexemes: [{ en: "x", id: "lex:a", sparkle: "Shown to learners" }] }).join() === "lexemes[].sparkle",
+    "[i18n] a field holding English that neither list names stops the build");
+const twin = CI.sourceStrings({ lexemes: [{ en: "word 17035" }, { en: "word 172000" }] });
+ok(twin.collisions.length === 1 && /give one a #ctx/.test(twin.collisions[0]), "[i18n] two different strings with one key stop the build");
+let ctxSeen = [];
+CI.i18nWalk({ a: [{ b: "Back" }] }, ["a[].b#button"], (h, k, ctx) => ctxSeen.push(ctx));
+ok(ctxSeen.join() === "button", "[i18n] a field may carry a #ctx for a second rendering");
+const tr = (en, t) => CI.checkTranslation(en, t, [{ en: "iḍāfa", tr: "iḍāfa" }]);
+ok(tr("Card {n} of {total}", "Carte {n}").some(p => /placeholders/.test(p)), "[i18n] a dropped placeholder is an error");
+ok(tr("Card {n}", "Carte {n} {x}").some(p => /placeholders/.test(p)), "[i18n] an added placeholder is an error");
+ok(tr("السَّلَامُ عَلَيْكُمْ means peace", "السلام عليكم veut dire paix").some(p => /isn't kept exactly/.test(p)), "[i18n] Arabic changed in the translation is an error");
+ok(tr("It means peace", "Cela veut dire سلام").some(p => /Arabic the English doesn't/.test(p)), "[i18n] Arabic added in the translation is an error");
+ok(tr("This is an iḍāfa.", "C'est une annexion.").some(p => /glossary/.test(p)), "[i18n] a glossary term rendered another way is an error");
+ok(tr("السَّلَامُ عَلَيْكُمْ, an iḍāfa? {n}", "{n} : السَّلَامُ عَلَيْكُمْ, une iḍāfa ?").length === 0, "[i18n] a translation that keeps all three is clean");
+const entry = (en, t) => ({ en, tr: t, batch: "fx-1", flags: [] });
+ok(CI.validateTm([entry("house", "maison"), { en: "house", tr: "logis", batch: "fx-1", flags: [] }], "fx").some(e => /same English/.test(e)), "[i18n] two entries for one English string are an error");
+ok(CI.validateTm([{ en: "house", tr: "", batch: "fx-1", flags: [], note: "x" }], "fx").length === 2, "[i18n] an empty translation and an unknown field are errors");
+const fxLang = status => ({ code: "fx", status });
+const fxFiles = { tm: [entry("house", "maison"), entry("The house is big.", "La maison est grande."), entry("Homes", "Logements"), entry("A word no longer in the app", "x")], glossary: [], ui: { "nav.home": "Accueil" }, errors: [] };
+const live = CI.checkLanguage(fxLang("live"), fxFiles, fxSource, { "nav.home": "Home", "nav.learn": "Learn" });
+ok(live.errors.some(e => /is live, and "Which one is/.test(e)) && live.errors.some(e => /matches no English/.test(e)) && live.errors.some(e => /"nav.learn" has no translation/.test(e)),
+    "[i18n] a live language with a missing string, a stale entry and a missing interface string fails");
+const draft = CI.checkLanguage(fxLang("draft"), fxFiles, fxSource, { "nav.home": "Home", "nav.learn": "Learn" });
+ok(draft.errors.length === 0 && draft.report.content.missing.length === 1 && draft.report.content.stale.length === 1 && draft.report.ui.missing.join() === "nav.learn",
+    "[i18n] the same language as a draft passes, and reports what is missing and stale");
+const packed = CI.packContent(fxFiles, fxSource);
+ok(Object.keys(packed).length === 3 && packed[CI.i18nKey("house")] === "maison", "[i18n] the language file carries only current entries, by key");
+
 console.log("\n" + (fails === 0 ? "✅ ALL LINT FIXTURES BEHAVE" : "❌ " + fails + " FAILURE(S)"));
 process.exit(fails ? 1 : 0);
