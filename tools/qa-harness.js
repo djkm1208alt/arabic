@@ -4856,44 +4856,48 @@ async function main() {
         return { english: new Set([...src.map.values()].map(s => s.en)), places, normalize: CI.i18nNormalize };
     };
 
+    // One session in xx serves both checks below: what is left outside ⟦…⟧
+    // on every screen, by tools/i18n-unwrapped.js.
+    let xxSession = null;
+    const xxRun = () => xxSession || (xxSession = require("./i18n-unwrapped.js").collect(browser, INDEX_HTML));
+
     await check("M29.1c: in xx, no content string is left in English on any screen: onboarding, every view, Settings, the letter detail, the vocabulary modes, Search, placement, and every step of every available lesson on each track", async () => {
-        require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
-        const { runSession } = require("./rendered-text-diff.js");
         const { english, normalize } = contentSource();
-        const errors = [];
-        const run = await runSession(browser, INDEX_HTML, { langQA: "xx", errors });
-        // Lines the script writes itself that happen to equal a content string.
-        // They are M29.1d's: its move of the script's strings to ui.json empties
-        // this list. An entry no screen shows any more fails, so it only shrinks.
+        const run = await xxRun();
+        // Runs the script writes itself that happen to equal a content string.
+        // They are M29.1d's: M29.1d1 took the lesson engine's off, and M29.1d2,
+        // which moves the rest of the script's strings to ui.json, empties the
+        // list. An entry no screen shows any more fails, so it only shrinks.
         const FROM_THE_SCRIPT = {
-            "the lesson engine's own words": ["Quick check", "Finish", "What does this word mean?", "Match each word to its meaning.", "Tap the letters in order, right to left.", "Done"],
-            "VOCAB_CATEGORIES": ["School & Learning", "Work & Jobs", "Shopping & Money", "Weather & Nature"],
-            "PRACTICE_LESSONS and the hand-written lessons' titles": ["Letter Writing Practice", "Reading Foundations", "Listening Foundations", "Pronunciation Foundations",
-                "Reading Real Sentences", "Reading Without Full Vowelling", "Grammar for Reading", "Directional Stroke-Order Writing"],
-            "the HARAKAT table": ["fatḥah", "kasrah", "ḍammah"],
-            "the hand-written grammar-intro lesson": ["The company is big.", "The office is big.", "The sun is big."],
-            "transliteration on its own line, the same letters as a content label": ["kabīr", "kabīrun", "ṣabāḥ", "man", "bank"],
+            "Settings' Done button": ["Done"],
+            "the Learn view's placement suggestion, which names the first unit": ["The Arabic Alphabet"],
         };
         const allowed = new Map();
         for (const list of Object.values(FROM_THE_SCRIPT)) for (const s of list) allowed.set(s, 0);
         const left = [];
-        let wrapped = 0;
-        for (const [label, text] of run.entries) {
-            if (/would not render/.test(text)) left.push(`${label}: a step would not render`);
-            for (const line of text.split("\n")) {
-                if (line.indexOf("⟦") !== -1) wrapped++;
-                const n = normalize(line);
-                if (!english.has(n)) continue;
-                if (allowed.has(n)) allowed.set(n, allowed.get(n) + 1);
-                else left.push(`${label}: ${JSON.stringify(n.slice(0, 80))}`);
-            }
+        for (const [screen, runs] of run.screens) for (const r of runs.keys()) {
+            const n = normalize(r.replace(/^[a-z-]+=/, ""));
+            if (!english.has(n)) continue;
+            if (allowed.has(n)) allowed.set(n, allowed.get(n) + 1);
+            else left.push(`${screen}: ${JSON.stringify(n.slice(0, 80))}`);
         }
         const unseen = [...allowed].filter(([, c]) => c === 0).map(([s]) => s);
         assert(run.lessons >= 160 && run.steps >= 4000, `the walk covered only ${run.lessons} lessons and ${run.steps} steps`);
         assert(left.length === 0, `${left.length} content string(s) still in English, e.g. ${left.slice(0, 6).join("; ")}`);
         assert(unseen.length === 0, `no screen shows these any more; take them off FROM_THE_SCRIPT: ${unseen.join(", ")}`);
-        assert(wrapped > 10000, `only ${wrapped} translated lines`);
-        assert(errors.length === 0, `errors in xx: ${errors.slice(0, 5).join(" | ")}`);
+        assert(run.wrapped > 10000, `only ${run.wrapped} translated runs`);
+        assert(run.errors.length === 0, `errors in xx: ${run.errors.slice(0, 5).join(" | ")}`);
+    });
+
+    await check("M29.1d: in xx, the English the script still writes itself is only what tools/i18n-unwrapped-allow.json lists, screen by screen, and every entry there is still shown (the list only shrinks)", async () => {
+        const U = require("./i18n-unwrapped.js");
+        const run = await xxRun();
+        const allow = U.readAllow();
+        assert(allow, "tools/i18n-unwrapped-allow.json is missing");
+        const { fresh, stale } = U.compareAllow(run.screens, allow);
+        assert(fresh.length === 0, `${fresh.length} run(s) of English outside ⟦…⟧ not on the list; put them in content/ui.json, or mark transliteration [data-i18n-skip]: ${fresh.slice(0, 8).join("; ")}`);
+        assert(stale.length === 0, `${stale.length} entr(ies) no screen shows any more; run node tools/i18n-unwrapped.js --write: ${stale.slice(0, 8).join("; ")}`);
+        assert(run.errors.length === 0, `errors in xx: ${run.errors.slice(0, 5).join(" | ")}`);
     });
 
     await check("M29.1c: the overlay put back gives the English content exactly, and put on again gives the same translation; Search still matches English; a right answer is found by a flag, not by its English", async () => {

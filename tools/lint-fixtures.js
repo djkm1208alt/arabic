@@ -324,5 +324,20 @@ ok(draft.errors.length === 0 && draft.report.content.missing.length === 1 && dra
 const packed = CI.packContent(fxFiles, fxSource);
 ok(Object.keys(packed).length === 3 && packed[CI.i18nKey("house")] === "maison", "[i18n] the language file carries only current entries, by key");
 
+// ---- M29.1d — the script's English left outside ⟦…⟧ (tools/i18n-unwrapped.js) ----
+const UW = require("./i18n-unwrapped.js");
+ok(UW.runsOf("⟦Léssóns⟧ 3 of 5\nNext →").join("|") === "3 of 5|Next →", "[unwrapped] what is outside ⟦…⟧ is split into runs; a run needs two Latin letters");
+ok(UW.runsOf("⟦Yóú wórkéd thróúgh “⟦Hómé⟧”⟧ Done").join("|") === "Done", "[unwrapped] a translated string inside a translated string stays inside");
+ok(UW.runsOf("بَيْت ⟦hóúsé⟧ 12").length === 0, "[unwrapped] Arabic and numbers are not English");
+ok(UW.bare("aria-label=alif (أَلِف)") === "alif" && UW.bare("(nāma) —") === "nāma", "[unwrapped] a run is compared with the content's transliteration without its Arabic, brackets and punctuation");
+ok(UW.screenOf("both: a1-u1-l1") === "lessons" && UW.screenOf("view home") === "view home", "[unwrapped] every lesson step is one screen, \"lessons\"");
+{
+    const screens = new Map([["view home", new Map([["Start →", 1], ["New", 1]])]]);
+    const allow = new Map([["view home", new Set(["Start →", "Gone"])], ["settings", new Set(["Done"])]]);
+    const r = UW.compareAllow(screens, allow);
+    ok(r.fresh.join() === 'view home: "New"' && r.stale.join("|") === 'view home: "Gone"|settings: "Done"',
+        "[unwrapped] English not on the list fails, and so does an entry no screen shows: the list only shrinks");
+}
+
 console.log("\n" + (fails === 0 ? "✅ ALL LINT FIXTURES BEHAVE" : "❌ " + fails + " FAILURE(S)"));
 process.exit(fails ? 1 : 0);
