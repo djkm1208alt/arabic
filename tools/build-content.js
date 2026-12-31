@@ -31,6 +31,12 @@
      node tools/build-content.js --write-app
          Validate, then refresh the CONTENT block inside index.html.
 
+     node tools/build-content.js --pseudo
+         Validate, then write the QA pseudo-languages lang/xx.js and
+         lang/xx-rtl.js from the English (M29.1b). They are git-ignored,
+         never listed and never shown to a learner; `npm run qa` runs this
+         first. See m29_implementation_scope.md §5.5.
+
      node tools/build-content.js --lint
          Validate (as above — always on, always blocking), then print the
          full advisory report: M14.5 ḥarakāt-coverage + orphaned-object
@@ -124,6 +130,19 @@ function load() {
             else data[key] = arr;
         } catch (e) { errors.push(`${file}: cannot parse — ${e.message}`); }
     }
+
+    // M29.1b — the interface table and the language registry
+    // (m29_implementation_scope.md §5.1–5.2). Kept under `_` names: they are
+    // not learning objects, and the object-walking lints skip them.
+    try {
+        const r = validateUi(fs.readFileSync(path.join(CONTENT_DIR, "ui.json"), "utf8"));
+        data._ui = r.ui;
+        errors.push(...r.errors);
+    } catch (e) { data._ui = {}; errors.push(`ui.json: cannot read — ${e.message}`); }
+    try {
+        data._languages = readJSON(path.join(CONTENT_DIR, "i18n", "languages.json"));
+        errors.push(...validateLanguages(data._languages));
+    } catch (e) { data._languages = []; errors.push(`i18n/languages.json: cannot parse — ${e.message}`); }
 
     // M24.1 — the search crosswalk (English grammar words → their closest
     // Arabic equivalent, or an honest known gap). Optional: absent → [].
@@ -1027,6 +1046,13 @@ function compile(data, legacyMap) {
         `"lessons": [\n${compiledLessons.map(o => "  " + JSON.stringify(o) + ",").join("\n")}\n]` + ",",
         `"legacyFlashcardId": {\n${mapRows.join("\n")}\n}`,
         "};",
+        "/* M29.1b — the interface strings, from content/ui.json; English, and the",
+        "   fallback for every other language. Read them through t(). */",
+        "const UI_STRINGS = {",
+        ...Object.entries(data._ui || {}).map(([k, v]) => "  " + JSON.stringify(k) + ": " + JSON.stringify(v) + ","),
+        "};",
+        "/* M29.1b — the languages, from content/i18n/languages.json. */",
+        "const LANGUAGES = " + JSON.stringify(data._languages || []) + ";",
         MARKER_END,
     ].join("\n");
 }
@@ -1049,6 +1075,8 @@ const { validateSearchTerms } = require("./search-terms.js");
 // M28-B17 — the General Arabic register & domains linter
 // (general_arabic_register_and_domains.md; policy in tools/register-policy.json).
 const { registerLint, buildCorpus: registerCorpus } = require("./register-lint.js");
+// M29.1b — the interface table, the markup it writes, the pseudo-languages.
+const { validateUi, validateLanguages, syncMarkup, unusedKeys, pseudoTable, PSEUDO_LANGS, languageFile } = require("./ui-strings.js");
 
 function main() {
     const args = new Set(process.argv.slice(2));
@@ -1086,6 +1114,27 @@ function main() {
         process.exit(1);
     }
 
+    /* M29.1b — every English string in the markup is keyed to content/ui.json
+       (m29_implementation_scope.md §5.3). Unkeyed English or an unknown key
+       blocks every run; a string that differs from ui.json is STALE under
+       --check and is rewritten by --write-app. */
+    const markup = syncMarkup(fs.readFileSync(INDEX_HTML, "utf8"), data._ui);
+    if (markup.errors.length) {
+        console.error("interface strings FAILED (content/ui.json and the markup in index.html):");
+        markup.errors.forEach(e => console.error("  - " + e));
+        process.exit(1);
+    }
+
+    if (args.has("--pseudo")) {
+        const dir = path.join(ROOT, "lang");
+        fs.mkdirSync(dir, { recursive: true });
+        const ui = pseudoTable(data._ui);
+        for (const { code, dir: textDir } of PSEUDO_LANGS)
+            fs.writeFileSync(path.join(dir, code + ".js"), languageFile({ code, dir: textDir, ui, content: {} }));
+        console.log(`wrote the QA pseudo-languages: ${PSEUDO_LANGS.map(l => "lang/" + l.code + ".js").join(", ")} (${Object.keys(ui).length} interface strings).`);
+        return;
+    }
+
     if (args.has("--lint")) {
         const warnings = [
             ...ling.warnings.map(w => "linguistic — " + w),
@@ -1093,6 +1142,8 @@ function main() {
             ...lint(data, legacyMap),
             // M24.1 — the crosswalk's honest gaps, so they stay visible to authors.
             ...(data._searchTermGaps || []).map(g => `search known gap: ${g.id} ("${g.terms.join('", "')}") — not in the course yet`),
+            // M29.1b — a ui.json key that no markup or script uses.
+            ...unusedKeys(data._ui, fs.readFileSync(INDEX_HTML, "utf8")).map(k => `ui.json: the key "${k}" isn't used in index.html`),
         ];
         if (warnings.length) {
             console.log(`content lint — ${warnings.length} advisory warning(s):`);
@@ -1114,7 +1165,12 @@ function main() {
             console.error("STALE — index.html CONTENT block is out of date. Run: node tools/build-content.js --write-app");
             process.exit(1);
         }
-        console.log(`content OK and index.html in sync — ${sum(counts)} objects (${describe(counts)}).`);
+        if (markup.stale.length) {
+            console.error("STALE — the markup's interface strings differ from content/ui.json. Run: node tools/build-content.js --write-app");
+            markup.stale.forEach(e => console.error("  - " + e));
+            process.exit(1);
+        }
+        console.log(`content OK and index.html in sync — ${sum(counts)} objects (${describe(counts)}), ${Object.keys(data._ui).length} interface strings (${markup.count} in the markup).`);
         return;
     }
 
@@ -1125,9 +1181,15 @@ function main() {
             process.exit(2);
         }
         const eol = html.includes("\r\n") ? "\r\n" : "\n";
-        const updated = html.replace(current, block.replace(/\n/g, eol));
-        if (lf(updated) === lf(html)) console.log("index.html CONTENT block already current.");
-        else { fs.writeFileSync(INDEX_HTML, updated); console.log("updated index.html CONTENT block."); }
+        const withBlock = html.replace(current, block.replace(/\n/g, eol));
+        // M29.1b — then the markup's interface strings, from content/ui.json.
+        const written = syncMarkup(withBlock, data._ui, { write: true });
+        const updated = written.html;
+        if (lf(updated) === lf(html)) console.log("index.html CONTENT block and interface strings already current.");
+        else {
+            fs.writeFileSync(INDEX_HTML, updated);
+            console.log("updated index.html" + (lf(withBlock) !== lf(html) ? " CONTENT block" : "") + (written.stale.length ? ` and ${written.stale.length} interface string(s) from content/ui.json` : "") + ".");
+        }
     }
 
     console.log("");

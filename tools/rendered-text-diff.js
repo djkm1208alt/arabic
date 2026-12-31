@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+/* =============================================================================
+   rendered-text-diff.js  —  M29.1: an English learner reads exactly the same
+   =============================================================================
+   DEVELOPMENT / QA-TIME TOOL. Never shipped or fetched by the app.
+   Every M29.1 PR moves the app's English into tables (content/ui.json, the
+   translation memory) without changing a word of what an English learner
+   reads (m29_learners_language_scope.md §5; m29_implementation_scope.md
+   §5.6). This runs one scripted session against index.html as it is at a git
+   ref and as it is in the working tree, then compares the text on screen:
+     - the first-run onboarding, on a fresh profile;
+     - every nav view, Settings, the letter detail, the flashcard (answer
+       shown), the quiz, the word bank, Search with results, and the first
+       screen of the placement check;
+     - every step of every available lesson (curriculum and Practice), as a
+       General, a Quranic and a "both" learner. Each step is rendered in
+       place by renderLessonStep(), not clicked through, so the whole course
+       takes minutes.
+   Each dump is the innerText (every <details> opened) and every aria-label,
+   title, placeholder and alt. The session is deterministic: a fixed clock,
+   a seeded Math.random and a constant performance.now(), as in
+   tools/signed-out-diff.js. The ref's version runs twice first, as a
+   control: if those two runs differ, the comparison means nothing.
+
+   Usage
+   -----
+     node tools/rendered-text-diff.js [git-ref]     (default: origin/main)
+   Exits 0 when the rendered text is byte-identical, 1 otherwise.
+   ============================================================================= */
+"use strict";
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { execFileSync } = require("child_process");
+const { chromium } = require("playwright");
+
+const ROOT = path.resolve(__dirname, "..");
+const REF = process.argv[2] || "origin/main";
+const FIXED_TIME = new Date("2026-12-12T10:00:00Z");
+const SEED_URL = "file://" + path.join(ROOT, "manifest.json");
+const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progress"];
+const TRACKS = ["general", "quranic", "both"];
+const SEED_PROFILE = { onboarded: true, emphasis: "both", mastered: [1, 2, 3], lessonsCompleted: [], streak: 3, lastStudied: "Fri Dec 11 2026", quizBest: 70, dailyGoal: 15, dailyProgress: { date: "Fri Dec 11 2026", count: 4 } };
+
+async function newPage(browser) {
+    const context = await browser.newContext({ timezoneId: "Asia/Riyadh", viewport: { width: 1280, height: 900 } });
+    await context.addInitScript(() => {
+        let a = 22;
+        Math.random = function () {   // mulberry32
+            a = (a + 0x6D2B79F5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        performance.now = function () { return 1000; };
+        // What a learner reads in `root`: its text, then its interface attributes.
+        window.__dump = (root) => {
+            root = root || document.body;
+            root.querySelectorAll("details").forEach(d => { d.open = true; });
+            const attrs = [];
+            for (const el of [root, ...root.querySelectorAll("*")])
+                for (const a of ["aria-label", "title", "placeholder", "alt"])
+                    if (el.hasAttribute(a)) attrs.push(a + "=" + el.getAttribute(a));
+            return root.innerText + "\n[attributes]\n" + attrs.join("\n");
+        };
+    });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(FIXED_TIME);
+    return { context, page };
+}
+
+async function boot(page, file, seed) {
+    await page.goto(SEED_URL, { waitUntil: "load" });
+    const key = (fs.readFileSync(file, "utf8").match(/const STORAGE_KEY = "([^"]+)"/) || [])[1];
+    await page.evaluate(([k, s]) => { localStorage.clear(); if (s) localStorage.setItem(k, JSON.stringify(s)); }, [key, seed]);
+    await page.goto("file://" + file, { waitUntil: "load" });
+    await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 15000 });
+}
+
+async function runSession(browser, file) {
+    const entries = [];
+    const add = (label, text) => entries.push([label, text]);
+
+    // A fresh profile: the first-run onboarding.
+    {
+        const { context, page } = await newPage(browser);
+        await boot(page, file, null);
+        add("onboarding (fresh profile)", await page.evaluate(() => __dump(document.body) + "\n[title] " + document.title));
+        await context.close();
+    }
+
+    const { context, page } = await newPage(browser);
+    await boot(page, file, SEED_PROFILE);
+    for (const v of NAV_VIEWS) add(`view ${v}`, await page.evaluate((v) => { setView(v); return __dump(document.body) + "\n[title] " + document.title; }, v));
+    add("settings", await page.evaluate(() => {
+        openSettings();
+        const cards = document.querySelectorAll(".modal-card");
+        const text = __dump(cards[cards.length - 1]);
+        document.querySelectorAll(".modal-overlay").forEach(o => o.remove());
+        return text;
+    }));
+    add("letter detail", await page.evaluate(() => {
+        setView("alphabet");
+        openLetterModal(arabicAlphabet[0].id);
+        const text = __dump(document.getElementById("letterModalDialog"));
+        closeLetterModal();
+        return text;
+    }));
+    for (const mode of ["flash", "quiz", "wordbank"]) add(`vocabulary ${mode}`, await page.evaluate((mode) => {
+        setView("vocabulary");
+        setMode(mode);
+        if (mode === "flash") showAnswer();
+        return __dump(document.getElementById("view-vocabulary"));
+    }, mode));
+    await page.evaluate(() => { openSearch(); const i = document.getElementById("searchInput"); i.value = "house"; searchOnInput(); });
+    await page.waitForTimeout(400);
+    add("search: house", await page.evaluate(() => __dump(document.getElementById("view-search"))));
+    add("placement, first screen", await page.evaluate(() => { startPlacement(); const t = __dump(document.getElementById("view-placement")); setView("home"); return t; }));
+
+    // Every step of every available lesson, on each track.
+    const lessonIds = await page.evaluate(() => {
+        const viaCurriculum = new Set();
+        const out = [];
+        for (const l of CURRICULUM.lessons) {
+            if (l.status !== "available") continue;
+            if ((l.source || "").indexOf("steps:") === 0) viaCurriculum.add(l.source.slice(6));
+            out.push(["c", l.id]);
+        }
+        for (const id of Object.keys(lessons)) if (!viaCurriculum.has(id)) out.push(["p", id]);
+        return out;
+    });
+    let steps = 0;
+    for (const track of TRACKS) {
+        await page.evaluate((t) => { setEmphasis(t); setView("home"); }, track);
+        for (let i = 0; i < lessonIds.length; i += 12) {
+            const batch = await page.evaluate((ids) => ids.map(([kind, id]) => {
+                if (kind === "c") startCurriculumLesson(id, "learn"); else startLesson(id, "practice");
+                if (currentView !== "lesson" || !activeLesson) { const v = currentView; setView("home"); return [id, 0, `(opens the ${v} view)`]; }
+                const out = [];
+                for (let s = 0; s < activeLesson.steps.length; s++) {
+                    lessonStepIndex = s;
+                    try { renderLessonStep(); out.push(__dump(document.getElementById("view-lesson"))); }
+                    catch (e) { out.push(`(step ${s} would not render: ${e.message})`); }
+                }
+                exitLesson();
+                return [id, out.length, out.join("\n[next step]\n")];
+            }), lessonIds.slice(i, i + 12));
+            for (const [id, n, text] of batch) { add(`${track}: ${id}`, text); steps += n; }
+        }
+    }
+    await context.close();
+    return { entries, steps, lessons: lessonIds.length };
+}
+
+function compare(label, base, head) {
+    const problems = [];
+    const a = new Map(base.entries), b = new Map(head.entries);
+    for (const [k] of base.entries) if (!b.has(k)) problems.push(`${label}: "${k}" is missing`);
+    for (const [k] of head.entries) if (!a.has(k)) problems.push(`${label}: "${k}" is new`);
+    for (const [k, x] of base.entries) {
+        const y = b.get(k);
+        if (y === undefined || x === y) continue;
+        const xl = x.split("\n"), yl = y.split("\n");
+        let i = 0;
+        while (i < xl.length && i < yl.length && xl[i] === yl[i]) i++;
+        problems.push(`${label}: "${k}" differs at line ${i + 1}\n      ref:  ${JSON.stringify(xl[i] === undefined ? "(end)" : xl[i]).slice(0, 160)}\n      tree: ${JSON.stringify(yl[i] === undefined ? "(end)" : yl[i]).slice(0, 160)}`);
+    }
+    return problems;
+}
+
+async function main() {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rendered-text-diff-"));
+    const refFile = path.join(tmp, "ref.html"), treeFile = path.join(tmp, "tree.html");
+    fs.writeFileSync(refFile, execFileSync("git", ["show", `${REF}:index.html`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }));
+    fs.copyFileSync(path.join(ROOT, "index.html"), treeFile);
+    // The app's own files beside both copies, so images and fonts load as on the site.
+    for (const f of ["assets", "icons", "manifest.json"]) fs.symlinkSync(path.join(ROOT, f), path.join(tmp, f));
+
+    const browser = await chromium.launch({ executablePath: chromium.executablePath() });
+    let failed = false;
+    const t0 = Date.now();
+    try {
+        const base1 = await runSession(browser, refFile);
+        const base2 = await runSession(browser, refFile);
+        const control = compare("control (ref vs ref)", base1, base2);
+        if (control.length) {
+            console.log("FAIL  the session is not deterministic; the comparison would mean nothing:");
+            control.slice(0, 10).forEach(p => console.log("  " + p));
+            failed = true;
+        } else {
+            const tree = await runSession(browser, treeFile);
+            const problems = compare(`${REF} vs working tree`, base1, tree);
+            if (problems.length) {
+                console.log(`FAIL  the rendered text differs from ${REF} in ${problems.length} place(s):`);
+                problems.slice(0, 20).forEach(p => console.log("  " + p));
+                failed = true;
+            } else {
+                const chars = base1.entries.reduce((n, [, t]) => n + t.length, 0);
+                console.log(`PASS  the rendered text is byte-identical to ${REF}`);
+                console.log(`      ${base1.entries.length} dumps: onboarding, ${NAV_VIEWS.length} views, Settings, the letter detail, 3 vocabulary modes, Search, placement,`);
+                console.log(`      and ${base1.steps} lesson steps (${base1.lessons} lessons × ${TRACKS.length} tracks); ${chars.toLocaleString("en")} characters; ${Math.round((Date.now() - t0) / 1000)} s`);
+            }
+        }
+    } finally {
+        await browser.close();
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+    process.exit(failed ? 1 : 0);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
