@@ -7,7 +7,6 @@
   "skills": ["grammar", "reading"],
   "objectives": ["gr:demonstratives", "gr:gender-agreement", "lex:wrk-01", "lex:wrk-02", "lex:pla-04", "lex:pla-21"],
   "emphasisTag": "both",
-  "fr": { "title": "Ceci & cela — avec les mots qui s'accordent" },
   "steps": [
     {
       "type": "explain",
@@ -17,14 +16,6 @@
         "The describing word matches too: with a masculine word it stays plain (كَبِيرٌ), with a feminine word it takes ة (كَبِيرَةٌ).",
         "So: هَذَا فُنْدُقٌ كَبِيرٌ, but هَذِهِ مَدِينَةٌ كَبِيرَةٌ."
       ],
-      "fr": {
-        "title": "Montrer, et accorder les mots",
-        "body": [
-          "Utilisez هَذَا pour un mot masculin que vous montrez, et هَذِهِ pour un mot féminin. Un mot féminin finit souvent par ة.",
-          "Le mot qui décrit s'accorde aussi : avec un masculin il reste simple (كَبِيرٌ), avec un féminin il prend ة (كَبِيرَةٌ).",
-          "Donc : هَذَا بَيْتٌ كَبِيرٌ, mais هَذِهِ مَدِينَةٌ كَبِيرَةٌ."
-        ]
-      },
       "previewSymbols": ["هَذَا", "هَذِهِ"],
       "previewAudio": true
     },
@@ -36,17 +27,12 @@
         { "text": "هَذَا" },
         { "text": "فُنْدُقٌ", "role": "topic" },
         { "text": "كَبِيرٌ", "role": "description" }
-      ],
-      "fr": {
-        "title": "Voir le modèle",
-        "intro": "Les couleurs montrent les parties : la chose (vert, trait plein) et le mot qui la décrit (ambre, pointillés)."
-      }
+      ]
     },
     {
       "type": "reading-practice",
       "title": "Read these, your way",
       "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself.",
-      "fr": { "title": "Lisez à votre façon", "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier." },
       "items": [
         { "arabic": "هَذَا مَكْتَبٌ جَدِيدٌ", "translit": "hādhā maktabun jadīdun", "english": "This is a new office.", "emphasisTag": "general" },
         { "arabic": "هَذِهِ شَرِكَةٌ كَبِيرَةٌ", "translit": "hādhihi sharikatun kabīratun", "english": "This is a big company.", "emphasisTag": "general" },
@@ -59,7 +45,6 @@
     {
       "type": "exercise",
       "title": "Make it match",
-      "fr": { "title": "Faites l'accord" },
       "exercise": {
         "kind": "choice",
         "drillType": "pattern-substitution",
@@ -67,7 +52,6 @@
         "objectIds": ["gr:gender-agreement"],
         "arabicOptions": true,
         "prompt": "The word is now feminine. Which sentence is correct?",
-        "fr": { "prompt": "Le mot est maintenant féminin. Quelle phrase est correcte ?" },
         "variants": {
           "general": {
             "arabicPrompt": "هَذَا مَكْتَبٌ جَدِيدٌ ← مَدِينَة",
@@ -77,8 +61,7 @@
               { "label": "هَذَا مَدِينَةٌ جَدِيدٌ", "correct": false },
               { "label": "هَذِهِ مَدِينَةٌ جَدِيدٌ", "correct": false }
             ],
-            "explanation": "مَدِينَة ends in ة, so هَذَا becomes هَذِهِ and جَدِيد takes ة → جَدِيدَةٌ.",
-            "fr": { "explanation": "مَدِينَة finit par ة, donc هَذَا devient هَذِهِ et جَدِيد prend ة → جَدِيدَةٌ." }
+            "explanation": "مَدِينَة ends in ة, so هَذَا becomes هَذِهِ and جَدِيد takes ة → جَدِيدَةٌ."
           },
           "quranic": {
             "arabicPrompt": "هَذَا مَسْجِدٌ كَبِيرٌ ← جَنَّة",
@@ -88,8 +71,7 @@
               { "label": "هَذَا جَنَّةٌ كَبِيرٌ", "correct": false },
               { "label": "هَذِهِ جَنَّةٌ كَبِيرٌ", "correct": false }
             ],
-            "explanation": "جَنَّة ends in ة, so هَذَا becomes هَذِهِ and كَبِير takes ة → كَبِيرَةٌ.",
-            "fr": { "explanation": "جَنَّة finit par ة, donc هَذَا devient هَذِهِ et كَبِير prend ة → كَبِيرَةٌ." }
+            "explanation": "جَنَّة ends in ة, so هَذَا becomes هَذِهِ and كَبِير takes ة → كَبِيرَةٌ."
           },
           "both": {
             "arabicPrompt": "هَذَا فُنْدُقٌ جَدِيدٌ ← سَيَّارَة",
@@ -99,8 +81,7 @@
               { "label": "هَذَا سَيَّارَةٌ جَدِيدٌ", "correct": false },
               { "label": "هَذِهِ سَيَّارَةٌ جَدِيدٌ", "correct": false }
             ],
-            "explanation": "سَيَّارَة ends in ة, so هَذَا becomes هَذِهِ and جَدِيد takes ة → جَدِيدَةٌ.",
-            "fr": { "explanation": "سَيَّارَة finit par ة, donc هَذَا devient هَذِهِ et جَدِيد prend ة → جَدِيدَةٌ." }
+            "explanation": "سَيَّارَة ends in ة, so هَذَا becomes هَذِهِ and جَدِيد takes ة → جَدِيدَةٌ."
           }
         }
       }
@@ -108,7 +89,6 @@
     {
       "type": "exercise",
       "title": "Build the sentence",
-      "fr": { "title": "Construisez la phrase" },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -119,14 +99,12 @@
         "objectIds": ["gr:demonstratives"],
         "prompt": "Build: “This is a big hotel.”",
         "hint": "Tap the words in order, right to left.",
-        "fr": { "prompt": "Construisez : « Ceci est une grande maison. »", "hint": "Touchez les mots dans l'ordre, de droite à gauche." },
         "target": ["هَذَا", "فُنْدُقٌ", "كَبِيرٌ"]
       }
     },
     {
       "type": "exercise",
       "title": "Fill the gap",
-      "fr": { "title": "Complétez" },
       "exercise": {
         "kind": "cloze",
         "listenAfter": true,
@@ -138,23 +116,20 @@
         "before": "هَذِهِ مَدِينَةٌ ",
         "after": ".",
         "options": ["كَبِيرَةٌ", "كَبِيرٌ"],
-        "answer": "كَبِيرَةٌ",
-        "fr": { "prompt": "Choisissez le mot qui s'accorde." }
+        "answer": "كَبِيرَةٌ"
       }
     },
     {
       "type": "complete",
       "title": "Nicely matched",
       "message": "You pointed with هَذَا / هَذِهِ and made the describing word match. You saw it in everyday and Quranic words alike.",
-      "finishLabel": "Finish",
-      "fr": { "title": "Bien accordé", "message": "Vous avez montré avec هَذَا / هَذِهِ et accordé le mot qui décrit — dans des mots du quotidien comme du Coran.", "finishLabel": "Terminer" }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
     "rule": "general-to-quranic",
     "trigger": { "on": "lesson-complete" },
     "prompt": "You can now make describing words match. Here's that same pattern in a famous Quranic verse.",
-    "fr": { "prompt": "Vous savez maintenant accorder les mots qui décrivent. Voici ce même modèle dans un verset célèbre du Coran." },
     "payload": { "textId": "txt:quran-buruj-21-22" }
   }
 }

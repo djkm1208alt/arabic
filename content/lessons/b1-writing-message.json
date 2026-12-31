@@ -21,9 +21,6 @@
     "txt:quran-nuh-10-form10"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Écrire un message"
-  },
   "steps": [
     {
       "type": "explain",
@@ -34,15 +31,6 @@
         "The news is often a short story, told with the words you know: فَـ and ثُمَّ for what came next, لِذَلِكَ for a result, and one new word, عِنْدَمَا (\"when\", with a past verb): عِنْدَمَا وَصَلْتُ، ذَهَبْتُ إِلَى الْفُنْدُقِ. The part after عِنْدَمَا happened first. For the question \"when?\", Arabic uses مَتَى.",
         "A message, unlike a description, has an order: the opening first, the closing last, and a story in the order it happened. So you'll put one in order."
       ],
-      "fr": {
-        "title": "Un message qui raconte",
-        "body": [
-          "Un message informel a quatre parties, dans cet ordre : une ouverture (صَدِيقِي الْعَزِيزُ، ou أَخِي الْعَزِيزُ،), une salutation (السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟), les nouvelles, et une formule de fin (إِلَى اللِّقَاءِ, مَعَ السَّلَامَةِ, ou وَالسَّلَامُ عَلَيْكُمْ).",
-          "عَزِيز signifie ici « cher ». Comme nom de Dieu, الْعَزِيزُ signifie « le Tout-Puissant », un autre sens.",
-          "Les nouvelles sont souvent un petit récit, raconté avec les mots que vous connaissez : فَـ et ثُمَّ pour la suite, لِذَلِكَ pour un résultat, et un mot nouveau, عِنْدَمَا (« quand », avec un verbe au passé) : عِنْدَمَا وَصَلْتُ، ذَهَبْتُ إِلَى الْفُنْدُقِ. La partie après عِنْدَمَا a eu lieu d'abord. Pour la question « quand ? », l'arabe emploie مَتَى.",
-          "Contrairement à une description, un message a un ordre : l'ouverture d'abord, la fin en dernier, et le récit dans l'ordre des faits. Vous allez donc en remettre un dans l'ordre."
-        ]
-      },
       "previewSymbols": [
         "صَدِيقِي الْعَزِيزُ",
         "عِنْدَمَا",
@@ -54,10 +42,6 @@
       "type": "reading-practice",
       "title": "Two messages",
       "intro": "Read each text and tap 🔊. Reveal the meaning to check yourself. Find the opening, the greeting, the news and the closing.",
-      "fr": {
-        "title": "Deux messages",
-        "intro": "Lisez chaque texte et appuyez sur 🔊. Affichez le sens pour vérifier. Trouvez l'ouverture, la salutation, les nouvelles et la fin."
-      },
       "items": [
         {
           "arabic": "أَكْتُبُ رِسَالَةً إِلَى صَدِيقِي",
@@ -100,9 +84,6 @@
     {
       "type": "exercise",
       "title": "Put the message in order",
-      "fr": {
-        "title": "Remettez le message dans l'ordre"
-      },
       "exercise": {
         "kind": "order",
         "skill": "writing",
@@ -112,9 +93,6 @@
         ],
         "listenAfter": true,
         "prompt": "Put the lines in order: the opening first, the closing last, and the story in the order it happened.",
-        "fr": {
-          "prompt": "Remettez les lignes dans l'ordre : l'ouverture d'abord, la fin en dernier, et le récit dans l'ordre des faits."
-        },
         "variants": {
           "general": {
             "prompt": "A message about a trip: put the lines in order.",
@@ -134,10 +112,7 @@
               {
                 "label": "إِلَى اللِّقَاءِ."
               }
-            ],
-            "fr": {
-              "prompt": "Un message sur un voyage : remettez les lignes dans l'ordre."
-            }
+            ]
           },
           "quranic": {
             "prompt": "A message about Friday at the mosque: put the lines in order.",
@@ -157,10 +132,7 @@
               {
                 "label": "جَزَاكَ اللَّهُ خَيْرًا، وَالسَّلَامُ عَلَيْكُمْ."
               }
-            ],
-            "fr": {
-              "prompt": "Un message sur le vendredi à la mosquée : remettez les lignes dans l'ordre."
-            }
+            ]
           },
           "both": {
             "prompt": "A message about a trip: put the lines in order.",
@@ -180,10 +152,7 @@
               {
                 "label": "إِلَى اللِّقَاءِ."
               }
-            ],
-            "fr": {
-              "prompt": "Un message sur un voyage : remettez les lignes dans l'ordre."
-            }
+            ]
           }
         }
       }
@@ -191,9 +160,6 @@
     {
       "type": "exercise",
       "title": "Find it",
-      "fr": {
-        "title": "Trouvez-le"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "comprehension",
@@ -201,9 +167,6 @@
           "lex:lnk-02"
         ],
         "prompt": "Read the text, then answer.",
-        "fr": {
-          "prompt": "Lisez le texte, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "صَدِيقِي الْعَزِيزُ، السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟ سَافَرْتُ إِلَى الْمَدِينَةِ يَوْمَ الْجُمُعَةِ مِنْ أَجْلِ الْعَمَلِ. كَانَ الْقِطَارُ مُتَأَخِّرًا، لِذَلِكَ وَصَلْتُ فِي الْمَسَاءِ. عِنْدَمَا وَصَلْتُ، ذَهَبْتُ إِلَى الْفُنْدُقِ، ثُمَّ أَكَلْتُ الْعَشَاءَ فِي مَطْعَمٍ قَرِيبٍ. إِلَى اللِّقَاءِ.",
@@ -223,10 +186,6 @@
               }
             ],
             "explanation": "لِذَلِكَ: the road was long, so we drank a lot of water. عِنْدَمَا and ثُمَّ tell when.",
-            "fr": {
-              "prompt": "Quel mot donne un résultat ?",
-              "explanation": "لِذَلِكَ : il faisait chaud, donc nous avons bu beaucoup d'eau. عِنْدَمَا et ثُمَّ disent quand."
-            },
             "audioText": "صَدِيقِي الْعَزِيزُ، السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟ سَافَرْتُ إِلَى الْمَدِينَةِ يَوْمَ الْجُمُعَةِ مِنْ أَجْلِ الْعَمَلِ. كَانَ الْقِطَارُ مُتَأَخِّرًا، لِذَلِكَ وَصَلْتُ فِي الْمَسَاءِ. عِنْدَمَا وَصَلْتُ، ذَهَبْتُ إِلَى الْفُنْدُقِ، ثُمَّ أَكَلْتُ الْعَشَاءَ فِي مَطْعَمٍ قَرِيبٍ. إِلَى اللِّقَاءِ."
           },
           "quranic": {
@@ -247,10 +206,6 @@
               }
             ],
             "explanation": "Every ـهِمْ and ـهُمْ, and the ـوا of فَلْيَعْبُدُوا, point back to قُرَيْش, named once at the start (Qur'an 106:1–4).",
-            "fr": {
-              "prompt": "Dans la sourate Quraysh, à qui renvoient ـهِمْ et ـهُمْ ?",
-              "explanation": "Chaque ـهِمْ et ـهُمْ, et le ـوا de فَلْيَعْبُدُوا, renvoient à قُرَيْش, nommé une fois au début (Coran 106:1–4)."
-            },
             "audioText": "لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
             "objectIds": [
               "gr:pointing-back"
@@ -274,10 +229,6 @@
               }
             ],
             "explanation": "The part after عِنْدَمَا happened first: I arrived, and then I went to the hotel.",
-            "fr": {
-              "prompt": "Qu'est-ce qui s'est passé d'abord ?",
-              "explanation": "La partie après عِنْدَمَا a eu lieu d'abord : nous sommes arrivés, puis nous sommes allés à la maison."
-            },
             "audioText": "عِنْدَمَا وَصَلْتُ، ذَهَبْتُ إِلَى الْفُنْدُقِ",
             "objectIds": [
               "lex:lnk-04"
@@ -289,9 +240,6 @@
     {
       "type": "exercise",
       "title": "The word that fits",
-      "fr": {
-        "title": "Le mot qui convient"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "writing",
@@ -301,9 +249,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "“When I arrived, I went to the hotel.” Choose the first word.",
@@ -314,10 +259,7 @@
               "لِذَلِكَ",
               "أَيْضًا"
             ],
-            "answer": "عِنْدَمَا",
-            "fr": {
-              "prompt": "« Quand nous sommes arrivés, nous sommes allés chez mon grand-père. » Choisissez le premier mot."
-            }
+            "answer": "عِنْدَمَا"
           },
           "quranic": {
             "prompt": "“When we heard the call to prayer, we went to the mosque.” Choose the first word.",
@@ -328,10 +270,7 @@
               "لِأَنَّ",
               "لٰكِنَّ"
             ],
-            "answer": "عِنْدَمَا",
-            "fr": {
-              "prompt": "« Quand nous avons entendu l'appel à la prière, nous sommes allés à la mosquée. » Choisissez le premier mot."
-            }
+            "answer": "عِنْدَمَا"
           },
           "both": {
             "prompt": "“When I reached the hotel, I wrote a message to my friend.” Choose the first word.",
@@ -342,10 +281,7 @@
               "لِذَلِكَ",
               "لٰكِنَّ"
             ],
-            "answer": "عِنْدَمَا",
-            "fr": {
-              "prompt": "« Quand je suis rentré, j'ai écrit un message à mon ami. » Choisissez le premier mot."
-            }
+            "answer": "عِنْدَمَا"
           }
         }
       }
@@ -353,9 +289,6 @@
     {
       "type": "exercise",
       "title": "Write a line of the message",
-      "fr": {
-        "title": "Écrivez une ligne du message"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -368,10 +301,6 @@
         ],
         "prompt": "Put the words in order.",
         "hint": "The describing word comes after the noun it describes.",
-        "fr": {
-          "prompt": "Mettez les mots dans l'ordre.",
-          "hint": "Le qualificatif se place après le nom qu'il qualifie."
-        },
         "variants": {
           "general": {
             "prompt": "Build the opening: “My dear friend, how are you?”",
@@ -380,10 +309,7 @@
               "الْعَزِيزُ،",
               "كَيْفَ",
               "حَالُكَ؟"
-            ],
-            "fr": {
-              "prompt": "Construisez l'ouverture : « Mon cher ami, comment vas-tu ? »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Build the thank-you: “May God reward you for the book you sent.”",
@@ -397,11 +323,7 @@
               "أَرْسَلْتَهُ"
             ],
             "objectId": "lex:lnk-08",
-            "hint": "جَزَاكَ اللَّهُ خَيْرًا stays together, in that order.",
-            "fr": {
-              "prompt": "Construisez le remerciement : « Que Dieu te récompense pour le livre que tu as envoyé. »",
-              "hint": "جَزَاكَ اللَّهُ خَيْرًا reste ensemble, dans cet ordre."
-            }
+            "hint": "جَزَاكَ اللَّهُ خَيْرًا stays together, in that order."
           },
           "both": {
             "prompt": "Build: “When I arrived, I went to the hotel.”",
@@ -414,11 +336,7 @@
               "جَدِّي"
             ],
             "objectId": "lex:lnk-04",
-            "hint": "The part after عِنْدَمَا happened first.",
-            "fr": {
-              "prompt": "Construisez : « Quand nous sommes arrivés, nous sommes allés chez mon grand-père. »",
-              "hint": "La partie après عِنْدَمَا a eu lieu d'abord."
-            }
+            "hint": "The part after عِنْدَمَا happened first."
           }
         }
       }
@@ -444,19 +362,11 @@
           "correct": false
         }
       ],
-      "explanation": "إِلَى اللِّقَاءِ, \"see you soon\", closes it. صَدِيقِي الْعَزِيزُ opens it, and كَيْفَ حَالُكَ؟ comes with the greeting, before the news.",
-      "fr": {
-        "title": "La fin d'un message",
-        "prompt": "Quelle ligne termine un message ?",
-        "explanation": "إِلَى اللِّقَاءِ, « à bientôt », le termine. صَدِيقِي الْعَزِيزُ l'ouvre, et كَيْفَ حَالُكَ؟ accompagne la salutation, avant les nouvelles."
-      }
+      "explanation": "إِلَى اللِّقَاءِ, \"see you soon\", closes it. صَدِيقِي الْعَزِيزُ opens it, and كَيْفَ حَالُكَ؟ comes with the greeting, before the news."
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "صَدِيقِي الْعَزِيزُ",
@@ -478,10 +388,6 @@
           "explanation": "صَدِيقِي الْعَزِيزُ is \"my dear friend\", the usual opening of a message to a friend.",
           "_objectId": "lex:lnk-07",
           "_skill": "vocabulary",
-          "fr": {
-            "prompt": "Dans un message, que signifie ici الْعَزِيزُ ?",
-            "explanation": "صَدِيقِي الْعَزِيزُ signifie « mon cher ami », l'ouverture habituelle d'un message à un ami."
-          },
           "audioText": "صَدِيقِي الْعَزِيزُ"
         },
         {
@@ -504,10 +410,6 @@
           "explanation": "Opening, greeting (السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟), news, closing.",
           "_objectId": "gr:connected-text",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Où va كَيْفَ حَالُكَ؟ dans un message ?",
-            "explanation": "Ouverture, salutation (السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟), nouvelles, fin."
-          },
           "audioText": "كَيْفَ حَالُكَ؟"
         },
         {
@@ -530,10 +432,6 @@
           "explanation": "After الَّذِي, the ـهُ points back to الطَّرْدِ: \"the parcel that you sent (it)\".",
           "_objectId": "gr:relative-resumptive",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "À quoi renvoie le ـهُ de أَرْسَلْتَهُ ?",
-            "explanation": "Après الَّذِي, le ـهُ renvoie à الْكِتَابِ : « le livre que tu as envoyé »."
-          },
           "audioText": "جَزَاكَ اللَّهُ خَيْرًا عَلَى الطَّرْدِ الَّذِي أَرْسَلْتَهُ"
         }
       ]
@@ -542,12 +440,7 @@
       "type": "complete",
       "title": "A message",
       "message": "An opening, a greeting, the news and a closing; a story told with عِنْدَمَا, فَـ, ثُمَّ and لِذَلِكَ. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Un message",
-        "message": "Une ouverture, une salutation, les nouvelles et une fin ; un récit raconté avec عِنْدَمَا, فَـ, ثُمَّ et لِذَلِكَ. Ensuite : le test de l'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

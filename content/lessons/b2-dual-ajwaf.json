@@ -17,9 +17,6 @@
     "txt:quran-ikhlas-1-ajwaf"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Le verbe creux — quand la lettre du milieu s'abrège"
-  },
   "steps": [
     {
       "type": "explain",
@@ -30,15 +27,6 @@
         "The headline rule: a long vowel cannot stand before a sukūn, so when the ending is clipped, it SHORTENS. لَمْ يَقُلْ (“he did not say”), لَمْ يَنَمْ (“he did not sleep”), and the command قُلْ (“say!”).",
         "You have met this before. لَا تَخَفْ (“don't be afraid”) in the jussive lesson is تَخَافُ clipped. And كَانَ, which A2 called irregular, is simply hollow (root ك-و-ن): its كُنْتُ (“I was”) is the same rule at work. This lesson teaches the headline pattern, not every sub-case."
       ],
-      "fr": {
-        "title": "Al-Ajwaf (الْأَجْوَف) — le verbe creux",
-        "body": [
-          "Al-Ajwaf (الْأَجْوَف) → « le verbe creux » : la lettre faible est AU MILIEU. Au passé, elle se cache derrière un ā long — قَالَ (« il a dit ») vient de la racine ق-و-ل, et نَامَ (« il a dormi ») de ن-و-م.",
-          "Au présent, la voyelle longue montre en général la lettre de la racine — قَالَ → يَقُولُ (« il dit »), et pour une racine en ي, بَاعَ → يَبِيعُ (« il vend ») — tandis que certains verbes gardent le ā : نَامَ → يَنَامُ (« il dort »).",
-          "La règle principale : une voyelle longue ne peut pas précéder un sukūn ; quand la finale est tronquée, elle S'ABRÈGE. لَمْ يَقُلْ (« il n'a pas dit »), لَمْ يَنَمْ (« il n'a pas dormi »), et l'impératif قُلْ (« dis ! »).",
-          "Vous l'avez déjà rencontré. لَا تَخَفْ (« n'aie pas peur »), dans la leçon sur le jussif, est تَخَافُ abrégé. Et كَانَ, que le niveau A2 présentait comme irrégulier, est simplement creux (racine ك-و-ن) : son كُنْتُ (« j'étais ») relève de la même règle. Cette leçon enseigne le schéma principal, pas tous les cas particuliers."
-        ]
-      },
       "previewSymbols": [
         "قَالَ",
         "يَقُولُ",
@@ -50,10 +38,6 @@
       "type": "reading-practice",
       "title": "Read the hollow verbs",
       "intro": "Read each one and tap 🔊. Watch the long vowel — and where it shortens. Reveal the meaning to check yourself.",
-      "fr": {
-        "title": "Lisez les verbes creux",
-        "intro": "Lisez chacune et appuyez sur 🔊. Observez la voyelle longue — et où elle s'abrège. Affichez le sens pour vérifier."
-      },
       "items": [
         {
           "arabic": "يَنَامُ الطِّفْلُ مُبَكِّرًا",
@@ -84,9 +68,6 @@
     {
       "type": "exercise",
       "title": "Clip the hollow verb",
-      "fr": {
-        "title": "Abrégez le verbe creux"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "ajwaf-jussive",
@@ -96,9 +77,6 @@
         ],
         "arabicOptions": true,
         "prompt": "Put this verb after لَمْ — which form is correct?",
-        "fr": {
-          "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?"
-        },
         "variants": {
           "general": {
             "arabicPrompt": "لَمْ + يَنَامُ ← ؟",
@@ -117,11 +95,7 @@
                 "correct": true
               }
             ],
-            "explanation": "Clipping puts a sukūn on the last letter, and the long ā cannot stand before it — so it shortens: لَمْ يَنَمْ (“he did not sleep”). لَمْ يَنَامْ keeps the long vowel; لَمْ يَنَامُ is not clipped at all.",
-            "fr": {
-              "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?",
-              "explanation": "L'abrègement pose un sukūn sur la dernière lettre, et le ā long ne peut pas le précéder — il s'abrège donc : لَمْ يَنَمْ (« il n'a pas dormi »). لَمْ يَنَامْ garde la voyelle longue ; لَمْ يَنَامُ n'est pas abrégé du tout."
-            }
+            "explanation": "Clipping puts a sukūn on the last letter, and the long ā cannot stand before it — so it shortens: لَمْ يَنَمْ (“he did not sleep”). لَمْ يَنَامْ keeps the long vowel; لَمْ يَنَامُ is not clipped at all."
           },
           "quranic": {
             "arabicPrompt": "لَمْ + يَصُومُ ← ؟",
@@ -140,11 +114,7 @@
                 "correct": false
               }
             ],
-            "explanation": "يَصُومُ (“he fasts”) is hollow too — root ص-و-م, the root of صِيَام. Clipped, its long ū shortens before the sukūn: لَمْ يَصُمْ (“he did not fast”). لَمْ يَصُومْ keeps the long vowel; لَمْ يَصُومُ is not clipped at all.",
-            "fr": {
-              "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?",
-              "explanation": "يَصُومُ (« il jeûne ») est creux lui aussi — racine ص-و-م, celle de صِيَام. Abrégé, son ū long s'abrège devant le sukūn : لَمْ يَصُمْ (« il n'a pas jeûné »). لَمْ يَصُومْ garde la voyelle longue ; لَمْ يَصُومُ n'est pas abrégé du tout."
-            }
+            "explanation": "يَصُومُ (“he fasts”) is hollow too — root ص-و-م, the root of صِيَام. Clipped, its long ū shortens before the sukūn: لَمْ يَصُمْ (“he did not fast”). لَمْ يَصُومْ keeps the long vowel; لَمْ يَصُومُ is not clipped at all."
           },
           "both": {
             "arabicPrompt": "لَمْ + يَقُولُ ← ؟",
@@ -163,11 +133,7 @@
                 "correct": false
               }
             ],
-            "explanation": "Clipped, the long ū of يَقُولُ shortens before the sukūn: لَمْ يَقُلْ (“he did not say”). لَمْ يَقُولْ keeps the long vowel; لَمْ يَقُولُ is not clipped at all.",
-            "fr": {
-              "prompt": "Placez ce verbe après لَمْ — quelle forme est correcte ?",
-              "explanation": "Abrégé, le ū long de يَقُولُ s'abrège devant le sukūn : لَمْ يَقُلْ (« il n'a pas dit »). لَمْ يَقُولْ garde la voyelle longue ; لَمْ يَقُولُ n'est pas abrégé du tout."
-            }
+            "explanation": "Clipped, the long ū of يَقُولُ shortens before the sukūn: لَمْ يَقُلْ (“he did not say”). لَمْ يَقُولْ keeps the long vowel; لَمْ يَقُولُ is not clipped at all."
           }
         }
       }
@@ -192,23 +158,13 @@
           "correct": false
         }
       ],
-      "explanation": "The command is built on the clipped present: from تَقُولُ, drop the تَـ and clip the ending — but the long ū cannot stand before the sukūn, so it shortens: قُلْ. Because ق keeps a vowel, no helping alif is needed. The root is still ق-و-ل; the weak letter has shortened, not left the root.",
-      "fr": {
-        "title": "Pourquoi n'y a-t-il pas de و dans قُلْ ?",
-        "prompt": "Voici l'impératif « dis ! » de قَالَ / يَقُولُ. Pourquoi n'y a-t-il pas de و ?",
-        "explanation": "L'impératif se construit sur le présent abrégé : à partir de تَقُولُ, on retire le تَـ et on tronque la finale — mais le ū long ne peut pas précéder le sukūn, il s'abrège donc : قُلْ. Comme le ق garde une voyelle, aucun alif d'appui n'est nécessaire. La racine reste ق-و-ل ; la lettre faible s'est abrégée, elle n'a pas quitté la racine."
-      }
+      "explanation": "The command is built on the clipped present: from تَقُولُ, drop the تَـ and clip the ending — but the long ū cannot stand before the sukūn, so it shortens: قُلْ. Because ق keeps a vowel, no helping alif is needed. The root is still ق-و-ل; the weak letter has shortened, not left the root."
     },
     {
       "type": "complete",
       "title": "You can shorten the hollow verb",
       "message": "You found the weak middle letter behind the long vowel (قَالَ → يَقُولُ) and shortened it whenever the ending is clipped — لَمْ يَقُلْ, لَمْ يَنَمْ, قُلْ.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous savez abréger le verbe creux",
-        "message": "Vous avez retrouvé la lettre faible du milieu derrière la voyelle longue (قَالَ → يَقُولُ) et l'avez abrégée chaque fois que la finale est tronquée — لَمْ يَقُلْ, لَمْ يَنَمْ, قُلْ.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

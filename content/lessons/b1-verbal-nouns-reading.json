@@ -19,9 +19,6 @@
     "txt:quran-fatiha-1-7"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Lecture — l'unité au travail"
-  },
   "steps": [
     {
       "type": "explain",
@@ -31,14 +28,6 @@
         "Read each text as a story first. Then the questions check what it says, and ask you to find a maṣdar, a doer or a done-to in it.",
         "On the Quranic track, the connected text is al-Fātiḥa, all seven verses. You know it by heart; now look at its shapes: الْحَمْدُ is a maṣdar; مَالِكِ, الْمُسْتَقِيمَ and الضَّالِّينَ are active participles; and الْمَغْضُوبِ عَلَيْهِمْ is a passive participle that keeps its preposition."
       ],
-      "fr": {
-        "title": "Mettre toute l'unité au travail",
-        "body": [
-          "Cette unité vous a donné trois formes d'une même racine, à la forme I et aux formes dérivées : le maṣdar, celui qui fait et ce qui subit. L'arabe réel les emploie ensemble, dans chaque texte que vous lisez.",
-          "Lisez d'abord chaque texte comme une histoire. Ensuite, les questions vérifient ce qu'il dit, et vous demandent d'y trouver un maṣdar, celui qui fait ou ce qui subit.",
-          "Sur le parcours coranique, le texte suivi est al-Fātiḥa, ses sept versets. Vous la connaissez par cœur ; regardez maintenant ses formes : الْحَمْدُ est un maṣdar ; مَالِكِ, الْمُسْتَقِيمَ et الضَّالِّينَ sont des participes actifs ; et الْمَغْضُوبِ عَلَيْهِمْ est un participe passif qui garde sa préposition."
-        ]
-      },
       "previewSymbols": [
         "قِرَاءَة",
         "مُسَافِر",
@@ -50,10 +39,6 @@
       "type": "reading-practice",
       "title": "Connected texts",
       "intro": "Read each text and tap 🔊. Reveal the meaning to check yourself. Read for the story first.",
-      "fr": {
-        "title": "Textes suivis",
-        "intro": "Lisez chaque texte et appuyez sur 🔊. Affichez le sens pour vérifier. Lisez d'abord pour l'histoire."
-      },
       "items": [
         {
           "arabic": "مَطْعَمُ الْفُنْدُقِ مَفْتُوحٌ الْيَوْمَ، لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ. أَنَا مُسَافِرٌ، وَأُرِيدُ قِرَاءَةَ جَرِيدَةٍ مَعْرُوفَةٍ. الرَّجُلُ الْجَالِسُ مَعِي كَاتِبٌ مَعْرُوفٌ أَيْضًا. الِانْتِظَارُ طَوِيلٌ، لٰكِنَّ الْقِرَاءَةَ جَمِيلَةٌ.",
@@ -101,33 +86,11 @@
           "correct": false
         }
       ],
-      "explanation": "The text follows one lesson: after the prayer, a well-known scholar teaches about seeking knowledge and the remembrance of God, and many people listen.",
-      "fr": {
-        "title": "L'idée principale",
-        "prompt": "De quoi parle surtout le texte sur la mosquée ?",
-        "options": [
-          {
-            "label": "D'une leçon à la mosquée après la prière, donnée par un savant connu",
-            "correct": true
-          },
-          {
-            "label": "D'une visite à la bibliothèque pour lire un livre",
-            "correct": false
-          },
-          {
-            "label": "D'un frère qui voyage vers l'aéroport",
-            "correct": false
-          }
-        ],
-        "explanation": "Le texte suit une seule leçon : après la prière, un savant connu enseigne sur la recherche du savoir et le rappel de Dieu, et beaucoup de gens écoutent."
-      }
+      "explanation": "The text follows one lesson: after the prayer, a well-known scholar teaches about seeking knowledge and the remembrance of God, and many people listen."
     },
     {
       "type": "exercise",
       "title": "What does the text say?",
-      "fr": {
-        "title": "Que dit le texte ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "comprehension",
@@ -136,9 +99,6 @@
           "gr:passive-participle"
         ],
         "prompt": "Answer from the text.",
-        "fr": {
-          "prompt": "Répondez d'après le texte."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "مَطْعَمُ الْفُنْدُقِ مَفْتُوحٌ الْيَوْمَ، لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ.",
@@ -158,24 +118,6 @@
               }
             ],
             "explanation": "لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ: \"but the reception desk is closed\". The restaurant, الْمَطْعَم, is مَفْتُوح, open.",
-            "fr": {
-              "prompt": "Qu'est-ce qui est fermé ?",
-              "options": [
-                {
-                  "label": "La bibliothèque",
-                  "correct": false
-                },
-                {
-                  "label": "Le bureau d'accueil",
-                  "correct": true
-                },
-                {
-                  "label": "La porte",
-                  "correct": false
-                }
-              ],
-              "explanation": "لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ : « mais le bureau d'accueil est fermé ». La bibliothèque, الْمَكْتَبَة, est مَفْتُوحَة, ouverte."
-            },
             "audioText": "مَطْعَمُ الْفُنْدُقِ مَفْتُوحٌ الْيَوْمَ، لٰكِنَّ مَكْتَبَ الِاسْتِقْبَالِ مُغْلَقٌ."
           },
           "quranic": {
@@ -196,24 +138,6 @@
               }
             ],
             "explanation": "Verse 7: صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ, \"The path of those upon whom You have bestowed favor\" (Sahih International) — not of الْمَغْضُوبِ عَلَيْهِمْ, nor of الضَّالِّينَ.",
-            "fr": {
-              "prompt": "Dans al-Fātiḥa, quel chemin demandons-nous ?",
-              "options": [
-                {
-                  "label": "Le chemin de ceux que Tu as comblés de faveurs",
-                  "correct": true
-                },
-                {
-                  "label": "Le chemin de ceux qui ont encouru la colère",
-                  "correct": false
-                },
-                {
-                  "label": "Le chemin de ceux qui se sont égarés",
-                  "correct": false
-                }
-              ],
-              "explanation": "Verset 7 : صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ, « le chemin de ceux que Tu as comblés de faveurs » — non pas de الْمَغْضُوبِ عَلَيْهِمْ, ni de الضَّالِّينَ."
-            },
             "audioText": "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
           },
           "both": {
@@ -234,24 +158,6 @@
               }
             ],
             "explanation": "الْإِمَامُ عَالِمٌ مَعْرُوفٌ: \"the imam is a well-known scholar\". The listeners, الْمُسْتَمِعُونَ, are many.",
-            "fr": {
-              "prompt": "Qui est le professeur ?",
-              "options": [
-                {
-                  "label": "L'un des auditeurs",
-                  "correct": false
-                },
-                {
-                  "label": "Un savant connu",
-                  "correct": true
-                },
-                {
-                  "label": "Le frère du narrateur",
-                  "correct": false
-                }
-              ],
-              "explanation": "الْمُعَلِّمُ عَالِمٌ مَعْرُوفٌ : « le professeur est un savant connu ». Les auditeurs, الْمُسْتَمِعُونَ, sont nombreux."
-            },
             "audioText": "الْإِمَامُ عَالِمٌ مَعْرُوفٌ، وَالْمُسْتَمِعُونَ كَثِيرُونَ."
           }
         }
@@ -260,9 +166,6 @@
     {
       "type": "exercise",
       "title": "Find it in the text",
-      "fr": {
-        "title": "Trouvez-le dans le texte"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -272,9 +175,6 @@
           "gr:passive-participle"
         ],
         "prompt": "Find the word in the text.",
-        "fr": {
-          "prompt": "Trouvez le mot dans le texte."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "أَنَا مُسَافِرٌ، وَأُرِيدُ قِرَاءَةَ جَرِيدَةٍ مَعْرُوفَةٍ.",
@@ -294,10 +194,6 @@
               }
             ],
             "explanation": "قِرَاءَة, \"reading\", is the maṣdar of قَرَأَ, the object of أُرِيدُ. مُسَافِر is a doer (traveller), and مَعْرُوفَة a done-to (well known).",
-            "fr": {
-              "prompt": "Quel mot est un maṣdar ?",
-              "explanation": "قِرَاءَة, « la lecture », est le maṣdar de قَرَأَ, complément de أُرِيدُ. مُتَعَلِّم est celui qui fait (apprenant), et مَعْرُوف ce qui subit (connu)."
-            },
             "audioText": "أَنَا مُسَافِرٌ، وَأُرِيدُ قِرَاءَةَ جَرِيدَةٍ مَعْرُوفَةٍ."
           },
           "quranic": {
@@ -318,10 +214,6 @@
               }
             ],
             "explanation": "الْمَغْضُوبِ عَلَيْهِمْ: غَضِبَ works through عَلَى, so its passive participle keeps it. الْمُسْتَقِيم (straight) and الضَّالِّين (those astray) are active participles.",
-            "fr": {
-              "prompt": "Quel mot est un participe passif qui garde sa préposition ?",
-              "explanation": "الْمَغْضُوبِ عَلَيْهِمْ : غَضِبَ se construit avec عَلَى, donc son participe passif la garde. الْمُسْتَقِيم (droit) et الضَّالِّين (ceux qui s'égarent) sont des participes actifs."
-            },
             "audioText": "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
           },
           "both": {
@@ -342,10 +234,6 @@
               }
             ],
             "explanation": "مَعْرُوف has the shape مَفْعُول: \"well known\". عَالِم and الْمُسْتَمِعُونَ are both active participles, with a kasra: one who knows, and those who listen.",
-            "fr": {
-              "prompt": "Quel mot est un participe passif ?",
-              "explanation": "مَعْرُوف a la forme مَفْعُول : « connu ». الْمُعَلِّم et الْمُسْتَمِعُونَ sont tous deux des participes actifs, avec une kasra : celui qui enseigne, et ceux qui écoutent."
-            },
             "audioText": "الْإِمَامُ عَالِمٌ مَعْرُوفٌ، وَالْمُسْتَمِعُونَ كَثِيرُونَ."
           }
         }
@@ -354,9 +242,6 @@
     {
       "type": "exercise",
       "title": "Back into the text",
-      "fr": {
-        "title": "Retour dans le texte"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "grammar",
@@ -368,9 +253,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "…but the reception desk is closed. Choose the word.",
@@ -380,10 +262,7 @@
               "مُغْلِقٌ",
               "مُغْلَقٌ"
             ],
-            "answer": "مُغْلَقٌ",
-            "fr": {
-              "prompt": "…mais le bureau d'accueil est fermé. Choisissez le mot."
-            }
+            "answer": "مُغْلَقٌ"
           },
           "quranic": {
             "prompt": "The lesson is about seeking knowledge and the remembrance of God. Choose the word.",
@@ -393,10 +272,7 @@
               "ذَاكِرِ",
               "ذِكْرِ"
             ],
-            "answer": "ذِكْرِ",
-            "fr": {
-              "prompt": "La leçon porte sur la recherche du savoir et le rappel de Dieu. Choisissez le mot."
-            }
+            "answer": "ذِكْرِ"
           },
           "both": {
             "prompt": "The imam is a well-known scholar, and the listeners are many. Choose the word.",
@@ -406,10 +282,7 @@
               "الْمُسْتَمِعُونَ",
               "الِاسْتِمَاعُ"
             ],
-            "answer": "الْمُسْتَمِعُونَ",
-            "fr": {
-              "prompt": "Le professeur est un savant connu, et les auditeurs sont nombreux. Choisissez le mot."
-            }
+            "answer": "الْمُسْتَمِعُونَ"
           }
         }
       }
@@ -417,9 +290,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "الِانْتِظَارُ طَوِيلٌ",
@@ -441,24 +311,6 @@
           "explanation": "الِانْتِظَار is the maṣdar of اِنْتَظَرَ, the action: \"the wait is long\". The one waiting would be الْمُنْتَظِر, and \"he waited\" is the verb, اِنْتَظَرَ.",
           "_objectId": "gr:derived-masdar",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Que dit cette phrase ?",
-            "options": [
-              {
-                "label": "L'attente est longue",
-                "correct": true
-              },
-              {
-                "label": "Celui qui attend est grand",
-                "correct": false
-              },
-              {
-                "label": "Il a attendu longtemps",
-                "correct": false
-              }
-            ],
-            "explanation": "الِانْتِظَار est le maṣdar de اِنْتَظَرَ, l'action : « l'attente est longue ». Celui qui attend serait الْمُنْتَظِر, et « il a attendu », c'est le verbe اِنْتَظَرَ."
-          },
           "audioText": "الِانْتِظَارُ طَوِيلٌ"
         },
         {
@@ -480,10 +332,6 @@
           "explanation": "اِسْتِقْبَال has Form X's maṣdar pattern, اِسْتِفْعَال. مُسَافِر (Form III) and مُسْتَمِع (Form VIII) are active participles.",
           "_objectId": "gr:derived-masdar",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Lequel de ces mots des textes est un maṣdar de forme X ?",
-            "explanation": "اِسْتِقْبَال a le schème du maṣdar de forme X, اِسْتِفْعَال. مُتَعَلِّم (forme V) et مُسْتَمِع (forme VIII) sont des participes actifs."
-          },
           "audioText": "مُسَافِر، مُسْتَمِع، اِسْتِقْبَال"
         },
         {
@@ -506,24 +354,6 @@
           "explanation": "حَافِظ has the shape فَاعِل: the doer, one who has learned the Qur'an by heart. What is kept by heart is مَحْفُوظ, and the action is حِفْظ.",
           "_objectId": "gr:active-participle",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Qu'est-ce que حَافِظٌ ici ?",
-            "options": [
-              {
-                "label": "Ce qui subit : ce que l'on apprend par cœur",
-                "correct": false
-              },
-              {
-                "label": "Celui qui fait : celui qui le connaît par cœur",
-                "correct": true
-              },
-              {
-                "label": "L'action : apprendre par cœur",
-                "correct": false
-              }
-            ],
-            "explanation": "حَافِظ a la forme فَاعِل : celui qui fait, qui a appris le Coran par cœur. Ce que l'on garde en mémoire, c'est مَحْفُوظ, et l'action, حِفْظ."
-          },
           "audioText": "وَهُوَ حَافِظٌ لِلْقُرْآنِ"
         }
       ]
@@ -532,12 +362,7 @@
       "type": "complete",
       "title": "The unit, read together",
       "message": "The maṣdar, the doer and the done-to, at work in connected texts. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "L'unité, lue d'un seul tenant",
-        "message": "Le maṣdar, celui qui fait et ce qui subit, à l'œuvre dans des textes suivis. Ensuite : le test d'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

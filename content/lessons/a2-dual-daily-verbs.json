@@ -7,7 +7,6 @@
   "skills": ["grammar", "reading"],
   "objectives": ["gr:present-tense", "lex:ver-05", "lex:ver-07", "lex:ver-34", "lex:obj-10", "lex:exp-23"],
   "emphasisTag": "both",
-  "fr": { "title": "Actions du quotidien — le présent" },
   "steps": [
     {
       "type": "explain",
@@ -17,14 +16,6 @@
         "So قَرَأَ (“he read”) becomes يَقْرَأُ (“he reads”); دَخَلَ becomes يَدْخُلُ.",
         "The same verb takes different objects — read the examples for your focus."
       ],
-      "fr": {
-        "title": "Ce qu'on fait maintenant",
-        "body": [
-          "Le présent dit ce qu'on fait maintenant ou régulièrement. Il commence par un préfixe : يَـ pour « il ».",
-          "Ainsi قَرَأَ (« il a lu ») devient يَقْرَأُ (« il lit ») ; دَخَلَ devient يَدْخُلُ.",
-          "Le même verbe prend différents compléments — lisez les exemples adaptés à votre parcours."
-        ]
-      },
       "previewSymbols": ["يَقْرَأُ", "يَسْمَعُ", "يَطْلُبُ"],
       "previewAudio": true
     },
@@ -32,7 +23,6 @@
       "type": "reading-practice",
       "title": "Read these actions",
       "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself.",
-      "fr": { "title": "Lisez ces actions", "intro": "Lisez chacune et appuyez sur 🔊. Affichez le sens pour vérifier." },
       "items": [
         { "arabic": "يَقْرَأُ الرِّسَالَةَ", "translit": "yaqraʾu ar-risālata", "english": "he reads the letter", "emphasisTag": "general" },
         { "arabic": "يَسْمَعُ الصَّوْتَ", "translit": "yasmaʿu aṣ-ṣawta", "english": "he hears the sound", "emphasisTag": "general" },
@@ -46,7 +36,6 @@
     {
       "type": "exercise",
       "title": "Now, not before",
-      "fr": { "title": "Maintenant, pas avant" },
       "exercise": {
         "kind": "choice",
         "drillType": "present-tense",
@@ -54,7 +43,6 @@
         "objectIds": ["gr:present-tense"],
         "arabicOptions": true,
         "prompt": "Choose the present-tense verb (what he does now).",
-        "fr": { "prompt": "Choisissez le verbe au présent (ce qu'il fait maintenant)." },
         "variants": {
           "general": {
             "arabicPrompt": "الْمُوَظَّفُ ___ الرِّسَالَةَ",
@@ -64,8 +52,7 @@
               { "label": "قَرَأَ", "correct": false },
               { "label": "كَتَبَ", "correct": false }
             ],
-            "explanation": "يَقْرَأُ is the present (“reads”); قَرَأَ is the past (“read”).",
-            "fr": { "explanation": "يَقْرَأُ est le présent (« lit ») ; قَرَأَ est le passé (« a lu »)." }
+            "explanation": "يَقْرَأُ is the present (“reads”); قَرَأَ is the past (“read”)."
           },
           "quranic": {
             "arabicPrompt": "الْمُسْلِمُ ___ الْقُرْآنَ",
@@ -75,8 +62,7 @@
               { "label": "قَرَأَ", "correct": false },
               { "label": "سَمِعَ", "correct": false }
             ],
-            "explanation": "يَقْرَأُ is the present (“reads”); قَرَأَ is the past (“read”).",
-            "fr": { "explanation": "يَقْرَأُ est le présent (« lit ») ; قَرَأَ est le passé (« a lu »)." }
+            "explanation": "يَقْرَأُ is the present (“reads”); قَرَأَ is the past (“read”)."
           },
           "both": {
             "arabicPrompt": "الطَّبِيبُ ___ الْمُسْتَشْفَى",
@@ -86,8 +72,7 @@
               { "label": "دَخَلَ", "correct": false },
               { "label": "قَرَأَ", "correct": false }
             ],
-            "explanation": "يَدْخُلُ is the present (“enters”); دَخَلَ is the past (“entered”).",
-            "fr": { "explanation": "يَدْخُلُ est le présent (« entre ») ; دَخَلَ est le passé (« est entré »)." }
+            "explanation": "يَدْخُلُ is the present (“enters”); دَخَلَ is the past (“entered”)."
           }
         }
       }
@@ -96,8 +81,7 @@
       "type": "complete",
       "title": "You can read the present tense",
       "message": "You read present-tense actions and picked the “now” form over the past — the same verbs with everyday and Quranic objects.",
-      "finishLabel": "Finish",
-      "fr": { "title": "Vous savez lire le présent", "message": "Vous avez lu des actions au présent et choisi la forme « maintenant » plutôt que le passé — les mêmes verbes avec des compléments du quotidien et du Coran.", "finishLabel": "Terminer" }
+      "finishLabel": "Finish"
     }
   ]
 }

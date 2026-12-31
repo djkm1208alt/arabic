@@ -15,9 +15,6 @@
     "gr:connected-text"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Test de l'unité : écrire des textes suivis"
-  },
   "steps": [
     {
       "type": "explain",
@@ -27,14 +24,6 @@
         "It is 12 questions, then a question on a text, a text to put in order, a sentence to complete and two sentences to join. Two words in it haven't been taught, but you can work them out from words you know.",
         "Nothing is locked: your answers go to your review queue, so anything you miss comes back."
       ],
-      "fr": {
-        "title": "Toute l'unité",
-        "body": [
-          "Ce test couvre toute l'unité : relier (وَ, أَوْ, فَـ, ثُمَّ), la cause et l'opposition (لِأَنَّ, لِذَلِكَ, لَكِنْ, لٰكِنَّ), le renvoi (pronoms, terminaison du verbe, ذَلِكَ, الَّذِي), et la forme d'une description et d'un message.",
-          "Il compte 12 questions, puis une question sur un texte, un texte à remettre dans l'ordre, une phrase à compléter et deux phrases à relier. Deux mots n'ont pas été enseignés, mais vous pouvez les comprendre à partir de mots que vous connaissez.",
-          "Rien n'est verrouillé : vos réponses vont dans votre file de révision, et ce que vous manquez revient."
-        ]
-      },
       "previewSymbols": [
         "لِأَنَّ",
         "لِذَلِكَ",
@@ -45,9 +34,6 @@
     {
       "type": "quiz",
       "title": "Unit test: 12 questions",
-      "fr": {
-        "title": "Test de l'unité : 12 questions"
-      },
       "questions": [
         {
           "prompt": "Which is written the careful Arabic way?",
@@ -68,10 +54,6 @@
           "explanation": "وَ goes before every item after the first, written on the next word: وَحَلِيبٌ وَشَايٌ. أَوْ would mean \"or\".",
           "_objectId": "gr:joining-sequence",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Laquelle est écrite à l'arabe soigné ?",
-            "explanation": "وَ se place devant chaque élément après le premier, attaché au mot suivant : وَحَلِيبٌ وَشَايٌ. أَوْ voudrait dire « ou »."
-          },
           "audioText": "فِي الْحَقِيبَةِ خُبْزٌ وَحَلِيبٌ وَشَايٌ، فِي الْحَقِيبَةِ خُبْزٌ وَ حَلِيبٌ وَ شَايٌ، فِي الْحَقِيبَةِ خُبْزٌ أَوْ حَلِيبٌ وَشَايٌ"
         },
         {
@@ -93,10 +75,6 @@
           "explanation": "فَـ says straight after. ثُمَّ says some time passed, and أَوْ is \"or\".",
           "_objectId": "lex:lnk-01",
           "_skill": "writing",
-          "fr": {
-            "prompt": "J'ai écrit à mon ami aussitôt après avoir lu le message. Quelle phrase le dit ?",
-            "explanation": "فَـ dit « aussitôt après ». ثُمَّ dit que du temps a passé, et أَوْ signifie « ou »."
-          },
           "audioText": "قَرَأْتُ الرِّسَالَةَ فَكَتَبْتُ إِلَى صَدِيقِي، قَرَأْتُ الرِّسَالَةَ ثُمَّ كَتَبْتُ إِلَى صَدِيقِي، قَرَأْتُ الرِّسَالَةَ أَوْ كَتَبْتُ إِلَى صَدِيقِي"
         },
         {
@@ -119,10 +97,6 @@
           "explanation": "ثَانِيًا is to ثَانِي what أَوَّلًا is to أَوَّل: \"secondly\". The next step after أَوَّلًا.",
           "_objectId": "lex:tim-42",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "ثَانِيًا est nouveau. Il vient de ثَانِي, « deuxième », comme أَوَّلًا vient de أَوَّل. Que signifie-t-il ?",
-            "explanation": "ثَانِيًا est à ثَانِي ce que أَوَّلًا est à أَوَّل : « deuxièmement ». L'étape qui suit أَوَّلًا."
-          },
           "audioText": "أَوَّلًا، أَقْرَأُ الرِّسَالَةَ. ثَانِيًا، أَكْتُبُ الرَّدَّ."
         },
         {
@@ -145,10 +119,6 @@
           "explanation": "قَبْلَ ذَلِكَ is \"before that\": reading the message came before writing the reply, though it is told second.",
           "_objectId": "lex:tim-28",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "قَبْلَ ذَلِكَ est nouveau : قَبْلَ signifie « avant », et vous connaissez بَعْدَ ذَلِكَ. Qu'ai-je fait d'abord ?",
-            "explanation": "قَبْلَ ذَلِكَ signifie « avant cela » : le devoir est venu avant la lecture, même s'il est raconté en second."
-          },
           "audioText": "كَتَبْتُ الرَّدَّ. قَبْلَ ذَلِكَ، قَرَأْتُ الرِّسَالَةَ."
         },
         {
@@ -171,10 +141,6 @@
           "explanation": "The cause comes first, so the gap takes the result word: لِذَلِكَ. لِأَنَّ comes before a cause, and لٰكِنَّ needs a noun or pronoun after it.",
           "_objectId": "lex:lnk-02",
           "_skill": "writing",
-          "fr": {
-            "prompt": "« Il faisait froid, donc nous avons bu du thé. » Quel mot convient ?",
-            "explanation": "La cause vient d'abord : le trou prend donc le mot du résultat, لِذَلِكَ. لِأَنَّ se place devant une cause, et لٰكِنَّ demande un nom ou un pronom après lui."
-          },
           "audioText": "كَانَ الْمَكْتَبُ بَارِدًا، … شَرِبْنَا الشَّايَ"
         },
         {
@@ -196,10 +162,6 @@
           "explanation": "As after إِنَّ, the noun after لِأَنَّ takes a fatḥa: لِأَنَّ الْمَسْجِدَ قَرِيبٌ.",
           "_objectId": "gr:inna-sisters",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Laquelle est correcte ?",
-            "explanation": "Comme après إِنَّ, le nom qui suit لِأَنَّ prend une fatḥa : لِأَنَّ الْمَسْجِدَ قَرِيبٌ."
-          },
           "audioText": "لِأَنَّ الْمَسْجِدَ قَرِيبٌ، لِأَنَّ الْمَسْجِدُ قَرِيبٌ، لِأَنَّ قَرِيبٌ الْمَسْجِدُ"
         },
         {
@@ -222,10 +184,6 @@
           "explanation": "Before a verb, light لَكِنْ. Heavy لٰكِنَّ and لِأَنَّ need a noun or a pronoun after them.",
           "_objectId": "gr:cause-contrast",
           "_skill": "writing",
-          "fr": {
-            "prompt": "« Il fait chaud, mais nous allons au marché. » Un verbe suit : quel mot convient ?",
-            "explanation": "Devant un verbe, le léger لَكِنْ. Le lourd لٰكِنَّ et لِأَنَّ demandent un nom ou un pronom après eux."
-          },
           "audioText": "الطَّقْسُ حَارٌّ، … نَذْهَبُ إِلَى السُّوقِ"
         },
         {
@@ -247,10 +205,6 @@
           "explanation": "الْمَبَانِي, \"the buildings\", is a plural of things, so the pronoun is ـهَا: لٰكِنَّهَا جَمِيلَةٌ.",
           "_objectId": "gr:pointing-back",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Laquelle est correcte ?",
-            "explanation": "الْبُيُوت, « les maisons », est un pluriel de choses : le pronom est donc ـهَا : لٰكِنَّهَا جَمِيلَةٌ."
-          },
           "audioText": "هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهَا جَمِيلَةٌ، هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُمْ جَمِيلَةٌ، هَذِهِ الْمَبَانِي قَدِيمَةٌ، لٰكِنَّهُ جَمِيلَةٌ"
         },
         {
@@ -273,10 +227,6 @@
           "explanation": "سَيَّارَة is feminine, so the pronoun that points back to it is هِيَ.",
           "_objectId": "gr:pointing-back",
           "_skill": "writing",
-          "fr": {
-            "prompt": "« J'ai une voiture, et elle est petite. » Quel mot convient ?",
-            "explanation": "سَيَّارَة est féminin : le pronom qui y renvoie est donc هِيَ."
-          },
           "audioText": "عِنْدِي سَيَّارَةٌ، … صَغِيرَةٌ"
         },
         {
@@ -299,10 +249,6 @@
           "explanation": "وَصَلَ stays singular before its plural doer, but once the visitors are named, the next verb takes the plural ending: أَكَلُوا.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "« Les élèves sont arrivés, puis ils ont mangé. » Quel verbe termine la phrase ?",
-            "explanation": "وَصَلَ reste au singulier devant son auteur pluriel, mais une fois les élèves nommés, le verbe suivant prend la terminaison du pluriel : أَكَلُوا."
-          },
           "audioText": "وَصَلَ الزُّوَّارُ ثُمَّ …"
         },
         {
@@ -324,10 +270,6 @@
           "explanation": "After a preposition the pronoun must stay: فِيهِ, \"in it\". الْمَسْجِد is masculine, so الَّذِي and ـهِ.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Laquelle relie correctement الْمَسْجِدُ قَرِيبٌ et نُصَلِّي فِي الْمَسْجِدِ ?",
-            "explanation": "Après une préposition, le pronom doit rester : فِيهِ, « dans laquelle ». الْمَسْجِد est masculin : donc الَّذِي et ـهِ."
-          },
           "audioText": "الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ، الْمَسْجِدُ الَّذِي نُصَلِّي فِي قَرِيبٌ، الْمَسْجِدُ الَّتِي نُصَلِّي فِيهَا قَرِيبٌ"
         },
         {
@@ -349,10 +291,6 @@
           "explanation": "صَدِيقِي الْعَزِيزُ opens it. إِلَى اللِّقَاءِ and مَعَ السَّلَامَةِ close it.",
           "_objectId": "gr:connected-text",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Laquelle ouvre un message à un ami ?",
-            "explanation": "صَدِيقِي الْعَزِيزُ l'ouvre. إِلَى اللِّقَاءِ et مَعَ السَّلَامَةِ le terminent."
-          },
           "audioText": "صَدِيقِي الْعَزِيزُ، إِلَى اللِّقَاءِ، مَعَ السَّلَامَةِ"
         }
       ]
@@ -360,9 +298,6 @@
     {
       "type": "exercise",
       "title": "Spot it in the text",
-      "fr": {
-        "title": "Repérez-le dans le texte"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "comprehension",
@@ -370,9 +305,6 @@
           "gr:pointing-back"
         ],
         "prompt": "Read the text, then answer.",
-        "fr": {
-          "prompt": "Lisez le texte, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا.",
@@ -392,10 +324,6 @@
               }
             ],
             "explanation": "هُوَ is masculine and points back to the topic named first: صَدِيقِي. الشَّرِكَة is feminine.",
-            "fr": {
-              "prompt": "À qui renvoie هُوَ ?",
-              "explanation": "هُوَ est masculin et renvoie au sujet nommé en premier : صَدِيقِي. الْجَامِعَة est féminin."
-            },
             "audioText": "صَدِيقِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ. هُوَ طَوِيلٌ وَنَشِيطٌ دَائِمًا، وَيَتَكَلَّمُ الْعَرَبِيَّةَ. يَسْكُنُ فِي حَيٍّ قَرِيبٍ مِنْ مَكْتَبِي، لِذَلِكَ نَذْهَبُ إِلَى الْعَمَلِ مَعًا."
           },
           "quranic": {
@@ -416,10 +344,6 @@
               }
             ],
             "explanation": "ثُمَّ is \"then, after a while\": a whole life comes before the death. فَـ puts the burial straight after it (Qur'an 80:21).",
-            "fr": {
-              "prompt": "Quel mot dit que du temps a passé avant la mort ?",
-              "explanation": "ثُمَّ signifie « puis, plus tard » : toute une vie précède la mort. فَـ place l'enterrement aussitôt après (Coran 80:21)."
-            },
             "audioText": "ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ",
             "objectIds": [
               "lex:prt-26"
@@ -443,10 +367,6 @@
               }
             ],
             "explanation": "ـهِمْ and ـهُمْ point back to قُرَيْش, named once at the start (Qur'an 106:1–4).",
-            "fr": {
-              "prompt": "À qui renvoie ـهُمْ ?",
-              "explanation": "ـهِمْ et ـهُمْ renvoient à قُرَيْش, nommé une fois au début (Coran 106:1–4)."
-            },
             "audioText": "لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ"
           }
         }
@@ -455,9 +375,6 @@
     {
       "type": "exercise",
       "title": "Put the text in order",
-      "fr": {
-        "title": "Remettez le texte dans l'ordre"
-      },
       "exercise": {
         "kind": "order",
         "skill": "writing",
@@ -467,9 +384,6 @@
         ],
         "listenAfter": true,
         "prompt": "Put the sentences in order. There are no order words here: each pronoun needs its noun named first.",
-        "fr": {
-          "prompt": "Remettez les phrases dans l'ordre. Il n'y a pas de mots d'ordre ici : chaque pronom a besoin que son nom soit cité avant."
-        },
         "variants": {
           "general": {
             "prompt": "My brother: put the sentences in order.",
@@ -489,10 +403,7 @@
               {
                 "label": "أَذْهَبُ مَعَهُ إِلَيْهَا يَوْمَ الْجُمُعَةِ."
               }
-            ],
-            "fr": {
-              "prompt": "Mon frère : remettez les phrases dans l'ordre."
-            }
+            ]
           },
           "quranic": {
             "prompt": "Our village mosque: put the sentences in order.",
@@ -512,10 +423,7 @@
               {
                 "label": "بَعْدَ ذَلِكَ، يُصَلُّونَ مَعَهُ فِي الْمَسْجِدِ."
               }
-            ],
-            "fr": {
-              "prompt": "La mosquée de notre village : remettez les phrases dans l'ordre."
-            }
+            ]
           },
           "both": {
             "prompt": "My brother: put the sentences in order.",
@@ -535,10 +443,7 @@
               {
                 "label": "أَذْهَبُ مَعَهُ إِلَيْهَا يَوْمَ الْجُمُعَةِ."
               }
-            ],
-            "fr": {
-              "prompt": "Mon frère : remettez les phrases dans l'ordre."
-            }
+            ]
           }
         }
       }
@@ -546,9 +451,6 @@
     {
       "type": "exercise",
       "title": "Complete the sentence",
-      "fr": {
-        "title": "Complétez la phrase"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "writing",
@@ -558,9 +460,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "“I went to the doctor because I was ill.” Choose the word.",
@@ -571,10 +470,7 @@
               "لِذَلِكَ",
               "لٰكِنَّ"
             ],
-            "answer": "لِأَنِّي",
-            "fr": {
-              "prompt": "« Je suis allé chez le médecin parce que j'étais malade. » Choisissez le mot."
-            }
+            "answer": "لِأَنِّي"
           },
           "quranic": {
             "prompt": "“We read the Qur'an every day because it is a blessed book.” Choose the word.",
@@ -585,10 +481,7 @@
               "لِذَلِكَ",
               "لٰكِنَّهُ"
             ],
-            "answer": "لِأَنَّهُ",
-            "fr": {
-              "prompt": "« Nous lisons le Coran chaque jour parce que c'est un livre béni. » Choisissez le mot."
-            }
+            "answer": "لِأَنَّهُ"
           },
           "both": {
             "prompt": "“First, I write the message. After that, I send it to my friend.” Choose the words.",
@@ -600,10 +493,7 @@
               "عِنْدَمَا"
             ],
             "answer": "بَعْدَ ذَلِكَ",
-            "objectId": "lex:lnk-03",
-            "fr": {
-              "prompt": "« D'abord, j'écris le message. Après cela, je l'envoie à mon ami. » Choisissez les mots."
-            }
+            "objectId": "lex:lnk-03"
           }
         }
       }
@@ -611,9 +501,6 @@
     {
       "type": "exercise",
       "title": "Two sentences, one sentence",
-      "fr": {
-        "title": "Deux phrases, une phrase"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -626,10 +513,6 @@
         ],
         "prompt": "Join the two sentences into one.",
         "hint": "Keep a pronoun that points back to the noun.",
-        "fr": {
-          "prompt": "Reliez les deux phrases en une seule.",
-          "hint": "Gardez un pronom qui renvoie au nom."
-        },
         "variants": {
           "general": {
             "prompt": "Join with الَّتِي: “I read the message. You wrote the message.”",
@@ -638,10 +521,7 @@
               "الرِّسَالَةَ",
               "الَّتِي",
               "كَتَبْتَهَا"
-            ],
-            "fr": {
-              "prompt": "Reliez avec الَّتِي : « J'ai lu le message. Tu as écrit le message. »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Join with لِأَنَّ: “We go to the mosque. The mosque is near.”",
@@ -652,10 +532,7 @@
               "لِأَنَّهُ",
               "قَرِيبٌ"
             ],
-            "objectId": "lex:prt-17",
-            "fr": {
-              "prompt": "Reliez avec لِأَنَّ : « Nous allons à la mosquée. La mosquée est proche. »"
-            }
+            "objectId": "lex:prt-17"
           },
           "both": {
             "prompt": "Join with الَّتِي: “The company is big. We work in the company.”",
@@ -665,10 +542,7 @@
               "نَعْمَلُ",
               "فِيهَا",
               "كَبِيرَةٌ"
-            ],
-            "fr": {
-              "prompt": "Reliez avec الَّتِي : « L'école est grande. Nous étudions dans l'école. »"
-            }
+            ]
           }
         }
       }
@@ -677,12 +551,7 @@
       "type": "complete",
       "title": "Unit test done",
       "message": "You can join sentences by order, cause and contrast, point back to what you've named, and write a description and a message. Anything you missed comes back in review.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Test de l'unité terminé",
-        "message": "Vous savez relier des phrases par l'ordre, la cause et l'opposition, renvoyer à ce que vous avez nommé, et écrire une description et un message. Ce que vous avez manqué reviendra en révision.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

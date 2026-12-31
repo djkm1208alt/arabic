@@ -46,9 +46,6 @@
     "txt:quran-baqarah-282-scribe"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Les participes — celui qui fait & ce qui subit"
-  },
   "steps": [
     {
       "type": "explain",
@@ -59,15 +56,6 @@
         "Not every verb has both. A passive participle needs a verb that acts on something. ذَهَبَ (to go), جَلَسَ (to sit) and رَجَعَ (to return) take no object, so they have only the doer — ذَاهِب, جَالِس, رَاجِع — and no passive participle at all. If the verb works through a preposition, its passive participle keeps it: غَضِبَ عَلَى (to be angry with) gives الْمَغْضُوبِ عَلَيْهِمْ, literally \"those angered at\": \"those who have earned [Your] anger\" (Qur'an 1:7, Sahih International).",
         "Both work as nouns or as adjectives: هُوَ كَاتِبٌ, \"he is a writer\"; الْبَابُ مَفْتُوحٌ, \"the door is open\"; الزُّمَلَاءُ ذَاهِبُونَ, \"the colleagues are going\". Like adjectives, they take ـة for a feminine noun and ـُونَ for a group of men."
       ],
-      "fr": {
-        "title": "Celui qui fait et ce qui subit",
-        "body": [
-          "Le participe actif (اسْم الْفَاعِل) → celui qui fait l'action. Pour un verbe de forme I, sa forme est فَاعِل : كَتَبَ → كَاتِب (écrivain), عَبَدَ → عَابِد (adorateur), عَلِمَ → عَالِم (savant, celui qui sait). Vous en utilisez un depuis vos premières leçons : طَالِب, « étudiant », c'est littéralement « celui qui cherche » (طَلَبَ).",
-          "Le participe passif (اسْم الْمَفْعُول) → ce qui subit l'action. À la forme I, sa forme est مَفْعُول : مَكْتُوب (écrit), مَعْبُود (adoré), مَعْلُوم (connu). Contrairement au maṣdar, ces deux formes ne s'apprennent pas mot par mot.",
-          "Tous les verbes n'ont pas les deux. Un participe passif demande un verbe qui agit sur quelque chose. ذَهَبَ (aller), جَلَسَ (s'asseoir) et رَجَعَ (revenir) n'ont pas de complément : ils n'ont que celui qui fait l'action — ذَاهِب, جَالِس, رَاجِع — et aucun participe passif. Si le verbe passe par une préposition, son participe passif la garde : غَضِبَ عَلَى (être en colère contre) donne الْمَغْضُوبِ عَلَيْهِمْ, « ceux qui sont l'objet de la colère » (Coran 1:7).",
-          "Les deux s'emploient comme noms ou comme adjectifs : هُوَ كَاتِبٌ, « il est écrivain » ; الْبَابُ مَفْتُوحٌ, « la porte est ouverte » ; الطُّلَّابُ ذَاهِبُونَ, « les étudiants s'en vont ». Comme les adjectifs, ils prennent ـة pour un nom féminin et ـُونَ pour un groupe d'hommes."
-        ]
-      },
       "previewSymbols": [
         "كَاتِب",
         "مَكْتُوب",
@@ -89,20 +77,12 @@
           "text": "مَكْتُوب",
           "role": "receiver"
         }
-      ],
-      "fr": {
-        "title": "Celui qui fait vs ce qui subit",
-        "intro": "Le participe actif (vert) est celui qui fait l'action ; le participe passif (bleu) est ce qui la subit."
-      }
+      ]
     },
     {
       "type": "reading-practice",
       "title": "The doer: فَاعِل",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Each one has an active participle.",
-      "fr": {
-        "title": "Celui qui fait : فَاعِل",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chacune contient un participe actif."
-      },
       "items": [
         {
           "arabic": "هُوَ كَاتِبٌ",
@@ -182,10 +162,6 @@
       "type": "reading-practice",
       "title": "The done-to: مَفْعُول",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Each one has a passive participle.",
-      "fr": {
-        "title": "Ce qui subit : مَفْعُول",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Chacune contient un participe passif."
-      },
       "items": [
         {
           "arabic": "هَذَا مَكْتُوبٌ",
@@ -252,9 +228,6 @@
     {
       "type": "exercise",
       "title": "Doer or done-to?",
-      "fr": {
-        "title": "Celui qui fait ou ce qui subit ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -263,9 +236,6 @@
           "gr:passive-participle"
         ],
         "prompt": "Look at the participle.",
-        "fr": {
-          "prompt": "Regardez le participe."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "هَذَا الْكَاتِبُ مَعْرُوفٌ",
@@ -285,10 +255,6 @@
               }
             ],
             "explanation": "مَعْرُوف, \"well known\", has the shape مَفْعُول: the writer is the one people know. الْكَاتِب has the shape فَاعِل: the doer, \"the writer\".",
-            "fr": {
-              "prompt": "Quel mot est le participe passif, ce qui subit l'action ?",
-              "explanation": "مَعْرُوف, « bien connu », a la forme مَفْعُول : l'écrivain est celui que les gens connaissent. الْكَاتِب a la forme فَاعِل : celui qui fait l'action, « l'écrivain »."
-            },
             "audioText": "هَذَا الْكَاتِبُ مَعْرُوفٌ"
           },
           "quranic": {
@@ -309,10 +275,6 @@
               }
             ],
             "explanation": "مَكْتُوب, \"written\", has the shape مَفْعُول (Qur'an 7:157). يَجِدُونَهُ is a verb, \"they find him\", and عِنْدَهُمْ is \"with them\".",
-            "fr": {
-              "prompt": "Dans ce verset, quel mot est un participe passif ?",
-              "explanation": "مَكْتُوب, « écrit », a la forme مَفْعُول (Coran 7:157). يَجِدُونَهُ est un verbe, « ils le trouvent », et عِنْدَهُمْ signifie « chez eux »."
-            },
             "audioText": "الَّذِي يَجِدُونَهُ مَكْتُوبًا عِنْدَهُمْ فِي التَّوْرَاةِ وَالْإِنْجِيلِ"
           },
           "both": {
@@ -333,24 +295,6 @@
               }
             ],
             "explanation": "مَفْتُوحَة has the shape مَفْعُول: the pharmacy is what has been opened (فَتَحَ, to open), so it is \"open\". It takes ـة because الصَّيْدَلِيَّة is feminine.",
-            "fr": {
-              "prompt": "مَفْتُوحَةٌ (ouverte) : celle qui fait ou ce qui subit ?",
-              "options": [
-                {
-                  "label": "Ce qui subit : la bibliothèque a été ouverte",
-                  "correct": true
-                },
-                {
-                  "label": "Celle qui fait : la bibliothèque ouvre quelque chose",
-                  "correct": false
-                },
-                {
-                  "label": "L'action elle-même, un maṣdar",
-                  "correct": false
-                }
-              ],
-              "explanation": "مَفْتُوحَة a la forme مَفْعُول : la bibliothèque est ce qui a été ouvert (فَتَحَ, ouvrir), donc elle est « ouverte ». Elle prend ـة parce que الْمَكْتَبَة est féminin."
-            },
             "audioText": "الصَّيْدَلِيَّةُ مَفْتُوحَةٌ الْيَوْمَ"
           }
         }
@@ -359,9 +303,6 @@
     {
       "type": "exercise",
       "title": "Each participle to its meaning",
-      "fr": {
-        "title": "Chaque participe à son sens"
-      },
       "exercise": {
         "kind": "match",
         "skill": "grammar",
@@ -371,9 +312,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each word to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot à son sens."
-        },
         "variants": {
           "general": {
             "pairs": [
@@ -453,9 +391,6 @@
     {
       "type": "exercise",
       "title": "The right participle",
-      "fr": {
-        "title": "Le bon participe"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "grammar",
@@ -466,9 +401,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "The pharmacy is open today. Choose the word.",
@@ -478,10 +410,7 @@
               "فَاتِحَةٌ",
               "مَفْتُوحَةٌ"
             ],
-            "answer": "مَفْتُوحَةٌ",
-            "fr": {
-              "prompt": "La bibliothèque est ouverte aujourd'hui. Choisissez le mot."
-            }
+            "answer": "مَفْتُوحَةٌ"
           },
           "quranic": {
             "prompt": "My brother knows the Qur'an by heart. Choose the word.",
@@ -491,10 +420,7 @@
               "حَافِظٌ",
               "مَحْفُوظٌ"
             ],
-            "answer": "حَافِظٌ",
-            "fr": {
-              "prompt": "Mon frère connaît le Coran par cœur. Choisissez le mot."
-            }
+            "answer": "حَافِظٌ"
           },
           "both": {
             "prompt": "The letter is written in Arabic. Choose the word.",
@@ -504,10 +430,7 @@
               "كَاتِبَةٌ",
               "مَكْتُوبَةٌ"
             ],
-            "answer": "مَكْتُوبَةٌ",
-            "fr": {
-              "prompt": "La lettre est écrite en arabe. Choisissez le mot."
-            }
+            "answer": "مَكْتُوبَةٌ"
           }
         }
       }
@@ -515,9 +438,6 @@
     {
       "type": "exercise",
       "title": "Build the sentence",
-      "fr": {
-        "title": "Construisez la phrase"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -531,10 +451,6 @@
         ],
         "prompt": "Put the words in order.",
         "hint": "The participle comes after the noun it describes, like an adjective.",
-        "fr": {
-          "prompt": "Mettez les mots dans l'ordre.",
-          "hint": "Le participe vient après le nom qu'il décrit, comme un adjectif."
-        },
         "variants": {
           "general": {
             "prompt": "Build: “The colleagues are going to work.”",
@@ -543,11 +459,7 @@
               "ذَاهِبُونَ",
               "إِلَى",
               "الْعَمَلِ"
-            ],
-            "fr": {
-              "prompt": "Construisez : « Les étudiants vont à l'école. »",
-              "hint": "Le participe vient après le nom qu'il décrit, comme un adjectif."
-            }
+            ]
           },
           "quranic": {
             "prompt": "Build: “The reciter is sitting in the mosque.”",
@@ -556,11 +468,7 @@
               "جَالِسٌ",
               "فِي",
               "الْمَسْجِدِ"
-            ],
-            "fr": {
-              "prompt": "Construisez : « Le récitant est assis dans la mosquée. »",
-              "hint": "Le participe vient après le nom qu'il décrit, comme un adjectif."
-            }
+            ]
           },
           "both": {
             "prompt": "Build: “This writer is well known.”",
@@ -568,11 +476,7 @@
               "هَذَا",
               "الْكَاتِبُ",
               "مَعْرُوفٌ"
-            ],
-            "fr": {
-              "prompt": "Construisez : « Cet écrivain est bien connu. »",
-              "hint": "Le participe vient après le nom qu'il décrit, comme un adjectif."
-            }
+            ]
           }
         }
       }
@@ -599,33 +503,11 @@
           "correct": false
         }
       ],
-      "explanation": "A passive participle names what the action is done to. Going isn't done to anything, so ذَهَبَ — like جَلَسَ and رَجَعَ — has only the doer. ذَهَاب is its maṣdar, the action itself.",
-      "fr": {
-        "title": "Pas de complément, pas de participe passif",
-        "prompt": "ذَهَبَ (aller) a pour participe actif ذَاهِب. Pourquoi n'a-t-il pas de participe passif ?",
-        "options": [
-          {
-            "label": "Son participe passif est ذَهَاب",
-            "correct": false
-          },
-          {
-            "label": "ذَهَبَ n'a pas de complément : aller ne s'exerce sur rien",
-            "correct": true
-          },
-          {
-            "label": "Seuls les verbes du Coran en ont un",
-            "correct": false
-          }
-        ],
-        "explanation": "Un participe passif désigne ce que l'action touche. Aller ne touche rien : ذَهَبَ — comme جَلَسَ et رَجَعَ — n'a donc que celui qui fait l'action. ذَهَاب est son maṣdar, l'action elle-même."
-      }
+      "explanation": "A passive participle names what the action is done to. Going isn't done to anything, so ذَهَبَ — like جَلَسَ and رَجَعَ — has only the doer. ذَهَاب is its maṣdar, the action itself."
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "prompt": "Which verb has no passive participle?",
@@ -646,24 +528,6 @@
           "explanation": "Sitting isn't done to anything, so جَلَسَ has only the doer, جَالِس. كَتَبَ gives مَكْتُوب, and عَلِمَ gives مَعْلُوم.",
           "_objectId": "gr:passive-participle",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel verbe n'a pas de participe passif ?",
-            "options": [
-              {
-                "label": "كَتَبَ (écrire)",
-                "correct": false
-              },
-              {
-                "label": "جَلَسَ (s'asseoir)",
-                "correct": true
-              },
-              {
-                "label": "عَلِمَ (savoir)",
-                "correct": false
-              }
-            ],
-            "explanation": "S'asseoir ne s'exerce sur rien : جَلَسَ n'a que جَالِس. كَتَبَ donne مَكْتُوب, et عَلِمَ donne مَعْلُوم."
-          },
           "audioText": "كَتَبَ، جَلَسَ، عَلِمَ"
         },
         {
@@ -685,10 +549,6 @@
           "explanation": "The door is what has been opened, so it takes the passive participle: الْبَابُ مَفْتُوحٌ. فَاتِح would be the one who opens, and فَتْح is the opening itself (the maṣdar).",
           "_objectId": "gr:passive-participle",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel mot complète الْبَابُ … (« la porte est ouverte ») ?",
-            "explanation": "La porte est ce qui a été ouvert : elle prend le participe passif, الْبَابُ مَفْتُوحٌ. فَاتِح serait celui qui ouvre, et فَتْح l'ouverture elle-même (le maṣdar)."
-          },
           "audioText": "فَتْحٌ، فَاتِحٌ، مَفْتُوحٌ"
         },
         {
@@ -710,10 +570,6 @@
           "explanation": "ذِكْر, \"remembrance\", is the action itself. ذَاكِر is the one who remembers, and مَذْكُور is what is remembered or mentioned.",
           "_objectId": "gr:masdar",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Révision : quel est le maṣdar de ذَكَرَ (se rappeler) ?",
-            "explanation": "ذِكْر, « le rappel », est l'action elle-même. ذَاكِر est celui qui se rappelle, et مَذْكُور ce qui est rappelé ou mentionné."
-          },
           "audioText": "ذِكْر، ذَاكِر، مَذْكُور"
         }
       ]
@@ -722,12 +578,7 @@
       "type": "complete",
       "title": "You can tell the doer from the done-to",
       "message": "فَاعِل for the doer, مَفْعُول for the done-to, and no passive participle for a verb that takes no object. Next, a checkpoint on the maṣdar and both participles.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Vous distinguez celui qui fait de ce qui subit",
-        "message": "فَاعِل pour celui qui fait l'action, مَفْعُول pour ce qui la subit, et pas de participe passif pour un verbe sans complément. Ensuite, un point d'étape sur le maṣdar et les deux participes.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
@@ -736,9 +587,6 @@
       "on": "lesson-complete"
     },
     "prompt": "You just met كَاتِب (writer) and مَكْتُوب (written). Here is the root ك-ت-ب at work in the Qur'an's longest verse — كَاتِبٌ (a scribe) and يَكْتُبْ (let him write) side by side.",
-    "fr": {
-      "prompt": "Vous venez de voir كَاتِب (écrivain) et مَكْتُوب (écrit). Voici la racine ك-ت-ب à l'œuvre dans le plus long verset du Coran — كَاتِبٌ (un scribe) et يَكْتُبْ (qu'il écrive) côte à côte."
-    },
     "payload": {
       "textId": "txt:quran-baqarah-282-scribe"
     }

@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. Next: M29.1a.
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is built (§4.1).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -40,7 +40,7 @@ It touches the build tool, every content file, most of `index.html`'s script and
   - `REVIEW_QUEUE_META` (15162);
   - about 25 smaller ones.
 - **The old French:**
-  - 2,833 `fr` keys in `content/`: 181 in `lexemes.json`, 81 in `curriculum.json`, 23 in `marks.json` and `minimal-pairs.json`, and 2,548 in 81 of the 134 lesson files.
+  - 2,683 `fr` keys in the content files the build reads: 181 in `lexemes.json`, 81 in `curriculum.json`, 23 in `marks.json` and `minimal-pairs.json`, and 2,398 in 81 of the 134 lesson files. (The plan first said 2,833: that count took in `content/seed/m28/`, see §4.1.)
   - Their 2,683 copies in `index.html`'s generated tables.
   - The hand-written `fr` titles in `EMPHASIS_META` (7011–7015).
   - The build carries a lesson's `fr` through compile (`tools/build-content.js:1000–1004`), and `tools/register-lint.js:218` skips it.
@@ -93,6 +93,32 @@ It touches the build tool, every content file, most of `index.html`'s script and
 - **Leave as history:** `tools/m14-migrate.js` is a one-off migration that ran in M14 and isn't part of the build. The review documents under `content/*.md` are records of past batches.
 - **QA:** the existing French guards stay. No check needs relaxing: nothing ever showed `fr`.
 - **Rendering:** English is unchanged. The rendered-text tool doesn't exist yet, so `signed-out-diff` and the full QA run stand in.
+
+### 4.1 As built (M29.1a)
+- **Branch:** `claude/m29-1a-fr-removal`, cut from the plan branch, so its first two commits are the plan's.
+- **Content:** 2,683 `fr` keys removed from 85 files:
+  - 181 in `lexemes.json` and 81 in `curriculum.json`;
+  - 22 in `minimal-pairs.json` and 1 in `marks.json`;
+  - 2,398 in 81 lesson files.
+
+  A script removed each one as text, so the rest of each file keeps its layout. It then checked that every file parses to exactly its old content without `fr`.
+- **The lint:** `tools/content-lint.js` has a new hard rule, `fr`. An `fr` key at any depth fails `content:check`, in lexemes, texts, lessons, the curriculum and minimal pairs alike. Its fixture is in `tools/lint-fixtures.js`. As for every rule, the fixture is flagged, its fixed version is clean, and `_lint-allow.json` can silence it.
+- **The rest:**
+  - `build-content.js` no longer carries `fr` through compile;
+  - `register-lint.js` no longer skips it;
+  - `EMPHASIS_META`'s three French objects are gone.
+- **`index.html`:** 4,215,378 bytes before, 3,788,296 after (427 KB, about 10% less).
+  - Every changed line is inside the generated block, except `EMPHASIS_META`.
+  - The generated tables equal the old ones with the `fr` keys removed. This was checked by evaluating both blocks and comparing them.
+- **Left as history:** none of these is read by the build.
+  - `content/seed/m28/`, with 150 `fr` keys: the record of what the M28 generator wrote;
+  - `tools/m28-seed-generator.py` and `tools/m14-migrate.js`.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `node tools/a11y-audit.js` is clean;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `npm run qa` is 315 / 315.
+- **CLAUDE.md:** the schema note now says the `fr` fields were removed and that the lint rejects them.
 
 ## 5. M29.1b — the core and the markup
 

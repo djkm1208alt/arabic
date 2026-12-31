@@ -997,11 +997,11 @@ function compile(data, legacyMap) {
             }
             return s;
         });
-        // M28 — carry emphasisTag / fr through compile when present (absent on
+        // M28 — carry emphasisTag through compile when present (absent on
         // every pre-M28 lesson, so their compiled output stays byte-identical).
+        // The old `fr` drafts were removed in M29.1a; content-lint rejects them.
         const out = { id: L.id, title: L.title, curriculumLessonId: L.curriculumLessonId || null, objectives: L.objectives || [], steps };
         if (L.emphasisTag) out.emphasisTag = L.emphasisTag;
-        if (L.fr) out.fr = L.fr;
         if (L.smartNudge) out.smartNudge = L.smartNudge;
         return out;
     });

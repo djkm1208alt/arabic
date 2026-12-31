@@ -7,7 +7,6 @@
   "skills": ["reading", "comprehension"],
   "objectives": ["txt:para-general", "txt:para-quranic"],
   "emphasisTag": "both",
-  "fr": { "title": "Lire un court paragraphe" },
   "steps": [
     {
       "type": "explain",
@@ -15,20 +14,12 @@
       "body": [
         "You've read single sentences; now read three in a row. Everything here uses words and verbs you already know.",
         "The short vowels are thinned here — the marks you lean on are lighter than before. Read your paragraph first, then reveal the full vowels and meaning, and tap 🔊."
-      ],
-      "fr": {
-        "title": "Enchaîner les phrases",
-        "body": [
-          "Vous avez lu des phrases isolées ; lisez-en maintenant trois de suite. Tout ici emploie des mots et des verbes que vous connaissez déjà.",
-          "Lisez votre paragraphe, appuyez sur 🔊, puis vérifiez votre compréhension."
-        ]
-      }
+      ]
     },
     {
       "type": "reading-practice",
       "title": "Your paragraph",
       "intro": "Read it through with its lighter marks, then reveal the full vowels and meaning.",
-      "fr": { "title": "Votre paragraphe", "intro": "Lisez-le en entier, puis affichez le sens." },
       "items": [
         {
           "arabic": "الْموظّف يدْخل الْمكْتب. يقْرأ الرّسالة ويكْتب على الْحاسوب. هو موظّف جديد.",
@@ -55,26 +46,19 @@
         { "label": "Sleeps", "correct": false },
         { "label": "Eats", "correct": false }
       ],
-      "explanation": "Both paragraphs open with يَدْخُلُ — “he enters”.",
-      "fr": {
-        "title": "Avez-vous suivi ?",
-        "prompt": "Dans votre paragraphe, que fait la personne en premier ?",
-        "explanation": "Les deux paragraphes commencent par يَدْخُلُ — « il entre »."
-      }
+      "explanation": "Both paragraphs open with يَدْخُلُ — “he enters”."
     },
     {
       "type": "complete",
       "title": "You read a paragraph",
       "message": "You read three connected sentences and checked your understanding — the first real paragraph, in your chosen focus.",
-      "finishLabel": "Finish",
-      "fr": { "title": "Vous avez lu un paragraphe", "message": "Vous avez lu trois phrases enchaînées et vérifié votre compréhension — le premier vrai paragraphe, dans votre parcours.", "finishLabel": "Terminer" }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
     "rule": "general-to-quranic",
     "trigger": { "on": "lesson-complete" },
     "prompt": "You read an everyday paragraph. Here's a devotional one, built exactly the same way.",
-    "fr": { "prompt": "Vous avez lu un paragraphe du quotidien. En voici un dévotionnel, construit exactement de la même façon." },
     "payload": { "textId": "txt:para-quranic" }
   }
 }

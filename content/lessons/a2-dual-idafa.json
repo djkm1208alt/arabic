@@ -7,7 +7,6 @@
   "skills": ["grammar", "reading"],
   "objectives": ["gr:idafa", "lex:sch-06", "lex:sch-02", "lex:peo-28"],
   "emphasisTag": "both",
-  "fr": { "title": "La possession — « X de Y »" },
   "steps": [
     {
       "type": "explain",
@@ -16,21 +15,12 @@
         "To say “the X of Y”, put the two nouns side by side: حَقِيبَةُ الْمُوَظَّفِ = “the employee's bag”.",
         "The first word drops الـ and any tanwīn; the second word takes a kasra at the end (الْمُوَظَّفِ).",
         "Read the examples below — yours will match your focus."
-      ],
-      "fr": {
-        "title": "Joindre deux mots pour la possession",
-        "body": [
-          "Pour dire « le X de Y », placez les deux noms côte à côte : كِتَابُ الطَّالِبِ = « le livre de l'étudiant ».",
-          "Le premier mot perd الـ et le tanwīn ; le second prend une kasra à la fin (الطَّالِبِ).",
-          "Lisez les exemples ci-dessous — ils s'adaptent à votre parcours."
-        ]
-      }
+      ]
     },
     {
       "type": "reading-practice",
       "title": "Read these pairings",
       "intro": "Read each one and tap 🔊. Reveal the meaning to check yourself.",
-      "fr": { "title": "Lisez ces associations", "intro": "Lisez chacune et appuyez sur 🔊. Affichez le sens pour vérifier." },
       "items": [
         { "arabic": "مَكْتَبُ الطَّبِيبِ", "translit": "maktabu aṭ-ṭabībi", "english": "the doctor's office", "emphasisTag": "general" },
         { "arabic": "حَقِيبَةُ الْمُوَظَّفِ", "translit": "ḥaqībatu al-muwaẓẓafi", "english": "the employee's bag", "emphasisTag": "general" },
@@ -42,7 +32,6 @@
     {
       "type": "exercise",
       "title": "Finish the pairing",
-      "fr": { "title": "Complétez l'association" },
       "exercise": {
         "kind": "cloze",
         "listenAfter": true,
@@ -54,23 +43,20 @@
         "before": "حَقِيبَةُ ",
         "after": "",
         "options": ["الْمُوَظَّفِ", "الْمُوَظَّفُ"],
-        "answer": "الْمُوَظَّفِ",
-        "fr": { "prompt": "Le second mot de la paire prend une kasra. Choisissez-le." }
+        "answer": "الْمُوَظَّفِ"
       }
     },
     {
       "type": "complete",
       "title": "You can read possession",
       "message": "You joined two words to show “X of Y”, with the second word in the genitive — in everyday and Quranic pairings.",
-      "finishLabel": "Finish",
-      "fr": { "title": "Vous savez lire la possession", "message": "Vous avez joint deux mots pour dire « X de Y », le second au génitif — dans des associations du quotidien et du Coran.", "finishLabel": "Terminer" }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
     "rule": "general-to-quranic",
     "trigger": { "on": "lesson-complete" },
     "prompt": "You can now read “X of Y”. Here it is in a verse you may know — رَبِّ الْعَالَمِينَ is exactly this pattern.",
-    "fr": { "prompt": "Vous savez lire « X de Y ». Le voici dans un verset que vous connaissez peut-être — رَبِّ الْعَالَمِينَ suit exactement ce modèle." },
     "payload": { "textId": "txt:quran-fatiha-2" }
   }
 }

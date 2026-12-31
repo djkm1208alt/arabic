@@ -213,9 +213,6 @@ function buildCorpus(data, html) {
             if (o.emphasisTag) tag = o.emphasisTag;
             if (Object.entries(o).some(([k, v]) => SENT_FIELDS.has(k) && typeof v === "string" && isVerse(v))) return;
             for (const [k, v] of Object.entries(o)) {
-                // `fr` objects are the French copy dropped on 2026-12-22: no
-                // learner sees them, so they are not measured
-                if (k === "fr") continue;
                 if (k === "variants" && v && typeof v === "object" && !Array.isArray(v)) {
                     for (const [vk, vv] of Object.entries(v)) if (vk !== "quranic") walk(vv, vk === "general" ? "general" : tag, `${at}.variants.${vk}`);
                     continue;

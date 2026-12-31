@@ -39,9 +39,6 @@
     "txt:quran-fatiha-1-7"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Textes réels : panneaux, annonces et versets"
-  },
   "steps": [
     {
       "type": "explain",
@@ -52,15 +49,6 @@
         "The muṣḥaf itself is always printed with every mark. Here al-Ikhlāṣ and al-Fātiḥa are shown bare, as an Arabic book might quote them, with their vowelled text one tap away.",
         "Read each text aloud in the stop form, then ask: what is it about, and when or where?"
       ],
-      "fr": {
-        "title": "L'arabe tel qu'on le rencontre",
-        "body": [
-          "Lisez maintenant l'arabe tel qu'on le rencontre : panneaux, annonces et un court article de journal (une جريدة), qui s'ouvre sur son titre (son عنوان). Les panneaux disent beaucoup en peu de mots, souvent avec un maṣdar (الدخول, l'entrée ; التدخين, le fait de fumer) ou un participe (مفتوحة, ouverte ; مغلقة, fermée).",
-          "Une mosquée a aussi ses annonces : le cercle de mémorisation du Coran, le cours de tajwīd, le sermon du vendredi. Et les livres arabes citent souvent des versets sans leurs signes.",
-          "Le muṣḥaf, lui, s'imprime toujours avec tous ses signes. Ici, al-Ikhlāṣ et al-Fātiḥa sont présentées sans signes, comme un livre arabe pourrait les citer, avec leur texte vocalisé à portée de doigt.",
-          "Lisez chaque texte à voix haute avec la forme de pause, puis demandez-vous : de quoi s'agit-il, et quand ou où ?"
-        ]
-      },
       "previewSymbols": [
         "مدخل",
         "مخرج",
@@ -71,10 +59,6 @@
       "type": "reading-practice",
       "title": "Read real texts",
       "intro": "Read each sign, notice or text aloud first, in the stop form. Then tap Show vowels & meaning to check yourself. Only then can you hear it.",
-      "fr": {
-        "title": "Lisez des textes réels",
-        "intro": "Lisez d'abord chaque panneau, annonce ou texte à voix haute, avec la forme de pause. Appuyez ensuite sur « Show vowels & meaning » pour vérifier. Ensuite seulement, vous pouvez l'écouter."
-      },
       "items": [
         {
           "arabic": "التدخين ممنوع",
@@ -165,9 +149,6 @@
     {
       "type": "exercise",
       "title": "What does it say?",
-      "fr": {
-        "title": "Que dit-il ?"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -176,9 +157,6 @@
           "gr:unvowelled-reading"
         ],
         "prompt": "Read the text, then answer from it.",
-        "fr": {
-          "prompt": "Lisez le texte, puis répondez d'après lui."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "متحف جديد في المدينة. المتحف قريب من الجامعة، والتذكرة رخيصة. هو مفتوح كل يوم إلا يوم الجمعة.",
@@ -197,25 +175,7 @@
                 "correct": false
               }
             ],
-            "explanation": "The last sentence says مفتوح كل يوم إلا يوم الجمعة: maftūḥun kulla yawmin illā yawma l-jumuʿah, \"open every day except Friday\". So it is closed on Friday.",
-            "fr": {
-              "prompt": "Quand la bibliothèque est-elle fermée ?",
-              "explanation": "La dernière phrase dit مفتوحة كل يوم إلا يوم الجمعة : maftūḥatun kulla yawmin illā yawma l-jumuʿah, « ouverte tous les jours sauf le vendredi ». Elle est donc fermée le vendredi.",
-              "options": [
-                {
-                  "label": "Le vendredi",
-                  "correct": true
-                },
-                {
-                  "label": "Tous les jours",
-                  "correct": false
-                },
-                {
-                  "label": "Le samedi",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "The last sentence says مفتوح كل يوم إلا يوم الجمعة: maftūḥun kulla yawmin illā yawma l-jumuʿah, \"open every day except Friday\". So it is closed on Friday."
           },
           "quranic": {
             "arabicPrompt": "إعلان: حلقة تحفيظ القرآن بعد صلاة العصر",
@@ -234,25 +194,7 @@
                 "correct": false
               }
             ],
-            "explanation": "بعد is baʿda, \"after\": baʿda ṣalāti l-ʿaṣr, after the ʿAṣr prayer. \"Before\" would be قبل.",
-            "fr": {
-              "prompt": "Quand a lieu le cercle ?",
-              "explanation": "بعد, c'est baʿda, « après » : baʿda ṣalāti l-ʿaṣr, après la prière du ʿaṣr. « Avant » serait قبل.",
-              "options": [
-                {
-                  "label": "Après la prière du ʿaṣr",
-                  "correct": true
-                },
-                {
-                  "label": "Avant la prière du ʿaṣr",
-                  "correct": false
-                },
-                {
-                  "label": "Le vendredi, après le sermon",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "بعد is baʿda, \"after\": baʿda ṣalāti l-ʿaṣr, after the ʿAṣr prayer. \"Before\" would be قبل."
           },
           "both": {
             "arabicPrompt": "الصيدلية مفتوحة من الساعة الثامنة صباحا",
@@ -271,25 +213,7 @@
                 "correct": false
               }
             ],
-            "explanation": "من الساعة الثامنة صباحا: mina s-sāʿati th-thāminati ṣabāḥā, from eight o'clock in the morning. The evening would be مساء.",
-            "fr": {
-              "prompt": "À quelle heure ouvre la pharmacie ?",
-              "explanation": "من الساعة الثامنة صباحا : mina s-sāʿati th-thāminati ṣabāḥā, à partir de huit heures du matin. Le soir serait مساء.",
-              "options": [
-                {
-                  "label": "À huit heures du matin",
-                  "correct": true
-                },
-                {
-                  "label": "À huit heures du soir",
-                  "correct": false
-                },
-                {
-                  "label": "Le vendredi",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "من الساعة الثامنة صباحا: mina s-sāʿati th-thāminati ṣabāḥā, from eight o'clock in the morning. The evening would be مساء."
           }
         }
       }
@@ -297,9 +221,6 @@
     {
       "type": "exercise",
       "title": "Find the maṣdar",
-      "fr": {
-        "title": "Trouvez le maṣdar"
-      },
       "exercise": {
         "kind": "choice",
         "drillType": "unvowelled-reading",
@@ -308,9 +229,6 @@
           "gr:derived-masdar"
         ],
         "prompt": "Signs and notices often name an action with a maṣdar. Find it from its pattern.",
-        "fr": {
-          "prompt": "Panneaux et annonces nomment souvent une action par un maṣdar. Trouvez-le d'après son schème."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "التدخين ممنوع",
@@ -325,21 +243,7 @@
                 "correct": false
               }
             ],
-            "explanation": "التدخين has the ي of تَفْعِيل, the Form II maṣdar: at-tadkhīn, \"smoking\", the name of the action. ممنوع has the و of مَفْعُول: a passive participle, \"not allowed\".",
-            "fr": {
-              "prompt": "Quel mot est un maṣdar de forme II (تَفْعِيل) ?",
-              "explanation": "التدخين a le ي de تَفْعِيل, le maṣdar de forme II : at-tadkhīn, « le fait de fumer », le nom de l'action. ممنوع a le و de مَفْعُول : un participe passif, « interdit ».",
-              "options": [
-                {
-                  "label": "التدخين — at-tadkhīn, le fait de fumer",
-                  "correct": true
-                },
-                {
-                  "label": "ممنوع — mamnūʿ, interdit",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "التدخين has the ي of تَفْعِيل, the Form II maṣdar: at-tadkhīn, \"smoking\", the name of the action. ممنوع has the و of مَفْعُول: a passive participle, \"not allowed\"."
           },
           "quranic": {
             "arabicPrompt": "إعلان: حلقة تحفيظ القرآن بعد صلاة العصر",
@@ -358,25 +262,7 @@
                 "correct": false
               }
             ],
-            "explanation": "تحفيظ has the ي of تَفْعِيل: taḥfīẓ, the maṣdar of حَفَّظَ, to have someone learn by heart. حلقة and العصر have no such pattern.",
-            "fr": {
-              "prompt": "Quel mot est un maṣdar de forme II (تَفْعِيل) ?",
-              "explanation": "تحفيظ a le ي de تَفْعِيل : taḥfīẓ, le maṣdar de حَفَّظَ, faire apprendre par cœur. حلقة et العصر n'ont pas ce schème.",
-              "options": [
-                {
-                  "label": "تحفيظ — taḥfīẓ, l'enseignement par cœur",
-                  "correct": true
-                },
-                {
-                  "label": "حلقة — ḥalqa, un cercle",
-                  "correct": false
-                },
-                {
-                  "label": "العصر — al-ʿaṣr, l'après-midi",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "تحفيظ has the ي of تَفْعِيل: taḥfīẓ, the maṣdar of حَفَّظَ, to have someone learn by heart. حلقة and العصر have no such pattern."
           },
           "both": {
             "arabicPrompt": "إعلان: المحطة مغلقة يوم الجمعة",
@@ -395,25 +281,7 @@
                 "correct": false
               }
             ],
-            "explanation": "إعلان has the ا of إِفْعَال before its last root letter: iʿlān, the maṣdar of أَعْلَنَ, to announce. مغلقة is the passive participle of أَغْلَقَ (Form IV too), and المحطة is a place.",
-            "fr": {
-              "prompt": "Quel mot est un maṣdar de forme IV (إِفْعَال) ?",
-              "explanation": "إعلان a le ا de إِفْعَال avant la dernière lettre de la racine : iʿlān, le maṣdar de أَعْلَنَ, annoncer. مغلقة est le participe passif de أَغْلَقَ (forme IV aussi), et المكتبة est un lieu.",
-              "options": [
-                {
-                  "label": "إعلان — iʿlān, une annonce",
-                  "correct": true
-                },
-                {
-                  "label": "مغلقة — mughlaqa, fermée",
-                  "correct": false
-                },
-                {
-                  "label": "المكتبة — al-maktaba, la bibliothèque",
-                  "correct": false
-                }
-              ]
-            }
+            "explanation": "إعلان has the ا of إِفْعَال before its last root letter: iʿlān, the maṣdar of أَعْلَنَ, to announce. مغلقة is the passive participle of أَغْلَقَ (Form IV too), and المحطة is a place."
           }
         }
       }
@@ -421,9 +289,6 @@
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "التدخين ممنوع",
@@ -444,25 +309,7 @@
           ],
           "explanation": "التدخين is at-tadkhīn, smoking, and ممنوع is mamnūʿ, not allowed. Entry would be الدخول.",
           "_objectId": "gr:unvowelled-reading",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Que signifie le panneau ?",
-            "explanation": "التدخين, c'est at-tadkhīn, le fait de fumer, et ممنوع, mamnūʿ, interdit. L'entrée serait الدخول.",
-            "options": [
-              {
-                "label": "Il est interdit de fumer.",
-                "correct": true
-              },
-              {
-                "label": "On peut fumer ici.",
-                "correct": false
-              },
-              {
-                "label": "L'entrée est interdite.",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "المدخل من هنا، والمخرج على اليسار",
@@ -483,25 +330,7 @@
           ],
           "explanation": "والمخرج على اليسار: wa-l-makhraju ʿalā l-yasār, \"and the exit is on the left\". المدخل من هنا is the entrance, this way.",
           "_objectId": "gr:unvowelled-reading",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Où est la sortie ?",
-            "explanation": "والمخرج على اليسار : wa-l-makhraju ʿalā l-yasār, « et la sortie est à gauche ». المدخل من هنا, c'est l'entrée, par ici.",
-            "options": [
-              {
-                "label": "À gauche",
-                "correct": true
-              },
-              {
-                "label": "À droite",
-                "correct": false
-              },
-              {
-                "label": "Par ici, avec l'entrée",
-                "correct": false
-              }
-            ]
-          }
+          "_skill": "reading"
         },
         {
           "arabicPrompt": "التدخين ممنوع",
@@ -522,11 +351,7 @@
           ],
           "explanation": "At a stop the tanwīn drops: at-tadkhīnu mamnūʿ. Only -an would become a long ā, and ممنوع has no ا at its end.",
           "_objectId": "gr:pause-form",
-          "_skill": "reading",
-          "fr": {
-            "prompt": "Lu à voix haute, le panneau se termine par une pause. Comment se prononce ممنوع ?",
-            "explanation": "À la pause, le tanwīn tombe : at-tadkhīnu mamnūʿ. Seul -an deviendrait un ā long, et ممنوع n'a pas de ا final."
-          }
+          "_skill": "reading"
         }
       ]
     },
@@ -534,12 +359,7 @@
       "type": "complete",
       "title": "Real texts, read",
       "message": "Signs, notices, a news item, mosque notices and verses you know: you read them bare, aloud and for their meaning. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Des textes réels, lus",
-        "message": "Panneaux, annonces, un article de journal, annonces de mosquée et versets que vous connaissez : vous les avez lus sans signes, à voix haute et pour leur sens. Ensuite : le test d'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

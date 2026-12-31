@@ -24,9 +24,6 @@
     "txt:quran-fussilat-30-inna"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Ce qui vient après : فَـ et ثُمَّ"
-  },
   "steps": [
     {
       "type": "explain",
@@ -38,16 +35,6 @@
         "A paragraph marks its steps with order words: أَوَّلًا (\"first\"), ثُمَّ, بَعْدَ ذَلِكَ (\"after that\") and أَخِيرًا (\"finally\"). An opening order word takes Arabic's comma, which faces the other way: ،",
         "The Qur'an's own account of a life uses both: ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ, \"Then He causes his death and provides a grave for him\" (Qur'an 80:21, Sahih International). ثُمَّ puts a lifetime before the death; فَـ puts the burial straight after it."
       ],
-      "fr": {
-        "title": "Aussitôt après, ou plus tard ?",
-        "body": [
-          "وَ ne fait qu'ajouter : il ne dit rien de ce qui vient en premier. Deux mots de liaison donnent l'ordre.",
-          "فَـ (« et aussitôt ») → la deuxième chose a suivi tout de suite : دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ, « le professeur est entré, et les élèves se sont assis ». Comme وَ, il s'écrit attaché au mot suivant.",
-          "ثُمَّ (« puis, un peu plus tard ») → du temps a passé entre les deux : دَرَسَ أَخِي فِي الْجَامِعَةِ ثُمَّ عَمِلَ فِي الشَّرِكَةِ, « mon frère a étudié à l'école, puis à l'université ». ثُمَّ est un mot à part.",
-          "Un paragraphe marque ses étapes avec des mots d'ordre : أَوَّلًا (« d'abord »), ثُمَّ, بَعْدَ ذَلِكَ (« après cela ») et أَخِيرًا (« enfin »). Un mot d'ordre en tête de phrase prend la virgule arabe, tournée dans l'autre sens : ،",
-          "Le Coran raconte une vie avec les deux : ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ, « puis Il l'a fait mourir, et l'a fait enterrer » (Coran 80:21). ثُمَّ place toute une vie avant la mort ; فَـ place l'enterrement aussitôt après."
-        ]
-      },
       "previewSymbols": [
         "فَجَلَسَ",
         "ثُمَّ",
@@ -59,10 +46,6 @@
       "type": "reading-practice",
       "title": "Straight after, or later",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Is the second thing straight after, or later?",
-      "fr": {
-        "title": "Aussitôt après, ou plus tard",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. La deuxième chose vient-elle aussitôt après, ou plus tard ?"
-      },
       "items": [
         {
           "arabic": "دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ",
@@ -123,9 +106,6 @@
     {
       "type": "exercise",
       "title": "Straight after?",
-      "fr": {
-        "title": "Aussitôt après ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "comprehension",
@@ -133,9 +113,6 @@
           "lex:lnk-01"
         ],
         "prompt": "Read the sentence, then answer.",
-        "fr": {
-          "prompt": "Lisez la phrase, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ",
@@ -155,10 +132,6 @@
               }
             ],
             "explanation": "فَـ says the second thing came straight after the first: فَجَلَسَ, \"and at once sat down\".",
-            "fr": {
-              "prompt": "Quand les élèves se sont-ils assis ?",
-              "explanation": "فَـ dit que la deuxième chose a suivi tout de suite la première : فَجَلَسَ, « et aussitôt s'assirent »."
-            },
             "audioText": "دَخَلَ الْمُدِيرُ فَجَلَسَ الْمُوَظَّفُونَ"
           },
           "quranic": {
@@ -179,10 +152,6 @@
               }
             ],
             "explanation": "فَـ is \"straight after\": the burial follows the death. ثُمَّ, before it, says time passed: a whole life comes before the death (Qur'an 80:21).",
-            "fr": {
-              "prompt": "Quel mot dit que l'enterrement a suivi aussitôt la mort ?",
-              "explanation": "فَـ signifie « aussitôt après » : l'enterrement suit la mort. ثُمَّ, avant lui, dit que du temps a passé : toute une vie précède la mort (Coran 80:21)."
-            },
             "audioText": "ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ"
           },
           "both": {
@@ -203,10 +172,6 @@
               }
             ],
             "explanation": "ثُمَّ says time passed in between. University study and a job come years apart, so ثُمَّ, not فَـ.",
-            "fr": {
-              "prompt": "Pourquoi ثُمَّ ici, et pas فَـ ?",
-              "explanation": "ثُمَّ dit que du temps a passé entre les deux. L'école et l'université sont séparées par des années : ثُمَّ, et non فَـ."
-            },
             "audioText": "دَرَسَ أَخِي فِي الْجَامِعَةِ ثُمَّ عَمِلَ فِي الشَّرِكَةِ",
             "objectIds": [
               "lex:prt-26"
@@ -218,9 +183,6 @@
     {
       "type": "exercise",
       "title": "Joining words for order",
-      "fr": {
-        "title": "Les mots de l'ordre"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -232,9 +194,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each word to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot à son sens."
-        },
         "pairs": [
           {
             "a": "فَـ",
@@ -262,9 +221,6 @@
     {
       "type": "exercise",
       "title": "The word that tells the order",
-      "fr": {
-        "title": "Le mot qui donne l'ordre"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "writing",
@@ -274,9 +230,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose what fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez ce qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "“Finally, I come back from work in the evening.” Choose the first word.",
@@ -288,10 +241,7 @@
               "أَيْضًا"
             ],
             "answer": "أَخِيرًا",
-            "objectId": "lex:exp-14",
-            "fr": {
-              "prompt": "« Enfin, je rentre à la maison le soir. » Choisissez le premier mot."
-            }
+            "objectId": "lex:exp-14"
           },
           "quranic": {
             "prompt": "“He heard the call to prayer, and went straight to the mosque.” Choose the verb.",
@@ -302,10 +252,7 @@
               "فَ ذَهَبَ",
               "ثُمَّ ذَهَبَ"
             ],
-            "answer": "فَذَهَبَ",
-            "fr": {
-              "prompt": "« Il a entendu l'appel à la prière, et il est allé aussitôt à la mosquée. » Choisissez le verbe."
-            }
+            "answer": "فَذَهَبَ"
           },
           "both": {
             "prompt": "“The manager came in, and the staff sat down at once.” Choose the verb.",
@@ -316,10 +263,7 @@
               "ثُمَّ جَلَسَ",
               "لِأَنَّ جَلَسَ"
             ],
-            "answer": "فَجَلَسَ",
-            "fr": {
-              "prompt": "« Le professeur est entré, et les élèves se sont aussitôt assis. » Choisissez le verbe."
-            }
+            "answer": "فَجَلَسَ"
           }
         }
       }
@@ -327,9 +271,6 @@
     {
       "type": "exercise",
       "title": "Put the paragraph in order",
-      "fr": {
-        "title": "Remettez le paragraphe dans l'ordre"
-      },
       "exercise": {
         "kind": "order",
         "skill": "writing",
@@ -339,9 +280,6 @@
         ],
         "listenAfter": true,
         "prompt": "Put the sentences in order. The order words, and what happens, tell you where each one goes.",
-        "fr": {
-          "prompt": "Remettez les phrases dans l'ordre. Les mots d'ordre, et ce qui se passe, indiquent la place de chacune."
-        },
         "variants": {
           "general": {
             "prompt": "A morning: put the sentences in order.",
@@ -358,10 +296,7 @@
               {
                 "label": "أَخِيرًا، أَرْجِعُ مِنَ الْعَمَلِ فِي الْمَسَاءِ."
               }
-            ],
-            "fr": {
-              "prompt": "Une matinée : remettez les phrases dans l'ordre."
-            }
+            ]
           },
           "quranic": {
             "prompt": "A visit to the mosque: put the sentences in order.",
@@ -378,10 +313,7 @@
               {
                 "label": "أَخِيرًا، يَرْجِعُ إِلَى بَيْتِهِ."
               }
-            ],
-            "fr": {
-              "prompt": "Une visite à la mosquée : remettez les phrases dans l'ordre."
-            }
+            ]
           },
           "both": {
             "prompt": "A morning: put the sentences in order.",
@@ -398,10 +330,7 @@
               {
                 "label": "أَخِيرًا، أَرْجِعُ مِنَ الْعَمَلِ فِي الْمَسَاءِ."
               }
-            ],
-            "fr": {
-              "prompt": "Une matinée : remettez les phrases dans l'ordre."
-            }
+            ]
           }
         }
       }
@@ -409,9 +338,6 @@
     {
       "type": "exercise",
       "title": "Two sentences, one sentence",
-      "fr": {
-        "title": "Deux phrases, une phrase"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -424,10 +350,6 @@
         ],
         "prompt": "Join the two sentences into one.",
         "hint": "فَـ is written on the next word; ثُمَّ stands on its own.",
-        "fr": {
-          "prompt": "Reliez les deux phrases en une seule.",
-          "hint": "فَـ s'écrit attaché au mot suivant ; ثُمَّ est un mot à part."
-        },
         "variants": {
           "general": {
             "prompt": "Join with ثُمَّ: “We ate lunch. Later, we went back to the office.”",
@@ -438,10 +360,7 @@
               "رَجَعْنَا",
               "إِلَى",
               "الْمَكْتَبِ"
-            ],
-            "fr": {
-              "prompt": "Reliez avec ثُمَّ : « Nous avons déjeuné. Plus tard, nous sommes allés au jardin. »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Join with فَـ: “We went into the mosque. Straight away, we prayed with the people.”",
@@ -452,10 +371,7 @@
               "مَعَ",
               "النَّاسِ"
             ],
-            "objectId": "gr:joining-sequence",
-            "fr": {
-              "prompt": "Reliez avec فَـ : « Nous sommes entrés dans la mosquée. Aussitôt, nous avons prié avec les gens. »"
-            }
+            "objectId": "gr:joining-sequence"
           },
           "both": {
             "prompt": "“I read the message first, then I write the reply.”",
@@ -484,10 +400,7 @@
                 4,
                 5
               ]
-            ],
-            "fr": {
-              "prompt": "« Je lis d'abord la leçon, puis j'écris le devoir. »"
-            }
+            ]
           }
         }
       }
@@ -514,19 +427,11 @@
           "correct": false
         }
       ],
-      "explanation": "فَـ says straight after. ثُمَّ says some time passed, and وَ says nothing about the order.",
-      "fr": {
-        "title": "Quel mot pour « aussitôt après » ?",
-        "prompt": "Nous sommes allés au jardin aussitôt après le déjeuner. Quel mot de liaison le dirait ?",
-        "explanation": "فَـ dit « aussitôt après ». ثُمَّ dit que du temps a passé, et وَ ne dit rien de l'ordre."
-      }
+      "explanation": "فَـ says straight after. ثُمَّ says some time passed, and وَ says nothing about the order."
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "prompt": "Which means \"after that\"?",
@@ -547,10 +452,6 @@
           "explanation": "بَعْدَ (\"after\") + ذَلِكَ (\"that\"): \"after that\". أَوَّلًا is \"first\" and أَخِيرًا \"finally\".",
           "_objectId": "lex:lnk-03",
           "_skill": "vocabulary",
-          "fr": {
-            "prompt": "Lequel signifie « après cela » ?",
-            "explanation": "بَعْدَ (« après ») + ذَلِكَ (« cela ») : « après cela ». أَوَّلًا signifie « d'abord » et أَخِيرًا « enfin »."
-          },
           "audioText": "بَعْدَ ذَلِكَ، أَوَّلًا، أَخِيرًا"
         },
         {
@@ -572,10 +473,6 @@
           "explanation": "Days passed in between, so ثُمَّ: قَرَأْتُ التَّقْرِيرَ ثُمَّ كَتَبْتُ إِلَى صَدِيقِي. فَـ would mean straight after.",
           "_objectId": "lex:prt-26",
           "_skill": "writing",
-          "fr": {
-            "prompt": "J'ai lu le livre, et quelques jours plus tard j'ai écrit à mon ami. Quel mot relie les deux ?",
-            "explanation": "Des jours ont passé entre les deux, donc ثُمَّ : قَرَأْتُ التَّقْرِيرَ ثُمَّ كَتَبْتُ إِلَى صَدِيقِي. فَـ voudrait dire « aussitôt après »."
-          },
           "audioText": "قَرَأْتُ التَّقْرِيرَ ثُمَّ كَتَبْتُ إِلَى صَدِيقِي"
         },
         {
@@ -598,10 +495,6 @@
           "explanation": "Bread, milk and tea: وَ comes before every item after the first.",
           "_objectId": "lex:prt-14",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "Combien de choses ai-je achetées ?",
-            "explanation": "Du pain, du lait et du thé : وَ se place devant chaque élément après le premier."
-          },
           "audioText": "اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا"
         }
       ]
@@ -610,12 +503,7 @@
       "type": "complete",
       "title": "Straight after, or later",
       "message": "فَـ: straight after. ثُمَّ: after a while. And a paragraph's order words: أَوَّلًا، ثُمَّ، بَعْدَ ذَلِكَ، أَخِيرًا. Next: why, and but.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Aussitôt après, ou plus tard",
-        "message": "فَـ : aussitôt après. ثُمَّ : un peu plus tard. Et les mots d'ordre d'un paragraphe : أَوَّلًا، ثُمَّ، بَعْدَ ذَلِكَ، أَخِيرًا. Ensuite : pourquoi, et mais.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

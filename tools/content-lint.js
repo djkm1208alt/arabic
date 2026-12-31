@@ -234,6 +234,31 @@ function lint(data, wordlists, allow) {
         }
     }
 
+    /* --- HARD: M29.1a — no `fr` field anywhere ---
+       The old French drafts were removed (m29_learners_language_scope.md
+       §4.12). A translation lives in content/i18n/<lang>/, never beside the
+       English, so an `fr` key is copy-and-paste from before the removal. */
+    const frRows = [];
+    for (const key of Object.keys(data)) {
+        if (key.charAt(0) === "_") continue;
+        const v = data[key];
+        if (Array.isArray(v)) v.forEach((o, i) => frRows.push({ id: (o && o.id) || `${key}[${i}]`, o }));
+        else if (v && typeof v === "object")   // curriculum: { levels, units, lessons }
+            for (const sub of Object.keys(v)) if (Array.isArray(v[sub]))
+                v[sub].forEach((o, i) => frRows.push({ id: (o && o.id) || `${key}.${sub}[${i}]`, o }));
+    }
+    for (const { id, o } of frRows) {
+        if (allowed(id, "fr")) continue;
+        const walk = (v, at) => {
+            if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
+            else if (v && typeof v === "object") for (const k of Object.keys(v)) {
+                if (k === "fr") errors.push(`fr  ${id}${at}.fr: an "fr" field — French was removed in M29.1a; translations go in content/i18n/<lang>/`);
+                else walk(v[k], `${at}.${k}`);
+            }
+        };
+        walk(o, "");
+    }
+
     return { errors, warnings };
 }
 

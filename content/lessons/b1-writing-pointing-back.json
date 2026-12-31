@@ -31,9 +31,6 @@
     "txt:quran-quraysh-4-possessive"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Renvoyer à ce qui précède : هُوَ, ـهُ et الَّذِي"
-  },
   "steps": [
     {
       "type": "explain",
@@ -45,16 +42,6 @@
         "ذَلِكَ points back to a whole idea: الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَمْشِي إِلَى الْعَمَلِ.",
         "From b1-u2: الَّذِي joins two sentences about one noun, with a pronoun pointing back to it. الْمَقَالُ مُفِيدٌ + قَرَأْتُ الْمَقَالَ أَمْسِ → الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ. After a preposition the pronoun must stay: الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ."
       ],
-      "fr": {
-        "title": "Le nommer une fois",
-        "body": [
-          "Un texte nomme une chose une fois, puis y renvoie. Le renvoi (الْإِحَالَةُ) → un pronom remplace un nom déjà cité, pour ne pas le répéter : اشْتَرَيْتُ هَاتِفًا جَدِيدًا وَجَرَّبْتُهُ فِي الْقِطَارِ, « j'ai acheté un nouveau livre et je l'ai lu dans le train ». Le ـهُ de قَرَأْتُهُ, c'est le livre.",
-          "Le pronom s'accorde avec son nom : عِنْدِي أُخْتٌ، وَهِيَ طَبِيبَةٌ. Un pluriel de choses prend le féminin singulier : هَذِهِ الْأَجْهِزَةُ جَدِيدَةٌ، اشْتَرَيْتُهَا أَمْسِ, avec ـهَا, et non ـهُمْ, réservé aux personnes.",
-          "La terminaison d'un verbe renvoie aussi. Un verbe placé avant un auteur pluriel reste au singulier, mais une fois l'auteur nommé, les verbes suivants prennent la terminaison du pluriel : دَخَلَ الطُّلَّابُ ثُمَّ جَلَسُوا.",
-          "ذَلِكَ renvoie à toute une idée : الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَمْشِي إِلَى الْعَمَلِ.",
-          "Rappel de b1-u2 : الَّذِي relie deux phrases sur un même nom, avec un pronom qui y renvoie. الْكِتَابُ جَمِيلٌ + قَرَأْتُ الْكِتَابَ أَمْسِ → الْكِتَابُ الَّذِي قَرَأْتُهُ أَمْسِ جَمِيلٌ. Après une préposition, le pronom doit rester : الْمَسْجِدُ الَّذِي نُصَلِّي فِيهِ قَرِيبٌ."
-        ]
-      },
       "previewSymbols": [
         "وَقَرَأْتُهُ",
         "اشْتَرَيْتُهَا",
@@ -67,10 +54,6 @@
       "type": "reading-practice",
       "title": "What does it point back to?",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. For each pronoun, find the noun it points back to.",
-      "fr": {
-        "title": "À quoi cela renvoie-t-il ?",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Pour chaque pronom, trouvez le nom auquel il renvoie."
-      },
       "items": [
         {
           "arabic": "عِنْدِي أُخْتٌ، وَهِيَ طَبِيبَةٌ فِي عِيَادَةٍ قَرِيبَةٍ",
@@ -155,9 +138,6 @@
     {
       "type": "exercise",
       "title": "Who or what is it?",
-      "fr": {
-        "title": "Qui ou quoi ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "comprehension",
@@ -165,9 +145,6 @@
           "gr:pointing-back"
         ],
         "prompt": "Read the sentence, then answer.",
-        "fr": {
-          "prompt": "Lisez la phrase, puis répondez."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "اشْتَرَيْتُ هَاتِفًا جَدِيدًا وَجَرَّبْتُهُ فِي الْقِطَارِ",
@@ -187,10 +164,6 @@
               }
             ],
             "explanation": "ـهُ points back to the masculine noun named before it: هَاتِفًا جَدِيدًا. \"I bought a new phone and tried it.\"",
-            "fr": {
-              "prompt": "À quoi renvoie le ـهُ de قَرَأْتُهُ ?",
-              "explanation": "ـهُ renvoie au nom masculin cité avant lui : كِتَابًا جَدِيدًا. « J'ai acheté un nouveau livre et je l'ai lu. »"
-            },
             "audioText": "اشْتَرَيْتُ هَاتِفًا جَدِيدًا وَجَرَّبْتُهُ فِي الْقِطَارِ"
           },
           "quranic": {
@@ -211,10 +184,6 @@
               }
             ],
             "explanation": "ـهُ is \"it\": the Book named at the start. \"[This is] a blessed Book which We have revealed to you\" (Qur'an 38:29, Sahih International).",
-            "fr": {
-              "prompt": "À quoi renvoie le ـهُ de أَنْزَلْنَاهُ ?",
-              "explanation": "ـهُ signifie « le » : le Livre cité au début. « Un Livre que Nous avons fait descendre vers toi, béni » (Coran 38:29)."
-            },
             "audioText": "كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ"
           },
           "both": {
@@ -235,10 +204,6 @@
               }
             ],
             "explanation": "هِيَ points back to the feminine noun named just before: أُخْتٌ. The clinic comes after it.",
-            "fr": {
-              "prompt": "Qui est هِيَ ?",
-              "explanation": "هِيَ renvoie au nom féminin cité juste avant : أُخْتٌ. L'école vient après."
-            },
             "audioText": "عِنْدِي أُخْتٌ، وَهِيَ طَبِيبَةٌ فِي عِيَادَةٍ قَرِيبَةٍ"
           }
         }
@@ -247,9 +212,6 @@
     {
       "type": "exercise",
       "title": "Pronouns and الَّذِي",
-      "fr": {
-        "title": "Les pronoms et الَّذِي"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -261,9 +223,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each word to what it points back to.",
-        "fr": {
-          "prompt": "Associez chaque mot à ce à quoi il renvoie."
-        },
         "pairs": [
           {
             "a": "هُوَ",
@@ -291,9 +250,6 @@
     {
       "type": "exercise",
       "title": "The pronoun that fits",
-      "fr": {
-        "title": "Le pronom qui convient"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "writing",
@@ -303,9 +259,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "“These devices are new; I bought them yesterday.” Choose the verb.",
@@ -316,10 +269,7 @@
               "اشْتَرَيْتُهُمْ",
               "اشْتَرَيْتُهُ"
             ],
-            "answer": "اشْتَرَيْتُهَا",
-            "fr": {
-              "prompt": "« Ces livres sont neufs ; je les ai achetés hier. » Choisissez le verbe."
-            }
+            "answer": "اشْتَرَيْتُهَا"
           },
           "quranic": {
             "prompt": "“The Qur'an is a blessed book; we read it every day.” Choose the verb.",
@@ -330,10 +280,7 @@
               "نَقْرَؤُهَا",
               "نَقْرَؤُهُمْ"
             ],
-            "answer": "نَقْرَؤُهُ",
-            "fr": {
-              "prompt": "« Le Coran est un livre béni ; nous le lisons chaque jour. » Choisissez le verbe."
-            }
+            "answer": "نَقْرَؤُهُ"
           },
           "both": {
             "prompt": "“The students came in, then sat down.” Choose the verb.",
@@ -344,10 +291,7 @@
               "جَلَسَ",
               "جَلَسَتْ"
             ],
-            "answer": "جَلَسُوا",
-            "fr": {
-              "prompt": "« Les élèves sont entrés, puis se sont assis. » Choisissez le verbe."
-            }
+            "answer": "جَلَسُوا"
           }
         }
       }
@@ -355,9 +299,6 @@
     {
       "type": "exercise",
       "title": "Two sentences, one sentence",
-      "fr": {
-        "title": "Deux phrases, une phrase"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -370,10 +311,6 @@
         ],
         "prompt": "Join the two sentences into one, naming the noun once.",
         "hint": "Keep a pronoun that points back to the noun.",
-        "fr": {
-          "prompt": "Reliez les deux phrases en une seule, en nommant le nom une fois.",
-          "hint": "Gardez un pronom qui renvoie au nom."
-        },
         "variants": {
           "general": {
             "prompt": "Join with الَّذِي: “The article is useful. I read the article yesterday.”",
@@ -383,10 +320,7 @@
               "قَرَأْتُهُ",
               "أَمْسِ",
               "مُفِيدٌ"
-            ],
-            "fr": {
-              "prompt": "Reliez avec الَّذِي : « Le livre est beau. J'ai lu le livre hier. »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Join with الَّذِي: “The mosque is near. We pray in the mosque.”",
@@ -396,10 +330,7 @@
               "نُصَلِّي",
               "فِيهِ",
               "قَرِيبٌ"
-            ],
-            "fr": {
-              "prompt": "Reliez avec الَّذِي : « La mosquée est proche. Nous prions dans la mosquée. »"
-            }
+            ]
           },
           "both": {
             "prompt": "Join with وَهِيَ: “I have a sister. My sister is a doctor at a nearby clinic.”",
@@ -412,10 +343,7 @@
               "مَدْرَسَةٍ",
               "قَرِيبَةٍ"
             ],
-            "objectId": "lex:pro-02",
-            "fr": {
-              "prompt": "Reliez avec وَهِيَ : « J'ai une sœur. Ma sœur est enseignante dans une école proche. »"
-            }
+            "objectId": "lex:pro-02"
           }
         }
       }
@@ -442,19 +370,11 @@
           "correct": false
         }
       ],
-      "explanation": "هُمْ and ـهُمْ are for people. A plural of things is treated as feminine singular: الْأَجْهِزَةُ … وَهِيَ سَرِيعَةٌ.",
-      "fr": {
-        "title": "Les choses au pluriel",
-        "prompt": "Pourquoi هِيَ pour الْكُتُبُ, les livres ?",
-        "explanation": "هُمْ et ـهُمْ sont pour les personnes. Un pluriel de choses se traite comme un féminin singulier : الْكُتُبُ … وَهِيَ جَمِيلَةٌ."
-      }
+      "explanation": "هُمْ and ـهُمْ are for people. A plural of things is treated as feminine singular: الْأَجْهِزَةُ … وَهِيَ سَرِيعَةٌ."
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "عِنْدِي صَدِيقٌ، وَهُوَ يَسْكُنُ فِي الْقَرْيَةِ",
@@ -476,10 +396,6 @@
           "explanation": "هُوَ points back to صَدِيقٌ, the masculine noun named before it.",
           "_objectId": "gr:pointing-back",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "Qui habite au village ?",
-            "explanation": "هُوَ renvoie à صَدِيقٌ, le nom masculin cité avant lui."
-          },
           "audioText": "عِنْدِي صَدِيقٌ، وَهُوَ يَسْكُنُ فِي الْقَرْيَةِ"
         },
         {
@@ -501,10 +417,6 @@
           "explanation": "الْمَقَال is masculine, so الَّذِي, and the pronoun that points back to it is ـهُ: قَرَأْتُهُ.",
           "_objectId": "gr:relative-resumptive",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Laquelle relie correctement الْكِتَابُ جَمِيلٌ et قَرَأْتُ الْكِتَابَ ?",
-            "explanation": "الْكِتَاب est masculin : donc الَّذِي, et le pronom qui y renvoie est ـهُ : قَرَأْتُهُ."
-          },
           "audioText": "الْمَقَالُ الَّذِي قَرَأْتُهُ مُفِيدٌ، الْمَقَالُ الَّتِي قَرَأْتُهُ مُفِيدٌ، الْمَقَالُ الَّذِي قَرَأْتُهَا مُفِيدٌ"
         },
         {
@@ -527,10 +439,6 @@
           "explanation": "ذَلِكَ points back to a whole idea. \"For that reason\": because the weather is lovely, we're walking to work.",
           "_objectId": "lex:lnk-02",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "À quoi renvoie le ذَلِكَ de لِذَلِكَ ?",
-            "explanation": "ذَلِكَ renvoie à toute une idée. « Pour cette raison » : parce qu'il fait beau, nous allons au jardin."
-          },
           "audioText": "الطَّقْسُ جَمِيلٌ الْيَوْمَ، لِذَلِكَ نَمْشِي إِلَى الْعَمَلِ"
         }
       ]
@@ -539,12 +447,7 @@
       "type": "complete",
       "title": "Named once",
       "message": "A pronoun, a verb's ending or ذَلِكَ points back to what was named, and agrees with it: ـهَا for a plural of things. With الَّذِي, a pronoun points back to the noun. Next: a description.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Nommé une fois",
-        "message": "Un pronom, la terminaison d'un verbe ou ذَلِكَ renvoie à ce qui a été nommé, et s'accorde avec lui : ـهَا pour un pluriel de choses. Avec الَّذِي, un pronom renvoie au nom. Ensuite : une description.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ]
 }

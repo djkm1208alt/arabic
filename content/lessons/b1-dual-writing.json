@@ -25,9 +25,6 @@
     "txt:quran-asr-1-3"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Relier des phrases avec وَ et أَوْ"
-  },
   "steps": [
     {
       "type": "explain",
@@ -39,16 +36,6 @@
         "أَوْ, \"or\", is a word on its own: أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ.",
         "First, a warm-up from A2: one doer, one verb, either order. With several doers the words change: a verb that comes first stays singular (يَعْمَلُ الْمُوَظَّفُونَ), but one that comes after takes the plural ending (الْمُوَظَّفُونَ يَعْمَلُونَ)."
       ],
-      "fr": {
-        "title": "Deux phrases, une phrase",
-        "body": [
-          "Jusqu'ici, chaque phrase que vous avez écrite disait une seule chose. Un texte relie ses phrases, et le mot de liaison le plus courant est وَ, « et ». Les mots de liaison (حُرُوفُ الرَّبْطِ) → relient deux actions, deux choses ou deux phrases entières en une seule.",
-          "وَ s'écrit attaché au mot suivant, jamais seul : وَيَكْتُبُ. Quand les deux actions ont le même auteur, on le nomme une seule fois : الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ, « l'élève lit la leçon et écrit le devoir ».",
-          "Dans une liste, وَ se place devant chaque élément après le premier, là où le français met des virgules : اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا, « j'ai acheté du pain, du lait et du thé ». Certains textes modernes copient les virgules ; l'arabe soigné, non.",
-          "أَوْ, « ou », est un mot à part : أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ.",
-          "D'abord, un échauffement de niveau A2 : un auteur, un verbe, dans un ordre ou dans l'autre. Avec plusieurs auteurs, les mots changent : un verbe placé avant reste au singulier (يَعْمَلُ الْمُوَظَّفُونَ), mais placé après il prend la terminaison du pluriel (الْمُوَظَّفُونَ يَعْمَلُونَ)."
-        ]
-      },
       "previewSymbols": [
         "وَيَكْتُبُ",
         "وَحَلِيبًا",
@@ -59,9 +46,6 @@
     {
       "type": "exercise",
       "title": "Warm-up: a doer, a verb and an object",
-      "fr": {
-        "title": "Échauffement : un auteur, un verbe et un complément"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -74,10 +58,6 @@
         ],
         "prompt": "Put the words in order. Either the doer or the verb may come first.",
         "hint": "The describing word stays right after the noun it describes.",
-        "fr": {
-          "prompt": "Mettez les mots dans l'ordre. L'auteur ou le verbe peut venir en premier.",
-          "hint": "Le qualificatif reste juste après le nom qu'il qualifie."
-        },
         "variants": {
           "general": {
             "prompt": "Build: “The employee reads a long message.”",
@@ -100,10 +80,7 @@
                 2,
                 3
               ]
-            ],
-            "fr": {
-              "prompt": "Construisez : « L'élève lit un nouveau livre. »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Build: “The believer reads the noble Qur'an.”",
@@ -126,10 +103,7 @@
                 2,
                 3
               ]
-            ],
-            "fr": {
-              "prompt": "Construisez : « Le croyant lit le noble Coran. »"
-            }
+            ]
           },
           "both": {
             "prompt": "Build: “The scholar writes a new book.”",
@@ -152,10 +126,7 @@
                 2,
                 3
               ]
-            ],
-            "fr": {
-              "prompt": "Construisez : « Le savant écrit un nouveau livre. »"
-            }
+            ]
           }
         }
       }
@@ -164,10 +135,6 @@
       "type": "reading-practice",
       "title": "Joined with وَ and أَوْ",
       "intro": "Read each sentence and tap 🔊. Reveal the meaning to check yourself. Find each وَ, and the word it is written on.",
-      "fr": {
-        "title": "Reliées par وَ et أَوْ",
-        "intro": "Lisez chaque phrase et appuyez sur 🔊. Affichez le sens pour vérifier. Trouvez chaque وَ, et le mot auquel il est attaché."
-      },
       "items": [
         {
           "arabic": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ",
@@ -234,9 +201,6 @@
     {
       "type": "exercise",
       "title": "How is it joined?",
-      "fr": {
-        "title": "Comment est-ce relié ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "writing",
@@ -244,9 +208,6 @@
           "gr:joining-sequence"
         ],
         "prompt": "Look at how وَ is used.",
-        "fr": {
-          "prompt": "Regardez comment وَ est employé."
-        },
         "variants": {
           "general": {
             "prompt": "“I bought bread, milk and tea.” Which is written the Arabic way?",
@@ -265,10 +226,6 @@
               }
             ],
             "explanation": "وَ goes before every item after the first, and it is written on the next word: وَحَلِيبًا وَشَايًا. أَوْ would mean \"or\".",
-            "fr": {
-              "prompt": "« J'ai acheté du pain, du lait et du thé. » Laquelle est écrite à l'arabe ?",
-              "explanation": "وَ se place devant chaque élément après le premier, attaché au mot suivant : وَحَلِيبًا وَشَايًا. أَوْ voudrait dire « ou »."
-            },
             "audioText": "اشْتَرَيْتُ خُبْزًا وَحَلِيبًا وَشَايًا"
           },
           "quranic": {
@@ -289,10 +246,6 @@
               }
             ],
             "explanation": "وَ comes before every item after the first (وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ), written on the next word. وَهُوَ then adds a whole new sentence about the same subject (Qur'an 57:3).",
-            "fr": {
-              "prompt": "Comment وَ est-il employé dans ce verset ?",
-              "explanation": "وَ vient devant chaque élément après le premier (وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ), attaché au mot suivant. وَهُوَ ajoute ensuite une phrase entière sur le même sujet (Coran 57:3)."
-            },
             "audioText": "هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ"
           },
           "both": {
@@ -313,10 +266,6 @@
               }
             ],
             "explanation": "Both verbs have one doer, الْمُوَظَّفُ, named once. وَيَكْتُبُ, \"and (he) writes\", shares it.",
-            "fr": {
-              "prompt": "Qui écrit le devoir ?",
-              "explanation": "Les deux verbes ont un seul auteur, الطَّالِبُ, nommé une fois. وَيَكْتُبُ, « et (il) écrit », le partage."
-            },
             "audioText": "الْمُوَظَّفُ يَقْرَأُ الرِّسَالَةَ وَيَكْتُبُ الرَّدَّ"
           }
         }
@@ -325,9 +274,6 @@
     {
       "type": "exercise",
       "title": "Four joining words you know",
-      "fr": {
-        "title": "Quatre mots de liaison que vous connaissez"
-      },
       "exercise": {
         "kind": "match",
         "skill": "vocabulary",
@@ -339,9 +285,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each joining word to its meaning.",
-        "fr": {
-          "prompt": "Associez chaque mot de liaison à son sens."
-        },
         "pairs": [
           {
             "a": "وَ",
@@ -369,9 +312,6 @@
     {
       "type": "exercise",
       "title": "The joining word in its place",
-      "fr": {
-        "title": "Le mot de liaison à sa place"
-      },
       "exercise": {
         "kind": "cloze",
         "skill": "writing",
@@ -381,9 +321,6 @@
         ],
         "listenAfter": true,
         "prompt": "Read the whole sentence, then choose the word that fits.",
-        "fr": {
-          "prompt": "Lisez toute la phrase, puis choisissez le mot qui convient."
-        },
         "variants": {
           "general": {
             "prompt": "“I bought bread, milk and tea.” Choose the last word.",
@@ -394,10 +331,7 @@
               "وَ شَايًا",
               "أَوْ شَايًا"
             ],
-            "answer": "وَشَايًا",
-            "fr": {
-              "prompt": "« J'ai acheté du pain, du lait et du thé. » Choisissez le dernier mot."
-            }
+            "answer": "وَشَايًا"
           },
           "quranic": {
             "prompt": "“We read the Qur'an and remember God in the mosque.” Choose the verb.",
@@ -408,10 +342,7 @@
               "وَ نَذْكُرُ",
               "أَوْ نَذْكُرُ"
             ],
-            "answer": "وَنَذْكُرُ",
-            "fr": {
-              "prompt": "« Nous lisons le Coran et nous nous souvenons de Dieu à la mosquée. » Choisissez le verbe."
-            }
+            "answer": "وَنَذْكُرُ"
           },
           "both": {
             "prompt": "“I read at the office or on the train.” Choose the word.",
@@ -423,10 +354,7 @@
               "لَكِنْ"
             ],
             "answer": "أَوْ",
-            "objectId": "lex:prt-15",
-            "fr": {
-              "prompt": "« Je lis à la bibliothèque ou à la maison. » Choisissez le mot."
-            }
+            "objectId": "lex:prt-15"
           }
         }
       }
@@ -434,9 +362,6 @@
     {
       "type": "exercise",
       "title": "Two sentences, one sentence",
-      "fr": {
-        "title": "Deux phrases, une phrase"
-      },
       "exercise": {
         "kind": "build",
         "listenAfter": true,
@@ -449,10 +374,6 @@
         ],
         "prompt": "Join the two sentences into one.",
         "hint": "وَ is written on the word it joins on.",
-        "fr": {
-          "prompt": "Reliez les deux phrases en une seule.",
-          "hint": "وَ s'écrit attaché au mot qu'il relie."
-        },
         "variants": {
           "general": {
             "prompt": "Join: “I went to the bank. I withdrew money.” → “I went to the bank and withdrew money.”",
@@ -462,10 +383,7 @@
               "السُّوقِ",
               "وَاشْتَرَيْتُ",
               "خُبْزًا"
-            ],
-            "fr": {
-              "prompt": "Reliez : « Je suis allé au marché. J'ai acheté du pain. » → « Je suis allé au marché et j'ai acheté du pain. »"
-            }
+            ]
           },
           "quranic": {
             "prompt": "Join: “We read the Qur'an. We remember God in the mosque.” → “We read the Qur'an and remember God in the mosque.”",
@@ -502,10 +420,7 @@
                 2,
                 3
               ]
-            ],
-            "fr": {
-              "prompt": "Reliez : « Nous lisons le Coran. Nous nous souvenons de Dieu à la mosquée. » → « Nous lisons le Coran et nous nous souvenons de Dieu à la mosquée. »"
-            }
+            ]
           },
           "both": {
             "prompt": "Join, naming the employee once: “The employee reads the message. The employee writes the reply.”",
@@ -531,10 +446,7 @@
                 3,
                 4
               ]
-            ],
-            "fr": {
-              "prompt": "Reliez, en nommant l'élève une seule fois : « L'élève lit la leçon. L'élève écrit le devoir. »"
-            }
+            ]
           }
         }
       }
@@ -561,19 +473,11 @@
           "correct": false
         }
       ],
-      "explanation": "Where English writes \"bread, milk and tea\", Arabic joins every item: خُبْزًا وَحَلِيبًا وَشَايًا.",
-      "fr": {
-        "title": "وَ devant chaque élément",
-        "prompt": "Pourquoi y a-t-il un وَ devant حَلِيبًا et devant شَايًا ?",
-        "explanation": "Là où le français écrit « du pain, du lait et du thé », l'arabe relie chaque élément : خُبْزًا وَحَلِيبًا وَشَايًا."
-      }
+      "explanation": "Where English writes \"bread, milk and tea\", Arabic joins every item: خُبْزًا وَحَلِيبًا وَشَايًا."
     },
     {
       "type": "quiz",
       "title": "Lesson check: 3 questions",
-      "fr": {
-        "title": "Vérification : 3 questions"
-      },
       "questions": [
         {
           "arabicPrompt": "أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ",
@@ -595,10 +499,6 @@
           "explanation": "أَوْ is \"or\": one place or the other.",
           "_objectId": "lex:prt-15",
           "_skill": "comprehension",
-          "fr": {
-            "prompt": "Où est-ce que je lis ?",
-            "explanation": "أَوْ signifie « ou » : un lieu ou l'autre."
-          },
           "audioText": "أَقْرَأُ فِي الْمَكْتَبِ أَوْ فِي الْقِطَارِ"
         },
         {
@@ -620,10 +520,6 @@
           "explanation": "وَ is written on the next word: وَذَهَبَ, \"and he went\".",
           "_objectId": "lex:prt-14",
           "_skill": "writing",
-          "fr": {
-            "prompt": "Laquelle est écrite correctement ?",
-            "explanation": "وَ s'écrit attaché au mot suivant : وَذَهَبَ, « et il est allé »."
-          },
           "audioText": "وَذَهَبَ"
         },
         {
@@ -646,10 +542,6 @@
           "explanation": "The verb may come before its doer: يَقْرَأُ الْمُوَظَّفُ. The describing word still follows its noun: رِسَالَةً طَوِيلَةً.",
           "_objectId": "gr:verbal-sentence",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Quel autre ordre est aussi correct ?",
-            "explanation": "Le verbe peut précéder son auteur : يَقْرَأُ الطَّالِبُ. Le qualificatif suit toujours son nom : كِتَابًا جَدِيدًا."
-          },
           "audioText": "الْمُوَظَّفُ يَقْرَأُ رِسَالَةً طَوِيلَةً"
         }
       ]
@@ -658,12 +550,7 @@
       "type": "complete",
       "title": "Two sentences, joined",
       "message": "وَ joins actions, things and whole sentences: it is written on the next word and goes before every item of a list. أَوْ offers a choice. Next: what came next, with فَـ and ثُمَّ.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Deux phrases, reliées",
-        "message": "وَ relie des actions, des choses et des phrases entières : il s'écrit attaché au mot suivant et se place devant chaque élément d'une liste. أَوْ offre un choix. Ensuite : ce qui vient après, avec فَـ et ثُمَّ.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ],
   "smartNudge": {
@@ -672,9 +559,6 @@
       "on": "lesson-complete"
     },
     "prompt": "You can join Arabic sentences now. Here is the same skill in everyday use: a message to a friend.",
-    "fr": {
-      "prompt": "Vous savez maintenant relier des phrases arabes. Voici la même compétence au quotidien : un message à un ami."
-    },
     "payload": {
       "textId": "txt:everyday-write-msg"
     }

@@ -118,8 +118,8 @@ scope doc already exists or is expected first.
   icons, language files) are not runtime fetches; nothing may be requested
   from another origin on the signed-out path.
 - `content/*.json` schemas — additive changes only unless a scope doc says
-  otherwise. (M29.1 removes the `fr` fields: `m29_learners_language_scope.md`
-  §4.12.)
+  otherwise. (M29.1a removed the `fr` fields, `m29_learners_language_scope.md`
+  §4.12, and `tools/content-lint.js` rejects them.)
 - The QA/a11y baseline (`npm run qa`, `node tools/a11y-audit.js`) — treat a
   new failure as a regression to fix, not a check to relax.
 

@@ -9,9 +9,6 @@
     "reading"
   ],
   "emphasisTag": "both",
-  "fr": {
-    "title": "Chaque mot a un rôle"
-  },
   "steps": [
     {
       "type": "explain",
@@ -22,15 +19,6 @@
         "A pronoun ending takes its role from where it sits. On a noun it is a possessor: هَاتِفُهُ, \"his phone\". On a verb, ـهُ is an object, قَرَأْتُهُ, \"I read it\", and ـتُ is the doer, قَرَأْتُ, \"I read\".",
         "Some words never change their ending, whatever their role: pronouns, هَذَا, الَّذِي and every particle. They are مَبْنِيّ, \"built\". A noun like الْمَقَالُ, whose ending moves with its role (الْمَقَالُ, الْمَقَالَ, الْمَقَالِ), is مُعْرَب. B2 names those endings; here you only sort the words."
       ],
-      "fr": {
-        "title": "Mot à mot",
-        "body": [
-          "Une iʿrāb avance mot à mot : pour chaque mot, dites quelle sorte de mot c'est et quel rôle il joue. Prenez فَتَحَ الْوَلَدُ بَابَ الْبَيْتِ, « le garçon a ouvert la porte de la maison » : فَتَحَ est un verbe ; الْوَلَدُ, après lui, en est l'auteur ; بَابَ en est le complément d'objet ; et الْبَيْتِ est le complément du nom de بَابَ.",
-          "Un mot peut jouer deux rôles à la fois : بَابَ est le complément d'objet de فَتَحَ et aussi le premier nom d'une iḍāfa. Les iḍāfas peuvent s'enchaîner : dans بَابُ بَيْتِ جَدِّي جَدِيدٌ, « la porte de la maison de mon grand-père est neuve », بَيْتِ, جَدِّ et la terminaison ـي, « mon », sont chacun le complément du nom du mot qui précède. بَابُ est le sujet, et جَدِيدٌ le prédicat.",
-          "Un pronom attaché prend son rôle de la place où il se trouve. Sur un nom, c'est un complément du nom : كِتَابُهُ, « son livre ». Sur un verbe, ـهُ est un complément d'objet, قَرَأْتُهُ, « je l'ai lu », et ـتُ est l'auteur, قَرَأْتُ, « j'ai lu ».",
-          "Certains mots ne changent jamais de terminaison, quel que soit leur rôle : les pronoms, هَذَا, الَّذِي et toutes les particules. Ils sont مَبْنِيّ, « bâtis ». Un nom comme الْكِتَابُ, dont la terminaison bouge avec son rôle (الْكِتَابُ, الْكِتَابَ, الْكِتَابِ), est مُعْرَب. B2 nomme ces terminaisons ; ici, vous triez seulement les mots."
-        ]
-      },
       "previewSymbols": [
         "مُعْرَب",
         "مَبْنِيّ",
@@ -43,10 +31,6 @@
       "type": "reading-practice",
       "title": "A role for every word",
       "intro": "Read each line and tap 🔊. Reveal the meaning to check yourself. Go through it word by word.",
-      "fr": {
-        "title": "Un rôle pour chaque mot",
-        "intro": "Lisez chaque ligne et appuyez sur 🔊. Affichez le sens pour vérifier. Parcourez-la mot à mot."
-      },
       "items": [
         {
           "arabic": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ",
@@ -107,16 +91,10 @@
     {
       "type": "exercise",
       "title": "Word by word (1)",
-      "fr": {
-        "title": "Mot à mot (1)"
-      },
       "exercise": {
         "kind": "label",
         "skill": "grammar",
         "prompt": "What kind of word is the marked word?",
-        "fr": {
-          "prompt": "Quelle sorte de mot est le mot surligné ?"
-        },
         "objectId": "gr:parts-of-speech",
         "objectIds": [
           "gr:parts-of-speech"
@@ -125,20 +103,17 @@
           {
             "key": "ism",
             "ar": "اسْم",
-            "en": "noun (ism)",
-            "fr": "nom (ism)"
+            "en": "noun (ism)"
           },
           {
             "key": "fil",
             "ar": "فِعْل",
-            "en": "verb (fiʿl)",
-            "fr": "verbe (fiʿl)"
+            "en": "verb (fiʿl)"
           },
           {
             "key": "harf",
             "ar": "حَرْف",
-            "en": "particle (ḥarf)",
-            "fr": "particule (ḥarf)"
+            "en": "particle (ḥarf)"
           }
         ],
         "variants": {
@@ -153,27 +128,21 @@
               {
                 "key": "ism",
                 "ar": "اسْم",
-                "en": "noun (ism)",
-                "fr": "nom (ism)"
+                "en": "noun (ism)"
               },
               {
                 "key": "fil",
                 "ar": "فِعْل",
-                "en": "verb (fiʿl)",
-                "fr": "verbe (fiʿl)"
+                "en": "verb (fiʿl)"
               },
               {
                 "key": "harf",
                 "ar": "حَرْف",
-                "en": "particle (ḥarf)",
-                "fr": "particule (ḥarf)"
+                "en": "particle (ḥarf)"
               }
             ],
             "answer": "fil",
-            "prompt": "What kind of word is the marked word?",
-            "fr": {
-              "prompt": "Quelle sorte de mot est le mot surligné ?"
-            }
+            "prompt": "What kind of word is the marked word?"
           },
           "quranic": {
             "objectId": "gr:parts-of-speech",
@@ -186,27 +155,21 @@
               {
                 "key": "ism",
                 "ar": "اسْم",
-                "en": "noun (ism)",
-                "fr": "nom (ism)"
+                "en": "noun (ism)"
               },
               {
                 "key": "fil",
                 "ar": "فِعْل",
-                "en": "verb (fiʿl)",
-                "fr": "verbe (fiʿl)"
+                "en": "verb (fiʿl)"
               },
               {
                 "key": "harf",
                 "ar": "حَرْف",
-                "en": "particle (ḥarf)",
-                "fr": "particule (ḥarf)"
+                "en": "particle (ḥarf)"
               }
             ],
             "answer": "fil",
-            "prompt": "What kind of word is the marked word?",
-            "fr": {
-              "prompt": "Quelle sorte de mot est le mot surligné ?"
-            }
+            "prompt": "What kind of word is the marked word?"
           },
           "both": {
             "objectId": "gr:parts-of-speech",
@@ -219,27 +182,21 @@
               {
                 "key": "ism",
                 "ar": "اسْم",
-                "en": "noun (ism)",
-                "fr": "nom (ism)"
+                "en": "noun (ism)"
               },
               {
                 "key": "fil",
                 "ar": "فِعْل",
-                "en": "verb (fiʿl)",
-                "fr": "verbe (fiʿl)"
+                "en": "verb (fiʿl)"
               },
               {
                 "key": "harf",
                 "ar": "حَرْف",
-                "en": "particle (ḥarf)",
-                "fr": "particule (ḥarf)"
+                "en": "particle (ḥarf)"
               }
             ],
             "answer": "fil",
-            "prompt": "What kind of word is the marked word?",
-            "fr": {
-              "prompt": "Quelle sorte de mot est le mot surligné ?"
-            }
+            "prompt": "What kind of word is the marked word?"
           }
         }
       }
@@ -247,16 +204,10 @@
     {
       "type": "exercise",
       "title": "Word by word (2)",
-      "fr": {
-        "title": "Mot à mot (2)"
-      },
       "exercise": {
         "kind": "label",
         "skill": "grammar",
         "prompt": "What role does the marked word play?",
-        "fr": {
-          "prompt": "Quel rôle joue le mot surligné ?"
-        },
         "objectId": "gr:fail-maful",
         "objectIds": [
           "gr:fail-maful"
@@ -265,32 +216,27 @@
           {
             "key": "mubtada",
             "ar": "مُبْتَدَأ",
-            "en": "subject (mubtadaʾ)",
-            "fr": "sujet (mubtadaʾ)"
+            "en": "subject (mubtadaʾ)"
           },
           {
             "key": "khabar",
             "ar": "خَبَر",
-            "en": "predicate (khabar)",
-            "fr": "prédicat (khabar)"
+            "en": "predicate (khabar)"
           },
           {
             "key": "fail",
             "ar": "فَاعِل",
-            "en": "doer (fāʿil)",
-            "fr": "auteur de l'action (fāʿil)"
+            "en": "doer (fāʿil)"
           },
           {
             "key": "mafulbih",
             "ar": "مَفْعُول بِهِ",
-            "en": "object (mafʿūl bih)",
-            "fr": "complément d'objet (mafʿūl bih)"
+            "en": "object (mafʿūl bih)"
           },
           {
             "key": "mudafilayhi",
             "ar": "مُضَاف إِلَيْهِ",
-            "en": "possessor (muḍāf ilayhi)",
-            "fr": "complément du nom (muḍāf ilayhi)"
+            "en": "possessor (muḍāf ilayhi)"
           }
         ],
         "variants": {
@@ -305,32 +251,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "fail"
@@ -346,32 +287,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mafulbih"
@@ -387,32 +323,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "fail"
@@ -423,16 +354,10 @@
     {
       "type": "exercise",
       "title": "Word by word (3)",
-      "fr": {
-        "title": "Mot à mot (3)"
-      },
       "exercise": {
         "kind": "label",
         "skill": "grammar",
         "prompt": "What role does the marked word play?",
-        "fr": {
-          "prompt": "Quel rôle joue le mot surligné ?"
-        },
         "objectId": "gr:fail-maful",
         "objectIds": [
           "gr:fail-maful"
@@ -441,32 +366,27 @@
           {
             "key": "mubtada",
             "ar": "مُبْتَدَأ",
-            "en": "subject (mubtadaʾ)",
-            "fr": "sujet (mubtadaʾ)"
+            "en": "subject (mubtadaʾ)"
           },
           {
             "key": "khabar",
             "ar": "خَبَر",
-            "en": "predicate (khabar)",
-            "fr": "prédicat (khabar)"
+            "en": "predicate (khabar)"
           },
           {
             "key": "fail",
             "ar": "فَاعِل",
-            "en": "doer (fāʿil)",
-            "fr": "auteur de l'action (fāʿil)"
+            "en": "doer (fāʿil)"
           },
           {
             "key": "mafulbih",
             "ar": "مَفْعُول بِهِ",
-            "en": "object (mafʿūl bih)",
-            "fr": "complément d'objet (mafʿūl bih)"
+            "en": "object (mafʿūl bih)"
           },
           {
             "key": "mudafilayhi",
             "ar": "مُضَاف إِلَيْهِ",
-            "en": "possessor (muḍāf ilayhi)",
-            "fr": "complément du nom (muḍāf ilayhi)"
+            "en": "possessor (muḍāf ilayhi)"
           }
         ],
         "variants": {
@@ -481,32 +401,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mafulbih"
@@ -522,32 +437,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mudafilayhi"
@@ -563,32 +473,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mafulbih"
@@ -599,16 +504,10 @@
     {
       "type": "exercise",
       "title": "Word by word (4)",
-      "fr": {
-        "title": "Mot à mot (4)"
-      },
       "exercise": {
         "kind": "label",
         "skill": "grammar",
         "prompt": "What role does the marked word play?",
-        "fr": {
-          "prompt": "Quel rôle joue le mot surligné ?"
-        },
         "objectId": "gr:idafa",
         "objectIds": [
           "gr:idafa"
@@ -617,32 +516,27 @@
           {
             "key": "mubtada",
             "ar": "مُبْتَدَأ",
-            "en": "subject (mubtadaʾ)",
-            "fr": "sujet (mubtadaʾ)"
+            "en": "subject (mubtadaʾ)"
           },
           {
             "key": "khabar",
             "ar": "خَبَر",
-            "en": "predicate (khabar)",
-            "fr": "prédicat (khabar)"
+            "en": "predicate (khabar)"
           },
           {
             "key": "fail",
             "ar": "فَاعِل",
-            "en": "doer (fāʿil)",
-            "fr": "auteur de l'action (fāʿil)"
+            "en": "doer (fāʿil)"
           },
           {
             "key": "mafulbih",
             "ar": "مَفْعُول بِهِ",
-            "en": "object (mafʿūl bih)",
-            "fr": "complément d'objet (mafʿūl bih)"
+            "en": "object (mafʿūl bih)"
           },
           {
             "key": "mudafilayhi",
             "ar": "مُضَاف إِلَيْهِ",
-            "en": "possessor (muḍāf ilayhi)",
-            "fr": "complément du nom (muḍāf ilayhi)"
+            "en": "possessor (muḍāf ilayhi)"
           }
         ],
         "variants": {
@@ -657,32 +551,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mudafilayhi"
@@ -698,32 +587,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mudafilayhi"
@@ -739,32 +623,27 @@
               {
                 "key": "mubtada",
                 "ar": "مُبْتَدَأ",
-                "en": "subject (mubtadaʾ)",
-                "fr": "sujet (mubtadaʾ)"
+                "en": "subject (mubtadaʾ)"
               },
               {
                 "key": "khabar",
                 "ar": "خَبَر",
-                "en": "predicate (khabar)",
-                "fr": "prédicat (khabar)"
+                "en": "predicate (khabar)"
               },
               {
                 "key": "fail",
                 "ar": "فَاعِل",
-                "en": "doer (fāʿil)",
-                "fr": "auteur de l'action (fāʿil)"
+                "en": "doer (fāʿil)"
               },
               {
                 "key": "mafulbih",
                 "ar": "مَفْعُول بِهِ",
-                "en": "object (mafʿūl bih)",
-                "fr": "complément d'objet (mafʿūl bih)"
+                "en": "object (mafʿūl bih)"
               },
               {
                 "key": "mudafilayhi",
                 "ar": "مُضَاف إِلَيْهِ",
-                "en": "possessor (muḍāf ilayhi)",
-                "fr": "complément du nom (muḍāf ilayhi)"
+                "en": "possessor (muḍāf ilayhi)"
               }
             ],
             "answer": "mudafilayhi"
@@ -775,16 +654,10 @@
     {
       "type": "exercise",
       "title": "A chain of possessors",
-      "fr": {
-        "title": "Une chaîne de compléments du nom"
-      },
       "exercise": {
         "kind": "label",
         "skill": "grammar",
         "prompt": "What role does the marked word play?",
-        "fr": {
-          "prompt": "Quel rôle joue le mot surligné ?"
-        },
         "objectId": "gr:idafa",
         "objectIds": [
           "gr:idafa"
@@ -795,32 +668,27 @@
           {
             "key": "mubtada",
             "ar": "مُبْتَدَأ",
-            "en": "subject (mubtadaʾ)",
-            "fr": "sujet (mubtadaʾ)"
+            "en": "subject (mubtadaʾ)"
           },
           {
             "key": "khabar",
             "ar": "خَبَر",
-            "en": "predicate (khabar)",
-            "fr": "prédicat (khabar)"
+            "en": "predicate (khabar)"
           },
           {
             "key": "fail",
             "ar": "فَاعِل",
-            "en": "doer (fāʿil)",
-            "fr": "auteur de l'action (fāʿil)"
+            "en": "doer (fāʿil)"
           },
           {
             "key": "mafulbih",
             "ar": "مَفْعُول بِهِ",
-            "en": "object (mafʿūl bih)",
-            "fr": "complément d'objet (mafʿūl bih)"
+            "en": "object (mafʿūl bih)"
           },
           {
             "key": "mudafilayhi",
             "ar": "مُضَاف إِلَيْهِ",
-            "en": "possessor (muḍāf ilayhi)",
-            "fr": "complément du nom (muḍāf ilayhi)"
+            "en": "possessor (muḍāf ilayhi)"
           }
         ],
         "answer": "mudafilayhi"
@@ -829,9 +697,6 @@
     {
       "type": "exercise",
       "title": "A pronoun on a verb",
-      "fr": {
-        "title": "Un pronom sur un verbe"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -839,9 +704,6 @@
           "txt:role-read-it-yesterday"
         ],
         "prompt": "Choose the answer.",
-        "fr": {
-          "prompt": "Choisissez la réponse."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "قَرَأْتُهُ أَمْسِ",
@@ -861,10 +723,6 @@
               }
             ],
             "explanation": "On a verb, ـهُ, \"it\", is the object: what I read. The doer is ـتُ, \"I\", just before it.",
-            "fr": {
-              "prompt": "Dans قَرَأْتُهُ, qu'est-ce que ـهُ ?",
-              "explanation": "Sur un verbe, ـهُ, « le », est le complément d'objet : ce que j'ai lu. L'auteur est ـتُ, « je », juste avant."
-            },
             "audioText": "قَرَأْتُهُ أَمْسِ",
             "objectIds": [
               "txt:role-read-it-yesterday"
@@ -888,10 +746,6 @@
               }
             ],
             "explanation": "On a verb, ـهُ, \"him\", is an object: He taught him. عَلَّمَ takes a second object too, الْبَيَانَ, \"clear speech\", and its doer is hidden (Qur'an 55:4).",
-            "fr": {
-              "prompt": "Dans عَلَّمَهُ, qu'est-ce que ـهُ ?",
-              "explanation": "Sur un verbe, ـهُ, « lui », est un complément d'objet : Il lui a enseigné. عَلَّمَ prend aussi un second complément, الْبَيَانَ, « l'expression claire », et son auteur est sous-entendu (Coran 55:4)."
-            },
             "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
             "objectIds": [
               "txt:quran-rahman-1-4"
@@ -915,10 +769,6 @@
               }
             ],
             "explanation": "On a verb, ـهُ, \"him\", is an object: He taught him. عَلَّمَ takes a second object too, الْبَيَانَ, \"clear speech\", and its doer is hidden (Qur'an 55:4).",
-            "fr": {
-              "prompt": "Dans عَلَّمَهُ, qu'est-ce que ـهُ ?",
-              "explanation": "Sur un verbe, ـهُ, « lui », est un complément d'objet : Il lui a enseigné. عَلَّمَ prend aussi un second complément, الْبَيَانَ, « l'expression claire », et son auteur est sous-entendu (Coran 55:4)."
-            },
             "audioText": "الرَّحْمٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنْسَانَ ۝ عَلَّمَهُ الْبَيَانَ",
             "objectIds": [
               "txt:quran-rahman-1-4"
@@ -949,19 +799,11 @@
           "correct": false
         }
       ],
-      "explanation": "On a noun, ـهُ, \"his\", is a possessor: هَاتِفُهُ, \"his phone\", is an iḍāfa. The same ـهُ on a verb, as in قَرَأْتُهُ, would be an object.",
-      "fr": {
-        "title": "Un pronom sur un nom",
-        "prompt": "Dans كِتَابُهُ, qu'est-ce que ـهُ ?",
-        "explanation": "Sur un nom, ـهُ, « son », est un complément du nom : كِتَابُهُ, « son livre », est une iḍāfa. Le même ـهُ sur un verbe, comme dans قَرَأْتُهُ, serait un complément d'objet."
-      }
+      "explanation": "On a noun, ـهُ, \"his\", is a possessor: هَاتِفُهُ, \"his phone\", is an iḍāfa. The same ـهُ on a verb, as in قَرَأْتُهُ, would be an object."
     },
     {
       "type": "exercise",
       "title": "Roles around الَّذِي",
-      "fr": {
-        "title": "Les rôles autour de الَّذِي"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -969,9 +811,6 @@
           "txt:link-article-i-read"
         ],
         "prompt": "Choose the answer.",
-        "fr": {
-          "prompt": "Choisissez la réponse."
-        },
         "variants": {
           "general": {
             "arabicPrompt": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
@@ -991,10 +830,6 @@
               }
             ],
             "explanation": "الَّذِي قَرَأْتُهُ أَمْسِ, \"that I read yesterday\", describes الْمَقَالُ; what is said about the article is مُفِيدٌ, \"useful\". Inside the clause, ـهُ points back to the article as the object of قَرَأْتُ.",
-            "fr": {
-              "prompt": "Quel est le prédicat (خَبَر) de الْكِتَابُ ?",
-              "explanation": "الَّذِي قَرَأْتُهُ أَمْسِ, « que j'ai lu hier », décrit الْكِتَابُ ; ce qu'on dit du livre, c'est جَمِيلٌ, « beau ». Dans la relative, ـهُ renvoie au livre comme complément d'objet de قَرَأْتُ."
-            },
             "audioText": "الْمَقَالُ الَّذِي قَرَأْتُهُ أَمْسِ مُفِيدٌ",
             "objectIds": [
               "txt:link-article-i-read"
@@ -1018,10 +853,6 @@
               }
             ],
             "explanation": "On a noun, the pronoun ـهِ, \"His\", is the possessor: عَبْدِهِ, \"His servant\". The object of أَنْزَلَ is الْكِتَابَ, which comes after the phrase عَلَى عَبْدِهِ (Qur'an 18:1).",
-            "fr": {
-              "prompt": "Dans عَبْدِهِ, qu'est-ce que ـهِ ?",
-              "explanation": "Sur un nom, le pronom ـهِ, « Son », est le complément du nom : عَبْدِهِ, « Son serviteur ». Le complément d'objet de أَنْزَلَ est الْكِتَابَ, qui vient après le groupe عَلَى عَبْدِهِ (Coran 18:1)."
-            },
             "audioText": "الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ",
             "objectIds": [
               "txt:quran-kahf-1-relative"
@@ -1045,10 +876,6 @@
               }
             ],
             "explanation": "On a noun, the pronoun ـهِ, \"His\", is the possessor: عَبْدِهِ, \"His servant\". The object of أَنْزَلَ is الْكِتَابَ, which comes after the phrase عَلَى عَبْدِهِ (Qur'an 18:1).",
-            "fr": {
-              "prompt": "Dans عَبْدِهِ, qu'est-ce que ـهِ ?",
-              "explanation": "Sur un nom, le pronom ـهِ, « Son », est le complément du nom : عَبْدِهِ, « Son serviteur ». Le complément d'objet de أَنْزَلَ est الْكِتَابَ, qui vient après le groupe عَلَى عَبْدِهِ (Coran 18:1)."
-            },
             "audioText": "الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ",
             "objectIds": [
               "txt:quran-kahf-1-relative"
@@ -1060,9 +887,6 @@
     {
       "type": "exercise",
       "title": "Ending moves, or never changes?",
-      "fr": {
-        "title": "La terminaison bouge, ou jamais ?"
-      },
       "exercise": {
         "kind": "choice",
         "skill": "grammar",
@@ -1086,19 +910,12 @@
           }
         ],
         "explanation": "الَّذِي stays الَّذِي in every role, so it is مَبْنِيّ. الْمَقَالُ and الطَّبِيبُ are nouns whose ending moves with their role (الْمَقَالَ, الْمَقَالِ): they are مُعْرَب.",
-        "audioText": "الَّذِي، الْمَقَالُ، الطَّبِيبُ",
-        "fr": {
-          "prompt": "Quel mot est مَبْنِيّ : sa terminaison ne change jamais ?",
-          "explanation": "الَّذِي reste الَّذِي dans tous ses rôles : il est donc مَبْنِيّ. الْكِتَابُ et الطَّالِبُ sont des noms dont la terminaison bouge avec leur rôle (الْكِتَابَ, الْكِتَابِ) : ils sont مُعْرَب."
-        }
+        "audioText": "الَّذِي، الْمَقَالُ، الطَّبِيبُ"
       }
     },
     {
       "type": "exercise",
       "title": "Built, or moving?",
-      "fr": {
-        "title": "Bâti, ou mobile ?"
-      },
       "exercise": {
         "kind": "match",
         "skill": "grammar",
@@ -1107,9 +924,6 @@
         ],
         "speakTiles": true,
         "prompt": "Match each word to why its ending moves or never changes.",
-        "fr": {
-          "prompt": "Associez chaque mot à la raison pour laquelle sa terminaison bouge ou ne change jamais."
-        },
         "pairs": [
           {
             "a": "هُوَ",
@@ -1132,9 +946,6 @@
     {
       "type": "quiz",
       "title": "Lesson check",
-      "fr": {
-        "title": "Vérification"
-      },
       "questions": [
         {
           "arabicPrompt": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ",
@@ -1156,10 +967,6 @@
           "explanation": "سَيَّارَةِ is the possessor of بَابُ, جَدِّ of سَيَّارَةِ, and the ending ـي, \"my\", of جَدِّ: a chain of three. بَابُ is the subject, and جَدِيدٌ, \"new\", the predicate.",
           "_objectId": "txt:role-grandfathers-car-door",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Combien de compléments du nom (مُضَاف إِلَيْهِ) a-t-elle ?",
-            "explanation": "بَيْتِ est le complément du nom de بَابُ, جَدِّ celui de بَيْتِ, et la terminaison ـي, « mon », celui de جَدِّ : une chaîne de trois. بَابُ est le sujet, et جَدِيدٌ, « neuve », le prédicat."
-          },
           "audioText": "بَابُ سَيَّارَةِ جَدِّي جَدِيدٌ"
         },
         {
@@ -1182,10 +989,6 @@
           "explanation": "بَابَ is what the man opened, the object, and it is also the first noun of the iḍāfa بَابَ الْمَكْتَبِ, whose possessor is الْمَكْتَبِ.",
           "_objectId": "txt:role-man-opened-office-door",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "بَابَ joue deux rôles ici. Lesquels ?",
-            "explanation": "بَابَ est ce que le garçon a ouvert, le complément d'objet, et c'est aussi le premier nom de l'iḍāfa بَابَ الْبَيْتِ, dont le complément du nom est الْبَيْتِ."
-          },
           "audioText": "فَتَحَ الرَّجُلُ بَابَ الْمَكْتَبِ"
         },
         {
@@ -1208,10 +1011,6 @@
           "explanation": "مَرِيضًا, \"ill\", is what is said about the subject, ـتُ, \"I\": it is خَبَر كَانَ. كَانَ takes no object.",
           "_objectId": "gr:kana-inna-roles",
           "_skill": "grammar",
-          "fr": {
-            "prompt": "Rappel de la leçon précédente : qu'est-ce que مَرِيضًا ?",
-            "explanation": "مَرِيضًا, « malade », est ce qu'on dit du sujet, ـتُ, « je » : c'est خَبَر كَانَ. كَانَ ne prend pas de complément d'objet."
-          },
           "audioText": "كُنْتُ مَرِيضًا"
         }
       ]
@@ -1220,12 +1019,7 @@
       "type": "complete",
       "title": "Every word, a role",
       "message": "Word by word: its kind, then its role; an iḍāfa chain; a pronoun ending's role from where it sits; and words whose ending never changes. Next: the unit test.",
-      "finishLabel": "Finish",
-      "fr": {
-        "title": "Chaque mot, un rôle",
-        "message": "Mot à mot : sa sorte, puis son rôle ; une chaîne d'iḍāfa ; le rôle d'un pronom attaché selon sa place ; et les mots dont la terminaison ne change jamais. Ensuite : le test de l'unité.",
-        "finishLabel": "Terminer"
-      }
+      "finishLabel": "Finish"
     }
   ],
   "objectives": [
