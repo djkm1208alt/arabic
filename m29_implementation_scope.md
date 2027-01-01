@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is in PR #157 (§7.1). M29.1d2, the rest of the script's strings, is built (§7.2): the script writes no interface English of its own.
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is merged via PR #157 (§7.1). M29.1d2, the rest of the script's strings, is merged via PR #158 (§7.2): the script writes no interface English of its own. M29.1e, right to left and longer text, is built (§8.1).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -340,7 +340,7 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - the other checks are clean.
 
 ### 7.1 As built (M29.1d1)
-- **Branch:** `claude/m29-1d1-engine`, from `main` at `48af2a6`.
+- **Branch:** `claude/m29-1d1-engine`, from `main` at `48af2a6`. Merged via PR #157 (`49a3492`, 2026-12-31).
 - **What moved:** 554 interface strings into `content/ui.json`, from 146 to 700. Each is called through `t()`, with `{placeholders}` for what the code fills in, and a plural object where the English already chose between forms ("1 word", "2 words"). They cover:
   - the lesson engine: every step renderer, the step frame, answer feedback, tracing and stroke order, the generated lessons' steps, the exercise renderers and generators, the grammatical roles and cases, and the audio and recording controls (their labels only: `buildAudioControl()` and `playArabicAudio()` behave exactly as before);
   - the eleven hand-written catalog lessons (§6.7), 296 keys named `cat.<lesson>.<field>.<n>`. One lesson's identical English in one field shares a key, and "Quick check", "Short check" and "Finish" use the engine's;
@@ -371,7 +371,7 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - `npm run qa` is 321 / 321, with the new check.
 
 ### 7.2 As built (M29.1d2)
-- **Branch:** `claude/m29-1d2-rest`, from `claude/m29-1d1-engine` at `2c80f64` (PR #157), so its PR follows #157.
+- **Branch:** `claude/m29-1d2-rest`, from `claude/m29-1d1-engine` at `2c80f64` (PR #157), so its PR followed #157. Merged via PR #158 (`1d18c86`, 2026-12-31), after #157, with its base moved to `main`.
 - **What moved:** 333 more interface strings into `content/ui.json`, from 700 to 1,033. With them the script writes no interface English of its own, and the allowlist is empty. They cover:
   - Settings and onboarding;
   - the account and sync panel: the Account group, the sign-in and create-account dialog, every sign-in error, the sync status, what hasn't synced, the sign-out warning and the deletion dialog;
@@ -427,6 +427,56 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - the a11y audit passes in `xx` and `xx-rtl`;
   - English rendering and the English a11y audit are unchanged.
   - The CSS changes move nothing in English, which is left to right, so the rendered-text diff and the existing layout checks stay as they are.
+
+### 8.1 As built (M29.1e)
+- **Branch:** `claude/m29-1e-rtl`, from `main` at `1d18c86`.
+- **Direction:**
+  - **`<html>`:** a second script in `<head>` runs as soon as the language file has loaded. It puts the language's code in `lang` and its `dir` in `dir`, before the body is parsed, so a right-to-left language never paints left to right first. English changes nothing: `<html lang="en">`, no `dir`.
+  - **The script:** it keeps the direction in `uiDir`.
+  - **Arabic being taught** keeps its own `dir="rtl"`.
+  - **The role-pattern legend** followed English (`lang="en" dir="ltr"`). It now takes the learner's language.
+- **CSS:** of the 17 lines that named a side, 10 now use start and end (`margin-inline-start`, `inset-inline-end`, `text-align: start`). Flex rows turn round by themselves, and the progress fills grow from the start side. Seven lines stay physical:
+  - **Three Arabic blocks** are right-aligned in every language: the listening transcript, the order tiles and the reading lines.
+  - **Four Arabic and transliteration lines** sit at the page's start side while keeping their own direction: the brand and its tagline, the reading lines' transliteration, and Search's Arabic. A short `html[dir="rtl"]` block at the end of the stylesheet aligns them right.
+  - **Also in that block:** the labels inside the right-to-left forms table read right to left, the fills' gradient turns round, and the card slides in from the other side.
+- **Arrows** (a change from §8's `sym.*` keys):
+  - **The rule:** arrows stay in the strings as the English writes them. In a right-to-left interface, `t()` and the content overlay turn them round (`mirrorArrows()`): "Next →" becomes "Next ←", and "letters → syllables" points the way the line reads.
+  - **What stays:** a "←" between two Arabic words is Arabic's own order (M14.2's runs), so it stays. A value filled into a placeholder is never turned twice.
+  - **Why the change:** no string changes, English stays byte-identical, and neither the translator nor the reviewer has an arrow to get right.
+  - **The one arrow the script wrote** itself, on Search's lesson links, is now `search.lessonLink` (1,034 strings).
+  - **The keyboard:** "next card" is the arrow the line reads toward, ← in a right-to-left interface.
+  - **The translation check:** `i18n-check` checks that a translation keeps the English's arrows, as many of each. A turned or dropped arrow fails, and lint fixtures cover both.
+- **Latin inside a right-to-left interface:**
+  - **The mirror of M14.2:** each Latin run (a transliteration, a level code, an English word) is wrapped in `<span class="latin-run" dir="ltr">`.
+  - **Where:** `isolateArabicRuns()` does it, wherever it is called, when the interface is right to left. It shares its walker with the Arabic isolation (`wrapTextRuns()`).
+  - **Grouping:** the pieces of each text node go inside one `span.run-group`. In a flex container each piece would otherwise be an item of its own, in a row that can't wrap; that was found on the unit headings and the Vocabulary mode buttons.
+  - **Protected from styling:** a guard keeps the run spans inline, whatever a `.x span` rule says.
+  - **M14.2's skip list** had `[dir="rtl"]`, which `<html dir="rtl">` itself matched, so Arabic isolation would have stopped. It is now `[dir="rtl"]:not(html)`.
+- **Longer text and the mirror image, at 375 px:**
+  - **`tools/i18n-layout.js`** renders the rendered-text session at 375 px in `xx` and `xx-rtl`, through a new `layout` dump. At each of its screens and lesson steps it lists the page wider than the window, text that runs out of its block, and controls that overlap or leave the window.
+  - **The mirror image:** `xx-rtl` has `xx`'s strings, so every box whose parent follows the page's direction must sit where `xx`'s sits, mirrored across the window. Arabic, transliteration and the text inside a line keep their own direction, so they aren't compared.
+  - **Skipped:** a box outside the window, far along a horizontal scroller, isn't compared; the sub-pixel widths of the boxes before it add up.
+  - **The result:** every one of the 8,776 screens and steps (4,388 in each language) fits, and 166,454 boxes sit at their mirror positions.
+  - **A negative run** (a physical `margin-left` put on `.view-sub`) failed on the seven screens that show it.
+- **Found and fixed:**
+  - **The lesson's track picker** was a label and a `<select>` in a row that couldn't wrap. In `xx` it made every lesson step 23 px wider than the window, and it now wraps.
+  - **The roadmap list's** `.roadmap-grid span { display: flex }` also caught the run spans, and pushed the page 374 px wide in `xx-rtl`. It is now `.roadmap-grid > span`.
+  - **The run splitting** in flex containers is the grouping above.
+- **The a11y audit** takes `--lang <code>` (`xx` or `xx-rtl`). It writes the pseudo-language files first, and fails if the app didn't start in that language.
+- **QA:**
+  - **A direction check:** `<html>`, arrows (inside Arabic, in a filled-in value, in a sequence), Latin isolation, the next-card key and the forms table's labels, in English, `xx` and `xx-rtl`. English is untouched.
+  - **A layout check:** `tools/i18n-layout.js` over the whole session.
+- **Acceptance (§8):** every screen in `xx-rtl` is mirrored, with nothing overlapping or out of its box at 375 px; the a11y audit passes in `xx` and `xx-rtl`; English rendering and the English a11y audit are unchanged.
+- **Found by QA:** M29.1b's pseudo-language check read a marked element's own text, which in `xx-rtl` is now inside run spans. It counts them as text, as `applyUiStrings()` does.
+- **`index.html`:** 3,867,828 bytes after d2, 3,873,699 after e.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `i18n-check --pseudo`: 1,034 of 1,034 interface strings in `xx` and `xx-rtl`;
+  - `node tools/i18n-layout.js`: clean, as above;
+  - `node tools/a11y-audit.js` is clean in English, and with `--lang xx` and `--lang xx-rtl`;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `rendered-text-diff` is byte-identical to `origin/main` (520 dumps, 4,362 lesson steps);
+  - `npm run qa`: 322 of 324 in the full run. The two that failed (M29.1b's reader above, and far-off scroller boxes in the new layout check) pass after fixes to the test tools alone, rerun with `--grep M29.1` (9 / 9). `index.html` didn't change between the runs.
 
 ## 9. M29.1f — the language choice
 

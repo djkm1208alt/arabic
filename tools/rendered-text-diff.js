@@ -47,8 +47,8 @@ const NAV_VIEWS = ["home", "learn", "alphabet", "vocabulary", "practice", "progr
 const TRACKS = ["general", "quranic", "both"];
 const SEED_PROFILE = { onboarded: true, emphasis: "both", mastered: [1, 2, 3], lessonsCompleted: [], streak: 3, lastStudied: "Fri Dec 11 2026", quizBest: 70, dailyGoal: 15, dailyProgress: { date: "Fri Dec 11 2026", count: 4 } };
 
-async function newPage(browser, errors, mode) {
-    const context = await browser.newContext({ timezoneId: "Asia/Riyadh", viewport: { width: 1280, height: 900 } });
+async function newPage(browser, errors, mode, width) {
+    const context = await browser.newContext({ timezoneId: "Asia/Riyadh", viewport: { width: width || 1280, height: 900 } });
     await context.addInitScript((mode) => {
         let a = 22;
         Math.random = function () {   // mulberry32
@@ -106,7 +106,83 @@ async function newPage(browser, errors, mode) {
             for (const ch of shown) { if (ch === "⟦") { if (!depth) wrapped++; depth++; } else if (ch === "⟧") depth = Math.max(0, depth - 1); }
             return runs(shown).join("\n") + "\n[wrapped] " + wrapped + "\n[attributes]\n" + attrs.join("\n");
         };
+        /* M29.1e — what doesn't fit in `root` at this width: the page wider
+           than the window, text that runs out of the block it belongs to,
+           and controls that overlap or leave the window. Each text node is
+           measured against its nearest block, so a spill is listed once.
+           Anything inside a horizontal scroller is meant to scroll, and is
+           left out. One problem per line; "" when everything fits. */
+        window.__layout = (root) => {
+            root = root || document.body;
+            root.querySelectorAll("details").forEach(d => { d.open = true; });
+            const W = document.documentElement.clientWidth, out = [];
+            const overflow = document.documentElement.scrollWidth - W;
+            const name = el => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + [...el.classList].filter(c => !/^(ar|latin)-run$|^run-group$/.test(c)).map(c => "." + c).join("");
+            const scrolls = el => { for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll") return true; } return false; };
+            const shown = el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !el.closest("svg, [aria-hidden=true]");
+            if (overflow > 1) {
+                // the outermost boxes past the window's edges, wherever they are on the page
+                const past = el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.right > W + 1 || b.left < -1); };
+                const culprits = [...document.body.querySelectorAll("*")].filter(el => past(el) && !past(el.parentElement) && !scrolls(el.parentElement) && el.checkVisibility()).slice(0, 3)
+                    .map(el => { const b = el.getBoundingClientRect(); return `${name(el)} ${Math.round(b.left)}..${Math.round(b.right)}`; });
+                out.push(`the page is ${overflow}px wider than the window: ${culprits.join(", ")}`);
+            }
+            const blockOf = el => { while (el && el !== document.body && /^(inline|contents)$/.test(getComputedStyle(el).display)) el = el.parentElement; return el; };
+            const spans = new Map();
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                if (!n.nodeValue.trim() || !n.parentElement || !shown(n.parentElement)) continue;
+                const block = blockOf(n.parentElement);
+                if (!block || scrolls(block)) continue;
+                const r = document.createRange(); r.selectNodeContents(n);
+                const g = r.getBoundingClientRect();
+                if (!g.width) continue;
+                const s = spans.get(block) || { left: Infinity, right: -Infinity };
+                s.left = Math.min(s.left, g.left); s.right = Math.max(s.right, g.right);
+                spans.set(block, s);
+            }
+            for (const [block, s] of spans) {
+                const b = block.getBoundingClientRect();
+                if (b.width <= 2) continue;   // .sr-only: visually hidden by design
+                if (s.left < b.left - 1.5 || s.right > b.right + 1.5)
+                    out.push(`text runs out of ${name(block)}: text ${Math.round(s.left)}..${Math.round(s.right)}, box ${Math.round(b.left)}..${Math.round(b.right)} "${block.innerText.replace(/\s+/g, " ").trim().slice(0, 48)}"`);
+            }
+            const ctrls = [...root.querySelectorAll("button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button]")]
+                .filter(el => shown(el) && el.getBoundingClientRect().width && !scrolls(el));
+            const label = el => `${name(el)} "${(el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 28)}"`;
+            ctrls.forEach((el, i) => {
+                const a = el.getBoundingClientRect();
+                if (a.left < -1 || a.right > W + 1) out.push(`${label(el)} leaves the window: ${Math.round(a.left)}..${Math.round(a.right)} of 0..${W}`);
+                for (const other of ctrls.slice(i + 1)) {
+                    if (el.contains(other) || other.contains(el)) continue;
+                    const c = other.getBoundingClientRect();
+                    const h = Math.min(a.right, c.right) - Math.max(a.left, c.left), v = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
+                    if (h > 2 && v > 2) out.push(`${label(el)} and ${label(other)} overlap by ${Math.round(h)}x${Math.round(v)}px`);
+                }
+            });
+            // Each box whose parent follows the page's direction, for
+            // tools/i18n-layout.js to check that xx-rtl is xx's mirror image.
+            // Below an element with its own direction (Arabic, a
+            // transliteration, the forms table) nothing turns round, and an
+            // inline box is placed by its line's text, so neither is listed.
+            const boxes = [];
+            const RUN = /(^|\s)(ar-run|latin-run|run-group)(\s|$)/;
+            const pageDir = document.documentElement.dir || "ltr";
+            (function walk(el, key) {
+                if (getComputedStyle(el).direction !== pageDir) return;
+                [...el.children].filter(c => !RUN.test(c.className)).forEach((c, i) => {
+                    if (c.closest("svg") || !c.checkVisibility({ visibilityProperty: true })) return;
+                    const k = key + "/" + i, cs = getComputedStyle(c), b = c.getBoundingClientRect();
+                    if (!/^(inline|contents)$/.test(cs.display) && b.width > 0 && cs.position !== "fixed")
+                        boxes.push([k, Math.round(b.left * 10) / 10, Math.round(b.right * 10) / 10, name(c)]);
+                    walk(c, k);
+                });
+            })(root, "");
+            return out.concat("[boxes] " + W + " " + JSON.stringify(boxes)).join("\n");
+        };
         if (mode === "unwrapped") window.__dump = window.__unwrapped;
+        if (mode === "layout") window.__dump = window.__layout;
     }, mode || null);
     const page = await context.newPage();
     if (errors) {
@@ -130,19 +206,19 @@ async function boot(page, file, seed, langQA) {
 }
 
 async function runSession(browser, file, opts) {
-    const langQA = opts && opts.langQA, errors = opts && opts.errors, mode = opts && opts.dump;
+    const langQA = opts && opts.langQA, errors = opts && opts.errors, mode = opts && opts.dump, width = opts && opts.width;
     const entries = [];
     const add = (label, text) => entries.push([label, text]);
 
     // A fresh profile: the first-run onboarding.
     {
-        const { context, page } = await newPage(browser, errors, mode);
+        const { context, page } = await newPage(browser, errors, mode, width);
         await boot(page, file, null, langQA);
         add("onboarding (fresh profile)", await page.evaluate(() => __dump(document.body) + "\n[title] " + document.title));
         await context.close();
     }
 
-    const { context, page } = await newPage(browser, errors, mode);
+    const { context, page } = await newPage(browser, errors, mode, width);
     await boot(page, file, SEED_PROFILE, langQA);
     for (const v of NAV_VIEWS) add(`view ${v}`, await page.evaluate((v) => { setView(v); return __dump(document.body) + "\n[title] " + document.title; }, v));
     add("settings", await page.evaluate(() => {

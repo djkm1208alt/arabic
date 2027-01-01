@@ -43,6 +43,11 @@
          Runs the full audit and exits 1 if any check fails, 0 otherwise.
          Prints a summary; full detail is written to
          content/m14.1-a11y-review.md by the caller (see that file's header).
+     node tools/a11y-audit.js --lang xx-rtl
+         M29.1e: the same audit in another language, today the QA
+         pseudo-languages xx (longer text) and xx-rtl (longer, right to
+         left), which localStorage["learnArabic_langQA"] turns on. Their
+         files are written first (build-content.js --pseudo).
    ============================================================================= */
 
 "use strict";
@@ -53,6 +58,9 @@ const { chromium } = require("playwright");
 const { pinFlashcard } = require("./qa-harness.js");
 
 const ROOT = path.resolve(__dirname, "..");
+// M29.1e — --lang <code>: the language the app is audited in (English by default).
+const LANG = (() => { const i = process.argv.indexOf("--lang"); return i !== -1 ? process.argv[i + 1] : "en"; })();
+if (LANG !== "en" && !["xx", "xx-rtl"].includes(LANG)) { console.error(`a11y-audit: --lang takes xx or xx-rtl (the QA pseudo-languages), not "${LANG}"`); process.exit(2); }
 const APP_URL = "file://" + path.join(ROOT, "index.html");
 // The page the seed is written from: every file:// page shares the app's
 // storage origin, and manifest.json loads with no scripts.
@@ -265,6 +273,7 @@ function auditInPage({ MIN_TARGET_PX, MIN_CONTRAST_NORMAL, MIN_CONTRAST_LARGE, L
 }
 
 async function main() {
+    if (LANG !== "en") require("child_process").execFileSync(process.execPath, [path.join(__dirname, "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
     const browser = await chromium.launch({ executablePath: chromium.executablePath() });
     const context = await browser.newContext();
     // M22.3 / D6 — opening the account UI must never reach Supabase.
@@ -279,7 +288,10 @@ async function main() {
     // seeds the same way). Each load below starts from the profile the app
     // saved, which keeps `onboarded: true`.
     await page.goto(SEED_URL, { waitUntil: "load" });
-    await page.evaluate(() => localStorage.setItem("learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })));
+    await page.evaluate((lang) => {
+        localStorage.setItem("learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" }));
+        if (lang !== "en") localStorage.setItem("learnArabic_langQA", lang);
+    }, LANG);
 
     const findings = { touchTargets: [], contrast: [] };
     let checkedTargets = 0, checkedText = 0;
@@ -289,6 +301,8 @@ async function main() {
             await page.setViewportSize({ width, height: 900 });
             await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
             await page.waitForSelector("#view-home:not([hidden])", { timeout: 5000 });
+            if (LANG !== "en" && await page.evaluate(() => document.documentElement.lang) !== LANG)
+                throw new Error(`the app did not start in ${LANG} (${theme} @ ${width}px)`);
             // Onboarding over a view would block the clicks below and colour what
             // gets measured, so every load must come up as the seeded returning learner.
             const onboarding = await page.evaluate(() => progress.onboarded !== true || !!document.getElementById("emphasisModal"));
@@ -353,6 +367,7 @@ async function main() {
 
     await browser.close();
 
+    if (LANG !== "en") console.log(`Language: ${LANG} (M29.1e).`);
     console.log(`Checked ${checkedTargets} interactive-control renders and ${checkedText} text-node renders across ${THEMES.length} themes x ${BREAKPOINTS.length} breakpoints x (${NAV_VIEWS.length} views + ${DIALOG_SURFACES.length} account surfaces + ${SEARCH_SURFACES.length} search surfaces + ${LESSON_SURFACES.length} lesson surfaces).`);
     if (supabaseRequests.length) {
         console.log(`Supabase requests while signed out (D6): ${supabaseRequests.length} — ${supabaseRequests.join(", ")}`);

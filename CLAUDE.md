@@ -37,6 +37,13 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   (`m29_implementation_scope.md` §5, §7). Transliteration a renderer
   writes is marked `data-i18n-skip`. M29.1 PRs also run
   `node tools/rendered-text-diff.js`, which must be byte-identical.
+- **The layout works right to left** (M29.1e). CSS uses start and end
+  (`margin-inline-start`, `text-align: start`), never left or right, except
+  for Arabic and transliteration, which keep their own direction. Arrows
+  are written as the English has them, and a right-to-left interface turns
+  them round. `node tools/i18n-layout.js` checks every screen at 375 px in
+  `xx` and `xx-rtl`, with `xx-rtl` the mirror image of `xx`. `npm run qa`
+  runs it (`m29_implementation_scope.md` §8.1).
 - **Content's English stays in `content/*.json`** (M29.1c). Another
   language's translations go in `content/i18n/<code>/` (`tm.json`,
   `glossary.json`, `ui.json`); `content:check` fails on a live language's

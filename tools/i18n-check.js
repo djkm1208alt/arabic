@@ -10,10 +10,12 @@
        translation (tm.json), and no entry is stale; every interface string
        (content/ui.json) is in the language's ui.json;
      - placeholders: every {name} survives, and nothing is added;
+     - arrows: "→" and "←" as the English has them (M29.1e: a right-to-left
+       interface turns them round itself);
      - Arabic: every Arabic run inside a string is exactly the source's;
      - glossary: each fixed term (glossary.json) is rendered as it says.
-   Overflow at 375 px, direction and the a11y audit in the language run in
-   a browser (M29.1e). A verse meaning is checked against its named edition,
+   Overflow at 375 px and direction run in a browser: tools/i18n-layout.js
+   (M29.1e), and the a11y audit with --lang <code>. A verse meaning is checked against its named edition,
    through quran.ai, in the batch's AI-check pass (scope §4.10).
 
    The English is read from index.html's generated block, which

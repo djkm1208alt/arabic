@@ -318,6 +318,9 @@ ok(tr("السَّلَامُ عَلَيْكُمْ means peace", "السلام ع�
 ok(tr("It means peace", "Cela veut dire سلام").some(p => /Arabic the English doesn't/.test(p)), "[i18n] Arabic added in the translation is an error");
 ok(tr("This is an iḍāfa.", "C'est une annexion.").some(p => /glossary/.test(p)), "[i18n] a glossary term rendered another way is an error");
 ok(tr("السَّلَامُ عَلَيْكُمْ, an iḍāfa? {n}", "{n} : السَّلَامُ عَلَيْكُمْ, une iḍāfa ?").length === 0, "[i18n] a translation that keeps all three is clean");
+ok(tr("Next →", "التالي ←").some(p => /arrows/.test(p)), "[i18n] an arrow turned round by the translator is an error (M29.1e: the app turns it)");
+ok(tr("letters → syllables → words", "lettres → syllabes").some(p => /arrows/.test(p)), "[i18n] a dropped arrow is an error");
+ok(tr("← Back", "Retour ←").length === 0, "[i18n] an arrow the word order moves is clean");
 const entry = (en, t) => ({ en, tr: t, batch: "fx-1", flags: [] });
 ok(CI.validateTm([entry("house", "maison"), { en: "house", tr: "logis", batch: "fx-1", flags: [] }], "fx").some(e => /same English/.test(e)), "[i18n] two entries for one English string are an error");
 ok(CI.validateTm([{ en: "house", tr: "", batch: "fx-1", flags: [], note: "x" }], "fx").length === 2, "[i18n] an empty translation and an unknown field are errors");
@@ -329,6 +332,8 @@ ok(live.errors.some(e => /is live, and "Which one is/.test(e)) && live.errors.so
 const draft = CI.checkLanguage(fxLang("draft"), fxFiles, fxSource, { "nav.home": "Home", "nav.learn": "Learn" });
 ok(draft.errors.length === 0 && draft.report.content.missing.length === 1 && draft.report.content.stale.length === 1 && draft.report.ui.missing.join() === "nav.learn",
     "[i18n] the same language as a draft passes, and reports what is missing and stale");
+const uiArrow = CI.checkLanguage(fxLang("draft"), { tm: [], glossary: [], ui: { "lesson.next": "Suivant ←" }, errors: [] }, fxSource, { "lesson.next": "Next →" });
+ok(uiArrow.errors.some(e => /"lesson.next".*arrows/.test(e)), "[i18n] an interface string with its arrow turned round is an error");
 const packed = CI.packContent(fxFiles, fxSource);
 ok(Object.keys(packed).length === 3 && packed[CI.i18nKey("house")] === "maison", "[i18n] the language file carries only current entries, by key");
 

@@ -4738,9 +4738,12 @@ async function main() {
     // check what the page does with it.
     const markedStrings = () => {
         const norm = s => String(s).replace(/\s+/g, " ").trim();
-        // isolateArabicRuns() wraps Arabic in span.ar-run: that is still the text
-        const inRun = n => n.nodeType === 3 || (n.nodeType === 1 && n.classList.contains("ar-run"));
-        const run = el => [...el.children].some(c => !c.classList.contains("ar-run"))
+        // isolateArabicRuns() wraps Arabic in span.ar-run, and in a right-to-left
+        // interface Latin in span.latin-run inside a span.run-group (M29.1e):
+        // that is still the text
+        const isRun = n => n.nodeType === 1 && /(^|\s)(ar-run|latin-run|run-group)(\s|$)/.test(n.className);
+        const inRun = n => n.nodeType === 3 || isRun(n);
+        const run = el => [...el.children].some(c => !isRun(c))
             ? norm([...el.childNodes].filter(inRun).map(n => n.textContent).join(""))
             : norm(el.textContent);
         const out = [];
@@ -4982,6 +4985,73 @@ async function main() {
         assert(g.nRight === 1 && g.marked, `the quiz marked ${g.nRight} right option(s); shown after a wrong answer: ${g.marked}`);
         assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "xx");
         await context.close();
+    });
+
+    await check("M29.1e: a right-to-left interface: <html> takes the language's code and direction; arrows turn round (not inside Arabic, not in a filled-in value); Latin runs are isolated; \"next card\" is the arrow the line reads toward; labels in the forms table read right to left. English is untouched", async () => {
+        const probe = () => {
+            const div = document.createElement("div");
+            div.textContent = "⟦kitāb (n.)⟧ — كِتَاب";
+            document.body.appendChild(div);
+            isolateArabicRuns(div);
+            const latin = [...div.querySelectorAll(".latin-run")].map(s => s.textContent + "/" + s.dir);
+            const groups = div.querySelectorAll(".run-group").length, ar = div.querySelectorAll(".ar-run").length, text = div.textContent;
+            div.remove();
+            setView("vocabulary"); setMode("flash");
+            const at = currentCard;
+            document.dispatchEvent(new KeyboardEvent("keydown", { code: "ArrowLeft", bubbles: true }));
+            const afterLeft = currentCard;
+            document.dispatchEvent(new KeyboardEvent("keydown", { code: "ArrowRight", bubbles: true }));
+            const afterRight = currentCard;
+            setView("alphabet");
+            openLetterModal(arabicAlphabet[1].id);
+            const th = document.querySelector("#letterModalDialog .forms-table th");
+            const thDir = th ? getComputedStyle(th).direction : null;
+            closeLetterModal();
+            return {
+                lang: document.documentElement.lang, dir: document.documentElement.getAttribute("dir"), uiDir,
+                next: t("lesson.next"), back: t("lesson.back"), link: t("search.lessonLink", { prefix: "", title: "x →" }),
+                inArabic: mirrorArrows("كَتَبَ ← يَكْتُبُ"), between: mirrorArrows("(كَتَبَ → كُتِبَ)"), seq: mirrorArrows("letters → syllables → words"),
+                latin, groups, ar, text, moved: [at, afterLeft, afterRight], thDir,
+            };
+        };
+        const runIn = async (code) => {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+            const seed = [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })]];
+            if (code) seed.push(["learnArabic_langQA", code]);
+            await seedThenGoto(page, seed);
+            await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+            const r = await page.evaluate(probe);
+            assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, code || "English");
+            await context.close();
+            return r;
+        };
+        require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
+        const en = await runIn(null), rtl = await runIn("xx-rtl"), ltr = await runIn("xx");
+        // English: nothing changes.
+        assert(en.lang === "en" && en.dir === null && en.uiDir === "ltr", `English: <html lang="${en.lang}" dir="${en.dir}">`);
+        assert(en.next === "Next →" && en.back === "← Back" && en.link === "x → →", `English arrows changed: ${en.next} | ${en.back} | ${en.link}`);
+        assert(en.latin.length === 0 && en.groups === 0 && en.ar === 1, `English: Latin runs were isolated (${en.latin.join(", ")}), or the Arabic wasn't (${en.ar})`);
+        assert(en.moved[1] === en.moved[0] && en.moved[2] !== en.moved[1], `English: ArrowLeft/ArrowRight moved the card ${en.moved.join(" → ")}`);
+        assert(en.thDir === "ltr", `English: the forms table's labels read ${en.thDir}`);
+        // xx (left to right): the language's code, no turning.
+        assert(ltr.lang === "xx" && ltr.dir === "ltr" && ltr.latin.length === 0, `xx: <html lang="${ltr.lang}" dir="${ltr.dir}">, ${ltr.latin.length} Latin runs isolated`);
+        assert(/→⟧$/.test(ltr.next) && /^⟦←/.test(ltr.back), `xx: the arrows turned: ${ltr.next} | ${ltr.back}`);
+        // xx-rtl: right to left.
+        assert(rtl.lang === "xx-rtl" && rtl.dir === "rtl" && rtl.uiDir === "rtl", `xx-rtl: <html lang="${rtl.lang}" dir="${rtl.dir}">`);
+        assert(/←⟧$/.test(rtl.next) && /^⟦→/.test(rtl.back) && !/←/.test(rtl.back), `xx-rtl: the arrows didn't turn: ${rtl.next} | ${rtl.back}`);
+        assert(rtl.link === "⟦x → ←⟧", `xx-rtl: a filled-in value was turned, or the string's own arrow wasn't: ${rtl.link}`);
+        assert(rtl.inArabic === "كَتَبَ ← يَكْتُبُ" && rtl.between === "(كَتَبَ ← كُتِبَ)" && rtl.seq === "letters ← syllables ← words",
+            `mirrorArrows: ${rtl.inArabic} | ${rtl.between} | ${rtl.seq}`);
+        assert(rtl.latin.join(", ") === "kitāb/ltr, n/ltr" && rtl.groups === 1 && rtl.ar === 1 && rtl.text === "⟦kitāb (n.)⟧ — كِتَاب",
+            `xx-rtl: isolation gave ${rtl.latin.join(", ")}, ${rtl.groups} group(s), ${rtl.ar} Arabic run(s), text ${rtl.text}`);
+        assert(rtl.moved[1] !== rtl.moved[0] && rtl.moved[2] === rtl.moved[1], `xx-rtl: ArrowLeft/ArrowRight moved the card ${rtl.moved.join(" → ")}`);
+        assert(rtl.thDir === "rtl", `xx-rtl: the forms table's labels read ${rtl.thDir}`);
+    });
+
+    await check("M29.1e: at 375 px, xx and xx-rtl fit on every screen (no page wider than the window, no text out of its block, no control overlapping another or leaving the window), and xx-rtl is xx's mirror image: tools/i18n-layout.js over the rendered-text session", async () => {
+        const found = await require("./i18n-layout.js").layoutProblems(browser, ["xx", "xx-rtl"], 375);
+        assert(found.count.screens > 1000 && found.count.boxes > 100000, `the session measured only ${found.count.screens} screens and compared ${found.count.boxes} boxes`);
+        assert(found.length === 0, `${found.length} problem(s):\n${found.slice(0, 15).map(f => `${f.lang} — ${f.label}: ${f.problem}`).join("\n")}`);
     });
 
     await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {
