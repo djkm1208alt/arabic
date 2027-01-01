@@ -1,0 +1,44 @@
+# CI: the full QA battery (tools/qa-harness.js, every check) on every push
+# and pull request. The app itself (index.html) has no build step and no
+# runtime dependencies; this is the repo's dev-time tooling only: Node and
+# Playwright's Chromium, as in CLAUDE.md's "Dev workflow".
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch (or PR) cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: QA battery (npm run qa)
+    runs-on: ubuntu-24.04
+    # The battery takes about 25 minutes on a developer machine.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # The repo pins no Node version; the tools are developed on Node 22.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the dev-time tooling (Playwright, from package-lock.json)
+        run: npm ci
+
+      - name: Install Playwright's Chromium and its system libraries and fonts
+        run: npx playwright install --with-deps chromium
+
+      - name: content/*.json and index.html in sync (npm run content:check)
+        run: npm run content:check
+
+      - name: QA battery, every check (npm run qa)
+        run: npm run qa
