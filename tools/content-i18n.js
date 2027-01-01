@@ -180,14 +180,23 @@ function unlistedFields(content) {
 const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g;
 const arabicRuns = s => String(s).match(AR_RUN) || [];
 const arabicWords = s => arabicRuns(s).join(" ").split(/\s+/).filter(Boolean).sort();
+/* M29.1e — a translation writes the English's arrows as the English does,
+   "→" and "←" as many times each, wherever its word order puts them: in a
+   right-to-left interface the app turns them round itself. */
+const arrowsOf = s => (String(s).match(/[→←]/g) || []).sort().join("");
+const arrowProblem = (en, tr) => arrowsOf(en) === arrowsOf(tr) ? null
+    : `the arrows "${arrowsOf(en)}" became "${arrowsOf(tr)}": write them as the English does (a right-to-left interface turns them round)`;
 
 /* The checks on one translation that need no browser (scope §4.8 step 2):
-   every {placeholder} kept and none added; every Arabic run exactly the
-   source's; every glossary term rendered as the glossary says. */
+   every {placeholder} kept and none added; the English's arrows kept; every
+   Arabic run exactly the source's; every glossary term rendered as the
+   glossary says. */
 function checkTranslation(en, tr, glossary) {
     const problems = [];
     const pe = placeholders(en).join(","), pt = placeholders(tr).join(",");
     if (pe !== pt) problems.push(`placeholders {${pe}} became {${pt}}`);
+    const ap = arrowProblem(en, tr);
+    if (ap) problems.push(ap);
     for (const run of arabicRuns(en)) if (tr.indexOf(run) === -1) problems.push(`the Arabic "${run}" isn't kept exactly`);
     if (arabicWords(en).join(" ") !== arabicWords(tr).join(" ")) problems.push("the translation has Arabic the English doesn't");
     for (const g of glossary || []) {
@@ -265,6 +274,7 @@ function checkLanguage(lang, files, source, uiSource) {
         const src = forms(uiSource[k]), tr = forms(files.ui[k]);
         const want = placeholders(src.other).join(",");
         for (const [c, s] of Object.entries(tr)) if (placeholders(s).join(",") !== want) errors.push(`${lang.code}: ui "${k}" (${c}) has placeholders {${placeholders(s).join(",")}}, the English {${want}}`);
+        for (const [c, s] of Object.entries(tr)) { const ap = arrowProblem(src[c] !== undefined ? src[c] : src.other, s); if (ap) errors.push(`${lang.code}: ui "${k}" (${c}): ${ap}`); }
     }
     report.content = { strings: source.map.size, translated: source.map.size - missing.length, missing, stale };
     report.ui = { strings: Object.keys(uiSource).length, missing: uiMissing };

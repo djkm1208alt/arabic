@@ -24,6 +24,17 @@
     document.write('<script src="lang/' + code + '.js"><\/script>');
 })();
 </script>
+<script>
+/* M29.1e — the language's code and direction go on <html> as soon as its
+   file has loaded, before the body is parsed, so a right-to-left language
+   never paints left to right first. English changes nothing. */
+(function () {
+    var code = window.LANG_REQUEST, pack = code && window.LANG_PACKS ? window.LANG_PACKS[code] : null;
+    if (!pack) return;
+    document.documentElement.lang = code;
+    document.documentElement.dir = pack.dir === "rtl" ? "rtl" : "ltr";
+})();
+</script>
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -324,7 +335,7 @@
     .card::before {
         content: "";
         position: absolute;
-        top: -60px; right: -60px;
+        top: -60px; inset-inline-end: -60px;
         width: 160px; height: 160px;
         border-radius: 50%;
         background: var(--accent-soft);
@@ -439,7 +450,7 @@
         border-top: 1px dashed var(--panel-border);
         font-size: 13px;
         color: var(--ink-soft);
-        text-align: left;
+        text-align: start;
     }
     .note b { color: var(--gold); }
 
@@ -588,7 +599,7 @@
         font-size: 13.5px;
         color: var(--ink-soft);
     }
-    .roadmap-grid span { display: flex; align-items: center; gap: 8px; }
+    .roadmap-grid > span { display: flex; align-items: center; gap: 8px; }
     .roadmap-grid .done { color: var(--accent); font-weight: 600; }
     .roadmap-grid .dot { font-size: 9px; }
 
@@ -757,7 +768,7 @@
         min-height: 44px;
         font: inherit;
         color: var(--ink);
-        text-align: left;
+        text-align: start;
         cursor: pointer;
         transition: border-color 0.15s ease, transform 0.15s ease;
     }
@@ -843,13 +854,13 @@
     .lesson-level-tag {
         font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px;
         background: var(--panel-border); color: var(--ink-soft);
-        padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+        padding: 2px 7px; border-radius: 999px; margin-inline-start: 6px;
     }
 
     /* ---------- Placement / diagnostic (M17) ---------- */
     #view-placement .placement-choices { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 20px; }
     .placement-choice {
-        text-align: left; background: var(--panel); border: 1px solid var(--panel-border);
+        text-align: start; background: var(--panel); border: 1px solid var(--panel-border);
         border-radius: var(--radius-md); padding: 16px; cursor: pointer;
         display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body);
         transition: border-color 0.15s ease, transform 0.15s ease;
@@ -895,7 +906,7 @@
     .placement-result-level { font-size: 13.5px; color: var(--accent); font-weight: 700; }
     .placement-result-tag {
         font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
-        background: var(--panel-border); color: var(--ink-soft); padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+        background: var(--panel-border); color: var(--ink-soft); padding: 2px 7px; border-radius: 999px; margin-inline-start: 4px;
     }
     .placement-result-can { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 8px 0 10px; }
     .placement-result-override { font-size: 12px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -1099,7 +1110,7 @@
     .articulation-toggle > summary::-webkit-details-marker,
     .overview-toggle > summary::-webkit-details-marker { display: none; }
     .articulation-toggle > summary::after, .overview-toggle > summary::after {
-        content: "▾"; margin-left: auto; color: var(--ink-soft); transition: transform 0.2s ease;
+        content: "▾"; margin-inline-start: auto; color: var(--ink-soft); transition: transform 0.2s ease;
     }
     .articulation-toggle[open] > summary::after, .overview-toggle[open] > summary::after { transform: rotate(180deg); }
     .articulation-body, .overview-body { padding: 0 16px 16px; border-top: 1px solid var(--panel-border); padding-top: 16px; }
@@ -1504,7 +1515,7 @@
         margin-top: 0;
         font-size: 14.5px;
         line-height: 1.55;
-        text-align: left;
+        text-align: start;
         border-radius: 10px;
         padding: 8px 12px;
     }
@@ -1715,13 +1726,14 @@
 
     /* In-lesson quick-switch (above the exercise) */
     .lesson-emphasis-bar {
-        display: flex; align-items: center; gap: 8px;
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;   /* M29.1e: a longer language's names wrap */
         margin-bottom: 12px; font-size: 13px; color: var(--ink-soft);
     }
     .lesson-emphasis-bar label { font-weight: 600; }
     .lesson-emphasis-bar select {
         min-height: 44px; border: 1px solid var(--panel-border); background: var(--bg-2); color: var(--ink);
         border-radius: 8px; padding: 5px 10px; font-family: var(--font-body); font-size: 13px; cursor: pointer;
+        max-width: 100%;
     }
 
     /* Grammar-role colour + underline (colour is never the only cue). The
@@ -1812,11 +1824,11 @@
        room above and below the 28px line, or they touch the badge row and gloss. */
     .search-word-ar { font-family: var(--font-arabic); font-size: 28px; line-height: 1.9; color: var(--ink); margin: 2px 0 0; text-align: left; }
     .search-word-sub { margin: 0; font-size: 14px; }
-    .search-word-sub .translit { font-style: italic; color: var(--ink-soft); margin: 0 0 0 6px; display: inline; font-size: 13.5px; }
+    .search-word-sub .translit { font-style: italic; color: var(--ink-soft); margin: 0; margin-inline-start: 6px; display: inline; font-size: 13.5px; }
     .search-item .audio-control { justify-content: flex-start; margin: 6px 0 0; }
     .search-links { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 0; }
     .search-link {
-        text-align: left; min-height: 44px; border: 1px solid var(--panel-border); background: var(--bg-2); color: var(--ink);
+        text-align: start; min-height: 44px; border: 1px solid var(--panel-border); background: var(--bg-2); color: var(--ink);
         border-radius: 12px; padding: 8px 12px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; cursor: pointer;
         overflow-wrap: anywhere;
     }
@@ -1827,6 +1839,28 @@
         .search-item-actions { width: 100%; }
         .search-ar { font-size: 19px; }
     }
+
+    /* ---------- M29.1e — a right-to-left interface ----------
+       <html dir="rtl"> mirrors the layout: the rules above use start and end,
+       and flex rows turn round by themselves. These are the few rules that
+       name a side because the element keeps its own direction: Arabic and
+       transliteration lines that sit at the page's start side, labels inside
+       the right-to-left forms table, the fills' gradient and the card's slide.
+       Arabic being taught that is right-aligned in English stays so. */
+    html[dir="rtl"] .title-block .ar-brand,
+    html[dir="rtl"] .title-block .ar-tagline,
+    html[dir="rtl"] .reading-lines .reading-card-translit,
+    html[dir="rtl"] .search-ar,
+    html[dir="rtl"] .search-word-ar { text-align: right; }
+    html[dir="rtl"] .forms-table th,
+    html[dir="rtl"] .form-equiv { direction: rtl; }
+    html[dir="rtl"] .progress-fill,
+    html[dir="rtl"] .lesson-progress-fill { background: linear-gradient(270deg, var(--accent), var(--gold)); }
+    html[dir="rtl"] .card.change { animation-name: cardChangeRtl; }
+    @keyframes cardChangeRtl { 0% { opacity: 0; transform: translateX(-30px) scale(0.98); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    /* The spans isolateArabicRuns() wraps Latin runs in read as the text they
+       replaced, whatever a ".x span" rule above says. */
+    span.run-group, span.latin-run { display: inline; font: inherit; }
 </style>
 </head>
 
@@ -5416,6 +5450,7 @@ const UI_STRINGS = {
   "search.lesson.aria.review": "Review lesson: {title}",
   "search.lesson.aria.start": "Start lesson: {title}",
   "search.openLesson": "Open lesson: ",
+  "search.lessonLink": "{prefix}{title} →",
   "search.why.lexeme": "teaches {ar} — {en}",
   "search.why.grammar": "teaches: {name}",
   "search.why.unit": "in the unit {unit}",
@@ -5594,11 +5629,29 @@ const LANG_START = (() => {
 })();
 let uiLang = LANG_START.code;
 let uiPack = LANG_START.pack;   // the loaded file for uiLang; null in English
+let uiDir = uiPack && uiPack.dir === "rtl" ? "rtl" : "ltr";   // M29.1e — the interface's direction, which <head> put on <html>
+
+/* M29.1e — arrows are written as the English has them, and in a
+   right-to-left interface they turn round: "Next →" becomes "Next ←",
+   "← Back" becomes "→ Back", "letters → syllables" points the way the line
+   reads. A "←" between two Arabic words is Arabic's own order (M14.2's
+   AR_RUN_RE joins such words into one run), so it stays. tools/i18n-check.js
+   checks that a translation keeps the English arrows. */
+const ARROW_ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function mirrorArrows(s) {
+    if (typeof s !== "string" || !/[→←]/.test(s)) return s;
+    return s.replace(/[→←]/g, (c, i) => {
+        if (c === "←" && ARROW_ARABIC_RE.test(s.slice(0, i).trimEnd().slice(-1)) && ARROW_ARABIC_RE.test(s.slice(i + 1).trimStart().charAt(0))) return c;
+        return c === "→" ? "←" : "→";
+    });
+}
 
 /* One interface string: the current language's, else English. {name}
    placeholders are filled from params, and a plural object picks its form
    with the browser's own Intl.PluralRules from params.n. A missing key is
-   logged as an error, so QA fails on it, and shows the key, never a blank. */
+   logged as an error, so QA fails on it, and shows the key, never a blank.
+   In a right-to-left interface the string's own arrows turn round before
+   the params go in, so a value is never turned twice. */
 function t(key, params) {
     let s = uiPack && uiPack.ui ? uiPack.ui[key] : undefined;
     if (s === undefined) s = UI_STRINGS[key];
@@ -5609,6 +5662,7 @@ function t(key, params) {
         try { form = new Intl.PluralRules(PSEUDO_LANGS.indexOf(uiLang) !== -1 ? "en" : uiLang).select(n); } catch (e) { /* unknown locale: "other" */ }
         s = s[form] !== undefined ? s[form] : s.other;
     }
+    if (uiDir === "rtl") s = mirrorArrows(s);
     return params ? s.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : m)) : s;
 }
 
@@ -5628,14 +5682,16 @@ function tAppend(el, key, nodes) {
 /* Write the marked strings under root in the current language. data-i18n
    is the element's text, or, beside child elements, its one text run;
    data-i18n-html its inner HTML; data-i18n-attr its attributes. A
-   span.ar-run that isolateArabicRuns() made counts as part of the text
-   (M14.2), and the Arabic in a new string is isolated again. */
+   span.ar-run, span.latin-run or span.run-group that isolateArabicRuns()
+   made counts as part of the text (M14.2, M29.1e), and a new string is
+   isolated again. */
 function applyUiStrings(root) {
     const scope = root || document;
-    const inRun = n => n.nodeType === 3 || (n.nodeType === 1 && n.classList.contains("ar-run"));
+    const isRun = n => n.nodeType === 1 && (n.classList.contains("ar-run") || n.classList.contains("latin-run") || n.classList.contains("run-group"));
+    const inRun = n => n.nodeType === 3 || isRun(n);
     scope.querySelectorAll("[data-i18n]").forEach(el => {
         const s = t(el.getAttribute("data-i18n"));
-        if (![...el.children].some(c => !c.classList.contains("ar-run"))) el.textContent = s;
+        if (![...el.children].some(c => !isRun(c))) el.textContent = s;
         else {
             const nodes = [...el.childNodes];
             const i = nodes.findIndex(n => inRun(n) && /\p{L}/u.test(n.textContent));
@@ -5705,7 +5761,7 @@ function applyContentLanguage(pack) {
         if (typeof tr !== "string") return;
         if (!had) { had = {}; contentEnglishOf.set(holder, had); }
         if (!Object.prototype.hasOwnProperty.call(had, k)) { had[k] = en; contentEnglishLog.push([holder, k, en]); }
-        holder[k] = tr;
+        holder[k] = uiDir === "rtl" ? mirrorArrows(tr) : tr;   // M29.1e
         n++;
     });
     return n;
@@ -7869,7 +7925,7 @@ function renderRolePattern(tokens, opts) {
     // (one pill per distinct role, reading order), not inline — clearer in RTL.
     if (opts.showLabels && rolesSeen.length) {
         const legend = document.createElement("div");
-        legend.className = "role-pattern-legend"; legend.lang = "en"; legend.dir = "ltr";
+        legend.className = "role-pattern-legend"; legend.lang = uiLang; legend.dir = uiDir;   // M29.1e — the learner's language
         rolesSeen.forEach(role => {
             if (!ROLE_LABEL[role]) return;
             const pill = document.createElement("span");
@@ -17345,41 +17401,75 @@ const AR_RUN_RE = new RegExp(
 const AR_RUN_TEST_RE = new RegExp("[" + AR_RUN_CHARS + "]");
 // Already-Arabic elements, existing runs, and places a <span> can't go.
 // .audio-control is listed so the protected audio widget is never touched.
-const AR_RUN_SKIP = '[lang|="ar"], [dir="rtl"], [dir="auto"], bdi, bdo, .ar-run, .audio-control, '
+// <html dir="rtl"> (M29.1e) is the page's direction, not an Arabic element.
+const AR_RUN_SKIP = '[lang|="ar"], [dir="rtl"]:not(html), [dir="auto"], bdi, bdo, .ar-run, .audio-control, '
     + 'svg, script, style, textarea, option, title, [contenteditable]';
 const AR_LETTER_RE = /[ء-يٱ-ۓۺ-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
 const LATIN_LETTER_RE = /[A-Za-zÀ-ɏḀ-ỿ]/;
 
 function isolateArabicRuns(root) {
+    wrapTextRuns(root, AR_RUN_TEST_RE, AR_RUN_RE, AR_RUN_SKIP, { className: "ar-run", lang: "ar", dir: "rtl" });
+    if (uiDir === "rtl") wrapTextRuns(root, LATIN_RUN_TEST_RE, LATIN_RUN_RE, LATIN_RUN_SKIP, { className: "latin-run", dir: "ltr", group: true });   // M29.1e
+    return root;
+}
+
+/* M29.1e — the mirror of M14.2 for a right-to-left interface: a Latin run
+   in the learner's-language text (a transliteration, a level code, an
+   English word) is wrapped in <span class="latin-run" dir="ltr">, so the
+   characters around it resolve to the paragraph's right-to-left order.
+   isolateArabicRuns() does it, at every place it is called, when the
+   interface is right to left. A run joins Latin letters and digits across
+   whitespace, "-", "'", "’" and "."; transliteration's ʿ and ʾ are letters.
+   The pieces of a split text node go inside one span.run-group: in a flex
+   or grid container each piece would otherwise be an item of its own, laid
+   out in a row that can't wrap, and a node built before it is attached
+   can't tell which container it will be in. */
+const LATIN_RUN_CHARS = "A-Za-z0-9À-ɏʰ-˿Ḁ-ỿ";
+const LATIN_RUN_RE = new RegExp("[" + LATIN_RUN_CHARS + "]+(?:(?:[-'’.]|\\s+)[" + LATIN_RUN_CHARS + "]+)*", "g");
+const LATIN_RUN_TEST_RE = new RegExp("[" + LATIN_RUN_CHARS + "]");
+// <html dir="rtl"> itself isn't an element with its own direction.
+const LATIN_RUN_SKIP = '[lang|="ar"], [dir]:not(html), bdi, bdo, .ar-run, .latin-run, .audio-control, '
+    + 'svg, script, style, textarea, option, title, [contenteditable]';
+
+/* The walker both share: each match of runRe in a text node under root
+   that testRe finds, and that no ancestor matching skip holds, becomes a
+   span with the given class, lang and dir. Text nodes only, idempotent.
+   attrs.group: the pieces of each node go inside one span.run-group. */
+function wrapTextRuns(root, testRe, runRe, skip, attrs) {
     if (!root || typeof root.querySelectorAll !== "function") return root;
     const doc = root.ownerDocument || document;
     const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const targets = [];
     let node;
     while ((node = walker.nextNode())) {
-        if (!AR_RUN_TEST_RE.test(node.nodeValue)) continue;
+        if (!testRe.test(node.nodeValue)) continue;
         const el = node.parentElement;
-        if (!el || el.closest(AR_RUN_SKIP)) continue;
+        if (!el || el.closest(skip)) continue;
         targets.push(node);
     }
     targets.forEach(textNode => {
         const text = textNode.nodeValue;
         const frag = doc.createDocumentFragment();
         let last = 0, m;
-        AR_RUN_RE.lastIndex = 0;
-        while ((m = AR_RUN_RE.exec(text))) {
+        runRe.lastIndex = 0;
+        while ((m = runRe.exec(text))) {
             if (m.index > last) frag.appendChild(doc.createTextNode(text.slice(last, m.index)));
             const span = doc.createElement("span");
-            span.className = "ar-run";
-            span.lang = "ar";
-            span.dir = "rtl";
+            span.className = attrs.className;
+            if (attrs.lang) span.lang = attrs.lang;
+            span.dir = attrs.dir;
             span.textContent = m[0];
             frag.appendChild(span);
             last = m.index + m[0].length;
         }
         if (!last) return;
         if (last < text.length) frag.appendChild(doc.createTextNode(text.slice(last)));
-        textNode.parentNode.replaceChild(frag, textNode);
+        if (attrs.group) {
+            const group = doc.createElement("span");
+            group.className = "run-group";
+            group.appendChild(frag);
+            textNode.parentNode.replaceChild(group, textNode);
+        } else textNode.parentNode.replaceChild(frag, textNode);
     });
     return root;
 }
@@ -18141,7 +18231,7 @@ document.addEventListener("keydown", function (event) {
         event.preventDefault();
         if (document.getElementById("answer").classList.contains("hidden")) showAnswer();
     }
-    if (event.code === "ArrowRight") nextCard();
+    if (event.code === (uiDir === "rtl" ? "ArrowLeft" : "ArrowRight")) nextCard();   // M29.1e — "next" is the way the line reads
 });
 
 /* ============================================================
@@ -18493,7 +18583,7 @@ function searchLessonAction(node) {
     return `<button type="button" class="pill show-btn" data-search-lesson="${searchEsc(node.id)}" aria-label="${t("search.lesson.aria." + kind, { title: searchEsc(node.title) })}">${t("lesson.go." + kind)}</button>`;
 }
 function searchLessonLink(node, prefix) {
-    return `<button type="button" class="search-link" data-search-lesson="${searchEsc(node.id)}" aria-label="${prefix ? searchEsc(prefix) : t("search.openLesson")}${searchEsc(node.title)}">${prefix ? searchEsc(prefix) : ""}${searchEsc(node.title)} →</button>`;
+    return `<button type="button" class="search-link" data-search-lesson="${searchEsc(node.id)}" aria-label="${prefix ? searchEsc(prefix) : t("search.openLesson")}${searchEsc(node.title)}">${t("search.lessonLink", { prefix: prefix ? searchEsc(prefix) : "", title: searchEsc(node.title) })}</button>`;
 }
 function searchWhyHtml(why) {
     if (!why) return "";
