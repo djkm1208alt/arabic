@@ -48,6 +48,9 @@
          pseudo-languages xx (longer text) and xx-rtl (longer, right to
          left), which localStorage["learnArabic_langQA"] turns on. Their
          files are written first (build-content.js --pseudo).
+     node tools/a11y-audit.js --lang fr
+         M29.2a: a draft or live language from content/i18n/languages.json;
+         a draft's file is written by --pseudo too, and the QA flag loads it.
    ============================================================================= */
 
 "use strict";
@@ -60,7 +63,8 @@ const { pinFlashcard } = require("./qa-harness.js");
 const ROOT = path.resolve(__dirname, "..");
 // M29.1e — --lang <code>: the language the app is audited in (English by default).
 const LANG = (() => { const i = process.argv.indexOf("--lang"); return i !== -1 ? process.argv[i + 1] : "en"; })();
-if (LANG !== "en" && !["xx", "xx-rtl"].includes(LANG)) { console.error(`a11y-audit: --lang takes xx or xx-rtl (the QA pseudo-languages), not "${LANG}"`); process.exit(2); }
+const LANGS = ["xx", "xx-rtl"].concat(require(path.join(ROOT, "content", "i18n", "languages.json")).filter(l => l.status === "draft" || l.status === "live").map(l => l.code));
+if (LANG !== "en" && !LANGS.includes(LANG)) { console.error(`a11y-audit: --lang takes ${LANGS.join(", ")} (the QA pseudo-languages, and the draft and live languages), not "${LANG}"`); process.exit(2); }
 const APP_URL = "file://" + path.join(ROOT, "index.html");
 // The page the seed is written from: every file:// page shares the app's
 // storage origin, and manifest.json loads with no scripts.

@@ -337,6 +337,74 @@ ok(uiArrow.errors.some(e => /"lesson.next".*arrows/.test(e)), "[i18n] an interfa
 const packed = CI.packContent(fxFiles, fxSource);
 ok(Object.keys(packed).length === 3 && packed[CI.i18nKey("house")] === "maison", "[i18n] the language file carries only current entries, by key");
 
+// ---- M29.2a — transliteration, French typography, verses and search (m29.2_french_scope.md §4.3–4.5) ----
+{
+    const fr = (en, t, g, o) => CI.checkTranslation(en, t, g || [], Object.assign({ lang: "fr" }, o || {}));
+    const NB = "\u00A0";
+    ok(fr("The iḍāfa joins two nouns.", "L’annexion joint deux noms.").some(p => /transliteration "iḍāfa"/.test(p)), "[fr] a dropped transliteration is an error");
+    ok(fr("The iḍāfa joins two nouns.", "L’iḍāfa joint deux noms.").length === 0, "[fr] a transliteration kept as it is, after an elided article, is clean");
+    ok(fr("Iḍāfa: two nouns", "L’iḍāfa" + NB + ": deux noms").length === 0 && fr("The maṣdars of Form II", "Les maṣdar de la forme II").length === 0,
+        "[fr] a transliteration's first letter may change case, and an English plural's -s may go");
+    ok(fr("Read the Qur'ān.", "Lisez le Coran.", [{ en: "Qur'ān", tr: "Coran" }]).length === 0, "[fr] a transliteration the glossary renders follows the glossary");
+    ok(fr("It's a house.", "C'est une maison.").some(p => /straight apostrophe/.test(p)), "[fr] a straight apostrophe is an error");
+    ok(fr('He said "yes".', 'Il a dit "oui".').some(p => /straight quotation mark/.test(p)), "[fr] a straight quotation mark is an error");
+    ok(fr("Note: two words", "Note: deux mots").some(p => /no no-break space before ":"/.test(p)), "[fr] a missing no-break space before a colon is an error");
+    ok(fr("Really?", "Vraiment ?").some(p => /a space before "\?"/.test(p)), "[fr] an ordinary space before ? is an error");
+    ok(fr('"Yes"', "«oui»").some(p => /after «/.test(p)) && fr('"Yes"', "«" + NB + "oui»").some(p => /before »/.test(p)), "[fr] « » without their no-break spaces are errors");
+    ok(fr('Note: "yes"! Qur\'an 49:13, at 9:30, {n}?', "Note" + NB + ": «" + NB + "oui" + NB + "»" + NB + "! Coran 49:13, à 9:30, {n}" + NB + "?").length === 0,
+        "[fr] French typography is clean, and a reference, a time and a placeholder aren't flagged");
+    ok(CI.checkTranslation("It's one.", "It's one.", [], { lang: "xx" }).length === 0, "[i18n] typography is the language's own: another language's isn't checked");
+    ok(require("./ui-strings.js").pseudo("the iḍāfa").indexOf("iḍāfa") !== -1, "[i18n] the pseudo-languages keep a transliterated word as it is");
+
+    // A made-up cache: test text under a fake edition, never a real translation's words.
+    const VQ = require("./verse-quotes.js");
+    const vfile = { edition: { name: "Test Edition", credit: "TestEd", quranAi: "xx-test", quranCom: 0 }, terms: null,
+        verses: { "1:1": { text: "Voici le texte d’essai, qui n’est pas un verset, et il continue ici jusqu’au bout.", url: "https://quran.com/1:1?translations=0", fetched: "2027-01-01" }, "1:2": null },
+        strings: [] };
+    const ve = (en, quotes, verses) => ({ en, kind: "quote", verses: verses || ["1:1"], quotes });
+    const credited = "…the test text, which is not a verse… (Qur'an 1:1, Sahih International)";
+    const good = ve(credited, [{ en: "…the test text, which is not a verse…", tr: "…le texte d’essai, qui n’est pas un verset…" }]);
+    const vtr = "…le texte d’essai, qui n’est pas un verset… (Coran 1:1, TestEd)";
+    ok(VQ.checkVerseEntry(good, vtr, vfile).length === 0, "[verses] an excerpt that is an unbroken run of its verse, credited, is clean");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "le texte d’essai … il continue ici" }]), "le texte d’essai … il continue ici (Coran 1:1, TestEd)", vfile).length === 0,
+        "[verses] runs joined by … in the verse's order are clean, and punctuation may drop at a run's ends");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "il continue ici … le texte d’essai" }]), "il continue ici … le texte d’essai (Coran 1:1, TestEd)", vfile).some(p => /unbroken run/.test(p)),
+        "[verses] runs out of the verse's order are an error");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "le texte qui n’est pas un verset" }]), "le texte qui n’est pas un verset (Coran 1:1, TestEd)", vfile).some(p => /unbroken run/.test(p)),
+        "[verses] an excerpt that isn't in its verse word for word is an error");
+    ok(VQ.checkVerseEntry(good, "…le texte d’essai, qui n’est pas un verset… (Coran 1:1)", vfile).some(p => /doesn't name TestEd/.test(p)), "[verses] a verse string with no credit is an error");
+    ok(VQ.checkVerseEntry(good, "…le texte d’essai, qui n’est pas un verset… (Coran 1:1, Sahih International)", vfile).some(p => /Sahih/.test(p)), "[verses] a credit still naming Sahih International is an error");
+    ok(VQ.checkVerseEntry(good, "…le texte d’essai, qui n’est pas un verset… (Coran 1:2, TestEd)", vfile).some(p => /references/.test(p)), "[verses] a changed reference is an error");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x" }]), vtr, vfile).some(p => /no "tr"/.test(p)), "[verses] a quote with no recorded excerpt is an error");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "le verset dit ceci" }]), vtr, vfile).some(p => /isn't in the translation/.test(p)), "[verses] a recorded excerpt missing from the string is an error");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "paroles", own: true }]), "paroles (Coran 1:1, TestEd)", vfile).length === 0, "[verses] the app's own word gloss (F4) skips the run check");
+    ok(VQ.checkVerseEntry(ve(credited, [{ en: "x", tr: "le texte" }], ["1:2"]), "le texte (Coran 1:1, TestEd)", vfile).some(p => /isn't in the cache/.test(p)), "[verses] a verse the cache lacks is an error");
+    ok(fr(credited, "«" + NB + "…le texte d’essai, qui n’est pas un verset…" + NB + "» (Coran 1:1, TestEd)", [], { verse: good, verses: vfile }).length === 0,
+        "[verses] the excerpt is left out of the typography and transliteration checks: the translation's own words are never changed");
+    ok(VQ.refsOf("Qur'an 2:255-257 and (106:2); at 9:30") .join() === "2:255-257,106:2,9:30" && VQ.expandRef("112:1-4").join() === "112:1,112:2,112:3,112:4", "[verses] references are read, and a range is expanded");
+    ok(VQ.englishQuotes('Guide us to the straight path (Qur\'an 1:6, Sahih International)').join() === "Guide us to the straight path"
+        && VQ.englishQuotes('Its plural is in رَبِّ الْعَالَمِينَ (Qur\'an 1:2), "Lord of the worlds".').join() === "Lord of the worlds"
+        && VQ.englishQuotes('With a kasra, عَالِم is "scholar".').length === 0, "[verses] the English's verse spans are found: before a credit, after a reference; a word's own gloss isn't one");
+    // A translated verse string must be in the inventory, even in a draft.
+    const vContent = { lexemes: [{ id: "lex:v", en: "book", notes: "Its plural is in Qur'an 1:2, \"Lord of the worlds\"." }] };
+    const vSource = CI.sourceStrings(vContent);
+    const vNote = "Its plural is in Qur'an 1:2, \"Lord of the worlds\".";
+    const vLang = f => CI.checkLanguage({ code: "fr", status: "draft" }, Object.assign({ tm: [entry(vNote, "Son pluriel est en Coran 1:2, «" + NB + "x" + NB + "»."), entry("book", "livre")], glossary: [], ui: {}, errors: [], search: null }, f), vSource, {}, vContent);
+    ok(vLang({ verses: Object.assign({}, vfile, { strings: [] }) }).errors.some(e => /isn't in i18n\/fr\/verses.json/.test(e)), "[verses] a translated verse string missing from the inventory is an error in a draft");
+    ok(vLang({ verses: null }).errors.some(e => /verses.json is missing/.test(e)), "[verses] a draft with no verses.json is an error");
+    ok(vLang({ verses: Object.assign({}, vfile, { strings: [{ en: vNote, kind: "none", verses: [], quotes: [] }] }) }).errors.length === 0, "[verses] an entry marked none is listed, and not checked as a verse");
+    const vLive = CI.checkLanguage({ code: "fr", status: "live" }, { tm: [entry("book", "livre")], glossary: [], ui: {}, errors: [], search: null, verses: Object.assign({}, vfile, { strings: [] }) }, vSource, {}, vContent);
+    ok(vLive.errors.some(e => /is live, and the verse string/.test(e)), "[verses] a live language whose inventory lacks a verse string fails");
+    ok(VQ.validateVerses({ edition: vfile.edition, verses: { "1:1": { text: "x" } }, strings: [] }, "fx").some(e => /fetched text, its quran.com url/.test(e)), "[verses] a cached verse needs its url and the date it was fetched");
+
+    // Search: the language's own words name English entries by id.
+    ok(CI.validateSearch({ elisions: ["l"], stopwords: [], terms: [{ id: "x", terms: ["passé composé"], targets: ["g:1"] }] }, "fx").some(e => /unknown field "targets"/.test(e)), "[search] a language's search term takes the English entry's targets, not its own");
+    const sLang = CI.checkLanguage({ code: "fr", status: "draft" }, { tm: [], glossary: [], ui: {}, errors: [], verses: vfile, search: { elisions: [], stopwords: [], terms: [{ id: "st:gone", terms: ["passé"] }] } }, vSource, {}, Object.assign({ searchTerms: [{ id: "st:past", terms: ["past tense"] }] }, vContent));
+    ok(sLang.errors.some(e => /names "st:gone"/.test(e)), "[search] a search term naming an entry content/search-terms.json doesn't have is an error");
+    ok(JSON.stringify(CI.packSearch({ search: { elisions: ["l"], stopwords: ["le"], terms: [{ id: "st:past", terms: ["passé"] }] } })) === '{"elisions":["l"],"stopwords":["le"],"terms":{"st:past":["passé"]}}'
+        && CI.packSearch({ search: { elisions: [], stopwords: [], terms: [] } }) === null, "[search] the language file carries the search words by id, and nothing when there are none");
+}
+
 // ---- M29.1d — the script's English left outside ⟦…⟧ (tools/i18n-unwrapped.js) ----
 const UW = require("./i18n-unwrapped.js");
 ok(UW.runsOf("⟦Léssóns⟧ 3 of 5\nNext →").join("|") === "3 of 5|Next →", "[unwrapped] what is outside ⟦…⟧ is split into runs; a run needs two Latin letters");

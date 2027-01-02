@@ -17,3 +17,8 @@ reference/
 # (npm run qa runs it first). Never committed, never shown to a learner.
 lang/xx.js
 lang/xx-rtl.js
+
+# M29.2a — a draft language's file, written by `build-content.js --pseudo` for
+# QA only. It is committed, and deployed, only when the language goes live
+# (m29.2_french_scope.md §4.2, §6).
+lang/fr.js

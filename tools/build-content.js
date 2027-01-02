@@ -36,7 +36,9 @@
          lang/xx-rtl.js from the English (M29.1b). They are git-ignored,
          never listed and never shown to a learner; `npm run qa` runs this
          first. See m29_implementation_scope.md §5.5. From M29.1c they carry
-         every content string too, wrapped (§6).
+         every content string too, wrapped (§6). From M29.2a it also writes
+         each draft language's file, lang/<code>.js, git-ignored too: the
+         QA flag loads it, and it is never deployed (m29.2_french_scope.md §4.2).
 
      Content by language (M29.1c, m29_implementation_scope.md §6): every
      run keys the compiled content's English through tools/content-i18n.js
@@ -46,7 +48,10 @@
      live language fails on a string with no translation or an entry that
      matches no string; a draft's counts are reported. --write-app writes
      lang/<code>.js for each live language, and --check fails when one is out
-     of date. tools/i18n-check.js runs the per-entry checks.
+     of date. tools/i18n-check.js runs the per-entry checks. From M29.2a
+     --check also fails on a draft's broken entry (a failed per-entry check,
+     or a translated verse string missing from its verses.json): a draft's
+     missing and stale entries are its progress, and are only reported.
 
      node tools/build-content.js --lint
          Validate (as above — always on, always blocking), then print the
@@ -1087,6 +1092,9 @@ function compile(data, legacyMap) {
    before the app's script and so can't read LANGUAGES. */
 const HEAD_LIVE_RE = /(var LANG_LIVE = )(\[[^\]\n]*\])(;)/;
 function headLiveList(html) { const m = HEAD_LIVE_RE.exec(html); return m ? m[2] : null; }
+/* M29.2a — and the drafts', which it loads only when the QA flag names one. */
+const HEAD_DRAFT_RE = /(var LANG_DRAFT = )(\[[^\]\n]*\])(;)/;
+function headDraftList(html) { const m = HEAD_DRAFT_RE.exec(html); return m ? m[2] : null; }
 
 function extractBlock(html) {
     const i = html.indexOf(MARKER_START);
@@ -1109,7 +1117,7 @@ const { registerLint, buildCorpus: registerCorpus } = require("./register-lint.j
 // M29.1b — the interface table, the markup it writes, the pseudo-languages.
 const { validateUi, validateLanguages, syncMarkup, unusedKeys, pseudoTable, PSEUDO_LANGS, languageFile } = require("./ui-strings.js");
 // M29.1c — the content's English by language: the field list, keys, matching.
-const { FIELDS: I18N_FIELDS, RUNTIME_FUNCTIONS: I18N_RUNTIME, sourceStrings, unlistedFields, readLanguage, checkLanguage, packContent, pseudoContent } = require("./content-i18n.js");
+const { FIELDS: I18N_FIELDS, RUNTIME_FUNCTIONS: I18N_RUNTIME, sourceStrings, unlistedFields, readLanguage, checkLanguage, packContent, packSearch, pseudoContent } = require("./content-i18n.js");
 
 /* M29.1c — the compiled CONTENT, read back from the block it was written to,
    so the strings keyed are exactly the ones the page holds. */
@@ -1181,8 +1189,12 @@ function main() {
     let occurrences = 0;
     for (const s of source.map.values()) occurrences += s.count;
     const langChecks = data._languages.filter(l => data._langFiles[l.code])
-        .map(l => Object.assign({ lang: l }, checkLanguage(l, data._langFiles[l.code], source, data._ui)));
-    const packFor = (l) => ({ code: l.code, dir: l.dir, ui: data._langFiles[l.code].ui, content: packContent(data._langFiles[l.code], source) });
+        .map(l => Object.assign({ lang: l }, checkLanguage(l, data._langFiles[l.code], source, data._ui, compiled)));
+    const packFor = (l) => {
+        const files = data._langFiles[l.code], search = packSearch(files);
+        return Object.assign({ code: l.code, dir: l.dir, ui: files.ui, content: packContent(files, source) }, search ? { search } : {});
+    };
+    const drafts = data._languages.filter(l => l.status === "draft" && data._langFiles[l.code]);
 
     if (args.has("--pseudo")) {
         const dir = path.join(ROOT, "lang");
@@ -1191,6 +1203,12 @@ function main() {
         for (const { code, dir: textDir } of PSEUDO_LANGS)
             fs.writeFileSync(path.join(dir, code + ".js"), languageFile({ code, dir: textDir, ui, content }));
         console.log(`wrote the QA pseudo-languages: ${PSEUDO_LANGS.map(l => "lang/" + l.code + ".js").join(", ")} (${Object.keys(ui).length} interface strings, ${source.map.size} content strings).`);
+        // M29.2a — and each draft's file, for QA only (m29.2_french_scope.md §4.2).
+        for (const l of drafts) {
+            const pack = packFor(l);
+            fs.writeFileSync(path.join(dir, l.code + ".js"), languageFile(pack));
+            console.log(`wrote the draft lang/${l.code}.js (${Object.keys(pack.ui).length} of ${Object.keys(data._ui).length} interface strings, ${Object.keys(pack.content).length} of ${source.map.size} content strings; English for the rest).`);
+        }
         return;
     }
 
@@ -1219,10 +1237,13 @@ function main() {
     // fail --check, a draft's are reported (scope §4.9).
     const reportLanguages = () => langChecks.forEach(({ lang, report }) => {
         const c = report.content;
-        console.log(`  ${lang.code} (${lang.status}): ${c.translated} of ${c.strings} content strings translated, ${c.stale.length} stale; ${report.ui.strings - report.ui.missing.length} of ${report.ui.strings} interface strings`);
+        const v = report.verses;
+        console.log(`  ${lang.code} (${lang.status}): ${c.translated} of ${c.strings} content strings translated, ${c.stale.length} stale; ${report.ui.strings - report.ui.missing.length} of ${report.ui.strings} interface strings`
+            + (v ? `; verses.json lists ${v.strings - v.added.length} of ${v.strings} verse strings, ${v.verses - v.uncached.length} of ${v.verses} verses cached` : ""));
     });
-    const langErrors = langChecks.flatMap(c => c.lang.status === "live" ? c.errors : []);
+    const langErrors = langChecks.flatMap(c => c.errors);   // a live language's every problem; a draft's broken entries (M29.2a)
     const liveCodes = JSON.stringify(data._languages.filter(l => l.status === "live").map(l => l.code));
+    const draftCodes = JSON.stringify(data._languages.filter(l => l.status === "draft").map(l => l.code));
     const liveFiles = data._languages.filter(l => l.status === "live").map(l => ({ file: path.join(ROOT, "lang", l.code + ".js"), text: languageFile(packFor(l)) }));
     const current = extractBlock(html);
 
@@ -1238,13 +1259,18 @@ function main() {
             process.exit(1);
         }
         if (langErrors.length) {
-            console.error("languages FAILED — a live language must translate every string (m29_learners_language_scope.md §4.9):");
+            console.error("languages FAILED — a live language must translate every string, and no language's entry may fail its checks (m29_learners_language_scope.md §4.9; node tools/i18n-check.js):");
             langErrors.forEach(e => console.error("  - " + e));
             process.exit(1);
         }
         if (headLiveList(html) === null) { console.error("--check: the loader's LANG_LIVE list isn't in index.html's <head>"); process.exit(1); }
         if (headLiveList(html) !== liveCodes) {
             console.error(`STALE — <head>'s LANG_LIVE is ${headLiveList(html)}, not ${liveCodes} (content/i18n/languages.json). Run: node tools/build-content.js --write-app`);
+            process.exit(1);
+        }
+        if (headDraftList(html) === null) { console.error("--check: the loader's LANG_DRAFT list isn't in index.html's <head>"); process.exit(1); }
+        if (headDraftList(html) !== draftCodes) {
+            console.error(`STALE — <head>'s LANG_DRAFT is ${headDraftList(html)}, not ${draftCodes} (content/i18n/languages.json). Run: node tools/build-content.js --write-app`);
             process.exit(1);
         }
         const staleFiles = liveFiles.filter(f => !fs.existsSync(f.file) || lf(fs.readFileSync(f.file, "utf8")) !== lf(f.text));
@@ -1269,7 +1295,8 @@ function main() {
         const written = syncMarkup(withBlock, data._ui, { write: true });
         // M29.1f — and <head>'s list of live languages.
         if (headLiveList(written.html) === null) { console.error("--write-app: the loader's LANG_LIVE list isn't in index.html's <head>"); process.exit(2); }
-        const updated = written.html.replace(HEAD_LIVE_RE, (m, a, list, b) => a + liveCodes + b);
+        if (headDraftList(written.html) === null) { console.error("--write-app: the loader's LANG_DRAFT list isn't in index.html's <head>"); process.exit(2); }
+        const updated = written.html.replace(HEAD_LIVE_RE, (m, a, list, b) => a + liveCodes + b).replace(HEAD_DRAFT_RE, (m, a, list, b) => a + draftCodes + b);
         if (lf(updated) === lf(html)) console.log("index.html CONTENT block and interface strings already current.");
         else {
             fs.writeFileSync(INDEX_HTML, updated);

@@ -5217,6 +5217,88 @@ async function main() {
         assert(fail.length === 0, fail.join("\n"));
     });
 
+    await check("M29.2a: French is a draft: never listed and never loaded without the QA flag; the flag set to fr loads lang/fr.js, lists Français, and shows English wherever French is missing; <head>'s LANG_DRAFT is the build's drafts; git tracks no draft's file", async () => {
+        require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
+        const src = fs.readFileSync(INDEX_HTML, "utf8");
+        const headDraft = (/var LANG_DRAFT = (\[[^\]\n]*\]);/.exec(src) || [])[1];
+        const langs = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "i18n", "languages.json"), "utf8"));
+        const drafts = langs.filter(l => l.status === "draft").map(l => l.code);
+        const fail = [];
+        if (headDraft !== JSON.stringify(drafts)) fail.push(`<head>'s LANG_DRAFT is ${headDraft}, the build's drafts ${JSON.stringify(drafts)}`);
+        if (drafts.indexOf("fr") === -1) fail.push("fr isn't a draft in content/i18n/languages.json");
+        const tracked = require("child_process").execFileSync("git", ["ls-files", "lang"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+        const live = langs.filter(l => l.status === "live").map(l => `lang/${l.code}.js`);
+        const strays = tracked.filter(f => live.indexOf(f) === -1);
+        if (strays.length) fail.push(`git tracks ${strays.join(", ")}: only a live language's file is committed (m29.2_french_scope.md §4.2)`);
+        const run = async (seed) => {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+            await seedThenGoto(page, seed);
+            await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+            const r = await page.evaluate(() => ({
+                lang: document.documentElement.lang, req: window.LANG_REQUEST || null, uiLang, packed: !!(window.LANG_PACKS && window.LANG_PACKS.fr),
+                scripts: [...document.scripts].filter(s => /lang\//.test(s.src)).map(s => s.src.replace(/^.*\/lang\//, "lang/")),
+                options: selectableLanguages().map(l => l.code + "|" + l.name).join(","), text: document.body.innerText,
+            }));
+            assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, `seed ${JSON.stringify(seed)}`);
+            if (externalRequestUrls.length) fail.push(`requests to another origin: ${externalRequestUrls.join(", ")}`);
+            await context.close();
+            return r;
+        };
+        const profile = ["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })];
+        const en = await run([profile]);
+        if (en.req || en.scripts.length || en.options !== "en|English") fail.push(`no flag: LANG_REQUEST ${en.req}, scripts ${en.scripts.join(",")}, options ${en.options}`);
+        const chosen = await run([["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both", lang: "fr" })]]);
+        if (chosen.req || chosen.scripts.length) fail.push(`a stored fr with no flag should load English: LANG_REQUEST ${chosen.req}, scripts ${chosen.scripts.join(",")}`);
+        const xx = await run([profile, ["learnArabic_langQA", "en"]]);
+        if (xx.options !== "en|English,xx|⟦xx⟧,xx-rtl|⟦xx-rtl⟧") fail.push(`the flag set to en lists ${xx.options}: a draft is listed only when the flag names it`);
+        const fr = await run([profile, ["learnArabic_langQA", "fr"]]);
+        if (fr.lang !== "fr" || fr.req !== "fr" || fr.uiLang !== "fr" || !fr.packed || fr.scripts.join() !== "lang/fr.js") fail.push(`the flag set to fr: <html lang=${fr.lang}>, LANG_REQUEST ${fr.req}, uiLang ${fr.uiLang}, pack ${fr.packed}, scripts ${fr.scripts.join(",")}`);
+        if (fr.options !== "en|English,fr|Français,xx|⟦xx⟧,xx-rtl|⟦xx-rtl⟧") fail.push(`the flag set to fr lists ${fr.options}`);
+        // Today the draft translates nothing, so the home page is the English one, word for word.
+        const frFile = fs.readFileSync(path.join(ROOT, "lang", "fr.js"), "utf8");
+        const pack = JSON.parse(frFile.slice(frFile.indexOf("] = ") + 4, frFile.lastIndexOf(";")));
+        if (!Object.keys(pack.ui).length && !Object.keys(pack.content).length && fr.text !== en.text) fail.push("with nothing translated, the French home page isn't the English one: a missing string must fall back to English");
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M29.2a: in another language Search finds the shown text as well as the English, and the language file's own terms, stopwords and elisions; in English, where the shown text is the English, no field is added", async () => {
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await freshPage(browser);
+        await seedThenGoto(page, [["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both" })]]);
+        await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+        const r = await page.evaluate(() => {
+            const ids = res => res.groups.flatMap(g => g.items.map(i => i.id || (i.doc && i.doc.id) || (i.lex && i.lex.id) || (i.node && i.node.id)));
+            const lex = LEXEMES.find(l => l.id && /^[a-z ]+$/.test(l.en) && l.en.length > 4);
+            searchIndex = null;
+            const n0 = searchBuildIndex().byId.get(lex.id).fields.length;
+            const english = lex.en;
+            const enHit = ids(searchRun(english)).indexOf(lex.id) !== -1;
+            // What a translation does (applyContentLanguage): keep the English, show another string.
+            contentEnglishOf.set(lex, { en: english });
+            lex.en = "zzmaisonqa";
+            searchIndex = null;
+            const shownHit = ids(searchRun("zzmaisonqa")).indexOf(lex.id) !== -1, stillEn = ids(searchRun(english)).indexOf(lex.id) !== -1;
+            const n1 = searchIndex.byId.get(lex.id).fields.length;
+            const term = SEARCH_TERMS.find(e => (e.targets || []).length);
+            SEARCH_LANG.terms[term.id] = ["zzpassequa"];
+            SEARCH_LANG.elisions.push("l");
+            SEARCH_LANG.stopwords.push("zzle");
+            searchApplyLang();
+            searchIndex = searchBuildIndex();
+            const xw = searchCrosswalk(searchPrepare("zzpassequa")).map(h => h.entry.id);
+            return { n0, n1, enHit, shownHit, stillEn, xw, termId: term.id, toks: searchTokens("l’état").join(","), stop: SEARCH_STOPWORDS.has("zzle"), dont: searchTokens("don't").join(",") };
+        });
+        const fail = [];
+        if (!r.enHit) fail.push("the English didn't find its word before anything changed");
+        if (!r.shownHit || !r.stillEn) fail.push(`the shown text found it: ${r.shownHit}; the English still did: ${r.stillEn}`);
+        if (r.n1 !== r.n0 + 1) fail.push(`the word's fields went from ${r.n0} to ${r.n1}: the shown text is one more field, and in English (shown = English) none`);
+        if (r.xw.indexOf(r.termId) === -1) fail.push(`the language's own term didn't reach its crosswalk entry: ${r.xw.join(",")}`);
+        if (r.toks !== "l,etat" || !r.stop) fail.push(`an elision splits "l’état" into ${r.toks}; the stopword is ${r.stop ? "" : "not "}added`);
+        if (r.dont !== "don,t" && r.dont !== "dont") fail.push(`"don't" tokenised as ${r.dont}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "search in another language");
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
     await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {
         const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
         await seedThenGoto(page, m143Profile({ quizBest: 9 }));
