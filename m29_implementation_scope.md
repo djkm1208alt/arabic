@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is merged via PR #157 (§7.1). M29.1d2, the rest of the script's strings, is merged via PR #158 (§7.2): the script writes no interface English of its own. M29.1e, right to left and longer text, is built (§8.1).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is merged via PR #157 (§7.1). M29.1d2, the rest of the script's strings, is merged via PR #158 (§7.2): the script writes no interface English of its own. M29.1e, right to left and longer text, is merged via PR #159 (§8.1). M29.1f, the language choice, is built (§9.1).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -429,7 +429,7 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - The CSS changes move nothing in English, which is left to right, so the rendered-text diff and the existing layout checks stay as they are.
 
 ### 8.1 As built (M29.1e)
-- **Branch:** `claude/m29-1e-rtl`, from `main` at `1d18c86`.
+- **Branch:** `claude/m29-1e-rtl`, from `main` at `1d18c86`; merged via PR #159 (`b63d776`, 2027-01-01).
 - **Direction:**
   - **`<html>`:** a second script in `<head>` runs as soon as the language file has loaded. It puts the language's code in `lang` and its `dir` in `dir`, before the body is parsed, so a right-to-left language never paints left to right first. English changes nothing: `<html lang="en">`, no `dir`.
   - **The script:** it keeps the direction in `uiDir`.
@@ -500,6 +500,50 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - A signed-in learner's choice syncs.
   - `signed-out-diff` and `rendered-text-diff` are byte-identical.
   - The other checks are clean.
+
+### 9.1 As built (M29.1f)
+- **Branch:** `claude/m29-1f-choice`, from `main` at `01805da`.
+- **`progress.lang`:**
+  - **Stored:** `loadProgress()` passes a stored code through and otherwise leaves the key off, so a profile that never picks is saved exactly as before. A code that isn't live on this device is kept, since another device may have it; the page loads English.
+  - **Synced:** `lang` is in `SYNC_FIELDS`, and in `SYNC_ACCOUNT_WINS` for the first merge (§10 P10). Nothing is sent until the learner picks. The server needed no change (§2).
+  - **A value a sync brings in** is used from the page's next load. The page isn't reloaded under the learner.
+- **The loader in `<head>`:**
+  - **What it loads:** it reads `progress.lang` from the stored profile (`STORAGE_KEY`). It loads `lang/<code>.js` only for a live language, or for a pseudo-language while the QA flag is set. A code goes into the tag only if it is on one of those lists.
+  - **The live list,** `LANG_LIVE`, is written by `content:write` from `languages.json`. `content:check` fails when it is stale; a negative run showed both.
+  - **The QA flag** now also takes `"en"`: English, with the pseudo-languages listed. `"xx"` and `"xx-rtl"` still start in that language until the learner picks, so every tool that sets the flag works unchanged.
+- **The choice:**
+  - **What is listed:** English and the live languages, plus the pseudo-languages while the QA flag is set (`selectableLanguages()`). With only one, neither the onboarding step nor the Settings group is drawn (scope R4).
+  - **Onboarding:** the language step comes first, and is skipped once `progress.lang` is set.
+  - **Settings:** the same list, first, above the emphasis.
+  - **Each language** is shown by its own name, with its `lang`, its `dir` and `data-i18n-skip`. The buttons reuse the emphasis cards' style.
+- **Switching reloads the page (a change from §10 P8's re-render in place):**
+  - **Why:** the content overlay runs before the derived tables are built (§6.7, change 2), and the tables built at load call `t()` (§7.1). A re-render in place would have to rebuild every one of them. A reload rebuilds them all, the way every page load builds them.
+  - **What P8 guarded against,** dropping a lesson in progress, still holds. The view comes back from the URL. A lesson comes back at the same step, and Settings opens again, from a `sessionStorage` entry read once after the reload.
+  - **Not kept:** a placement test or a review session in progress comes back to the home view, as after any reload. A review's answers are already logged; a placement test starts again.
+  - **Picking the language already on screen** saves it, with no reload.
+- **Service worker v4:**
+  - **Language files** (`lang/*.js`) are cached network-first, like `index.html`: a language file is rebuilt with the content, so it must match the `index.html` it was built with. Fonts stay cache-first.
+  - **Checked by hand** over a local server, in headless Chromium with a blank profile. Online, `lang/xx-rtl.js` is in the v4 cache. Offline, a reload comes up in `xx-rtl`, right to left. Nothing was requested from another origin.
+- **The walk:** in a pseudo-language, the fresh-profile onboarding dump now has the language step and, after picking the language on screen, the goal step. English has no language step, so its dumps are unchanged.
+- **New text (the AI check):** two strings, both hidden while English is alone.
+  - `onboarding.language`, "Choose the app’s language": the step's heading and the dialog's name.
+  - `settings.language`, "App Language": title case, like "Learning Emphasis".
+  - **Flagged and resolved:**
+    1. "Choose your language" would read as the language to learn, in an app that teaches one. "The app’s language" says it is the interface.
+    2. The Settings label follows the other labels' title case.
+    3. A language's name is never translated: it is data (`languages.json`'s `name`, in its own language).
+- **QA,** three new checks:
+  - **Hidden while English is alone:** onboarding starts at the goal step, Settings has no language, and nothing new is saved. `<head>`'s list matches the build's and it reads `STORAGE_KEY`. A stored language that isn't listed (`xx` without the flag, `fr`), or isn't a code, loads English, with no request.
+  - **With the pseudo-languages listed:** onboarding's first step lists them by name. Picking `xx` reloads into it at the goal step. From a lesson's third step, Settings switches to `xx-rtl` and comes back to the lesson at that step, with Settings open and the saved progress unchanged but for `lang`. Back to English from the Vocabulary view, and picking the language on screen doesn't reload.
+  - **Sync (P10):** nothing is sent before the learner picks. The account's language wins at the first merge and its row is untouched. A new choice is stamped and pushed.
+- **`index.html`:** 3,873,699 bytes after e, 3,881,746 after f.
+- **Checks:**
+  - `content:check` is clean, and the lint fixtures pass;
+  - `i18n-check --pseudo`: 1,036 of 1,036 interface strings in `xx` and `xx-rtl`;
+  - `node tools/a11y-audit.js` is clean in English, and with `--lang xx` and `--lang xx-rtl`;
+  - `signed-out-diff` is byte-identical to `origin/main`;
+  - `rendered-text-diff` is byte-identical to `origin/main` (520 dumps, 4,362 lesson steps);
+  - `npm run qa` is 327 / 327, with the three new checks and the layout walk over the new onboarding step.
 
 ---
 
