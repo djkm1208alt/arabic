@@ -18,18 +18,23 @@
    English, which loads nothing. The QA flag, localStorage["learnArabic_langQA"]
    ("en", "xx" or "xx-rtl"), lists the pseudo-languages too and, until the
    learner picks, starts in the one it names (m29_implementation_scope.md
-   §6.3, §9). A code is written into the tag only if it is on one of those
-   lists. */
+   §6.3, §9). M29.2a: the flag may also name a draft language, which it then
+   lists and starts in too; a draft is never loaded otherwise, and its file
+   is never deployed (m29.2_french_scope.md §4.2). It may name a live one
+   too, so the QA tools run in any language the same way. A code is
+   written into the tag only if it is on one of those lists. */
 (function () {
     var LANG_LIVE = [];   // the live languages' codes: tools/build-content.js writes this list from content/i18n/languages.json
+    var LANG_DRAFT = ["fr"];   // M29.2a — the drafts' codes, written the same way
     var qa = null, chosen = null;
     try { qa = localStorage.getItem("learnArabic_langQA"); } catch (e) { /* storage unavailable */ }
     try {
         var saved = JSON.parse(localStorage.getItem("learnArabic_progress_v2"));   // STORAGE_KEY
         if (saved && typeof saved.lang === "string") chosen = saved.lang;
     } catch (e) { /* no profile, or one that can't be read */ }
-    var pseudo = qa === "en" || qa === "xx" || qa === "xx-rtl";
-    function listed(c) { return LANG_LIVE.indexOf(c) !== -1 || (pseudo && (c === "xx" || c === "xx-rtl")); }
+    var draft = LANG_DRAFT.indexOf(qa) !== -1 ? qa : null;
+    var pseudo = qa === "en" || qa === "xx" || qa === "xx-rtl" || !!draft || LANG_LIVE.indexOf(qa) !== -1;
+    function listed(c) { return LANG_LIVE.indexOf(c) !== -1 || (pseudo && (c === "xx" || c === "xx-rtl" || c === draft)); }
     var code = chosen === "en" ? null : chosen && listed(chosen) ? chosen : pseudo && qa !== "en" ? qa : null;
     if (!code) return;
     window.LANG_REQUEST = code;
@@ -5516,7 +5521,7 @@ const UI_STRINGS = {
   "topic.worship": "worship",
 };
 /* M29.1b — the languages, from content/i18n/languages.json. */
-const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","verses":"Sahih International (quran.com translation 20)"}];
+const LANGUAGES = [{"code":"en","name":"English","dir":"ltr","status":"source","verses":"Sahih International (quran.com translation 20)"},{"code":"fr","name":"Français","dir":"ltr","status":"draft","verses":"Hamidullah (quran.com translation 31)"}];
 /* M29.1c — the content fields a learner reads in English, and how each
    string is keyed and found; from tools/content-i18n.js, so the page
    and the build key every string the same way. */
@@ -5639,16 +5644,24 @@ const LANG_QA_KEY = "learnArabic_langQA";
    is set. A name is data, in its own language, never translated. */
 const PSEUDO_LANG_LIST = [{ code: "xx", name: "⟦xx⟧", dir: "ltr" }, { code: "xx-rtl", name: "⟦xx-rtl⟧", dir: "rtl" }];
 const LANG_CODE_RE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+/* M29.2a — a draft language the QA flag names, or null. */
+function langQaDraft() {
+    const v = safeStorageGet(LANG_QA_KEY);
+    return LANGUAGES.some(l => l.status === "draft" && l.code === v) ? v : null;
+}
 function langQaOn() {
     const v = safeStorageGet(LANG_QA_KEY);
-    return v === "en" || PSEUDO_LANGS.indexOf(v) !== -1;
+    return v === "en" || PSEUDO_LANGS.indexOf(v) !== -1 || LANGUAGES.some(l => (l.status === "draft" || l.status === "live") && l.code === v);
 }
 /* The languages a learner can choose: English and every live language, as
    the loader in <head> allows them, and the pseudo-languages while the QA
-   flag is set. One entry means there is nothing to choose (scope R4). */
+   flag is set, with the draft it names (M29.2a). One entry means there is
+   nothing to choose (scope R4). */
 function selectableLanguages() {
     const list = LANGUAGES.filter(l => l.status === "source" || l.status === "live").map(l => ({ code: l.code, name: l.name, dir: l.dir }));
-    return langQaOn() ? list.concat(PSEUDO_LANG_LIST) : list;
+    const draft = langQaDraft();
+    const drafts = draft ? LANGUAGES.filter(l => l.code === draft).map(l => ({ code: l.code, name: l.name, dir: l.dir })) : [];
+    return langQaOn() ? list.concat(drafts, PSEUDO_LANG_LIST) : list;
 }
 /* The language the page started in, and its file: English and null unless
    <head> asked for another language and its file registered itself. */
@@ -18396,6 +18409,13 @@ document.addEventListener("keydown", function (event) {
    never syncs and never fetches. See m24.1_search_scope.md.
    ============================================================ */
 const SEARCH_TERMS = CONTENT.searchTerms || [];
+/* M29.2a — in another language, the language file's own search words
+   (content/i18n/<code>/search-terms.json): more terms for the crosswalk's
+   entries, by id; stopwords; and elisions, the short words an apostrophe
+   joins to the next ("l’", "d’"), which a word is split from. English has
+   none, so it is unchanged (m29.2_french_scope.md §4.5). */
+const SEARCH_LANG = uiPack && uiPack.search ? uiPack.search : { elisions: [], stopwords: [], terms: {} };
+let SEARCH_ELISION_RE = null;
 /* Ordinary matching ignores these (a query made only of them falls back to
    using them). Crosswalk terms that are one of these match only when they
    are the whole query — so "is" finds the nominal sentence, but "what is
@@ -18403,6 +18423,15 @@ const SEARCH_TERMS = CONTENT.searchTerms || [];
 const SEARCH_STOPWORDS = new Set(("a an the to of in on at for with from by and or but nor is are am was were be been " +
     "being it its this that these those my your his her our their i you he she we they me him us them how what " +
     "who whom which do does did say said in arabic lesson lessons unit units").split(" "));
+/* M29.2a — the language's elisions and stopwords, from SEARCH_LANG; in
+   English both lists are empty and this changes nothing. */
+function searchApplyLang() {
+    SEARCH_ELISION_RE = SEARCH_LANG.elisions.length
+        ? new RegExp("(^|[^\\p{L}])(" + SEARCH_LANG.elisions.map(e => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")['’](?=\\p{L})", "giu")
+        : null;
+    SEARCH_LANG.stopwords.forEach(w => searchTokensOf(w).forEach(t => SEARCH_STOPWORDS.add(t)));
+}
+searchApplyLang();
 const SEARCH_UK_US = { grey: "gray", centre: "center", theatre: "theater", metre: "meter", litre: "liter",
     practise: "practice", programme: "program", aeroplane: "airplane", jewellery: "jewelry", pyjamas: "pajamas" };
 const SEARCH_NO_STEM = new Set(["news", "always", "perhaps", "series", "species", "yes", "plus", "physics", "mathematics"]);
@@ -18439,8 +18468,12 @@ function searchStem(t) {
     if (/s$/.test(t) && !/(ss|us|is)$/.test(t)) return t.slice(0, -1);
     return t;
 }
+function searchTokensOf(str) {       // unstemmed; an elided word split from the next (M29.2a)
+    const s = SEARCH_ELISION_RE ? String(str == null ? "" : str).replace(SEARCH_ELISION_RE, "$1$2 ") : str;
+    return searchFold(s).match(/[a-z0-9]+|[\u0621-\u064A\u0671-\u06D3]+/g) || [];
+}
 function searchTokens(str) {
-    return (searchFold(str).match(/[a-z0-9]+|[\u0621-\u064A\u0671-\u06D3]+/g) || []).map(searchStem);
+    return searchTokensOf(str).map(searchStem);
 }
 function searchIsStop(t) { return SEARCH_STOPWORDS.has(t); }
 function searchOneEdit(a, b) {           // Damerau: one substitution, insertion, deletion or swap
@@ -18487,12 +18520,20 @@ function searchBuildIndex() {
         return { w, toks, core: core.length ? core : toks, why: why || null };
     };
     const add = (doc) => { doc.fields = doc.fields.filter(f => f.toks.length); docs.push(doc); byId.set(doc.id, doc); };
+    /* M29.2a — a field's English, and in another language the shown text as
+       a field of its own, with the same weight: "maison" and "house" alike.
+       In English the two are one string, so the index is unchanged. */
+    const both = (holder, k, w, why) => {
+        const en = contentEnglish(holder, k), shown = holder ? holder[k] : undefined;
+        return typeof shown === "string" && shown !== en ? [field(en, w, why), field(shown, w, why)] : [field(en, w, why)];
+    };
 
     ordered.forEach(node => {
         const unit = unitById.get(node.unitId) || {};
         // M29.1c — Search matches the English in every language (§10 P9): the
         // fields read contentEnglish(); what it shows is the learner's language.
-        const f = [field(contentEnglish(node, "title"), 10), field(contentEnglish(unit, "title"), 4, { kind: "unit", text: unit.title }), field(contentEnglish(node, "blurb"), 2), field(node.level, 1)];
+        // M29.2a — and, in another language, the shown text too (both()).
+        const f = [...both(node, "title", 10), ...both(unit, "title", 4, { kind: "unit", text: unit.title }), ...both(node, "blurb", 2), field(node.level, 1)];
         const topics = new Set();
         let grCount = 0;
         (node.objectives || []).forEach(oid => {
@@ -18500,17 +18541,20 @@ function searchBuildIndex() {
             if (!o) return;
             if (o.kind === "grammar") {
                 grCount++;
-                f.push(field(contentEnglish(o, "name"), 6, { kind: "grammar", text: o.name }));
+                f.push(...both(o, "name", 6, { kind: "grammar", text: o.name }));
             } else if (o.kind === "lexeme") {
                 const why = { kind: "lexeme", ar: o.ar, en: o.en };
-                f.push(field(contentEnglish(o, "en"), 5, why), field(o.ar, 5, why), field(o.translit, 4, why));
+                f.push(...both(o, "en", 5, why), field(o.ar, 5, why), field(o.translit, 4, why));
                 if (o.topic) topics.add(o.topic);
             }
         });
         topics.forEach(t => f.push(field(t, 3, { kind: "topic", text: t })));
         (node.skills || []).forEach(sid => {
             const s = skillById.get(sid);
-            if (s) f.push(field(contentEnglish(s, "name") + " " + (s.ar || ""), 1.5, { kind: "skill", text: s.name.toLowerCase() }));
+            if (s) {
+                f.push(field(contentEnglish(s, "name") + " " + (s.ar || ""), 1.5, { kind: "skill", text: s.name.toLowerCase() }));
+                if (s.name !== contentEnglish(s, "name")) f.push(field(s.name, 1.5, { kind: "skill", text: s.name.toLowerCase() }));   // M29.2a
+            }
         });
         add({ type: "lesson", group: "lessons", id: node.id, node, unit, order: lessonOrder(node), grCount,
               planned: !searchLessonRunnable(node), fields: f });
@@ -18518,24 +18562,24 @@ function searchBuildIndex() {
     // a planned unit with no lessons yet still shows up — "In development"
     CURRICULUM.units.forEach(u => {
         if (CURRICULUM.lessons.some(l => l.unitId === u.id)) return;
-        const f = [field(contentEnglish(u, "title"), 10), field(contentEnglish(u, "blurb"), 2), field(u.level, 1)];
-        (u.skills || []).forEach(sid => { const s = skillById.get(sid); if (s) f.push(field(contentEnglish(s, "name"), 1.5)); });
+        const f = [...both(u, "title", 10), ...both(u, "blurb", 2), field(u.level, 1)];
+        (u.skills || []).forEach(sid => { const s = skillById.get(sid); if (s) f.push(...both(s, "name", 1.5)); });
         add({ type: "unit", group: "lessons", id: u.id, unit: u, order: lvl(u.level) * 1e6 + (u.order || 0) * 1e3, planned: true, fields: f });
     });
     LEXEMES.forEach((l, i) => {
-        const f = [field(contentEnglish(l, "en"), 10), field(l.ar, 10), field(l.translit, 8), field(l.topic, 3, { kind: "topic", text: l.topic }), field(l.pos, 1)];
+        const f = [...both(l, "en", 10), field(l.ar, 10), field(l.translit, 8), field(l.topic, 3, { kind: "topic", text: l.topic }), field(l.pos, 1)];
         if (l.plural) f.push(field(l.plural.ar, 6), field(l.plural.translit, 5));
         add({ type: "word", group: "words", id: l.id, lex: l, order: lvl(l.level) * 1e4 + i, fields: f });
     });
     GRAMMAR_POINTS.forEach((g, i) => {
         add({ type: "grammar", group: "grammar", id: g.id, g, order: lvl(g.level) * 1e3 + i,
-              fields: [field(contentEnglish(g, "name"), 10), field(contentEnglish(g, "rule"), 1.5)] });
+              fields: [...both(g, "name", 10), ...both(g, "rule", 1.5)] });
     });
     SKILLS.forEach((s, i) => {
         add({ type: "skill", group: "skills", id: s.id, s, order: i,
-              fields: [field(contentEnglish(s, "name"), 10), field(s.ar, 10), field(s.translit, 8), field(contentEnglish(s, "blurb"), 2)] });
+              fields: [...both(s, "name", 10), field(s.ar, 10), field(s.translit, 8), ...both(s, "blurb", 2)] });
     });
-    const terms = SEARCH_TERMS.map(e => ({ entry: e, terms: (e.terms || []).map(t => ({ text: t, toks: searchTokens(t) })) }));
+    const terms = SEARCH_TERMS.map(e => ({ entry: e, terms: (e.terms || []).concat(SEARCH_LANG.terms[e.id] || []).map(t => ({ text: t, toks: searchTokens(t) })) }));
     return { docs, byId, vocab, teachers, terms, grById };
 }
 

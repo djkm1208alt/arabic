@@ -48,13 +48,17 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   onboarding and Settings from the live languages; the choice is hidden
   while English is the only one. `<head>` loads the language's file before
   the script runs, and switching reloads the page, so nothing built at load
-  is rebuilt in place. `<head>`'s `LANG_LIVE` list is written by
-  `content:write` (`m29_implementation_scope.md` §9.1).
+  is rebuilt in place. `<head>`'s `LANG_LIVE` and `LANG_DRAFT` lists are
+  written by `content:write` (`m29_implementation_scope.md` §9.1). A draft
+  language's file is git-ignored and loads only with the QA flag
+  (`m29.2_french_scope.md` §4.2).
 - **Content's English stays in `content/*.json`** (M29.1c). Another
   language's translations go in `content/i18n/<code>/` (`tm.json`,
-  `glossary.json`, `ui.json`); `content:check` fails on a live language's
-  missing or stale entry, and `node tools/i18n-check.js` runs the per-entry
-  checks. A new content field that holds English must be on
+  `glossary.json`, `ui.json`, `search-terms.json`, and `verses.json`, the
+  verse inventory and cache that `tools/verse-quotes.js` keeps);
+  `content:check` fails on a live language's missing or stale entry and on
+  any language's broken entry, and `node tools/i18n-check.js` runs the
+  per-entry checks. A new content field that holds English must be on
   `tools/content-i18n.js`'s `FIELDS`, or named there as not for learners;
   the build fails otherwise.
 - Some large hand-authored lookup tables (e.g. the M20.9 articulation

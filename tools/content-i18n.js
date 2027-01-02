@@ -21,6 +21,14 @@
    - A language file maps a 32-bit key of each string to its translation, so
      the English isn't shipped twice (§10 P3). Two different strings with one
      key stop the build.
+   - M29.2a (m29.2_french_scope.md §4.3–4.5): two more files per language.
+     content/i18n/<code>/verses.json is the verse inventory and the cache of
+     the language's named translation (tools/verse-quotes.js). content/i18n/
+     <code>/search-terms.json is { elisions, stopwords, terms: [{ id, terms }] }:
+     the language's own words for content/search-terms.json's entries, by id,
+     and what Search leaves out of its words. More checks on each entry:
+     transliteration kept, the language's typography (French: « », no-break
+     spaces, ’) and, in a verse string, the excerpt and its credit.
    ============================================================================= */
 "use strict";
 
@@ -77,7 +85,7 @@ const NOT_LEARNER_PATHS = {
     "lessons[].smartNudge.rule": "the nudge's kind",
     "texts[].notes": "authors' notes, never shown",
     "descriptors[].notes": "authors' notes, never shown",
-    "searchTerms[].terms[]": "Search matches English in every language (m29_implementation_scope.md §10 P9)",
+    "searchTerms[].terms[]": "Search's English words; another language's are content/i18n/<code>/search-terms.json (M29.2a)",
 };
 
 /* ---- written into the page as they are (Function.prototype.toString) ----
@@ -187,12 +195,71 @@ const arrowsOf = s => (String(s).match(/[→←]/g) || []).sort().join("");
 const arrowProblem = (en, tr) => arrowsOf(en) === arrowsOf(tr) ? null
     : `the arrows "${arrowsOf(en)}" became "${arrowsOf(tr)}": write them as the English does (a right-to-left interface turns them round)`;
 
+/* M29.2a — transliteration is the same in every language (scope §8): a word
+   the English writes with ā, ī, ū, ḥ, ṣ, ḍ, ṭ, ẓ, ʿ or ʾ is written the same
+   in the translation, unless the glossary renders it ("Qur'ān" → "Coran").
+   Its first letter's case may change, and an English plural's -s may go. */
+const TL_LETTERS = "A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u02BE\u02BF";
+const TL_WORD = new RegExp(`[${TL_LETTERS}]+(?:['\u2019\\-][${TL_LETTERS}]+)*`, "g");
+const TL_MARK = /[āīūḥṣḍṭẓĀĪŪḤṢḌṬẒʿʾ]/;
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const transliterated = s => [...new Set(String(s).match(TL_WORD) || [])].filter(w => TL_MARK.test(w));
+function transliterationProblems(en, tr, glossary) {
+    const out = [];
+    const glossed = (glossary || []).map(g => i18nNormalize(g.en).toLowerCase());
+    const has = w => {
+        const alt = w.charAt(0) === w.charAt(0).toUpperCase() ? w.charAt(0).toLowerCase() + w.slice(1) : w.charAt(0).toUpperCase() + w.slice(1);
+        return [w, alt].some(x => new RegExp(`(^|[^${TL_LETTERS}])${escapeRe(x)}($|[^${TL_LETTERS}])`).test(tr));
+    };
+    for (const w of transliterated(en)) {
+        const lw = i18nNormalize(w).toLowerCase();
+        if (glossed.some(g => g === lw || new RegExp(`(^|[^${TL_LETTERS}])${escapeRe(lw)}($|[^${TL_LETTERS}])`).test(g))) continue;
+        if (has(w) || (/s$/.test(w) && TL_MARK.test(w.slice(0, -1)) && has(w.slice(0, -1)))) continue;
+        out.push(`the transliteration "${w}" isn't kept as it is`);
+    }
+    return out;
+}
+
+/* M29.2a — a language's typography (F8), outside Arabic, transliteration,
+   verse excerpts, {placeholders}, markup and links. French: « » for
+   quotation marks, a no-break space (U+00A0 or U+202F) before : ; ! ? and
+   inside « », and the typographic apostrophe ’. */
+function maskForTypography(s, spans) {
+    let out = String(s);
+    const blank = m => "x".repeat(m.length);
+    for (const q of spans || []) if (q) out = out.split(q).join(blank(q));
+    return out.replace(AR_RUN, blank).replace(/<[^>]*>|&[#a-zA-Z0-9]+;|\{[A-Za-z_][A-Za-z0-9_]*\}|https?:\/\/\S+/g, blank)
+        .replace(TL_WORD, w => TL_MARK.test(w) ? blank(w) : w);
+}
+const NBSP = /[\u00A0\u202F]/;
+function frenchTypography(tr, spans) {
+    const s = maskForTypography(tr, spans), out = [];
+    if (/'/.test(s)) out.push("a straight apostrophe: French writes ’");
+    if (/"/.test(s)) out.push("a straight quotation mark: French writes « »");
+    for (let i = 0; i < s.length; i++) {
+        const c = s[i], prev = s[i - 1], next = s[i + 1];
+        if (c === "«" && next !== undefined && !NBSP.test(next)) out.push("no no-break space after «");
+        if (c === "»" && prev !== undefined && !NBSP.test(prev)) out.push("no no-break space before »");
+        if (":;!?".indexOf(c) === -1 || i === 0) continue;
+        if (NBSP.test(prev) || ":;!?".indexOf(prev) !== -1) continue;
+        if (c === ":" && (/\d/.test(prev) && /\d/.test(next || "") || s.slice(i + 1, i + 3) === "//")) continue;
+        out.push(prev === " " ? `a space before "${c}": French puts a no-break space there` : `no no-break space before "${c}"`);
+    }
+    return [...new Set(out)];
+}
+const TYPOGRAPHY = { fr: frenchTypography };
+const typographyFor = code => TYPOGRAPHY[String(code || "").split("-")[0]] || null;
+
 /* The checks on one translation that need no browser (scope §4.8 step 2):
    every {placeholder} kept and none added; the English's arrows kept; every
    Arabic run exactly the source's; every glossary term rendered as the
-   glossary says. */
-function checkTranslation(en, tr, glossary) {
+   glossary says. M29.2a, with opts { lang, verse, verses }: transliteration
+   kept; the language's typography; and in a verse string (verse, its
+   inventory entry; verses, the language's verses.json) the references, the
+   credit and each excerpt (tools/verse-quotes.js). */
+function checkTranslation(en, tr, glossary, opts) {
     const problems = [];
+    const o = opts || {};
     const pe = placeholders(en).join(","), pt = placeholders(tr).join(",");
     if (pe !== pt) problems.push(`placeholders {${pe}} became {${pt}}`);
     const ap = arrowProblem(en, tr);
@@ -203,6 +270,12 @@ function checkTranslation(en, tr, glossary) {
         const re = new RegExp("(^|[^A-Za-z])" + g.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^A-Za-z])", "i");
         if (re.test(en) && tr.indexOf(g.tr) === -1) problems.push(`the glossary renders "${g.en}" as "${g.tr}"`);
     }
+    const VQ = require("./verse-quotes.js");
+    const quotes = o.verse && o.verse.kind !== "none" ? o.verse.quotes || [] : [];
+    problems.push(...transliterationProblems(VQ.maskQuotes(en, quotes.map(q => q.en)), VQ.maskQuotes(tr, quotes.map(q => q.tr)), glossary));
+    const typo = typographyFor(o.lang);
+    if (typo) problems.push(...typo(tr, quotes.map(q => q.tr)));
+    if (o.verse) problems.push(...VQ.checkVerseEntry(o.verse, tr, o.verses));
     return problems;
 }
 
@@ -216,14 +289,33 @@ function readLanguage(contentDir, code) {
         if (!fs.existsSync(p)) return fallback;
         try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) { errors.push(`i18n/${code}/${f}: cannot parse — ${e.message}`); return fallback; }
     };
-    const tm = read("tm.json", []), glossary = read("glossary.json", []);
+    const tm = read("tm.json", []), glossary = read("glossary.json", []), search = read("search-terms.json", null);
+    const verses = require("./verse-quotes.js").readVerses(contentDir, code);
+    errors.push(...verses.errors, ...validateSearch(search, code));
     let ui = {};
     if (fs.existsSync(path.join(dir, "ui.json"))) {
         const r = validateUi(fs.readFileSync(path.join(dir, "ui.json"), "utf8"));
         ui = r.ui; errors.push(...r.errors.map(e => `i18n/${code}/ui.json: ${e}`));
     }
     errors.push(...validateTm(tm, code), ...validateGlossary(glossary, code));
-    return { tm, glossary, ui, errors };
+    return { tm, glossary, ui, verses: verses.file, search, errors };
+}
+
+/* M29.2a — content/i18n/<code>/search-terms.json (m29.2_french_scope.md §4.5). */
+function validateSearch(f, code) {
+    const at = `i18n/${code}/search-terms.json`;
+    if (f === null) return [];
+    if (!f || typeof f !== "object" || Array.isArray(f)) return [`${at}: must be { elisions, stopwords, terms }`];
+    const errors = [];
+    for (const k of Object.keys(f)) if (["elisions", "stopwords", "terms"].indexOf(k) === -1) errors.push(`${at}: unknown field "${k}"`);
+    for (const k of ["elisions", "stopwords"]) if (!Array.isArray(f[k]) || f[k].some(w => typeof w !== "string" || !w.trim())) errors.push(`${at}: "${k}" is a list of words`);
+    if (!Array.isArray(f.terms)) errors.push(`${at}: "terms" is a list of { id, terms }`);
+    else f.terms.forEach((e, i) => {
+        if (!e || typeof e.id !== "string" || !Array.isArray(e.terms) || !e.terms.length || e.terms.some(t => typeof t !== "string" || !t.trim()))
+            errors.push(`${at}: terms[${i}] needs "id" (an entry of content/search-terms.json) and "terms", the language's words for it`);
+        for (const k of Object.keys(e || {})) if (["id", "terms"].indexOf(k) === -1) errors.push(`${at}: terms[${i}]: unknown field "${k}"; the targets are the English entry's`);
+    });
+    return errors;
 }
 
 function validateTm(tm, code) {
@@ -257,15 +349,32 @@ function validateGlossary(glossary, code) {
 /* Matching (§6.4), the checks on each entry (§6.5) and the interface
    strings, for one language. A live language fails on anything; a draft's
    missing and stale entries are reported, its broken entries still fail. */
-function checkLanguage(lang, files, source, uiSource) {
+function checkLanguage(lang, files, source, uiSource, content) {
     const errors = files.errors.slice(), report = {};
     const byKey = new Map();
     for (const e of Array.isArray(files.tm) ? files.tm : []) if (e && typeof e.en === "string") byKey.set(i18nKey(i18nNormalize(e.en), e.ctx || ""), e);
     const missing = [...source.map].filter(([k]) => !byKey.has(k)).map(([, s]) => s.en);
     const stale = [...byKey].filter(([k]) => !source.map.has(k)).map(([, e]) => e.en);
-    for (const [, e] of byKey) {
+    // M29.2a — the verse inventory (tools/verse-quotes.js): a translated verse
+    // string must be listed, so its excerpt is checked, even in a draft.
+    const VQ = require("./verse-quotes.js");
+    const inventory = new Map(((files.verses && files.verses.strings) || []).map(e => [VQ.entryKey({ i18nKey, i18nNormalize }, e), e]));
+    let verseRep = null;
+    if (content) {
+        verseRep = VQ.inventoryReport(files.verses, content, module.exports);
+        for (const f of verseRep.found) if (byKey.has(f._key) && !inventory.has(f._key))
+            errors.push(`${lang.code}: ${JSON.stringify(f.en.slice(0, 60))} carries or names a verse and isn't in i18n/${lang.code}/verses.json: run node tools/verse-quotes.js ${lang.code} --write`);
+        if (!files.verses) errors.push(`${lang.code}: i18n/${lang.code}/verses.json is missing: every draft and live language has the verse inventory (tools/verse-quotes.js)`);
+    }
+    for (const [k, e] of byKey) {
         if (typeof e.tr !== "string") continue;
-        for (const p of checkTranslation(e.en, e.tr, files.glossary)) errors.push(`${lang.code}: ${JSON.stringify(e.en.slice(0, 60))}: ${p}`);
+        const opts = { lang: lang.code, verse: inventory.get(k), verses: files.verses };
+        for (const p of checkTranslation(e.en, e.tr, files.glossary, opts)) errors.push(`${lang.code}: ${JSON.stringify(e.en.slice(0, 60))}: ${p}`);
+    }
+    // M29.2a — the language's search terms name English entries by id.
+    if (files.search && Array.isArray(files.search.terms) && content) {
+        const ids = new Set((content.searchTerms || []).map(e => e.id));
+        files.search.terms.forEach(e => { if (e && !ids.has(e.id)) errors.push(`${lang.code}: search-terms.json names "${e.id}", which content/search-terms.json doesn't have`); });
     }
     const uiMissing = Object.keys(uiSource).filter(k => files.ui[k] === undefined);
     for (const k of Object.keys(files.ui)) {
@@ -275,15 +384,36 @@ function checkLanguage(lang, files, source, uiSource) {
         const want = placeholders(src.other).join(",");
         for (const [c, s] of Object.entries(tr)) if (placeholders(s).join(",") !== want) errors.push(`${lang.code}: ui "${k}" (${c}) has placeholders {${placeholders(s).join(",")}}, the English {${want}}`);
         for (const [c, s] of Object.entries(tr)) { const ap = arrowProblem(src[c] !== undefined ? src[c] : src.other, s); if (ap) errors.push(`${lang.code}: ui "${k}" (${c}): ${ap}`); }
+        // M29.2a — transliteration and typography, as in the content.
+        const typo = typographyFor(lang.code);
+        for (const [c, s] of Object.entries(tr)) {
+            const en = src[c] !== undefined ? src[c] : src.other;
+            for (const p of transliterationProblems(en, s, files.glossary).concat(typo ? typo(s) : [])) errors.push(`${lang.code}: ui "${k}" (${c}): ${p}`);
+        }
     }
     report.content = { strings: source.map.size, translated: source.map.size - missing.length, missing, stale };
     report.ui = { strings: Object.keys(uiSource).length, missing: uiMissing };
+    if (verseRep) report.verses = { strings: verseRep.strings.length, counts: verseRep.counts, verses: verseRep.listed.length, added: verseRep.added, gone: verseRep.gone, uncached: verseRep.uncached };
     if (lang.status === "live") {
         missing.forEach(en => errors.push(`${lang.code} is live, and ${JSON.stringify(en.slice(0, 70))} has no translation`));
         stale.forEach(en => errors.push(`${lang.code} is live, and its entry for ${JSON.stringify(en.slice(0, 70))} matches no English in the app (the English changed?)`));
         uiMissing.forEach(k => errors.push(`${lang.code} is live, and the interface string "${k}" has no translation`));
+        if (verseRep) {
+            verseRep.added.forEach(e => errors.push(`${lang.code} is live, and the verse string ${JSON.stringify(e.en.slice(0, 60))} isn't in its verses.json`));
+            verseRep.gone.forEach(e => errors.push(`${lang.code} is live, and its verses.json lists ${JSON.stringify(e.en.slice(0, 60))}, which matches no English in the app`));
+            verseRep.uncached.forEach(v => errors.push(`${lang.code} is live, and verse ${v} isn't in its verses.json cache`));
+        }
     }
     return { errors, report };
+}
+
+/* M29.2a — a language file's search words, or null when it has none. */
+function packSearch(files) {
+    const f = files.search;
+    if (!f || !((f.terms || []).length || (f.elisions || []).length || (f.stopwords || []).length)) return null;
+    const terms = {};
+    for (const e of f.terms || []) if (e && e.id) terms[e.id] = (terms[e.id] || []).concat(e.terms);
+    return { elisions: f.elisions || [], stopwords: f.stopwords || [], terms };
 }
 
 /* A language file's content: key -> translation, for the current entries. */
@@ -309,7 +439,59 @@ function sourceAsTm(source, tr, batch) {
     return [...source.map.values()].map(s => Object.assign({ en: s.en }, s.ctx ? { ctx: s.ctx } : {}, { tr: tr(s.en), batch, flags: [] }));
 }
 
+/* M29.2a — the compiled CONTENT tables, read from index.html's generated
+   block, which `npm run content:check` keeps in step with content/*.json. */
+function appContent(root) {
+    const vm = require("vm");
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const a = html.indexOf("/* ===== AUTO-GENERATED by tools/build-content.js");
+    const b = html.indexOf("/* ===== END AUTO-GENERATED (CONTENT) ===== */");
+    const ctx = {};
+    vm.createContext(ctx);
+    vm.runInContext(html.slice(a, b) + "\n;this.CONTENT = CONTENT;", ctx);
+    return ctx.CONTENT;
+}
+
+/* M29.2a — where each string appears: key -> [{ table, id, level, unit,
+   lesson, where }], in the field list's order. A lesson's level and unit
+   are its curriculum entry's. */
+function stringPlaces(content) {
+    const places = new Map();
+    const cur = content.curriculum || {};
+    const curLessons = new Map((cur.lessons || []).map(l => [l.id, l]));
+    const byPrefix = {};
+    for (const f of FIELDS) {
+        const bare = f.split("#")[0], i = bare.indexOf("[]");
+        (byPrefix[bare.slice(0, i)] = byPrefix[bare.slice(0, i)] || []).push(bare.slice(i + 3) + (f.indexOf("#") !== -1 ? f.slice(f.indexOf("#")) : ""));
+    }
+    for (const [table, rest] of Object.entries(byPrefix)) {
+        const arr = table.split(".").reduce((o, k) => (o ? o[k] : undefined), content);
+        if (!Array.isArray(arr)) continue;
+        for (const item of arr) {
+            let level = item.level || null, unit = null, lesson = null;
+            if (table === "curriculum.units") unit = item.id;
+            if (table === "curriculum.lessons") { unit = item.unitId; lesson = item.id; }
+            if (table === "lessons") {
+                const cl = curLessons.get(item.curriculumLessonId);
+                lesson = item.curriculumLessonId || item.id;
+                unit = cl ? cl.unitId : null;
+                level = cl ? cl.level : (/^([abc][0-2])-/i.exec(item.id || "") || [])[1] || null;
+                if (level) level = level.toUpperCase();
+            }
+            for (const f of rest) i18nWalk(item, [f], (holder, k, ctx) => {
+                const v = holder[k];
+                if (typeof v !== "string" || !LATIN.test(v)) return;
+                const key = i18nKey(i18nNormalize(v), ctx);
+                if (!places.has(key)) places.set(key, []);
+                places.get(key).push({ table, id: item.id || null, level, unit, lesson, where: `${table} ${item.id || "?"} ${f.split("#")[0]}` });
+            });
+        }
+    }
+    return places;
+}
+
 module.exports = {
     FIELDS, NOT_LEARNER_KEYS, NOT_LEARNER_PATHS, RUNTIME_FUNCTIONS, i18nNormalize, i18nKey, i18nWalk, sourceStrings, unlistedFields, arabicRuns,
-    checkTranslation, readLanguage, validateTm, validateGlossary, checkLanguage, packContent, pseudoContent, sourceAsTm,
+    checkTranslation, readLanguage, validateTm, validateGlossary, validateSearch, checkLanguage, packContent, packSearch, pseudoContent, sourceAsTm,
+    transliterationProblems, frenchTypography, typographyFor, appContent, stringPlaces,
 };

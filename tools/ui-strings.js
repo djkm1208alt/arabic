@@ -273,9 +273,15 @@ function unusedKeys(ui, html) {
    left. Never listed, never shown to a learner: QA turns them on with
    localStorage["learnArabic_langQA"]. */
 const ACCENT = { a: "á", e: "é", i: "í", o: "ó", u: "ú", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú" };
+/* M29.2a — a transliterated word (one with ā, ī, ū, ḥ, ṣ, ḍ, ṭ, ẓ, ʿ or ʾ)
+   is the same in every language, so the pseudo-languages keep it too, as
+   tools/content-i18n.js checks a translation does. */
+const PSEUDO_WORD = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u02BE\u02BF]+(?:['\u2019-][A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u02BE\u02BF]+)*/g;
+const PSEUDO_KEEP = /[āīūḥṣḍṭẓĀĪŪḤṢḌṬẒʿʾ]/;
 function pseudo(s) {
     const parts = String(s).split(/(<[^>]*>|&[#a-zA-Z0-9]+;|\{[A-Za-z_][A-Za-z0-9_]*\})/);
-    return "⟦" + parts.map((p, i) => (i % 2 ? p : p.replace(/[aeiouAEIOU]/g, c => c + ACCENT[c]))).join("") + "⟧";
+    const accent = p => p.replace(PSEUDO_WORD, w => PSEUDO_KEEP.test(w) ? w : w.replace(/[aeiouAEIOU]/g, c => c + ACCENT[c]));
+    return "⟦" + parts.map((p, i) => (i % 2 ? p : accent(p))).join("") + "⟧";
 }
 function pseudoTable(ui) {
     const out = {};
