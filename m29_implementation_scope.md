@@ -1,6 +1,6 @@
 # M29.1 — Implementation plan (the learner's-language machinery)
 
-**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is merged via PR #157 (§7.1). M29.1d2, the rest of the script's strings, is merged via PR #158 (§7.2): the script writes no interface English of its own. M29.1e, right to left and longer text, is merged via PR #159 (§8.1). M29.1f, the language choice, is built (§9.1).
+**Status:** ✅ Approved 2026-12-30 with every §10 recommendation (P1–P10). It splits M29.1 into PRs and says how each is built and checked. M29.1a, the old `fr` data, is merged via PR #154 (§4.1). M29.1b, the core and the markup, is merged via PR #155 (§5.8). M29.1c, content by language, is merged via PR #156 (§6.7). M29.1d1, the lesson engine's strings, is merged via PR #157 (§7.1). M29.1d2, the rest of the script's strings, is merged via PR #158 (§7.2): the script writes no interface English of its own. M29.1e, right to left and longer text, is merged via PR #159 (§8.1). M29.1f, the language choice, is merged via PR #161 (§9.1). **M29.1 is done** (§13, 2027-01-02).
 
 **Parent:** [m29_learners_language_scope.md](m29_learners_language_scope.md) (approved 2026-12-22) · [ROADMAP.md](ROADMAP.md) M29. The scope says *what* and *why*; this doc says in what order and how. Where the two disagree, the scope wins, and this doc gets fixed.
 
@@ -502,7 +502,7 @@ The checks that need a browser run inside QA: overflow at 375 px, direction, and
   - The other checks are clean.
 
 ### 9.1 As built (M29.1f)
-- **Branch:** `claude/m29-1f-choice`, from `main` at `01805da`.
+- **Branch:** `claude/m29-1f-choice`, from `main` at `01805da`; merged via PR #161 (`0f551a3`, 2027-01-02), after its CI run passed 327 / 327.
 - **`progress.lang`:**
   - **Stored:** `loadProgress()` passes a stored code through and otherwise leaves the key off, so a profile that never picks is saved exactly as before. A code that isn't live on this device is kept, since another device may have it; the page loads English.
   - **Synced:** `lang` is in `SYNC_FIELDS`, and in `SYNC_ACCOUNT_WINS` for the first merge (§10 P10). Nothing is sent until the learner picks. The server needed no change (§2).
@@ -580,3 +580,53 @@ All ten recommendations were approved by the user on 2026-12-30.
 - **The overlay and code that reads English:** a renderer that compares content English would break only in another language. §6.3's audit lists them, and the `xx` walks over every step catch what it misses.
 - **`index.html` size:** `ui.json`'s keys and the loader add a little; removing `fr` (M29.1a) takes off more. Each PR records the size.
 - **The rendered-text walk's run time:** every step of every lesson on three tracks is a large walk. Rendering into an off-screen container keeps it to minutes; the PR records the time.
+
+---
+
+## 13. Close-out (M29.1 done, 2027-01-02)
+
+**Merged:**
+
+| Part | PR | Merge commit | Merged |
+|---|---|---|---|
+| The plan, and M29.1a: the old `fr` data removed | #154 | `e972607` | 2026-12-31 |
+| M29.1b: the core and the markup | #155 | `5769755` | 2026-12-31 |
+| M29.1c: content by language | #156 | `48af2a6` | 2026-12-31 |
+| M29.1d1: the lesson engine's strings | #157 | `49a3492` | 2026-12-31 |
+| M29.1d2: the rest of the script's strings | #158 | `1d18c86` | 2026-12-31 |
+| M29.1e: right to left and longer text | #159 | `b63d776` | 2027-01-01 |
+| M29.1f: the language choice | #161 | `0f551a3` | 2027-01-02 |
+
+PR #160, between them, isn't part of M29.1: it added CI (`.github/workflows/ci.yml`), which runs `content:check` and the full QA battery on every push and pull request. #161 was the first M29.1 PR it checked.
+
+**The scope's acceptance for M29.1** (`m29_learners_language_scope.md` §6), each met:
+1. **Every interface string comes from `content/ui.json`, and `xx` renders every view with no unwrapped English** (§7.2). The allowlist is empty, and QA fails on any English outside `⟦…⟧`.
+2. **The content layer looks up any string by language and falls back to English,** tested with the pseudo-languages (§6.7).
+3. **`xx-rtl` renders every view mirrored, with no overlap at 375 px, and the a11y audit passes in it** (§8.1): `tools/i18n-layout.js` and `a11y-audit.js --lang xx-rtl`.
+4. **The language step and the Settings choice work, and are hidden while English is the only live language** (§9.1).
+5. **`content:check` knows draft and live languages,** and fails on a live language's missing or stale string. It was run end to end on a fixture language (§6.7).
+6. **The `fr` fields are gone,** and the build and schemas no longer mention them (§4.1). `tools/content-lint.js` rejects them.
+7. **`npm run qa`, the a11y audit and `content:check` are clean, and English rendering is unchanged.** Every PR's `signed-out-diff` was byte-identical to `main`, and so was `rendered-text-diff` from M29.1b on, which built it.
+
+**Changes from the plan,** each recorded where it was made:
+- **§6.7:** the hand-written lessons and tables moved to M29.1d, and the overlay runs before the derived tables are built.
+- **§8.1:** arrows are turned round by the app, not held in `sym.*` keys.
+- **§9.1:** switching language reloads the page instead of re-rendering in place (§10 P8).
+
+**The numbers at the end:**
+- **Strings:** 1,036 interface strings (155 in the markup), and 9,947 content strings to translate, in 13,514 places.
+- **`index.html`:** 4,215,709 bytes at the plan's start (`be599cf`), 3,881,746 at the end. Removing `fr` took off more than the machinery added.
+- **QA:** 327 checks.
+
+**Left for later** (noted, not scoped):
+- **Search in another language** stays English (§10 P9). Each language's batch carries its own search terms; M29.2's plan covers French's.
+- **A placement test in progress** starts over when the learner switches language. The cheapest fix is to hide Settings' language group while a placement test or review session runs (§9.1).
+- **A language that arrives by sync** is used from the page's next load (§9.1).
+- **The a11y audit** starts from an onboarded profile, so onboarding (its language step and goal step) isn't in it. The layout walk checks both at 375 px in `xx` and `xx-rtl`.
+- **The service worker** is checked by hand, since QA runs from `file://` (§9.1).
+
+**Next: M29.2, French** (scope §4.1):
+- **What:** French for the interface and for 100% of the built content, built in batches by level, each checked and merged as a draft, then released together (R8).
+- **Verses:** meanings quoted from Hamidullah (R5).
+- **Checking:** the user spot-checks French (R9).
+- **First step:** M29.2 starts with its own plan.
