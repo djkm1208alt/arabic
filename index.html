@@ -11,15 +11,27 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <script>
-/* M29.1c — another language's file, lang/<code>.js, loads here, before the
-   app's script, so its strings are in place before any view or table is
-   built from the content. English loads nothing. The only other languages
-   yet are the QA pseudo-languages, which localStorage["learnArabic_langQA"]
-   turns on (m29_implementation_scope.md §6.3). */
+/* M29.1c, M29.1f — the learner's language file, lang/<code>.js, loads here,
+   before the app's script, so its strings are in place before any view or
+   table is built from the content. The language is progress.lang, the
+   learner's choice; absent, "en", or a language that isn't live means
+   English, which loads nothing. The QA flag, localStorage["learnArabic_langQA"]
+   ("en", "xx" or "xx-rtl"), lists the pseudo-languages too and, until the
+   learner picks, starts in the one it names (m29_implementation_scope.md
+   §6.3, §9). A code is written into the tag only if it is on one of those
+   lists. */
 (function () {
-    var code = null;
-    try { code = localStorage.getItem("learnArabic_langQA"); } catch (e) { /* storage unavailable */ }
-    if (code !== "xx" && code !== "xx-rtl") return;
+    var LANG_LIVE = [];   // the live languages' codes: tools/build-content.js writes this list from content/i18n/languages.json
+    var qa = null, chosen = null;
+    try { qa = localStorage.getItem("learnArabic_langQA"); } catch (e) { /* storage unavailable */ }
+    try {
+        var saved = JSON.parse(localStorage.getItem("learnArabic_progress_v2"));   // STORAGE_KEY
+        if (saved && typeof saved.lang === "string") chosen = saved.lang;
+    } catch (e) { /* no profile, or one that can't be read */ }
+    var pseudo = qa === "en" || qa === "xx" || qa === "xx-rtl";
+    function listed(c) { return LANG_LIVE.indexOf(c) !== -1 || (pseudo && (c === "xx" || c === "xx-rtl")); }
+    var code = chosen === "en" ? null : chosen && listed(chosen) ? chosen : pseudo && qa !== "en" ? qa : null;
+    if (!code) return;
     window.LANG_REQUEST = code;
     document.write('<script src="lang/' + code + '.js"><\/script>');
 })();
@@ -5170,10 +5182,12 @@ const UI_STRINGS = {
   "modal.close": "Close",
   "settings.prefs": "Learning Preferences",
   "settings.emphasis": "Learning Emphasis",
+  "settings.language": "App Language",
   "settings.done": "Done",
   "onboarding.aria": "Choose your learning goal",
   "onboarding.title": "What is your primary Arabic goal?",
   "onboarding.sub": "This tailors the vocabulary and examples you see. You can change it any time in Settings — it never resets your progress.",
+  "onboarding.language": "Choose the app’s language",
   "auth.err.missing": "Enter your email address and a password.",
   "auth.err.wrongCredentials": "Wrong email or password.",
   "auth.err.emailTaken": "That email is already registered. Choose “Sign in” instead.",
@@ -5613,13 +5627,29 @@ function i18nWalk(root, fields, visit) {
    that language is chosen; an English learner loads nothing new.
    M29.1c: the small script in <head> loads it, before this script runs,
    so the content below is translated before anything is built from it.
-   No language is live yet, and the learner's choice comes with
-   M29.1f. Until then the only other languages are the QA
-   pseudo-languages, which only localStorage["learnArabic_langQA"]
-   turns on. m29_implementation_scope.md §5, §6.
+   M29.1f: the language is the learner's choice, progress.lang, made in
+   onboarding or Settings from the live languages. No language is live
+   yet, so the choice is hidden; the QA flag, localStorage
+   ["learnArabic_langQA"], lists the pseudo-languages, which shows it.
+   m29_implementation_scope.md §5, §6, §9.
    ============================================================ */
 const PSEUDO_LANGS = ["xx", "xx-rtl"];
 const LANG_QA_KEY = "learnArabic_langQA";
+/* M29.1f — the pseudo-languages as the choice lists them, while the QA flag
+   is set. A name is data, in its own language, never translated. */
+const PSEUDO_LANG_LIST = [{ code: "xx", name: "⟦xx⟧", dir: "ltr" }, { code: "xx-rtl", name: "⟦xx-rtl⟧", dir: "rtl" }];
+const LANG_CODE_RE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+function langQaOn() {
+    const v = safeStorageGet(LANG_QA_KEY);
+    return v === "en" || PSEUDO_LANGS.indexOf(v) !== -1;
+}
+/* The languages a learner can choose: English and every live language, as
+   the loader in <head> allows them, and the pseudo-languages while the QA
+   flag is set. One entry means there is nothing to choose (scope R4). */
+function selectableLanguages() {
+    const list = LANGUAGES.filter(l => l.status === "source" || l.status === "live").map(l => ({ code: l.code, name: l.name, dir: l.dir }));
+    return langQaOn() ? list.concat(PSEUDO_LANG_LIST) : list;
+}
 /* The language the page started in, and its file: English and null unless
    <head> asked for another language and its file registered itself. */
 const LANG_START = (() => {
@@ -8342,6 +8372,11 @@ function loadProgress() {
         nudgeLastShown: saved.nudgeLastShown || null,
         nudgesDismissed: Array.isArray(saved.nudgesDismissed) ? saved.nudgesDismissed : [],
     };
+    /* M29.1f — the learner's language, once they pick one. Absent means
+       English; the key is left off rather than set to null, so a profile
+       that never picks is saved exactly as before. A code that isn't live
+       here is kept (another device may have it); <head> loads English. */
+    if (typeof saved.lang === "string" && LANG_CODE_RE.test(saved.lang)) loaded.lang = saved.lang;
     /* M22 — sync clocks (MILESTONE 22 — SYNC CORE). Passed through when
        stored; otherwise the key is left off entirely rather than set to
        null, so a signed-out save stays byte-identical to before M22. */
@@ -8510,6 +8545,85 @@ function buildEmphasisOptions(selected, onPick) {
     return wrap;
 }
 
+/* ---- M29.1f: the language choice (onboarding + Settings) ----
+   Each language is listed by its own name (data, never translated), and
+   only while there is more than one to choose (scope R4). */
+function buildLanguageOptions(selected, onPick) {
+    const wrap = document.createElement("div");
+    wrap.className = "emphasis-options lang-options";
+    for (const l of selectableLanguages()) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emphasis-option lang-option" + (l.code === selected ? " selected" : "");
+        btn.setAttribute("aria-pressed", l.code === selected ? "true" : "false");
+        btn.dataset.lang = l.code;
+        const text = document.createElement("span");
+        text.className = "eo-text";
+        const name = document.createElement("span");
+        name.className = "eo-title";
+        name.lang = l.code;
+        name.dir = l.dir;
+        name.setAttribute("data-i18n-skip", "");
+        name.textContent = l.name;
+        text.appendChild(name);
+        const check = document.createElement("span");
+        check.className = "eo-check";
+        check.setAttribute("aria-hidden", "true");
+        check.textContent = "✓";
+        btn.append(text, check);
+        btn.onclick = () => onPick(l.code);
+        wrap.appendChild(btn);
+    }
+    return wrap;
+}
+
+/* The learner picks a language. It is saved as progress.lang (and synced
+   when signed in); a language other than the one on screen reloads the page
+   into it. A reload is how every table built at load, from the content and
+   from t(), is rebuilt in the new language (m29_implementation_scope.md
+   §9.1). The view comes back from the URL; `resume` brings back a lesson in
+   progress at the same step, and Settings if it was open. Returns true
+   when the page is reloading. */
+const LANG_RESUME_KEY = "learnArabic_langResume";
+function chooseLanguage(code, resume) {
+    if (!selectableLanguages().some(l => l.code === code)) return false;
+    progress.lang = code;
+    saveProgress();
+    if (code === uiLang) return false;
+    if (resume) { try { sessionStorage.setItem(LANG_RESUME_KEY, JSON.stringify(resume)); } catch (e) { /* the view still comes back from the URL */ } }
+    location.reload();
+    return true;
+}
+function languageResumeState(settingsOpen) {
+    const r = { settings: !!settingsOpen };
+    if (currentView === "lesson" && activeLesson) {
+        r.lesson = activeLesson.isCurriculum
+            ? { kind: "c", id: activeLesson.curriculumLessonId, step: lessonStepIndex, returnView: lessonReturnView }
+            : { kind: "p", id: activeLesson.id, step: lessonStepIndex, returnView: lessonReturnView };
+    }
+    return r;
+}
+/* After the reload: the lesson and its step, then Settings, once. A
+   placement test or review session in progress isn't kept in progress, so
+   it comes back to the home view, as after any reload. */
+function resumeAfterLanguageSwitch() {
+    let r = null;
+    try {
+        r = JSON.parse(sessionStorage.getItem(LANG_RESUME_KEY) || "null");
+        sessionStorage.removeItem(LANG_RESUME_KEY);
+    } catch (e) { r = null; }
+    if (!r || typeof r !== "object") return;
+    const L = r.lesson;
+    if (L && typeof L.id === "string") {
+        if (L.kind === "c") startCurriculumLesson(L.id, L.returnView); else startLesson(L.id, L.returnView);
+        if (currentView === "lesson" && activeLesson && typeof L.step === "number" && L.step > 0) {
+            lessonStepIndex = Math.min(Math.floor(L.step), activeLesson.steps.length - 1);
+            renderLessonStep();
+        }
+    }
+    if (r.settings === true && progress.onboarded) openSettings();
+}
+
 /* ---- modal shell ---- */
 let emphasisModalKeydown = null;
 function closeEmphasisModal() {
@@ -8545,6 +8659,20 @@ function openSettings() {
         + `<button class="icon-btn" aria-label="${t("modal.close")}" onclick="closeEmphasisModal()">✕</button></div>`
         + `<p class="modal-sub">${t("settings.prefs")}</p>`;
 
+    // M29.1f — the learner's language, first, as in onboarding; hidden while
+    // English is the only one (scope R4).
+    if (selectableLanguages().length > 1) {
+        const langGroup = document.createElement("div");
+        langGroup.className = "modal-pref-group";
+        langGroup.setAttribute("role", "group");
+        langGroup.setAttribute("aria-labelledby", "settingsLangLabel");
+        langGroup.innerHTML = `<span class="modal-pref-label" id="settingsLangLabel">${t("settings.language")}</span>`;
+        langGroup.appendChild(buildLanguageOptions(uiLang, code => {
+            if (!chooseLanguage(code, languageResumeState(true))) openSettings();   // the same language: just show it picked
+        }));
+        card.appendChild(langGroup);
+    }
+
     const empGroup = document.createElement("div");
     empGroup.className = "modal-pref-group";
     empGroup.innerHTML = `<span class="modal-pref-label">${t("settings.emphasis")}</span>`;
@@ -8553,9 +8681,6 @@ function openSettings() {
         openSettings();   // re-render the panel so the selected card updates
     }));
     card.appendChild(empGroup);
-
-    // No language choice here while English is the only language (M29):
-    // French stays hidden until it is complete and live (M29.2).
 
     // M22.3 — accounts (behind a preview flag until M22.6).
     card.appendChild(buildAccountGroup());
@@ -8568,11 +8693,14 @@ function openSettings() {
     openEmphasisModal(card);
 }
 
-/* ---- surface 1: first-run onboarding (goal step) ----
-   The app has no onboarding flow today; this is the goal step. The UI-language
-   pick that precedes it in the full design lands with M29 (English-only until
-   then). Existing profiles are treated as onboarded, so they never see this. */
+/* ---- surface 1: first-run onboarding (language, then goal) ----
+   M29.1f: the language step comes first, so everything after it is in the
+   chosen language (scope §4.5); it is skipped once progress.lang is set, and
+   hidden while English is the only language. Picking another language
+   reloads the page, which comes back here at the goal step. Existing
+   profiles are treated as onboarded, so they never see this. */
 function showOnboarding() {
+    if (!progress.lang && selectableLanguages().length > 1) { showLanguageStep(); return; }
     const card = document.createElement("div");
     card.className = "modal-card";
     card.setAttribute("role", "dialog");
@@ -8586,6 +8714,18 @@ function showOnboarding() {
         setEmphasis(v, { silent: true });   // saves emphasis + onboarded together
         closeEmphasisModal();
         if (currentView) setView(currentView, { fromHash: true });
+    }));
+    openEmphasisModal(card, { dismissible: false });
+}
+function showLanguageStep() {
+    const card = document.createElement("div");
+    card.className = "modal-card";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-label", t("onboarding.language"));
+    card.innerHTML = `<div class="modal-head"><h2>${t("onboarding.language")}</h2></div>`;
+    card.appendChild(buildLanguageOptions(uiLang, code => {
+        if (!chooseLanguage(code, null)) showOnboarding();   // the language on screen: on to the goal step
     }));
     openEmphasisModal(card, { dismissible: false });
 }
@@ -8866,7 +9006,7 @@ const HLC_MAX_AHEAD_MS = 24 * 60 * 60 * 1000;
 
 /* Single values, by local name. `streak` covers streak + lastStudied;
    `dailyProgress` is stored on the server as `dailyProgress/<deviceId>`. */
-const SYNC_FIELDS = ["emphasis", "dailyGoal", "placementResult", "quizBest", "onboarded", "nudgeLastShown", "streak", "dailyProgress"];
+const SYNC_FIELDS = ["emphasis", "dailyGoal", "placementResult", "quizBest", "onboarded", "nudgeLastShown", "streak", "dailyProgress", "lang"];   // lang: M29.1f
 /* Sets: per-item clock, removes kept as tombstones. */
 const SYNC_TOMBSTONE_SETS = ["lessonsCompleted", "mastered"];
 /* Sets: add-only (union); a remove is never synced. */
@@ -9063,6 +9203,8 @@ function syncReadField(p, local) {
             return (typeof p.quizBest === "number" && isFinite(p.quizBest)) ? p.quizBest : undefined;
         case "onboarded":
             return p.onboarded === true;
+        case "lang":   // M29.1f — only once the learner has picked
+            return typeof p.lang === "string" ? p.lang : undefined;
         case "streak": {
             const day = toSyncDate(p.lastStudied);
             return day ? { streak: p.streak || 0, lastStudied: day } : undefined;
@@ -9084,6 +9226,10 @@ function syncWriteField(p, local, value) {
             return;
         case "dailyProgress":
             p.dailyProgress = { date: (value && fromSyncDate(value.date)) || null, count: (value && value.count) || 0 };
+            return;
+        case "lang":   // M29.1f — a code, or nothing; the page uses it from its next load
+            if (typeof value === "string" && LANG_CODE_RE.test(value)) p.lang = value;
+            else delete p.lang;
             return;
         default:
             p[local] = value;
@@ -9660,7 +9806,7 @@ var SYNC_BACKOFF_MIN_MS = 30 * 1000;
 var SYNC_BACKOFF_MAX_MS = 5 * 60 * 1000;
 var SYNC_KEEPALIVE_MAX_CHARS = 60 * 1024;   // keepalive bodies are capped at 64 KB
 var SYNC_NO_EVENTS_HLC = "999999999999999.999999";   // as since_hlc / snapshot_hlc: no events, no snapshot body
-var SYNC_ACCOUNT_WINS = ["emphasis", "dailyGoal", "placementResult"];   // D5
+var SYNC_ACCOUNT_WINS = ["emphasis", "dailyGoal", "placementResult", "lang"];   // D5; lang: M29.1f, §10 P10
 var SYNC_COURSE_SLUG = "arabic-core";
 
 // `var`, not `let`: saveProgress() reads these, and must never hit a
@@ -9813,8 +9959,9 @@ function syncMaxHlc(rows) {
 
 /* D5, the first merge for this account on this device (§6.3). Pull first;
    then build `progress.sync`:
-     - emphasis, dailyGoal, placementResult: the account's value wins where
-       it has one; otherwise the device's value is stamped and pushed;
+     - emphasis, dailyGoal, placementResult and lang (M29.1f): the
+       account's value wins where it has one; otherwise the device's value
+       is stamped and pushed;
      - set items: the account's are added to the device, and the device's
        count as added now (stamped with hlcNow(), so they beat an older
        remove on the account); items already on the account need no push;
@@ -18805,6 +18952,7 @@ function bootApp() {
     renderAlphabetGrid();
     initRouter();
     maybeShowOnboarding(); // M28 — first-run goal step (returning learners skip it)
+    resumeAfterLanguageSwitch(); // M29.1f — after a language switch: the lesson step, and Settings
     backfillInteractionEventsToIdb(); // M19.5 — fire-and-forget, never blocks boot
     syncStart(); // M22.4 — signed in only; returns at once without a session
 }

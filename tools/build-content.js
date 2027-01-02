@@ -1083,6 +1083,11 @@ function compile(data, legacyMap) {
     ].join("\n");
 }
 
+/* M29.1f — the live languages' codes in the loader in <head>, which runs
+   before the app's script and so can't read LANGUAGES. */
+const HEAD_LIVE_RE = /(var LANG_LIVE = )(\[[^\]\n]*\])(;)/;
+function headLiveList(html) { const m = HEAD_LIVE_RE.exec(html); return m ? m[2] : null; }
+
 function extractBlock(html) {
     const i = html.indexOf(MARKER_START);
     const j = html.indexOf(MARKER_END);
@@ -1217,6 +1222,7 @@ function main() {
         console.log(`  ${lang.code} (${lang.status}): ${c.translated} of ${c.strings} content strings translated, ${c.stale.length} stale; ${report.ui.strings - report.ui.missing.length} of ${report.ui.strings} interface strings`);
     });
     const langErrors = langChecks.flatMap(c => c.lang.status === "live" ? c.errors : []);
+    const liveCodes = JSON.stringify(data._languages.filter(l => l.status === "live").map(l => l.code));
     const liveFiles = data._languages.filter(l => l.status === "live").map(l => ({ file: path.join(ROOT, "lang", l.code + ".js"), text: languageFile(packFor(l)) }));
     const current = extractBlock(html);
 
@@ -1234,6 +1240,11 @@ function main() {
         if (langErrors.length) {
             console.error("languages FAILED — a live language must translate every string (m29_learners_language_scope.md §4.9):");
             langErrors.forEach(e => console.error("  - " + e));
+            process.exit(1);
+        }
+        if (headLiveList(html) === null) { console.error("--check: the loader's LANG_LIVE list isn't in index.html's <head>"); process.exit(1); }
+        if (headLiveList(html) !== liveCodes) {
+            console.error(`STALE — <head>'s LANG_LIVE is ${headLiveList(html)}, not ${liveCodes} (content/i18n/languages.json). Run: node tools/build-content.js --write-app`);
             process.exit(1);
         }
         const staleFiles = liveFiles.filter(f => !fs.existsSync(f.file) || lf(fs.readFileSync(f.file, "utf8")) !== lf(f.text));
@@ -1256,7 +1267,9 @@ function main() {
         const withBlock = html.replace(current, block.replace(/\n/g, eol));
         // M29.1b — then the markup's interface strings, from content/ui.json.
         const written = syncMarkup(withBlock, data._ui, { write: true });
-        const updated = written.html;
+        // M29.1f — and <head>'s list of live languages.
+        if (headLiveList(written.html) === null) { console.error("--write-app: the loader's LANG_LIVE list isn't in index.html's <head>"); process.exit(2); }
+        const updated = written.html.replace(HEAD_LIVE_RE, (m, a, list, b) => a + liveCodes + b);
         if (lf(updated) === lf(html)) console.log("index.html CONTENT block and interface strings already current.");
         else {
             fs.writeFileSync(INDEX_HTML, updated);

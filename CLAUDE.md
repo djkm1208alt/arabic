@@ -44,6 +44,12 @@ pronunciation, dark mode. Deployed via GitHub Pages, auto-built from `main`.
   them round. `node tools/i18n-layout.js` checks every screen at 375 px in
   `xx` and `xx-rtl`, with `xx-rtl` the mirror image of `xx`. `npm run qa`
   runs it (`m29_implementation_scope.md` §8.1).
+- **The learner's language** (M29.1f) is `progress.lang`, chosen in
+  onboarding and Settings from the live languages; the choice is hidden
+  while English is the only one. `<head>` loads the language's file before
+  the script runs, and switching reloads the page, so nothing built at load
+  is rebuilt in place. `<head>`'s `LANG_LIVE` list is written by
+  `content:write` (`m29_implementation_scope.md` §9.1).
 - **Content's English stays in `content/*.json`** (M29.1c). Another
   language's translations go in `content/i18n/<code>/` (`tm.json`,
   `glossary.json`, `ui.json`); `content:check` fails on a live language's

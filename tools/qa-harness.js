@@ -3833,6 +3833,51 @@ async function main() {
         assert(fail.length === 0, fail.join("\n"));
     });
 
+    await check("M29.1f / §10 P10: a signed-in learner's language syncs: nothing is sent before they pick, the account's language wins at the first merge, and a new choice is stamped and pushed", async () => {
+        const fail = [];
+        const old = "000000000000100.000000";
+        // An account with a language, and a device that picked another.
+        {
+            const mock = makeAuthMock({ users: [{ email: "l@example.invalid", password: "pw-llllll" }] });
+            const uid = mock.users.get("l@example.invalid").id;
+            mock.sync.seed(uid, { fields: [{ field: "lang", value: "xx", hlc: old, device_id: "dev-other" }], set_items: [] });
+            const { context, page, pageErrors } = await authPage(mock, { progress: { onboarded: true, emphasis: "both", lang: "en" } });
+            await openAccountDialog(page, "signin");
+            await submitAccount(page, "l@example.invalid", "pw-llllll");
+            await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+            const done = await settle(page);
+            const st = await page.evaluate(() => ({ lang: progress.lang, saved: JSON.parse(localStorage.getItem(STORAGE_KEY)).lang, html: document.documentElement.lang }));
+            const row = () => mock.sync.rows(uid).fields.find(x => x.field === "lang");
+            if (done.pending !== 0 || done.state !== "idle") fail.push(`not settled: ${JSON.stringify(done)}`);
+            if (st.lang !== "xx" || st.saved !== "xx") fail.push(`the account's language should win at the first merge: progress.lang ${st.lang}, saved ${st.saved}`);
+            if (st.html !== "en") fail.push(`the page should stay in its language until its next load: <html lang=${st.html}>`);
+            const r0 = row();
+            if (!r0 || r0.value !== "xx" || r0.hlc !== old || r0.device_id !== "dev-other") fail.push(`the account's row should be untouched: ${canon(r0)}`);
+            await page.evaluate(async () => { progress.lang = "xx-rtl"; saveProgress(); await syncNow(); });
+            await settle(page);
+            const r1 = row(), dev = await page.evaluate(() => getDeviceId());
+            if (!r1 || r1.value !== "xx-rtl" || !(r1.hlc > old) || r1.device_id !== dev) fail.push(`a new choice should be pushed: ${canon(r1)}`);
+            if (pageErrors.length) fail.push("page errors: " + pageErrors.join("; "));
+            await context.close();
+        }
+        // A device that never picked, and an account with none: no lang row.
+        {
+            const mock = makeAuthMock({ users: [{ email: "m@example.invalid", password: "pw-mmmmmm" }] });
+            const uid = mock.users.get("m@example.invalid").id;
+            const { context, page, pageErrors } = await authPage(mock, { progress: { onboarded: true, emphasis: "both" } });
+            await openAccountDialog(page, "signin");
+            await submitAccount(page, "m@example.invalid", "pw-mmmmmm");
+            await page.waitForSelector("#accountSignOutBtn", { timeout: 5000 });
+            await settle(page);
+            const st = await page.evaluate(() => ({ has: Object.prototype.hasOwnProperty.call(progress, "lang"), read: syncReadField(progress, "lang") === undefined }));
+            if (st.has || !st.read) fail.push(`a device that never picked: progress has lang ${st.has}, syncReadField undefined ${st.read}`);
+            if (mock.sync.rows(uid).fields.some(x => x.field === "lang")) fail.push("a lang row was pushed for a learner who never picked");
+            if (pageErrors.length) fail.push("page errors: " + pageErrors.join("; "));
+            await context.close();
+        }
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
     await check("M22.4: two browser contexts sharing the mock converge (added and removed set items, single values, the later edit wins)", async () => {
         const mock = makeAuthMock();
         const s = mock.seed("h@example.invalid", "pw-hhhhhh");
@@ -5052,6 +5097,124 @@ async function main() {
         const found = await require("./i18n-layout.js").layoutProblems(browser, ["xx", "xx-rtl"], 375);
         assert(found.count.screens > 1000 && found.count.boxes > 100000, `the session measured only ${found.count.screens} screens and compared ${found.count.boxes} boxes`);
         assert(found.length === 0, `${found.length} problem(s):\n${found.slice(0, 15).map(f => `${f.lang} — ${f.label}: ${f.problem}`).join("\n")}`);
+    });
+
+    await check("M29.1f: while English is the only language the choice is hidden: onboarding starts at the goal step, Settings has no language, and nothing new is saved. <head>'s loader lists the build's live languages and reads STORAGE_KEY; a stored language that isn't listed, or isn't a code, loads English", async () => {
+        const src = fs.readFileSync(INDEX_HTML, "utf8");
+        const headLive = (/var LANG_LIVE = (\[[^\]\n]*\]);/.exec(src) || [])[1];
+        const headKey = (/JSON\.parse\(localStorage\.getItem\("([^"]+)"\)\);\s*\/\/ STORAGE_KEY/.exec(src) || [])[1];
+        const open = async (seed) => {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+            await seedThenGoto(page, seed);
+            await page.waitForFunction(() => document.querySelectorAll("#alphabetGrid > *").length > 0, null, { timeout: 10000 });
+            return { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls };
+        };
+        const fail = [];
+        {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls } = await open([]);
+            const r = await page.evaluate(() => {
+                const first = { h2: (document.querySelector("#emphasisModal h2") || {}).textContent, langOptions: document.querySelectorAll(".lang-option").length };
+                document.querySelector("#emphasisModal .emphasis-option").click();
+                openSettings();
+                const settings = { langGroup: !!document.getElementById("settingsLangLabel"), langOptions: document.querySelectorAll(".lang-option").length };
+                closeEmphasisModal();
+                return { first, settings, goal: t("onboarding.title"), n: selectableLanguages().length, live: JSON.stringify(LANGUAGES.filter(l => l.status === "live").map(l => l.code)),
+                    key: STORAGE_KEY, saved: JSON.parse(localStorage.getItem(STORAGE_KEY)), lang: document.documentElement.lang, dir: document.documentElement.getAttribute("dir"), req: window.LANG_REQUEST || null };
+            });
+            if (r.first.h2 !== r.goal || r.first.langOptions) fail.push(`onboarding should start at the goal step with no language: ${JSON.stringify(r.first)}`);
+            if (r.settings.langGroup || r.settings.langOptions) fail.push(`Settings shows a language choice: ${JSON.stringify(r.settings)}`);
+            if (r.n !== 1) fail.push(`${r.n} languages to choose from, not 1 (English)`);
+            if (!r.saved || r.saved.onboarded !== true || Object.prototype.hasOwnProperty.call(r.saved, "lang")) fail.push(`the saved profile: onboarded ${r.saved && r.saved.onboarded}, keys ${r.saved && Object.keys(r.saved).join(",")}`);
+            if (r.lang !== "en" || r.dir !== null || r.req) fail.push(`English: <html lang=${r.lang} dir=${r.dir}>, LANG_REQUEST ${r.req}`);
+            if (headLive !== r.live) fail.push(`<head>'s LANG_LIVE is ${headLive}, the build's live languages ${r.live}`);
+            if (headKey !== r.key) fail.push(`<head> reads the profile from ${headKey}, not STORAGE_KEY ${r.key}`);
+            assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "English");
+            await context.close();
+        }
+        for (const lang of ["xx", "fr", "x\"><b>"]) {
+            const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await open([["learnArabic_progress_v2", JSON.stringify({ onboarded: true, emphasis: "both", lang })]]);
+            const r = await page.evaluate(() => { saveProgress(); return { lang: document.documentElement.lang, req: window.LANG_REQUEST || null, scripts: [...document.scripts].filter(s => /lang\//.test(s.src)).length, kept: JSON.parse(localStorage.getItem(STORAGE_KEY)).lang }; });
+            const keep = lang === "x\"><b>" ? undefined : lang;
+            if (r.lang !== "en" || r.req || r.scripts) fail.push(`a stored ${JSON.stringify(lang)} with nothing listed should load English: <html lang=${r.lang}>, LANG_REQUEST ${r.req}, ${r.scripts} language script(s)`);
+            if (r.kept !== keep) fail.push(`a stored ${JSON.stringify(lang)} was saved back as ${JSON.stringify(r.kept)}, not ${JSON.stringify(keep)}`);
+            if (externalRequestUrls.length) fail.push(`requests to another origin: ${externalRequestUrls.join(", ")}`);
+            assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, `a stored ${JSON.stringify(lang)}`);
+            await context.close();
+        }
+        assert(fail.length === 0, fail.join("\n"));
+    });
+
+    await check("M29.1f: with the pseudo-languages listed (the QA flag), onboarding's first step and Settings choose the language, each listed by its own name; another language reloads the page into it, keeping progress, the view, a lesson at its step and Settings; the language on screen doesn't reload", async () => {
+        require("child_process").execFileSync(process.execPath, [path.join(ROOT, "tools", "build-content.js"), "--pseudo"], { cwd: ROOT, stdio: "ignore" });
+        const fail = [];
+        const state = (page) => page.evaluate(() => ({
+            lang: document.documentElement.lang, dir: document.documentElement.getAttribute("dir"), plang: progress.lang, view: currentView,
+            h2: (document.querySelector("#emphasisModal h2") || {}).textContent || null,
+            options: [...document.querySelectorAll(".lang-option")].map(b => b.dataset.lang + (b.classList.contains("selected") && b.getAttribute("aria-pressed") === "true" ? "*" : "")),
+            names: [...document.querySelectorAll(".lang-option .eo-title")].map(n => [n.textContent, n.lang, n.dir, n.hasAttribute("data-i18n-skip")].join("|")),
+            settings: !!document.getElementById("settingsLangLabel"),
+            lesson: activeLesson ? (activeLesson.curriculumLessonId || activeLesson.id) : null, step: lessonStepIndex,
+            saved: localStorage.getItem(STORAGE_KEY), goal: t("onboarding.title"), language: t("onboarding.language"), req: window.LANG_REQUEST || null,
+        }));
+        const clickAndLoad = (page, sel) => Promise.all([page.waitForEvent("load"), page.click(sel)]);
+        const { context, page, pageErrors, consoleErrors, failedRequestUrls, externalRequestUrls } = await freshPage(browser);
+        // Onboarding, in English, with the pseudo-languages listed.
+        await seedThenGoto(page, [["learnArabic_langQA", "en"]]);
+        await page.waitForSelector("#emphasisModal .lang-option", { timeout: 10000 });
+        let s = await state(page);
+        if (s.h2 !== s.language || s.h2 !== "Choose the app’s language") fail.push(`onboarding's first step: "${s.h2}"`);
+        if (s.options.join() !== "en*,xx,xx-rtl") fail.push(`the options: ${s.options.join()}`);
+        if (s.names.join() !== "English|en|ltr|true,⟦xx⟧|xx|ltr|true,⟦xx-rtl⟧|xx-rtl|rtl|true") fail.push(`the names: ${s.names.join()}`);
+        await clickAndLoad(page, '.lang-option[data-lang="xx"]');
+        await page.waitForSelector("#emphasisModal .emphasis-option", { timeout: 10000 });
+        s = await state(page);
+        if (s.lang !== "xx" || s.dir !== "ltr" || s.req !== "xx") fail.push(`after picking xx: <html lang=${s.lang} dir=${s.dir}>, LANG_REQUEST ${s.req}`);
+        if (s.h2 !== s.goal || !/^⟦/.test(s.h2) || s.options.length) fail.push(`after the reload, onboarding should be at the goal step, in xx: "${s.h2}", ${s.options.length} language option(s)`);
+        if (s.plang !== "xx" || JSON.parse(s.saved).lang !== "xx") fail.push(`progress.lang ${s.plang}, saved ${JSON.parse(s.saved).lang}`);
+        await page.click("#emphasisModal .emphasis-option");
+        if (!(await page.evaluate(() => progress.onboarded === true && !document.getElementById("emphasisModal")))) fail.push("the goal step didn't finish onboarding");
+
+        // Settings, in a lesson at its third step: xx-rtl, then back to English.
+        await page.evaluate(() => {
+            progress.mastered = ["lex:sch-06", "lex:sch-01", "lex:fc-3"]; progress.quizBest = 40; progress.dailyGoal = 20; saveProgress();
+            const node = CURRICULUM.lessons.find(l => l.status === "available" && l.source === "generate");
+            startCurriculumLesson(node.id, "learn");
+            lessonStepIndex = 2; renderLessonStep();
+            openSettings();
+        });
+        const before = await state(page);
+        if (!before.settings || before.options.join() !== "en,xx*,xx-rtl") fail.push(`Settings in xx: ${before.settings ? before.options.join() : "no language group"}`);
+        await clickAndLoad(page, '#emphasisModal .lang-option[data-lang="xx-rtl"]');
+        await page.waitForSelector("#settingsLangLabel", { timeout: 10000 });
+        s = await state(page);
+        if (s.lang !== "xx-rtl" || s.dir !== "rtl") fail.push(`after picking xx-rtl: <html lang=${s.lang} dir=${s.dir}>`);
+        if (s.view !== "lesson" || s.lesson !== before.lesson || s.step !== 2) fail.push(`the lesson should come back at its step: ${s.view}, ${s.lesson} step ${s.step} (was ${before.lesson} step 2)`);
+        if (s.options.join() !== "en,xx,xx-rtl*") fail.push(`Settings after the reload: ${s.options.join()}`);
+        const mine = (json) => { const p = JSON.parse(json); delete p.lang; return JSON.stringify(p); };
+        if (mine(s.saved) !== mine(before.saved)) {
+            const a = JSON.parse(before.saved), b = JSON.parse(s.saved);
+            fail.push("the switch changed the saved progress beyond lang: " + [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => k !== "lang" && JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => `${k}: ${JSON.stringify(a[k]).slice(0, 200)} -> ${JSON.stringify(b[k]).slice(0, 200)}`).join("; "));
+        }
+        if (JSON.parse(s.saved).lang !== "xx-rtl") fail.push(`saved lang ${JSON.parse(s.saved).lang}`);
+        await page.evaluate(() => { exitLesson(); closeEmphasisModal(); setView("vocabulary"); openSettings(); });
+        await clickAndLoad(page, '#emphasisModal .lang-option[data-lang="en"]');
+        await page.waitForSelector("#settingsLangLabel", { timeout: 10000 });
+        s = await state(page);
+        if (s.lang !== "en" || s.dir !== null || s.req || s.view !== "vocabulary" || !s.settings) fail.push(`back to English: <html lang=${s.lang} dir=${s.dir}>, LANG_REQUEST ${s.req}, view ${s.view}, Settings ${s.settings}`);
+        if (s.plang !== "en") fail.push(`progress.lang after picking English: ${s.plang}`);
+        // The language on screen: saved, no reload.
+        const stayed = await page.evaluate(() => {
+            window.__noReload = true;
+            progress.lang = undefined; delete progress.lang; saveProgress();
+            document.querySelector('#emphasisModal .lang-option[data-lang="en"]').click();
+            return { marker: window.__noReload === true, plang: progress.lang, settings: !!document.getElementById("settingsLangLabel") };
+        });
+        await page.waitForTimeout(300);
+        if (!stayed.marker || !(await page.evaluate(() => window.__noReload === true)) || stayed.plang !== "en" || !stayed.settings) fail.push(`picking the language on screen: ${JSON.stringify(stayed)}`);
+        if (externalRequestUrls.length) fail.push(`requests to another origin: ${externalRequestUrls.join(", ")}`);
+        assertNoErrors(pageErrors, consoleErrors, failedRequestUrls, "the language choice");
+        await context.close();
+        assert(fail.length === 0, fail.join("\n"));
     });
 
     await check("M14.3: a completed lesson, met words and a vocabulary placement grow the deck and its chips; a new card's 🔊 plays its own Arabic; “I know this” persists; counts follow the deck; quizBest and the lesson/Alphabet examples don't change", async () => {

@@ -214,7 +214,15 @@ async function runSession(browser, file, opts) {
     {
         const { context, page } = await newPage(browser, errors, mode, width);
         await boot(page, file, null, langQA);
-        add("onboarding (fresh profile)", await page.evaluate(() => __dump(document.body) + "\n[title] " + document.title));
+        // M29.1f — with more than one language listed, the first step is the
+        // language: the walk picks the one on screen and goes on to the goal
+        // step. English lists one language, and has no such step.
+        add("onboarding (fresh profile)", await page.evaluate(() => {
+            let text = __dump(document.body) + "\n[title] " + document.title;
+            const here = document.querySelector('.lang-option[data-lang="' + uiLang + '"]');
+            if (here) { here.click(); text += "\n[next step]\n" + __dump(document.body) + "\n[title] " + document.title; }
+            return text;
+        }));
         await context.close();
     }
 
